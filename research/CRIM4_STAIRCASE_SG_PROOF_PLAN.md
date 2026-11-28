@@ -85,7 +85,7 @@ The P/N DFA in the public CRIM literature recognizes Grundy-zero positions, but 
 
 See also the standalone [composition-game note](CRIM4_COMPOSITION_GAME.md), which records the exact move translation and the stronger finite pattern for all one-domino compositions.
 
-## 4. Exact composition-game encoding
+## 5. Exact composition-game encoding
 
 There is a second exact encoding that may be more useful for an induction than boundary words. Write the row lengths from bottom to top as
 
@@ -112,7 +112,17 @@ In this representation:
 
 Thus the open subproblem is the exact Grundy classification of a **merge-and-decrement composition game** starting from a string of ones with one 2. This is an equivalent encoding of CRIM, not a reduction to a disjunctive sum: merging adjacent increments is a genuine move and components are not independent.
 
-## 5. Next proof obligations
+## 6. Exact option taxonomy and mex reduction
+
+The standalone [one-domino option decomposition](CRIM4_ONE_DOMINO_OPTIONS.md) now lists every legal decrement, adjacent merge and top-row deletion from `P(a,b)=(1^a,2,1^b)`. It also isolates the three child families that block a proof: one-zero compositions, two-domino compositions and one-three compositions.
+
+The central decrement `2->1` always gives the even staircase `S_(a+b+1)` when `a+b` is odd, so every odd-sum `P(a,b)` has an SG-0 option. The remaining proof obligations are exactly the missing mex values:
+- SG-1 case (`a<b`): prove no option has SG 1.
+- SG-3 case (`a>b`): prove options of SG 1 and 2 exist and no option has SG 3.
+
+The strict finite workflow now checks these option masks directly, not only the resulting Grundy values.
+
+## 7. Next proof obligations
 
 1. Derive the exact row/column option families of `P(a,b)=S_a ⋄ [2] ⋄ S_b`, including the edge cases `a=0` or `b=0`.
 2. Find a response strategy or induction invariant proving `G(P(a,b))=1` for `a<b` and `=3` for `a>b` once `a+b>=5`; handle `a+b=1,3` separately.
