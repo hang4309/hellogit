@@ -4,8 +4,10 @@
 
 The retrieved arXiv v2 and author-hosted draft still label the exact squared-gcd
 six-value statement as Conjecture 4.2. The successfully retrieved arXiv history
-lists v1 (18 May 2026) and v2 (27 May 2026). The author's current publication
-list identifies the original paper as **to appear in the Fibonacci Quarterly**.
+lists v1 (18 May 2026) and v2 (27 May 2026). The author's current publication list places the exact paper under **SUBMITTED PAPERS**
+and lists it as submitted to the Fibonacci Quarterly; it is not marked accepted or
+to appear there. An earlier reading conflated it with a different item in the
+preceding accepted/to-appear list. See the corrected [publication-status audit](../../audit/priority/PRIORITY_REFRESH.md).
 
 A fresh independent agent issued 18 targeted searches by identifier, title,
 authors, conjecture number, exact expressions, venue, and possible later version.
