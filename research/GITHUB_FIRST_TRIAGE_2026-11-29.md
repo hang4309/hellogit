@@ -44,6 +44,4 @@ A bounded d=10,s=5 computation is being audited separately in [the GUPTA researc
 
 **Counterexample found under the literal strict condition a>b.**
 
-The earlier candidate database label `OEIS-A343368` is suspect: public search for the exact formula points to [OEIS A343326](https://oeis.org/A343326). Exact exhaustive enumeration finds no representation for n=101 or n=108 when a>b, while both have representations if a=b is allowed. See [the counterexample proof note](oeis_a343326_counterexamples.md), [Python certificate](oeis_a343326_counterexamples.py), and [Lean formalization](../OEIS_A343326.lean).
-
-The sequence identifier and OEIS page text should be confirmed before making a public priority claim. The counterexamples themselves are exact consequences of the literal formula and inequalities.
+The exact source is [OEIS A343368](https://oeis.org/A343368); its definition is the displayed cube-floor representation count and Conjecture 1 asserts a(n)>0 for all n>=0. A343326 is a related cross-reference, not the source entry. Exact exhaustive enumeration finds no representation for n=101 or n=108 under the literal strict condition a>b, while both numbers are representable if a=b is allowed. See [the counterexample proof note](oeis_a343368_counterexamples.md), [Python certificate](oeis_a343368_counterexamples.py), and [Lean formalization](../OEIS_A343368.lean).
