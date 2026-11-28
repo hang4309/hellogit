@@ -29,18 +29,22 @@ jobs:
           test "$(git -C /tmp/gupta-lab rev-parse HEAD)" = "064e1a5551c1616ca7623a06f8989e742b2b31ee"
 
       - name: Run exact transfer computation and independent DP cross-check
+        shell: bash
         env:
           GUPTA_CODE_DIR: /tmp/gupta-lab/math/gupta2026degseq/code
           GUPTA_COMMIT: 064e1a5551c1616ca7623a06f8989e742b2b31ee
         run: |
+          set -euo pipefail
           mkdir -p artifacts
           python research/gupta_boundary_case_d10_s5.py 2>&1 | tee artifacts/gupta_d10_s5.log
 
       - name: Independently rederive p_10 from the 25 published high-region nodes
+        shell: bash
         env:
           GUPTA_CODE_DIR: /tmp/gupta-lab/math/gupta2026degseq/code
           GUPTA_COMMIT: 064e1a5551c1616ca7623a06f8989e742b2b31ee
         run: |
+          set -euo pipefail
           python research/verify_p10_formula.py 2>&1 | tee artifacts/p10_interpolation_check.log
 
       - name: Upload computation log
