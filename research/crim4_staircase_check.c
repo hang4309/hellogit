@@ -17,6 +17,7 @@
 static uint8_t *grundy[MAX_LENGTH + 1];
 
 static uint64_t delete_at(uint64_t word, int len, int at) {
+    (void)len;
     const uint64_t low = word & ((UINT64_C(1) << at) - 1);
     const uint64_t high = word >> (at + 1);
     return low | (high << at);
