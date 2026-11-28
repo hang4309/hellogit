@@ -1,6 +1,6 @@
 # A primitive divisibility proof of a six-value gcd classification
 
-**Status:** complete informal proof draft; reviewed by two AI verification stages. Not human peer-reviewed. Priority remains unverified.
+**Status:** unverified proof candidate; reviewed by two AI verification stages. Not Lean-compiled or human peer-reviewed. Priority remains unverified. See [verification status](../../STATUS.md).
 
 **Source problem:** Steven J. Miller, Dimitrios Nikolakopoulos, and Anitha Srinivasan, *Fibonacci Numbers and Vieta Jumping for a Rational Diophantine Equation*, arXiv:2605.19083v2, Conjecture 4.2: https://arxiv.org/html/2605.19083v2
 
