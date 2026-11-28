@@ -1,1 +1,0 @@
-Temporary branch file to trigger a clean GitHub Actions Lean build. The formalization is in Main.lean; see the Lean workflow.
