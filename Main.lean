@@ -181,7 +181,7 @@ theorem k4_normalized_residue (x y T : ℕ)
   have hxlt : x % 8 < 8 := Nat.mod_lt _ (by norm_num)
   have hylt : y % 8 < 8 := Nat.mod_lt _ (by norm_num)
   interval_cases hx : x % 8 <;> interval_cases hy : y % 8 <;>
-    simp_all [Nat.mod_mod, Nat.add_mod, Nat.mul_mod, Nat.pow_mod]
+    simp_all [Nat.add_mod, Nat.mul_mod, Nat.pow_mod]
   all_goals omega
 
 /-- Combining the normalized divisor bound with the k=4 residue filter. -/
@@ -202,8 +202,9 @@ theorem k4_normalized_classification (x y g T : ℕ)
 #print axioms k4_normalized_classification
 
 
+set_option maxHeartbeats 1000000
+
 /-- The k=6 normalized equation forces T into the opposite-parity or odd-pair residue classes. -/
-set_option maxHeartbeats 1000000 in
 theorem k6_normalized_residue (x y T : ℕ)
     (hxy : Nat.Coprime x y)
     (hshape : T + (x + y) ^ 2 = 8 * (x * y)) :
@@ -242,11 +243,9 @@ theorem k6_normalized_classification (x y g T : ℕ)
     T = 4 ∨ T = 8 := by
   have hdiv : T ∣ 16 :=
     normalized_divisibility x y g 6 T hxy hscale hshape
-  rcases k6_normalized_residue x y T hxy hshape with h3 | h4 | h8
-  · have hle : T ≤ 16 := Nat.le_of_dvd (by norm_num) hdiv
-    interval_cases T <;> norm_num at *
-  · exact Or.inl (divisor_sixteen_mod_sixteen T hpos hdiv (Or.inl h4))
-  · exact Or.inr (divisor_sixteen_mod_sixteen T hpos hdiv (Or.inr h8))
+  have hres := k6_normalized_residue x y T hxy hshape
+  have hle : T ≤ 16 := Nat.le_of_dvd (by norm_num) hdiv
+  interval_cases T <;> norm_num at *
 
 #print axioms k6_normalized_residue
 #print axioms k6_normalized_classification
