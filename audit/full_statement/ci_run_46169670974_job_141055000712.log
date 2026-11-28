@@ -1,0 +1,512 @@
+﻿2026-11-28T17:17:26.7327722Z Current runner version: '2.338.2'
+2026-11-28T17:17:26.7348667Z ##[group]Runner Image Provisioner
+2026-11-28T17:17:26.7349385Z Hosted Compute Agent
+2026-11-28T17:17:26.7349910Z Version: 20261111.635
+2026-11-28T17:17:26.7350449Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-28T17:17:26.7351054Z Build Date: 2026-11-11T01:49:01Z
+2026-11-28T17:17:26.7351692Z Worker ID: {78839e2f-4e64-47e2-a71f-b4d8b30d0e1f}
+2026-11-28T17:17:26.7352308Z Region: southcentralus
+2026-11-28T17:17:26.7352812Z Cloud: Azure
+2026-11-28T17:17:26.7353281Z ##[endgroup]
+2026-11-28T17:17:26.7354350Z ##[group]Operating System
+2026-11-28T17:17:26.7354908Z Ubuntu
+2026-11-28T17:17:26.7355370Z 26.04.1
+2026-11-28T17:17:26.7355956Z LTS
+2026-11-28T17:17:26.7356449Z ##[endgroup]
+2026-11-28T17:17:26.7356912Z ##[group]Runner Image
+2026-11-28T17:17:26.7357474Z Image: ubuntu-26.04
+2026-11-28T17:17:26.7357974Z Version: 20261122.9.1
+2026-11-28T17:17:26.7359020Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-28T17:17:26.7360224Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-28T17:17:26.7361043Z ##[endgroup]
+2026-11-28T17:17:26.7361945Z ##[group]GITHUB_TOKEN Permissions
+2026-11-28T17:17:26.7364042Z Contents: read
+2026-11-28T17:17:26.7364541Z Metadata: read
+2026-11-28T17:17:26.7364989Z ##[endgroup]
+2026-11-28T17:17:26.7366889Z Secret source: Actions
+2026-11-28T17:17:26.7367655Z Cache mode: write
+2026-11-28T17:17:26.7368301Z Prepare workflow directory
+2026-11-28T17:17:26.7639375Z Prepare all required actions
+2026-11-28T17:17:26.7678081Z Getting action download info
+2026-11-28T17:17:27.0259247Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-28T17:17:27.1108897Z Download action repository 'leanprover/lean-action@v1' (SHA:ba3fdfe5c4476c925da13bf11a005ddb47e47aee)
+2026-11-28T17:17:27.4174165Z Getting action download info
+2026-11-28T17:17:27.5163096Z Download action repository 'actions/cache@caa296126883cff596d87d8935842f9db880ef25' (SHA:caa296126883cff596d87d8935842f9db880ef25)
+2026-11-28T17:17:27.6691211Z Complete job name: lean
+2026-11-28T17:17:27.7378681Z ##[group]Run actions/checkout@v4
+2026-11-28T17:17:27.7379361Z with:
+2026-11-28T17:17:27.7379729Z   repository: hang4309/hellogit
+2026-11-28T17:17:27.7382719Z   token: ***
+2026-11-28T17:17:27.7383089Z   ssh-strict: true
+2026-11-28T17:17:27.7383449Z   ssh-user: git
+2026-11-28T17:17:27.7383811Z   persist-credentials: true
+2026-11-28T17:17:27.7384210Z   clean: true
+2026-11-28T17:17:27.7384573Z   sparse-checkout-cone-mode: true
+2026-11-28T17:17:27.7384992Z   fetch-depth: 1
+2026-11-28T17:17:27.7385346Z   fetch-tags: false
+2026-11-28T17:17:27.7385833Z   show-progress: true
+2026-11-28T17:17:27.7386198Z   lfs: false
+2026-11-28T17:17:27.7386546Z   submodules: false
+2026-11-28T17:17:27.7386919Z   set-safe-directory: true
+2026-11-28T17:17:27.7387324Z   allow-unsafe-pr-checkout: false
+2026-11-28T17:17:27.7387912Z ##[endgroup]
+2026-11-28T17:17:28.0445276Z Syncing repository: hang4309/hellogit
+2026-11-28T17:17:28.0447113Z ##[group]Getting Git version info
+2026-11-28T17:17:28.0447862Z Working directory is '/home/runner/work/hellogit/hellogit'
+2026-11-28T17:17:28.0448716Z [command]/usr/bin/git version
+2026-11-28T17:17:28.0461130Z git version 2.56.1
+2026-11-28T17:17:28.0476215Z ##[endgroup]
+2026-11-28T17:17:28.0488379Z Temporarily overriding HOME='/home/runner/work/_temp/b502c516-43f4-4f4c-a2af-a1361a53047b' before making global git config changes
+2026-11-28T17:17:28.0490242Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-28T17:17:28.0492380Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hellogit/hellogit
+2026-11-28T17:17:28.1255919Z Deleting the contents of '/home/runner/work/hellogit/hellogit'
+2026-11-28T17:17:28.1258851Z ##[group]Initializing the repository
+2026-11-28T17:17:28.1267799Z [command]/usr/bin/git init /home/runner/work/hellogit/hellogit
+2026-11-28T17:17:28.1350779Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-28T17:17:28.1352425Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-28T17:17:28.1353956Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-28T17:17:28.1355177Z hint: call:
+2026-11-28T17:17:28.1356091Z hint:
+2026-11-28T17:17:28.1357035Z hint: 	git config --global init.defaultBranch <name>
+2026-11-28T17:17:28.1357745Z hint:
+2026-11-28T17:17:28.1358228Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-28T17:17:28.1358985Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-28T17:17:28.1359575Z hint:
+2026-11-28T17:17:28.1359993Z hint: 	git branch -m <name>
+2026-11-28T17:17:28.1360594Z hint:
+2026-11-28T17:17:28.1361372Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-28T17:17:28.1362621Z Initialized empty Git repository in /home/runner/work/hellogit/hellogit/.git/
+2026-11-28T17:17:28.1373574Z [command]/usr/bin/git remote add origin https://github.com/hang4309/hellogit
+2026-11-28T17:17:28.1419269Z ##[endgroup]
+2026-11-28T17:17:28.1420204Z ##[group]Disabling automatic garbage collection
+2026-11-28T17:17:28.1421939Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-28T17:17:28.1471155Z ##[endgroup]
+2026-11-28T17:17:28.1472326Z ##[group]Setting up auth
+2026-11-28T17:17:28.1473551Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-28T17:17:28.1501824Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-28T17:17:28.2712547Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-28T17:17:28.2742446Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-28T17:17:28.2970890Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-28T17:17:28.2999313Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-28T17:17:28.3223204Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-28T17:17:28.3257135Z ##[endgroup]
+2026-11-28T17:17:28.3257951Z ##[group]Fetching the repository
+2026-11-28T17:17:28.3264585Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +27efac8b77788e2d11f97e90be6931459aa9d818:refs/remotes/origin/lean-complete-proof-20261129
+2026-11-28T17:17:28.6130027Z From https://github.com/hang4309/hellogit
+2026-11-28T17:17:28.6131830Z  * [new ref]         27efac8b77788e2d11f97e90be6931459aa9d818 -> origin/lean-complete-proof-20261129
+2026-11-28T17:17:28.6203690Z ##[endgroup]
+2026-11-28T17:17:28.6205291Z ##[group]Determining the checkout info
+2026-11-28T17:17:28.6207038Z ##[endgroup]
+2026-11-28T17:17:28.6207812Z [command]/usr/bin/git sparse-checkout disable
+2026-11-28T17:17:28.6209315Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-28T17:17:28.6220580Z ##[group]Checking out the ref
+2026-11-28T17:17:28.6230420Z [command]/usr/bin/git checkout --progress --force -B lean-complete-proof-20261129 refs/remotes/origin/lean-complete-proof-20261129
+2026-11-28T17:17:28.6299335Z Switched to a new branch 'lean-complete-proof-20261129'
+2026-11-28T17:17:28.6304327Z branch 'lean-complete-proof-20261129' set up to track 'origin/lean-complete-proof-20261129'.
+2026-11-28T17:17:28.6343955Z ##[endgroup]
+2026-11-28T17:17:28.6346451Z [command]/usr/bin/git log -1 --format=%H
+2026-11-28T17:17:28.6367692Z 27efac8b77788e2d11f97e90be6931459aa9d818
+2026-11-28T17:17:28.7167241Z ##[group]Run leanprover/lean-action@v1
+2026-11-28T17:17:28.7168400Z with:
+2026-11-28T17:17:28.7169064Z   build: true
+2026-11-28T17:17:28.7169755Z   test: false
+2026-11-28T17:17:28.7170434Z   lint: false
+2026-11-28T17:17:28.7171127Z   auto-config: true
+2026-11-28T17:17:28.7171853Z   mk_all-check: false
+2026-11-28T17:17:28.7172616Z   use-mathlib-cache: auto
+2026-11-28T17:17:28.7173457Z   check-reservoir-eligibility: false
+2026-11-28T17:17:28.7174349Z   leanchecker: false
+2026-11-28T17:17:28.7175087Z   lean4checker: false
+2026-11-28T17:17:28.7175965Z   nanoda: false
+2026-11-28T17:17:28.7176702Z   nanoda-allow-sorry: true
+2026-11-28T17:17:28.7177498Z   axiom-audit: false
+2026-11-28T17:17:28.7178418Z   axiom-audit-allow: propext,Classical.choice,Quot.sound
+2026-11-28T17:17:28.7179493Z   use-github-cache: true
+2026-11-28T17:17:28.7180293Z   lake-package-directory: .
+2026-11-28T17:17:28.7181164Z   reinstall-transient-toolchain: false
+2026-11-28T17:17:28.7182070Z ##[endgroup]
+2026-11-28T17:17:28.7252696Z ##[start-action display=install elan;id=__leanprover_lean-action.__run]
+2026-11-28T17:17:28.7302749Z ##[group]Run : Install Elan
+2026-11-28T17:17:28.7303703Z [36;1m: Install Elan[0m
+2026-11-28T17:17:28.7304674Z [36;1m${GITHUB_ACTION_PATH}/scripts/install_elan.sh[0m
+2026-11-28T17:17:28.7340352Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-28T17:17:28.7341454Z ##[endgroup]
+2026-11-28T17:17:28.7452619Z ##[group]Elan Installation Output
+2026-11-28T17:17:28.8455166Z info: downloading installer
+2026-11-28T17:17:30.1624551Z info: downloading https://releases.lean-lang.org/lean4/v4.36.0/lean-4.36.0-linux.tar.zst
+2026-11-28T17:17:36.2532582Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.36.0
+2026-11-28T17:17:43.7132683Z Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2026-11-28T17:17:43.7530676Z Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+2026-11-28T17:17:43.7580096Z ##[endgroup]
+2026-11-28T17:17:43.7587115Z 
+2026-11-28T17:17:43.7602088Z ##[end-action id=__leanprover_lean-action.__run;outcome=success;conclusion=success;duration_ms=15034]
+2026-11-28T17:17:43.7606165Z ##[start-action display=Run actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25;id=__leanprover_lean-action.cache-restore]
+2026-11-28T17:17:43.9637897Z ##[group]Run actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+2026-11-28T17:17:43.9638304Z with:
+2026-11-28T17:17:43.9638518Z   path: ./.lake
+2026-11-28T17:17:43.9639234Z   key: lake-Linux-X64-f1af3c079dde05193ce999583ed74e58e2896e972355cd12e94ff826c8baeda6-2c0ad9fd8b55c03e39a13f8920031b303fb84ba44ad87f6853a94bcd8a1721cd-27efac8b77788e2d11f97e90be6931459aa9d818
+2026-11-28T17:17:43.9640366Z   restore-keys: lake-Linux-X64-f1af3c079dde05193ce999583ed74e58e2896e972355cd12e94ff826c8baeda6-2c0ad9fd8b55c03e39a13f8920031b303fb84ba44ad87f6853a94bcd8a1721cd
+2026-11-28T17:17:43.9640998Z   enableCrossOsArchive: false
+2026-11-28T17:17:43.9641276Z   fail-on-cache-miss: false
+2026-11-28T17:17:43.9641554Z   lookup-only: false
+2026-11-28T17:17:43.9641795Z ##[endgroup]
+2026-11-28T17:17:44.2291174Z Cache not found for input keys: lake-Linux-X64-f1af3c079dde05193ce999583ed74e58e2896e972355cd12e94ff826c8baeda6-2c0ad9fd8b55c03e39a13f8920031b303fb84ba44ad87f6853a94bcd8a1721cd-27efac8b77788e2d11f97e90be6931459aa9d818, lake-Linux-X64-f1af3c079dde05193ce999583ed74e58e2896e972355cd12e94ff826c8baeda6-2c0ad9fd8b55c03e39a13f8920031b303fb84ba44ad87f6853a94bcd8a1721cd
+2026-11-28T17:17:44.2370066Z ##[end-action id=__leanprover_lean-action.cache-restore;outcome=success;conclusion=success;duration_ms=476]
+2026-11-28T17:17:44.2379741Z ##[start-action display=configure `lean-action`;id=__leanprover_lean-action.config]
+2026-11-28T17:17:44.2500691Z ##[group]Run : Configure Lean Action
+2026-11-28T17:17:44.2500969Z [36;1m: Configure Lean Action[0m
+2026-11-28T17:17:44.2501211Z [36;1m${GITHUB_ACTION_PATH}/scripts/config.sh[0m
+2026-11-28T17:17:44.2531221Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-28T17:17:44.2531504Z env:
+2026-11-28T17:17:44.2531797Z   AUTO_CONFIG: true
+2026-11-28T17:17:44.2531990Z   BUILD: true
+2026-11-28T17:17:44.2532159Z   TEST: false
+2026-11-28T17:17:44.2532314Z   LINT: false
+2026-11-28T17:17:44.2532496Z ##[endgroup]
+2026-11-28T17:17:44.2644706Z ##[group]Configure lean-action
+2026-11-28T17:17:44.2696792Z build: true -> will run lake build
+2026-11-28T17:17:44.2697413Z auto-config: true
+2026-11-28T17:17:44.2697656Z     -> will run lake build
+2026-11-28T17:17:44.2699816Z test: false -> will not run lake test
+2026-11-28T17:17:44.2700169Z lint: false -> will not run lake lint
+2026-11-28T17:17:44.2707303Z ##[end-action id=__leanprover_lean-action.config;outcome=success;conclusion=success;duration_ms=32]
+2026-11-28T17:17:44.2709279Z ##[start-action display=reinstall transient toolchain;id=__leanprover_lean-action.__run_2]
+2026-11-28T17:17:44.2714124Z ##[end-action id=__leanprover_lean-action.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-11-28T17:17:44.2716563Z ##[start-action display=ensure all files are imported;id=__leanprover_lean-action.mk_all]
+2026-11-28T17:17:44.2719637Z ##[end-action id=__leanprover_lean-action.mk_all;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-11-28T17:17:44.2721130Z ##[start-action display=detect mathlib;id=__leanprover_lean-action.detect-mathlib]
+2026-11-28T17:17:44.2791451Z ##[group]Run : Detect Mathlib
+2026-11-28T17:17:44.2791797Z [36;1m: Detect Mathlib[0m
+2026-11-28T17:17:44.2792162Z [36;1m${GITHUB_ACTION_PATH}/scripts/detect_mathlib.sh[0m
+2026-11-28T17:17:44.2820958Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-28T17:17:44.2821256Z ##[endgroup]
+2026-11-28T17:17:44.2931384Z ##[group]Detect Mathlib Output
+2026-11-28T17:17:44.2931672Z Trying to detect if project is downstream of Mathlib.
+2026-11-28T17:17:44.2944333Z Detected Mathlib dependency in lake-manifest.json. Using Mathlib cache.
+2026-11-28T17:17:44.2945012Z ##[endgroup]
+2026-11-28T17:17:44.2945157Z 
+2026-11-28T17:17:44.2952591Z ##[end-action id=__leanprover_lean-action.detect-mathlib;outcome=success;conclusion=success;duration_ms=23]
+2026-11-28T17:17:44.2954335Z ##[start-action display=get mathlib cache;id=__leanprover_lean-action.__run_3]
+2026-11-28T17:17:44.3001760Z ##[group]Run : Get Mathlib Cache
+2026-11-28T17:17:44.3002118Z [36;1m: Get Mathlib Cache[0m
+2026-11-28T17:17:44.3002434Z [36;1mecho "::group::Mathlib Cache"[0m
+2026-11-28T17:17:44.3002939Z [36;1m# Use cache.mathlib.org unless the workflow sets `MATHLIB_CACHE_GET_URL`.[0m
+2026-11-28T17:17:44.3003651Z [36;1m# The cache client reads an empty value as a URL, so unset it to get the client's default.[0m
+2026-11-28T17:17:44.3004254Z [36;1mif [ -z "${MATHLIB_CACHE_GET_URL+x}" ]; then[0m
+2026-11-28T17:17:44.3004821Z [36;1m  export MATHLIB_CACHE_GET_URL="https://cache.mathlib.org/mathlib4"[0m
+2026-11-28T17:17:44.3005341Z [36;1melif [ -z "$MATHLIB_CACHE_GET_URL" ]; then[0m
+2026-11-28T17:17:44.3005849Z [36;1m  unset MATHLIB_CACHE_GET_URL[0m
+2026-11-28T17:17:44.3006189Z [36;1mfi[0m
+2026-11-28T17:17:44.3006437Z [36;1mlake exe cache get[0m
+2026-11-28T17:17:44.3006743Z [36;1mecho "::endgroup::"[0m
+2026-11-28T17:17:44.3007036Z [36;1mecho[0m
+2026-11-28T17:17:44.3033823Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-28T17:17:44.3034113Z ##[endgroup]
+2026-11-28T17:17:44.3512982Z ##[group]Mathlib Cache
+2026-11-28T17:17:44.6917214Z info: mathlib: materializing new dependency
+2026-11-28T17:17:44.7776795Z info: mathlib: fetching revision 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842' from https://github.com/leanprover-community/mathlib4.git
+2026-11-28T17:17:46.6771630Z info: mathlib: checking out revision 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842'
+2026-11-28T17:17:57.9332553Z info: plausible: materializing new dependency
+2026-11-28T17:17:58.0707187Z info: plausible: fetching revision '054b228ce0ac61d767c6e71ba73a24728f191b72' from https://github.com/leanprover-community/plausible
+2026-11-28T17:17:58.6487113Z info: plausible: checking out revision '054b228ce0ac61d767c6e71ba73a24728f191b72'
+2026-11-28T17:17:59.7873356Z info: LeanSearchClient: materializing new dependency
+2026-11-28T17:17:59.8027331Z info: LeanSearchClient: fetching revision '4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9' from https://github.com/leanprover-community/LeanSearchClient
+2026-11-28T17:18:00.1028533Z info: LeanSearchClient: checking out revision '4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9'
+2026-11-28T17:18:00.7487999Z info: importGraph: materializing new dependency
+2026-11-28T17:18:00.7641624Z info: importGraph: fetching revision '8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0' from https://github.com/leanprover-community/import-graph
+2026-11-28T17:18:01.1605515Z info: importGraph: checking out revision '8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0'
+2026-11-28T17:18:01.9607561Z info: proofwidgets: materializing new dependency
+2026-11-28T17:18:01.9771599Z info: proofwidgets: fetching revision '2f0f3520daeac2d9310ff25b7a877a0e5cdaa203' from https://github.com/leanprover-community/ProofWidgets4
+2026-11-28T17:18:02.4203012Z info: proofwidgets: checking out revision '2f0f3520daeac2d9310ff25b7a877a0e5cdaa203'
+2026-11-28T17:18:03.7902745Z info: aesop: materializing new dependency
+2026-11-28T17:18:03.8089885Z info: aesop: fetching revision '66ff77cf0c4c898799e4b94d14db55f7a02d0c5a' from https://github.com/leanprover-community/aesop
+2026-11-28T17:18:04.2426414Z info: aesop: checking out revision '66ff77cf0c4c898799e4b94d14db55f7a02d0c5a'
+2026-11-28T17:18:05.0453741Z info: Qq: materializing new dependency
+2026-11-28T17:18:05.0609638Z info: Qq: fetching revision 'ff055a2fcc835935e0ae607339b455a5f5896b4b' from https://github.com/leanprover-community/quote4
+2026-11-28T17:18:05.4352155Z info: Qq: checking out revision 'ff055a2fcc835935e0ae607339b455a5f5896b4b'
+2026-11-28T17:18:06.1116413Z info: batteries: materializing new dependency
+2026-11-28T17:18:06.1271786Z info: batteries: fetching revision 'b4b25a3886a16daacaf6615c2eea7170a6e8f458' from https://github.com/leanprover-community/batteries
+2026-11-28T17:18:06.8609233Z info: batteries: checking out revision 'b4b25a3886a16daacaf6615c2eea7170a6e8f458'
+2026-11-28T17:18:07.8853490Z info: Cli: materializing new dependency
+2026-11-28T17:18:07.9009750Z info: Cli: fetching revision '50810f72af7618bee62fe9800dc26e806c188703' from https://github.com/leanprover/lean4-cli
+2026-11-28T17:18:08.2420464Z info: Cli: checking out revision '50810f72af7618bee62fe9800dc26e806c188703'
+2026-11-28T17:18:09.2050942Z ✔ [2/61] Built Cache.Cli (221ms)
+2026-11-28T17:18:09.2102352Z ✔ [4/61] Built Cache.Lean (273ms)
+2026-11-28T17:18:09.4037039Z ✔ [8/61] Built Cache.Lean:c.o (202ms)
+2026-11-28T17:18:09.5033894Z ✔ [9/61] Built Cache.Env (302ms)
+2026-11-28T17:18:09.5053359Z ✔ [11/61] Built Cache.Cli:c.o (241ms)
+2026-11-28T17:18:09.7037022Z ✔ [12/61] Built Cache.Env:c.o (170ms)
+2026-11-28T17:18:09.8067099Z ✔ [13/61] Built Cache.Infra (281ms)
+2026-11-28T17:18:09.9040235Z ✔ [15/61] Built Cache.Infra:c.o (145ms)
+2026-11-28T17:18:10.0067514Z ✔ [16/61] Built Batteries.Tactic.OpenPrivate (790ms)
+2026-11-28T17:18:10.2067248Z ✔ [18/61] Built Cache.Location (383ms)
+2026-11-28T17:18:10.4107216Z ✔ [20/61] Built Cache.Location:c.o (279ms)
+2026-11-28T17:18:11.0086990Z ✔ [21/61] Built Cache.IO (1.0s)
+2026-11-28T17:18:11.0087561Z ✔ [23/61] Built Batteries.Tactic.OpenPrivate:c.o (1.0s)
+2026-11-28T17:18:11.4107042Z ✔ [24/61] Built Cache.Hashing (399ms)
+2026-11-28T17:18:11.9103211Z ✔ [26/61] Built Cache.Hashing:c.o (503ms)
+2026-11-28T17:18:12.4098337Z ✔ [27/61] Built Cache.IO:c.o (1.4s)
+2026-11-28T17:18:12.8103473Z ✔ [28/61] Built Cache.Requests (1.4s)
+2026-11-28T17:18:13.0126166Z ✔ [30/61] Built Cache.Marker (240ms)
+2026-11-28T17:18:13.2136916Z ✔ [32/61] Built Cache.Marker:c.o (169ms)
+2026-11-28T17:18:13.5147190Z ✔ [33/61] Built Cache.Upload.Curl (434ms)
+2026-11-28T17:18:13.6138379Z ✔ [35/61] Built Cache.Upload.Rclone (586ms)
+2026-11-28T17:18:13.7143936Z ✔ [37/61] Built Cache.Upload.Curl:c.o (229ms)
+2026-11-28T17:18:13.8177051Z ✔ [38/61] Built Cache.Query (553ms)
+2026-11-28T17:18:14.0177658Z ✔ [40/61] Built Cache.Upload.Azure (389ms)
+2026-11-28T17:18:14.0209269Z ✔ [42/61] Built Cache.Upload.Rclone:c.o (293ms)
+2026-11-28T17:18:14.3186988Z ✔ [43/61] Built Cache.Upload.S3 (520ms)
+2026-11-28T17:18:14.3216265Z ✔ [45/61] Built Cache.Query:c.o (304ms)
+2026-11-28T17:18:14.5181524Z ✔ [46/61] Built Cache.Warning (479ms)
+2026-11-28T17:18:14.5182440Z ✔ [48/61] Built Cache.Upload.Azure:c.o (201ms)
+2026-11-28T17:18:14.6183117Z ✔ [49/61] Built Cache.Upload.S3:c.o (334ms)
+2026-11-28T17:18:14.8204428Z ✔ [50/61] Built Cache.Upload.Defs (377ms)
+2026-11-28T17:18:14.8210045Z ✔ [52/61] Built Cache.Warning:c.o (301ms)
+2026-11-28T17:18:15.0204298Z ✔ [53/61] Built Cache.Upload.Defs:c.o (167ms)
+2026-11-28T17:18:15.1216962Z ✔ [54/61] Built Cache.Upload (271ms)
+2026-11-28T17:18:15.2209708Z ✔ [56/61] Built Cache.Upload:c.o (119ms)
+2026-11-28T17:18:15.6213584Z ✔ [57/61] Built Cache.Requests:c.o (2.8s)
+2026-11-28T17:18:15.7214433Z ✔ [58/61] Built Cache.Main (624ms)
+2026-11-28T17:18:16.4237438Z ✔ [60/61] Built Cache.Main:c.o (686ms)
+2026-11-28T17:18:17.0228901Z ✔ [61/61] Built cache:exe (554ms)
+2026-11-28T17:18:19.3928052Z Note: curl 8.18 runs parallel downloads without retries.
+2026-11-28T17:18:19.3928501Z Current branch: HEAD
+2026-11-28T17:18:19.3928758Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-11-28T17:18:19.3929292Z Attempting to download 9117 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4
+2026-11-28T17:18:19.5002467Z 
+2026-11-28T17:18:19.6025970Z Downloaded: 1 file(s) [attempted 1/9117 = 0%, 170 KB/s]
+2026-11-28T17:18:19.7015836Z Downloaded: 121 file(s) [attempted 121/9117 = 1%, 5605 KB/s]
+2026-11-28T17:18:19.8017531Z Downloaded: 280 file(s) [attempted 280/9117 = 3%, 273 KB/s]
+2026-11-28T17:18:19.9129830Z Downloaded: 431 file(s) [attempted 431/9117 = 4%, 1911 KB/s]
+2026-11-28T17:18:20.0221443Z Downloaded: 577 file(s) [attempted 577/9117 = 6%, 2379 KB/s]
+2026-11-28T17:18:20.1188144Z Downloaded: 729 file(s) [attempted 729/9117 = 7%, 1552 KB/s]
+2026-11-28T17:18:20.2186203Z Downloaded: 881 file(s) [attempted 881/9117 = 9%, 1085 KB/s]
+2026-11-28T17:18:20.3265944Z Downloaded: 1026 file(s) [attempted 1026/9117 = 11%, 1035 KB/s]
+2026-11-28T17:18:20.4262337Z Downloaded: 1220 file(s) [attempted 1220/9117 = 13%, 2200 KB/s]
+2026-11-28T17:18:20.5265312Z Downloaded: 1423 file(s) [attempted 1423/9117 = 15%, 569 KB/s]
+2026-11-28T17:18:20.6269718Z Downloaded: 1618 file(s) [attempted 1618/9117 = 17%, 114 KB/s]
+2026-11-28T17:18:20.7262771Z Downloaded: 1775 file(s) [attempted 1775/9117 = 19%, 4406 KB/s]
+2026-11-28T17:18:20.8352380Z Downloaded: 1938 file(s) [attempted 1938/9117 = 21%, 3755 KB/s]
+2026-11-28T17:18:20.9373434Z Downloaded: 2041 file(s) [attempted 2041/9117 = 22%, 1796 KB/s]
+2026-11-28T17:18:21.0403035Z Downloaded: 2202 file(s) [attempted 2202/9117 = 24%, 1621 KB/s]
+2026-11-28T17:18:21.1386104Z Downloaded: 2397 file(s) [attempted 2397/9117 = 26%, 152 KB/s]
+2026-11-28T17:18:21.2548884Z Downloaded: 2579 file(s) [attempted 2579/9117 = 28%, 2799 KB/s]
+2026-11-28T17:18:21.3596494Z Downloaded: 2764 file(s) [attempted 2764/9117 = 30%, 1729 KB/s]
+2026-11-28T17:18:21.4670693Z Downloaded: 2917 file(s) [attempted 2917/9117 = 31%, 4369 KB/s]
+2026-11-28T17:18:21.5644714Z Downloaded: 3067 file(s) [attempted 3067/9117 = 33%, 1072 KB/s]
+2026-11-28T17:18:21.6666806Z Downloaded: 3220 file(s) [attempted 3220/9117 = 35%, 7225 KB/s]
+2026-11-28T17:18:21.7667229Z Downloaded: 3363 file(s) [attempted 3363/9117 = 36%, 1212 KB/s]
+2026-11-28T17:18:21.8677033Z Downloaded: 3550 file(s) [attempted 3550/9117 = 38%, 986 KB/s]
+2026-11-28T17:18:21.9776884Z Downloaded: 3734 file(s) [attempted 3734/9117 = 40%, 2572 KB/s]
+2026-11-28T17:18:22.0807363Z Downloaded: 3897 file(s) [attempted 3897/9117 = 42%, 6333 KB/s]
+2026-11-28T17:18:22.1879488Z Downloaded: 4052 file(s) [attempted 4052/9117 = 44%, 1153 KB/s]
+2026-11-28T17:18:22.2896936Z Downloaded: 4205 file(s) [attempted 4205/9117 = 46%, 3669 KB/s]
+2026-11-28T17:18:22.3916102Z Downloaded: 4353 file(s) [attempted 4353/9117 = 47%, 767 KB/s]
+2026-11-28T17:18:22.5534328Z Downloaded: 4503 file(s) [attempted 4503/9117 = 49%, 765 KB/s]
+2026-11-28T17:18:22.6530837Z Downloaded: 4651 file(s) [attempted 4651/9117 = 51%, 989 KB/s]
+2026-11-28T17:18:22.7575176Z Downloaded: 4838 file(s) [attempted 4838/9117 = 53%, 1337 KB/s]
+2026-11-28T17:18:22.8571356Z Downloaded: 5007 file(s) [attempted 5007/9117 = 54%, 145 KB/s]
+2026-11-28T17:18:22.9609962Z Downloaded: 5180 file(s) [attempted 5180/9117 = 56%, 797 KB/s]
+2026-11-28T17:18:23.0603116Z Downloaded: 5355 file(s) [attempted 5355/9117 = 58%, 244 KB/s]
+2026-11-28T17:18:23.1588260Z Downloaded: 5537 file(s) [attempted 5537/9117 = 60%, 363 KB/s]
+2026-11-28T17:18:23.2599294Z Downloaded: 5691 file(s) [attempted 5691/9117 = 62%, 3872 KB/s]
+2026-11-28T17:18:23.3598426Z Downloaded: 5849 file(s) [attempted 5849/9117 = 64%, 658 KB/s]
+2026-11-28T17:18:23.4597823Z Downloaded: 6003 file(s) [attempted 6003/9117 = 65%, 1892 KB/s]
+2026-11-28T17:18:23.5630996Z Downloaded: 6203 file(s) [attempted 6203/9117 = 68%, 2469 KB/s]
+2026-11-28T17:18:23.6620833Z Downloaded: 6323 file(s) [attempted 6323/9117 = 69%, 1215 KB/s]
+2026-11-28T17:18:23.8154674Z Downloaded: 6494 file(s) [attempted 6494/9117 = 71%, 618 KB/s]
+2026-11-28T17:18:23.9116836Z Downloaded: 6630 file(s) [attempted 6630/9117 = 72%, 1078 KB/s]
+2026-11-28T17:18:24.0174114Z Downloaded: 6783 file(s) [attempted 6783/9117 = 74%, 367 KB/s]
+2026-11-28T17:18:24.1227841Z Downloaded: 6935 file(s) [attempted 6935/9117 = 76%, 1610 KB/s]
+2026-11-28T17:18:24.2268307Z Downloaded: 7093 file(s) [attempted 7093/9117 = 77%, 893 KB/s]
+2026-11-28T17:18:24.3309817Z Downloaded: 7254 file(s) [attempted 7254/9117 = 79%, 1081 KB/s]
+2026-11-28T17:18:24.4348087Z Downloaded: 7379 file(s) [attempted 7379/9117 = 80%, 436 KB/s]
+2026-11-28T17:18:24.5360469Z Downloaded: 7574 file(s) [attempted 7574/9117 = 83%, 3073 KB/s]
+2026-11-28T17:18:24.6376805Z Downloaded: 7731 file(s) [attempted 7731/9117 = 84%, 3851 KB/s]
+2026-11-28T17:18:24.7398235Z Downloaded: 7886 file(s) [attempted 7886/9117 = 86%, 543 KB/s]
+2026-11-28T17:18:24.8407040Z Downloaded: 8054 file(s) [attempted 8054/9117 = 88%, 303 KB/s]
+2026-11-28T17:18:24.9468993Z Downloaded: 8224 file(s) [attempted 8224/9117 = 90%, 979 KB/s]
+2026-11-28T17:18:25.0621971Z Downloaded: 8424 file(s) [attempted 8424/9117 = 92%, 3194 KB/s]
+2026-11-28T17:18:25.1626819Z Downloaded: 8531 file(s) [attempted 8531/9117 = 93%, 1757 KB/s]
+2026-11-28T17:18:25.2715895Z Downloaded: 8660 file(s) [attempted 8660/9117 = 94%, 188 KB/s]
+2026-11-28T17:18:25.4535667Z Downloaded: 8834 file(s) [attempted 8834/9117 = 96%, 5502 KB/s]
+2026-11-28T17:18:25.5535453Z Downloaded: 8884 file(s) [attempted 8884/9117 = 97%, 373 KB/s]
+2026-11-28T17:18:25.5985367Z Downloaded: 9068 file(s) [attempted 9068/9117 = 99%, 1338 KB/s]
+2026-11-28T17:18:25.5986158Z Downloaded: 9117 file(s) [attempted 9117/9117 = 100%, 1338 KB/s]
+2026-11-28T17:18:25.6012010Z Still decompressing downloaded files...
+2026-11-28T17:18:55.3231271Z Decompressed 9117 file(s)
+2026-11-28T17:18:55.3231559Z Already decompressed 9117 file(s)
+2026-11-28T17:18:55.3767839Z ##[endgroup]
+2026-11-28T17:18:55.3768017Z 
+2026-11-28T17:18:55.3774948Z ##[end-action id=__leanprover_lean-action.__run_3;outcome=success;conclusion=success;duration_ms=71081]
+2026-11-28T17:18:55.3786278Z ##[start-action display=build hang4309/hellogit;id=__leanprover_lean-action.build]
+2026-11-28T17:18:55.4042208Z ##[group]Run : Lake Build
+2026-11-28T17:18:55.4042547Z [36;1m: Lake Build[0m
+2026-11-28T17:18:55.4042861Z [36;1m${GITHUB_ACTION_PATH}/scripts/lake_build.sh[0m
+2026-11-28T17:18:55.4073422Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-28T17:18:55.4073694Z env:
+2026-11-28T17:18:55.4073851Z   BUILD_ARGS: 
+2026-11-28T17:18:55.4074029Z ##[endgroup]
+2026-11-28T17:18:55.4390923Z ##[group]Lake Build Output
+2026-11-28T17:19:13.0897970Z ✖ [18250/18252] Building Main (13s)
+2026-11-28T17:19:13.0903161Z trace: .> LEAN_PATH=/home/runner/work/hellogit/hellogit/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/hellogit/hellogit/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/hellogit/hellogit/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/hellogit/hellogit/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/hellogit/hellogit/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/hellogit/hellogit/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/hellogit/hellogit/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/hellogit/hellogit/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/hellogit/hellogit/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/hellogit/hellogit/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /home/runner/work/hellogit/hellogit/Main.lean -o /home/runner/work/hellogit/hellogit/.lake/build/lib/lean/Main.olean -i /home/runner/work/hellogit/hellogit/.lake/build/lib/lean/Main.ilean -c /home/runner/work/hellogit/hellogit/.lake/build/ir/Main.c --setup /home/runner/work/hellogit/hellogit/.lake/build/ir/Main.setup.json --json
+2026-11-28T17:19:13.0907694Z info: Main.lean:106:0: 'normalized_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-28T17:19:13.0908217Z info: Main.lean:107:0: 'divisor_ten_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-28T17:19:13.0908722Z info: Main.lean:108:0: 'divisor_twelve_mod_eight_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-28T17:19:13.0909276Z info: Main.lean:109:0: 'divisor_twelve_mod_eight_three_or_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-28T17:19:13.0909823Z info: Main.lean:110:0: 'divisor_sixteen_mod_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-28T17:19:13.0910299Z info: Main.lean:153:0: 'coprime_not_both_even' depends on axioms: [propext, Quot.sound]
+2026-11-28T17:19:13.0910741Z info: Main.lean:154:0: 'k3_normalized_T_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-28T17:19:13.0911244Z info: Main.lean:155:0: 'k3_normalized_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-28T17:19:13.0911660Z warning: Main.lean:184:14: This simp argument is unused:
+2026-11-28T17:19:13.0911910Z   Nat.mod_mod
+2026-11-28T17:19:13.0912008Z 
+2026-11-28T17:19:13.0912097Z Hint: Omit it from the simp argument list.
+2026-11-28T17:19:13.0912362Z   [apply] simp_all [Nat.add_mod, Nat.mul_mod, Nat.pow_mod]
+2026-11-28T17:19:13.0912554Z 
+2026-11-28T17:19:13.0912730Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-11-28T17:19:13.0913198Z info: Main.lean:201:0: 'k4_normalized_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-28T17:19:13.0913715Z info: Main.lean:202:0: 'k4_normalized_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-28T17:19:13.0914257Z info: Main.lean:259:0: '_private.Main.0.k6_residue_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-28T17:19:13.0914775Z info: Main.lean:260:0: 'k6_normalized_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-28T17:19:13.0915281Z info: Main.lean:261:0: 'k6_normalized_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-28T17:19:13.0915896Z error: Main.lean:333:4: omega could not prove the goal:
+2026-11-28T17:19:13.0916192Z a possible counterexample may satisfy the constraints
+2026-11-28T17:19:13.0916537Z   o ≥ 0
+2026-11-28T17:19:13.0916700Z   n ≥ 0
+2026-11-28T17:19:13.0916854Z   m ≥ 0
+2026-11-28T17:19:13.0917012Z   m + n ≥ 0
+2026-11-28T17:19:13.0917179Z   l ≥ 0
+2026-11-28T17:19:13.0917616Z   j ≤ -1
+2026-11-28T17:19:13.0917817Z   i ≥ 0
+2026-11-28T17:19:13.0917976Z   h ≥ 1
+2026-11-28T17:19:13.0918130Z   f ≥ 1
+2026-11-28T17:19:13.0918290Z   f + h ≥ 0
+2026-11-28T17:19:13.0918446Z   e ≥ 1
+2026-11-28T17:19:13.0918600Z   d ≥ 0
+2026-11-28T17:19:13.0918752Z   c ≥ 0
+2026-11-28T17:19:13.0918919Z   c - d + 2*f + 2*h ≤ 0
+2026-11-28T17:19:13.0919092Z where
+2026-11-28T17:19:13.0919262Z  c := ↑(b ^ 2)
+2026-11-28T17:19:13.0919439Z  d := ↑(k * a) * ↑b
+2026-11-28T17:19:13.0919787Z  e := ↑(a.gcd b)
+2026-11-28T17:19:13.0919961Z  f := ↑g * ↑x
+2026-11-28T17:19:13.0920237Z  h := ↑g * ↑y
+2026-11-28T17:19:13.0920420Z  i := ↑g * ↑(g * (k * x * y))
+2026-11-28T17:19:13.0920625Z  j := ↑b / ↑g
+2026-11-28T17:19:13.0920799Z  l := ↑g * ↑(k * x * y)
+2026-11-28T17:19:13.0920980Z  m := ↑(x ^ 2)
+2026-11-28T17:19:13.0921148Z  n := ↑(y ^ 2)
+2026-11-28T17:19:13.0921325Z  o := ↑(k + 2) * ↑(x * y)
+2026-11-28T17:19:13.0921676Z info: Main.lean:350:0: 'rational_equation_to_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-28T17:19:13.0922239Z info: Main.lean:351:0: 'original_integer_to_normalized' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-11-28T17:19:13.0922712Z warning: Main.lean:374:18: Variable name `hb` is not explicitly referenced.
+2026-11-28T17:19:13.0922941Z 
+2026-11-28T17:19:13.0923252Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-11-28T17:19:13.0923716Z   [apply] _hb
+2026-11-28T17:19:13.0923809Z 
+2026-11-28T17:19:13.0923995Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-11-28T17:19:13.0924471Z info: Main.lean:434:0: 'vieta_diagonal_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-28T17:19:13.0924984Z info: Main.lean:435:0: 'vieta_strict_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-28T17:19:13.0925506Z info: Main.lean:436:0: 'vieta_coefficient_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-28T17:19:13.0926137Z error: Main.lean:445:36: Unknown identifier `Finset`
+2026-11-28T17:19:13.0926312Z 
+2026-11-28T17:19:13.0926600Z Note: A public declaration `Finset` exists but is imported privately; consider adding `public import Mathlib.Data.Finset.Defs`.
+2026-11-28T17:19:13.0927058Z error: Main.lean:450:2: `simp` made no progress
+2026-11-28T17:19:13.0927467Z info: Main.lean:465:0: 'miller_six_values_attained' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-11-28T17:19:13.0927887Z error: Main.lean:474:36: Unknown identifier `Finset`
+2026-11-28T17:19:13.0928050Z 
+2026-11-28T17:19:13.0928342Z Note: A public declaration `Finset` exists but is imported privately; consider adding `public import Mathlib.Data.Finset.Defs`.
+2026-11-28T17:19:13.0928770Z error: Main.lean:476:2: unsolved goals
+2026-11-28T17:19:13.0928972Z case inl.inl
+2026-11-28T17:19:13.0929252Z x y g : ℕ
+2026-11-28T17:19:13.0929446Z hxy : x.Coprime y
+2026-11-28T17:19:13.0929618Z hscale : g * 1 = 2 * (x + y)
+2026-11-28T17:19:13.0929802Z hpos : 0 < 1
+2026-11-28T17:19:13.0929970Z hshape : 1 + (x + y) ^ 2 = (3 + 2) * (x * y)
+2026-11-28T17:19:13.0930205Z ⊢ sorry ()
+2026-11-28T17:19:13.0930298Z 
+2026-11-28T17:19:13.0930360Z case inl.inr
+2026-11-28T17:19:13.0930521Z x y g : ℕ
+2026-11-28T17:19:13.0930669Z hxy : x.Coprime y
+2026-11-28T17:19:13.0930831Z hscale : g * 5 = 2 * (x + y)
+2026-11-28T17:19:13.0931010Z hpos : 0 < 5
+2026-11-28T17:19:13.0931196Z hshape : 5 + (x + y) ^ 2 = (3 + 2) * (x * y)
+2026-11-28T17:19:13.0931412Z ⊢ sorry ()
+2026-11-28T17:19:13.0931582Z error: Main.lean:478:2: unsolved goals
+2026-11-28T17:19:13.0931791Z case inr.inl.inl
+2026-11-28T17:19:13.0931981Z x y g : ℕ
+2026-11-28T17:19:13.0932131Z hxy : x.Coprime y
+2026-11-28T17:19:13.0932295Z hscale : g * 2 = 2 * (x + y)
+2026-11-28T17:19:13.0932473Z hpos : 0 < 2
+2026-11-28T17:19:13.0932632Z hshape : 2 + (x + y) ^ 2 = (4 + 2) * (x * y)
+2026-11-28T17:19:13.0932845Z ⊢ sorry ()
+2026-11-28T17:19:13.0932937Z 
+2026-11-28T17:19:13.0933003Z case inr.inl.inr
+2026-11-28T17:19:13.0933178Z x y g : ℕ
+2026-11-28T17:19:13.0933327Z hxy : x.Coprime y
+2026-11-28T17:19:13.0933485Z hscale : g * 3 = 2 * (x + y)
+2026-11-28T17:19:13.0933657Z hpos : 0 < 3
+2026-11-28T17:19:13.0933819Z hshape : 3 + (x + y) ^ 2 = (4 + 2) * (x * y)
+2026-11-28T17:19:13.0934039Z ⊢ sorry ()
+2026-11-28T17:19:13.0934197Z error: Main.lean:480:2: unsolved goals
+2026-11-28T17:19:13.0934398Z case inr.inr.inl
+2026-11-28T17:19:13.0934558Z x y g : ℕ
+2026-11-28T17:19:13.0934846Z hxy : x.Coprime y
+2026-11-28T17:19:13.0935006Z hscale : g * 4 = 2 * (x + y)
+2026-11-28T17:19:13.0935286Z hpos : 0 < 4
+2026-11-28T17:19:13.0935453Z hshape : 4 + (x + y) ^ 2 = (6 + 2) * (x * y)
+2026-11-28T17:19:13.0935858Z ⊢ sorry ()
+2026-11-28T17:19:13.0935939Z 
+2026-11-28T17:19:13.0936012Z case inr.inr.inr
+2026-11-28T17:19:13.0936178Z x y g : ℕ
+2026-11-28T17:19:13.0936322Z hxy : x.Coprime y
+2026-11-28T17:19:13.0936481Z hscale : g * 8 = 2 * (x + y)
+2026-11-28T17:19:13.0936657Z hpos : 0 < 8
+2026-11-28T17:19:13.0936818Z hshape : 8 + (x + y) ^ 2 = (6 + 2) * (x * y)
+2026-11-28T17:19:13.0937035Z ⊢ sorry ()
+2026-11-28T17:19:13.0937224Z error: Main.lean:491:49: Unknown identifier `Finset`
+2026-11-28T17:19:13.0937397Z 
+2026-11-28T17:19:13.0937692Z Note: A public declaration `Finset` exists but is imported privately; consider adding `public import Mathlib.Data.Finset.Defs`.
+2026-11-28T17:19:13.0938141Z error: Main.lean:515:30: Unknown identifier `Finset`
+2026-11-28T17:19:13.0938298Z 
+2026-11-28T17:19:13.0938581Z Note: A public declaration `Finset` exists but is imported privately; consider adding `public import Mathlib.Data.Finset.Defs`.
+2026-11-28T17:19:13.0939076Z info: Main.lean:522:0: 'normalized_six_values' depends on axioms: [sorryAx]
+2026-11-28T17:19:13.0939531Z info: Main.lean:523:0: 'miller_conjecture_4_2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-11-28T17:19:13.0940053Z info: Main.lean:524:0: 'miller_exact_range' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-11-28T17:19:13.2889641Z Some required targets logged failures:
+2026-11-28T17:19:13.2890047Z - Main
+2026-11-28T17:19:13.2895321Z error: build failed
+2026-11-28T17:19:13.3344485Z ##[error] lake build failed
+2026-11-28T17:19:13.3347450Z ##[error]Process completed with exit code 1.
+2026-11-28T17:19:13.3353842Z ##[end-action id=__leanprover_lean-action.build;outcome=failure;conclusion=failure;duration_ms=17956]
+2026-11-28T17:19:13.3359554Z ##[start-action display=test hang4309/hellogit;id=__leanprover_lean-action.test]
+2026-11-28T17:19:13.3361898Z ##[end-action id=__leanprover_lean-action.test;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-11-28T17:19:13.3363924Z ##[start-action display=lint hang4309/hellogit;id=__leanprover_lean-action.lint]
+2026-11-28T17:19:13.3366812Z ##[end-action id=__leanprover_lean-action.lint;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-11-28T17:19:13.3368526Z ##[start-action display=Run actions/cache/save@caa296126883cff596d87d8935842f9db880ef25;id=__leanprover_lean-action.__actions_cache]
+2026-11-28T17:19:13.3389548Z ##[end-action id=__leanprover_lean-action.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-11-28T17:19:13.3391139Z ##[start-action display=check reservoir eligibility;id=__leanprover_lean-action.__run_4]
+2026-11-28T17:19:13.3393174Z ##[end-action id=__leanprover_lean-action.__run_4;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-11-28T17:19:13.3395164Z ##[start-action display=check environment with leanchecker;id=__leanprover_lean-action.__run_5]
+2026-11-28T17:19:13.3397575Z ##[end-action id=__leanprover_lean-action.__run_5;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-11-28T17:19:13.3399335Z ##[start-action display=check environment with nanoda;id=__leanprover_lean-action.nanoda]
+2026-11-28T17:19:13.3401155Z ##[end-action id=__leanprover_lean-action.nanoda;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-11-28T17:19:13.3402929Z ##[start-action display=audit axioms with axiom-audit;id=__leanprover_lean-action.axiom-audit]
+2026-11-28T17:19:13.3404770Z ##[end-action id=__leanprover_lean-action.axiom-audit;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-11-28T17:19:13.3756419Z Post job cleanup.
+2026-11-28T17:19:13.4446544Z [command]/usr/bin/git version
+2026-11-28T17:19:13.4478566Z git version 2.56.1
+2026-11-28T17:19:13.4508798Z Temporarily overriding HOME='/home/runner/work/_temp/5305f626-ff92-423f-a774-9263b16bc5db' before making global git config changes
+2026-11-28T17:19:13.4510009Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-28T17:19:13.4513497Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hellogit/hellogit
+2026-11-28T17:19:13.4551761Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-28T17:19:13.4586358Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-28T17:19:13.4848520Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-28T17:19:13.4874984Z http.https://github.com/.extraheader
+2026-11-28T17:19:13.4893650Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-28T17:19:13.4955370Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-28T17:19:13.5259948Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-28T17:19:13.5297142Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-28T17:19:13.5690691Z Cleaning up orphan processes
+2026-11-28T17:19:13.5981328Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

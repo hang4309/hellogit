@@ -1,50 +1,36 @@
-# Verification status (2026-11-29)
+# Verification status — 29 November 2026 (UTC+8)
 
-## Current classification
+## Confirmed result
 
-**Unverified proof candidate — not a certified resolution.**
+**The complete source statement of Conjecture 4.2 has a Lean-compiled proof,
+including its three per-k clauses and all six attainment witnesses.**
+The claim concerns formal correctness of the statement encoded in this repository.
+Originality and publication priority remain unconfirmed.
 
-The repository contains an elementary argument for the six-value statement in Conjecture 4.2 of arXiv:2605.19083v2. The argument has been manually re-derived and checked for algebraic and parity consistency, and it has been reviewed by AI agents. It is not yet a Lean-verified theorem.
+- Tested commit: `45d4267cf037dbed18a3b62f72c5bdcc9b6f708f`
+- Successful run: https://github.com/hang4309/hellogit/actions/runs/46170355328
+- Job: `141057133228`
+- Actual commands: `lake build Main` and `lake env lean Audit.lean`
+- Lean: `4.36.0`; Mathlib: `v4.36.0`
+- Main.lean SHA-256: `97c41d8e7796901625fdc3861a4ef481d466f51ad61a018db3839b51938bc6f7`
 
-## Lean work now in the repository
+The independent importing file restates the original rational expression,
+positive natural variables, arbitrary integer k, squared gcd denominator, and
+per-k conclusions. Four final theorem axiom outputs contain only
+`propext`, `Classical.choice`, and `Quot.sound`.
+No `sorryAx` or added axiom is in those dependencies.
 
-A Lean 4 + Mathlib project has been added:
-- `lean-toolchain`: pinned to Lean 4.36.0.
-- `lakefile.lean`: pinned Mathlib dependency v4.36.0.
-- `Main.lean`: formalizes the normalized primitive divisibility lemma and four finite divisor-classification lemmas; includes `#print axioms` commands.
-- `.github/workflows/lean.yml`: clean GitHub-hosted CI build using `leanprover/lean-action@v1`.
+## Evidence and boundaries
 
-The Lean file is an **intermediate formalization**, not yet a formalization of the complete original conjecture. Still missing:
-1. deriving the normalized identities from the original equation using a=g*x and b=g*y;
-2. formalizing the Vieta descent that restricts k to 3, 4, and 6;
-3. formalizing the parity-to-residue calculations for each k;
-4. composing those lemmas into the exact final classification theorem.
+- [Full formalization report](FORMALIZATION.md)
+- [Exact scope and theorem map](LEAN_FORMALIZATION_SCOPE.md)
+- [Independent audit](audit/full_statement/REVIEW.md)
+- [Successful CI excerpt](audit/lean/CI_RUN_47_EXCERPT.log)
+- [Fresh bounded priority audit](audit/priority/PRIORITY_REFRESH.md)
+- [Chinese verification summary](VERIFICATION_SUMMARY_ZH.md)
 
-No compiler result is currently available. The repository Actions API has returned no workflow run or status for the CI-trigger commit at the time of this update. Therefore the code is **not claimed to compile**. A pull request was opened to trigger a clean PR build: https://github.com/hang4309/hellogit/pull/1.
-
-## Environment limitation
-
-The local research runtime has no `lean` or `lake` executable, and outbound DNS/network access is unavailable, so Lean/Mathlib cannot be installed locally. GitHub-hosted CI is the intended remote build route; its execution must be observed and logs inspected before any successful-build claim.
-
-## Source alignment
-
-The source paper's abstract concerns the +1 equation, but Conjecture 4.2 in Section 4.1 is explicitly the +2 equation:
-
-    (a+2)/b + (b+2)/a = k
-
-and claims the values of 2(a+b)/gcd(a,b)^2 are {1,2,3,4,5,8}, split by k=3,4,6. The arXiv record inspected is v2, last revised 27 May 2026. See:
-- https://arxiv.org/abs/2605.19083
-- https://arxiv.org/html/2605.19083v2 (Section 4.1, Conjecture 4.2)
-
-The proof draft addresses this +2 conjecture, not the +1 theorem in the abstract. The paper already proves the possible k values in Remark 4.1; the proposed new argument is the normalized-gcd classification.
-
-## What would upgrade the status
-
-1. Complete the missing Lean lemmas listed above.
-2. Obtain an actual successful pinned GitHub Actions build.
-3. Inspect `#print axioms` output for the final theorem and relevant helper theorems.
-4. Compare the Lean theorem against the source statement item-by-item.
-5. Have a human number theorist independently verify the Lean statement and proof.
-6. Perform a broader priority search, including author contact where appropriate.
-
-Until those gates pass, use the wording **"proof candidate for Conjecture 4.2"**, not "solved conjecture".
+The first two complete-proof attempts failed and are retained in the audit.
+They are not verification evidence. The proof source was frozen after the
+successful run; later documentation commits do not alter its checked bytes.
+No merge, journal acceptance of this proof, human peer review, author endorsement,
+or worldwide priority certification is implied.

@@ -1,6 +1,6 @@
 # A primitive divisibility proof of a six-value gcd classification
 
-**Status:** unverified proof candidate; reviewed by two AI verification stages. Not Lean-compiled or human peer-reviewed. Priority remains unverified. See [verification status](../../STATUS.md).
+**Status:** the stated theorem now has a complete Lean-compiled formalization, including all source per-k clauses and attainment. The written argument has separate AI reviews. Human peer review and priority remain unconfirmed. See [verification status](../../STATUS.md).
 
 **Source problem:** Steven J. Miller, Dimitrios Nikolakopoulos, and Anitha Srinivasan, *Fibonacci Numbers and Vieta Jumping for a Rational Diophantine Equation*, arXiv:2605.19083v2, Conjecture 4.2: https://arxiv.org/html/2605.19083v2
 
@@ -85,4 +85,4 @@ For positive integers r,a,b satisfying (a+r)/b+(b+r)/a=k for an integer k, the s
 
 ## Verification boundary
 
-The written proof is an all-integer argument. Supporting Python checks were executed, but are not used as a substitute for the proof. Two AI review/verification stages found no mathematical gap. No Lean compilation, human peer review, or global priority certification is claimed.
+The written proof is an all-integer argument. Supporting Python checks were executed, but are not used as a substitute for the proof. Two AI review/verification stages found no mathematical gap. A complete Lean proof of the stated theorem subsequently passed at commit `45d4267cf037dbed18a3b62f72c5bdcc9b6f708f`; see [the full formalization report](../../FORMALIZATION.md). The prose argument and formal proof use the same normalization and divisor strategy, with an independently formalized descent. Human peer review and global priority certification are not claimed.
