@@ -36,8 +36,7 @@ def main():
     if not mismatches:
         print("PASS: Appendix-B p_10 formula matches all 25 interpolation nodes.")
     else:
-        print("STOP: the PDF transcription is inconsistent with the author's exact interpolation.")
-        print("Do not use the transcribed formula for boundary corrections.")
+        raise AssertionError("transcribed p_10 formula does not match the author's exact interpolation")
 
 if __name__=="__main__":
     main()
