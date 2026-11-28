@@ -59,7 +59,7 @@ theorem normalized_divisibility
     dsimp [s] at hscale ⊢
     simpa [Nat.mul_comm] using hscale.symm
   have hdiv2s2 : T ∣ 2 * s ^ 2 := by
-    convert dvd_mul_of_dvd_left hdiv2s s using 1 <;> ring
+    convert dvd_mul_of_dvd_left hdiv2s s using 1; ring
   have hdiv2T : T ∣ 2 * T := by
     refine ⟨2, ?_⟩
     ring
@@ -147,3 +147,7 @@ theorem k3_normalized_classification (x y g T : ℕ)
   have hdiv : T ∣ 10 :=
     normalized_divisibility x y g 3 T hxy hscale hshape
   exact divisor_ten_odd T hpos hdiv (k3_normalized_T_odd x y T hxy hshape)
+
+#print axioms coprime_not_both_even
+#print axioms k3_normalized_T_odd
+#print axioms k3_normalized_classification
