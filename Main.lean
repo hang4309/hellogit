@@ -331,7 +331,9 @@ theorem original_integer_to_normalized
     have hprodpos : 0 < g * T := by
       rw [hscale]
       exact Nat.mul_pos (by norm_num) hsumpos
-    exact (Nat.mul_pos_iff.mp hprodpos).2
+    by_contra hn
+    have hz : T = 0 := by omega
+    simpa [hz] using hprodpos
   have hstat : g ^ 2 * T = 2 * (a + b) := by
     calc
       g ^ 2 * T = g * (g * T) := by ring
@@ -451,17 +453,17 @@ theorem miller_six_values_attained (t : ℚ)
   simp only [Finset.mem_insert, Finset.mem_singleton] at ht
   rcases ht with rfl | rfl | rfl | rfl | rfl | rfl
   · refine ⟨4, 4, 3, ?_⟩
-    norm_num [miller_statistic, Nat.gcd]
+    norm_num [miller_statistic]
   · refine ⟨2, 2, 4, ?_⟩
-    norm_num [miller_statistic, Nat.gcd]
+    norm_num [miller_statistic]
   · refine ⟨2, 4, 4, ?_⟩
-    norm_num [miller_statistic, Nat.gcd]
+    norm_num [miller_statistic]
   · refine ⟨1, 1, 6, ?_⟩
-    norm_num [miller_statistic, Nat.gcd]
+    norm_num [miller_statistic]
   · refine ⟨4, 6, 3, ?_⟩
-    norm_num [miller_statistic, Nat.gcd]
+    norm_num [miller_statistic]
   · refine ⟨1, 3, 6, ?_⟩
-    norm_num [miller_statistic, Nat.gcd]
+    norm_num [miller_statistic]
 
 #print axioms miller_six_values_attained
 
