@@ -63,3 +63,9 @@ The corrected workflow must pass again after the companion code changes. The ear
 - No Lean proof of this boundary case has been produced.
 - No human peer review, author endorsement, novelty or priority certification is claimed.
 - The central cases `d>=11` remain unresolved by this work.
+
+## CI integrity correction (29 November 2026)
+
+The earlier successful run 46194603338 correctly completed the three-engine transfer calculation and printed the Newton coefficients, including `beta_4=2896` and `beta_5=beta_6=beta_7=0`, with exact hold-outs at `n=17,18`. However, its second verification step raised a Python `TypeError` while trying to pass SymPy symbols into a `fractions.Fraction` helper. The workflow used `tee` without `pipefail`, so that failed audit step did not fail the job. That run is therefore not a valid end-to-end green result.
+
+The audit script has now been rewritten to compare the exact rational identity at all 25 unisolvent nodes, avoiding symbolic coercion. Both computational steps now use `set -euo pipefail`. A fresh run at the current branch head is required before this result can be labelled CI-verified. Until that run passes, the numerical d=10,s=5 result remains a reproduced partial certificate, not a completed release gate.
