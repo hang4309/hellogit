@@ -61,7 +61,7 @@ Our independent `n=101,108` reproduction remains on branch `oeis-a343368-c1-2026
 
 Search-negative evidence is not proof of worldwide novelty. Public results are prioritized; traditional literature is checked before admission. Only admitted candidates proceed to proof, exact verification, formalization where appropriate, and public GitHub release.
 
-## 4. CRIM Conjecture 4 — ordinary staircase Grundy values
+## 5. CRIM Conjecture 4 — ordinary staircase Grundy values
 
 Source: Bašić–Gottlieb–Krnc, [arXiv:2606.16828v1](https://arxiv.org/abs/2606.16828v1), Conjecture 4.
 
@@ -69,12 +69,14 @@ Source: Bašić–Gottlieb–Krnc, [arXiv:2606.16828v1](https://arxiv.org/abs/26
 - The paper already proves P/N status of staircases; exact positive Grundy values remain conjectural.
 - GitHub-first search found Raghav's finite `crim_sgall.c` computation and a public note explicitly saying the Grundy-value conjectures remain unsettled. No exact public proof or Lean theorem found.
 - Omega Institute issue #34411 is the adjacent padded-staircase Conjecture 5, not this target.
-- A proposed reduction is to classify one-row-deletion followers and their conjugate column-deletion followers; observed follower Grundy sets are `{0,3}` for n=3,5 and `{0,1,3}` for odd n>=7. This auxiliary pattern is unproved.
-- Full prior-art audit: [CRIM4_STAIRCASE_SG_PRIOR_ART.md](audit/priority/CRIM4_STAIRCASE_SG_PRIOR_ART.md). Current research branch: [crim4-staircase-sg-20261129](https://github.com/hang4309/open-math-research/tree/crim4-staircase-sg-20261129), with the [one-hole follower proof plan](https://github.com/hang4309/open-math-research/blob/crim4-staircase-sg-20261129/research/CRIM4_STAIRCASE_SG_PROOF_PLAN.md).
+- Exact structural reduction: deleting row `i` gives `L_(n,i)=S_(n-i) ⋄ [2] ⋄ S_(i-2)` for `2<=i<=n`, with `S_(n-1)` at `i=1`. The remaining auxiliary claim is a staircase–domino–staircase meld formula depending on whether the left staircase is longer than the right.
+- Strict finite CI: [run 46200943900](https://github.com/hang4309/open-math-research/actions/runs/46200943900). A from-scratch C bit-mask DP checked every canonical boundary word through length 26 and all staircase/one-hole positions through `n=13`; an independent memoized string recursion cross-checked through `n=8`.
+- The finite mex certificates show every tested SG-1 follower has an option of value 0 and no option of value 1; every tested SG-3 follower has options of values 0,1,2 and no option of value 3. This supports the proposed induction target but does not prove it for all sizes.
+- Full prior-art audit: [CRIM4_STAIRCASE_SG_PRIOR_ART.md](audit/priority/CRIM4_STAIRCASE_SG_PRIOR_ART.md). Research branch: [crim4-staircase-sg-20261129](https://github.com/hang4309/open-math-research/tree/crim4-staircase-sg-20261129), with the [one-hole follower proof plan](https://github.com/hang4309/open-math-research/blob/crim4-staircase-sg-20261129/research/CRIM4_STAIRCASE_SG_PROOF_PLAN.md) and draft [PR #5](https://github.com/hang4309/open-math-research/pull/5).
 
-**Status:** admitted for a fresh proof attempt; no proof claimed yet.
+**Status:** admitted for a fresh proof attempt; finite checks pass, but no infinite proof claimed yet.
 
-## 5. OEIS A397434 — killed as duplicate
+## 6. OEIS A397434 — killed as duplicate
 
 GitHub-first search found a complete paper proof and multiple public Lean proofs in HorneSci/oeis-proofs, lefttosolve2/open-math-agents, and the-omega-institute/trureturing. See [the prior-art audit](audit/priority/OEIS_A397434_PRIOR_ART.md). No duplicate proof work will be done.
 
