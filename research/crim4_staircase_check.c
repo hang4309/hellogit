@@ -88,6 +88,25 @@ static void build_table(int max_length) {
     }
 }
 
+
+static uint64_t one_domino_word(int a, int b, int *len) {
+    uint64_t word = 0;
+    int pos = 0;
+    for (int i = 0; i < a; ++i) {
+        word |= UINT64_C(1) << pos++;
+        ++pos;
+    }
+    word |= UINT64_C(1) << pos++;
+    word |= UINT64_C(1) << pos++;
+    ++pos;
+    for (int i = 0; i < b; ++i) {
+        word |= UINT64_C(1) << pos++;
+        ++pos;
+    }
+    *len = pos;
+    return word;
+}
+
 static uint64_t staircase_word(int n) {
     uint64_t word = 0;
     for (int j = 0; j < n; ++j) word |= UINT64_C(1) << (2 * j);
@@ -167,6 +186,42 @@ static int check(int max_n) {
                  !has(options, 2) || has(options, 3))) ok = 0;
         }
         printf("\n");
+    }
+    /*
+     * Check the stronger empirical formula for every one-domino composition
+     * P(a,b)=(1^a,2,1^b) whose boundary word fits in the computed table.
+     */
+    const max_sum = max_n - 2;
+    for (int sum = 0; sum <= max_sum; ++sum) {
+        printf("P(a,b), a+b=%d:", sum);
+        for (int a = 0; a <= sum; ++a) {
+            const int b = sum - a;
+            int len = 0;
+            const uint64_t word = one_domino_word(a, b, &len);
+            const int observed = value_of(word, len);
+            printf(" (%d,%d)=%d", a, b, observed);
+
+            int expected = -1;
+            if (sum <= 2) {
+                expected = 2;
+            } else if (sum == 4) {
+                expected = (a > b) ? 2 : ((a == b) ? 4 : 5);
+            } else if (sum == 6 && a == b) {
+                expected = 5;
+            } else if (sum >= 7) {
+                if (a == b) {
+                    expected = 4;
+                } else {
+                    const int sign = (sum % 2 == 0) ? 1 : -1;
+                    expected = ((a - b) * sign > 0) ? 1 : 3;
+                }
+            }
+            if (expected >= 0 && observed != expected) {
+                printf("{expected:%d}", expected);
+                ok = 0;
+            }
+        }
+        printf("\\n");
     }
     return ok;
 }
