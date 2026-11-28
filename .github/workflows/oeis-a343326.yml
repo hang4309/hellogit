@@ -17,6 +17,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Fetch and compare the two candidate OEIS entries
+        run: |
+          mkdir -p artifacts
+          python research/fetch_oeis_sources.py 2>&1 | tee artifacts/oeis_source_audit.log
       - name: Exact exhaustive Python certificate
         run: |
           mkdir -p artifacts
@@ -34,4 +38,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: oeis-cube-floor-counterexamples
-          path: artifacts/*.log
+          path: artifacts/**/*.log
