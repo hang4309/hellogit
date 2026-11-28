@@ -1,32 +1,26 @@
-# Current Lean formalization scope
+# Formalization scope
 
-The Lean project is pinned to Lean 4.36.0 and Mathlib v4.36.0, with exact dependency revisions recorded in `lake-manifest.json`. `Main` is configured as the default Lake target.
+The complete proof is at tested commit `45d4267cf037dbed18a3b62f72c5bdcc9b6f708f`;
+[run 46170355328](https://github.com/hang4309/hellogit/actions/runs/46170355328)
+succeeded. [FORMALIZATION.md](FORMALIZATION.md) is the full reproduction and
+trust-boundary report.
 
-## Successfully compiled declarations
+| Obligation | Checked declaration(s) |
+| --- | --- |
+| Rational denominator clearing | `rational_equation_to_integer` |
+| Gcd factorization, coprimality, positive T, exact squared-gcd ratio | `original_integer_to_normalized` |
+| Primitive divisor bound | `normalized_divisibility` |
+| k=3 parity and classification | `k3_normalized_T_odd`, `k3_normalized_classification` |
+| k=4 residue and classification | `k4_normalized_residue`, `k4_normalized_classification` |
+| k=6 finite ring certificate and classification | `k6_residue_table`, `k6_normalized_residue`, `k6_normalized_classification` |
+| Strict Vieta descent and coefficient classification | `vieta_strict_descent`, `vieta_coefficient_classification` |
+| Global conclusion with original hypotheses | `miller_conjecture_4_2` |
+| All source per-k clauses with original hypotheses | `miller_original_cases`, `miller_conjecture_4_2_complete` |
+| Six witnesses and exact value set | `miller_six_values_attained`, `miller_exact_range` |
+| Independent imported raw statement | Three examples in Audit.lean |
+| Final axiom dependencies | Four printed final declarations plus workflow allowlist gate |
 
-1. `normalized_divisibility`: from coprimality and the normalized primitive identities, derives (T \mid 2(k+2)).
-2. `divisor_ten_odd`: positive odd divisors of 10 are 1 or 5.
-3. `divisor_twelve_mod_eight_two`: the relevant residue class leaves only 2 among divisors of 12.
-4. `divisor_twelve_mod_eight_three_or_seven`: the other relevant residue classes leave only 3 among divisors of 12.
-5. `divisor_sixteen_mod_sixteen`: the relevant residue classes leave only 4 and 8 among divisors of 16.
-6. `coprime_not_both_even`: coprime natural numbers cannot both be even.
-7. `k3_normalized_T_odd`: the k=3 normalized equation forces T odd.
-8. `k3_normalized_classification`: under the normalized identities and k=3, T is 1 or 5.
-
-## CI evidence
-
-- Core lemma build: https://github.com/hang4309/hellogit/actions/runs/46166279886 (success, run 14).
-- k=3 extension build: https://github.com/hang4309/hellogit/actions/runs/46167179724 (success, run 17).
-- Both used Lean 4.36.0, Mathlib v4.36.0, and explicit `lake build Main`.
-- The core lemma's `#print axioms` output contains only `propext`, `Classical.choice`, and `Quot.sound`, with no `sorryAx` or custom axiom.
-- Axiom print commands for the new k=3 declarations have been added; their output awaits the next build.
-
-## Not yet implemented
-
-- The exact original rational equation and its equivalence to the integer equation.
-- The normalization from a,b,gcd(a,b) to x,y,g and identification of the exact source statistic.
-- The Vieta descent proof of k ∈ {3,4,6}.
-- Derivation of k=4 and k=6 parity/modular-residue hypotheses from x,y.
-- The composed final theorem with all six attainment witnesses.
-
-The current Lean result verifies the core divisibility lemma and the normalized k=3 case only. It is not a formal proof of the full conjecture.
+Every mathematical bridge needed for this particular source conjecture is now
+implemented and compiled. Remaining research questions are originality,
+attribution review, and external human assessment; they are not additional
+assumptions in the Lean theorem.

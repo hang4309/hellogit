@@ -1,0 +1,66 @@
+[
+  {
+    "case": "revision1_actual_failed_build_log",
+    "expected_accept": false,
+    "observed_accept": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 11, in <module>\nAssertionError: ('miller_conjecture_4_2', {'sorryAx'})\n"
+  },
+  {
+    "case": "revision2_standard_axioms_and_prefix_names",
+    "expected_accept": true,
+    "observed_accept": true,
+    "exit_code": 0,
+    "stdout": "miller_conjecture_4_2: standard axioms only; exact imported statement compiled\nmiller_exact_range: standard axioms only; exact imported statement compiled\nmiller_original_cases: standard axioms only; exact imported statement compiled\nmiller_conjecture_4_2_complete: standard axioms only; exact imported statement compiled\n",
+    "stderr": ""
+  },
+  {
+    "case": "revision2_sorryAx",
+    "expected_accept": false,
+    "observed_accept": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 11, in <module>\nAssertionError: ('miller_conjecture_4_2', {'sorryAx'})\n"
+  },
+  {
+    "case": "revision2_custom_axiom",
+    "expected_accept": false,
+    "observed_accept": false,
+    "exit_code": 1,
+    "stdout": "miller_conjecture_4_2: standard axioms only; exact imported statement compiled\n",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 11, in <module>\nAssertionError: ('miller_exact_range', {'Untrusted.oracle'})\n"
+  },
+  {
+    "case": "revision2_missing_base_but_complete_present",
+    "expected_accept": false,
+    "observed_accept": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\nAssertionError: ('miller_conjecture_4_2', 'missing or ambiguous axiom output')\n"
+  },
+  {
+    "case": "revision2_missing_one_other_theorem",
+    "expected_accept": false,
+    "observed_accept": false,
+    "exit_code": 1,
+    "stdout": "miller_conjecture_4_2: standard axioms only; exact imported statement compiled\nmiller_exact_range: standard axioms only; exact imported statement compiled\n",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\nAssertionError: ('miller_original_cases', 'missing or ambiguous axiom output')\n"
+  },
+  {
+    "case": "revision2_duplicate_axiom_line",
+    "expected_accept": false,
+    "observed_accept": false,
+    "exit_code": 1,
+    "stdout": "miller_conjecture_4_2: standard axioms only; exact imported statement compiled\n",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\nAssertionError: ('miller_exact_range', 'missing or ambiguous axiom output')\n"
+  },
+  {
+    "case": "revision2_malformed_axiom_line",
+    "expected_accept": false,
+    "observed_accept": false,
+    "exit_code": 1,
+    "stdout": "miller_conjecture_4_2: standard axioms only; exact imported statement compiled\nmiller_exact_range: standard axioms only; exact imported statement compiled\nmiller_original_cases: standard axioms only; exact imported statement compiled\n",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\nAssertionError: 'miller_conjecture_4_2_complete' depends on axioms: malformed\n"
+  }
+]

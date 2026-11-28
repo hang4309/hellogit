@@ -1,11 +1,40 @@
-# Bounded novelty audit
+# Bounded novelty audit — refreshed 29 November 2026 (UTC+8)
 
-Checked 2026-11-28.
+## Supported status
 
-The inspected arXiv v2 and author-hosted draft still label the six-value normalized-gcd statement as Conjecture 4.2. Targeted searches by paper identifier, author names, conjecture number, and the exact gcd expression did not locate a separate proof.
+The retrieved arXiv v2 and author-hosted draft still label the exact squared-gcd
+six-value statement as Conjecture 4.2. The successfully retrieved arXiv history
+lists v1 (18 May 2026) and v2 (27 May 2026). The author's current publication
+list identifies the original paper as **to appear in the Fibonacci Quarterly**.
 
-Known material: Remark 4.1 already establishes (kin{3,4,6}) by Vieta descent. Theorem 1.2 gives a related gcd classification for the +1 equation. These are credited and are not claimed as new.
+A fresh independent agent issued 18 targeted searches by identifier, title,
+authors, conjecture number, exact expressions, venue, and possible later version.
+No independently authored exact later proof or refutation was located in those
+results. This project's own repository was excluded as independent prior art.
 
-The proposed contribution is the exact +2 normalized-gcd classification, proved using a primitive divisibility lemma and congruences.
+Full queries, primary URLs, retrieval limits, and dates:
+[PRIORITY_REFRESH.md](../../audit/priority/PRIORITY_REFRESH.md).
 
-This is not an exhaustive MathSciNet, zbMATH, journal, seminar, email, unpublished-work, or author-status audit. A more general theorem or unindexed proof may exist. No global priority claim is made. Human mathematical review and attribution checks are required before treating this as a new resolution.
+## Attribution and proposed contribution
+
+Remark 4.1 of the original paper already proves k is in {3,4,6} using Vieta
+descent. Theorem 1.2 treats the related +1 equation. These are known results
+and are credited. Re-formalizing them does not make them new contributions.
+
+The proposed contribution is a proof of the precise +2 normalized-gcd
+classification, using primitive normalization, the divisibility bound
+T divides 2(k+2), and congruences. A complete Lean proof now verifies the encoded
+source statement, including all three per-k clauses and attainment. This
+verification does not certify that the argument or result is original.
+
+## Limits
+
+The search is not an exhaustive MathSciNet, zbMATH, journal, seminar, email,
+equivalent-formulation, or unpublished-work audit. Unversioned arXiv retrieval
+failed through the search tool; the version history claim is confined to the
+successfully retrieved primary page. An unindexed or more general prior proof
+may exist. No author was contacted. No worldwide priority claim is made.
+
+The original authors' mentoring and AI context is preserved in the detailed
+report. Human review of source alignment, attribution, and priority remains
+appropriate before describing this as a new research resolution.

@@ -1,0 +1,174 @@
+{
+  "artifact_sha256": "ca10d889038dcf706f96684791765b38e1e7ce755cf7f55d827df2ea2d8420ed",
+  "method": "Exhaustive ordered positive pairs; integer remainder; exact Fraction checks",
+  "pair_bound_inclusive": 2500,
+  "ordered_pairs_examined": 6250000,
+  "integral_equation_solutions": 37,
+  "solutions_by_statistic": {
+    "1": 7,
+    "2": 7,
+    "3": 6,
+    "4": 5,
+    "5": 8,
+    "8": 4
+  },
+  "solutions_by_k_and_statistic": {
+    "3": {
+      "1": 7,
+      "5": 8
+    },
+    "4": {
+      "2": 7,
+      "3": 6
+    },
+    "6": {
+      "4": 5,
+      "8": 4
+    }
+  },
+  "first_independently_found_witnesses": {
+    "1": [
+      4,
+      4,
+      3
+    ],
+    "2": [
+      2,
+      2,
+      4
+    ],
+    "3": [
+      2,
+      4,
+      4
+    ],
+    "4": [
+      1,
+      1,
+      6
+    ],
+    "5": [
+      4,
+      6,
+      3
+    ],
+    "8": [
+      1,
+      3,
+      6
+    ]
+  },
+  "strict_descent_checks": 34,
+  "direct_fraction_crosscheck_pairs": 22500,
+  "claimed_witness_results": [
+    {
+      "t": 1,
+      "a": 4,
+      "b": 4,
+      "k": 3,
+      "equation": "3",
+      "gcd": 4,
+      "statistic": "1"
+    },
+    {
+      "t": 2,
+      "a": 2,
+      "b": 2,
+      "k": 4,
+      "equation": "4",
+      "gcd": 2,
+      "statistic": "2"
+    },
+    {
+      "t": 3,
+      "a": 2,
+      "b": 4,
+      "k": 4,
+      "equation": "4",
+      "gcd": 2,
+      "statistic": "3"
+    },
+    {
+      "t": 4,
+      "a": 1,
+      "b": 1,
+      "k": 6,
+      "equation": "6",
+      "gcd": 1,
+      "statistic": "4"
+    },
+    {
+      "t": 5,
+      "a": 4,
+      "b": 6,
+      "k": 3,
+      "equation": "3",
+      "gcd": 2,
+      "statistic": "5"
+    },
+    {
+      "t": 8,
+      "a": 1,
+      "b": 3,
+      "k": 6,
+      "equation": "6",
+      "gcd": 1,
+      "statistic": "8"
+    }
+  ],
+  "residue_results": {
+    "3": {
+      "modulus": 2,
+      "residues": [
+        1
+      ],
+      "divisor_survivors": [
+        1,
+        5
+      ]
+    },
+    "4": {
+      "modulus": 8,
+      "residues": [
+        2,
+        3,
+        7
+      ],
+      "divisor_survivors": [
+        2,
+        3
+      ]
+    },
+    "6": {
+      "modulus": 16,
+      "residues": [
+        4,
+        7,
+        8,
+        15
+      ],
+      "divisor_survivors": [
+        4,
+        8
+      ]
+    }
+  },
+  "negative_controls": {
+    "integer_division_mutant": {
+      "a": 1,
+      "b": 2,
+      "floor_k": 5,
+      "rational_lhs": "11/2",
+      "statistic": "6"
+    },
+    "unsquared_gcd_mutant": {
+      "a": 4,
+      "b": 6,
+      "k": 3,
+      "correct_statistic": "5",
+      "unsquared_statistic": "10"
+    }
+  },
+  "counterexamples_in_tested_domain": 0,
+  "scope": "Finite evidence only; does not certify Lean compilation or the infinite theorem."
+}

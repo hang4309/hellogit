@@ -1,29 +1,36 @@
-# Verification status — 2026-11-29 (UTC+8)
+# Verification status — 29 November 2026 (UTC+8)
 
-## Current branch
-`lean-complete-proof-20261129` contains a complete formal proof candidate for
-Conjecture 4.2 of arXiv:2605.19083v2, plus six exact attainment witnesses.
-**The complete candidate is awaiting an actual successful CI build.**
+## Confirmed result
 
-The independently confirmed baseline is commit
-`13bfe190d662a2e8b928b1dd782b49bec110f6ba`, whose core divisor lemma,
-k=3 classification, k=4 classification, and all ten axiom audits passed:
-https://github.com/hang4309/hellogit/actions/runs/46168967062
+**The complete source statement of Conjecture 4.2 has a Lean-compiled proof,
+including its three per-k clauses and all six attainment witnesses.**
+The claim concerns formal correctness of the statement encoded in this repository.
+Originality and publication priority remain unconfirmed.
 
-This branch adds:
-- A finite modulo-16 certificate checked with ordinary Lean `decide`.
-- The k=6 normalized classification.
-- Rational denominator clearing and exact gcd normalization.
-- Strong-induction Vieta descent proving k is 3, 4, or 6.
-- The final theorem with arbitrary integer k and positive natural a,b.
-- All six attainment witnesses and an exact-range equivalence.
-- A separate `Audit.lean` importing module that restates the original
-  rational expression with the squared gcd denominator.
+- Tested commit: `45d4267cf037dbed18a3b62f72c5bdcc9b6f708f`
+- Successful run: https://github.com/hang4309/hellogit/actions/runs/46170355328
+- Job: `141057133228`
+- Actual commands: `lake build Main` and `lake env lean Audit.lean`
+- Lean: `4.36.0`; Mathlib: `v4.36.0`
+- Main.lean SHA-256: `97c41d8e7796901625fdc3861a4ef481d466f51ad61a018db3839b51938bc6f7`
 
-No complete-formalization claim is made until the exact branch commit passes
-`lake build Main`, `lake env lean Audit.lean`, and the final axiom audit.
-Source correctness, machine checking, originality, and human peer review
-are separate questions. A successful Lean run cannot establish novelty.
+The independent importing file restates the original rational expression,
+positive natural variables, arbitrary integer k, squared gcd denominator, and
+per-k conclusions. Four final theorem axiom outputs contain only
+`propext`, `Classical.choice`, and `Quot.sound`.
+No `sorryAx` or added axiom is in those dependencies.
 
-This independent branch was created because the earlier validation branch
-continued receiving parallel commits; no earlier branch was reset or merged.
+## Evidence and boundaries
+
+- [Full formalization report](FORMALIZATION.md)
+- [Exact scope and theorem map](LEAN_FORMALIZATION_SCOPE.md)
+- [Independent audit](audit/full_statement/REVIEW.md)
+- [Successful CI excerpt](audit/lean/CI_RUN_47_EXCERPT.log)
+- [Fresh bounded priority audit](audit/priority/PRIORITY_REFRESH.md)
+- [Chinese verification summary](VERIFICATION_SUMMARY_ZH.md)
+
+The first two complete-proof attempts failed and are retained in the audit.
+They are not verification evidence. The proof source was frozen after the
+successful run; later documentation commits do not alter its checked bytes.
+No merge, journal acceptance of this proof, human peer review, author endorsement,
+or worldwide priority certification is implied.

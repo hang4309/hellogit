@@ -1,48 +1,35 @@
-# Research checkpoint — 2026-11-29
+# Research checkpoint — 29 November 2026 (UTC+8)
 
-## Verified baseline
+## Completed milestone
 
-The last confirmed successful Lean build is GitHub Actions run 14:
-- Run: https://github.com/hang4309/hellogit/actions/runs/46166279886
-- Tested commit: `0b787cac289d3bb8171bd41a6110c1fd8e0dcdc2`
-- Lean 4.36.0 / Mathlib v4.36.0
-- `lake build Main`: success, 18,252 Lake jobs.
-- `#print axioms` executed for all five declarations.
-- No `sorryAx`, `admit`, or custom axiom appeared.
+The full formalization passed at commit
+`45d4267cf037dbed18a3b62f72c5bdcc9b6f708f`:
+https://github.com/hang4309/hellogit/actions/runs/46170355328
 
-The compiled declarations prove the primitive normalized divisibility lemma and four finite divisor filters. They do not constitute a formalization of the full original conjecture.
+The proof now covers every mathematical obligation previously listed:
+original rational equation; gcd normalization; exact statistic identification;
+Vieta descent; all three coefficient branches; source per-k clauses;
+final composition; and all six attainment witnesses.
+The separate importing statement check and final axiom allowlist gate passed.
 
-## Current unverified extension
+Main.lean SHA-256:
+`97c41d8e7796901625fdc3861a4ef481d466f51ad61a018db3839b51938bc6f7`.
 
-The research branch now adds:
-- `coprime_not_both_even`;
-- `k3_normalized_T_odd`;
-- `k3_normalized_classification`.
+The independent branch `lean-complete-proof-20261129` was created to avoid
+overwriting simultaneous edits on the earlier validation branch.
+No existing branch was reset and no PR was merged.
 
-These additions are committed but were not part of successful run 14. The next CI run must compile them before they are treated as verified.
+## Evidence retained
 
-## Current CI
+- Historical partial successes and failed complete attempts.
+- The exact successful source, dependency lock, workflow, and importing audit.
+- Independent statement review, fresh statement check, exact finite computation,
+  axiom-gate probes, and independent inspection of real CI logs.
+- Updated bounded priority report and Chinese verification summary.
 
-Run 15 is the push-triggered build for commit `05b2457785f8b810f047f62aee1b273f19716b38`, which includes the new k=3 lemmas and the research-branch CI trigger:
-https://github.com/hang4309/hellogit/actions/runs/46166934297
+## Remaining research limits
 
-Its status must be checked before claiming the k=3 formalization compiled.
-
-## Remaining proof obligations
-
-1. Compile and audit the k=3 parity derivation and classification.
-2. Formalize k=4 residue derivation from coprimality and the normalized equation; prove both parity branches.
-3. Formalize k=6 residue derivation; rule out opposite parity using the divisor-of-16 constraint.
-4. Prove the rational equation is equivalent to the cleared-denominator integer equation for positive a,b.
-5. Normalize by g=gcd(a,b), derive x,y coprime and the two normalized identities, and identify T with the exact source statistic.
-6. Formalize Vieta descent proving k∈{3,4,6}.
-7. Compose the exact final classification theorem and six attainment witnesses.
-8. Re-run a clean build, inspect final `#print axioms`, and obtain human mathematical review.
-9. Continue bounded novelty and priority checks.
-
-## Kill criteria
-
-- Any counterexample to the exact source statement kills the claimed proof.
-- Any mismatch between the Lean statement and source quantifiers/definitions downgrades the result.
-- Any `sorryAx`, custom axiom, or unverified external trust boundary blocks certification.
-- A passing partial build must never be described as a full conjecture proof.
+Originality and global priority remain unconfirmed. AI reviews are not human
+peer review. The source authors' original paper is listed as forthcoming in
+the Fibonacci Quarterly; this is not journal acceptance of our proof.
+No author correspondence or further publication is authorized by this checkpoint.
