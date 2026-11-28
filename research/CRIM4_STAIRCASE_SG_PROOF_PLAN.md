@@ -16,20 +16,35 @@ The source already proves the P/N status of staircases. The even case is therefo
 
 A row deletion from `S_n` at top-to-bottom index `i` gives
 
-`L_(n,i) = [n,n-1,...,n-i+2,n-i,n-i-1,...,1]`
+`L_(n,i) = [n,n-1,...,n-i+2,n-i,...,1]`
 
-with the part `n-i+1` omitted. Since `S_n` is self-conjugate, column deletion at index `i` gives the conjugate follower and therefore the same Grundy value.
+with the part `n-i+1` omitted. In the boundary word `(EN)^n`, row order is bottom-to-top, so top row `i` means deleting the `(n-i+1)`-st `N` from the left. For `i=1`, the result is `S_(n-1)`. For `2<=i<=n`, the canonical boundary word is
+
+`(EN)^(n-i) E^2 N (EN)^(i-2)`.
+
+Equivalently, with `S_0` the empty partition and `⋄` the source's meld operation,
+
+`L_(n,i) = S_(n-i) ⋄ [2] ⋄ S_(i-2)`.
+
+This factorization is a useful reduction: the remaining family is a staircase–domino–staircase meld, with the two staircase lengths summing to `n-2`. Since `S_n` is self-conjugate, column deletion at index `i` gives the conjugate follower and therefore the same Grundy value.
 
 The staircase's Grundy value is the mex of the Grundy values of these one-row/one-column deletion followers. Thus it is enough to prove the following auxiliary family classification.
 
-### Proposed auxiliary lemma H
+### Proposed auxiliary lemma H: staircase–domino–staircase meld
 
 For odd n:
-- If n=3 or 5, then `G(L_(n,1))=0` and `G(L_(n,i))=3` for every `2<=i<=n`.
+- `G(L_(n,1))=0` (this is the even staircase `S_(n-1)`).
+- If n=3 or 5, then `G(L_(n,i))=3` for every `2<=i<=n`.
 - If n>=7, then:
-  - `G(L_(n,1))=0`;
   - `G(L_(n,i))=3` for `2<=i<=(n+1)/2`;
   - `G(L_(n,i))=1` for `(n+3)/2<=i<=n`.
+
+In meld coordinates, write `a=n-i` and `b=i-2`, so `a+b=n-2`. The same claim is:
+
+- For `a+b=1` or `3`, `G(S_a ⋄ [2] ⋄ S_b)=3`.
+- For odd `a+b>=5`, `G(S_a ⋄ [2] ⋄ S_b)=3` if `a>b`, and `=1` if `a<b`.
+
+The comparison `a>b` is the key asymmetry: the horizontal domino sits between two staircases of unequal lengths. This is a sharper and more structured target than treating every missing-row shape separately.
 
 If H is proved, then:
 - n=3,5: follower values are exactly `{0,3}`, so mex is 1.
@@ -68,9 +83,10 @@ The P/N DFA in the public CRIM literature recognizes Grundy-zero positions, but 
 
 ## 5. Next proof obligations
 
-1. Derive the exact option families of `L_(n,i)` under row and column deletion, including boundary cases where a zero row disappears.
-2. Find a finite set of structural types for the resulting two-defect boundary words, or a direct pairing/involution that controls their Grundy values.
-3. Prove the exact mex conditions for H by strong induction on the number of cells.
-4. Formalize the resulting family theorem and then derive the staircase conjecture as a short mex corollary.
+1. Derive the exact row/column option families of `P(a,b)=S_a ⋄ [2] ⋄ S_b`, including the edge cases `a=0` or `b=0`.
+2. Find a response strategy or induction invariant proving `G(P(a,b))=1` for `a<b` and `=3` for `a>b` once `a+b>=5`; handle `a+b=1,3` separately.
+3. For SG-1, prove that every option of `P(a,b)` has an option of SG-1, while `P(a,b)` itself has a P-option. For SG-3, prove that every option has an option of SG-3, while `P(a,b)` has options of SG 0, 1 and 2.
+4. Check whether the source's parallel/perpendicular responses or Conway-pair methods give the needed responses; finite pattern matching is not a substitute for a response proof.
+5. Formalize the resulting family theorem and derive the staircase conjecture as a short mex corollary.
 
 **Kill criteria:** if H fails at a larger exact instance, discard H and retain the original target; if a public proof of Conjecture 4 is found, kill the candidate immediately. Do not promote the finite table or the auxiliary lemma to a theorem without a proof.
