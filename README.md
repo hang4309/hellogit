@@ -19,7 +19,7 @@ The proof classifies T = 2(a+b)/gcd(a,b)^2 under the original positive-integer a
 - [Audit status](papers/miller_4_2/AUDIT.md)
 - [AI disclosure](AI_DISCLOSURE.md)
 - [Formal verification boundary](FORMALIZATION.md)
-- [Public release notes](PUBLIC_RELEASE.md)
+- [24-hour Pro research protocol](RESEARCH_PROTOCOL_24H.md)\n- [Public release notes](PUBLIC_RELEASE.md)
 
 Two AI review/verification stages found no mathematical gap, and the exact-check replay passed. These are not human peer review or proof-assistant kernel verification. No Lean compilation, global priority certification, journal acceptance, or author endorsement is claimed.
 
