@@ -40,10 +40,25 @@ GitHub searches for `Conjecture 5.18`, `d-s-1`, `B_d^(s)`, and exact boundary-co
 
 ### Source-version caveat
 
-The inspected 89-page expanded manuscript identifies itself as arXiv:2606.22614v3 [math.CO], dated 13 November 2026, and contains the exact label “Conjecture 5.18 (Sharp correction degree)” in Section 5. The retrieved official abstract endpoint still served the older abstract text; the v3 PDF copy was inspected through a public mirror, so the statement and version label are verified in the document, while canonical arXiv v3 file retrieval remains a source-access limitation. The author GitHub repository corroborates the underlying Miura-ori counting programme and partial Lean results, but does not itself contain a proof of Conjecture 5.18.
+The canonical 89-page [arXiv:2606.22614v3 PDF](https://arxiv.org/pdf/2606.22614v3) was inspected directly; it identifies itself as [math.CO], dated 13 November 2026, and contains the exact label “Conjecture 5.18 (Sharp correction degree)” in Section 5. The author GitHub repository corroborates the underlying Miura-ori counting programme and partial Lean results, but does not itself contain a proof of Conjecture 5.18.
 
 Accordingly, treat this as an author-attributed expanded-draft conjecture whose exact release provenance should be confirmed before any public priority claim. No author was contacted.
 
 ### First central case attacked
 
-For `(d,s)=(10,5)`, the conjectured cap is degree at most 4. The exact transfer certificate gives `beta_5=beta_6=beta_7=0` and `beta_4=2896`, conditional on the source polynomiality theorem and exact transfer implementations. A paper/code discrepancy in the linear coefficient of `p_10` was found; it is exactly affine and does not affect the target high-degree coefficients. See [the d=10,s=5 result note](GUPTA_D10_S5_RESULT.md).
+For `(d,s)=(10,5)`, the conjectured cap is degree at most 4. The exact transfer certificate gives `beta_5=beta_6=beta_7=0` and `beta_4=2896`, conditional on the source polynomiality theorem and exact transfer implementations. The strict CI gate passed, and the result was merged in [PR #4](https://github.com/hang4309/open-math-research/pull/4). A paper/code discrepancy in the linear coefficient of `p_10` was found; it is exactly affine and does not affect the target high-degree coefficients. See [the d=10,s=5 result note](GUPTA_D10_S5_RESULT.md).
+
+
+## CRIM-4: exact Sprague–Grundy values of ordinary staircases
+
+**Disposition: admitted after a positive prior-art audit; proof not yet obtained.**
+
+The target is Bašić–Gottlieb–Krnc, arXiv:2606.16828v1, Conjecture 4: for the staircase `S_n=[n,n-1,...,1]`, `G(S_n)=0` for even n, `G(S_n)=1` for n in `{1,3,5}`, and `G(S_n)=2` for odd n>=7.
+
+The source already proves the P/N staircase status, so only the exact positive Grundy values are new. GitHub-first search found Raghav's `crim_sgall.c`, which checks the formula over a finite range, and the public CRIM research note explicitly says the Grundy-value conjectures remain unsettled. The 17-state automaton proves P/N status, not the exact positive nimbers. The Omega Institute issue #34411 is about padded staircases (Conjecture 5), not this ordinary staircase target. No exact public proof or Lean theorem was found in the bounded paper/GitHub search.
+
+A useful unproved reduction is to classify the one-row-deletion family `L_{n,i}` and its conjugate column-deletion family. Finite checks suggest the follower values `{0,3}` for n=3,5 and `{0,1,3}` for odd n>=7, which would give the desired mex values 1 and 2. The complete prior-art record and the precise auxiliary conjecture are in [CRIM4_STAIRCASE_SG_PRIOR_ART.md](../audit/priority/CRIM4_STAIRCASE_SG_PRIOR_ART.md). No proof is claimed yet.
+
+## OEIS A397434: killed as already solved
+
+**Disposition: kill.** GitHub-first search found a complete paper proof in [HorneSci/oeis-proofs, Theorem 9](https://github.com/HorneSci/oeis-proofs/blob/edaf348e4496629256974523f0d1b8668bb81633/proofs.md), plus public Lean proofs in [lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents/blob/18d507e40cd6b5c90beb632e55091f5a863092eb/proofs/oeis-a397434.lean) and [the-omega-institute/trureturing](https://github.com/the-omega-institute/trureturing/blob/3ff178790cfaddafb2ac686af0a50b968c8cbd0e/D5/S3/ArithSums/A397434ThresholdAnf.lean). See [the prior-art audit](../audit/priority/OEIS_A397434_PRIOR_ART.md). Do not duplicate.
