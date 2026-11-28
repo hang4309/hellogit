@@ -129,10 +129,12 @@ static int check(int max_n) {
         for (int top = 1; top <= n; ++top) {
             const int n_index_from_bottom = n - top + 1;
             const int deleted_n_position = 2 * n_index_from_bottom - 1;
-            const uint64_t one_hole =
+            uint64_t one_hole =
                 delete_at(stair, 2 * n, deleted_n_position);
-            const int observed = value_of(one_hole, 2 * n - 1);
-            uint32_t options = follower_values(one_hole, 2 * n - 1);
+            int one_hole_len = 2 * n - 1;
+            canonicalize(&one_hole, &one_hole_len);
+            const int observed = value_of(one_hole, one_hole_len);
+            uint32_t options = follower_values(one_hole, one_hole_len);
             int wanted;
 
             if (top == 1) {
