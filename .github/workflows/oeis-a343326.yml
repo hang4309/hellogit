@@ -59,7 +59,7 @@ jobs:
               lines = [line for line in log.splitlines()
                        if f"'{theorem}' depends on axioms:" in line]
               assert len(lines) == 1, (theorem, "missing or ambiguous axiom output")
-              match = re.search(r"depends on axioms:\\s*\\[([^\\]]*)\\]", lines[0])
+              match = re.search(r"depends on axioms:\s*\[([^\]]*)\]", lines[0])
               assert match, lines[0]
               axioms = {item.strip() for item in match.group(1).split(",") if item.strip()}
               assert axioms <= allowed, (theorem, axioms - allowed)
