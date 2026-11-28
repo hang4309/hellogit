@@ -32,7 +32,7 @@ Source: Chakshu Gupta, [arXiv:2606.22614v3](https://arxiv.org/pdf/2606.22614v3),
 - The printed Appendix-B `p_10) formula and the author's interpolation code differ by `137300147/35*(m+n)`; this exact affine discrepancy does not affect Newton coefficients `beta_l` for `l>=2` and is explicitly checked.
 - A strict CI gate now makes failure of the sharp target fatal. It passed in [run 46197059543](https://github.com/hang4309/open-math-research/actions/runs/46197059543) at proof-code commit `b64a0007869b2f3233b38b503e24c9d433d4bc77`. The run verified all three transfer engines, the zero high Newton coefficients, both hold-outs, the 25-node interpolation identity and the affine p10 discrepancy. A workflow path-filter cleanup is being checked separately.
 
-**Status:** one fixed-case computational proof candidate, not a proof of uniform Conjecture 5.18. The fixed-case certificate has passed the strict CI gate; it remains one subcase, not a proof of the uniform conjecture.
+**Status:** the fixed-case computational certificate was published to `main` in [PR #4](https://github.com/hang4309/open-math-research/pull/4), merge commit `a5c09cbcb26b53b1ca65fd27c7058dd11a024e9e`. Strict CI passed in [run 46197059543](https://github.com/hang4309/open-math-research/actions/runs/46197059543). This is one fixed subcase, not a proof of uniform Conjecture 5.18.
 
 Files:
 - [Exact result note](research/GUPTA_D10_S5_RESULT.md)
