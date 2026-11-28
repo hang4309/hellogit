@@ -25,6 +25,11 @@ jobs:
       - name: Generate pinned Lake dependency manifest
         run: lake update
 
+      - name: Record dependency manifest
+        run: |
+          cat lake-manifest.json
+          sha256sum lake-manifest.json
+
       - uses: leanprover/lean-action@v1
         with:
           build: true
