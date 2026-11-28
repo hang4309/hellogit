@@ -2,7 +2,7 @@
 
 AI-assisted exploration of tractable open problems in number theory, combinatorics, and related areas.
 
-**Research snapshot:** 2026-11-28  
+**Research snapshot:** 2026-11-29 (UTC+8)  
 **Complete Lean verification:** 2026-11-29 (UTC+8)  
 **Status:** public research archive; not a peer-reviewed publication or a claim of priority.
 
@@ -25,7 +25,7 @@ The proof classifies T = 2(a+b)/gcd(a,b)^2 under the original positive-integer a
 - [Chinese verification summary](VERIFICATION_SUMMARY_ZH.md)
 - [24-hour Pro research protocol](RESEARCH_PROTOCOL_24H.md)
 
-The full formalization passed [GitHub Actions run 46170355328](https://github.com/hang4309/hellogit/actions/runs/46170355328) at commit `45d4267cf037dbed18a3b62f72c5bdcc9b6f708f`. Both `lake build Main` and the separate `lake env lean Audit.lean` check succeeded. The final theorem includes the original rational equation, arbitrary integer k, positive a,b, the squared gcd denominator, all three per-k clauses, and six attainment witnesses. All final axiom outputs contain only `propext, Classical.choice, Quot.sound`.
+The full formalization passed [GitHub Actions run 46195962131](https://github.com/hang4309/open-math-research/actions/runs/46195962131) on the renamed public repository. Both `lake build Main` and the separate `lake env lean Audit.lean` check succeeded. The final theorem includes the original rational equation, arbitrary integer k, positive a,b, the squared gcd denominator, all three per-k clauses, and six attainment witnesses. All final axiom outputs contain only `propext, Classical.choice, Quot.sound`.
 
 [Independent AI review](audit/full_statement/REVIEW.md) checked the source statement and actual CI logs. [A fresh bounded priority audit](audit/priority/PRIORITY_REFRESH.md) found no independent exact later resolution in its searches. Originality, human peer review, journal acceptance of this proof, and author endorsement remain unconfirmed. The tested proof source is frozen; this branch's later documentation updates preserve its hash.
 
@@ -37,6 +37,7 @@ The complete research archive also records:
 - OEIS A324017: a counterexample to the literal third annotation and a valuation result.
 - A302188, A302181, A385252: known-result corollaries or source-scope corrections, not claimed as new discoveries.
 - CRIM and Erdős targets: finite computation and exploratory reductions only.
+- Gupta, arXiv:2606.22614v3, Conjecture 5.18: the uniform sharp correction-degree bound remains explicitly open in the source's central range. This project has an exact computational certificate for the first central case `(d,s)=(10,5)`, with three transfer engines, Newton coefficients and hold-outs; see [the result note](research/GUPTA_D10_S5_RESULT.md) and [prior-art audit](audit/priority/GUPTA_5_18_PRIOR_ART.md). This is one fixed case, not a proof of the uniform conjecture.
 - OEIS A343368 Conjecture 1: exact counterexamples at 101 and 108 were independently reproduced, but the same disproof and a Lean kernel proof were already public on 27 November 2026; see the [prior-art audit](audit/priority/OEIS_A343368_PRIOR_ART.md). No novelty claim is made.
 
 The full 32-candidate database, research archive, exact computation outputs, audit records, LaTeX source, two-page PDF, and checksum manifest are distributed in the companion ZIP archive supplied with this release. This GitHub repository is the curated public landing page and main proof record, not the entire ZIP mirrored file-by-file.
