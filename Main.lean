@@ -200,3 +200,53 @@ theorem k4_normalized_classification (x y g T : ℕ)
 
 #print axioms k4_normalized_residue
 #print axioms k4_normalized_classification
+
+
+/-- The k=6 normalized equation forces T into the opposite-parity or odd-pair residue classes. -/
+set_option maxHeartbeats 1000000 in
+theorem k6_normalized_residue (x y T : ℕ)
+    (hxy : Nat.Coprime x y)
+    (hshape : T + (x + y) ^ 2 = 8 * (x * y)) :
+    T % 4 = 3 ∨ T % 16 = 4 ∨ T % 16 = 8 := by
+  have hnot := coprime_not_both_even x y hxy
+  have hformula : T + x ^ 2 + y ^ 2 = 6 * (x * y) := by
+    nlinarith [hshape]
+  have hmod := congrArg (fun n : ℕ => n % 16) hformula
+  have hx2 : (x % 16) % 2 = x % 2 :=
+    Nat.mod_mod_of_dvd _ (by norm_num : 2 ∣ 16)
+  have hy2 : (y % 16) % 2 = y % 2 :=
+    Nat.mod_mod_of_dvd _ (by norm_num : 2 ∣ 16)
+  have hnot16 : ¬ ((x % 16) % 2 = 0 ∧ (y % 16) % 2 = 0) := by
+    intro h
+    apply hnot
+    constructor
+    · calc x % 2 = (x % 16) % 2 := hx2.symm
+           _ = 0 := h.1
+    · calc y % 2 = (y % 16) % 2 := hy2.symm
+           _ = 0 := h.2
+  clear hx2 hy2 hnot hformula hshape
+  have hTmod : (T % 16) % 4 = T % 4 :=
+    Nat.mod_mod_of_dvd _ (by norm_num : 4 ∣ 16)
+  have hxlt : x % 16 < 16 := Nat.mod_lt _ (by norm_num)
+  have hylt : y % 16 < 16 := Nat.mod_lt _ (by norm_num)
+  interval_cases hx : x % 16 <;> interval_cases hy : y % 16 <;>
+    simp_all [Nat.mod_mod, Nat.add_mod, Nat.mul_mod, Nat.pow_mod]
+  all_goals omega
+
+/-- Combining the normalized divisor bound with the k=6 residue filter. -/
+theorem k6_normalized_classification (x y g T : ℕ)
+    (hxy : Nat.Coprime x y)
+    (hscale : g * T = 2 * (x + y))
+    (hshape : T + (x + y) ^ 2 = 8 * (x * y))
+    (hpos : 0 < T) :
+    T = 4 ∨ T = 8 := by
+  have hdiv : T ∣ 16 :=
+    normalized_divisibility x y g 6 T hxy hscale hshape
+  rcases k6_normalized_residue x y T hxy hshape with h3 | h4 | h8
+  · have hle : T ≤ 16 := Nat.le_of_dvd (by norm_num) hdiv
+    interval_cases T <;> norm_num at *
+  · exact Or.inl (divisor_sixteen_mod_sixteen T hpos hdiv (Or.inl h4))
+  · exact Or.inr (divisor_sixteen_mod_sixteen T hpos hdiv (Or.inr h8))
+
+#print axioms k6_normalized_residue
+#print axioms k6_normalized_classification
