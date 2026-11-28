@@ -1,0 +1,173 @@
+/*
+ * Exact finite verifier for CRIM Conjecture 4 on ordinary staircases.
+ *
+ * Positions are canonical boundary words over E=1, N=0: first bit E,
+ * last bit N. A move deletes one letter and trims leading N / trailing E.
+ * The dynamic program enumerates every canonical word by length, so every
+ * follower value is obtained from a strictly shorter table.
+ *
+ * This is a finite check only. It does not prove the conjecture for all n.
+ */
+#include <inttypes.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+#define MAX_LENGTH 30
+static uint8_t *grundy[MAX_LENGTH + 1];
+
+static uint64_t delete_at(uint64_t word, int len, int at) {
+    const uint64_t low = word & ((UINT64_C(1) << at) - 1);
+    const uint64_t high = word >> (at + 1);
+    return low | (high << at);
+}
+
+static int value_of(uint64_t word, int len) {
+    while (len > 0 && (word & 1U) == 0) {
+        word >>= 1;
+        --len;
+    }
+    while (len > 0 && ((word >> (len - 1)) & 1U) != 0) {
+        --len;
+    }
+    if (len == 0) return 0;
+    if (len < 2 || len > MAX_LENGTH) {
+        fprintf(stderr, "invalid canonical length %d\n", len);
+        exit(EXIT_FAILURE);
+    }
+    const uint64_t middle = (word >> 1) & ((UINT64_C(1) << (len - 2)) - 1);
+    return grundy[len][middle];
+}
+
+static void build_table(int max_length) {
+    for (int len = 2; len <= max_length; ++len) {
+        const uint64_t count = UINT64_C(1) << (len - 2);
+        grundy[len] = calloc((size_t)count, sizeof(uint8_t));
+        if (!grundy[len]) {
+            fprintf(stderr, "allocation failed at length %d\n", len);
+            exit(EXIT_FAILURE);
+        }
+
+        int maximum = 0;
+        for (uint64_t middle = 0; middle < count; ++middle) {
+            const uint64_t word = 1U | (middle << 1); /* E ... N */
+            uint32_t options = 0;
+
+            for (int at = 0; at < len; ++at) {
+                /* Deleting two letters in the same run gives the same option. */
+                if (at > 0 &&
+                    (((word >> at) & 1U) == ((word >> (at - 1)) & 1U))) {
+                    continue;
+                }
+                const int child = value_of(delete_at(word, len, at), len - 1);
+                if (child >= 32) {
+                    fprintf(stderr, "nimber %d exceeds certificate mask\n", child);
+                    exit(EXIT_FAILURE);
+                }
+                options |= UINT32_C(1) << child;
+            }
+
+            int mex = 0;
+            while ((options & (UINT32_C(1) << mex)) != 0) ++mex;
+            grundy[len][middle] = (uint8_t)mex;
+            if (mex > maximum) maximum = mex;
+        }
+        fprintf(stderr, "length=%d states=%" PRIu64 " maxSG=%d\n",
+                len, count, maximum);
+    }
+}
+
+static uint64_t staircase_word(int n) {
+    uint64_t word = 0;
+    for (int j = 0; j < n; ++j) word |= UINT64_C(1) << (2 * j);
+    return word;
+}
+
+static uint32_t follower_values(uint64_t word, int len) {
+    uint32_t values = 0;
+    for (int at = 0; at < len; ++at) {
+        if (at > 0 &&
+            (((word >> at) & 1U) == ((word >> (at - 1)) & 1U))) {
+            continue;
+        }
+        const int child = value_of(delete_at(word, len, at), len - 1);
+        values |= UINT32_C(1) << child;
+    }
+    return values;
+}
+
+static int has(uint32_t mask, int value) {
+    return (mask & (UINT32_C(1) << value)) != 0;
+}
+
+static int check(int max_n) {
+    int ok = 1;
+    for (int n = 1; n <= max_n; ++n) {
+        const uint64_t stair = staircase_word(n);
+        const int stair_value = value_of(stair, 2 * n);
+        const int expected = (n % 2 == 0) ? 0 :
+            ((n == 1 || n == 3 || n == 5) ? 1 : 2);
+        if (stair_value != expected) {
+            printf("FAIL staircase n=%d observed=%d expected=%d\n",
+                   n, stair_value, expected);
+            ok = 0;
+        }
+
+        if (n % 2 == 0) continue;
+        printf("n=%d staircaseSG=%d one-hole:", n, stair_value);
+        for (int top = 1; top <= n; ++top) {
+            const int n_index_from_bottom = n - top + 1;
+            const int deleted_n_position = 2 * n_index_from_bottom - 1;
+            const uint64_t one_hole =
+                delete_at(stair, 2 * n, deleted_n_position);
+            const int observed = value_of(one_hole, 2 * n - 1);
+            uint32_t options = follower_values(one_hole, 2 * n - 1);
+            int wanted;
+
+            if (top == 1) {
+                wanted = 0;
+            } else if (n <= 5) {
+                wanted = 3;
+            } else if (top <= (n + 1) / 2) {
+                wanted = 3;
+            } else {
+                wanted = 1;
+            }
+
+            printf(" %d:%d[", top, observed);
+            int first = 1;
+            for (int v = 0; v < 16; ++v) {
+                if (has(options, v)) {
+                    printf("%s%d", first ? "" : ",", v);
+                    first = 0;
+                }
+            }
+            printf("]");
+
+            if (observed != wanted) {
+                printf("{expected:%d}", wanted);
+                ok = 0;
+            }
+            if (wanted == 1 && (!has(options, 0) || has(options, 1))) ok = 0;
+            if (wanted == 3 &&
+                (!has(options, 0) || !has(options, 1) ||
+                 !has(options, 2) || has(options, 3))) ok = 0;
+        }
+        printf("\n");
+    }
+    return ok;
+}
+
+int main(int argc, char **argv) {
+    const int max_n = (argc > 1) ? atoi(argv[1]) : 10;
+    if (max_n < 1 || 2 * max_n > MAX_LENGTH) {
+        fprintf(stderr, "max n must be in [1,%d]\n", MAX_LENGTH / 2);
+        return EXIT_FAILURE;
+    }
+    build_table(2 * max_n);
+    const int ok = check(max_n);
+    for (int len = 2; len <= 2 * max_n; ++len) free(grundy[len]);
+    puts(ok ? "FINITE CHECK PASS (not an infinite proof)" :
+              "FINITE CHECK FAIL");
+    return ok ? EXIT_SUCCESS : EXIT_FAILURE;
+}
