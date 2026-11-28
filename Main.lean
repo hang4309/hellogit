@@ -108,3 +108,36 @@ theorem divisor_sixteen_mod_sixteen (T : ℕ)
 #print axioms divisor_twelve_mod_eight_two
 #print axioms divisor_twelve_mod_eight_three_or_seven
 #print axioms divisor_sixteen_mod_sixteen
+
+
+/-- Coprime natural numbers cannot both be even. -/
+theorem coprime_not_both_even (x y : ℕ) (hxy : Nat.Coprime x y) :
+    ¬ (x % 2 = 0 ∧ y % 2 = 0) := by
+  rintro ⟨hx, hy⟩
+  have hx2 : 2 ∣ x := Nat.dvd_of_mod_eq_zero hx
+  have hy2 : 2 ∣ y := Nat.dvd_of_mod_eq_zero hy
+  have h21 : 2 = 1 := Nat.eq_one_of_dvd_coprimes hxy hx2 hy2
+  omega
+
+/-- The k=3 normalized equation forces T to be odd. -/
+theorem k3_normalized_T_odd (x y T : ℕ)
+    (hxy : Nat.Coprime x y)
+    (hshape : T + (x + y) ^ 2 = 5 * (x * y)) :
+    T % 2 = 1 := by
+  have hnot := coprime_not_both_even x y hxy
+  have hmod := congrArg (fun n : ℕ => n % 2) hshape
+  have hxlt : x % 2 < 2 := Nat.mod_lt _ (by norm_num)
+  have hylt : y % 2 < 2 := Nat.mod_lt _ (by norm_num)
+  interval_cases hx : x % 2 <;> interval_cases hy : y % 2 <;>
+    simp_all [Nat.add_mod, Nat.mul_mod, Nat.pow_mod] <;> omega
+
+/-- Combining the normalized divisor bound with the k=3 residue filter. -/
+theorem k3_normalized_classification (x y g T : ℕ)
+    (hxy : Nat.Coprime x y)
+    (hscale : g * T = 2 * (x + y))
+    (hshape : T + (x + y) ^ 2 = 5 * (x * y))
+    (hpos : 0 < T) :
+    T = 1 ∨ T = 5 := by
+  have hdiv : T ∣ 10 :=
+    normalized_divisibility x y g 3 T hxy hscale hshape
+  exact divisor_ten_odd T hpos hdiv (k3_normalized_T_odd x y T hxy hshape)
