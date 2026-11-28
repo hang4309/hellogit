@@ -28,7 +28,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p artifacts
-          python research/oeis_a343326_counterexamples.py 2>&1 | tee artifacts/counterexamples.log
+          python research/oeis_a343368_counterexamples.py 2>&1 | tee artifacts/counterexamples.log
       - name: Install pinned Lean toolchain
         shell: bash
         run: |
