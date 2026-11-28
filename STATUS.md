@@ -1,59 +1,29 @@
-# Verification status (2026-11-29)
+# Verification status — 2026-11-29 (UTC+8)
 
-## Current classification
+## Current branch
+`lean-complete-proof-20261129` contains a complete formal proof candidate for
+Conjecture 4.2 of arXiv:2605.19083v2, plus six exact attainment witnesses.
+**The complete candidate is awaiting an actual successful CI build.**
 
-**Unverified proof candidate for the full conjecture; central divisibility and k=3 normalized case are now Lean-compiled.**
+The independently confirmed baseline is commit
+`13bfe190d662a2e8b928b1dd782b49bec110f6ba`, whose core divisor lemma,
+k=3 classification, k=4 classification, and all ten axiom audits passed:
+https://github.com/hang4309/hellogit/actions/runs/46168967062
 
-The repository contains an elementary argument for the six-value statement in Conjecture 4.2 of arXiv:2605.19083v2. The exact source statement and the distinction between the +1 abstract equation and the +2 Conjecture 4.2 are documented in the proof dossier.
+This branch adds:
+- A finite modulo-16 certificate checked with ordinary Lean `decide`.
+- The k=6 normalized classification.
+- Rational denominator clearing and exact gcd normalization.
+- Strong-induction Vieta descent proving k is 3, 4, or 6.
+- The final theorem with arbitrary integer k and positive natural a,b.
+- All six attainment witnesses and an exact-range equivalence.
+- A separate `Audit.lean` importing module that restates the original
+  rational expression with the squared gcd denominator.
 
-## Actual Lean results
+No complete-formalization claim is made until the exact branch commit passes
+`lake build Main`, `lake env lean Audit.lean`, and the final axiom audit.
+Source correctness, machine checking, originality, and human peer review
+are separate questions. A successful Lean run cannot establish novelty.
 
-Pinned Lean 4.36.0 + Mathlib v4.36.0 builds have succeeded on clean GitHub-hosted runners.
-
-### Run 14 — core divisibility lemma
-- Workflow: https://github.com/hang4309/hellogit/actions/runs/46166279886
-- Tested commit: `0b787cac289d3bb8171bd41a6110c1fd8e0dcdc2`
-- Explicit target: `lake build Main`
-- Result: success, 18,252 Lake jobs.
-- `#print axioms` executed for five declarations.
-- No `sorryAx`, `admit`, or custom axiom appeared.
-
-### Run 17 — k=3 parity and classification
-- Workflow: https://github.com/hang4309/hellogit/actions/runs/46167179724
-- Tested commit: `aa8a74062c8ecd7d3198dfa67e35981b69fea3ca`
-- Explicit target: `lake build Main`
-- Result: success, 18,252 Lake jobs.
-- Compiled `coprime_not_both_even`, `k3_normalized_T_odd`, and `k3_normalized_classification`.
-- Run 17 did not yet print axioms for the new k=3 declarations; those commands have since been added and require a follow-up build.
-
-Run 14's five declarations depend only on `propext, Classical.choice, Quot.sound`; no `sorryAx` or user-added axiom appears. The final audit for all new declarations is pending the follow-up build.
-
-## Exact scope of the Lean proof
-
-The compiled file now formalizes:
-1. The primitive normalized divisibility lemma: from coprimality and the two normalized identities, derive (T \mid 2(k+2)).
-2. Four finite divisor filters for the k=3, k=4, and k=6 residue classes.
-3. The fact that coprime x,y cannot both be even.
-4. The k=3 parity result (T\bmod2=1).
-5. The normalized k=3 classification (T\in\{1,5\}), conditional on the normalized identities.
-
-It does **not yet** formalize the complete original conjecture. Still missing:
-1. The equivalence between the original rational equation and its cleared-denominator integer equation.
-2. The gcd normalization from a,b to g,x,y and the identification of T with the source expression (2(a+b)/\gcd(a,b)^2).
-3. The Vieta descent proof that k is in {3,4,6}.
-4. Derivation of the k=4 and k=6 parity/modular-residue hypotheses from the original equation.
-5. The composed final theorem and six attainment witnesses.
-
-Therefore the correct claim is: **the core divisibility lemma and normalized k=3 case are formally verified in Lean; the full conjecture is not yet formally verified.**
-
-## Remaining acceptance gates
-
-1. Complete k=4 and k=6 normalized residue classifications in Lean.
-2. Formalize rational/integer equation equivalence and gcd normalization.
-3. Formalize Vieta descent.
-4. Compose the exact final theorem and six attainment witnesses.
-5. Inspect final `#print axioms` output.
-6. Have a human number theorist independently verify the Lean statement and proof.
-7. Perform a broader priority search, including author contact where appropriate.
-
-Until those gates pass, use the wording **"proof candidate for Conjecture 4.2"**, not "solved conjecture".
+This independent branch was created because the earlier validation branch
+continued receiving parallel commits; no earlier branch was reset or merged.
