@@ -37,6 +37,7 @@ The complete research archive also records:
 - OEIS A324017: a counterexample to the literal third annotation and a valuation result.
 - A302188, A302181, A385252: known-result corollaries or source-scope corrections, not claimed as new discoveries.
 - CRIM and Erdős targets: finite computation and exploratory reductions only.
+- OEIS A343368 Conjecture 1: exact counterexamples at 101 and 108 were independently reproduced, but the same disproof and a Lean kernel proof were already public on 27 November 2026; see the [prior-art audit](audit/priority/OEIS_A343368_PRIOR_ART.md). No novelty claim is made.
 
 The full 32-candidate database, research archive, exact computation outputs, audit records, LaTeX source, two-page PDF, and checksum manifest are distributed in the companion ZIP archive supplied with this release. This GitHub repository is the curated public landing page and main proof record, not the entire ZIP mirrored file-by-file.
 
