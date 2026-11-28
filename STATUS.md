@@ -30,9 +30,13 @@ Pinned Lean 4.36.0 + Mathlib v4.36.0 builds have succeeded on clean GitHub-hoste
 
 ### Axiom audit
 
-All declared theorem outputs were checked with `#print axioms`. Dependencies are limited to Lean's standard `propext`, `Classical.choice`, and `Quot.sound`; `coprime_not_both_even` uses only `propext` and `Quot.sound`. No `sorryAx`, `admit`, or custom axiom appears in the successful output.
+All declared theorem outputs were checked with `#print axioms`. Dependencies are limited to Lean's standard `propext`, `Classical.choice`, and `Quot.sound`; `coprime_not_both_even` uses only `propext` and `Quot.sound`. No `sorryAx`, `admit`, or custom axiom appears.
 
-The workflow now enables the Lean Action's axiom audit as an additional automated gate. Its next run will verify the new setting.
+The automated axiom audit also passed:
+- Workflow: https://github.com/hang4309/hellogit/actions/runs/46169825431
+- Result: `axiom-audit: audited 40 declaration(s) under 'Main'; all within the allowlist [propext, Classical.choice, Quot.sound]`.
+
+The CI workflow now enforces this allowlist on subsequent builds.
 
 ## Exact scope of the Lean proof
 
