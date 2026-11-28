@@ -43,6 +43,36 @@ def expected_one_hole(n: int, top: int) -> int:
     return 3 if top <= (n + 1) // 2 else 1
 
 
+
+def one_domino_word(a: int, b: int) -> str:
+    return "".join("E" * c + "N" for c in ([1] * a + [2] + [1] * b))
+
+
+def check_one_domino_family(max_sum: int = 8) -> int:
+    checked = 0
+    for total in range(max_sum + 1):
+        for a in range(total + 1):
+            b = total - a
+            got = grundy(one_domino_word(a, b))
+            expected = None
+            if total <= 2:
+                expected = 2
+            elif total == 4:
+                expected = 2 if a > b else (4 if a == b else 5)
+            elif total == 6 and a == b:
+                expected = 5
+            elif total >= 7:
+                if a == b:
+                    expected = 4
+                else:
+                    sign = 1 if total % 2 == 0 else -1
+                    expected = 1 if (a - b) * sign > 0 else 3
+            if expected is not None:
+                assert got == expected, (a, b, got, expected)
+                checked += 1
+    return checked
+
+
 def main() -> int:
     max_n = int(sys.argv[1]) if len(sys.argv) > 1 else 8
     if not 1 <= max_n <= 8:
@@ -64,7 +94,9 @@ def main() -> int:
                 want = expected_one_hole(n, top)
                 assert got == want, (n, top, one_hole, got, want)
                 checked += 1
+    family_checked = check_one_domino_family(8)
     print(f"independent string recursion PASS; one-hole positions checked={checked}; "
+          f"one-domino cases checked={family_checked}; "
           f"memoized states={grundy.cache_info().currsize}")
     return 0
 
