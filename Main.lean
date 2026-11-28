@@ -1,6 +1,6 @@
 module
 
-import Mathlib
+public import Mathlib
 
 public section
 
@@ -181,7 +181,7 @@ theorem k4_normalized_residue (x y T : ℕ)
   have hxlt : x % 8 < 8 := Nat.mod_lt _ (by norm_num)
   have hylt : y % 8 < 8 := Nat.mod_lt _ (by norm_num)
   interval_cases hx : x % 8 <;> interval_cases hy : y % 8 <;>
-    simp_all [Nat.mod_mod, Nat.add_mod, Nat.mul_mod, Nat.pow_mod]
+    simp_all [Nat.add_mod, Nat.mul_mod, Nat.pow_mod]
   all_goals omega
 
 /-- Combining the normalized divisor bound with the k=4 residue filter. -/
@@ -327,10 +327,11 @@ theorem original_integer_to_normalized
       _ = (k * x * y) + 2 * (x * y) := by rw [hT]
       _ = (k + 2) * (x * y) := by ring
   have hpos : 0 < T := by
-    by_contra hn
-    have hzero : T = 0 := by omega
-    rw [hzero, Nat.mul_zero] at hscale
-    omega
+    have hsumpos : 0 < x + y := lt_of_lt_of_le hx (Nat.le_add_right x y)
+    have hprodpos : 0 < g * T := by
+      rw [hscale]
+      exact Nat.mul_pos (by norm_num) hsumpos
+    exact (Nat.mul_pos_iff.mp hprodpos).2
   have hstat : g ^ 2 * T = 2 * (a + b) := by
     calc
       g ^ 2 * T = g * (g * T) := by ring
@@ -522,3 +523,57 @@ theorem miller_exact_range (t : ℚ) :
 #print axioms normalized_six_values
 #print axioms miller_conjecture_4_2
 #print axioms miller_exact_range
+
+
+/-- The source's per-k clauses, stated for the original positive variables. -/
+theorem miller_original_cases (a b : ℕ) (k : ℤ)
+    (ha : 0 < a) (hb : 0 < b)
+    (heq : ((a : ℚ) + 2) / (b : ℚ) +
+      ((b : ℚ) + 2) / (a : ℚ) = (k : ℚ)) :
+    (k = 3 ∧ miller_statistic a b ∈ ({1, 5} : Finset ℚ)) ∨
+    (k = 4 ∧ miller_statistic a b ∈ ({2, 3} : Finset ℚ)) ∨
+    (k = 6 ∧ miller_statistic a b ∈ ({4, 8} : Finset ℚ)) := by
+  have hkQ : (0 : ℚ) ≤ (k : ℚ) := by
+    rw [← heq]
+    positivity
+  have hkZ : 0 ≤ k := by exact_mod_cast hkQ
+  have hkcast : (k.toNat : ℤ) = k := Int.toNat_of_nonneg hkZ
+  have hkN : (k.toNat : ℚ) = (k : ℚ) := by exact_mod_cast hkcast
+  have hnat : ((a : ℚ) + 2) / (b : ℚ) +
+      ((b : ℚ) + 2) / (a : ℚ) = (k.toNat : ℚ) := heq.trans hkN.symm
+  have hint := rational_equation_to_integer a b k.toNat ha hb hnat
+  obtain ⟨x, y, T, hxy, hscale, hshape, hpos, hstat⟩ :=
+    original_integer_to_normalized a b k.toNat ha hb hint
+  have hratio : miller_statistic a b = (T : ℚ) := hstat.symm
+  rcases vieta_coefficient_classification a b k.toNat ha hb hint with h3 | h4 | h6
+  · refine Or.inl ⟨by omega, ?_⟩
+    rw [hratio]
+    have hs : T + (x + y) ^ 2 = 5 * (x * y) := by simpa [h3] using hshape
+    rcases k3_normalized_classification x y (Nat.gcd a b) T hxy hscale hs hpos
+      with rfl | rfl <;> norm_num
+  · refine Or.inr (Or.inl ⟨by omega, ?_⟩)
+    rw [hratio]
+    have hs : T + (x + y) ^ 2 = 6 * (x * y) := by simpa [h4] using hshape
+    rcases k4_normalized_classification x y (Nat.gcd a b) T hxy hscale hs hpos
+      with rfl | rfl <;> norm_num
+  · refine Or.inr (Or.inr ⟨by omega, ?_⟩)
+    rw [hratio]
+    have hs : T + (x + y) ^ 2 = 8 * (x * y) := by simpa [h6] using hshape
+    rcases k6_normalized_classification x y (Nat.gcd a b) T hxy hscale hs hpos
+      with rfl | rfl <;> norm_num
+
+/-- All necessity clauses of Conjecture 4.2, including its 'Moreover' clauses. -/
+theorem miller_conjecture_4_2_complete (a b : ℕ) (k : ℤ)
+    (ha : 0 < a) (hb : 0 < b)
+    (heq : ((a : ℚ) + 2) / (b : ℚ) +
+      ((b : ℚ) + 2) / (a : ℚ) = (k : ℚ)) :
+    miller_statistic a b ∈ ({1, 2, 3, 4, 5, 8} : Finset ℚ) ∧
+    (k = 3 → miller_statistic a b ∈ ({1, 5} : Finset ℚ)) ∧
+    (k = 4 → miller_statistic a b ∈ ({2, 3} : Finset ℚ)) ∧
+    (k = 6 → miller_statistic a b ∈ ({4, 8} : Finset ℚ)) := by
+  refine ⟨miller_conjecture_4_2 a b k ha hb heq, ?_⟩
+  have hc := miller_original_cases a b k ha hb heq
+  rcases hc with ⟨rfl, ht⟩ | ⟨rfl, ht⟩ | ⟨rfl, ht⟩ <;> norm_num at * <;> assumption
+
+#print axioms miller_original_cases
+#print axioms miller_conjecture_4_2_complete

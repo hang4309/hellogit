@@ -33,8 +33,8 @@ jobs:
           import re
           text = Path("lean-axioms.log").read_text()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          for theorem in ("miller_conjecture_4_2", "miller_exact_range"):
-              lines = [s for s in text.splitlines() if theorem in s and "depends on axioms:" in s]
+          for theorem in ("miller_conjecture_4_2", "miller_exact_range", "miller_original_cases", "miller_conjecture_4_2_complete"):
+              lines = [s for s in text.splitlines() if ("'" + theorem + "' depends on axioms:") in s]
               assert len(lines) == 1, (theorem, "missing or ambiguous axiom output")
               match = re.search(r"depends on axioms:\s*\[([^\]]*)\]", lines[0])
               assert match, lines[0]
