@@ -59,3 +59,21 @@ If this entire one-hole family classification were proved, the mex of the stairc
 
 **Admission:** passed the bounded prior-art gate.  
 **Status:** research target admitted; proof not yet obtained.
+
+## Additional source relationship: Conjecture 2 contains Conjecture 4
+
+The same paper's Section 5, Conjecture 2 (printed p. 18) states a formula for every square rectair
+`R^k_{r,r}`, `0<=k<r`. By the paper's definition,
+`R^{r-1}_{r,r}=[r,r-1,...,1]=S_r`.
+Thus the staircase conjecture is exactly the `k=r-1` slice of the square-rectair conjecture, not an independent unrelated statement. The other square-rectair cases are not needed for the present target.
+
+### GitHub evidence on the stronger square-rectair statement
+
+- [the-omega-institute/trureturing, CrimRectairSquareBoundaryRefutation.lean](https://github.com/the-omega-institute/trureturing/blob/2515b7b3f46e7b116c7f02d7a67d2791931e3930/D5/S0/Certificates/Games/CrimRectairSquareBoundaryRefutation.lean) kernel-checks a refutation of the literal universal Conjecture 2 at `r=1,k=0`: `G([1])=1`, while the printed formula gives 2. It does not refute the staircase slice for `r>=2`.
+- [the matching problem note](https://github.com/the-omega-institute/trureturing/blob/2515b7b3f46e7b116c7f02d7a67d2791931e3930/Problems/crim-rectair-square-conjecture-two-refutation.md) explicitly limits the result to that boundary case and makes no claim about `r>=2`.
+- [raghavs1729/Research-Math, CRIM finite sweep](https://github.com/raghavs1729/Research-Math/tree/2fbe0ded702af68698f28916cbdf5a5f3521caef/2026-11-number-theory-q-series/07-other/conj-sweep) computes all canonical boundary words up to length 30. Its certificate reports zero mismatches for the staircase formula through `n<=15` and for the square-rectair formula through `r<=15` apart from the known `r=1` boundary error. This is finite verification, not an infinite proof.
+- The same sweep reports that the printed **near-square** Conjecture 3 has the wrong parity at `R^{r-2}_{r,r-1}` for `7<=r<=15`. That is a different family and does not refute the square-rectair/staircase conjecture. MathDB also records unverified reader calculations for the near-square conjecture; those are not treated as proofs.
+
+### Updated novelty decision
+
+The exact staircase claim remains a viable proof target in the bounded public search: the only exact formal refutation found concerns the unrelated `r=1` boundary of the broader square-rectair formula, while the public computations for the staircase slice are finite only. The search found no public infinite proof of `G(S_n)` for all n. This remains a bounded search, not a global priority certificate.
