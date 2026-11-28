@@ -1,6 +1,6 @@
 # Exact counterexamples to the strict cube-floor representation claim
 
-**Status:** mathematically exhaustive finite counterexamples; Lean compilation status pending CI inspection.  
+**Status:** mathematically exhaustive finite counterexamples. The restored direct-enumeration Lean proof previously compiled successfully; the hardened current CI rerun is pending.  
 **Target formula:**  
 [
 n=\left\lfloor\frac{a^3+b^3}{3}\right\rfloor+
@@ -8,7 +8,7 @@ n=\left\lfloor\frac{a^3+b^3}{3}\right\rfloor+
 \qquad a>b\ge0,\quad c\ge d\ge0.
 ]
 
-The exact source is [OEIS A343368](https://oeis.org/A343368), whose definition is the representation count in the displayed formula and whose Conjecture 1 states that every nonnegative integer has a representation. A343368 is listed only as a related cross-reference. The counterexamples below refute the literal positivity claim at n=101 and n=108.
+The exact source is [OEIS A343368](https://oeis.org/A343368), whose definition is the representation count in the displayed formula and whose Conjecture 1 states that every nonnegative integer has a representation. A343326 is listed only as a related cross-reference. The counterexamples below refute the literal positivity claim at n=101 and n=108.
 
 ## Counterexample 1: n=101
 
@@ -64,9 +64,9 @@ Thus the failure is specifically tied to the strict (a>b) condition, not to a fa
 
 ## Reproduction
 
-- [Python exhaustive enumerator](oeis_a343326_counterexamples.py)
-- [Lean formalization attempt](../OEIS_A343368.lean)
-- [CI workflow](../.github/workflows/oeis-a343326.yml)
+- [Python exhaustive enumerator](oeis_a343368_counterexamples.py)
+- [Lean formalization](../OEIS_A343368.lean)
+- [CI workflow](../.github/workflows/oeis-a343368.yml)
 
 The Python certificate uses exact integer arithmetic and finite bounds derived from the nonnegativity of both summands. The Lean file proves the two nonexistence statements and the relaxed representations, with `#print axioms` output requested. Do not describe the Lean result as compiled until its GitHub Actions log is checked.
 
