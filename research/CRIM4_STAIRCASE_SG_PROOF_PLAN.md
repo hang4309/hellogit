@@ -55,7 +55,7 @@ H is a conjectured reduction from finite computation, not a proved theorem. It i
 
 ## 3. Exact finite data
 
-A local C implementation of the canonical boundary-word deletion recursion was run for all canonical words through length 24. It reproduced the staircase values through n=12. The one-hole follower values were inspected for n=3,5,7,9,11:
+A strict public CI workflow now runs a from-scratch C bit-mask dynamic program over every canonical word through length 26, checking staircases and all one-hole followers through n=13. A second memoized string-recursion implementation independently checks the same family through n=8. Both passed in [GitHub Actions run 46200943900](https://github.com/hang4309/open-math-research/actions/runs/46200943900). The exact observed one-hole values are:
 
 | n | `G(L_(n,1)),...,G(L_(n,n))` |
 |---:|---|
@@ -64,8 +64,9 @@ A local C implementation of the canonical boundary-word deletion recursion was r
 | 7 | `0,3,3,3,1,1,1` |
 | 9 | `0,3,3,3,3,1,1,1,1` |
 | 11 | `0,3,3,3,3,3,1,1,1,1,1` |
+| 13 | `0,3,3,3,3,3,3,1,1,1,1,1,1` |
 
-These checks are exploratory only. Raghav's public `crim_sgall.c` already tests the staircase conjecture over a larger finite range; no finite data are claimed as an original result.
+These checks are exploratory only. Raghav's public `crim_sgall.c` already tests the staircase conjecture over a larger finite range; no finite data are claimed as an original result. The useful extra certificate is the full set of option Grundy values for each one-hole follower. For n=7,9,11,13, every SG-1 follower has 0 among its options and lacks 1; every SG-3 follower has 0,1,2 among its options and lacks 3. This exactly verifies the local mex conditions needed by H on the tested instances.
 
 ## 4. Boundary-word representation
 
@@ -73,11 +74,11 @@ Encode East as 1 and North as 0. The staircase boundary word is
 
 `w(S_n)=(EN)^n`.
 
-Deleting a row corresponds to deleting one N and canonicalizing the boundary word; deleting a column corresponds to deleting one E. A row-deletion follower has one doubled E-run:
+Deleting a row corresponds to deleting one N and canonicalizing the boundary word; deleting a column corresponds to deleting one E. A row-deletion follower with top-to-bottom index `i=1` is `(EN)^(n-1)` after canonicalization. For `2<=i<=n`, its exact canonical word is
 
-`(EN)^(i-1) E E N (EN)^(n-i-1)`
+`(EN)^(n-i) E^2 N (EN)^(i-2)`.
 
-up to the source's boundary indexing convention. Its conjugate has the corresponding doubled N-run.
+Its conjugate has the corresponding doubled N-run. The factorization into `S_(n-i) ⋄ [2] ⋄ S_(i-2)` is therefore literal, not just an analogy.
 
 The P/N DFA in the public CRIM literature recognizes Grundy-zero positions, but does not determine whether a nonzero position has Grundy value 1, 2 or 3. The missing work is therefore a positive-nimber classification for this one-defect word family.
 
