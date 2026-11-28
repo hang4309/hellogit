@@ -83,7 +83,7 @@ Its conjugate has the corresponding doubled N-run. The factorization into `S_(n-
 The P/N DFA in the public CRIM literature recognizes Grundy-zero positions, but does not determine whether a nonzero position has Grundy value 1, 2 or 3. The missing work is therefore a positive-nimber classification for this one-defect word family.
 
 
-## 4. Exact composition-game encoding
+See also the standalone [composition-game note](CRIM4_COMPOSITION_GAME.md), which records the exact move translation and the stronger finite pattern for all one-domino compositions.\n\n## 4. Exact composition-game encoding
 
 There is a second exact encoding that may be more useful for an induction than boundary words. Write the row lengths from bottom to top as
 
