@@ -22,7 +22,7 @@ static uint64_t delete_at(uint64_t word, int len, int at) {
     return low | (high << at);
 }
 
-static int value_of(uint64_t word, int len) {
+static void canonicalize(uint64_t *word, int *len) {\n    while (*len > 0 && (*word & 1U) == 0) {\n        *word >>= 1;\n        --*len;\n    }\n    while (*len > 0 && ((*word >> (*len - 1)) & 1U) != 0) {\n        --*len;\n    }\n}\n\nstatic int value_of(uint64_t word, int len) {
     while (len > 0 && (word & 1U) == 0) {
         word >>= 1;
         --len;
