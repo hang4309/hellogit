@@ -174,7 +174,7 @@ theorem k4_normalized_residue (x y T : ℕ)
   have hxlt : x % 8 < 8 := Nat.mod_lt _ (by norm_num)
   have hylt : y % 8 < 8 := Nat.mod_lt _ (by norm_num)
   interval_cases hx : x % 8 <;> interval_cases hy : y % 8 <;>
-    norm_num [Nat.add_mod, Nat.mul_mod, Nat.pow_mod] at hmod hnot8 ⊢ <;> omega
+    simp_all [Nat.mod_mod, Nat.add_mod, Nat.mul_mod, Nat.pow_mod]
 
 /-- Combining the normalized divisor bound with the k=4 residue filter. -/
 theorem k4_normalized_classification (x y g T : ℕ)
