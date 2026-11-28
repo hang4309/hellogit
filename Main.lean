@@ -153,3 +153,41 @@ theorem k3_normalized_classification (x y g T : ℕ)
 #print axioms coprime_not_both_even
 #print axioms k3_normalized_T_odd
 #print axioms k3_normalized_classification
+
+
+/-- The k=4 normalized equation forces one of the three relevant residues modulo 8. -/
+theorem k4_normalized_residue (x y T : ℕ)
+    (hxy : Nat.Coprime x y)
+    (hshape : T + (x + y) ^ 2 = 6 * (x * y)) :
+    T % 8 = 2 ∨ T % 8 = 3 ∨ T % 8 = 7 := by
+  have hnot := coprime_not_both_even x y hxy
+  have hformula : T + x ^ 2 + y ^ 2 = 4 * (x * y) := by
+    nlinarith [hshape]
+  have hmod := congrArg (fun n : ℕ => n % 8) hformula
+  have hx2 : (x % 8) % 2 = x % 2 :=
+    Nat.mod_mod_of_dvd _ (by norm_num : 2 ∣ 8)
+  have hy2 : (y % 8) % 2 = y % 2 :=
+    Nat.mod_mod_of_dvd _ (by norm_num : 2 ∣ 8)
+  have hnot8 : ¬ ((x % 8) % 2 = 0 ∧ (y % 8) % 2 = 0) := by
+    simpa [hx2, hy2] using hnot
+  have hxlt : x % 8 < 8 := Nat.mod_lt _ (by norm_num)
+  have hylt : y % 8 < 8 := Nat.mod_lt _ (by norm_num)
+  interval_cases hx : x % 8 <;> interval_cases hy : y % 8 <;>
+    simp_all [Nat.add_mod, Nat.mul_mod, Nat.pow_mod] <;> omega
+
+/-- Combining the normalized divisor bound with the k=4 residue filter. -/
+theorem k4_normalized_classification (x y g T : ℕ)
+    (hxy : Nat.Coprime x y)
+    (hscale : g * T = 2 * (x + y))
+    (hshape : T + (x + y) ^ 2 = 6 * (x * y))
+    (hpos : 0 < T) :
+    T = 2 ∨ T = 3 := by
+  have hdiv : T ∣ 12 :=
+    normalized_divisibility x y g 4 T hxy hscale hshape
+  rcases k4_normalized_residue x y T hxy hshape with h2 | h3 | h7
+  · exact Or.inl (divisor_twelve_mod_eight_two T hpos hdiv h2)
+  · exact Or.inr (divisor_twelve_mod_eight_three_or_seven T hpos hdiv (Or.inl h3))
+  · exact Or.inr (divisor_twelve_mod_eight_three_or_seven T hpos hdiv (Or.inr h7))
+
+#print axioms k4_normalized_residue
+#print axioms k4_normalized_classification
