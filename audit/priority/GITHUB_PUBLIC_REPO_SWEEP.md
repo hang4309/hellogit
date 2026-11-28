@@ -53,6 +53,6 @@ Issue, pull-request, and commit searches used the arXiv identifier, claim ID, ex
 - No proof/refutation repository was found in the returned public code, repository, issue, PR, and commit results.
 - GitHub code search is index-bounded; private repositories, unindexed branches, renamed files, non-English statements, image/PDF-only proofs, and algebraically different formulations can be missed.
 - Search-negative evidence cannot establish global novelty or prove that no prior solution exists.
-- The current project repository `hang4309/hellogit` is excluded from prior-art counts.
+- The current project repository `hang4309/open-math-research` is excluded from prior-art counts.
 
 **Disposition:** no independent GitHub-hosted exact resolution located; global priority remains inconclusive. Human literature review and, if appropriate, author contact are still required. No author was contacted in this sweep.
