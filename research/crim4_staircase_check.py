@@ -71,6 +71,14 @@ def check_one_domino_family(max_sum: int = 8) -> int:
                     expected = 1 if (a - b) * sign > 0 else 3
             if expected is not None:
                 assert got == expected, (a, b, got, expected)
+                option_values = {
+                    grundy(canon(word[:i] + word[i + 1:]))
+                    for i in range(len(word))
+                }
+                if expected == 1:
+                    assert 0 in option_values and 1 not in option_values, (a, b, option_values)
+                if expected == 3:
+                    assert {0, 1, 2}.issubset(option_values) and 3 not in option_values, (a, b, option_values)
                 checked += 1
     return checked
 
