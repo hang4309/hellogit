@@ -202,7 +202,9 @@ static int check(int max_n) {
             printf(" (%d,%d)=%d", a, b, observed);
 
             int expected = -1;
-            if (sum <= 2) {
+            if (sum == 1) {
+                expected = 3;
+            } else if (sum == 0 || sum == 2) {
                 expected = 2;
             } else if (sum == 4) {
                 expected = (a > b) ? 2 : ((a == b) ? 4 : 5);
