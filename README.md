@@ -18,6 +18,7 @@ The proof classifies T = 2(a+b)/gcd(a,b)^2 under the original positive-integer a
 - [Source references](papers/miller_4_2/REFERENCES.md)
 - [Bounded novelty audit](papers/miller_4_2/NOVELTY.md)
 - [Audit status](papers/miller_4_2/AUDIT.md)
+- [GitHub-first public prior-art sweep](audit/priority/GITHUB_PUBLIC_REPO_SWEEP.md)
 - [AI disclosure](AI_DISCLOSURE.md)
 - [Complete formal verification report](FORMALIZATION.md)
 - [Lean proof source](Main.lean) and [independent import check](Audit.lean)
