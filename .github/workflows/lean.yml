@@ -2,7 +2,7 @@ name: Lean formal verification
 
 on:
   push:
-    branches: [main, lean-ci-validation]
+    branches: [main, lean-ci-validation, lean-complete-proof-20261129]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -16,12 +16,29 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-
       - uses: leanprover/lean-action@v1
         with:
           build: true
           test: false
           lint: false
-
       - name: Build formalization target explicitly
         run: lake build Main
+      - name: Check exact statement and final axioms
+        shell: bash
+        run: |
+          set -o pipefail
+          lake env lean Audit.lean 2>&1 | tee lean-axioms.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          text = Path("lean-axioms.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for theorem in ("miller_conjecture_4_2", "miller_exact_range"):
+              lines = [s for s in text.splitlines() if theorem in s and "depends on axioms:" in s]
+              assert len(lines) == 1, (theorem, "missing or ambiguous axiom output")
+              match = re.search(r"depends on axioms:\s*\[([^\]]*)\]", lines[0])
+              assert match, lines[0]
+              axioms = {a.strip() for a in match.group(1).split(",") if a.strip()}
+              assert axioms <= allowed, (theorem, axioms - allowed)
+              print(theorem + ": standard axioms only; exact imported statement compiled")
+          PY
