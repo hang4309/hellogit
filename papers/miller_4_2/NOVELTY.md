@@ -12,8 +12,10 @@ authors, conjecture number, exact expressions, venue, and possible later version
 No independently authored exact later proof or refutation was located in those
 results. This project's own repository was excluded as independent prior art.
 
-Full queries, primary URLs, retrieval limits, and dates:
+Full web queries, primary URLs, retrieval limits, and dates:
 [PRIORITY_REFRESH.md](../../audit/priority/PRIORITY_REFRESH.md).
+
+A separate GitHub-first public-repository sweep on 29 November 2026 found no independent exact proof or refutation repository. The only direct code-search hit was an August 2026 theorem catalogue entry that labels the exact claim `open` and says no complete proof was supplied. Its search log and limitations are recorded in [GITHUB_PUBLIC_REPO_SWEEP.md](../../audit/priority/GITHUB_PUBLIC_REPO_SWEEP.md).
 
 ## Attribution and proposed contribution
 
