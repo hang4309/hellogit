@@ -3,51 +3,40 @@
 AI-assisted exploration of tractable open problems in number theory, combinatorics, and related areas.
 
 **Research snapshot:** 2026-11-28  
-**Status:** research archive; not a peer-reviewed publication or a claim of priority.
+**Status:** public research archive; not a peer-reviewed publication or a claim of priority.
 
 ## Principal proof candidate
 
-The main dossier contains a complete elementary proof draft of Conjecture 4.2 in:
+This repository contains a complete elementary proof draft of Conjecture 4.2 in:
 
 Steven J. Miller, Dimitrios Nikolakopoulos, and Anitha Srinivasan, *Fibonacci Numbers and Vieta Jumping for a Rational Diophantine Equation*, [arXiv:2605.19083v2](https://arxiv.org/abs/2605.19083).
 
-The draft proves the six-value classification for
-`T = 2(a+b)/gcd(a,b)^2`
-under the stated positive-integer and integral-`k` hypotheses.
+The proof classifies T = 2(a+b)/gcd(a,b)^2 under the original positive-integer and integral-k hypotheses.
 
-- [Proof](papers/miller_4_2/PROOF.md)
-- [LaTeX source](papers/miller_4_2/proof.tex)
-- [Independent AI review](audit/miller_review/REVIEW.md)
-- [Fresh verification report](audit/fresh_verifier/VERIFICATION.md)
+- [Complete proof in readable Markdown](papers/miller_4_2/PROOF.md)
+- [Source references](papers/miller_4_2/REFERENCES.md)
 - [Bounded novelty audit](papers/miller_4_2/NOVELTY.md)
+- [Audit status](papers/miller_4_2/AUDIT.md)
+- [AI disclosure](AI_DISCLOSURE.md)
+- [Formal verification boundary](FORMALIZATION.md)
+- [Public release notes](PUBLIC_RELEASE.md)
 
-The proof passed two AI review/verification stages and the exact-check replay in this archive. **No human peer review, Lean compilation, or global priority certification is claimed.** The original source still labels the target as Conjecture 4.2 in v2; the novelty search is bounded, not exhaustive.
+Two AI review/verification stages found no mathematical gap, and the exact-check replay passed. These are not human peer review or proof-assistant kernel verification. No Lean compilation, global priority certification, journal acceptance, or author endorsement is claimed.
 
-## Other dossiers
+## Other research outcomes
 
-- OEIS A302184: all-index recurrence proof and parameter extension; originality remains unconfirmed.
-- OEIS A156276: exact denominator formula and corrected recurrence onset.
-- OEIS A324017: counterexample to the literal third annotation and a valuation result.
-- A302188, A302181, A385252: retained as known-result corollaries or source-scope corrections, not claimed as new discoveries.
+The complete research archive also records:
+- OEIS A302184: an all-index recurrence proof and parameter extension, with novelty unconfirmed.
+- OEIS A156276: an exact Euler-polynomial denominator formula and corrected recurrence onset.
+- OEIS A324017: a counterexample to the literal third annotation and a valuation result.
+- A302188, A302181, A385252: known-result corollaries or source-scope corrections, not claimed as new discoveries.
 - CRIM and Erdős targets: finite computation and exploratory reductions only.
 
-## Reproduce
-
-Requires Python 3.12+ and SymPy 1.14.0; C++17 is used only for optional CRIM runs.
-
-```bash
-python3 -m pip install -r requirements.txt
-python3 verify_all.py
-```
-
-The verifier checks the SHA-256 manifest and replays 11 exact-check entry points in a temporary copy. Passing these checks does not replace the written proofs and does not certify novelty.
+The full 32-candidate database, 154-file research archive, exact computation outputs, audit records, LaTeX source, two-page PDF, and checksum manifest are distributed in the companion ZIP archive supplied with this release. This GitHub repository is the curated public landing page and main proof record, not the entire ZIP mirrored file-by-file.
 
 ## Research integrity
 
-- No `sorry`, `admit`, or unverified Lean claim is used.
 - Finite searches are not presented as infinite proofs.
 - Previously known corollaries and source errors are explicitly downgraded.
 - AI contributions and verification boundaries are disclosed.
 - No institutional affiliation, human authorship credential, or journal review is implied.
-
-See [Chinese summary](SUMMARY_ZH.md), [candidate database](CANDIDATES.md), [status ledger](STATUS_LEDGER.md), [novelty report](NOVELTY_REPORT.md), and [AI disclosure](AI_DISCLOSURE.md).
