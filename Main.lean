@@ -170,7 +170,14 @@ theorem k4_normalized_residue (x y T : ℕ)
   have hy2 : (y % 8) % 2 = y % 2 :=
     Nat.mod_mod_of_dvd _ (by norm_num : 2 ∣ 8)
   have hnot8 : ¬ ((x % 8) % 2 = 0 ∧ (y % 8) % 2 = 0) := by
-    simpa [hx2, hy2] using hnot
+    intro h
+    apply hnot
+    constructor
+    · calc x % 2 = (x % 8) % 2 := hx2.symm
+           _ = 0 := h.1
+    · calc y % 2 = (y % 8) % 2 := hy2.symm
+           _ = 0 := h.2
+  clear hx2 hy2 hnot
   have hxlt : x % 8 < 8 := Nat.mod_lt _ (by norm_num)
   have hylt : y % 8 < 8 := Nat.mod_lt _ (by norm_num)
   interval_cases hx : x % 8 <;> interval_cases hy : y % 8 <;>
