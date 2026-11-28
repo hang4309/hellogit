@@ -60,3 +60,21 @@ Our independent `n=101,108` reproduction remains on branch `oeis-a343368-c1-2026
 7. If the exact result is already publicly proved, kill it. If only a weaker or adjacent result exists, state the remaining gap before admission.
 
 Search-negative evidence is not proof of worldwide novelty. Public results are prioritized; traditional literature is checked before admission. Only admitted candidates proceed to proof, exact verification, formalization where appropriate, and public GitHub release.
+
+## 4. CRIM Conjecture 4 — ordinary staircase Grundy values
+
+Source: Bašić–Gottlieb–Krnc, [arXiv:2606.16828v1](https://arxiv.org/abs/2606.16828v1), Conjecture 4.
+
+- Target: `G(S_n)=0` for even n; `G(S_n)=1` for n in `{1,3,5}`; `G(S_n)=2` for odd n>=7.
+- The paper already proves P/N status of staircases; exact positive Grundy values remain conjectural.
+- GitHub-first search found Raghav's finite `crim_sgall.c` computation and a public note explicitly saying the Grundy-value conjectures remain unsettled. No exact public proof or Lean theorem found.
+- Omega Institute issue #34411 is the adjacent padded-staircase Conjecture 5, not this target.
+- A proposed reduction is to classify one-row-deletion followers and their conjugate column-deletion followers; observed follower Grundy sets are `{0,3}` for n=3,5 and `{0,1,3}` for odd n>=7. This auxiliary pattern is unproved.
+- Full prior-art audit: [CRIM4_STAIRCASE_SG_PRIOR_ART.md](audit/priority/CRIM4_STAIRCASE_SG_PRIOR_ART.md).
+
+**Status:** admitted for a fresh proof attempt; no proof claimed yet.
+
+## 5. OEIS A397434 — killed as duplicate
+
+GitHub-first search found a complete paper proof and multiple public Lean proofs in HorneSci/oeis-proofs, lefttosolve2/open-math-agents, and the-omega-institute/trureturing. See [the prior-art audit](audit/priority/OEIS_A397434_PRIOR_ART.md). No duplicate proof work will be done.
+
