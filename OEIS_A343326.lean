@@ -21,12 +21,9 @@ def F5 (c d : ℕ) : ℕ := (c ^ 3 + d ^ 3) / 5
 theorem no_representation_101 :
     ¬ ∃ a b c d : ℕ, b < a ∧ d ≤ c ∧ F3 a b + F5 c d = 101 := by
   rintro ⟨a, b, c, d, hba, hdc, hsum⟩
-  have hfirst : (a ^ 3 + b ^ 3) / 3 ≤ 101 := by
-    dsimp [F3] at hsum
-    omega
-  have hsecond : (c ^ 3 + d ^ 3) / 5 ≤ 101 := by
-    dsimp [F5] at hsum
-    omega
+  dsimp [F3, F5] at hsum
+  have hfirst : (a ^ 3 + b ^ 3) / 3 ≤ 101 := by omega
+  have hsecond : (c ^ 3 + d ^ 3) / 5 ≤ 101 := by omega
   have hfirstBound : a ^ 3 + b ^ 3 < 306 := by omega
   have hsecondBound : c ^ 3 + d ^ 3 < 510 := by omega
   have ha : a ≤ 6 := by
@@ -48,12 +45,9 @@ theorem no_representation_101 :
 theorem no_representation_108 :
     ¬ ∃ a b c d : ℕ, b < a ∧ d ≤ c ∧ F3 a b + F5 c d = 108 := by
   rintro ⟨a, b, c, d, hba, hdc, hsum⟩
-  have hfirst : (a ^ 3 + b ^ 3) / 3 ≤ 108 := by
-    dsimp [F3] at hsum
-    omega
-  have hsecond : (c ^ 3 + d ^ 3) / 5 ≤ 108 := by
-    dsimp [F5] at hsum
-    omega
+  dsimp [F3, F5] at hsum
+  have hfirst : (a ^ 3 + b ^ 3) / 3 ≤ 108 := by omega
+  have hsecond : (c ^ 3 + d ^ 3) / 5 ≤ 108 := by omega
   have hfirstBound : a ^ 3 + b ^ 3 < 327 := by omega
   have hsecondBound : c ^ 3 + d ^ 3 < 545 := by omega
   have ha : a ≤ 6 := by
