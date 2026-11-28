@@ -53,7 +53,8 @@ def check_one_domino_family(max_sum: int = 8) -> int:
     for total in range(max_sum + 1):
         for a in range(total + 1):
             b = total - a
-            got = grundy(one_domino_word(a, b))
+            word = one_domino_word(a, b)
+            got = grundy(word)
             expected = None
             if total == 1:
                 expected = 3
