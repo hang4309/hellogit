@@ -82,6 +82,34 @@ Its conjugate has the corresponding doubled N-run. The factorization into `S_(n-
 
 The P/N DFA in the public CRIM literature recognizes Grundy-zero positions, but does not determine whether a nonzero position has Grundy value 1, 2 or 3. The missing work is therefore a positive-nimber classification for this one-defect word family.
 
+
+## 4. Exact composition-game encoding
+
+There is a second exact encoding that may be more useful for an induction than boundary words. Write the row lengths from bottom to top as
+
+`1 <= s_1 <= s_2 <= ... <= s_r`,
+
+and define the nonnegative increment sequence
+
+`c_1=s_1`, `c_i=s_i-s_(i-1)` for `i>=2`.
+
+Then `c_1>0`, all later `c_i>=0`, and the boundary word is exactly
+
+`E^(c_1) N E^(c_2) N ... E^(c_r) N`.
+
+The CRIM moves become the following moves on increment sequences:
+
+1. **Column deletion:** choose a positive increment `c_t` and decrease it by one. If `t=1` and it becomes zero, remove all leading zero increments, matching canonicalization of leading N's.
+2. **Row deletion:** if the deleted row is not the top row, replace adjacent increments `c_t,c_(t+1)` by their sum. If it is the top row, delete the last increment `c_r`.
+
+Proof of the encoding: a column `j` lies in the increment interval `s_(t-1)<j<=s_t`; deleting it decreases exactly the suffix of row lengths `s_t,...,s_r` by one, hence only `c_t` decreases. Deleting row `t<r` removes cumulative sum `s_t`, so the two neighboring gaps add; deleting the top row removes the final cumulative sum and therefore drops `c_r`.
+
+In this representation:
+- The staircase `S_n` is the all-ones sequence `(1,1,...,1)` of length n.
+- The one-hole follower `L_(n,i)` is `(1^(n-i),2,1^(i-2))` for `2<=i<=n`; `L_(n,1)` is `(1^(n-1))`.
+
+Thus the open subproblem is the exact Grundy classification of a **merge-and-decrement composition game** starting from a string of ones with one 2. This is an equivalent encoding of CRIM, not a reduction to a disjunctive sum: merging adjacent increments is a genuine move and components are not independent.
+
 ## 5. Next proof obligations
 
 1. Derive the exact row/column option families of `P(a,b)=S_a ⋄ [2] ⋄ S_b`, including the edge cases `a=0` or `b=0`.
