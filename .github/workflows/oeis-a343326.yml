@@ -1,0 +1,37 @@
+name: OEIS cube-floor counterexample verification
+
+on:
+  push:
+    branches: [oeis-a343326-c1-20261129]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exact exhaustive Python certificate
+        run: |
+          mkdir -p artifacts
+          python research/oeis_a343326_counterexamples.py 2>&1 | tee artifacts/counterexamples.log
+      - name: Install pinned Lean toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Lean counterexample proof
+        run: |
+          lake update
+          lake exe cache get
+          lake env lean OEIS_A343326.lean 2>&1 | tee artifacts/lean.log
+      - name: Upload exact certificates
+        uses: actions/upload-artifact@v4
+        with:
+          name: oeis-cube-floor-counterexamples
+          path: artifacts/*.log
