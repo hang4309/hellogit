@@ -164,6 +164,7 @@ theorem k4_normalized_residue (x y T : ℕ)
   have hformula : T + x ^ 2 + y ^ 2 = 4 * (x * y) := by
     nlinarith [hshape]
   have hmod := congrArg (fun n : ℕ => n % 8) hformula
+  clear hformula hshape
   have hx2 : (x % 8) % 2 = x % 2 :=
     Nat.mod_mod_of_dvd _ (by norm_num : 2 ∣ 8)
   have hy2 : (y % 8) % 2 = y % 2 :=
