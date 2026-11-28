@@ -1,0 +1,107 @@
+import Mathlib
+
+/-!
+# Lean formalization: primitive divisibility and finite residue filters
+
+This file formalizes the key divisibility reduction and the finite divisor
+classifications used in the informal proof of the six-value gcd statement.
+It does not yet formalize the Vieta descent or derive all residue hypotheses
+from the original Diophantine equation; see STATUS.md.
+-/
+
+/-- The normalized primitive variables force the key divisor bound.
+
+The hypotheses are the exact normalized identities obtained after writing
+a = g*x, b = g*y, gcd(x,y)=1:
+  g*T = 2*(x+y)
+  T + (x+y)^2 = (k+2)*x*y.
+-/
+theorem normalized_divisibility
+    (x y g k T : ℕ)
+    (hxy : Nat.Coprime x y)
+    (hscale : g * T = 2 * (x + y))
+    (hshape : T + (x + y)^2 = (k + 2) * (x * y)) :
+    T ∣ 2 * (k + 2) := by
+  let s := x + y
+  have hsx : Nat.Coprime s x := by
+    dsimp [s]
+    simpa using hxy.symm
+  have hsy : Nat.Coprime s y := by
+    dsimp [s]
+    simpa using hxy
+  have hsxy : Nat.Coprime s (x * y) := by
+    rw [Nat.coprime_comm, Nat.coprime_mul_iff_left]
+    exact ⟨hsx.symm, hsy.symm⟩
+  have hpow : Nat.Coprime (s ^ 2) (x * y) :=
+    Nat.Coprime.pow_left 2 hsxy
+  let d := Nat.gcd T (x * y)
+  have hdT : d ∣ T := by
+    dsimp [d]
+    exact Nat.gcd_dvd_left _ _
+  have hdxy : d ∣ x * y := by
+    dsimp [d]
+    exact Nat.gcd_dvd_right _ _
+  have hdsum : d ∣ T + s ^ 2 := by
+    rw [hshape]
+    simpa [Nat.mul_comm] using dvd_mul_of_dvd_left hdxy (k + 2)
+  have hdsq : d ∣ s ^ 2 :=
+    (Nat.dvd_add_iff_left hdT).mp hdsum
+  have hd1 : d = 1 :=
+    Nat.eq_one_of_dvd_coprimes hpow hdsq hdxy
+  have hTcop : Nat.Coprime T (x * y) := by
+    dsimp [d] at hd1
+    rw [Nat.coprime_iff_gcd_eq_one]
+    exact hd1
+  have hdiv2s : T ∣ 2 * s := by
+    refine ⟨g, ?_⟩
+    dsimp [s] at hscale ⊢
+    simpa [Nat.mul_comm] using hscale.symm
+  have hdiv2s2 : T ∣ 2 * s ^ 2 := by
+    convert dvd_mul_of_dvd_left hdiv2s s using 1 <;> ring
+  have hdiv2T : T ∣ 2 * T := by
+    refine ⟨2, ?_⟩
+    ring
+  have hdivsum : T ∣ 2 * s ^ 2 + 2 * T :=
+    dvd_add hdiv2s2 hdiv2T
+  have heq : 2 * s ^ 2 + 2 * T = 2 * (k + 2) * (x * y) := by
+    nlinarith [hshape]
+  have hdivprod : T ∣ (x * y) * (2 * (k + 2)) := by
+    rw [heq] at hdivsum
+    simpa [Nat.mul_comm, Nat.mul_left_comm, Nat.mul_assoc] using hdivsum
+  exact hTcop.dvd_of_dvd_mul_left hdivprod
+
+/-- Oddness plus divisibility by 10 leaves only 1 and 5. -/
+theorem divisor_ten_odd (T : ℕ) (hpos : 0 < T)
+    (hdiv : T ∣ 10) (hodd : T % 2 = 1) :
+    T = 1 ∨ T = 5 := by
+  have hle : T ≤ 10 := Nat.le_of_dvd (by norm_num) hdiv
+  interval_cases T <;> norm_num at *
+
+/-- The k=4, same-parity residue class leaves only divisor 2 of 12. -/
+theorem divisor_twelve_mod_eight_two (T : ℕ)
+    (hpos : 0 < T) (hdiv : T ∣ 12) (hmod : T % 8 = 2) :
+    T = 2 := by
+  have hle : T ≤ 12 := Nat.le_of_dvd (by norm_num) hdiv
+  interval_cases T <;> norm_num at *
+
+/-- The k=4, opposite-parity residue classes leave only divisor 3 of 12. -/
+theorem divisor_twelve_mod_eight_three_or_seven (T : ℕ)
+    (hpos : 0 < T) (hdiv : T ∣ 12)
+    (hmod : T % 8 = 3 ∨ T % 8 = 7) :
+    T = 3 := by
+  have hle : T ≤ 12 := Nat.le_of_dvd (by norm_num) hdiv
+  interval_cases T <;> norm_num at *
+
+/-- The k=6 residue classes leave only 4 and 8 among divisors of 16. -/
+theorem divisor_sixteen_mod_sixteen (T : ℕ)
+    (hpos : 0 < T) (hdiv : T ∣ 16)
+    (hmod : T % 16 = 4 ∨ T % 16 = 8) :
+    T = 4 ∨ T = 8 := by
+  have hle : T ≤ 16 := Nat.le_of_dvd (by norm_num) hdiv
+  interval_cases T <;> norm_num at *
+
+#print axioms normalized_divisibility
+#print axioms divisor_ten_odd
+#print axioms divisor_twelve_mod_eight_two
+#print axioms divisor_twelve_mod_eight_three_or_seven
+#print axioms divisor_sixteen_mod_sixteen
