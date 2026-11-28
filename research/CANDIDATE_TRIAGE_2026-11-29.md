@@ -40,10 +40,10 @@ GitHub searches for `Conjecture 5.18`, `d-s-1`, `B_d^(s)`, and exact boundary-co
 
 ### Source-version caveat
 
-The official [arXiv record](https://arxiv.org/abs/2606.22614) currently exposes v2, a shorter preprint. The 73-page expanded manuscript containing the exact label “Conjecture 5.18 (Sharp correction degree)” was retrieved from an unofficial mirror: https://arxiv.cnoctave.top/pdf/2606.22614. The expanded text says it consolidates the original and sequel preprints, but the “v3” label in the earlier candidate record is not confirmed by the official arXiv version history. The author GitHub repository corroborates the underlying Miura-ori counting programme and partial Lean results, but does not itself contain the expanded manuscript or a proof of Conjecture 5.18.
+The inspected 89-page expanded manuscript identifies itself as arXiv:2606.22614v3 [math.CO], dated 13 November 2026, and contains the exact label “Conjecture 5.18 (Sharp correction degree)” in Section 5. The retrieved official abstract endpoint still served the older abstract text; the v3 PDF copy was inspected through a public mirror, so the statement and version label are verified in the document, while canonical arXiv v3 file retrieval remains a source-access limitation. The author GitHub repository corroborates the underlying Miura-ori counting programme and partial Lean results, but does not itself contain a proof of Conjecture 5.18.
 
 Accordingly, treat this as an author-attributed expanded-draft conjecture whose exact release provenance should be confirmed before any public priority claim. No author was contacted.
 
 ### First central case attacked
 
-For `(d,s)=(10,5)`, the conjectured cap is degree at most 4. An exact transfer computation is being checked against three implementations and the source's degree-at-most-7 polynomiality theorem. See [the d=10,s=5 research note](GUPTA_D10_S5_RESULT.md) when finalized.
+For `(d,s)=(10,5)`, the conjectured cap is degree at most 4. The exact transfer certificate gives `beta_5=beta_6=beta_7=0` and `beta_4=2896`, conditional on the source polynomiality theorem and exact transfer implementations. A paper/code discrepancy in the linear coefficient of `p_10` was found; it is exactly affine and does not affect the target high-degree coefficients. See [the d=10,s=5 result note](GUPTA_D10_S5_RESULT.md).
