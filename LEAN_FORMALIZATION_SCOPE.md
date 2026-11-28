@@ -1,6 +1,6 @@
 # Current Lean formalization scope
 
-The Lean project is pinned to Lean 4.36.0 and Mathlib v4.36.0, with exact dependency revisions recorded in `lake-manifest.json`. `Main` is configured as the default Lake target.
+The Lean project is pinned to Lean 4.36.0 and Mathlib v4.36.0, with exact dependency revisions recorded in `lake-manifest.json`. `Main` is the default Lake target.
 
 ## Successfully compiled declarations
 
@@ -10,23 +10,36 @@ The Lean project is pinned to Lean 4.36.0 and Mathlib v4.36.0, with exact depend
 4. `divisor_twelve_mod_eight_three_or_seven`: the other relevant residue classes leave only 3 among divisors of 12.
 5. `divisor_sixteen_mod_sixteen`: the relevant residue classes leave only 4 and 8 among divisors of 16.
 6. `coprime_not_both_even`: coprime natural numbers cannot both be even.
-7. `k3_normalized_T_odd`: the k=3 normalized equation forces T odd.
-8. `k3_normalized_classification`: under the normalized identities and k=3, T is 1 or 5.
+7. `k3_normalized_T_odd` and `k3_normalized_classification`: the k=3 normalized branch.
+8. `k4_normalized_residue` and `k4_normalized_classification`: the k=4 normalized branch.
+9. `k6_normalized_residue` and `k6_normalized_classification`: the k=6 normalized branch.
 
 ## CI evidence
 
-- Core lemma build: https://github.com/hang4309/hellogit/actions/runs/46166279886 (success, run 14).
-- k=3 extension build: https://github.com/hang4309/hellogit/actions/runs/46167179724 (success, run 17).
-- Both used Lean 4.36.0, Mathlib v4.36.0, and explicit `lake build Main`.
-- The core lemma's `#print axioms` output contains only `propext`, `Classical.choice`, and `Quot.sound`, with no `sorryAx` or custom axiom.
-- Axiom print commands for the new k=3 declarations have been added; their output awaits the next build.
+- Core lemma: https://github.com/hang4309/hellogit/actions/runs/46166279886 (run 14, success).
+- k=3/k=4: https://github.com/hang4309/hellogit/actions/runs/46168967062 (run 28, success).
+- k=6: https://github.com/hang4309/hellogit/actions/runs/46169459506 (run 30, success).
+- All builds used Lean 4.36.0, Mathlib v4.36.0, and explicit `lake build Main`.
+- `#print axioms` reports only `propext`, `Classical.choice`, and `Quot.sound` for the formalized classification lemmas; no `sorryAx` or custom axiom.
+- The workflow now enables `axiom-audit: true`; the next run will validate this automated gate.
+
+## Theorem actually formalized
+
+Under normalized hypotheses:
+- gcd(x,y)=1;
+- g*T=2(x+y);
+- T+(x+y)^2=(k+2)*x*y;
+
+the three cases are formally proved:
+- k=3: T∈{1,5};
+- k=4: T∈{2,3};
+- k=6: T∈{4,8}.
 
 ## Not yet implemented
 
 - The exact original rational equation and its equivalence to the integer equation.
 - The normalization from a,b,gcd(a,b) to x,y,g and identification of the exact source statistic.
-- The Vieta descent proof of k ∈ {3,4,6}.
-- Derivation of k=4 and k=6 parity/modular-residue hypotheses from x,y.
+- The Vieta descent proof of k ∈ {3,4,6}, or an explicit source-citation boundary for the previously proved Remark 4.1.
 - The composed final theorem with all six attainment witnesses.
 
-The current Lean result verifies the core divisibility lemma and the normalized k=3 case only. It is not a formal proof of the full conjecture.
+The current Lean result proves the normalized classification branches, not yet the complete original conjecture.
