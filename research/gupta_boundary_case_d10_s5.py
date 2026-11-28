@@ -127,6 +127,8 @@ def main() -> int:
           "published p_10 formula. Not a proof of the uniform conjecture.")
     if not holdout_ok:
         return 2
+    if not target_ok:
+        return 1
     return 0
 
 
