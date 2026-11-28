@@ -42,6 +42,6 @@ A bounded d=10,s=5 computation is being audited separately in [the GUPTA researc
 
 ## Cube-floor representation claim
 
-**Counterexample found under the literal strict condition a>b.**
+**Refuted, but already solved in public prior art before this project began.**
 
-The exact source is [OEIS A343368](https://oeis.org/A343368); its definition is the displayed cube-floor representation count and Conjecture 1 asserts a(n)>0 for all n>=0. A343326 is a related cross-reference, not the source entry. Exact exhaustive enumeration finds no representation for n=101 or n=108 under the literal strict condition a>b, while both numbers are representable if a=b is allowed. See [the counterexample proof note](oeis_a343368_counterexamples.md), [Python certificate](oeis_a343368_counterexamples.py), and [Lean formalization](../OEIS_A343368.lean).
+The exact source is [OEIS A343368](https://oeis.org/A343368); its definition is the displayed cube-floor representation count and Conjecture 1 asserts a(n)>0 for all n>=0. A343326 is a related cross-reference, not the source entry. Exact exhaustive enumeration finds no representation for n=101 or n=108 under the literal strict condition a>b, while both numbers are representable if a=b is allowed. The same disproof had already been published by guirguispierre on 27 November 2026: [Python/C repository](https://github.com/guirguispierre/oeis-a343368-disproof) and [Lean 4 repository](https://github.com/guirguispierre/oeis-a343368-lean). Their commits predate this project's work. Our draft PR #3 was closed; this branch is retained only as an independent reproduction, not as a novel discovery.
