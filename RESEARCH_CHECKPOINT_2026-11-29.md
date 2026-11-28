@@ -1,48 +1,56 @@
 # Research checkpoint — 2026-11-29
 
-## Verified baseline
+## Verified Lean baseline
 
-The last confirmed successful Lean build is GitHub Actions run 14:
-- Run: https://github.com/hang4309/hellogit/actions/runs/46166279886
-- Tested commit: `0b787cac289d3bb8171bd41a6110c1fd8e0dcdc2`
-- Lean 4.36.0 / Mathlib v4.36.0
-- `lake build Main`: success, 18,252 Lake jobs.
-- `#print axioms` executed for all five declarations.
-- No `sorryAx`, `admit`, or custom axiom appeared.
+The current research branch has a successful pinned Lean 4.36.0 + Mathlib v4.36.0 build.
 
-The compiled declarations prove the primitive normalized divisibility lemma and four finite divisor filters. They do not constitute a formalization of the full original conjecture.
+### Run 14
+- https://github.com/hang4309/hellogit/actions/runs/46166279886
+- Core normalized divisibility lemma and finite filters compiled.
 
-## Current unverified extension
+### Run 22
+- https://github.com/hang4309/hellogit/actions/runs/46168967062
+- k=3 and k=4 normalized residue/classification theorems compiled.
 
-The research branch now adds:
-- `coprime_not_both_even`;
-- `k3_normalized_T_odd`;
-- `k3_normalized_classification`.
+### Run 30
+- https://github.com/hang4309/hellogit/actions/runs/46169459506
+- k=6 normalized residue/classification theorem compiled.
 
-These additions are committed but were not part of successful run 14. The next CI run must compile them before they are treated as verified.
+### Run 31
+- https://github.com/hang4309/hellogit/actions/runs/46169825431
+- Clean build and automated axiom audit succeeded.
+- Audit checked 40 declarations in Main.
+- Allowed axioms: propext, Classical.choice, Quot.sound.
+- No sorryAx, admit, or custom axiom.
 
-## Current CI
+## Mathematical status
 
-Run 15 is the push-triggered build for commit `05b2457785f8b810f047f62aee1b273f19716b38`, which includes the new k=3 lemmas and the research-branch CI trigger:
-https://github.com/hang4309/hellogit/actions/runs/46166934297
+Under the normalized hypotheses
+- gcd(x,y)=1;
+- g*T=2(x+y);
+- T+(x+y)^2=(k+2)*x*y;
 
-Its status must be checked before claiming the k=3 formalization compiled.
+Lean now proves:
+- k=3 -> T ∈ {1,5};
+- k=4 -> T ∈ {2,3};
+- k=6 -> T ∈ {4,8}.
 
-## Remaining proof obligations
+This is a formally verified normalized classification, not yet a Lean proof of the original conjecture.
 
-1. Compile and audit the k=3 parity derivation and classification.
-2. Formalize k=4 residue derivation from coprimality and the normalized equation; prove both parity branches.
-3. Formalize k=6 residue derivation; rule out opposite parity using the divisor-of-16 constraint.
-4. Prove the rational equation is equivalent to the cleared-denominator integer equation for positive a,b.
-5. Normalize by g=gcd(a,b), derive x,y coprime and the two normalized identities, and identify T with the exact source statistic.
-6. Formalize Vieta descent proving k∈{3,4,6}.
-7. Compose the exact final classification theorem and six attainment witnesses.
-8. Re-run a clean build, inspect final `#print axioms`, and obtain human mathematical review.
-9. Continue bounded novelty and priority checks.
+## Next proof obligations
+
+1. Prove equivalence of the original rational equation and the cleared-denominator integer equation.
+2. Define g=gcd(a,b), x=a/g, y=b/g, and T=2(a+b)/g^2; prove gcd(x,y)=1.
+3. Derive g*T=2(x+y) and T+(x+y)^2=(k+2)xy from the original equation.
+4. Compose the three normalized cases into the exact original theorem.
+5. Formalize or explicitly cite the source's Vieta descent establishing k ∈ {3,4,6}.
+6. Add the six attainment witnesses to the final theorem.
+7. Re-run the clean build and automated axiom audit.
+8. Obtain human number-theorist review and broader priority search.
 
 ## Kill criteria
 
 - Any counterexample to the exact source statement kills the claimed proof.
 - Any mismatch between the Lean statement and source quantifiers/definitions downgrades the result.
-- Any `sorryAx`, custom axiom, or unverified external trust boundary blocks certification.
-- A passing partial build must never be described as a full conjecture proof.
+- Any sorryAx, custom axiom, or unverified external trust boundary blocks certification.
+- A passing normalized theorem must never be described as a full conjecture proof.
