@@ -36,8 +36,15 @@ jobs:
           mkdir -p artifacts
           python research/gupta_boundary_case_d10_s5.py 2>&1 | tee artifacts/gupta_d10_s5.log
 
+      - name: Independently rederive p_10 from the 25 published high-region nodes
+        env:
+          GUPTA_CODE_DIR: /tmp/gupta-lab/math/gupta2026degseq/code
+          GUPTA_COMMIT: 064e1a5551c1616ca7623a06f8989e742b2b31ee
+        run: |
+          python research/verify_p10_formula.py 2>&1 | tee artifacts/p10_interpolation_check.log
+
       - name: Upload computation log
         uses: actions/upload-artifact@v4
         with:
           name: gupta-d10-s5-exact-certificate
-          path: artifacts/gupta_d10_s5.log
+          path: artifacts/*.log
