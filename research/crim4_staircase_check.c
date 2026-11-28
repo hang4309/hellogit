@@ -222,6 +222,18 @@ static int check(int max_n) {
                 printf("{expected:%d}", expected);
                 ok = 0;
             }
+            const uint32_t option_mask = follower_values(word, len);
+            if (expected == 1 &&
+                (!has(option_mask, 0) || has(option_mask, 1))) {
+                printf("{bad-SG1-mex}");
+                ok = 0;
+            }
+            if (expected == 3 &&
+                (!has(option_mask, 0) || !has(option_mask, 1) ||
+                 !has(option_mask, 2) || has(option_mask, 3))) {
+                printf("{bad-SG3-mex}");
+                ok = 0;
+            }
         }
         printf("\n");
     }
