@@ -1,6 +1,6 @@
 # Exact counterexamples to the strict cube-floor representation claim
 
-**Status:** mathematically exhaustive finite counterexamples. The restored direct-enumeration Lean proof previously compiled successfully; the hardened current CI rerun is pending.  
+**Status:** mathematically exhaustive finite counterexamples, independently reproduced here; the same counterexample was already publicly established on GitHub by guirguispierre on 2026-11-27. This branch is not a novel result and makes no priority claim.  
 **Target formula:**  
 [
 n=\left\lfloor\frac{a^3+b^3}{3}\right\rfloor+
@@ -73,3 +73,12 @@ The Python certificate uses exact integer arithmetic and finite bounds derived f
 ## Related second conjecture
 
 A separate variant replaces the first denominator 3 by 4. A bitset exhaustive search found no counterexample through (10^6), but this is only bounded computation and does not prove that variant.
+
+### Prior-art result (checked 2026-11-29)
+
+A GitHub-first search found the same disproof already published by `guirguispierre` on 27 November 2026, before this project's work:
+
+- [Python exhaustive disproof and C sweep](https://github.com/guirguispierre/oeis-a343368-disproof), initial commit `e84738546b384d1f83bcc5d6cdcbc69bd0a1d8d2` (2026-11-27 04:22 UTC); follow-up adds a sweep to 10^8.
+- [Lean 4 kernel proof](https://github.com/guirguispierre/oeis-a343368-lean), commit `30cebf0635076d92cc180c2edbae355d4801eb30` (2026-11-27 05:02 UTC), proving `a(101)=0` and `Conjecture 1 false` with axiom closure `[propext, Quot.sound]`.
+
+Their Python code also verifies the OEIS worked examples and both zero counts. Their Lean proof establishes one counterexample (101), which is sufficient to refute the universal conjecture; our branch's two-counterexample formalization is therefore not a novel result. The current draft PR #3 was closed rather than merged. This branch is retained as an independent reproducibility record only; no priority claim is made.
