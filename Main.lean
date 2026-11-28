@@ -249,3 +249,77 @@ theorem k6_normalized_classification (x y g T : ℕ)
 
 #print axioms k6_normalized_residue
 #print axioms k6_normalized_classification
+
+
+/-- Normalize a positive natural solution of the cleared-denominator equation.
+
+The resulting variables satisfy the exact primitive identities used by the
+three formally verified k-cases, and T is the natural quotient
+2*(a+b)/gcd(a,b)^2.
+-/
+theorem normalize_nat_solution (a b k : ℕ)
+    (ha : 0 < a) (hb : 0 < b)
+    (hEq : a ^ 2 + b ^ 2 + 2 * (a + b) = k * a * b) :
+    ∃ g x y T : ℕ,
+      a = g * x ∧
+      b = g * y ∧
+      Nat.Coprime x y ∧
+      0 < g ∧
+      g * T = 2 * (x + y) ∧
+      T + (x + y) ^ 2 = (k + 2) * (x * y) ∧
+      g * g * T = 2 * (a + b) := by
+  let g := Nat.gcd a b
+  let x := a / g
+  let y := b / g
+  have hgpos : 0 < g := by
+    dsimp [g]
+    exact Nat.gcd_pos_of_pos_left b ha
+  have hax : a = g * x := by
+    dsimp [x]
+    exact (Nat.mul_div_cancel' (Nat.gcd_dvd_left a b)).symm
+  have hby : b = g * y := by
+    dsimp [y]
+    exact (Nat.mul_div_cancel' (Nat.gcd_dvd_right a b)).symm
+  have hxy : Nat.Coprime x y := by
+    dsimp [x, y, g]
+    exact Nat.coprime_div_gcd_div_gcd (Nat.gcd_pos_of_pos_left b ha)
+  have hEq' : (g * x) ^ 2 + (g * y) ^ 2 + 2 * (g * x + g * y) =
+      k * (g * x) * (g * y) := by
+    simpa [hax, hby] using hEq
+  have hEq'' : g * g * (x ^ 2 + y ^ 2) + 2 * g * (x + y) =
+      g * g * (k * x * y) := by
+    nlinarith [hEq']
+  have hle : x ^ 2 + y ^ 2 ≤ k * x * y := by
+    nlinarith [hEq'']
+  have hfactor : g * g * (k * x * y - (x ^ 2 + y ^ 2)) =
+      2 * g * (x + y) := by
+    rw [Nat.mul_sub_left_distrib]
+    omega
+  have hdiv : g * g ∣ 2 * (a + b) := by
+    refine ⟨k * x * y - (x ^ 2 + y ^ 2), ?_⟩
+    calc
+      2 * (a + b) = 2 * (g * x + g * y) := by rw [hax, hby]
+      _ = 2 * g * (x + y) := by ring
+      _ = g * g * (k * x * y - (x ^ 2 + y ^ 2)) := hfactor.symm
+  let T := 2 * (a + b) / (g * g)
+  have hquot : g * g * T = 2 * (a + b) := by
+    dsimp [T]
+    exact Nat.mul_div_cancel' hdiv
+  have hscaleMul : g * g * T = 2 * g * (x + y) := by
+    calc
+      g * g * T = 2 * (a + b) := hquot
+      _ = 2 * (g * x + g * y) := by rw [hax, hby]
+      _ = 2 * g * (x + y) := by ring
+  have hscale : g * T = 2 * (x + y) :=
+    (Nat.mul_left_cancel_iff hgpos).mp (by simpa [Nat.mul_assoc] using hscaleMul)
+  have hscaled : g * g * (T + x ^ 2 + y ^ 2) =
+      g * g * (k * x * y) := by
+    nlinarith [hEq'', hscaleMul]
+  have hg2pos : 0 < g * g := Nat.mul_pos hgpos hgpos
+  have hprimitive : T + x ^ 2 + y ^ 2 = k * x * y :=
+    (Nat.mul_left_cancel_iff hg2pos).mp hscaled
+  have hshape : T + (x + y) ^ 2 = (k + 2) * (x * y) := by
+    nlinarith [hprimitive]
+  exact ⟨g, x, y, T, hax, hby, hxy, hgpos, hscale, hshape, hquot⟩
+
+#print axioms normalize_nat_solution
