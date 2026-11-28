@@ -125,7 +125,9 @@ theorem k3_normalized_T_odd (x y T : ℕ)
     (hshape : T + (x + y) ^ 2 = 5 * (x * y)) :
     T % 2 = 1 := by
   have hnot := coprime_not_both_even x y hxy
-  have hmod := congrArg (fun n : ℕ => n % 2) hshape
+  have hformula : T + x ^ 2 + y ^ 2 = 3 * (x * y) := by
+    nlinarith [hshape]
+  have hmod := congrArg (fun n : ℕ => n % 2) hformula
   rcases Nat.mod_two_eq_zero_or_one x with hx | hx
   · rcases Nat.mod_two_eq_zero_or_one y with hy | hy
     · exact (hnot ⟨hx, hy⟩).elim
