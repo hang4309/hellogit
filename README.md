@@ -36,7 +36,7 @@ The complete research archive also records:
 - OEIS A156276: an exact Euler-polynomial denominator formula and corrected recurrence onset.
 - OEIS A324017: a counterexample to the literal third annotation and a valuation result.
 - A302188, A302181, A385252: known-result corollaries or source-scope corrections, not claimed as new discoveries.
-- OEIS A343368: exact counterexamples at n=101 and n=108 to the literal strict-inequality representation conjecture; see [the proof note](research/oeis_a343368_counterexamples.md), [Lean proof](OEIS_A343368.lean), and [CI workflow](.github/workflows/oeis-a343368.yml).
+- OEIS A343368: independently reproduced exact counterexamples at n=101 and n=108, but the same disproof and Lean proof were already public on 2026-11-27; see the [prior Python/C repository](https://github.com/guirguispierre/oeis-a343368-disproof), [prior Lean repository](https://github.com/guirguispierre/oeis-a343368-lean), and this branch's [prior-art audit](research/GITHUB_FIRST_TRIAGE_2026-11-29.md). No novelty claim is made.
 - CRIM and Erdős targets: finite computation and exploratory reductions only.
 
 The full 32-candidate database, research archive, exact computation outputs, audit records, LaTeX source, two-page PDF, and checksum manifest are distributed in the companion ZIP archive supplied with this release. This GitHub repository is the curated public landing page and main proof record, not the entire ZIP mirrored file-by-file.
