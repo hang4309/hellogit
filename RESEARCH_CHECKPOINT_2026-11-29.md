@@ -4,7 +4,7 @@
 
 The full formalization passed at commit
 `45d4267cf037dbed18a3b62f72c5bdcc9b6f708f`:
-https://github.com/hang4309/hellogit/actions/runs/46170355328
+https://github.com/hang4309/open-math-research/actions/runs/46170355328
 
 The proof now covers every mathematical obligation previously listed:
 original rational equation; gcd normalization; exact statistic identification;
