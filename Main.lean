@@ -45,7 +45,7 @@ theorem normalized_divisibility
     rw [hshape]
     simpa [Nat.mul_comm] using dvd_mul_of_dvd_left hdxy (k + 2)
   have hdsq : d ∣ s ^ 2 :=
-    (Nat.dvd_add_iff_right hdT).mp hdsum
+    (Nat.dvd_add_iff_right hdT).mpr hdsum
   have hd1 : d = 1 :=
     Nat.eq_one_of_dvd_coprimes hpow hdsq hdxy
   have hTcop : Nat.Coprime T (x * y) := by
