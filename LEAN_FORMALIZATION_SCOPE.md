@@ -21,7 +21,7 @@ The Lean project is pinned to Lean 4.36.0 and Mathlib v4.36.0, with exact depend
 - k=6: https://github.com/hang4309/hellogit/actions/runs/46169459506 (run 30, success).
 - All builds used Lean 4.36.0, Mathlib v4.36.0, and explicit `lake build Main`.
 - `#print axioms` reports only `propext`, `Classical.choice`, and `Quot.sound` for the formalized classification lemmas; no `sorryAx` or custom axiom.
-- The workflow now enables `axiom-audit: true`; the next run will validate this automated gate.
+- The workflow enforces `axiom-audit: true`; run 31 audited 40 declarations and passed the allowlist [propext, Classical.choice, Quot.sound].
 
 ## Theorem actually formalized
 
