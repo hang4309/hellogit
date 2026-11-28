@@ -51,7 +51,7 @@ All searches used **search engine 1**. A 365-day recency parameter was supplied 
 | 17 | `"Fibonacci Numbers and Vieta Jumping" "Conjecture" solved` |
 | 18 | `"2605.19083" "v3"` |
 
-The result sets did not produce an independently authored exact resolution. The journal-domain query did not locate a journal-hosted version. Results from mirrors, aggregator summaries, and unrelated pages were not used as authority for the theorem's status. One mirror's snippet lost the square in the denominator; the primary HTML and author PDF settle that transcription issue. The repository `hang4309/hellogit` is the current project's own work and must not be counted as independent prior art or independent verification. Query 11 excluded GitHub as one discovery pass; the other relevant searches did not impose that exclusion.
+The result sets did not produce an independently authored exact resolution. The journal-domain query did not locate a journal-hosted version. Results from mirrors, aggregator summaries, and unrelated pages were not used as authority for the theorem's status. One mirror's snippet lost the square in the denominator; the primary HTML and author PDF settle that transcription issue. The repository `hang4309/open-math-research` is the current project's own work and must not be counted as independent prior art or independent verification. Query 11 excluded GitHub as one discovery pass; the other relevant searches did not impose that exclusion.
 
 ## Limits and review disposition
 
