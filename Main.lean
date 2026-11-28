@@ -126,10 +126,16 @@ theorem k3_normalized_T_odd (x y T : ℕ)
     T % 2 = 1 := by
   have hnot := coprime_not_both_even x y hxy
   have hmod := congrArg (fun n : ℕ => n % 2) hshape
-  have hxlt : x % 2 < 2 := Nat.mod_lt _ (by norm_num)
-  have hylt : y % 2 < 2 := Nat.mod_lt _ (by norm_num)
-  interval_cases hx : x % 2 <;> interval_cases hy : y % 2 <;>
-    simp_all [Nat.add_mod, Nat.mul_mod, Nat.pow_mod] <;> omega
+  rcases Nat.mod_two_eq_zero_or_one x with hx | hx
+  · rcases Nat.mod_two_eq_zero_or_one y with hy | hy
+    · exact (hnot ⟨hx, hy⟩).elim
+    · simp [hx, hy, Nat.add_mod, Nat.mul_mod, Nat.pow_mod] at hmod
+      omega
+  · rcases Nat.mod_two_eq_zero_or_one y with hy | hy
+    · simp [hx, hy, Nat.add_mod, Nat.mul_mod, Nat.pow_mod] at hmod
+      omega
+    · simp [hx, hy, Nat.add_mod, Nat.mul_mod, Nat.pow_mod] at hmod
+      omega
 
 /-- Combining the normalized divisor bound with the k=3 residue filter. -/
 theorem k3_normalized_classification (x y g T : ℕ)
