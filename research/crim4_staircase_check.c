@@ -43,7 +43,7 @@ static int value_of(uint64_t word, int len) {
     }
     if (len == 0) return 0;
     if (len < 2 || len > MAX_LENGTH) {
-        fprintf(stderr, "invalid canonical length %d\\n", len);
+        fprintf(stderr, "invalid canonical length %d\n", len);
         exit(EXIT_FAILURE);
     }
     const uint64_t middle = (word >> 1) & ((UINT64_C(1) << (len - 2)) - 1);
@@ -55,7 +55,7 @@ static void build_table(int max_length) {
         const uint64_t count = UINT64_C(1) << (len - 2);
         grundy[len] = calloc((size_t)count, sizeof(uint8_t));
         if (!grundy[len]) {
-            fprintf(stderr, "allocation failed at length %d\\n", len);
+            fprintf(stderr, "allocation failed at length %d\n", len);
             exit(EXIT_FAILURE);
         }
 
@@ -72,7 +72,7 @@ static void build_table(int max_length) {
                 }
                 const int child = value_of(delete_at(word, len, at), len - 1);
                 if (child >= 32) {
-                    fprintf(stderr, "nimber %d exceeds certificate mask\\n", child);
+                    fprintf(stderr, "nimber %d exceeds certificate mask\n", child);
                     exit(EXIT_FAILURE);
                 }
                 options |= UINT32_C(1) << child;
@@ -83,7 +83,7 @@ static void build_table(int max_length) {
             grundy[len][middle] = (uint8_t)mex;
             if (mex > maximum) maximum = mex;
         }
-        fprintf(stderr, "length=%d states=%" PRIu64 " maxSG=%d\\n",
+        fprintf(stderr, "length=%d states=%" PRIu64 " maxSG=%d\n",
                 len, count, maximum);
     }
 }
@@ -119,7 +119,7 @@ static int check(int max_n) {
         const int expected = (n % 2 == 0) ? 0 :
             ((n == 1 || n == 3 || n == 5) ? 1 : 2);
         if (stair_value != expected) {
-            printf("FAIL staircase n=%d observed=%d expected=%d\\n",
+            printf("FAIL staircase n=%d observed=%d expected=%d\n",
                    n, stair_value, expected);
             ok = 0;
         }
@@ -164,7 +164,7 @@ static int check(int max_n) {
                 (!has(options, 0) || !has(options, 1) ||
                  !has(options, 2) || has(options, 3))) ok = 0;
         }
-        printf("\\n");
+        printf("\n");
     }
     return ok;
 }
@@ -172,7 +172,7 @@ static int check(int max_n) {
 int main(int argc, char **argv) {
     const int max_n = (argc > 1) ? atoi(argv[1]) : 10;
     if (max_n < 1 || 2 * max_n > MAX_LENGTH) {
-        fprintf(stderr, "max n must be in [1,%d]\\n", MAX_LENGTH / 2);
+        fprintf(stderr, "max n must be in [1,%d]\n", MAX_LENGTH / 2);
         return EXIT_FAILURE;
     }
     build_table(2 * max_n);
