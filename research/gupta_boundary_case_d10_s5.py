@@ -31,6 +31,8 @@ sys.path.insert(0, CODE)
 
 from fast_dp_nb2 import Ed_DP_capped_nb2
 from column_dp import Ed_DP
+from transfer_matrix import vpoly
+import sympy as sp
 
 D = 10
 S = 5
@@ -86,13 +88,15 @@ def main() -> int:
     fast = Ed_DP_capped_nb2(S, max(HOLDOUTS), D)
     print("Computing separate Python pair-DP for cross-check ...", flush=True)
     ref = Ed_DP(S, max(HOLDOUTS))
+    print("Computing independent anchored full-polynomial transfer for cross-check ...", flush=True)
 
     rows = {}
     for n in NODES + HOLDOUTS:
         ef = int(fast[n].get(D, 0))
         er = int(ref[n].get(D, 0))
-        if ef != er:
-            raise AssertionError(f"transfer engines disagree at n={n}: {ef} != {er}")
+        efull = int(vpoly(S, n, anchor=True).get(D, 0))
+        if ef != er or ef != efull:
+            raise AssertionError(f"transfer engines disagree at n={n}: numba={ef}, pair-DP={er}, full-poly={efull}")
         pv = p10(S, n)
         b = F(ef) - pv
         rows[n] = b
