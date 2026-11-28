@@ -191,7 +191,7 @@ static int check(int max_n) {
      * Check the stronger empirical formula for every one-domino composition
      * P(a,b)=(1^a,2,1^b) whose boundary word fits in the computed table.
      */
-    const max_sum = max_n - 2;
+    const int max_sum = max_n - 2;
     for (int sum = 0; sum <= max_sum; ++sum) {
         printf("P(a,b), a+b=%d:", sum);
         for (int a = 0; a <= sum; ++a) {
@@ -221,7 +221,7 @@ static int check(int max_n) {
                 ok = 0;
             }
         }
-        printf("\\n");
+        printf("\n");
     }
     return ok;
 }
