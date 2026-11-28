@@ -70,7 +70,7 @@ Source: Bašić–Gottlieb–Krnc, [arXiv:2606.16828v1](https://arxiv.org/abs/26
 - GitHub-first search found Raghav's finite `crim_sgall.c` computation and a public note explicitly saying the Grundy-value conjectures remain unsettled. No exact public proof or Lean theorem found.
 - Omega Institute issue #34411 is the adjacent padded-staircase Conjecture 5, not this target.
 - A proposed reduction is to classify one-row-deletion followers and their conjugate column-deletion followers; observed follower Grundy sets are `{0,3}` for n=3,5 and `{0,1,3}` for odd n>=7. This auxiliary pattern is unproved.
-- Full prior-art audit: [CRIM4_STAIRCASE_SG_PRIOR_ART.md](audit/priority/CRIM4_STAIRCASE_SG_PRIOR_ART.md).
+- Full prior-art audit: [CRIM4_STAIRCASE_SG_PRIOR_ART.md](audit/priority/CRIM4_STAIRCASE_SG_PRIOR_ART.md). Current research branch: [crim4-staircase-sg-20261129](https://github.com/hang4309/open-math-research/tree/crim4-staircase-sg-20261129), with the [one-hole follower proof plan](https://github.com/hang4309/open-math-research/blob/crim4-staircase-sg-20261129/research/CRIM4_STAIRCASE_SG_PROOF_PLAN.md).
 
 **Status:** admitted for a fresh proof attempt; no proof claimed yet.
 
