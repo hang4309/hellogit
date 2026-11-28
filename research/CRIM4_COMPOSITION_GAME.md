@@ -59,7 +59,7 @@ Deleting the row at top-to-bottom index i:
 Equivalently, in partition/meld notation:
 `L_(n,i)=S_(n-i) ⋄ [2] ⋄ S_(i-2)`.
 
-Write `P(a,b)=(1^a,2,1^b)`. Then `a+b=n-2), and the staircase conjecture reduces to the Grundy values of `P(a,b)` when `a+b` is odd.
+Write `P(a,b)=(1^a,2,1^b)`. Then `a+b=n-2`, and the staircase conjecture reduces to the Grundy values of `P(a,b)` when `a+b` is odd.
 
 ## 4. Stronger empirical pattern
 
