@@ -52,11 +52,11 @@ Every move from `X_d(a,b)` is in exactly one of these classes.
 
 These cases are exhaustive because the increment encoding has only three legal move types: decrement a positive increment, merge adjacent increments, or delete the final increment.
 
-## 3. Perpendicular-response lemma with all boundary indices
+## 3. Cross-axis response lemma with all boundary indices
 
 Let the increment sequence be `c=(c_1,...,c_{N+1})=(1^a,d,1^b)`, where `N=a+b`. Let `s_i=c_1+...+c_i` be the bottom-to-top row lengths.
 
-The response used below is the standard perpendicular response:
+The response used below is the standard cross-axis response:
 - after deleting bottom-to-top row (i), delete column (s_i) of the resulting partition;
 - after deleting column (j), delete the row whose top-to-bottom index is the original height of column (j).
 
@@ -141,7 +141,7 @@ Thus (N=5) is a valid finite base case: every position has options of SG 0, 1, a
 
 ### Critical mex correction
 
-The perpendicular-response lemma says that a non-central child (Y) has a reply to an even-total (X_4) position. If that target is SG 1, this proves only
+The cross-axis response lemma says that a non-central child (Y) has a reply to an even-total (X_4) position. If that target is SG 1, this proves only
 ```
 G(Y) != 1.
 ```
