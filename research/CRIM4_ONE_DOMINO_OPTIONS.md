@@ -78,7 +78,7 @@ The finite data support the odd-sum formula, but they do not prove it for arbitr
 
 ## 4. What is still missing
 
-The options of `P(a,b)` introduce three new kinds of families:
+The options of `P(a,b)` introduce three structural defect families plus the even-sum one-domino family:
 - one-zero compositions;
 - two-domino compositions;
 - one-three compositions.
@@ -87,72 +87,54 @@ A proof must classify enough of these families to establish the required mex mas
 
 The next attack is to find response pairings between these option families, ideally using the source's parallel/perpendicular response machinery and meld lemmas. Every proposed pairing must be checked against the exact option taxonomy above, including the edge cases `a=0`, `b=0`, `a=1`, and `b=1`.
 
-## 5. Empirical child-family reduction (new proof target)
+## 5. Four-family induction target
 
-The exact option taxonomy splits the children of an odd-sum one-domino position into four structured families. Finite exact recursion suggests the following stronger family lemmas.
-
-Define:
-- `Z_L(u,v,w)=(1^u,0,1^v,2,1^w)`, with `u>=1`;
+The exact option taxonomy splits the children of an odd-sum one-domino position into four parameterized families. Define:
+- `Z_L(u,v,w)=(1^u,0,1^v,2,1^w)), with `u>=1`;
 - `Z_R(u,v,w)=(1^u,2,1^v,0,1^w)`, with `u>=0`;
 - `D(a,b,c)=(1^a,2,1^b,2,1^c)`;
 - `T(a,b)=(1^a,3,1^b)`.
 
-The parameter totals below count the number of 1-increments, not the sum of all increments.
+The parameter totals count the number of 1-increments, not the sum of all increments.
 
 ### Candidate child-family lemmas
 
-For even `m>=6):
+For even `m>=6`:
 1. Every `Z_L(u,v,w)` and `Z_R(u,v,w)` with `u+v+w=m` has Grundy value in `{0,2}`.
 2. Every `T(a,b)` with `a+b=m` has Grundy value exactly 2.
-3. For the even-sum one-domino positions `P(a,b)` with `a+b=m`:
+3. For even-sum one-domino positions `P(a,b)` with `a+b=m`:
    - `G(P(a,b))=1` if `a>b`;
    - `G(P(a,b))=3` if `a<b`;
-   - `G(P(a,a))=5` when `m=6), and `4` for even `m>=8`.
+   - `G(P(a,a))=5` when `m=6`, and `4` for even `m>=8`.
 
-For odd `m>=5), every `D(a,b,c)` with `a+b+c=m` appears to have Grundy value in `{0,2}`.
+For odd `m>=5`, every `D(a,b,c)` with `a+b+c=m` appears to have Grundy value in `{0,2}`.
 
-These are finite-data conjectures, not theorems. The C DP has now been extended to test the full parameter ranges that fit in its length-30 table; the independent Python checker tests the smaller cases.
+These are finite-data conjectures, not theorems.
 
 ### Why these lemmas would prove the odd one-domino formula
 
-Let `P(a,b)) have odd `a+b>=7`.
+Let `P(a,b)` have odd `a+b>=7`.
 
-- The central decrement gives an even staircase, hence SG 0.
-- Every internal decrement of a 1 gives a `Z_L` or `Z_R` child, with SG in `{0,2}).
-- Every merge of two 1s gives a `D) child, with SG in `{0,2}).
-- Every merge of the central 2 with an adjacent 1 gives a `T) child, with SG 2.
-- The remaining end decrement/top-row deletion moves are even-sum one-domino positions `P(a-1,b)` and `P(a,b-1)`, whose candidate formula determines whether they have SG 1 or avoid it.
+- Decrementing the central `2` gives the even staircase `S_(a+b+1)`, hence SG 0.
+- Every internal decrement of a `1` gives a `Z_L` or `Z_R) child, with SG in `{0,2}`.
+- Every merge of two adjacent `1`s gives a `D) child, with SG in `{0,2}`.
+- Every merge of the central `2` with an adjacent `1` gives a `T) child, with SG 2.
+- The remaining first-increment decrement and last-increment deletion give even-sum one-domino positions `P(a-1,b)` and `P(a,b-1)` when those moves exist.
 
-If `a<b`, both even-sum P-children have no SG 1 (they are on the left-heavy/right-heavy side or diagonal), while the other child families have values only 0 or 2. Thus the mex is 1.
+If `a<b`, every existing even-sum `P)-child is either on the `a<b` side (SG 3) or on the diagonal (SG 4 or 5); none has SG 1. The other child families have values only 0 or 2. Thus the mex is 1.
 
-If `a>b`, the child `P(a,b-1)` is even-sum with first parameter larger, so it has SG 1; a `T)-child supplies SG 2, and the central decrement supplies SG 0. All child-family lemmas exclude SG 3, so the mex is 3.
+If `a>b` and `b>=1`, the child `P(a,b-1)` has even total at least 6 and first parameter larger, so it has SG 1. If `b=0`, then `a>=7` and the first-increment decrement gives `P(a-1,0)`, an even-sum off-diagonal position with SG 1. A `T)-child supplies SG 2, and the central decrement supplies SG 0. All child-family lemmas exclude SG 3, so the mex is 3.
 
-This reduces the staircase proof to four explicit family lemmas. The remaining hard work is to prove the `Z`, `D`, `T`, and even-`P` classifications by parallel/perpendicular response strategies or another structural invariant.
+This reduces the staircase proof to four explicit family lemmas. The remaining hard work is to prove the `Z`, `D`, `T`, and even-`P` classifications by parallel/perpendicular response strategies, balanced-rectair meld results, or another structural invariant.
 
-## 6. The next induction layer: four child families
+## 6. Current finite checks
 
-The option taxonomy suggests a stronger decomposition. For the odd-sum target `P(a,b)), the non-`P` children belong to four parameterized families:
+The C bit-mask DP enumerates every parameter split in these ranges within its length-30 table:
+- `Z_L,Z_R`: even `u+v+w` from 6 through 12;
+- `T): even `a+b` from 6 through 12;
+- `D): odd `a+b+c` from 5 through 11;
+- even `P): totals 6, 8, 10 and 12.
 
-- `Z_L(u,v,w)=(1^u,0,1^v,2,1^w)`, `u>=1`;
-- `Z_R(u,v,w)=(1^u,2,1^v,0,1^w)`, `u>=0`;
-- `D(a,b,c)=(1^a,2,1^b,2,1^c)`;
-- `T(a,b)=(1^a,3,1^b)`.
+The independent Python string recursion checks the same families through total 8. The C and Python child-family sweeps passed in [run 46204906609](https://github.com/hang4309/open-math-research/actions/runs/46204906609) and [run 46204938521](https://github.com/hang4309/open-math-research/actions/runs/46204938521); Python checked 219 child-family positions.
 
-The finite data suggest the following exact classification on the parameter ranges generated by an odd-sum `P(a,b)` with `a+b>=7`:
-
-1. **One-zero families:** if `u+v+w` is even and at least 6, then `G(Z_L),G(Z_R) in {0,2}`.
-2. **One-three family:** if `a+b` is even and at least 6, then `G(T(a,b))=2`.
-3. **Two-domino family:** if `a+b+c` is odd and at least 5, then `G(D(a,b,c)) in {0,2}`.
-4. **Even one-domino family:** for even `m>=6`, `G(P(a,b))=1` if `a>b`, `=3` if `a<b`, and on the diagonal it is 5 at `m=6` and 4 for `m>=8`.
-
-These four lemmas, if proved, close the odd-sum mex argument:
-- The central `2 -> 1` decrement gives SG 0.
-- The `Z` and `D` children have only SG 0 or 2.
-- The `T` children have SG 2.
-- The remaining even-sum `P` children are SG 3/4/5 when `a<b`, and include SG 1 when `a>b`.
-
-Therefore `P(a,b)` has mex 1 for `a<b`, and mex 3 for `a>b`, provided the four family lemmas hold. This is a substantially narrower proof target than a direct classification of every follower from scratch.
-
-### Current finite checks
-
-The C bit-mask DP has been extended to enumerate every parameter split in the stated ranges that fits the length-30 table: `Z_L,Z_R` for even `u+v+w<=12`, `T` for even `a+b<=12`, `D` for odd `a+b+c<=11`, and even `P` through total 12. The independent Python string recursion checks the same families through the smaller total 8. Both are exact finite computations, not proofs for unbounded parameters.
+Both are exact finite computations, not proofs for unbounded parameters.
