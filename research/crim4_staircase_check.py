@@ -127,10 +127,40 @@ def check_child_families(max_m: int = 8) -> tuple[int, int, tuple[int, ...]]:
     return checked, t_one_witnesses, tuple(sorted(t_option_union))
 
 
-def check_t_family(max_total: int = 12) -> tuple[int, tuple[int, ...]]:
+def t_option_families(a: int, b: int) -> dict[str, list[tuple[int, ...]]]:
+    """Exhaustive increment-level move taxonomy for T(a,b)."""
+    families: dict[str, list[tuple[int, ...]]] = {}
+
+    def add(name: str, child: tuple[int, ...]) -> None:
+        families.setdefault(name, []).append(child)
+
+    if a >= 1:
+        add("end-T-left", (1,) * (a - 1) + (3,) + (1,) * b)
+    for j in range(2, a + 1):
+        add("U_L", (1,) * (j - 1) + (0,) + (1,) * (a - j) + (3,) + (1,) * b)
+    add("P", (1,) * a + (2,) + (1,) * b)
+    for j in range(1, b + 1):
+        add("U_R", (1,) * a + (3,) + (1,) * (j - 1) + (0,) + (1,) * (b - j))
+    for j in range(1, a):
+        add("V_L", (1,) * (j - 1) + (2,) + (1,) * (a - j - 1) + (3,) + (1,) * b)
+    if a:
+        add("Q", (1,) * (a - 1) + (4,) + (1,) * b)
+    if b:
+        add("Q", (1,) * a + (4,) + (1,) * (b - 1))
+    for j in range(1, b):
+        add("V_R", (1,) * a + (3,) + (1,) * (j - 1) + (2,) + (1,) * (b - j - 1))
+    if b:
+        add("end-T-right", (1,) * a + (3,) + (1,) * (b - 1))
+    else:
+        add("end-stair", (1,) * a)
+    return families
+
+def check_t_family(max_total: int = 12) -> tuple[int, tuple[int, ...], tuple[str, ...]]:
     """Independent direct SG audit of T(a,b) and its candidate SG-1 witness."""
     checked = 0
     option_union: set[int] = set()
+    category_values: dict[str, set[int]] = {}
+    category_counts: dict[str, int] = {}
     for total in range(6, max_total + 1, 2):
         for a in range(total + 1):
             b = total - a
@@ -145,6 +175,26 @@ def check_t_family(max_total: int = 12) -> tuple[int, tuple[int, ...]]:
                 "T-mex-mask", a, b, option_values
             )
             option_union.update(option_values)
+
+            # Cross-check the symbolic move taxonomy against literal letter deletion.
+            classified = t_option_families(a, b)
+            classified_words = {
+                canon(composition_word(child))
+                for children in classified.values()
+                for child in children
+            }
+            literal_words = {
+                canon(t_word[:i] + t_word[i + 1:])
+                for i in range(len(t_word))
+            }
+            assert classified_words == literal_words, (
+                "T-option-taxonomy", a, b, classified_words ^ literal_words
+            )
+            for family, children in classified.items():
+                values = {grundy(composition_word(child)) for child in children}
+                assert 2 not in values, ("T-option-family-has-2", a, b, family, values)
+                category_values.setdefault(family, set()).update(values)
+                category_counts[family] = category_counts.get(family, 0) + len(children)
 
             if a > b:
                 witness = (1,) * (a - 1) + (0, 3) + (1,) * b
@@ -161,7 +211,11 @@ def check_t_family(max_total: int = 12) -> tuple[int, tuple[int, ...]]:
                 "T-SG1-witness", a, b, witness_g, witness_options
             )
             checked += 1
-    return checked, tuple(sorted(option_union))
+    summary = tuple(
+        f"{name}:{category_counts[name]}:{tuple(sorted(category_values[name]))}"
+        for name in sorted(category_values)
+    )
+    return checked, tuple(sorted(option_union)), summary
 
 
 def check_one_domino_family(max_sum: int = 8) -> int:
@@ -223,13 +277,14 @@ def main() -> int:
                 checked += 1
     family_checked = check_one_domino_family(8)
     child_checked, t_one_witnesses, child_t_option_union = check_child_families(8)
-    t_checked, t_option_union = check_t_family(12)
+    t_checked, t_option_union, t_category_summary = check_t_family(12)
     print(f"independent string recursion PASS; one-hole positions checked={checked}; "
           f"one-domino cases checked={family_checked}; "
           f"child-family positions checked={child_checked}; "
           f"T SG-1 witnesses checked={t_one_witnesses}; "
           f"T family mex splits checked={t_checked}; "
           f"T option SG union={t_option_union}; "
+          f"T category audit={t_category_summary}; "
           f"memoized states={grundy.cache_info().currsize}")
     return 0
 
