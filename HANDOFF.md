@@ -1,10 +1,11 @@
 ## Current live state — 29 November 2026
 
-- Current `main` head: `8adc9661d0301531f94af08c45c148eb38650fef`. README, STATUS, HANDOFF, direct source-theorem note, and [automaton family reduction](https://github.com/hang4309/open-math-research/blob/main/research/CRIM4_AUTOMATON_FAMILY_REDUCTION.md) are public.
+- Current `main` head: `e4c80973e8a8be7a03640821da72d2c698c60fd8`. README, STATUS, HANDOFF, direct source-theorem note, and [automaton family reduction](https://github.com/hang4309/open-math-research/blob/main/research/CRIM4_AUTOMATON_FAMILY_REDUCTION.md) are public.
 - CRIM branch `crim4-staircase-sg-20261129` head: `650229b9cb7bc062b4975d9ce3d5500e4b37b14c`. It includes the finite automaton transcription checker, updated proof plan, and expanded prior-art audit.
-- Draft PR #5 remains open and unmerged. Its head is the CRIM branch above; its base snapshot is 32 commits behind current main. GitHub reports `mergeable_state=unstable`; keep it Draft and do not merge without user approval.
-- Latest branch Lean CI: [run 46212333826](https://github.com/hang4309/open-math-research/actions/runs/46212333826), in progress. Latest branch CRIM finite cross-check: [run 46212083008](https://github.com/hang4309/open-math-research/actions/runs/46212083008), successful. Latest main Lean CI: [run 46212292502](https://github.com/hang4309/open-math-research/actions/runs/46212292502), in progress. Repository Lean builds are not CRIM formal proofs.
+- Draft PR #5 remains open and unmerged. GitHub currently reports `mergeable_state=clean`; it remains Draft. Do not merge without user approval.
+- Latest branch Lean CI: [run 46212333826](https://github.com/hang4309/open-math-research/actions/runs/46212333826), successful. Latest branch CRIM finite cross-check: [run 46212083008](https://github.com/hang4309/open-math-research/actions/runs/46212083008), successful. Latest main Lean CI: [run 46212368944](https://github.com/hang4309/open-math-research/actions/runs/46212368944), successful. Repository Lean builds are not CRIM formal proofs.
 - The automaton transcription checker passed 19,965 parameter tuples through total 40. The infinite SG-zero branch claims follow from symbolic transition calculations and Raghav's public 17-state P/N automaton theorem, not from the finite checker.
+- A Gmail search for new CRIM notices after 29 November returned no new messages; older failed-run notifications refer to historical commits.
 - The C/Python CRIM SG verifier sources were not changed. Their last strict successful runs remain [C run 46205562280](https://github.com/hang4309/open-math-research/actions/runs/46205562280) and [Python run 46205578532](https://github.com/hang4309/open-math-research/actions/runs/46205578532).
 
 # Research handoff — 2026-11-29
