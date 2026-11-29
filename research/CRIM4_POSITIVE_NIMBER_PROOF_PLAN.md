@@ -100,7 +100,7 @@ Target: (Q(a,b)=X_4(a,b)=(1^a,4,1^b)), (a+b) odd and at least 5; conjectured (G(
   - (D24(p,q,r)) and (D42(p,q,r)) are P iff (p,r) have the same parity.
   These are P/N results only.
 
-### Exact remaining mex closure for odd total N>=7
+### Stronger sufficient package for exact Q=3 (not the current narrow target)
 
 A sufficient simultaneous positive-Grundy package is:
 
@@ -117,3 +117,40 @@ These conditions give Q options of SG 0, 1, and 2 and exclude SG 3 from every ch
 A reply to an SG-1 position proves only that the parent child is not SG 1. It does not exclude SG 3. The previous attempt to use the cross-axis response as a no-SG-3 certificate was withdrawn. A genuine SG-3 option or an independent exclusion certificate is required for every noncentral child.
 
 **Status:** Q remains open. The module has an exact finite N=5 base case and a complete symbolic first-level child closure, but the positive-Grundy lemmas above are still open. Do not switch to T/U/V/D until the Q module is either proved or its obstruction is explicitly isolated. PR #5 remains Draft.
+
+### Current narrowed task: even-even X5 only (30 November 2026)
+
+The current task supersedes the broad simultaneous package as the immediate
+work item. The target is $G(X_5(u,v))=2$ only for nonnegative even
+$u,v$ with $u+v\ge6$. The precise argument and obstruction are in
+[Q proof note, Section 7](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#7-narrow-even-even-x5-route-for-q--2-30-november-2026).
+
+For odd-total $Q(a,b)$ with $a+b\ge7$, reduce the unique odd side
+by one: $(u,v)=(a-1,b)$ if $a$ is odd, otherwise $(a,b-1)$.
+Q has options to both $X_4(u,v)$ and $X_5(u,v)$, and
+$X_5(u,v)\to X_4(u,v)$. Thus the narrow X5 equality would imply
+$Q\ne2$, without an odd-odd X5 lemma or any assumed exact X4 value.
+
+**Proved this step:** all SG-zero children of this even-even X5 target
+are exactly its endpoint children. Every other child has odd canonical
+boundary-word length and is N by the existing full P/N theorem.
+The only N children admitting a one-step reply to even-even X5 are
+$(1,0,1^{u-2},5,1^v)\to X_5(u-2,v)$ and
+$(1^u,5,1^{v-2},2)\to X_5(u,v-2)$.
+
+**First unclosed mex condition:** existence of an SG-1 child.
+The central candidate needs the still-unproved even-even equality
+$G(X_4(u,v))=1$. This equality is sufficient for that chosen witness,
+not logically necessary for X5=2.
+
+**Independent remaining condition:** every X5 child must avoid SG 2.
+The mandatory interface children $X_6(u-1,v)$ or $X_6(u,v-1)$
+are already explicit unresolved cases. Neither can reply to an
+even-even X5; central decrement reaches odd-total X5 of SG 0.
+Hence a same-family reply induction does not close.
+
+Status: X5=2, the resulting general Q!=2 claim, and exact Q=3 remain
+unproved. No new finite enumeration was performed. Do not expand to
+T/U/V, assume an odd-odd X5 result, merge PR #5, or change its Draft
+status on the strength of this reduction.
+

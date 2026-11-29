@@ -2,7 +2,7 @@
 
 **Target:** prove `G(Q(a,b))=3` for `a,b>=0`, `a+b` odd, `a+b>=5`, where `Q(a,b)=(1^a,4,1^b)`.
 
-**Status:** the symbolic move/response geometry is derived below. This is a reduction, **not yet an infinite Grundy proof**. The remaining positive-nimber inputs are stated explicitly; no finite table is promoted to a theorem.
+**Status:** this is a reduction, **not yet an infinite Grundy proof**. Section 7 records the current narrow even-even X5 target, its conditional implication for Q != 2, and the first unclosed mex condition. The exact Q = 3 claim remains open.
 
 ## 1. Single-spike notation and partition form
 
@@ -105,7 +105,7 @@ In particular, both `X_3(a,b)` and `X_5(a,b)` are P when `a+b` is odd.
 
 ## 5. Exact first-level option closure for Q
 
-This section lists every first-level child of `Q(a,b)=X_4(a,b)), with its exact parameter map. Put `N=a+b`, odd and at least 5.
+This section lists every first-level child of `Q(a,b)=X_4(a,b)`, with its exact parameter map. Put `N=a+b`, odd and at least 5.
 
 Define
 ```
@@ -170,7 +170,7 @@ Together with the proved odd-spike P lemma, these give:
 - an SG-2 option by merging the central 4 with an adjacent 1 to an even-total `X_5`;
 - no SG-3 option, because every other child lies in ZL4, ZR4, D24, or D42 and has value 0 or 2.
 
-The one-sided boundary `b=0` additionally requires `G(S_a)!=3` for odd `a>=7), because deleting the top row gives `S_a`. The exact staircase conjecture would imply this, but cannot be assumed here.
+The one-sided boundary `b=0` additionally requires `G(S_a)!=3` for odd `a>=7`, because deleting the top row gives `S_a`. The exact staircase conjecture would imply this, but cannot be assumed here.
 
 **Crucial status:** the four new `{0,2}`-range statements and the even-total X4/X5 positive-Grundy formulas are not proved here. The DFA proves only which members are SG 0; it does not turn rejecting states 8 and 9 into SG 2. This is the exact remaining positive-nimber closure, not a completed Q proof.
 
@@ -226,9 +226,278 @@ The actual unresolved mex obligations are:
 
 Consequently, the odd-spike P lemma, the exact perpendicular-response map, and the finite (N=5) base case are established, but **(G(Q(a,b))=3) remains unproved**. Do not extend finite tables as a substitute.
 
-## 7. Research hygiene
+## 7. Narrow even-even X5 route for Q != 2 (30 November 2026)
+
+This section starts from PR #5 at commit
+[6316eec](https://github.com/hang4309/open-math-research/commit/6316eec00f5549f25352acb47615f04d34289a6a).
+The sole positive-nimber target in this step is
+
+$$
+\mathsf H:\qquad
+G(X_5(u,v))=2
+\quad
+(u,v\in 2\mathbb Z_{\ge0},\ u+v\ge6).
+$$
+
+**Status: H is not proved.** The conditional bridge to Q, the exact zero-option
+classification, and the obstruction to a same-family response induction below
+are proved symbolically. No new finite SG enumeration is used.
+
+### 7.1 The even-even bridge is sufficient for Q != 2
+
+Let $a+b=N$ be odd and $N\ge7$. Exactly one of $a,b$ is odd.
+Choose the even-even pair $(u,v)$ as follows.
+
+| Parity of Q parameters | Even-even pair | Q move to $X_4(u,v)$ | Q move to $X_5(u,v)$ |
+|---|---|---|---|
+| $a$ odd, $b$ even | $(a-1,b)$ | Decrement the first left 1 and trim its leading zero | Merge the last left 1 with the central 4 |
+| $a$ even, $b$ odd | $(a,b-1)$ | Delete the final 1 | Merge the central 4 with the first right 1 |
+
+The required 1 exists because the side in question is odd and hence positive.
+Both moves are legal even when that side has length one. Thus
+$u,v\ge0$ are even and $u+v=N-1\ge6$, including the boundaries $u=0$
+or $v=0$. In addition, central decrement gives
+
+$$
+X_5(u,v)\longrightarrow X_4(u,v).
+$$
+
+**Conditional bridge theorem.** If H holds, then $G(Q(a,b))\ne2$ for
+every odd $a+b\ge7$.
+
+**Proof.** The table supplies an option of Q with value
+$G(X_5(u,v))=2$. The mex of a set containing 2 is not 2. This does not
+require any exact value for $X_4(u,v)$. $\square$
+
+No odd-odd X5 statement is required. The already completed total-five Q
+certificate in Section 6 remains the separate boundary certificate; this
+argument does not extend H below its threshold or recompute that certificate.
+
+This bridge also admits the strictly weaker sufficient hypothesis
+$2\in\{G(X_4(u,v)),G(X_5(u,v))\}$, since both are Q options.
+That disjunction is **also unproved**. The edge $X_5\to X_4$ prevents
+both values being 2 but does not force either one to be 2.
+
+### 7.2 All first-level children and the exact zero-option set
+
+Fix even $u,v\ge0$ and put $m=u+v\ge6$. In the following table,
+every internal parameter is nonnegative unless otherwise indicated.
+The labels ZL5, ZR5, D25, and D52 are only abbreviations for the displayed
+children of this one target; no additional family classification is assumed.
+
+| Move from $X_5(u,v)$ | Child | Conditions | Proved P/N status |
+|---|---|---|---|
+| Central decrement | $X_4(u,v)$ | Always | N |
+| Decrement first left 1 | $X_5(u-1,v)$ | $u>0$ | P |
+| Decrement internal left 1 | $ZL5(p,q,v)=(1^p,0,1^q,5,1^v)$ | $p\ge1,\ p+q=u-1$ | N |
+| Decrement right 1 | $ZR5(u,q,r)=(1^u,5,1^q,0,1^r)$ | $q+r=v-1$ | N |
+| Merge two left 1s | $D25(p,q,v)=(1^p,2,1^q,5,1^v)$ | $p+q=u-2$ | N |
+| Merge left interface | $X_6(u-1,v)$ | $u>0$ | N |
+| Merge right interface | $X_6(u,v-1)$ | $v>0$ | N |
+| Merge two right 1s | $D52(u,q,r)=(1^u,5,1^q,2,1^r)$ | $q+r=v-2$ | N |
+| Delete final 1 | $X_5(u,v-1)$ | $v>0$ | P |
+| Delete final 5 | $S_u$ | $v=0$, hence $u\ge6$ | P |
+
+**Exact zero-option lemma.** The P options of $X_5(u,v)$ are precisely
+the endpoint children marked P in the table (as a set, ignoring duplicate
+moves).
+
+**Proof.** Its canonical boundary word is
+$$
+w=(EN)^uE^5N(EN)^v,\qquad |w|=2m+6.
+$$
+The complete P/N theorem already available implies that every canonical
+word of odd length is N:
+[Raghav, R07, Corollary 1](https://github.com/raghavs1729/Research-Math/blob/2fbe0ded702af68698f28916cbdf5a5f3521caef/2026-11-number-theory-q-series/07-other/conj-sweep/R07-crim.md).
+
+Every non-endpoint move in the table deletes exactly one letter of $w$
+and leaves a word starting with E and ending with N. Hence no canonical
+trimming occurs, its length is $2m+5$, and its SG value is nonzero.
+There are precisely two possible locations for trimming:
+
+- If $u>0$, deleting the first E also trims the following leading N,
+  giving $X_5(u-1,v)$.
+- Deleting the last N trims the final E when $v>0$, giving
+  $X_5(u,v-1)$; when $v=0$, it trims the final five E's, giving $S_u$.
+
+The two X5 children have odd parameter total, so Section 4 proves they
+are P. When $v=0$, $u=m$ is even, so the even-staircase theorem proves
+$G(S_u)=0$. This exhausts all moves and proves the claim. $\square$
+
+In particular, an SG-0 child exists for every parameter pair in H:
+use the top-row deletion, including the $v=0$ boundary.
+
+### 7.3 The first unclosed mex condition and its smallest chosen input
+
+Let $\mathcal R(u,v)$ be the set of N children in the table. Since
+the zero-option condition is already proved, the exact remaining
+statement is
+
+$$
+G(X_5(u,v))=2
+\quad\Longleftrightarrow\quad
+\left(\exists\,Y\in\mathcal R(u,v):G(Y)=1\right)
+\land
+\left(\forall\,Y\in\mathcal R(u,v):G(Y)\ne2\right).
+\tag{7.1}
+$$
+
+The **first unclosed condition** is the existence of an SG-1 child.
+The natural central witness would be supplied by the narrow input
+
+$$
+\mathsf C_4:\qquad
+G(X_4(u,v))=1
+\quad
+(u,v\text{ even},\ u+v\ge6).
+$$
+
+C4 is not proved. Current P/N information says only $G(X_4(u,v))\ne0$.
+C4 is a sufficient input for this chosen witness, **not a necessary
+condition for H**: a different child could provide SG 1.
+
+There is a concrete obstruction to declaring C4 an automatic induction
+step. Its SG-0 witness is available by merging the central 4 with a
+neighboring 1, reaching an odd-total X5. But C4's no-SG-1 condition already
+includes the central child
+
+$$
+X_4(u,v)\longrightarrow X_3(u,v),\qquad G(X_3(u,v))\ne1.
+\tag{7.2}
+$$
+
+For these even-even parameters the existing DFA sends $X_3(u,v)$
+to rejecting state 8, so only nonzeroness is established. To see the
+state calculation without a parameter sweep, write $A=EN$. Then
+$A^u$ sends state 0 to 0 if $u=0$, and to 10 if $u>0$ is even;
+$E^3N$ sends both 0 and 10 to 8; and $A$ exchanges 8 and 2.
+Even $v$ returns to 8.
+
+Moreover, the only moves from $X_3(u,v)$ that can create a 4-spike
+are interface merges, giving $X_4(u-1,v)$ or $X_4(u,v-1)$.
+Their parameter totals are odd. Thus this central child cannot reply
+in one move to any even-even X4 position. Equation (7.2) records a
+necessary exclusion for the chosen C4 route; it is not a claim to have
+proved or started a separate full X3/T classification.
+
+Even granting C4 would leave the second condition in (7.1) open.
+Under C4 the exact remaining requirement would be
+
+$$
+\forall\,Y\in\mathcal R(u,v)\setminus\{X_4(u,v)\},
+\qquad G(Y)\ne2.
+\tag{7.3}
+$$
+
+Consequently, the current route does **not** reduce to one missing
+X4 equality alone.
+
+### 7.4 Why replies within the even-even X5 family do not close no-two
+
+Here a reply means one legal move from a first-level child.
+
+**Same-family reply lemma.** For an N child $Y$ in the table,
+a move $Y\to X_5(s,t)$ with both $s,t$ even exists if and only if
+$Y$ is one of the following two endpoint-adjacent cases:
+
+$$
+\begin{aligned}
+Y&=(1,0,1^{u-2},5,1^v)
+   &&\longrightarrow X_5(u-2,v)
+   &&(u\ge2),\\
+Y&=(1^u,5,1^{v-2},2)
+   &&\longrightarrow X_5(u,v-2)
+   &&(v\ge2).
+\end{aligned}
+\tag{7.4}
+$$
+
+The first is obtained by decrementing the second left 1 in the parent;
+the reply decrements the first remaining 1 and trims two leading zeros.
+The second is obtained by merging the last two right 1s; the reply drops
+the final 2.
+
+**Exhaustiveness proof.** Inspect the three legal increment operations.
+
+- In ZL5, merging away the unique zero gives $X_5(u-1,v)$, of odd
+  parameter total. A decrement or a merge elsewhere retains that zero,
+  except that decrementing the first 1 when $p=1$ trims both leading
+  zeros, exactly the first case of (7.4). Dropping the last increment
+  cannot remove this internal zero while preserving the 5.
+- In ZR5, merging away the zero, or dropping it if it is final, gives
+  $X_5(u,v-1)$, of odd total. No first-increment trimming can reach
+  this zero past the positive 5. Other moves preserve the zero or
+  remove the 5.
+- In D25, decrementing the 2 to 1 gives $X_5(u-1,v)$. Other moves
+  retain the 2, increase an exceptional increment, or remove the 5;
+  none yields an even-even X5.
+- In D52, decrementing the 2 gives $X_5(u,v-1)$. The only additional
+  way to remove the 2 while preserving the 5 is to drop it when it
+  is the final increment, exactly the second case of (7.4).
+- In the central child X4, the only ways to create a 5-spike are the
+  two interface merges, giving $X_5(u-1,v)$ or $X_5(u,v-1)$.
+- In either interface child X6, the only way to obtain a 5-spike
+  is to decrement the 6, preserving the child's odd parameter total.
+
+Every listed odd total prevents both parameters being even.
+These cases exhaust all N children and all possible moves to a
+single 5-spike. $\square$
+
+For $m\ge8$, the two replies in (7.4) have total $m-2\ge6$;
+a strong induction hypothesis for H could exclude SG 2 for those
+two child types. For $m=6$, their totals are 4 and H does not apply.
+The known small-parameter exceptions must not be silently absorbed
+into the induction.
+
+A mandatory unresolved child is already visible at an interface:
+$$
+Y_L=X_6(u-1,v)\quad(u>0),\qquad
+Y_R=X_6(u,v-1)\quad(v>0).
+\tag{7.5}
+$$
+At least one exists for every $m\ge6$. Both are N, by the zero-option
+lemma, and neither can reply to any even-even X5. Their central replies are
+$$
+Y_L\to X_5(u-1,v),\qquad
+Y_R\to X_5(u,v-1),
+$$
+whose values are **0**, not 2. Thus an SG-2 reply certificate confined
+to even-even X5 cannot settle even these mandatory children.
+This proves nonclosure of that response scheme; it does not prove that
+H is false, or rule out a different mex argument.
+
+### 7.5 Exact scope of the result and the remaining dependency
+
+The proved results of this step are:
+
+1. The even-even bridge H implies $Q\ne2$, including all parameter
+   boundaries for odd Q total at least 7.
+2. The exact SG-zero option classification for the even-even X5 target.
+3. The complete classification (7.4) of replies from N children back
+   into even-even X5, and the mandatory interface obstruction (7.5).
+
+The intended equality $G(X_5(u,v))=2$ is **still open**.
+The first missing mex condition is an SG-1 child. For the central
+witness route, the smallest proposed new input is C4 on even-even
+parameters only; even after C4, the no-SG-2 condition (7.3) remains
+independent and includes (7.5). No odd-odd X5 formula is needed by
+the bridge, and none is assumed here.
+
+If H is eventually proved, then for odd $a+b\ge7$ we may conclude
+$G(Q(a,b))\notin\{0,2\}$: the exclusion of 0 is already supplied
+by $Q\to X_3(a,b)$. We still may not conclude $G(Q)=3$.
+In particular, H and $X_5\to X_4$ imply only $G(X_4)\ne2$,
+not $G(X_4)=1$. A proof of exact Q=3 still needs a proved SG-1
+option and exclusion of SG 3 from every Q child, including the
+one-sided staircase boundary in Section 6.
+
+This update adds no finite SG sweep, changes no verifier or workflow,
+and does not merge PR #5 or change its Draft status.
+
+## 8. Research hygiene
 
 - The P/N statement for odd-spike `X_d` is an application of Theorem 1 (OAE) and Theorem 2 (EAO, requiring more than one row and column and even Dyson rank), not a new result. Source: Bašić–Gottlieb–Krnc, [CRIM: A Natural Game on Integer Partitions](https://arxiv.org/abs/2606.16828v1), Sections 2.2 and 3.2.
 - The 40-parent / 840-child T audit remains finite evidence only.
-- No Grundy value for `X_4`, `X_5`, or the Q family is claimed from finite recursion.
+- No infinite Grundy formula for `X_4`, `X_5`, or the Q family is inferred from finite recursion. The explicit bounded values and total-five certificate in Section 6 remain finite results only.
 - PR #5 must remain Draft.
+
