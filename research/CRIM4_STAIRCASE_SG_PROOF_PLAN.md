@@ -120,7 +120,7 @@ The central decrement `2->1` always gives the even staircase `S_(a+b+1)` when `a
 - SG-1 case (`a<b`): prove no option has SG 1.
 - SG-3 case (`a>b`): prove options of SG 1 and 2 exist and no option has SG 3.
 
-The strict finite workflow checks these option masks directly and now also tests the four child-family conjectures: `Z_L/Z_R` and `T` for even one-counts 6 through 12, `D` for odd one-counts 5 through 11, and even-sum `P` through total 12. The C run checks all such parameter splits in the length-30 table; an independent Python recursion checks the smaller range. See [the latest C run](https://github.com/hang4309/open-math-research/actions/runs/46204906609) and [Python run](https://github.com/hang4309/open-math-research/actions/runs/46204938521).
+The strict finite workflow checks these option masks directly and now also tests the four child-family conjectures: `Z_L/Z_R` and `T` for even one-counts 6 through 12, `D` for odd one-counts 5 through 11, and even-sum `P` through total 12. The C run checks all such parameter splits in the length-30 table; an independent Python recursion checks the smaller range. See the exact middle-gap parity [C run](https://github.com/hang4309/open-math-research/actions/runs/46205562280) and [independent Python run](https://github.com/hang4309/open-math-research/actions/runs/46205578532).
 
 ## 7. Next proof obligations
 
