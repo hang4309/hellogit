@@ -77,3 +77,9 @@ Thus the staircase conjecture is exactly the `k=r-1` slice of the square-rectair
 ### Updated novelty decision
 
 The exact staircase claim remains a viable proof target in the bounded public search: the only exact formal refutation found concerns the unrelated `r=1` boundary of the broader square-rectair formula, while the public computations for the staircase slice are finite only. The search found no public infinite proof of `G(S_n)` for all n. This remains a bounded search, not a global priority certificate.
+
+## Targeted search for the new one-domino reduction
+
+After deriving `P(a,b)=S_a ⋄ [2] ⋄ S_b`, additional GitHub code searches were run for `"staircase-domino-staircase" CRIM`, `"S_a" "[2]" "S_b" CRIM Grundy`, `"P(a,b)" CRIM Grundy`, `"one-domino" CRIM Grundy`, and the missing-row notation `L_(n,i)`. No matching public proof, implementation or issue was found. This is a positive statement about the bounded search only; the finite Raghav sweep is still the closest public computation, not an infinite proof.
+
+The new four-family reduction (`Z_L/Z_R`, `T`, `D`, and even-sum `P`) is therefore a project-specific proof plan derived from the exact move rules. Its parameter formulas are not being claimed as novel theorems; they remain conjectural pending proof.
