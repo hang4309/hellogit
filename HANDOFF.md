@@ -1,7 +1,7 @@
 ## Current live state — 29 November 2026
 
 - Main was at `26bca9447efc874af17446b8430a462d1b8a0389` before this handoff refresh.
-- CRIM branch `crim4-staircase-sg-20261129` now contains the new proved-subfamily note and two cross-linked research-note updates; latest inspected head: `ded0e1aed84d33495194ad388b0a31673aac622a`.
+- Main now publicly contains `research/CRIM4_PROVED_SUBFAMILIES.md`; the CRIM branch cross-links it from the proof plan and option taxonomy. Latest branch head after those link updates: `f8c7342a0b5b3188464da39313eb2eb797605c04`.
 - Draft PR #5 remains open and unmerged. The PR description now records the two proved subfamilies.
 - Lean CI for the latest branch head is running: [run 46209120539](https://github.com/hang4309/open-math-research/actions/runs/46209120539). It is not a CRIM proof; it is the repository's existing Lean build.
 - The C/Python CRIM verifier sources were not changed in these documentation/proof-note commits. Their last strict successful runs remain [C run 46205562280](https://github.com/hang4309/open-math-research/actions/runs/46205562280) and [Python run 46205578532](https://github.com/hang4309/open-math-research/actions/runs/46205578532).
@@ -92,7 +92,7 @@ Full option taxonomy: [CRIM4_ONE_DOMINO_OPTIONS.md](research/CRIM4_ONE_DOMINO_OP
 
 ### Proven subfamilies from the source
 
-A new branch proof note, [CRIM4_PROVED_SUBFAMILIES.md](https://github.com/hang4309/open-math-research/blob/crim4-staircase-sg-20261129/research/CRIM4_PROVED_SUBFAMILIES.md), derives two exact infinite subfamily results from the source paper's Theorems 1–3:
+A new branch proof note, [CRIM4_PROVED_SUBFAMILIES.md](https://github.com/hang4309/open-math-research/blob/main/research/CRIM4_PROVED_SUBFAMILIES.md), derives two exact infinite subfamily results from the source paper's Theorems 1–3:
 
 1. **Odd-total T family:** (G(T(a,b))=0) for every odd (a+b). If (a) is even, the represented partition is OAE and Theorem 1 applies. If (a) is odd, it is EAO of rank 2 and Theorem 2 applies.
 2. **Zero-middle-gap Z_R family:** (G(Z_R(u,0,w))=0) whenever (u,w) have the same parity. If both are even, use (S_u\diamond R^0_{2,2}\diamond S_w) and Theorem 3. If both are odd, the partition is EAO of rank 0 and Theorem 2 applies.
