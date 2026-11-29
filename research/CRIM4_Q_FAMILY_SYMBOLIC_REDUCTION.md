@@ -1,8 +1,13 @@
 # CRIM Q-family: symbolic response reduction
 
+**Current checkpoint:** Section 11 closes the four-left-one base and proves
+`G(X_c(4,b))!=2` for even `c>=4`, `b>=1`. Earlier checkpoints below retain
+their historical open conditions; the full even-even X5 and exact Q=3
+statements remain open.
+
 **Target:** prove `G(Q(a,b))=3` for `a,b>=0`, `a+b` odd, `a+b>=5`, where `Q(a,b)=(1^a,4,1^b)`.
 
-**Status:** Section 10 gives the latest reduction: the chosen four-left-one F reply lemma is equivalent to the single unproved exclusion G(1^4,3,0,1) != 2. Its full prefix reply closure, zero/one witnesses, q-induction, and the other q=0 child are now proved. The proposed odd-rectangle helper is rigorously refuted. The exact X5 strips u=0 and u=2 remain proved; general even-even X5 = 2 and exact Q = 3 remain open. Sections 7–9 are earlier checkpoints.
+**Status:** Section 11 proves the former four-left-one base obstruction, both restricted F domains, and `G(X_c(4,b))!=2` for even `c>=4`, `b>=1`. The exact X5 strips u=0 and u=2 remain proved; the other even-even X5 domains and exact Q=3 remain open. Sections 7–10 are earlier checkpoints.
 
 ## 1. Single-spike notation and partition form
 
@@ -688,6 +693,10 @@ is claimed. Work remains in Q and PR #5 remains Draft.
 
 ## 10. Four-left-one F route reduced to a single position (30 November 2026)
 
+**Historical checkpoint at d4d9c25:** the remaining B condition in this
+section is now discharged in Section 11. The equivalence and auxiliary
+proofs here remain valid.
+
 Complete symbolic proofs are in
 [CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md](CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md).
 This checkpoint does not prove another full X5 strip or general Q!=2.
@@ -790,10 +799,110 @@ General Q!=2 and exact Q=3 remain distinct open statements. This update
 contains no new finite SG sweep, no odd-odd X5 classification, and no
 T/U/V module work. PR #5 remains Draft.
 
-## 11. Research hygiene
+## 11. Four-left-one base closed and restricted F domains proved (30 November 2026)
+
+Complete proof:
+[CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md](CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md).
+It uses the existing symbolic Q inputs and new complete mex arguments;
+no finite SG recursion, parameter sweep, or old total-five certificate is
+used as a positive-value input.
+
+### 11.1 The former single-position obstruction is closed
+
+The new proof establishes
+$$
+G(1^4,2,0,1)=2,
+\qquad G(1^4,2,0,0)=1.
+$$
+The first equality supplies an explicit legal SG-2 reply from the old
+obstruction:
+$$
+(1^4,3,0,1)\longrightarrow(1^4,2,0,1).
+$$
+Therefore
+$$
+\boxed{G(1^4,3,0,1)\ne2.}
+$$
+No exact value for that position is asserted. Its previous unresolved
+status in Section 10 is superseded.
+
+The new `c=2` base is not imported from the older `c>=4` theorem. Its
+smaller prefix values are proved separately; the one witness is handled
+by conjugation and SG-1 replies; and its last exceptional child
+`(1^5,0,1)` has a proved SG-2 reply `(1,1,2,1,0,1)`.
+
+### 11.2 Two unbounded restricted F families
+
+The existing Part IV reduction immediately gives the selected c=4 family.
+A further induction on the even central increment at q=0, followed by the
+existing q repair, proves
+$$
+\boxed{G(1^4,c,1^q,0,1)=2
+\quad(c\ge4\text{ even},\ q\ge0).}
+$$
+The actual c=4 start uses the new c=2,q=0 base. A separate two-zero base
+then gives
+$$
+\boxed{G(1^4,d,1^q,0,0,1)=2
+\quad(d\ge5\text{ odd},\ q\ge0).}
+$$
+These statements do not extend the first formula to c=2,q>=1, and do not
+assert positive-SG preservation for arbitrary OAE prefixes.
+
+For every even c>=4 and b>=1, the first family yields
+$$
+\boxed{G(X_c(4,b))\ne2.}
+$$
+At b=1, drop the final 1 to the already-proved even row after S4.
+At b>=2, decrement the penultimate right-side 1 to the single-zero F
+position with q=b-2. In particular,
+$$
+\boxed{G(Q(4,b))\ne2\quad(b\ge1).}
+$$
+This is an entire unbounded exclusion strip, not an exact Q=3 theorem.
+
+### 11.3 Exact next boundary within Q
+
+The main even-even X5 equality is still established only on u=0 and u=2.
+For u=4 and every even v>=2, the central child X4(4,v) and the right
+interface X6(4,v-1) now both avoid 2. The left interface X6(3,v) is
+already excluded for even v>=4 by S2 equation (8.4), but the boundary
+$$
+G(X_6(3,2))\ne2
+$$
+is not proved here.
+
+For the right-zero child
+`ZR5(4,q,r)=(1^4,5,1^q,0,1^r)`, r=0 has the previously proved SG 1
+when it occurs in the even-even parent. The new single-zero F theorem
+handles r=1 by decrementing 5 to 4; the new two-zero theorem handles
+r=2 by decrementing the penultimate tail 1. It does not settle all r>=3.
+The other internal left-zero and double-spike children need separate
+exclusions.
+
+In particular, after applying the proved inputs, the no-two conditions
+not closed by this argument at X5(4,2) are the following eight children:
+
+| Move type | Remaining children whose values must avoid 2 |
+|---|---|
+| Three internal left decrements | `(1,0,1,1,5,1,1)`, `(1,1,0,1,5,1,1)`, `(1,1,1,0,5,1,1)` |
+| Three left-one merges | `(2,1,1,5,1,1)`, `(1,2,1,5,1,1)`, `(1,1,2,5,1,1)` |
+| Left interface | `(1,1,1,6,1,1)=X6(3,2)` |
+| Terminal right-one merge | `(1^4,5,2)` |
+
+The existing replies to X5(2,v) and X7(2,v) for the endpoint-adjacent
+left-zero and left-double children work for even v>=4. At v=2 these
+reply positions are known not to be 2 (S2 Section 7), so that argument
+cannot be used there. The eight conditions above must not be summarized
+as "only the left interface remains."
+
+For all positive even v the SG-0 and SG-1 witnesses are already proved.
+For even u>=6,v=0 the one witness remains open as well. General Q!=2,
+exact Q=3, and the remaining even-even X5 domains are not claimed.
+
+## 12. Research hygiene
 
 - The P/N statement for odd-spike `X_d` is an application of Theorem 1 (OAE) and Theorem 2 (EAO, requiring more than one row and column and even Dyson rank), not a new result. Source: Bašić–Gottlieb–Krnc, [CRIM: A Natural Game on Integer Partitions](https://arxiv.org/abs/2606.16828v1), Sections 2.2 and 3.2.
 - The 40-parent / 840-child T audit remains finite evidence only.
 - No infinite Grundy formula for `X_4`, `X_5`, or the Q family is inferred from finite recursion. The explicit bounded values and total-five certificate in Section 6 remain finite results only.
 - PR #5 must remain Draft.
-
