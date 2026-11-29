@@ -81,24 +81,39 @@ The latest checker also verifies that the symbolic option-family list exactly ma
 - Formalize the final family lemmas in Lean only after the combinatorial induction is stable.
 
 
-## 7. Q-family symbolic response reduction and Issue #6 audit (29 November 2026)
+## 7. Q-family positive-Grundy module (30 November 2026)
 
-The current symbolic note is [CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md); the exact fixed-base checker is [crim4_q_base_case_check.py](crim4_q_base_case_check.py).
+Dedicated proof note: [CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md).
 
-The Q note now contains:
-- the single-spike partition and increment encodings;
-- an exact perpendicular-response index table covering all decrement, merge, and top-row deletion cases, including (a=0), (b=0), and zero increments;
-- the odd-spike SG-zero lemma, deduced from the source OAE and EAO theorems;
-- a complete finite (N=5) Q base-case audit, with all six splits having option-SG sets among ({0,1,2}), ({0,1,2,4}), and ({0,1,2,4,5}), hence mex 3.
+Target: (Q(a,b)=X_4(a,b)=(1^a,4,1^b)), (a+b) odd and at least 5; conjectured (G(Q)=3).
 
-The fixed-base checker also runs a bounded transcription guard for the perpendicular-response map. Its finite range is not the proof; the index argument in the note is symbolic.
+### Proved ingredients
 
-**Issue #6 from Claude Code was inspected and its findings accepted.** It correctly identified the (N=4) exceptions:
-- (X_4(u,4-u)), (u=0,...,4): SG (1,1,1,2,2);
-- (X_5(u,4-u)), (u=0,...,4): SG (2,2,4,1,1).
+- The odd-spike P lemma: (X_d(a,b)) is P for odd (d\ge3) and odd (a+b), by source Theorem 1 (OAE) and Theorem 2 (EAO with even Dyson rank and more than one row and column).
+- The exact single-spike move taxonomy.
+- The cross-axis index-matching response map for every noncentral move, with (a=0) and (b=0) boundaries.
+- The Q total-five base case: all six splits have exact option-SG sets ({0,1,2}), ({0,1,2,4}), or ({0,1,2,4,5}), so every split has mex 3. Checker: [crim4_q_base_case_check.py](crim4_q_base_case_check.py).
+- The complete first-level option taxonomy for general Q, including the two distinct ordered double-spike families (D24,D42).
+- Applying Raghav's public 17-state DFA and its (E^k) two-step periodicity proves the SG-zero fingerprints:
+  - (ZL4(p,q,r)) is P iff (p,r) have opposite parity;
+  - (ZR4(p,q,r)) is P iff (p,r) have the same parity;
+  - (D24(p,q,r)) and (D42(p,q,r)) are P iff (p,r) have the same parity.
+  These are P/N results only.
 
-The stable-range candidate formulas must therefore start at total at least 6, not 4. The (N=5) Q cases are handled as a separate finite base case.
+### Exact remaining mex closure for odd total N>=7
 
-**Important logical correction:** a child having a reply to an SG-1 position is only thereby shown not to have SG 1; this does not exclude SG 3. The previous use of the cross-axis response for the no-SG-3 obligation is withdrawn. Q remains unproved. The remaining work is to prove the stable even-total (X_4)/(X_5) lemmas, construct a genuine SG-3 exclusion certificate for every non-central Q option, and handle the one-sided staircase boundary without assuming the staircase conjecture.
+A sufficient simultaneous positive-Grundy package is:
 
-PR #5 remains Draft and must not be merged without explicit user approval.
+1. (G(X_4(u,v))=1) for even (u+v\ge6).
+2. (G(X_5(u,v))=2) for even (u+v\ge6).
+3. (G(ZL4),G(ZR4)\in{0,2}) for even total at least 6.
+4. (G(D24),G(D42)\in{0,2}) for odd total at least 5.
+5. For the one-sided boundary (b=0), (G(S_a)\ne3) for odd (a\ge7).
+
+These conditions give Q options of SG 0, 1, and 2 and exclude SG 3 from every child. The stable-range formulas are conjectural, not proved. The DFA only distinguishes P from N; its rejecting states 8 and 9 do not mean SG 2.
+
+### Critical logic correction
+
+A reply to an SG-1 position proves only that the parent child is not SG 1. It does not exclude SG 3. The previous attempt to use the cross-axis response as a no-SG-3 certificate was withdrawn. A genuine SG-3 option or an independent exclusion certificate is required for every noncentral child.
+
+**Status:** Q remains open. The module has an exact finite N=5 base case and a complete symbolic first-level child closure, but the positive-Grundy lemmas above are still open. Do not switch to T/U/V/D until the Q module is either proved or its obstruction is explicitly isolated. PR #5 remains Draft.
