@@ -52,27 +52,35 @@ Every move from `X_d(a,b)` is in exactly one of these classes.
 
 These cases are exhaustive because the increment encoding has only three legal move types: decrement a positive increment, merge adjacent increments, or delete the final increment.
 
-## 3. Perpendicular-response lemma
+## 3. Perpendicular-response lemma with all boundary indices
 
-For a row deletion, define its perpendicular response to be deletion of the column whose index equals the length of the deleted row. For a column deletion `j`, define its perpendicular response to be deletion of the row whose index equals the height of column `j` in the original partition. Boundary cases where that response is unavailable are handled directly below.
+Let the increment sequence be
+`c=(c_1,...,c_{N+1})=(1^a,d,1^b)`, with (N=a+b), and let
+`s_i=c_1+...+c_i) be the bottom-to-top row lengths.
 
-**Lemma.** Every non-central move from `X_d(a,b)`, except the top-row deletion when `b=0`, either is already `X_d(a-1,b)` or `X_d(a,b-1)`, or has a legal perpendicular response whose resulting position is exactly one of those two positions.
+The response used below is the standard perpendicular response:
+- after deleting bottom-to-top row (i), delete column (s_i) of the resulting partition;
+- after deleting column (j), delete the row whose top-to-bottom index is the original height of column (j).
 
-In particular, the response target is independent of the location of the deleted row or column within its staircase block.
+The exact map is as follows.
 
-**Proof.** Write `N=a+b`, so the partition has `N+1` rows.
+| First move | Index/range | Perpendicular response | Result |
+|---|---|---|---|
+| Decrement first left 1 | (c_1), if (a>0) | None needed; trim leading zero | (X_d(a-1,b)) |
+| Decrement an internal left 1 | (c_i), (2\le i\le a) | Delete bottom-to-top row (i), merging the zero (c_i) with (c_{i+1}) | (X_d(a-1,b)) |
+| Decrement a right 1 | (c_{a+1+k}), (1\le k\le b) | Delete bottom-to-top row (a+1+k); merge the zero with the next 1, or drop the final zero when (k=b) | (X_d(a,b-1)) |
+| Merge two left 1s | (c_i,c_{i+1}), (1\le i<a) | Delete column (s_i=i), decrementing the merged 2 to 1 | (X_d(a-1,b)) |
+| Merge left 1 with (d) | (c_a,c_{a+1}), if (a>0) | Delete column (s_a=a), decrementing (d+1) to (d) | (X_d(a-1,b)) |
+| Merge (d) with first right 1 | (c_{a+1},c_{a+2}), if (b>0) | Delete column (s_{a+1}=a+d), decrementing (d+1) to (d) | (X_d(a,b-1)) |
+| Merge two right 1s | (c_{a+1+k},c_{a+2+k}), (1\le k<b) | Delete column (s_{a+1+k}=a+d+k), decrementing the merged 2 to 1 | (X_d(a,b-1)) |
+| Delete the top row | Last increment | No second move needed if (b>0) | (X_d(a,b-1)) |
+| Delete the top row | (b=0) | Exceptional boundary | (S_a) |
 
-- Suppose column `j` is deleted in the left staircase, with `2<=j<=a`. Its height is `N+2-j`. In increment coordinates, the first move changes the `j`-th increment from 1 to 0. Deleting row `N+2-j` is, in bottom-to-top indexing, deletion of row `j`. This merges the zero increment with the next increment. If `j<a`, that next increment is 1; if `j=a`, it is the central `d`. In either case the resulting sequence is `X_d(a-1,b)`. For `j=1`, the first move itself trims the leading zero and already gives `X_d(a-1,b)`.
+The central decrement (d\mapsto d-1) is the separate move to (X_{d-1}(a,b)).
 
-- Suppose column `j=a+d+k` is deleted in the right staircase, where `1<=k<=b`. Its height is `b+1-k`. The first move creates a zero at the right-hand increment indexed `a+1+k`. The perpendicular response deletes precisely the row corresponding to that zero increment. It merges the zero with the next 1, or drops the final zero when `k=b`, and gives `X_d(a,b-1)`.
+**Proof.** For a column deletion in the left staircase, column (j=i) has original height (N+2-i). Removing the row at that top-to-bottom index is bottom-to-top row (i), which merges the zero increment (c_i) with its successor. For a right column (j=a+d+k), its original height is (b+1-k), corresponding to bottom-to-top row (a+1+k); this merges the right zero with its successor, or drops it at the top boundary. For a row deletion at bottom-to-top index (i), the perpendicular column is the deleted row's length (s_i); it lies in the newly merged increment and reduces that increment by one. The table lists every adjacent pair, including both interfaces with the central spike. The only top-row case not returning to the single-spike family is (b=0), when the last increment is (d) and deletion leaves (S_a). This is an index proof for all (a,b\ge0), not a finite-range observation. \(\square\)
 
-- Suppose a row in the left staircase is deleted. If its bottom-to-top index is `t<a`, the first move merges two 1-increments into 2; the deleted row has length `t`, and column `t` lies in that new increment 2. Deleting it decrements 2 to 1. If `t=a`, the first move merges `1+d` into `d+1`, and column `a` lies in that merged increment; deleting it decrements `d+1` to `d`. Both responses give `X_d(a-1,b)`.
-
-- Suppose a non-top row in the right staircase is deleted. If it is the central row and `b>0`, the first move merges `d+1` into `d+1`, and deleting column `a+d` decrements it back to `d`, giving `X_d(a,b-1)`. If it is farther up the right staircase, the first move creates a 2 from two adjacent 1-increments; the deleted row's length is the first column in that new 2-increment, so deleting that column decrements 2 to 1 and gives `X_d(a,b-1)`.
-
-- Deleting the top row directly gives `X_d(a,b-1)` when `b>0`. When `b=0`, it gives `S_a`; there is no column of length `a+d` left in the resulting staircase, so this is the genuine exceptional boundary case.
-
-This covers all non-central row and column moves. `QED`
+A separate transcription guard is in `research/crim4_q_base_case_check.py`. It checks the index map on (2\le d\le7), (0\le a,b\le8); that bounded sweep is only a typo/boundary check, not the proof above.
 
 ## 4. The SG-zero witness is an infinite theorem
 
@@ -95,31 +103,57 @@ In the second case the Dyson rank is `d-1`, which is even. The paper's OAE theor
 
 In particular, both `X_3(a,b)` and `X_5(a,b)` are P when `a+b` is odd.
 
-## 5. Exact mex status and the logical gap
+## 5. Exact mex status, fixed base case, and the logical gap
 
-Take `N=a+b` odd, `N>=5`, and `Q(a,b)=X_4(a,b)`.
+Take `N=a+b` odd, (N\ge5), and (Q(a,b)=X_4(a,b)).
 
-The SG-zero option is proved: decrement a central column to obtain `X_3(a,b)`, which is P by Section 4.
+The SG-zero option is proved: decrement a central column to obtain (X_3(a,b)), which is P by Section 4.
 
-For the remaining mex requirements, the natural candidate families are:
-- even-total `X_4(u,v)`, empirically SG 1 once `u+v>=6`;
-- even-total `X_5(u,v)`, empirically SG 2 once `u+v>=6`.
+### Stable-range candidates and small exceptions
 
-The threshold matters. At total 4 there are exceptions: the `X_4` values by left parameter `u=0,...,4` are `1,1,1,2,2`; the `X_5` values are `2,2,4,1,1`. In particular, the split `X_5(2,2)` is SG 4, not SG 2. The boundary candidate moves therefore do not give a uniform witness for every total-5 Q split; the exceptional total-5 cases need their own exact option witnesses.
+Finite exact recursion suggests the stable formulas
+- (G(X_4(u,v))=1) for even (u+v\ge6);
+- (G(X_5(u,v))=2) for even (u+v\ge6).
 
-**Critical correction to the previous draft.** The perpendicular-response lemma says that a non-central child `Y` has a reply to an even-total `X_4` position. If that target is SG 1, this proves only
+The lower threshold (u+v=4) has exceptions. For (u=0,1,2,3,4), the values are:
+
+| Family | SG values at total 4 |
+|---|---|
+| (X_4(u,4-u)) | (1,1,1,2,2) |
+| (X_5(u,4-u)) | (2,2,4,1,1) |
+
+In particular, (X_5(2,2)) has SG 4. These stable-range formulas remain conjectural; the finite data are not an infinite proof.
+
+### Q at total 5: exact finite base case
+
+The six positions (Q(a,5-a)), (a=0,...,5), have the following complete option-SG sets, obtained by memoized mex recursion on the exact increment-game move set:
+
+| ((a,b)) | (G(Q(a,b))) | SG values among all options |
+|---|---:|---|
+| ((0,5)) | 3 | ({0,1,2}) |
+| ((1,4)) | 3 | ({0,1,2}) |
+| ((2,3)) | 3 | ({0,1,2,4}) |
+| ((3,2)) | 3 | ({0,1,2,4}) |
+| ((4,1)) | 3 | ({0,1,2,4,5}) |
+| ((5,0)) | 3 | ({0,1,2,4}) |
+
+Thus (N=5) is a valid finite base case: every position has options of SG 0, 1, and 2, and none of its options has SG 3. The reproducible checker is `research/crim4_q_base_case_check.py`. This fixed computation handles the total-4 child exceptions, but it does not prove the general Q family.
+
+### Critical mex correction
+
+The perpendicular-response lemma says that a non-central child (Y) has a reply to an even-total (X_4) position. If that target is SG 1, this proves only
 ```
 G(Y) != 1.
 ```
-It does **not** prove `G(Y) != 3`. A position of Grundy value 3 is required to have an SG-1 option, so the earlier inference was logically invalid. The response lemma is still valid as a structural move-pairing statement; its previous use as the no-SG-3 proof is withdrawn.
+It does **not** prove (G(Y)\ne3). A position of Grundy value 3 is required to have an SG-1 option, so the earlier inference was logically invalid. The response lemma is still valid as a structural move-pairing statement; its previous use as the no-SG-3 proof is withdrawn.
 
-The actual unresolved mex obligations are now stated without shortcuts:
+The actual unresolved mex obligations are:
 
-1. Exhibit SG-1 and SG-2 options for every Q, including the total-5 exceptional splits.
+1. Prove the stable even-total (X_4) SG-1 and (X_5) SG-2 formulas for totals at least 6.
 2. Prove that **no** legal Q-option has SG 3. For each non-central child this needs a genuine SG-3 reply (or another independent certificate excluding 3), not merely an SG-1 reply.
-3. Handle the one-sided top-row deletion `Q(a,0)->S_a`; the exact staircase conjecture cannot be assumed to discharge it.
+3. Handle the one-sided top-row deletion (Q(a,0)\to S_a) without assuming the staircase conjecture.
 
-Consequently, the odd-spike P lemma and the perpendicular-response geometry are proved, but **`G(Q(a,b))=3` remains unproved**. The next attack is to classify the zero-gap and two-spike child families created by Q moves and search for explicit SG-3 replies, while separately proving the even-total `X_4` and `X_5` formulas. Do not extend finite tables as a substitute.
+Consequently, the odd-spike P lemma, the exact perpendicular-response map, and the finite (N=5) base case are established, but **(G(Q(a,b))=3) remains unproved**. Do not extend finite tables as a substitute.
 
 ## 6. Research hygiene
 
