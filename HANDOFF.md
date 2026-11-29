@@ -1,3 +1,11 @@
+## Current live state — 29 November 2026
+
+- Main was at `26bca9447efc874af17446b8430a462d1b8a0389` before this handoff refresh.
+- CRIM branch `crim4-staircase-sg-20261129` now contains the new proved-subfamily note and two cross-linked research-note updates; latest inspected head: `ded0e1aed84d33495194ad388b0a31673aac622a`.
+- Draft PR #5 remains open and unmerged. The PR description now records the two proved subfamilies.
+- Lean CI for the latest branch head is running: [run 46209120539](https://github.com/hang4309/open-math-research/actions/runs/46209120539). It is not a CRIM proof; it is the repository's existing Lean build.
+- The C/Python CRIM verifier sources were not changed in these documentation/proof-note commits. Their last strict successful runs remain [C run 46205562280](https://github.com/hang4309/open-math-research/actions/runs/46205562280) and [Python run 46205578532](https://github.com/hang4309/open-math-research/actions/runs/46205578532).
+
 # Research handoff — 2026-11-29
 
 Canonical public repository: https://github.com/hang4309/open-math-research
@@ -82,14 +90,14 @@ If all four family statements are proved, the mex argument gives the odd-sum P f
 
 Full option taxonomy: [CRIM4_ONE_DOMINO_OPTIONS.md](research/CRIM4_ONE_DOMINO_OPTIONS.md). Composition encoding: [CRIM4_COMPOSITION_GAME.md](research/CRIM4_COMPOSITION_GAME.md). Proof plan: [CRIM4_STAIRCASE_SG_PROOF_PLAN.md](research/CRIM4_STAIRCASE_SG_PROOF_PLAN.md).
 
-### Proven subcase from the source
+### Proven subfamilies from the source
 
-The source's theorem that the meld of balanced rectairs is losing proves the Z_R SG-0 subcase when u,v,w are all even:
-Z_R(u,v,w)=S_u ⋄ R^v_(v+2,v+2) ⋄ S_w.
-The nonempty factors are balanced rectairs. This does not prove the u,w both-odd case or the other family lemmas. Do not overstate this application.
+A new branch proof note, [CRIM4_PROVED_SUBFAMILIES.md](https://github.com/hang4309/open-math-research/blob/crim4-staircase-sg-20261129/research/CRIM4_PROVED_SUBFAMILIES.md), derives two exact infinite subfamily results from the source paper's Theorems 1–3:
 
-The source's move definitions and balanced-rectair theorem were inspected in this public source mirror:
-https://github.com/AlexenderSokolov/cross-theory-formal-database/blob/3b9207c03d9dc146f393f68bcb683bbc4583979a/editable-corpus/sources/202968/source0.tex
+1. **Odd-total T family:** (G(T(a,b))=0) for every odd (a+b). If (a) is even, the represented partition is OAE and Theorem 1 applies. If (a) is odd, it is EAO of rank 2 and Theorem 2 applies.
+2. **Zero-middle-gap Z_R family:** (G(Z_R(u,0,w))=0) whenever (u,w) have the same parity. If both are even, use (S_u\diamond R^0_{2,2}\diamond S_w) and Theorem 3. If both are odd, the partition is EAO of rank 0 and Theorem 2 applies.
+
+This corrects the previous statement that the (u,w) both-odd case was wholly uncovered: it is proved at (v=0), but **not** for general positive even (v). These results do not prove the remaining Z_L/Z_R, D, even-total T, or even-sum P lemmas.
 
 ### Finite verification and exact SHA scope
 
@@ -107,7 +115,7 @@ Repository-wide Lean CI [run 46206729336](https://github.com/hang4309/open-math-
 
 1. Re-fetch current branch, PR, and Actions state.
 2. Prove the four child-family lemmas; do not merely extend finite tables.
-3. First attack Z_R with u,w both odd, and the general Z_L parity rule, using exact parallel/perpendicular response strategies.
+3. The Z_R slice v=0 with u,w of the same parity is now proved. First attack the remaining Z_R case with positive even v and odd u,w, plus the general Z_L parity rule, using exact parallel/perpendicular response strategies.
 4. Find a response pairing or refined meld/Conway-pair invariant for D and T.
 5. Check all edge cases against the option taxonomy.
 6. After the combinatorial proof is stable, formalize it in Lean and add a CRIM-specific Lean CI target.
