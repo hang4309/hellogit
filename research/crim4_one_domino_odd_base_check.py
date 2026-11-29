@@ -97,10 +97,11 @@ def main():
         for value, witness in WITNESSES[(a, b)].items():
             assert witness in children, (a, b, value, witness, "not a legal option")
             assert grundy(witness) == value, (a, b, value, witness, grundy(witness))
-        assert set(WITNESSES[(a, b)]) == {0, 1, 2}
         if target == 1:
+            assert set(WITNESSES[(a, b)]) == {0}
             assert 1 not in actual_mask and 0 in actual_mask
         else:
+            assert set(WITNESSES[(a, b)]) == {0, 1, 2}
             assert {0, 1, 2}.issubset(actual_mask) and 3 not in actual_mask
         print(f"P({a},{b}): G={target}; option SG set={sorted(actual_mask)}")
 
