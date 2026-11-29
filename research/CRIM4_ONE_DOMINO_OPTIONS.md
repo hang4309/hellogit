@@ -112,7 +112,7 @@ All these results are finite exact computations, not proofs for unbounded parame
 
 ## 6. Proven complementary parity slices
 
-See [CRIM4_PROVED_SUBFAMILIES.md](CRIM4_PROVED_SUBFAMILIES.md) for complete proofs from the source's OAE/EAO and balanced-rectair theorems:
+See [CRIM4_PROVED_SUBFAMILIES.md](https://github.com/hang4309/open-math-research/blob/main/research/CRIM4_PROVED_SUBFAMILIES.md) for complete proofs from the source's OAE/EAO and balanced-rectair theorems:
 
 - (T(a,b)) is losing for every odd (a+b).
 - (Z_R(u,0,w)) is losing whenever (u,w) have the same parity.
