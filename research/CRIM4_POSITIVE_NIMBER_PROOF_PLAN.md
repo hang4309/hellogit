@@ -1,0 +1,62 @@
+# CRIM Conjecture 4: positive-nimber proof plan after the unrestricted P/N reduction
+
+**Status:** research plan, not a proof.  
+**Source:** Bašić–Gottlieb–Krnc, arXiv:2606.16828v1, Conjecture 4.  
+**Prerequisite now proved:** [unrestricted family P/N classification](https://github.com/hang4309/open-math-research/blob/main/research/CRIM4_AUTOMATON_FAMILY_REDUCTION.md), obtained by applying Raghav's public 17-state automaton.
+
+## 1. Exact remaining Grundy targets
+
+The automaton gives the zero branch for every parameter tuple. The finite SG data suggest these complementary branches have SG exactly 2 once the small exceptional boundary is passed:
+
+| Family | SG 0 (proved, all parameters) | Candidate SG 2 branch |
+|---|---|---|
+| `Z_L(u,v,w)`, `u>=1` | `u,w` opposite parity | `u,w` same parity, `u+v+w>=6` |
+| `Z_R(u,v,w)` | `u,w` same parity | `u,w` opposite parity, `u+v+w>=5` |
+| `D(a,b,c)` | `a,c` same parity | `a,c` opposite parity, `a+b+c>=5` |
+| `T(a,b)` | `a,b` opposite parity | `a,b` same parity, `a+b>=6` |
+
+The one-domino family `P(a,b)` has no SG-zero positions. Its finite-data candidate values are recorded in [CRIM4_ONE_DOMINO_OPTIONS.md](CRIM4_ONE_DOMINO_OPTIONS.md): odd totals have SG 3 for totals 1 and 3, then SG 3 when `a>b` and SG 1 when `a<b`; even totals have the small exceptions at 0, 2, 4, and the diagonal total 6, then the off-diagonal 1/3 split and diagonal 4 for even totals at least 8.
+
+These are conjectural positive-nimber formulas. The automaton proves only the zero/nonzero split.
+
+## 2. The exact mex obligations
+
+For any proposed SG-2 family position `X`, the proof must establish:
+
+1. **A zero option:** exhibit a legal move to a P-position. The automaton now classifies P/N for all members of the child families, so this part can be searched symbolically by parameter parity.
+2. **A one option:** exhibit a legal move to a position already proved to have SG 1. The candidate may be a one-domino `P)-position or a new auxiliary shape; it must not be inferred from finite data.
+3. **No two option:** for every legal move `X -> Y`, prove `G(Y) != 2`. A sufficient certificate is either (a) `Y` is P, or (b) `Y` has a legal move to a position of SG 2. This is the central response-pairing obligation.
+
+For proposed SG-1 positions `X`, prove that they have a zero option and that no option has SG 1. A sufficient exclusion certificate for each child `Y) is either `Y` is P, or `Y` has an option of SG 1. Keep these two certificate types separate; a P/N classification alone cannot exclude positive nimbers.
+
+## 3. Where the current option taxonomy leads
+
+For `P(a,b)=(1^a,2,1^b)`, the exhaustive move list in [CRIM4_ONE_DOMINO_OPTIONS.md](CRIM4_ONE_DOMINO_OPTIONS.md) produces:
+- zero-containing `Z_L/Z_R) positions from decrementing an internal 1;
+- two-domino `D) positions from merging adjacent 1s;
+- three-increment `T) positions from merging the central 2 with a neighboring 1;
+- one-domino positions of smaller total from end moves;
+- an odd staircase from decrementing the central 2.
+
+The unrestricted P/N theorem now determines exactly which of these options are zero. This removes the old need to split the proof by total parity just to locate P-options.
+
+For `Z_L,Z_R,D,T), however, a move can create an additional zero, an additional 2, or a larger increment (4 or more). The current four-family list is therefore not closed under all options. A proof cannot simply assume the four candidate formulas recursively. It needs either:
+- a finite set of auxiliary shape families closed under a chosen response map; or
+- a direct pairing that sends every non-P child to a known SG-2 position; or
+- a stronger invariant that controls the mex without classifying every child individually.
+
+## 4. Immediate research task
+
+Build a symbolic **mex-witness matrix** for the four candidate SG-2 branches:
+- rows: parity classes of the family parameters and boundary cases where a parameter is 0 or 1;
+- columns: zero-option witness, one-option witness, and the response map excluding SG 2;
+- each witness: an explicit move index and the resulting composition, with its SG claim supported by an earlier lemma.
+
+Start with `T(a,b)` because it has one exceptional increment and its option taxonomy is shortest. Then attack `Z_L/Z_R`, followed by `D`. Do not add a family formula to the proved section until the three mex obligations are closed for every parameter value in its stated range.
+
+## 5. Validation policy
+
+- The unrestricted automaton checker [crim4_family_automaton_check.py](crim4_family_automaton_check.py) verifies only the P/N transcription; it is not an SG proof.
+- The C/Python recursion is finite evidence only.
+- Every symbolic response map must handle empty/zero boundary parameters explicitly.
+- Formalize the final family lemmas in Lean only after the combinatorial induction is stable.
