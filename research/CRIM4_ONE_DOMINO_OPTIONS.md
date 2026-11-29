@@ -95,6 +95,33 @@ If `a>b` and `b>=1`, `P(a,b-1)` is an even-sum off-diagonal position with SG 1. 
 
 This reduces the staircase proof to four explicit family lemmas. The remaining hard work is to prove the `Z`, `D`, `T`, and even-`P` classifications by parallel/perpendicular response strategies, balanced-rectair meld results, or another structural invariant.
 
+### Fixed odd-total base cases: totals 1, 3, and 5
+
+The stable family induction above starts at odd total 7. The missing odd total 5 is a genuine base case for the staircase target (S_7), and must not be silently included in the stable-range argument. Totals 1 and 3 are also recorded here for completeness.
+
+For each fixed ((a,b)), the following table gives the **complete set of Grundy values among all legal options** of (P(a,b)). The witness columns give representative legal options in increment notation for each required value. Absence of 1 from a mask proves the SG-1 cases; absence of 3, together with witnesses for 0, 1, and 2, proves the SG-3 cases.
+
+| Total | ((a,b)) | (G(P(a,b))) | Complete option-SG set | Witnesses for SG 0, 1, 2 |
+|---:|---:|---:|---|---|
+| 1 | (0,1) | 3 | ({0,1,2}) | ((1,1); (3); (2)) |
+| 1 | (1,0) | 3 | ({0,1,2}) | ((1,1); (1); (2)) |
+| 3 | (0,3) | 3 | ({0,1,2,4}) | ((1^4); (2,2,1); (2,1,1)) |
+| 3 | (1,2) | 3 | ({0,1,2,4}) | ((1^4); (1,2,2); (1,2,1)) |
+| 3 | (2,1) | 3 | ({0,1,2}) | ((1^4); (1,0,2,1); (1,1,2)) |
+| 3 | (3,0) | 3 | ({0,1,2}) | ((1,0,1,2); (1,1,0,2); (1,1,2)) |
+| 5 | (0,5) | 1 | ({0,2,4,5}) | ((1^6); —; (2,1,1,1,0,1)) |
+| 5 | (1,4) | 1 | ({0,2,4,5}) | ((1^6); —; (1,2,1,0,1,1)) |
+| 5 | (2,3) | 1 | ({0,2,4,5}) | ((1^6); —; (1,1,2,1,0,1)) |
+| 5 | (3,2) | 3 | ({0,1,2,4,5}) | ((1,0,1,2,1,1); (1,1,1,3,1); (1,1,1,2,1)) |
+| 5 | (4,1) | 3 | ({0,1,2,4,5}) | ((1,1,0,1,2,1); (1,1,1,1,3); (1,1,1,1,2)) |
+| 5 | (5,0) | 3 | ({0,1,2,4}) | ((1,0,1,1,1,2); (1,1,1,1,1); (1,1,1,1,2)) |
+
+Here ((1^k)) means (k) consecutive 1-increments; a dash means SG 1 is absent, as required for an SG-1 parent.
+
+The exact recurrence enumerates every positive-increment decrement, every adjacent merge, and the final-increment deletion. The reproducible fixed-base checker is [`crim4_one_domino_odd_base_check.py`](crim4_one_domino_odd_base_check.py). It checks the full option masks and the displayed witness legality/Grundy values for all 12 positions. This is a finite exact base-case certificate, not an infinite proof.
+
+In particular, for total 5 the three positions with (a<b) have SG 1, and the three with (a>b) have SG 3. This supplies the missing base case needed for (S_7). The induction argument in the preceding subsection therefore remains explicitly restricted to odd totals at least 7.
+
 ## 5. Current finite checks
 
 The C bit-mask DP checks every parameter split in these ranges within its length-30 table:
@@ -113,9 +140,9 @@ All these results are finite exact computations, not proofs for unbounded parame
 ## 6. Proved P/N classification from the public automaton
 
 The [automaton-based family reduction](https://github.com/hang4309/open-math-research/blob/main/research/CRIM4_AUTOMATON_FAMILY_REDUCTION.md) applies Raghav's public 17-state P/N DFA and proves the unrestricted SG-zero classification:
-- `Z_L(u,v,w)) is P iff `u,w` have opposite parity;
-- `Z_R(u,v,w)) is P iff `u,w` have the same parity;
-- `D(a,b,c)) is P iff `a,c` have the same parity;
+- `Z_L(u,v,w)` is P iff `u,w` have opposite parity;
+- `Z_R(u,v,w)` is P iff `u,w` have the same parity;
+- `D(a,b,c)` is P iff `a,c` have the same parity;
 - `T(a,b)` is P iff `a,b` have opposite parity;
 - `P(a,b)` is never P.
 
