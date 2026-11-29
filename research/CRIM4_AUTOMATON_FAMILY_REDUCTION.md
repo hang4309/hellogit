@@ -101,7 +101,31 @@ G(P(a,b)) != 0  for all a,b>=0.
 
 This also follows from the source's rank theorem: `P(a,b)` has rank one, while every losing CRIM position has even rank. The transition calculation gives the exact automaton witness.
 
-## 5. What this does and does not prove
+## 5. State fingerprints of the four families
+
+The calculation gives a little more than the accepting/rejecting bit. Under the same total-parity hypotheses, the final automaton state is:
+
+| Family | Parameter parity | Final state |
+|---|---|---:|
+| `Z_L` | `u` odd, `w` even | 2 |
+| `Z_L` | `u` odd, `w` odd | 8 |
+| `Z_L` | `u` even, `w` even | 9 |
+| `Z_L` | `u` even, `w` odd | 14 |
+| `Z_R` | `u` even, `w` even | 2 |
+| `Z_R` | `u` even, `w` odd | 8 |
+| `Z_R` | `u` odd, `w` even | 9 |
+| `Z_R` | `u` odd, `w` odd | 14 |
+| `D` | `a` even, `c` even | 2 |
+| `D` | `a` even, `c` odd | 8 |
+| `D` | `a` odd, `c` even | 9 |
+| `D` | `a` odd, `c` odd | 14 |
+| `T` | `a` even, `b` even | 8 |
+| `T` | `a` even, `b` odd | 2 |
+| `T` | `a` odd, `b` even | 14 |
+| `T` | `a` odd, `b` odd | 9 |
+
+Thus the conjectured SG-zero branches land in accepting states 2 or 14, while every complementary branch lands in rejecting states 8 or 9. This is a useful fingerprint for the next proof search, **not** an interpretation of states 8 and 9 as Grundy value 2: outside these four restricted word families, those states contain positions with several different Grundy values.
+## 6. What this does and does not prove
 
 The automaton proves the complete SG-zero branch of all four child-family patterns:
 
