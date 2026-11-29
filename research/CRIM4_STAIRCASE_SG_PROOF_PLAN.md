@@ -132,4 +132,4 @@ The strict finite workflow checks these option masks directly and now also tests
 6. Check whether the source's parallel/perpendicular responses, balanced-rectair meld theorem, or Conway-pair methods prove the four child-family lemmas. Finite pattern matching is not a substitute for a response proof.
 7. Formalize the resulting family theorem in Lean after the combinatorial proof is stable.
 
-**Kill criteria:** if H fails at a larger exact instance, discard H and retain the original target; if a public proof of Conjecture 4 is found, kill the candidate immediately. Do not promote the finite table or the auxiliary lemma to a theorem without a proof.
+**Kill criteria:** if any of the four child-family lemmas fails at a larger exact instance, discard that lemma and revise the decomposition; if a public proof of Conjecture 4 is found, kill the candidate immediately. Do not promote finite tables or auxiliary lemmas to theorems without an infinite proof.
