@@ -124,9 +124,9 @@ The strict finite workflow checks these option masks directly and now also tests
 
 ## 7. Next proof obligations
 
-1. Prove `G(Z_L),G(Z_R) in {0,2}` for even `u+v+w>=6`.
+1. Prove the exact one-zero parity rules for even `u+v+w>=6`: `G(Z_L)=2` iff the middle gap `v` is even, while `G(Z_R)=2` iff `v` is odd.
 2. Prove `G(T(a,b))=2` for even `a+b>=6`.
-3. Prove `G(D(a,b,c)) in {0,2}` for odd `a+b+c>=5`.
+3. Prove the exact two-domino parity rule for odd `a+b+c>=5`: `G(D(a,b,c))=2` iff the middle gap `b` is even.
 4. Prove the even-sum one-domino classification: for even `m>=6`, `G(P(a,b))=1` if `a>b`, `=3` if `a<b`, and diagonal value 5 at `m=6` / 4 at `m>=8`.
 5. Use the four lemmas to prove the odd-sum one-domino formula by mex, then derive Conjecture 4 as the staircase mex corollary.
 6. Check whether the source's parallel/perpendicular responses, balanced-rectair meld theorem, or Conway-pair methods prove the four child-family lemmas. Finite pattern matching is not a substitute for a response proof.
