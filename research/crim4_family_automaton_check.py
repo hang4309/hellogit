@@ -37,39 +37,39 @@ def en(n: int) -> str:
 def check(max_total: int) -> tuple[int, int, int, int, int]:
     checked = {"ZL": 0, "ZR": 0, "D": 0, "T": 0, "P": 0}
 
-    # Z_L: even total, SG=0 iff middle gap v is odd.
-    for total in range(6, max_total + 1, 2):
+    # Z_L: P iff the outer lengths u,w have opposite parity (all totals).
+    for total in range(max_total + 1):
         for u in range(1, total + 1):
             for v in range(total - u + 1):
                 w = total - u - v
                 word = en(u) + "N" + en(v) + "EEN" + en(w)
-                assert is_p(word) == (v % 2 == 1), ("Z_L", u, v, w, run(word))
+                assert is_p(word) == (u % 2 != w % 2), ("Z_L", u, v, w, run(word))
                 checked["ZL"] += 1
 
-    # Z_R: even total, SG=0 iff middle gap v is even.
-    for total in range(6, max_total + 1, 2):
+    # Z_R: P iff the outer lengths u,w have the same parity (all totals).
+    for total in range(max_total + 1):
         for u in range(total + 1):
             for v in range(total - u + 1):
                 w = total - u - v
                 word = en(u) + "EEN" + en(v) + "N" + en(w)
-                assert is_p(word) == (v % 2 == 0), ("Z_R", u, v, w, run(word))
+                assert is_p(word) == (u % 2 == w % 2), ("Z_R", u, v, w, run(word))
                 checked["ZR"] += 1
 
-    # D: odd total, SG=0 iff middle gap b is odd.
-    for total in range(5, max_total + 1, 2):
+    # D: P iff the outer lengths a,c have the same parity (all totals).
+    for total in range(max_total + 1):
         for a in range(total + 1):
             for b in range(total - a + 1):
                 c = total - a - b
                 word = en(a) + "EEN" + en(b) + "EEN" + en(c)
-                assert is_p(word) == (b % 2 == 1), ("D", a, b, c, run(word))
+                assert is_p(word) == (a % 2 == c % 2), ("D", a, b, c, run(word))
                 checked["D"] += 1
 
-    # T: SG=0 iff a+b is odd.
+    # T: P iff a,b have opposite parity (equivalently a+b is odd).
     for total in range(max_total + 1):
         for a in range(total + 1):
             b = total - a
             word = en(a) + "EEEN" + en(b)
-            assert is_p(word) == (total % 2 == 1), ("T", a, b, run(word))
+            assert is_p(word) == (a % 2 != b % 2), ("T", a, b, run(word))
             checked["T"] += 1
 
     # P: no one-domino P(a,b) position is losing.
