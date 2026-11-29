@@ -71,7 +71,7 @@ Within the finite-data family whose total `u+v+w` is even, this proves the entir
 lambda=(m+2,m+1,...,u+3,u+2,u+2,u,u-1,...,1).
 ```
 
-For every even row index `i`, the row length is odd: in the top block it is `m+3-i`, and in the repeated middle rows the even-indexed one has length `u+2`, which is odd.
+For every even row index `i`, the row length is odd. Outside the two repeated middle rows, the row length is `m+3-i`; since `m` is even, this is odd for even `i`. The repeated middle rows occupy indices `w+1,w+2`; because `w` is odd, the even-indexed one is the row of length `u+2`, which is odd.
 
 The conjugate column heights are
 
