@@ -105,6 +105,6 @@ The C bit-mask DP checks every parameter split in these ranges within its length
 
 The independent Python string recursion checks the same families through the smaller total 8, and reports 219 child-family positions checked.
 
-The C and Python child-family sweeps passed in [C run 46204906609](https://github.com/hang4309/open-math-research/actions/runs/46204906609) and [Python run 46204938521](https://github.com/hang4309/open-math-research/actions/runs/46204938521). The strengthened exact middle-gap parity checks are being rerun in the latest CI after the formulas were added to both implementations.
+The strengthened exact middle-gap parity checks passed in [C run 46205562280](https://github.com/hang4309/open-math-research/actions/runs/46205562280) and [independent Python run 46205578532](https://github.com/hang4309/open-math-research/actions/runs/46205578532). Python checked 219 child-family positions.
 
 All these results are finite exact computations, not proofs for unbounded parameters.
