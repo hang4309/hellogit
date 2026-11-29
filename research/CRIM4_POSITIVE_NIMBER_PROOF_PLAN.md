@@ -79,3 +79,23 @@ The latest checker also verifies that the symbolic option-family list exactly ma
 - The C/Python recursion is finite evidence only.
 - Every symbolic response map must handle empty/zero boundary parameters explicitly.
 - Formalize the final family lemmas in Lean only after the combinatorial induction is stable.
+
+
+## 7. Q-family symbolic response reduction (29 November 2026)
+
+A new symbolic note is now on this branch: [CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md).
+
+It defines the single-spike family (X_d(a,b)=(1^a,d,1^b)), writes its partition explicitly, and proves a perpendicular-response lemma: every non-central move from (X_d(a,b)), apart from the one-sided top-row boundary, can be answered to (X_d(a-1,b)) or (X_d(a,b-1)). The proof is by exact row/column indices, not finite enumeration.
+
+For (Q=X_4) with odd (a+b\ge5), this gives a conditional mex certificate:
+- central-column deletion gives (X_3(a,b)), a P-position by the already-proved P/N classification;
+- a boundary move gives an even-total (X_4) child, the required SG-1 option if the even-total (X_4) lemma is proved;
+- merging the central 4 with an adjacent 1 gives an even-total (X_5) child, the required SG-2 option if the even-total (X_5) lemma is proved;
+- every other non-central child has a perpendicular reply to an even-total (X_4) position, so it cannot have SG 3 once that SG-1 lemma is available.
+
+**Q is not yet proved.** The outstanding inputs are:
+1. (G(X_4(u,v))=1) for even (u+v\ge4);
+2. (G(X_5(u,v))=2) for even (u+v\ge4);
+3. the one-sided boundary (Q(a,0)\to S_a), for which at minimum (G(S_a)\ne3) is needed.
+
+Do not treat these three inputs as established by the finite tables. The Q proof is a symbolic reduction with explicit remaining obligations, not a theorem. Keep PR #5 Draft.
