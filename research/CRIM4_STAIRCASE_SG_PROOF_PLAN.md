@@ -161,7 +161,11 @@ Because `u+v+w` is even and `v` is even, `u,w` have the same parity. The case `u
 
 A separate proof note, [CRIM4_PROVED_SUBFAMILIES.md](https://github.com/hang4309/open-math-research/blob/main/research/CRIM4_PROVED_SUBFAMILIES.md), establishes two exact consequences of the source's Theorems 1--3:
 
-- (G(T(a,b))=0) whenever (a+b) is odd, by OAE when (a) is even and EAO plus even rank when (a) is odd.
-- (G(Z_R(u,0,w))=0) whenever (u,w) have the same parity: Theorem 3 handles both even, and Theorem 2 handles both odd.
+- (G(T(a,b))=0) whenever (a+b) is odd, by the OAE theorem when (a) is even and the EAO even-rank corollary when (a) is odd.
+- (G(Z_R(u,v,w))=0) whenever (u,w) are even, for arbitrary (v), by the balanced-rectair meld theorem: (S_u), (R^v_{v+2,v+2}), and (S_w) are all balanced rectairs.
+- (G(Z_R(u,0,w))=0) whenever (u,w) are odd, by the EAO even-rank corollary.
+- (G(D(0,b,0))=0) for odd (b), by the EAO even-rank corollary (rank 2).
+
+The zero-middle-gap result combines the two (Z_R) cases above to cover all same-parity (u,w) at (v=0).
 
 These close only the indicated parity slices. In particular, (Z_R(u,v,w)) with positive even (v) and odd (u,w) remains open, as do the general (Z_L), (D), even-total (T), and even-sum (P) obligations.
