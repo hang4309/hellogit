@@ -107,6 +107,34 @@ static uint64_t one_domino_word(int a, int b, int *len) {
     return word;
 }
 
+static uint64_t composition_word(const int *parts, int count, int *len) {
+    uint64_t word = 0;
+    int pos = 0;
+    for (int i = 0; i < count; ++i) {
+        if (parts[i] < 0) {
+            fprintf(stderr, "negative increment in test composition\\n");
+            exit(EXIT_FAILURE);
+        }
+        for (int j = 0; j < parts[i]; ++j) {
+            word |= UINT64_C(1) << pos;
+            ++pos;
+        }
+        ++pos; /* the row-ending N */
+    }
+    *len = pos;
+    if (pos > MAX_LENGTH) {
+        fprintf(stderr, "test composition exceeds boundary-word table\\n");
+        exit(EXIT_FAILURE);
+    }
+    return word;
+}
+
+static int composition_value(const int *parts, int count) {
+    int len = 0;
+    const uint64_t word = composition_word(parts, count, &len);
+    return value_of(word, len);
+}
+
 static uint64_t staircase_word(int n) {
     uint64_t word = 0;
     for (int j = 0; j < n; ++j) word |= UINT64_C(1) << (2 * j);
@@ -128,6 +156,94 @@ static uint32_t follower_values(uint64_t word, int len) {
 
 static int has(uint32_t mask, int value) {
     return (mask & (UINT32_C(1) << value)) != 0;
+}
+
+static int check_child_families(void) {
+    int ok = 1;
+    int parts[32];
+
+    /* Even one-count: one-zero and one-three families, and even P(a,b). */
+    for (int m = 6; m <= 12; m += 2) {
+        for (int u = 1; u <= m; ++u) {
+            for (int v = 0; v <= m - u; ++v) {
+                const int w = m - u - v;
+                int k = 0;
+                for (int i = 0; i < u; ++i) parts[k++] = 1;
+                parts[k++] = 0;
+                for (int i = 0; i < v; ++i) parts[k++] = 1;
+                parts[k++] = 2;
+                for (int i = 0; i < w; ++i) parts[k++] = 1;
+                const int g = composition_value(parts, k);
+                if (g != 0 && g != 2) {
+                    printf("FAIL ZL(%d,%d,%d)=%d\\n", u, v, w, g);
+                    ok = 0;
+                }
+            }
+        }
+
+        for (int u = 0; u <= m; ++u) {
+            for (int v = 0; v <= m - u; ++v) {
+                const int w = m - u - v;
+                int k = 0;
+                for (int i = 0; i < u; ++i) parts[k++] = 1;
+                parts[k++] = 2;
+                for (int i = 0; i < v; ++i) parts[k++] = 1;
+                parts[k++] = 0;
+                for (int i = 0; i < w; ++i) parts[k++] = 1;
+                const int g = composition_value(parts, k);
+                if (g != 0 && g != 2) {
+                    printf("FAIL ZR(%d,%d,%d)=%d\\n", u, v, w, g);
+                    ok = 0;
+                }
+            }
+        }
+
+        for (int a = 0; a <= m; ++a) {
+            const int b = m - a;
+            int k = 0;
+            for (int i = 0; i < a; ++i) parts[k++] = 1;
+            parts[k++] = 3;
+            for (int i = 0; i < b; ++i) parts[k++] = 1;
+            const int g = composition_value(parts, k);
+            if (g != 2) {
+                printf("FAIL T(%d,%d)=%d\\n", a, b, g);
+                ok = 0;
+            }
+
+            int len = 0;
+            const uint64_t pword = one_domino_word(a, b, &len);
+            const int pg = value_of(pword, len);
+            const int pexpected = (a > b) ? 1 : ((a < b) ? 3 : ((m == 6) ? 5 : 4));
+            if (pg != pexpected) {
+                printf("FAIL even-P(%d,%d)=%d expected=%d\\n", a, b, pg, pexpected);
+                ok = 0;
+            }
+        }
+    }
+
+    /* Odd one-count: two-domino family. */
+    for (int m = 5; m <= 11; m += 2) {
+        for (int a = 0; a <= m; ++a) {
+            for (int b = 0; b <= m - a; ++b) {
+                const int d = m - a - b;
+                int k = 0;
+                for (int i = 0; i < a; ++i) parts[k++] = 1;
+                parts[k++] = 2;
+                for (int i = 0; i < b; ++i) parts[k++] = 1;
+                parts[k++] = 2;
+                for (int i = 0; i < d; ++i) parts[k++] = 1;
+                const int g = composition_value(parts, k);
+                if (g != 0 && g != 2) {
+                    printf("FAIL D(%d,%d,%d)=%d\\n", a, b, d, g);
+                    ok = 0;
+                }
+            }
+        }
+    }
+
+    puts(ok ? "CHILD-FAMILY PATTERNS PASS (finite data only)" :
+              "CHILD-FAMILY PATTERNS FAIL");
+    return ok;
 }
 
 static int check(int max_n) {
@@ -237,6 +353,7 @@ static int check(int max_n) {
         }
         printf("\n");
     }
+    if (!check_child_families()) ok = 0;
     return ok;
 }
 
