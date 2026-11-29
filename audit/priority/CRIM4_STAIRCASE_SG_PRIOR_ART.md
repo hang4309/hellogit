@@ -33,6 +33,8 @@ Queries included:
 
 4. Zeng's public boundary-word classification and the Raghav automaton settle the P/N losing-position conjecture. They do not classify all positive Grundy values and do not prove the exact staircase sequence.
 
+5. Raghav's [R07 CRIM solution](https://github.com/raghavs1729/Research-Math/blob/2fbe0ded702af68698f28916cbdf5a5f3521caef/2026-11-number-theory-q-series/07-other/conj-sweep/R07-crim.md) gives a complete 17-state automaton for P/N status. Its own novelty section records Zijian Zeng's earlier public boundary-word classification, so neither the P/N theorem nor the automaton is claimed as new here. Applying the known automaton to the four auxiliary families proves their SG-zero branches and proves that every one-domino (P(a,b)) is nonzero; see [the exact transition derivation](https://github.com/hang4309/open-math-research/blob/main/research/CRIM4_AUTOMATON_FAMILY_REDUCTION.md). This is strictly P/N information and does not determine the positive nimbers needed for the staircase proof.
+
 No GitHub repository, Lean theorem, PR, issue or commit containing a proof of the exact staircase SG formula was found in the bounded search.
 
 ## Paper search and scope

@@ -1,0 +1,29 @@
+name: CRIM staircase finite cross-check
+
+on:
+  push:
+    branches: [crim4-staircase-sg-20261129]
+    paths:
+      - 'research/crim4_staircase_check.c'
+      - 'research/crim4_staircase_check.py'
+      - 'research/crim4_family_automaton_check.py'
+      - '.github/workflows/crim4-staircase-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  finite-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile independent C bit-mask dynamic program
+        run: gcc -O3 -std=c11 -Wall -Wextra -Werror research/crim4_staircase_check.c -o /tmp/crim4-check
+      - name: Check staircases, one-hole followers and one-domino formula through n=15
+        run: /tmp/crim4-check 15
+      - name: Cross-check by independent memoized string recursion and one-domino cases through a+b=8
+        run: python3 research/crim4_staircase_check.py 8
+      - name: Verify public 17-state automaton family transition formulas
+        run: python3 research/crim4_family_automaton_check.py --max-total 40
