@@ -159,16 +159,14 @@ Because `u+v+w` is even and `v` is even, `u,w` have the same parity. The case `u
 
 ## 9. Newly proved subfamilies
 
-A separate proof note, [CRIM4_PROVED_SUBFAMILIES.md](https://github.com/hang4309/open-math-research/blob/main/research/CRIM4_PROVED_SUBFAMILIES.md), establishes two exact consequences of the source's Theorems 1--3:
+A separate proof note, [CRIM4_PROVED_SUBFAMILIES.md](https://github.com/hang4309/open-math-research/blob/main/research/CRIM4_PROVED_SUBFAMILIES.md), records four exact consequences of the source's OAE theorem, EAO even-rank corollary, and balanced-rectair meld theorem:
 
 - (G(T(a,b))=0) whenever (a+b) is odd, by the OAE theorem when (a) is even and the EAO even-rank corollary when (a) is odd.
 - (G(Z_R(u,v,w))=0) whenever (u,w) are even, for arbitrary (v), by the balanced-rectair meld theorem: (S_u), (R^v_{v+2,v+2}), and (S_w) are all balanced rectairs.
 - (G(Z_R(u,0,w))=0) whenever (u,w) are odd, by the EAO even-rank corollary.
 - (G(D(0,b,0))=0) for odd (b), by the EAO even-rank corollary (rank 2).
 
-The zero-middle-gap result combines the two (Z_R) cases above to cover all same-parity (u,w) at (v=0).
-
-These close only the indicated parity slices. In particular, (Z_R(u,v,w)) with positive even (v) and odd (u,w) remains open, as do the general (Z_L), (D), even-total (T), and even-sum (P) obligations.
+The zero-middle-gap result combines the two `Z_R` cases above to cover all same-parity `(u,w)` at `v=0`. These direct source-theorem proofs are retained as independent checks. The stronger automaton derivation below supersedes their limited parameter coverage for SG-zero classification.
 
 
 A stronger [automaton-based family reduction](https://github.com/hang4309/open-math-research/blob/main/research/CRIM4_AUTOMATON_FAMILY_REDUCTION.md) applies Raghav's public 17-state P/N DFA to all four families. It proves the full SG-zero branches: `Z_L` iff the middle gap is odd (even total), `Z_R` iff the middle gap is even (even total), `D` iff its middle gap is odd (odd total), and `T` iff its total is odd. It also proves `P(a,b)` is never SG zero. This settles P/N status only, not the exact positive nimbers.
