@@ -159,7 +159,7 @@ Because `u+v+w` is even and `v` is even, `u,w` have the same parity. The case `u
 
 ## 9. Newly proved subfamilies
 
-A separate proof note, [CRIM4_PROVED_SUBFAMILIES.md](CRIM4_PROVED_SUBFAMILIES.md), establishes two exact consequences of the source's Theorems 1--3:
+A separate proof note, [CRIM4_PROVED_SUBFAMILIES.md](https://github.com/hang4309/open-math-research/blob/main/research/CRIM4_PROVED_SUBFAMILIES.md), establishes two exact consequences of the source's Theorems 1--3:
 
 - (G(T(a,b))=0) whenever (a+b) is odd, by OAE when (a) is even and EAO plus even rank when (a) is odd.
 - (G(Z_R(u,0,w))=0) whenever (u,w) have the same parity: Theorem 3 handles both even, and Theorem 2 handles both odd.
