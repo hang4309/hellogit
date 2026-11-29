@@ -4,6 +4,8 @@
 
 **Primary source:** Ina Bašić, Eric Gottlieb, Matjaž Krnc, *CRIM: A Natural Game on Integer Partitions*, [arXiv:2606.16828v1](https://arxiv.org/abs/2606.16828v1). We use the paper's OAE theorem (`thm:oddsareeven`), its EAO even-rank corollary (`cor:evensareodd`), and the balanced-rectair meld theorem (`thm:rectairs`).
 
+**Stronger family-level result:** [CRIM4_AUTOMATON_FAMILY_REDUCTION.md](https://github.com/hang4309/open-math-research/blob/main/research/CRIM4_AUTOMATON_FAMILY_REDUCTION.md) now applies the public 17-state P/N automaton to all four child families. It proves the complete SG-zero branch of each family and proves that no `P(a,b)` is SG zero. The direct OAE/EAO and balanced-rectair arguments below remain independent cross-checks for selected slices.
+
 ## 1. Notation and source criteria
 
 Use the increment encoding from [CRIM4_COMPOSITION_GAME.md](https://github.com/hang4309/open-math-research/blob/main/research/CRIM4_COMPOSITION_GAME.md). An increment sequence `c=(c_1,...,c_r)` represents the partition whose bottom-to-top row lengths are the partial sums of `c`. Grundy value is invariant under conjugation.
