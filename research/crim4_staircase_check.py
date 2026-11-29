@@ -60,7 +60,8 @@ def check_child_families(max_m: int = 8) -> int:
                 w = m - u - v
                 z_left = (1,) * u + (0,) + (1,) * v + (2,) + (1,) * w
                 g = grundy(composition_word(z_left))
-                assert g in (0, 2), ("ZL", u, v, w, g)
+                expected = 2 if v % 2 == 0 else 0
+                assert g == expected, ("ZL", u, v, w, g, expected)
                 checked += 1
 
         for u in range(m + 1):
@@ -68,7 +69,8 @@ def check_child_families(max_m: int = 8) -> int:
                 w = m - u - v
                 z_right = (1,) * u + (2,) + (1,) * v + (0,) + (1,) * w
                 g = grundy(composition_word(z_right))
-                assert g in (0, 2), ("ZR", u, v, w, g)
+                expected = 0 if v % 2 == 0 else 2
+                assert g == expected, ("ZR", u, v, w, g, expected)
                 checked += 1
 
         for a in range(m + 1):
@@ -87,7 +89,8 @@ def check_child_families(max_m: int = 8) -> int:
                 c = m - a - b
                 two_domino = (1,) * a + (2,) + (1,) * b + (2,) + (1,) * c
                 g = grundy(composition_word(two_domino))
-                assert g in (0, 2), ("D", a, b, c, g)
+                expected = 2 if b % 2 == 0 else 0
+                assert g == expected, ("D", a, b, c, g, expected)
                 checked += 1
     return checked
 
