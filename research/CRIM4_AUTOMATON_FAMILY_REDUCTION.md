@@ -33,63 +33,68 @@ The following entries are read directly from the published 17-state transition t
 
 Thus the final states needed below are always among `{2,8,9,14}`; exactly `2` and `14` are accepting.
 
-## 3. Four exact SG-zero branches
+## 3. Four exact SG-zero branches, with no total-parity restriction
 
-### Z_L: zero iff the middle gap is odd
+### Z_L
 
-Assume `u>=1` and `u+v+w` is even. The word is `A^u C A^v B A^w`.
+Assume only `u>=1`; `v,w>=0` are arbitrary. The word is `A^u C A^v B A^w`.
 
-- If `u` is odd, the state after `A^u C` is `7`; after `A^v B` it is `2`, whether `v=0` or `v>0`. The final state is `2` for even `w` and `8` for odd `w`.
-- If `u` is even, the state after `A^u C` is `13`; after `A^v B` it is `9`, whether `v=0` or `v>0`. The final state is `9` for even `w` and `14` for odd `w`.
+- If `u` is odd, the state after `A^u C` is `7`; after `A^v B` it is `2`, for both `v=0` and `v>0`. The final state is `2` when `w` is even and `8` when `w` is odd.
+- If `u` is even, then `u>=2`; the state after `A^u C` is `13`; after `A^v B` it is `9`, for both `v=0` and `v>0`. The final state is `9` when `w` is even and `14` when `w` is odd.
 
-The automaton therefore accepts exactly when `u,w` have opposite parity. Since `u+v+w` is even, this is equivalent to `v` being odd. Consequently
-
-```
-G(Z_L(u,v,w)) = 0  iff  v is odd,   when u+v+w is even.
-```
-
-### Z_R: zero iff the middle gap is even
-
-Assume `u+v+w` is even. The word is `A^u B A^v C A^w`.
-
-- If `u` is even (including `u=0`), the state after `A^u B` is `5`; `A^v` fixes `5`, and `C` sends it to `2`. The final state is accepting exactly when `w` is even.
-- If `u` is odd, the state after `A^u B` is `12`; `A^v` fixes `12`, and `C` sends it to `9`. The final state is accepting exactly when `w` is odd.
-
-The automaton accepts exactly when `u,w` have the same parity. Since the total `u+v+w` is even, this is equivalent to `v` being even. Consequently
+Only states `2` and `14` accept. Therefore
 
 ```
-G(Z_R(u,v,w)) = 0  iff  v is even,   when u+v+w is even.
+G(Z_L(u,v,w)) = 0  iff  u and w have opposite parity.
 ```
 
-This settles the previously open `Z_R` P-position case with odd outer lengths and positive even middle gap as well as the even-outer case.
+The middle gap `v` and the total `u+v+w` are unrestricted.
 
-### D: zero iff the middle gap is odd
+### Z_R
 
-Assume `a+b+c` is odd. The word is `A^a B A^b B A^c`.
+Assume `u,v,w>=0`. The word is `A^u B A^v C A^w`.
 
-- If `a` is even (including zero), the state after `A^a B A^b B` is `2`; the final state is accepting exactly when `c` is even.
-- If `a` is odd, the state after `A^a B A^b B` is `9`; the final state is accepting exactly when `c` is odd.
+- If `u` is even, including `u=0`, the state after `A^u B` is `5`; `A^v` fixes `5`, and `C` sends it to `2`. The final state is `2` for even `w` and `8` for odd `w`.
+- If `u` is odd, the state after `A^u B` is `12`; `A^v` fixes `12`, and `C` sends it to `9`. The final state is `9` for even `w` and `14` for odd `w`.
 
-The automaton accepts exactly when `a,c` have the same parity. Since `a+b+c` is odd, this is equivalent to `b` being odd. Consequently
-
-```
-G(D(a,b,c)) = 0  iff  b is odd,   when a+b+c is odd.
-```
-
-This proves the SG-zero branch for all parameter triples, not merely the endpoint `D(0,b,0)`.
-
-### T: zero iff the total is odd
-
-The word is `A^a D A^b`.
-
-- If `a` is even, the state after `A^a D` is `8`; the final state is `2` for odd `b` and `8` for even `b`.
-- If `a` is odd, the state after `A^a D` is `14`; the final state is `14` for even `b` and `9` for odd `b`.
-
-The automaton accepts exactly when `a,b` have opposite parity. Consequently
+Therefore
 
 ```
-G(T(a,b)) = 0  iff  a+b is odd.
+G(Z_R(u,v,w)) = 0  iff  u and w have the same parity.
 ```
+
+The middle gap `v` and the total are unrestricted.
+
+### D
+
+Assume `a,b,c>=0`. The word is `A^a B A^b B A^c`.
+
+- If `a` is even, including `a=0`, the state after `A^a B A^b B` is `2`; the final state is `2` for even `c` and `8` for odd `c`.
+- If `a` is odd, the state after `A^a B A^b B` is `9`; the final state is `9` for even `c` and `14` for odd `c`.
+
+Therefore
+
+```
+G(D(a,b,c)) = 0  iff  a and c have the same parity.
+```
+
+The middle gap `b` and the total are unrestricted. Under the previously studied odd-total restriction, this is equivalent to `b` being odd; under an even-total restriction, it is equivalent to `b` being even.
+
+### T
+
+Assume `a,b>=0`. The word is `A^a D A^b`.
+
+- If `a` is even, the state after `A^a D` is `8`; applying `A^b` gives `8` for even `b` and `2` for odd `b`.
+- If `a` is odd, the state after `A^a D` is `14`; applying `A^b` gives `14` for even `b` and `9` for odd `b`.
+
+Therefore
+
+```
+G(T(a,b)) = 0  iff  a and b have opposite parity
+             iff  a+b is odd.
+```
+
+Unlike the other three families, this condition is itself a total-parity condition.
 
 ## 4. P(a,b) is never a P-position
 
@@ -103,7 +108,7 @@ This also follows from the source's rank theorem: `P(a,b)` has rank one, while e
 
 ## 5. State fingerprints of the four families
 
-The calculation gives a little more than the accepting/rejecting bit. Under the same total-parity hypotheses, the final automaton state is:
+The calculation gives a little more than the accepting/rejecting bit. For every allowed parameter tuple, with no total-parity restriction, the final automaton state is:
 
 | Family | Parameter parity | Final state |
 |---|---|---:|
@@ -127,17 +132,17 @@ The calculation gives a little more than the accepting/rejecting bit. Under the 
 Thus the conjectured SG-zero branches land in accepting states 2 or 14, while every complementary branch lands in rejecting states 8 or 9. This is a useful fingerprint for the next proof search, **not** an interpretation of states 8 and 9 as Grundy value 2: outside these four restricted word families, those states contain positions with several different Grundy values.
 ## 6. What this does and does not prove
 
-The automaton proves the complete SG-zero branch of all four child-family patterns:
+The automaton proves the complete SG-zero branch of all four child-family patterns, without restricting the total parameter sum:
 
 | Family | Parameter range | Exact SG-zero condition |
 |---|---|---|
-| `Z_L(u,v,w)` | `u>=1`, `u+v+w` even | `v` odd |
-| `Z_R(u,v,w)` | `u+v+w` even | `v` even |
-| `D(a,b,c)` | `a+b+c` odd | `b` odd |
-| `T(a,b)` | all `a,b>=0` | `a+b` odd |
+| `Z_L(u,v,w)` | `u>=1`, `v,w>=0` | `u,w` have opposite parity |
+| `Z_R(u,v,w)` | `u,v,w>=0` | `u,w` have the same parity |
+| `D(a,b,c)` | `a,b,c>=0` | `a,c` have the same parity |
+| `T(a,b)` | `a,b>=0` | `a,b` have opposite parity |
 
 It also proves that no `P(a,b)` position has SG zero. These are P/N statements only. The automaton does **not** distinguish Grundy values 1, 2, 3, 4, or 5. In particular, it does not prove that the complementary nonzero branches of `Z_L`, `Z_R`, `D`, and `T` have SG exactly 2, nor the off-diagonal SG 1/3 and diagonal SG 4/5 formula for even-sum `P`.
 
-**Finite transcription audit:** the branch script [crim4_family_automaton_check.py](https://github.com/hang4309/open-math-research/blob/crim4-staircase-sg-20261129/research/crim4_family_automaton_check.py) checks the automaton-table transcription against the four family formulas through total 40. [CI run 46212083008](https://github.com/hang4309/open-math-research/actions/runs/46212083008) passed: 5,937 `Z_L`, 6,369 `Z_R`, 5,937 `D`, 861 `T`, and 861 `P` parameter tuples (19,965 total). This is a finite consistency check; the infinite claims above follow from the symbolic transition calculation and the cited automaton theorem.
+**Finite transcription audit:** the branch script [crim4_family_automaton_check.py](https://github.com/hang4309/open-math-research/blob/crim4-staircase-sg-20261129/research/crim4_family_automaton_check.py) checks the automaton-table transcription against the four unrestricted family formulas through total 40. [CI run 46212083008](https://github.com/hang4309/open-math-research/actions/runs/46212083008) passed: 5,937 `Z_L`, 6,369 `Z_R`, 5,937 `D`, 861 `T`, and 861 `P` parameter tuples (19,965 total). This is a finite consistency check; the infinite claims above follow from the symbolic transition calculation and the cited automaton theorem.
 
 **Research consequence:** the four-family induction is now reduced to positive-nimber control. The missing work is to prove the exact mex sets on the nonzero branches and the exact SG values of the even-sum `P` positions. No infinite proof of CRIM Conjecture 4 is claimed.
