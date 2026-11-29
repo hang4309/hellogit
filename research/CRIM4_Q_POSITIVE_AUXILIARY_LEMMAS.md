@@ -645,12 +645,19 @@ finite evidence:
 - The full X5 equality is solved for $u=0$, even $v\ge4$.
 - Q is proved not to have value 2 on the two strips just stated.
 
-The remaining even-even X5 problem has $u>0$:
-the $v=0$ boundary still lacks a proved SG-1 witness, while for
-$v\ge2$ the one-witness is proved but the full no-SG-2 condition
-still requires work. The proof of Theorem 8 does not automatically
-survive adding a nonempty left staircase; no such transfer is
-claimed.
+**Subsequent proved progress:**
+[CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md](CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md)
+now proves $G(X_d(2,n))=2$ for odd $d\ge5$ and even $n\ge4$,
+using separately proved restricted S2-prefix auxiliary lemmas.
+It also proves $G(Q(2,b))\ne2$ for every $b\ge1$ and
+$G(Q(3,b))\ne2$ for every even $b\ge4$.
+
+Thus the remaining target domain is even $u\ge4,v\ge2$, where
+zero and one witnesses are proved but the full no-SG-2 condition
+is open, together with even $u\ge6,v=0$, where a one-witness is
+still missing. Theorem 8 does not transfer automatically through
+an arbitrary OAE prefix; the subsequent note treats S2 separately
+and records why a general positive-value preservation claim fails.
 
 General Q!=2 and exact Q=3 remain open. No exact Q=3 result follows
 merely from excluding 2, and the axes are not interchangeable.

@@ -2,7 +2,7 @@
 
 **Target:** prove `G(Q(a,b))=3` for `a,b>=0`, `a+b` odd, `a+b>=5`, where `Q(a,b)=(1^a,4,1^b)`.
 
-**Status:** Section 8 records proved infinite positive-nimber lemmas, the full u=0 X5 boundary equality, and Q != 2 on the a=0 and a=1 strips. General even-even X5 = 2 and exact Q = 3 remain open. Section 7 is the preceding checkpoint, whose partial obstructions are updated by Section 8.
+**Status:** Section 9 records the proved u=2 X5 strip, in addition to the u=0 boundary and the positive-right-side SG-1 witness from Section 8. The new direct Q exclusion is Q(2,b) != 2 for every b>=1, with Q(3,b) != 2 for even b>=4. General even-even X5 = 2 and exact Q = 3 remain open. Sections 7 and 8 are earlier checkpoints; Section 9 gives the current remaining domain.
 
 ## 1. Single-spike notation and partition form
 
@@ -496,6 +496,8 @@ and does not merge PR #5 or change its Draft status.
 
 ## 8. Proved positive-nimber progress (30 November 2026)
 
+**Checkpoint at 635078d.** Section 9 below supersedes the remaining u=2 cases in this checkpoint.
+
 Complete proofs are in
 [CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md](CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md).
 The preceding Section 7 remains the record of the earlier obstruction;
@@ -587,7 +589,102 @@ two parameter axes is assumed. These are symbolic positive-nimber
 proofs using the existing P/N theorem; no new finite SG sweep or
 Lean formalization is claimed.
 
-## 9. Research hygiene
+## 9. Two-left-one strip proved (30 November 2026)
+
+The complete new proof is
+[CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md](CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md),
+built on the preceding positive auxiliary note at parent commit 635078d.
+
+### 9.1 Exact new X5 strip
+
+For every odd d>=5 and every even n>=4,
+$$
+\boxed{G(X_d(2,n))=2.}
+$$
+In particular, the entire u=2 part of the requested even-even X5 target
+u+v>=6 is proved. Its SG-0 and SG-1 options were already available;
+the new argument closes every no-SG-2 option condition.
+
+The four moves in the S2=(1,1) prefix have paired replies to the bare
+suffix with initial increment d or d+2, both within previously proved
+families. Suffix moves require separate positive-value proofs. The new
+note proves the two restricted zero-block families
+$$
+G(1,1,c,1^q,0,1)=2\quad(c\ge4\text{ even},q\ge0),
+$$
+$$
+G(1,1,d,1^q,0,0,1)=2\quad(d\ge5\text{ odd},q\ge0),
+$$
+then the necessary B/M/E/Z/J/D lifts. All small-width base values are
+proved by symbolic parity recurrences and the P/N theorem. The n=4
+terminal-2 base is proved separately; the main induction uses only n-2.
+
+The n>=4 threshold is substantive: X_d(2,2) has a move to
+(1,1,d,2), which the new note proves SG 2, so X_d(2,2) itself is not 2.
+This lies below the original target's u+v>=6 threshold.
+
+### 9.2 Actual Q consequences and interface exclusions
+
+The restricted zero-block theorem directly gives
+$$
+\boxed{G(Q(2,b))\ne2\quad(b\ge1).}
+$$
+For b>=2, decrement the penultimate right 1 to reach
+(1,1,4,1^(b-2),0,1) of value 2. For b=1, drop the final 1 to
+(1,1,4), also proved SG 2. This includes Q(2,3) symbolically and
+does not use the old finite total-five certificate.
+
+The exact X5 strip additionally gives
+$$
+\boxed{G(Q(3,b))\ne2\quad(b\ge4\text{ even}),}
+$$
+by merging the last left 1 with the central 4. No claim about Q(3,2)
+is inferred from this move; the separate earlier total-five certificate
+is unchanged.
+
+The initially targeted left interface is now excluded on two strips:
+$$
+G(X_c(1,v))\ne2\quad(c\ge4\text{ even},v\ge0\text{ even}),
+$$
+$$
+G(X_c(3,v))\ne2\quad(c\ge4\text{ even},v\ge4\text{ even}).
+$$
+The second is a consequence of the new exact X_(c+1)(2,v) value;
+it does not prove the entire u=4 parent.
+
+### 9.3 First remaining mex conditions and a narrow chosen dependency
+
+| Remaining X5 domain (u,v even, u+v>=6) | Zero option | One option | No SG-2 option |
+|---|---|---|---|
+| u=0, v>=6 | Proved | Proved | Proved in Section 8 |
+| u=2, v>=4 | Proved | Proved | Proved in this step |
+| u>=4, v>=2 | Proved | Proved | Still open in full |
+| u>=6, v=0 | Proved | Still open | Still open in full |
+
+For u>=4,v>=2, the first missing mex condition is still that every
+child avoids SG 2. A concrete necessary child exclusion is now
+G(X4(u,v))!=2. For the penultimate-right-1 reply route to this child,
+a sufficient new input is
+$$
+G(1^u,4,1^q,0,1)=2
+\quad(u\ge4\text{ even},q=v-2\ge0\text{ even}).
+$$
+The first new prefix length is u=4. This is only a chosen sufficient
+reply lemma for the central child; it is not necessary for the main
+theorem and would not alone close its other option classes.
+At v=0, the SG-1 witness remains the earlier first obstruction.
+
+The new proof does not assume that arbitrary OAE melds preserve
+positive SG values. For example, (4,0) is OAE and the even row (2)
+has SG 2, but (4,0,2) has the already proved SG 1. The new note also
+gives a symbolic counterexample to carrying all the old F rectangle
+helpers through S2. Only the two restricted F domains above are used.
+
+General Q!=2 and exact Q=3 remain open. No odd-odd X5 family is needed
+or assumed. No new finite SG sweep, verifier change, or formalization
+is claimed. Work remains in Q and PR #5 remains Draft.
+
+## 10. Research hygiene
 
 - The P/N statement for odd-spike `X_d` is an application of Theorem 1 (OAE) and Theorem 2 (EAO, requiring more than one row and column and even Dyson rank), not a new result. Source: Bašić–Gottlieb–Krnc, [CRIM: A Natural Game on Integer Partitions](https://arxiv.org/abs/2606.16828v1), Sections 2.2 and 3.2.
 - The 40-parent / 840-child T audit remains finite evidence only.

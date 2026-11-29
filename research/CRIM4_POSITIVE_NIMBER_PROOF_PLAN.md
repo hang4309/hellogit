@@ -118,41 +118,53 @@ A reply to an SG-1 position proves only that the parent child is not SG 1. It do
 
 **Status:** Q remains open. The module has an exact finite N=5 base case and a complete symbolic first-level child closure, but the positive-Grundy lemmas above are still open. Do not switch to T/U/V/D until the Q module is either proved or its obstruction is explicitly isolated. PR #5 remains Draft.
 
-### Current Q checkpoint: positive lemmas proved (30 November 2026)
+### Current Q checkpoint: u=2 strip proved (30 November 2026)
 
-Full proof:
-[CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md](CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md).
+Proofs:
+[positive auxiliaries and u=0 boundary](CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md),
+[two-left-one proof](CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md).
 Current summary:
-[Q proof note, Section 8](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#8-proved-positive-nimber-progress-30-november-2026).
+[Q proof note, Section 9](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#9-two-left-one-strip-proved-30-november-2026).
 
 The user-selected target remains
 $G(X_5(u,v))=2$ for even $u,v\ge0$ with $u+v\ge6$.
 The even-even bridge from Q is proved and unchanged.
 
-**New proved positive-nimber results:**
+**Proved positive-nimber results:**
 
 1. $G(1^u,5,1^{v-1},0)=1$ for every even $u\ge0$ and even $v\ge2$.
-   This supplies the X5 one-witness directly, using OAE prefix
-   pairing and a terminal-zero suffix; it does not assume X4=1.
-2. $G(d,1^q,0^k,1)=2$ for $d\ge3,k\ge1,q\ge0,d+k$ odd,
-   with explicit zero/one witnesses and an exhaustive response induction.
-3. $G(X_d(0,n))=2$ for odd $d\ge5$ and even $n\ge4$.
-   The proof closes every zero-gap and double-spike child using
-   further proved reply families; its base is symbolic, not tabulated.
-4. $G(Q(0,b))\ne2$ for $b\ge1$, and $G(Q(1,b))\ne2$
-   for even $b\ge4$. These are unconditional infinite Q results.
+   This supplies the X5 one-witness through an OAE prefix without X4=1.
+2. $G(d,1^q,0^k,1)=2$ for $d\ge3,k\ge1,q\ge0,d+k$ odd.
+   After the specific prefix S2, the necessary two domains are also
+   proved: even $d\ge4,k=1$ and odd $d\ge5,k=2$.
+3. $G(X_d(0,n))=G(X_d(2,n))=2$ for odd $d\ge5$ and even $n\ge4$.
+   Both proofs close every child type, with symbolic bases. The
+   second equality is new at this checkpoint; it does not assert
+   a general OAE-prefix preservation theorem.
+4. $G(Q(0,b))\ne2$ and $G(Q(2,b))\ne2$ for every $b\ge1$.
+   Also $G(Q(1,b))\ne2$ and $G(Q(3,b))\ne2$ for even $b\ge4$.
+   The new Q(2,b) proof directly includes b=3. Q(3,2) is not inferred
+   from X5(2,2); that X5 position is explicitly proved not to be 2.
+5. The interface exclusions $G(X_c(1,v))\ne2$ for even $c\ge4,v\ge0$
+   and $G(X_c(3,v))\ne2$ for even $c\ge4,v\ge4$ are proved.
 
-**Exact current remaining work:**
+**Exact remaining work:**
 
-- For even $u>0,v\ge2,u+v\ge6$, zero and one witnesses are proved;
-  the full no-SG-2 condition remains.
-- For even $u\ge6,v=0$, a one-witness and the full no-SG-2 condition
-  remain.
-- The a=0 and a=1 Q strips are excluded from SG 2. General Q!=2
-  and exact Q=3 are not yet proved.
+- For even $u\ge4,v\ge2$, zero and one witnesses are proved;
+  the complete no-SG-2 condition remains.
+- A concrete necessary child exclusion is $G(X_4(u,v))\ne2$.
+  Its penultimate-right-1 reply route would be supplied by
+  $G(1^u,4,1^q,0,1)=2$ for even $u\ge4$ and even $q\ge0$;
+  the first new prefix length is u=4. This is an unproved sufficient
+  input for that one reply, not a necessary condition or a complete
+  replacement for all remaining no-two cases.
+- For even $u\ge6,v=0$, an SG-1 witness and the full no-SG-2
+  condition remain.
+- General Q!=2 and exact Q=3 remain unproved and distinct.
 
-The simple same-family reply obstruction from the preceding checkpoint
-remains true; it is overcome on u=0 by the new auxiliary SG-2 families,
-not by reinterpreting P/N states as positive nimbers. No odd-odd X5
-classification is assumed. No new finite SG enumeration was performed.
-Continue within Q; do not merge PR #5 or change its Draft status.
+The same-family reply obstruction is overcome on u=0 and u=2 by
+proved auxiliary SG-2 families. Arbitrary OAE-prefix preservation
+of positive values is false; the new proof gives explicit examples
+and avoids the failed helpers. No odd-odd X5 classification is used.
+No new finite SG enumeration was performed. Continue within Q;
+do not merge PR #5 or change its Draft status.
