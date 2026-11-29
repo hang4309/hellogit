@@ -1,0 +1,2171 @@
+{
+  "method": "exact affine one-step/collision and DFA seed-plus-EE-loop verification",
+  "base_commit": "a38867595284c3eb0d2bc1a6f8de761e0f88ddef",
+  "input_hashes": {
+    "/workspace/scratch/261f044369bd/q_first_zero_final.md": {
+      "expected": "329b955f3fbc90dc2f33ce94eb7247c523e19b9e7773f30ce3d5d3a8715ac68a",
+      "observed": "329b955f3fbc90dc2f33ce94eb7247c523e19b9e7773f30ce3d5d3a8715ac68a",
+      "match": true
+    },
+    "/workspace/scratch/261f044369bd/q_second_zero_final.md": {
+      "expected": "ddf2afbdeaa7e46d7b9857f3cd4090049257addda81679b63dd938c957a3b2bd",
+      "observed": "ddf2afbdeaa7e46d7b9857f3cd4090049257addda81679b63dd938c957a3b2bd",
+      "match": true
+    },
+    "/workspace/scratch/261f044369bd/q_last_merge_base_final.md": {
+      "expected": "4d5c87a883f4c8adb4708cb36489ce093af4ed2e83cbce2b89857a63be6db3d1",
+      "observed": "4d5c87a883f4c8adb4708cb36489ce093af4ed2e83cbce2b89857a63be6db3d1",
+      "match": true
+    },
+    "a38867595284c3eb0d2bc1a6f8de761e0f88ddef:research/CRIM4_COMPOSITION_GAME.md": {
+      "expected": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67",
+      "observed": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67",
+      "match": true
+    },
+    "a38867595284c3eb0d2bc1a6f8de761e0f88ddef:research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md": {
+      "expected": "9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415",
+      "observed": "9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415",
+      "match": true
+    },
+    "a38867595284c3eb0d2bc1a6f8de761e0f88ddef:research/CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md": {
+      "expected": "8b8edb6232abf95dd0000267d123f4fda0032efaf223530adc88b1369ea16fb1",
+      "observed": "8b8edb6232abf95dd0000267d123f4fda0032efaf223530adc88b1369ea16fb1",
+      "match": true
+    },
+    "a38867595284c3eb0d2bc1a6f8de761e0f88ddef:research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md": {
+      "expected": "2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e",
+      "observed": "2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e",
+      "match": true
+    },
+    "a38867595284c3eb0d2bc1a6f8de761e0f88ddef:research/CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md": {
+      "expected": "ba5afa2100691d0b2dfd81afb7ab5f86425759957eac5b03fceb0bb3872d06e9",
+      "observed": "ba5afa2100691d0b2dfd81afb7ab5f86425759957eac5b03fceb0bb3872d06e9",
+      "match": true
+    },
+    "a38867595284c3eb0d2bc1a6f8de761e0f88ddef:research/CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md": {
+      "expected": "39894967d3afb38ec7c3937ba17ff3bd679df31a2bf8f6e6b3edef63e9b88126",
+      "observed": "39894967d3afb38ec7c3937ba17ff3bd679df31a2bf8f6e6b3edef63e9b88126",
+      "match": true
+    },
+    "a38867595284c3eb0d2bc1a6f8de761e0f88ddef:research/CRIM4_Q_TERMINAL_TWO_SUPPORT.md": {
+      "expected": "63231e2d79b2bf7d7cdca530aeb1258da2cb1a70dbe9171a16013dc53af98b2f",
+      "observed": "63231e2d79b2bf7d7cdca530aeb1258da2cb1a70dbe9171a16013dc53af98b2f",
+      "match": true
+    },
+    "a38867595284c3eb0d2bc1a6f8de761e0f88ddef:research/CRIM4_Q_FIRST_LEFT_MERGE.md": {
+      "expected": "8b5e83a54f9a343a70f56cdedcabc22eb7d27a097023e1c886658c52ea764617",
+      "observed": "8b5e83a54f9a343a70f56cdedcabc22eb7d27a097023e1c886658c52ea764617",
+      "match": true
+    },
+    "a38867595284c3eb0d2bc1a6f8de761e0f88ddef:research/CRIM4_Q_FOUR_LEFT_ONES_TERMINAL_TWO.md": {
+      "expected": "2da770257b61926ac3518d2f1a475204778395ef75dd502443b0885d4c69e33f",
+      "observed": "2da770257b61926ac3518d2f1a475204778395ef75dd502443b0885d4c69e33f",
+      "match": true
+    },
+    "a38867595284c3eb0d2bc1a6f8de761e0f88ddef:research/CRIM4_Q_LEFT_ZERO_C_REPLY.md": {
+      "expected": "0afa86c6772847d0ad2301007e89831c67b931c30282121686f103f1b3e41055",
+      "observed": "0afa86c6772847d0ad2301007e89831c67b931c30282121686f103f1b3e41055",
+      "match": true
+    },
+    "a38867595284c3eb0d2bc1a6f8de761e0f88ddef:research/crim4_family_automaton_check.py": {
+      "expected": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66",
+      "observed": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66",
+      "match": true
+    },
+    "/workspace/scratch/261f044369bd/q_second_zero_final_before_heading.md": {
+      "expected": "180d53c76dbe4b50070108dd266fac11857b59de7aa05b5546bc2fc94fbafbb3",
+      "observed": "180d53c76dbe4b50070108dd266fac11857b59de7aa05b5546bc2fc94fbafbb3",
+      "match": true
+    }
+  },
+  "option_sets": [
+    {
+      "family": "D",
+      "parent": "(2,0,0,d,1)",
+      "domain": "d>=3, d%2=1",
+      "formal_move_count": 8,
+      "distinct_child_count": 6,
+      "pairwise_equations_solved": 15,
+      "collision_result_counts": {
+        "inconsistent constant coordinate": 4,
+        "different tuple lengths": 9,
+        "unique rational root": 1,
+        "inconsistent coordinate roots": 1
+      },
+      "out_of_domain_roots": [
+        {
+          "rows": [
+            4,
+            5
+          ],
+          "equation_result": "unique rational root",
+          "root": "0",
+          "in_domain": false
+        }
+      ],
+      "mapping": [
+        {
+          "row": 1,
+          "child": "(1,0,0,d,1)",
+          "move_types": [
+            "decrement[1]"
+          ]
+        },
+        {
+          "row": 2,
+          "child": "(2,0,0,d-1,1)",
+          "move_types": [
+            "decrement[4]"
+          ]
+        },
+        {
+          "row": 3,
+          "child": "(2,0,0,d,0)",
+          "move_types": [
+            "decrement[5]"
+          ]
+        },
+        {
+          "row": 4,
+          "child": "(2,0,d,1)",
+          "move_types": [
+            "merge[1,2]",
+            "merge[2,3]",
+            "merge[3,4]"
+          ]
+        },
+        {
+          "row": 5,
+          "child": "(2,0,0,d+1)",
+          "move_types": [
+            "merge[4,5]"
+          ]
+        },
+        {
+          "row": 6,
+          "child": "(2,0,0,d)",
+          "move_types": [
+            "delete_last"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "K_B",
+      "parent": "(1,1,0,1,d,1)",
+      "domain": "d>=3, d%2=1",
+      "formal_move_count": 11,
+      "distinct_child_count": 10,
+      "pairwise_equations_solved": 45,
+      "collision_result_counts": {
+        "different tuple lengths": 24,
+        "inconsistent constant coordinate": 19,
+        "unique rational root": 1,
+        "inconsistent coordinate roots": 1
+      },
+      "out_of_domain_roots": [
+        {
+          "rows": [
+            8,
+            9
+          ],
+          "equation_result": "unique rational root",
+          "root": "0",
+          "in_domain": false
+        }
+      ],
+      "mapping": [
+        {
+          "row": 1,
+          "child": "(1,0,1,d,1)",
+          "move_types": [
+            "decrement[1]"
+          ]
+        },
+        {
+          "row": 2,
+          "child": "(1,0,0,1,d,1)",
+          "move_types": [
+            "decrement[2]"
+          ]
+        },
+        {
+          "row": 3,
+          "child": "(1,1,0,0,d,1)",
+          "move_types": [
+            "decrement[4]"
+          ]
+        },
+        {
+          "row": 4,
+          "child": "(1,1,0,1,d-1,1)",
+          "move_types": [
+            "decrement[5]"
+          ]
+        },
+        {
+          "row": 5,
+          "child": "(1,1,0,1,d,0)",
+          "move_types": [
+            "decrement[6]"
+          ]
+        },
+        {
+          "row": 6,
+          "child": "(2,0,1,d,1)",
+          "move_types": [
+            "merge[1,2]"
+          ]
+        },
+        {
+          "row": 7,
+          "child": "(1,1,1,d,1)",
+          "move_types": [
+            "merge[2,3]",
+            "merge[3,4]"
+          ]
+        },
+        {
+          "row": 8,
+          "child": "(1,1,0,d+1,1)",
+          "move_types": [
+            "merge[4,5]"
+          ]
+        },
+        {
+          "row": 9,
+          "child": "(1,1,0,1,d+1)",
+          "move_types": [
+            "merge[5,6]"
+          ]
+        },
+        {
+          "row": 10,
+          "child": "(1,1,0,1,d)",
+          "move_types": [
+            "delete_last"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "L (K_M)",
+      "parent": "(1,1,2,d,1)",
+      "domain": "d>=3, d%2=1",
+      "formal_move_count": 10,
+      "distinct_child_count": 10,
+      "pairwise_equations_solved": 45,
+      "collision_result_counts": {
+        "different tuple lengths": 24,
+        "inconsistent constant coordinate": 19,
+        "unique rational root": 1,
+        "inconsistent coordinate roots": 1
+      },
+      "out_of_domain_roots": [
+        {
+          "rows": [
+            8,
+            9
+          ],
+          "equation_result": "unique rational root",
+          "root": "0",
+          "in_domain": false
+        }
+      ],
+      "mapping": [
+        {
+          "row": 1,
+          "child": "(1,2,d,1)",
+          "move_types": [
+            "decrement[1]"
+          ]
+        },
+        {
+          "row": 2,
+          "child": "(1,0,2,d,1)",
+          "move_types": [
+            "decrement[2]"
+          ]
+        },
+        {
+          "row": 3,
+          "child": "(1,1,1,d,1)",
+          "move_types": [
+            "decrement[3]"
+          ]
+        },
+        {
+          "row": 4,
+          "child": "(1,1,2,d-1,1)",
+          "move_types": [
+            "decrement[4]"
+          ]
+        },
+        {
+          "row": 5,
+          "child": "(1,1,2,d,0)",
+          "move_types": [
+            "decrement[5]"
+          ]
+        },
+        {
+          "row": 6,
+          "child": "(2,2,d,1)",
+          "move_types": [
+            "merge[1,2]"
+          ]
+        },
+        {
+          "row": 7,
+          "child": "(1,3,d,1)",
+          "move_types": [
+            "merge[2,3]"
+          ]
+        },
+        {
+          "row": 8,
+          "child": "(1,1,d+2,1)",
+          "move_types": [
+            "merge[3,4]"
+          ]
+        },
+        {
+          "row": 9,
+          "child": "(1,1,2,d+1)",
+          "move_types": [
+            "merge[4,5]"
+          ]
+        },
+        {
+          "row": 10,
+          "child": "(1,1,2,d)",
+          "move_types": [
+            "delete_last"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "X_d(4,2)",
+      "parent": "(1,1,1,1,d,1,1)",
+      "domain": "d>=5, d%2=1",
+      "formal_move_count": 14,
+      "distinct_child_count": 14,
+      "pairwise_equations_solved": 91,
+      "collision_result_counts": {
+        "different tuple lengths": 48,
+        "inconsistent constant coordinate": 38,
+        "inconsistent coordinate roots": 3,
+        "unique rational root": 2
+      },
+      "out_of_domain_roots": [
+        {
+          "rows": [
+            1,
+            14
+          ],
+          "equation_result": "unique rational root",
+          "root": "1",
+          "in_domain": false
+        },
+        {
+          "rows": [
+            11,
+            12
+          ],
+          "equation_result": "unique rational root",
+          "root": "0",
+          "in_domain": false
+        }
+      ],
+      "mapping": [
+        {
+          "row": 1,
+          "child": "(1,1,1,d,1,1)",
+          "move_types": [
+            "decrement[1]"
+          ]
+        },
+        {
+          "row": 2,
+          "child": "(1,0,1,1,d,1,1)",
+          "move_types": [
+            "decrement[2]"
+          ]
+        },
+        {
+          "row": 3,
+          "child": "(1,1,0,1,d,1,1)",
+          "move_types": [
+            "decrement[3]"
+          ]
+        },
+        {
+          "row": 4,
+          "child": "(1,1,1,0,d,1,1)",
+          "move_types": [
+            "decrement[4]"
+          ]
+        },
+        {
+          "row": 5,
+          "child": "(1,1,1,1,d-1,1,1)",
+          "move_types": [
+            "decrement[5]"
+          ]
+        },
+        {
+          "row": 6,
+          "child": "(1,1,1,1,d,0,1)",
+          "move_types": [
+            "decrement[6]"
+          ]
+        },
+        {
+          "row": 7,
+          "child": "(1,1,1,1,d,1,0)",
+          "move_types": [
+            "decrement[7]"
+          ]
+        },
+        {
+          "row": 8,
+          "child": "(2,1,1,d,1,1)",
+          "move_types": [
+            "merge[1,2]"
+          ]
+        },
+        {
+          "row": 9,
+          "child": "(1,2,1,d,1,1)",
+          "move_types": [
+            "merge[2,3]"
+          ]
+        },
+        {
+          "row": 10,
+          "child": "(1,1,2,d,1,1)",
+          "move_types": [
+            "merge[3,4]"
+          ]
+        },
+        {
+          "row": 11,
+          "child": "(1,1,1,d+1,1,1)",
+          "move_types": [
+            "merge[4,5]"
+          ]
+        },
+        {
+          "row": 12,
+          "child": "(1,1,1,1,d+1,1)",
+          "move_types": [
+            "merge[5,6]"
+          ]
+        },
+        {
+          "row": 13,
+          "child": "(1,1,1,1,d,2)",
+          "move_types": [
+            "merge[6,7]"
+          ]
+        },
+        {
+          "row": 14,
+          "child": "(1,1,1,1,d,1)",
+          "move_types": [
+            "delete_last"
+          ]
+        }
+      ]
+    }
+  ],
+  "one_step_replies": [
+    {
+      "claim": "D central child",
+      "parent": "(2,0,0,d-1,1)",
+      "target": "(1,0,0,d-1,1)",
+      "domain": "d>=3, d%2=1",
+      "matching_moves": [
+        "decrement[1]"
+      ]
+    },
+    {
+      "claim": "U witness value 0",
+      "parent": "(1,0,1,d,1)",
+      "target": "(1,0,1,d,0)",
+      "domain": "d>=3, d%2=1",
+      "matching_moves": [
+        "decrement[5]"
+      ]
+    },
+    {
+      "claim": "U witness value 1",
+      "parent": "(1,0,1,d,1)",
+      "target": "(1,d,1)",
+      "domain": "d>=3, d%2=1",
+      "matching_moves": [
+        "decrement[1]"
+      ]
+    },
+    {
+      "claim": "U witness value 2",
+      "parent": "(1,0,1,d,1)",
+      "target": "(1,0,1,d)",
+      "domain": "d>=3, d%2=1",
+      "matching_moves": [
+        "delete_last"
+      ]
+    },
+    {
+      "claim": "KB final-decrement child",
+      "parent": "(1,1,0,1,d,0)",
+      "target": "(1,1,0,0,d,0)",
+      "domain": "d>=3, d%2=1",
+      "matching_moves": [
+        "decrement[4]"
+      ]
+    },
+    {
+      "claim": "KB first-merge child",
+      "parent": "(2,0,1,d,1)",
+      "target": "(2,0,0,d,1)",
+      "domain": "d>=3, d%2=1",
+      "matching_moves": [
+        "decrement[3]"
+      ]
+    },
+    {
+      "claim": "KB final-deletion child",
+      "parent": "(1,1,0,1,d)",
+      "target": "(1,1,0,1)",
+      "domain": "d>=3, d%2=1",
+      "matching_moves": [
+        "delete_last"
+      ]
+    },
+    {
+      "claim": "B terminal deletion",
+      "parent": "(1,1,0,1,d,1,1)",
+      "target": "(1,1,0,1,d,1)",
+      "domain": "d>=3, d%2=1",
+      "matching_moves": [
+        "delete_last"
+      ]
+    },
+    {
+      "claim": "B penultimate decrement to P",
+      "parent": "(1,1,0,1,d,1,1)",
+      "target": "(1,1,0,1,d,0,1)",
+      "domain": "d>=3, d%2=1",
+      "matching_moves": [
+        "decrement[6]"
+      ]
+    },
+    {
+      "claim": "L leading-decrement child",
+      "parent": "(1,2,d,1)",
+      "target": "(2,d,1)",
+      "domain": "d>=3, d%2=1",
+      "matching_moves": [
+        "decrement[1]"
+      ]
+    },
+    {
+      "claim": "L central-decrement child",
+      "parent": "(1,1,2,d-1,1)",
+      "target": "(1,1,1,d-1,1)",
+      "domain": "d>=3, d%2=1",
+      "matching_moves": [
+        "decrement[3]"
+      ]
+    },
+    {
+      "claim": "L final-deletion child",
+      "parent": "(1,1,2,d)",
+      "target": "(1,1,2)",
+      "domain": "d>=3, d%2=1",
+      "matching_moves": [
+        "delete_last"
+      ]
+    },
+    {
+      "claim": "M terminal deletion",
+      "parent": "(1,1,2,d,1,1)",
+      "target": "(1,1,2,d,1)",
+      "domain": "d>=3, d%2=1",
+      "matching_moves": [
+        "delete_last"
+      ]
+    },
+    {
+      "claim": "A terminal deletion",
+      "parent": "(1,0,1,1,d,1,1)",
+      "target": "(1,0,1,1,d,1)",
+      "domain": "d>=3, d%2=1",
+      "matching_moves": [
+        "delete_last"
+      ]
+    },
+    {
+      "claim": "A alternative candidate has K_A option",
+      "parent": "(1,0,1,1,d,0,1)",
+      "target": "(1,0,1,1,d,1)",
+      "domain": "d>=3, d%2=1",
+      "matching_moves": [
+        "merge[5,6]",
+        "merge[6,7]"
+      ]
+    },
+    {
+      "claim": "X penultimate decrement child",
+      "parent": "(1,1,1,1,d,0,1)",
+      "target": "(1,1,1,1,d-1,0,1)",
+      "domain": "d>=5, d%2=1",
+      "matching_moves": [
+        "decrement[5]"
+      ]
+    },
+    {
+      "claim": "X middle-left-merge child",
+      "parent": "(1,2,1,d,1,1)",
+      "target": "(1,2,1,d,2)",
+      "domain": "d>=5, d%2=1",
+      "matching_moves": [
+        "merge[5,6]"
+      ]
+    },
+    {
+      "claim": "X last-left-merge child",
+      "parent": "(1,1,2,d,1,1)",
+      "target": "(1,1,2,d,1)",
+      "domain": "d>=5, d%2=1",
+      "matching_moves": [
+        "delete_last"
+      ]
+    },
+    {
+      "claim": "X final-right-merge child",
+      "parent": "(1,1,1,1,d,2)",
+      "target": "(1,2,1,d,2)",
+      "domain": "d>=5, d%2=1",
+      "matching_moves": [
+        "merge[2,3]"
+      ]
+    },
+    {
+      "claim": "X_c(5,2) corollary",
+      "parent": "(1,1,1,1,1,c,1,1)",
+      "target": "(1,1,1,1,c+1,1,1)",
+      "domain": "c>=4, c%2=0",
+      "matching_moves": [
+        "merge[5,6]"
+      ]
+    }
+  ],
+  "dfa_identities": [
+    {
+      "claim": "D protected child",
+      "position": "(2,0,0,d,0)",
+      "domain": "d>=3, d%2=1",
+      "prefix_word": "EENNN",
+      "prefix_chain": [
+        0,
+        1,
+        2,
+        5,
+        2,
+        5
+      ],
+      "run_power": "d",
+      "minimum_run_length": 3,
+      "seed_length": 1,
+      "seed_chain": [
+        5,
+        8
+      ],
+      "EE_loop_chain": [
+        8,
+        5,
+        8
+      ],
+      "suffix_word": "NN",
+      "suffix_chain": [
+        8,
+        5,
+        2
+      ],
+      "observed_accepting_state": 2,
+      "uniform_reason": "run length = seed + 2*k with integer k>=0; EE fixes seed state"
+    },
+    {
+      "claim": "D zero-block merge child",
+      "position": "(2,0,d,1)",
+      "domain": "d>=3, d%2=1",
+      "prefix_word": "EENN",
+      "prefix_chain": [
+        0,
+        1,
+        2,
+        5,
+        2
+      ],
+      "run_power": "d",
+      "minimum_run_length": 3,
+      "seed_length": 1,
+      "seed_chain": [
+        2,
+        4
+      ],
+      "EE_loop_chain": [
+        4,
+        2,
+        4
+      ],
+      "suffix_word": "NEN",
+      "suffix_chain": [
+        4,
+        8,
+        5,
+        2
+      ],
+      "observed_accepting_state": 2,
+      "uniform_reason": "run length = seed + 2*k with integer k>=0; EE fixes seed state"
+    },
+    {
+      "claim": "U final decrement",
+      "position": "(1,0,1,d,0)",
+      "domain": "d>=3, d%2=1",
+      "prefix_word": "ENNEN",
+      "prefix_chain": [
+        0,
+        1,
+        3,
+        7,
+        8,
+        5
+      ],
+      "run_power": "d",
+      "minimum_run_length": 3,
+      "seed_length": 1,
+      "seed_chain": [
+        5,
+        8
+      ],
+      "EE_loop_chain": [
+        8,
+        5,
+        8
+      ],
+      "suffix_word": "NN",
+      "suffix_chain": [
+        8,
+        5,
+        2
+      ],
+      "observed_accepting_state": 2,
+      "uniform_reason": "run length = seed + 2*k with integer k>=0; EE fixes seed state"
+    },
+    {
+      "claim": "KB decrement second 1",
+      "position": "(1,0,0,1,d,1)",
+      "domain": "d>=3, d%2=1",
+      "prefix_word": "ENNNEN",
+      "prefix_chain": [
+        0,
+        1,
+        3,
+        7,
+        3,
+        6,
+        10
+      ],
+      "run_power": "d",
+      "minimum_run_length": 3,
+      "seed_length": 3,
+      "seed_chain": [
+        10,
+        1,
+        2,
+        4
+      ],
+      "EE_loop_chain": [
+        4,
+        2,
+        4
+      ],
+      "suffix_word": "NEN",
+      "suffix_chain": [
+        4,
+        8,
+        5,
+        2
+      ],
+      "observed_accepting_state": 2,
+      "uniform_reason": "run length = seed + 2*k with integer k>=0; EE fixes seed state"
+    },
+    {
+      "claim": "KB decrement isolated 1",
+      "position": "(1,1,0,0,d,1)",
+      "domain": "d>=3, d%2=1",
+      "prefix_word": "ENENNN",
+      "prefix_chain": [
+        0,
+        1,
+        3,
+        6,
+        10,
+        13,
+        10
+      ],
+      "run_power": "d",
+      "minimum_run_length": 3,
+      "seed_length": 3,
+      "seed_chain": [
+        10,
+        1,
+        2,
+        4
+      ],
+      "EE_loop_chain": [
+        4,
+        2,
+        4
+      ],
+      "suffix_word": "NEN",
+      "suffix_chain": [
+        4,
+        8,
+        5,
+        2
+      ],
+      "observed_accepting_state": 2,
+      "uniform_reason": "run length = seed + 2*k with integer k>=0; EE fixes seed state"
+    },
+    {
+      "claim": "KB decrement d",
+      "position": "(1,1,0,1,d-1,1)",
+      "domain": "d>=3, d%2=1",
+      "prefix_word": "ENENNEN",
+      "prefix_chain": [
+        0,
+        1,
+        3,
+        6,
+        10,
+        13,
+        15,
+        12
+      ],
+      "run_power": "d-1",
+      "minimum_run_length": 2,
+      "seed_length": 2,
+      "seed_chain": [
+        12,
+        15,
+        12
+      ],
+      "EE_loop_chain": [
+        12,
+        15,
+        12
+      ],
+      "suffix_word": "NEN",
+      "suffix_chain": [
+        12,
+        9,
+        11,
+        14
+      ],
+      "observed_accepting_state": 14,
+      "uniform_reason": "run length = seed + 2*k with integer k>=0; EE fixes seed state"
+    },
+    {
+      "claim": "KB merge isolated 1 with d",
+      "position": "(1,1,0,d+1,1)",
+      "domain": "d>=3, d%2=1",
+      "prefix_word": "ENENN",
+      "prefix_chain": [
+        0,
+        1,
+        3,
+        6,
+        10,
+        13
+      ],
+      "run_power": "d+1",
+      "minimum_run_length": 4,
+      "seed_length": 2,
+      "seed_chain": [
+        13,
+        15,
+        12
+      ],
+      "EE_loop_chain": [
+        12,
+        15,
+        12
+      ],
+      "suffix_word": "NEN",
+      "suffix_chain": [
+        12,
+        9,
+        11,
+        14
+      ],
+      "observed_accepting_state": 14,
+      "uniform_reason": "run length = seed + 2*k with integer k>=0; EE fixes seed state"
+    },
+    {
+      "claim": "B rejected penultimate-decrement candidate",
+      "position": "(1,1,0,1,d,0,1)",
+      "domain": "d>=3, d%2=1",
+      "prefix_word": "ENENNEN",
+      "prefix_chain": [
+        0,
+        1,
+        3,
+        6,
+        10,
+        13,
+        15,
+        12
+      ],
+      "run_power": "d",
+      "minimum_run_length": 3,
+      "seed_length": 1,
+      "seed_chain": [
+        12,
+        15
+      ],
+      "EE_loop_chain": [
+        15,
+        12,
+        15
+      ],
+      "suffix_word": "NNEN",
+      "suffix_chain": [
+        15,
+        12,
+        9,
+        11,
+        14
+      ],
+      "observed_accepting_state": 14,
+      "uniform_reason": "run length = seed + 2*k with integer k>=0; EE fixes seed state"
+    },
+    {
+      "claim": "L decrement second 1",
+      "position": "(1,0,2,d,1)",
+      "domain": "d>=3, d%2=1",
+      "prefix_word": "ENNEEN",
+      "prefix_chain": [
+        0,
+        1,
+        3,
+        7,
+        8,
+        5,
+        2
+      ],
+      "run_power": "d",
+      "minimum_run_length": 3,
+      "seed_length": 1,
+      "seed_chain": [
+        2,
+        4
+      ],
+      "EE_loop_chain": [
+        4,
+        2,
+        4
+      ],
+      "suffix_word": "NEN",
+      "suffix_chain": [
+        4,
+        8,
+        5,
+        2
+      ],
+      "observed_accepting_state": 2,
+      "uniform_reason": "run length = seed + 2*k with integer k>=0; EE fixes seed state"
+    },
+    {
+      "claim": "L decrement final 1",
+      "position": "(1,1,2,d,0)",
+      "domain": "d>=3, d%2=1",
+      "prefix_word": "ENENEEN",
+      "prefix_chain": [
+        0,
+        1,
+        3,
+        6,
+        10,
+        1,
+        2,
+        5
+      ],
+      "run_power": "d",
+      "minimum_run_length": 3,
+      "seed_length": 1,
+      "seed_chain": [
+        5,
+        8
+      ],
+      "EE_loop_chain": [
+        8,
+        5,
+        8
+      ],
+      "suffix_word": "NN",
+      "suffix_chain": [
+        8,
+        5,
+        2
+      ],
+      "observed_accepting_state": 2,
+      "uniform_reason": "run length = seed + 2*k with integer k>=0; EE fixes seed state"
+    },
+    {
+      "claim": "L merge first two 1s",
+      "position": "(2,2,d,1)",
+      "domain": "d>=3, d%2=1",
+      "prefix_word": "EENEEN",
+      "prefix_chain": [
+        0,
+        1,
+        2,
+        5,
+        8,
+        5,
+        2
+      ],
+      "run_power": "d",
+      "minimum_run_length": 3,
+      "seed_length": 1,
+      "seed_chain": [
+        2,
+        4
+      ],
+      "EE_loop_chain": [
+        4,
+        2,
+        4
+      ],
+      "suffix_word": "NEN",
+      "suffix_chain": [
+        4,
+        8,
+        5,
+        2
+      ],
+      "observed_accepting_state": 2,
+      "uniform_reason": "run length = seed + 2*k with integer k>=0; EE fixes seed state"
+    },
+    {
+      "claim": "L merge second 1 and 2",
+      "position": "(1,3,d,1)",
+      "domain": "d>=3, d%2=1",
+      "prefix_word": "ENEEEN",
+      "prefix_chain": [
+        0,
+        1,
+        3,
+        6,
+        9,
+        11,
+        14
+      ],
+      "run_power": "d",
+      "minimum_run_length": 3,
+      "seed_length": 1,
+      "seed_chain": [
+        14,
+        16
+      ],
+      "EE_loop_chain": [
+        16,
+        14,
+        16
+      ],
+      "suffix_word": "NEN",
+      "suffix_chain": [
+        16,
+        9,
+        11,
+        14
+      ],
+      "observed_accepting_state": 14,
+      "uniform_reason": "run length = seed + 2*k with integer k>=0; EE fixes seed state"
+    },
+    {
+      "claim": "L merge 2 and d",
+      "position": "(1,1,d+2,1)",
+      "domain": "d>=3, d%2=1",
+      "prefix_word": "ENEN",
+      "prefix_chain": [
+        0,
+        1,
+        3,
+        6,
+        10
+      ],
+      "run_power": "d+2",
+      "minimum_run_length": 5,
+      "seed_length": 3,
+      "seed_chain": [
+        10,
+        1,
+        2,
+        4
+      ],
+      "EE_loop_chain": [
+        4,
+        2,
+        4
+      ],
+      "suffix_word": "NEN",
+      "suffix_chain": [
+        4,
+        8,
+        5,
+        2
+      ],
+      "observed_accepting_state": 2,
+      "uniform_reason": "run length = seed + 2*k with integer k>=0; EE fixes seed state"
+    },
+    {
+      "claim": "L merge d and final 1",
+      "position": "(1,1,2,d+1)",
+      "domain": "d>=3, d%2=1",
+      "prefix_word": "ENENEEN",
+      "prefix_chain": [
+        0,
+        1,
+        3,
+        6,
+        10,
+        1,
+        2,
+        5
+      ],
+      "run_power": "d+1",
+      "minimum_run_length": 4,
+      "seed_length": 0,
+      "seed_chain": [
+        5
+      ],
+      "EE_loop_chain": [
+        5,
+        8,
+        5
+      ],
+      "suffix_word": "N",
+      "suffix_chain": [
+        5,
+        2
+      ],
+      "observed_accepting_state": 2,
+      "uniform_reason": "run length = seed + 2*k with integer k>=0; EE fixes seed state"
+    },
+    {
+      "claim": "X first decrement, odd-spike P",
+      "position": "(1,1,1,d,1,1)",
+      "domain": "d>=5, d%2=1",
+      "prefix_word": "ENENEN",
+      "prefix_chain": [
+        0,
+        1,
+        3,
+        6,
+        10,
+        1,
+        3
+      ],
+      "run_power": "d",
+      "minimum_run_length": 5,
+      "seed_length": 3,
+      "seed_chain": [
+        3,
+        6,
+        9,
+        11
+      ],
+      "EE_loop_chain": [
+        11,
+        9,
+        11
+      ],
+      "suffix_word": "NENEN",
+      "suffix_chain": [
+        11,
+        14,
+        16,
+        9,
+        11,
+        14
+      ],
+      "observed_accepting_state": 14,
+      "uniform_reason": "run length = seed + 2*k with integer k>=0; EE fixes seed state"
+    },
+    {
+      "claim": "X final deletion, odd-spike P",
+      "position": "(1,1,1,1,d,1)",
+      "domain": "d>=5, d%2=1",
+      "prefix_word": "ENENENEN",
+      "prefix_chain": [
+        0,
+        1,
+        3,
+        6,
+        10,
+        1,
+        3,
+        6,
+        10
+      ],
+      "run_power": "d",
+      "minimum_run_length": 5,
+      "seed_length": 3,
+      "seed_chain": [
+        10,
+        1,
+        2,
+        4
+      ],
+      "EE_loop_chain": [
+        4,
+        2,
+        4
+      ],
+      "suffix_word": "NEN",
+      "suffix_chain": [
+        4,
+        8,
+        5,
+        2
+      ],
+      "observed_accepting_state": 2,
+      "uniform_reason": "run length = seed + 2*k with integer k>=0; EE fixes seed state"
+    }
+  ],
+  "imported_domain_contracts": [
+    {
+      "source_contract": "Support 2.2: (1,0,0,c,1)=1 for positive odd c",
+      "position": "(1,0,0,d,1)",
+      "source_is_assumed_theorem": true,
+      "use_domain": "d>=3, d%2=1",
+      "exact": 1,
+      "excluded": null,
+      "parameter": "d",
+      "observed_parameter_minimum": 3,
+      "required_minimum": 1,
+      "observed_parameter_parity": 1,
+      "required_parity": 1
+    },
+    {
+      "source_contract": "Support 2.2: (1,0,0,c,1)=2 for positive even c",
+      "position": "(1,0,0,d-1,1)",
+      "source_is_assumed_theorem": true,
+      "use_domain": "d>=3, d%2=1",
+      "exact": 2,
+      "excluded": null,
+      "parameter": "d-1",
+      "observed_parameter_minimum": 2,
+      "required_minimum": 2,
+      "observed_parameter_parity": 0,
+      "required_parity": 0
+    },
+    {
+      "source_contract": "Four I.6: (2,0,0,c)=3 for positive odd c",
+      "position": "(2,0,0,d)",
+      "source_is_assumed_theorem": true,
+      "use_domain": "d>=3, d%2=1",
+      "exact": 3,
+      "excluded": null,
+      "parameter": "d",
+      "observed_parameter_minimum": 3,
+      "required_minimum": 1,
+      "observed_parameter_parity": 1,
+      "required_parity": 1
+    },
+    {
+      "source_contract": "Four I.6: (2,0,0,c)=0 for positive even c",
+      "position": "(2,0,0,d+1)",
+      "source_is_assumed_theorem": true,
+      "use_domain": "d>=3, d%2=1",
+      "exact": 0,
+      "excluded": null,
+      "parameter": "d+1",
+      "observed_parameter_minimum": 4,
+      "required_minimum": 2,
+      "observed_parameter_parity": 0,
+      "required_parity": 0
+    },
+    {
+      "source_contract": "S2 2.1: (1,c,1)=1 for positive odd c",
+      "position": "(1,d,1)",
+      "source_is_assumed_theorem": true,
+      "use_domain": "d>=3, d%2=1",
+      "exact": 1,
+      "excluded": null,
+      "parameter": "d",
+      "observed_parameter_minimum": 3,
+      "required_minimum": 1,
+      "observed_parameter_parity": 1,
+      "required_parity": 1
+    },
+    {
+      "source_contract": "Four II.2: (1,0,1,c)=2 for positive odd c",
+      "position": "(1,0,1,d)",
+      "source_is_assumed_theorem": true,
+      "use_domain": "d>=3, d%2=1",
+      "exact": 2,
+      "excluded": null,
+      "parameter": "d",
+      "observed_parameter_minimum": 3,
+      "required_minimum": 1,
+      "observed_parameter_parity": 1,
+      "required_parity": 1
+    },
+    {
+      "source_contract": "Four I.6: (1,1,0,0,d,0)=2 for odd d>=3",
+      "position": "(1,1,0,0,d,0)",
+      "source_is_assumed_theorem": true,
+      "use_domain": "d>=3, d%2=1",
+      "exact": 2,
+      "excluded": null,
+      "parameter": "d",
+      "observed_parameter_minimum": 3,
+      "required_minimum": 3,
+      "observed_parameter_parity": 1,
+      "required_parity": 1
+    },
+    {
+      "source_contract": "Interface equation 1: E_d=1 for positive odd d",
+      "position": "(1,1,1,d,1)",
+      "source_is_assumed_theorem": true,
+      "use_domain": "d>=3, d%2=1",
+      "exact": 1,
+      "excluded": null,
+      "parameter": "d",
+      "observed_parameter_minimum": 3,
+      "required_minimum": 1,
+      "observed_parameter_parity": 1,
+      "required_parity": 1
+    },
+    {
+      "source_contract": "Interface equation 1: E_c=2 for even c>=2",
+      "position": "(1,1,1,d-1,1)",
+      "source_is_assumed_theorem": true,
+      "use_domain": "d>=3, d%2=1",
+      "exact": 2,
+      "excluded": null,
+      "parameter": "d-1",
+      "observed_parameter_minimum": 2,
+      "required_minimum": 2,
+      "observed_parameter_parity": 0,
+      "required_parity": 0
+    },
+    {
+      "source_contract": "Four II.2: (1,1,0,1,c)=1 for positive even c",
+      "position": "(1,1,0,1,d+1)",
+      "source_is_assumed_theorem": true,
+      "use_domain": "d>=3, d%2=1",
+      "exact": 1,
+      "excluded": null,
+      "parameter": "d+1",
+      "observed_parameter_minimum": 4,
+      "required_minimum": 2,
+      "observed_parameter_parity": 0,
+      "required_parity": 0
+    },
+    {
+      "source_contract": "Four II.2 actual base: (1,1,0,1)=2",
+      "position": "(1,1,0,1)",
+      "source_is_assumed_theorem": true,
+      "use_domain": "d>=3, d%2=1",
+      "exact": 2,
+      "excluded": null
+    },
+    {
+      "source_contract": "Interface 2 equation 6: (2,d,1)=2 for positive odd d",
+      "position": "(2,d,1)",
+      "source_is_assumed_theorem": true,
+      "use_domain": "d>=3, d%2=1",
+      "exact": 2,
+      "excluded": null,
+      "parameter": "d",
+      "observed_parameter_minimum": 3,
+      "required_minimum": 1,
+      "observed_parameter_parity": 1,
+      "required_parity": 1
+    },
+    {
+      "source_contract": "S2 2.2 even row at c=2: (1,1,2)=2",
+      "position": "(1,1,2)",
+      "source_is_assumed_theorem": true,
+      "use_domain": "d>=3, d%2=1",
+      "exact": 2,
+      "excluded": null
+    },
+    {
+      "source_contract": "NEW first paper equation 1: K_A=2; separate independent verification",
+      "position": "(1,0,1,1,d,1)",
+      "source_is_assumed_theorem": true,
+      "use_domain": "d>=3, d%2=1",
+      "exact": 2,
+      "excluded": null,
+      "parameter": "d",
+      "observed_parameter_minimum": 3,
+      "required_minimum": 3,
+      "observed_parameter_parity": 1,
+      "required_parity": 1
+    },
+    {
+      "source_contract": "Old C-reply equation 2: (1,1,1,0,d,1,1)!=2",
+      "position": "(1,1,1,0,d,1,1)",
+      "source_is_assumed_theorem": true,
+      "use_domain": "d>=5, d%2=1",
+      "exact": null,
+      "excluded": 2,
+      "parameter": "d",
+      "observed_parameter_minimum": 5,
+      "required_minimum": 3,
+      "observed_parameter_parity": 1,
+      "required_parity": 1
+    },
+    {
+      "source_contract": "Closure 7.3: X_c(4,2)!=2, even c>=4",
+      "position": "(1,1,1,1,d-1,1,1)",
+      "source_is_assumed_theorem": true,
+      "use_domain": "d>=5, d%2=1",
+      "exact": null,
+      "excluded": 2,
+      "parameter": "d-1",
+      "observed_parameter_minimum": 4,
+      "required_minimum": 4,
+      "observed_parameter_parity": 0,
+      "required_parity": 0
+    },
+    {
+      "source_contract": "Closure 7.1: (1^4,c,1^q,0,1)=2, even c>=4, q=0",
+      "position": "(1,1,1,1,d-1,0,1)",
+      "source_is_assumed_theorem": true,
+      "use_domain": "d>=5, d%2=1",
+      "exact": 2,
+      "excluded": null,
+      "parameter": "d-1",
+      "observed_parameter_minimum": 4,
+      "required_minimum": 4,
+      "observed_parameter_parity": 0,
+      "required_parity": 0
+    },
+    {
+      "source_contract": "Old Theorem 3: OAE S4 meld Y_d(1)=1, odd d>=3",
+      "position": "(1,1,1,1,d,1,0)",
+      "source_is_assumed_theorem": true,
+      "use_domain": "d>=5, d%2=1",
+      "exact": 1,
+      "excluded": null,
+      "parameter": "d",
+      "observed_parameter_minimum": 5,
+      "required_minimum": 3,
+      "observed_parameter_parity": 1,
+      "required_parity": 1
+    },
+    {
+      "source_contract": "First-merge equation 1: (2,1,1,d,1,1)=1, odd d>=3",
+      "position": "(2,1,1,d,1,1)",
+      "source_is_assumed_theorem": true,
+      "use_domain": "d>=5, d%2=1",
+      "exact": 1,
+      "excluded": null,
+      "parameter": "d",
+      "observed_parameter_minimum": 5,
+      "required_minimum": 3,
+      "observed_parameter_parity": 1,
+      "required_parity": 1
+    },
+    {
+      "source_contract": "Terminal-two 7: (1,2,1,d,2)=2, odd d>=3",
+      "position": "(1,2,1,d,2)",
+      "source_is_assumed_theorem": true,
+      "use_domain": "d>=5, d%2=1",
+      "exact": 2,
+      "excluded": null,
+      "parameter": "d",
+      "observed_parameter_minimum": 5,
+      "required_minimum": 3,
+      "observed_parameter_parity": 1,
+      "required_parity": 1
+    },
+    {
+      "source_contract": "Interface equation 2: X_c(3,2)!=2, even c>=2",
+      "position": "(1,1,1,d+1,1,1)",
+      "source_is_assumed_theorem": true,
+      "use_domain": "d>=5, d%2=1",
+      "exact": null,
+      "excluded": 2,
+      "parameter": "d+1",
+      "observed_parameter_minimum": 6,
+      "required_minimum": 2,
+      "observed_parameter_parity": 0,
+      "required_parity": 0
+    },
+    {
+      "source_contract": "Closure 7.3: X_c(4,1)!=2, even c>=4",
+      "position": "(1,1,1,1,d+1,1)",
+      "source_is_assumed_theorem": true,
+      "use_domain": "d>=5, d%2=1",
+      "exact": null,
+      "excluded": 2,
+      "parameter": "d+1",
+      "observed_parameter_minimum": 6,
+      "required_minimum": 4,
+      "observed_parameter_parity": 0,
+      "required_parity": 0
+    }
+  ],
+  "mex_certificates": [
+    {
+      "family": "D",
+      "zero_rows": [
+        3,
+        4,
+        5
+      ],
+      "one_rows": [
+        1
+      ],
+      "no_two_rows": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "child_evidence": [
+        {
+          "row": 1,
+          "exact": 1,
+          "lower": null,
+          "excluded": null,
+          "source": "Support 2.2: (1,0,0,c,1)=1 for positive odd c"
+        },
+        {
+          "row": 2,
+          "exact": null,
+          "lower": null,
+          "excluded": 2,
+          "source": "one-step reply to Support 2.2: (1,0,0,c,1)=2 for positive even c"
+        },
+        {
+          "row": 3,
+          "exact": 0,
+          "lower": null,
+          "excluded": null,
+          "source": "DFA seed/EE identity: D protected child"
+        },
+        {
+          "row": 4,
+          "exact": 0,
+          "lower": null,
+          "excluded": null,
+          "source": "DFA seed/EE identity: D zero-block merge child"
+        },
+        {
+          "row": 5,
+          "exact": 0,
+          "lower": null,
+          "excluded": null,
+          "source": "Four I.6: (2,0,0,c)=0 for positive even c"
+        },
+        {
+          "row": 6,
+          "exact": 3,
+          "lower": null,
+          "excluded": null,
+          "source": "Four I.6: (2,0,0,c)=3 for positive odd c"
+        }
+      ],
+      "deduced_mex": 2
+    },
+    {
+      "family": "K_B",
+      "zero_rows": [
+        2,
+        3,
+        4,
+        8
+      ],
+      "one_rows": [
+        7,
+        9
+      ],
+      "no_two_rows": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "child_evidence": [
+        {
+          "row": 1,
+          "exact": null,
+          "lower": 3,
+          "excluded": null,
+          "source": "U three legal witnesses 0,1,2"
+        },
+        {
+          "row": 2,
+          "exact": 0,
+          "lower": null,
+          "excluded": null,
+          "source": "DFA seed/EE identity: KB decrement second 1"
+        },
+        {
+          "row": 3,
+          "exact": 0,
+          "lower": null,
+          "excluded": null,
+          "source": "DFA seed/EE identity: KB decrement isolated 1"
+        },
+        {
+          "row": 4,
+          "exact": 0,
+          "lower": null,
+          "excluded": null,
+          "source": "DFA seed/EE identity: KB decrement d"
+        },
+        {
+          "row": 5,
+          "exact": null,
+          "lower": null,
+          "excluded": 2,
+          "source": "one-step reply to Four I.6: (1,1,0,0,d,0)=2 for odd d>=3"
+        },
+        {
+          "row": 6,
+          "exact": null,
+          "lower": null,
+          "excluded": 2,
+          "source": "one-step reply to D complete symbolic mex"
+        },
+        {
+          "row": 7,
+          "exact": 1,
+          "lower": null,
+          "excluded": null,
+          "source": "Interface equation 1: E_d=1 for positive odd d"
+        },
+        {
+          "row": 8,
+          "exact": 0,
+          "lower": null,
+          "excluded": null,
+          "source": "DFA seed/EE identity: KB merge isolated 1 with d"
+        },
+        {
+          "row": 9,
+          "exact": 1,
+          "lower": null,
+          "excluded": null,
+          "source": "Four II.2: (1,1,0,1,c)=1 for positive even c"
+        },
+        {
+          "row": 10,
+          "exact": null,
+          "lower": null,
+          "excluded": 2,
+          "source": "one-step reply to Four II.2 actual base: (1,1,0,1)=2"
+        }
+      ],
+      "deduced_mex": 2
+    },
+    {
+      "family": "L (K_M)",
+      "zero_rows": [
+        2,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "one_rows": [
+        3
+      ],
+      "no_two_rows": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "child_evidence": [
+        {
+          "row": 1,
+          "exact": null,
+          "lower": null,
+          "excluded": 2,
+          "source": "one-step reply to Interface 2 equation 6: (2,d,1)=2 for positive odd d"
+        },
+        {
+          "row": 2,
+          "exact": 0,
+          "lower": null,
+          "excluded": null,
+          "source": "DFA seed/EE identity: L decrement second 1"
+        },
+        {
+          "row": 3,
+          "exact": 1,
+          "lower": null,
+          "excluded": null,
+          "source": "Interface equation 1: E_d=1 for positive odd d"
+        },
+        {
+          "row": 4,
+          "exact": null,
+          "lower": null,
+          "excluded": 2,
+          "source": "one-step reply to Interface equation 1: E_c=2 for even c>=2"
+        },
+        {
+          "row": 5,
+          "exact": 0,
+          "lower": null,
+          "excluded": null,
+          "source": "DFA seed/EE identity: L decrement final 1"
+        },
+        {
+          "row": 6,
+          "exact": 0,
+          "lower": null,
+          "excluded": null,
+          "source": "DFA seed/EE identity: L merge first two 1s"
+        },
+        {
+          "row": 7,
+          "exact": 0,
+          "lower": null,
+          "excluded": null,
+          "source": "DFA seed/EE identity: L merge second 1 and 2"
+        },
+        {
+          "row": 8,
+          "exact": 0,
+          "lower": null,
+          "excluded": null,
+          "source": "DFA seed/EE identity: L merge 2 and d"
+        },
+        {
+          "row": 9,
+          "exact": 0,
+          "lower": null,
+          "excluded": null,
+          "source": "DFA seed/EE identity: L merge d and final 1"
+        },
+        {
+          "row": 10,
+          "exact": null,
+          "lower": null,
+          "excluded": 2,
+          "source": "one-step reply to S2 2.2 even row at c=2: (1,1,2)=2"
+        }
+      ],
+      "deduced_mex": 2
+    },
+    {
+      "family": "X_d(4,2)",
+      "zero_rows": [
+        1,
+        14
+      ],
+      "one_rows": [
+        7,
+        8
+      ],
+      "no_two_rows": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "child_evidence": [
+        {
+          "row": 1,
+          "exact": 0,
+          "lower": null,
+          "excluded": null,
+          "source": "DFA seed/EE identity: X first decrement, odd-spike P"
+        },
+        {
+          "row": 2,
+          "exact": null,
+          "lower": null,
+          "excluded": 2,
+          "source": "one-step reply to NEW first paper equation 1: K_A=2; separate independent verification"
+        },
+        {
+          "row": 3,
+          "exact": null,
+          "lower": null,
+          "excluded": 2,
+          "source": "one-step reply to K_B complete symbolic mex"
+        },
+        {
+          "row": 4,
+          "exact": null,
+          "lower": null,
+          "excluded": 2,
+          "source": "Old C-reply equation 2: (1,1,1,0,d,1,1)!=2"
+        },
+        {
+          "row": 5,
+          "exact": null,
+          "lower": null,
+          "excluded": 2,
+          "source": "Closure 7.3: X_c(4,2)!=2, even c>=4"
+        },
+        {
+          "row": 6,
+          "exact": null,
+          "lower": null,
+          "excluded": 2,
+          "source": "one-step reply to Closure 7.1: (1^4,c,1^q,0,1)=2, even c>=4, q=0"
+        },
+        {
+          "row": 7,
+          "exact": 1,
+          "lower": null,
+          "excluded": null,
+          "source": "Old Theorem 3: OAE S4 meld Y_d(1)=1, odd d>=3"
+        },
+        {
+          "row": 8,
+          "exact": 1,
+          "lower": null,
+          "excluded": null,
+          "source": "First-merge equation 1: (2,1,1,d,1,1)=1, odd d>=3"
+        },
+        {
+          "row": 9,
+          "exact": null,
+          "lower": null,
+          "excluded": 2,
+          "source": "one-step reply to Terminal-two 7: (1,2,1,d,2)=2, odd d>=3"
+        },
+        {
+          "row": 10,
+          "exact": null,
+          "lower": null,
+          "excluded": 2,
+          "source": "one-step reply to L (K_M) complete symbolic mex"
+        },
+        {
+          "row": 11,
+          "exact": null,
+          "lower": null,
+          "excluded": 2,
+          "source": "Interface equation 2: X_c(3,2)!=2, even c>=2"
+        },
+        {
+          "row": 12,
+          "exact": null,
+          "lower": null,
+          "excluded": 2,
+          "source": "Closure 7.3: X_c(4,1)!=2, even c>=4"
+        },
+        {
+          "row": 13,
+          "exact": null,
+          "lower": null,
+          "excluded": 2,
+          "source": "one-step reply to Terminal-two 7: (1,2,1,d,2)=2, odd d>=3"
+        },
+        {
+          "row": 14,
+          "exact": 0,
+          "lower": null,
+          "excluded": null,
+          "source": "DFA seed/EE identity: X final deletion, odd-spike P"
+        }
+      ],
+      "deduced_mex": 2
+    }
+  ],
+  "lower_bound_certificates": [
+    {
+      "family": "U",
+      "witness_values": [
+        0,
+        1,
+        2
+      ],
+      "deduced_lower_bound": 3
+    }
+  ],
+  "boundary_gates": [
+    {
+      "d": 3,
+      "gates": {
+        "d-1>=2 (Support/Interface)": true,
+        "d+1 positive even": true,
+        "d>=3 (new D/K_B/L)": true,
+        "d-1>=4 (quoted Closure 7.1/7.3 use)": false
+      },
+      "note": "arithmetic endpoint/domain check only; no SG evaluation"
+    },
+    {
+      "d": 5,
+      "gates": {
+        "d-1>=2 (Support/Interface)": true,
+        "d+1 positive even": true,
+        "d>=3 (new D/K_B/L)": true,
+        "d-1>=4 (quoted Closure 7.1/7.3 use)": true
+      },
+      "note": "arithmetic endpoint/domain check only; no SG evaluation"
+    }
+  ],
+  "heading_only_revision": {
+    "verified": true,
+    "old_heading": "## 2. A short three-zero helper",
+    "new_heading": "## 2. A short two-zero helper",
+    "all_other_bytes_identical": true
+  },
+  "dfa_source": {
+    "method": "AST literal extraction only; source module never imported/executed",
+    "transition_table": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        1,
+        13
+      ],
+      [
+        9,
+        14
+      ],
+      [
+        15,
+        9
+      ],
+      [
+        15,
+        10
+      ],
+      [
+        16,
+        12
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        14,
+        9
+      ]
+    ],
+    "accepting": [
+      0,
+      1,
+      2,
+      4,
+      10,
+      14,
+      16
+    ]
+  },
+  "collision_solver_controls": [
+    {
+      "left": "(1,d)",
+      "right": "(1,3)",
+      "domain": "d>=3, d%2=1",
+      "observed": {
+        "equation_result": "unique rational root",
+        "root": "3",
+        "in_domain": true
+      }
+    },
+    {
+      "left": "(1,d)",
+      "right": "(1,4)",
+      "domain": "d>=3, d%2=1",
+      "observed": {
+        "equation_result": "unique rational root",
+        "root": "4",
+        "in_domain": false
+      }
+    },
+    {
+      "left": "(d,d)",
+      "right": "(3,5)",
+      "domain": "d>=3, d%2=1",
+      "observed": {
+        "equation_result": "inconsistent coordinate roots",
+        "in_domain": false
+      }
+    },
+    {
+      "left": "(1,d)",
+      "right": "(1,d)",
+      "domain": "d>=3, d%2=1",
+      "observed": {
+        "equation_result": "identity",
+        "in_domain": true
+      }
+    }
+  ],
+  "protected_ends_crosscheck": {
+    "child": "(2,0,0,d,0)",
+    "length": "d+7",
+    "even_on_domain": true,
+    "initial_EE": true,
+    "final_NN": true
+  },
+  "response_corollary": {
+    "parent": "(1,1,1,1,1,c,1,1)",
+    "domain": "c>=4, c%2=0",
+    "target": "(1,1,1,1,c+1,1,1)",
+    "target_exact_value": 2,
+    "target_parameter_minimum": 5,
+    "deduced_parent_excludes": 2,
+    "Q(5,2)": "c=4 is included; no exact positive parent value inferred"
+  },
+  "d3_scope": "D,K_B,L proved at d=3. X proof as written uses the c>=4 Closure contracts, so no d=3 extension is certified. Closure's separate c=2 fixed base is not silently generalized.",
+  "dependency_check": {
+    "edges": {
+      "old_inputs": [],
+      "first_K_A_import": [
+        "old_inputs"
+      ],
+      "D": [
+        "old_inputs"
+      ],
+      "U": [
+        "old_inputs"
+      ],
+      "K_B": [
+        "old_inputs",
+        "D",
+        "U"
+      ],
+      "L": [
+        "old_inputs"
+      ],
+      "A_exclusion": [
+        "first_K_A_import"
+      ],
+      "B_exclusion": [
+        "K_B"
+      ],
+      "M_exclusion": [
+        "L"
+      ],
+      "X_d(4,2)": [
+        "old_inputs",
+        "A_exclusion",
+        "B_exclusion",
+        "M_exclusion"
+      ],
+      "X_c(5,2)_exclusion": [
+        "X_d(4,2)"
+      ]
+    },
+    "observed_topological_order": [
+      "old_inputs",
+      "D",
+      "L",
+      "U",
+      "first_K_A_import",
+      "A_exclusion",
+      "K_B",
+      "M_exclusion",
+      "B_exclusion",
+      "X_d(4,2)",
+      "X_c(5,2)_exclusion"
+    ],
+    "L_independent_of_both_new_zero_notes_and_X": true,
+    "old_sources_are_frozen_leaves_not_current_worktree_files": true
+  },
+  "limitations": [
+    "Old positive-value proofs and the adopted DFA theorem are inputs, not re-proved here.",
+    "The first new K_A theorem is a separately reviewed input; its whole mex is not redundantly certified here.",
+    "The new D/K_B/L and combined X mexes are checked from complete symbolic move lists and explicit evidence contracts.",
+    "No exact values are inferred for A,B,M,Q or rejecting DFA states.",
+    "No recursive SG computation, parameter sweep, old certificate execution, or formal proof assistant certification."
+  ],
+  "script_sha256": "c377468408d7dd3ee4c167987f6ced9343d6bf8a5f9c4cd2609f2d776be404f5",
+  "summary": {
+    "complete_mex_families": 4,
+    "affine_pair_equations": 196,
+    "dfa_seed_loop_certificates": 16,
+    "explicit_one_step_checks": 20,
+    "imported_contract_checks": 22,
+    "affine_input_domain_substitutions": 20,
+    "all_runtime_assertions_passed": true
+  }
+}

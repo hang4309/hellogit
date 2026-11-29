@@ -247,5 +247,7 @@ K_d remains at least 3, so the failed last-deletion reply is unchanged.
 The new proof uses only the already-established lower bound for K_d
 from Section 4, as fixed at input commit 515f55d; it does not use
 this later resolution as an input. The proof dependency is acyclic.
-At X5(4,2), three child exclusions remain, listed in
-[Q Section 13](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#13-the-internal-zero-reply-closes-one-more-child-30-november-2026).
+At that checkpoint, three child exclusions remained at X5(4,2).
+They are now closed by the separate terminal-reply proofs: see
+[Q Section 14](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#14-the-four-left-one-v2-base-is-closed-30-november-2026)
+for G(X_d(4,2))=2 at odd d>=5 and the next open scope.

@@ -118,59 +118,52 @@ A reply to an SG-1 position proves only that the parent child is not SG 1. It do
 
 **Status:** Q remains open. The module has an exact finite N=5 base case and a complete symbolic first-level child closure, but the positive-Grundy lemmas above are still open. Do not switch to T/U/V/D until the Q module is either proved or its obstruction is explicitly isolated. PR #5 remains Draft.
 
-### Current Q checkpoint: three base exclusions remain
+### Current Q checkpoint: the four-left-one base is closed
 
-The preceding B/F, interface, terminal-two and first-left-merge
-results remain proved; do not redo them. The current summary is
-[Q Section 13](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#13-the-internal-zero-reply-closes-one-more-child-30-november-2026).
-The preceding four-child checkpoint is retained as history in Section 12.
+The current summary is
+[Q Section 14](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#14-the-four-left-one-v2-base-is-closed-30-november-2026).
+The earlier three-child obstruction at X5(4,2) is fully resolved.
 
-The user's proposed reply has now been proved:
+For every odd d>=3, the three last-deletion replies have value 2:
 $$
-G(1,1,1,0,d,0,1)=2\qquad(d\ge3\text{ odd}).
+G(1,0,1,1,d,1)=
+G(1,1,0,1,d,1)=
+G(1,1,2,d,1)=2.
 $$
-Thus decrementing the penultimate 1 of Z_d=(1,1,1,0,d,1,1)
-proves G(Z_d)!=2 throughout that domain. The complete
-[internal-zero proof](CRIM4_Q_LEFT_ZERO_C_REPLY.md) uses a ten-child
-mex table and the new independent short auxiliaries
+See the [first-zero proof](CRIM4_Q_FIRST_ZERO_LAST_REPLY.md),
+[second-zero proof](CRIM4_Q_SECOND_ZERO_LAST_REPLY.md), and
+[last-merge proof](CRIM4_Q_LAST_LEFT_MERGE_AND_BASE.md).
+They exclude value 2 from all three formerly remaining parent children.
+
+The complete fourteen-child mex gives
 $$
-G(1,0,1,0,d,0)=2,\qquad
-G(1,1,1,0,d,0,0)=1.
+\boxed{G(X_d(4,2))=2\quad(d\ge5\text{ odd}).}
 $$
-Their full option counts are six and eight. At d=3 the needed
-central-decrement response is covered by the existing
-Closure Section 3.6, not by extending Four's c>=4 range.
+Hence X5(4,2)=2 is proved. Merging the fifth left 1 with an even c>=4
+also yields G(X_c(5,2))!=2, including G(Q(5,2))!=2.
+No exact Q value is inferred.
 
-At X5(4,2), the fourteen distinct children now include eleven
-proved not to have value 2. The remaining exclusions are:
+The reply lemmas include d=3, but the combined base theorem uses
+c=d-1>=4 for the old central/right-zero exclusions and is stated
+only for odd d>=5.
 
-- G(1,0,1,1,5,1,1)!=2;
-- G(1,1,0,1,5,1,1)!=2;
-- G(1,1,2,5,1,1)!=2.
+**Next selected position: X5(4,4).**
+One may instead seek a uniform induction on positive even right-side
+length from the new v=2 base, but every internal child family must be
+covered. Reuse the old central/interface exclusions and zero/one witnesses.
+The terminal-two child at v=4 already has the SG-2 reply
+(1^4,5,1,1,2) -> X5(4,2), by deleting its final 2.
+Do not redo the v=2 proof or the earlier B/F and C-reply proofs.
 
-Because the parent's zero and one witnesses are already proved,
-G(X5(4,2))=2 is equivalent to these three exclusions together.
-None of those three is established here. They are the next Q
-obligations; no exact value or unproved response is assumed for them.
+The first two left-zero exclusions use last deletion. Their analogous
+penultimate-1 decrements are failed routes:
+G(1,0,1,1,d,0,1)!=2 and G(1,1,0,1,d,0,1)=0 for odd d>=3.
+The different earlier position (1,1,1,0,d,0,1) remains SG 2.
+Do not shift zeros, exchange axes, or assume arbitrary OAE prefixes
+preserve positive nimbers.
 
-The previous failed reply Z_d -> (1,1,1,0,d,1) remains failed,
-because that child has value at least 3. The new successful reply
-is a different child. In the old twelve-child table, the candidate
-formerly called C_d^* is now SG 2; the other three former candidates
-need not be assigned exact values to obtain G(Z_d)!=2.
-See the [left-zero note's update](CRIM4_Q_LEFT_ZERO_BOUNDARY.md#7-subsequent-resolution-by-the-internal-zero-reply).
-
-For u=4 and every positive even v, the central X4(4,v), right
-interface X6(4,v-1) and left interface X6(3,v) still avoid 2.
-The complete no-two proof for general v is not supplied by this
-v=2 progress. The original target remains G(X5(u,v))=2 for
-nonnegative even u,v with u+v>=6, with complete equality proved
-only on u=0 and u=2 within that target domain. For even u>=6,v=0,
-an SG-1 witness remains missing in addition to the no-two proof.
-General Q!=2 and exact Q=3 remain open.
-
-All earlier proved results and failed-route warnings remain valid.
-In particular, (1^3,d,0,0) must not be labelled P: the established
-SG-1 reply to (2,1,d,0,0) is used instead.
+The full u=4 strip and the remaining even-even X5 theorem are open.
+For even u>=6,v=0, an SG-1 witness is still missing. General Q!=2,
+exact Q=3 and the staircase conclusion are not completed by this base.
 Continue within Q, keep PR #5 Draft, do not merge or change main,
 and do not rerun old finite sweeps.

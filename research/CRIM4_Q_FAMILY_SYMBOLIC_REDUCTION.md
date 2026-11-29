@@ -1,12 +1,12 @@
 # CRIM Q-family: symbolic response reduction
 
-**Current checkpoint:** Section 13 proves the proposed internal-zero
-reply and closes one more child at X5(4,2). Two left-zero children and
-one left-merge child remain; the full X5 and exact Q=3 statements are open.
+**Current checkpoint:** Section 14 closes all remaining children at
+X5(4,2), proving G(X_d(4,2))=2 for every odd d>=5. The next selected
+case is X5(4,4); the full X5 and exact Q=3 statements remain open.
 
 **Target:** prove `G(Q(a,b))=3` for `a,b>=0`, `a+b` odd, `a+b>=5`, where `Q(a,b)=(1^a,4,1^b)`.
 
-**Status:** the earlier B/F, interface, terminal-two and first-left-merge results remain proved. Section 13 establishes G(1,1,1,0,d,0,1)=2 for every odd d>=3, hence excludes 2 from the selected left-zero child. Three child exclusions remain at X5(4,2). Sections 7–12 are earlier checkpoints.
+**Status:** three new terminal-deletion replies close the former three-child obstruction. Section 14 records the complete odd-d>=5 four-left-one, two-right-one base and the resulting G(X_c(5,2))!=2 for even c>=4. All earlier proved inputs remain valid; Sections 7–13 are earlier checkpoints.
 
 ## 1. Single-spike notation and partition form
 
@@ -1055,6 +1055,9 @@ CI certification or Lean formalization is claimed. PR #5 remains Draft.
 
 ## 13. The internal-zero reply closes one more child (30 November 2026)
 
+**Historical checkpoint at a388675.** Its three residual conditions are
+closed in Section 14; the C_d proof and failed-route conclusions remain valid.
+
 The user's proposed candidate is now proved on its full stated domain:
 $$
 C_d=(1,1,1,0,d,0,1),\qquad
@@ -1121,7 +1124,90 @@ and affine-move checks are transcription checks, not SG recursion,
 parameter sweeps, a new CI certificate, or Lean formalization.
 
 
-## 14. Research hygiene
+## 14. The four-left-one v=2 base is closed (30 November 2026)
+
+Three independent terminal-deletion reply proofs close the last
+three child exclusions from Section 13. For every odd d>=3,
+$$
+\boxed{
+G(1,0,1,1,d,1)=
+G(1,1,0,1,d,1)=
+G(1,1,2,d,1)=2.
+}
+$$
+
+| New value-two reply | Complete proof |
+|---|---|
+| (1,0,1,1,d,1) | [First left-zero terminal reply](CRIM4_Q_FIRST_ZERO_LAST_REPLY.md) |
+| (1,1,0,1,d,1) | [Second left-zero terminal reply](CRIM4_Q_SECOND_ZERO_LAST_REPLY.md) |
+| (1,1,2,d,1) | [Last left-merge reply](CRIM4_Q_LAST_LEFT_MERGE_AND_BASE.md) |
+
+Deleting the last 1 from each corresponding parent with two final 1s
+reaches its proved value-two reply. No exact value of those parent
+children is needed. The first and last reply proofs have ten distinct
+options each; the second also uses a six-option auxiliary
+G(2,0,0,d,1)=2 and an explicit lower bound
+G(1,0,1,d,1)>=3. Their positive-value dependencies are old inputs,
+not one another or the desired X5 conclusion.
+
+The complete fourteen-child mex in
+[the combined base proof, Section 4](CRIM4_Q_LAST_LEFT_MERGE_AND_BASE.md#4-full-mex-of-x_d42-for-odd-d5)
+now establishes the stronger unbounded-parameter statement
+$$
+\boxed{G(X_d(4,2))=2\qquad(d\ge5\text{ odd}).}
+$$
+In particular,
+$$
+\boxed{G(X_5(4,2))=2.}
+$$
+The previous three-child remaining set is empty for this base.
+The parent has old SG-0 and SG-1 witnesses, and all fourteen children
+are now proved not to have value 2.
+
+The threshold d>=5 is kept explicit: the central-decrement exclusion
+and the right-zero response use the old even parameter c=d-1>=4.
+The three new terminal-reply lemmas themselves cover odd d=3, but
+the full X_d(4,2) formula is not extended to d=3 by this argument.
+
+Merging the fifth left 1 with c also gives the immediate exclusion
+$$
+\boxed{G(X_c(5,2))\ne2\qquad(c\ge4\text{ even}),}
+$$
+because its child X_(c+1)(4,2) has value 2. In particular
+G(Q(5,2))!=2; no exact value of Q(5,2) is assigned.
+
+### 14.1 Two similar-looking candidate replies fail
+
+The successful first-zero reply is last deletion. Its alternative
+penultimate-1 decrement reaches (1,0,1,1,d,0,1), which can merge
+away its final zero to the new value-two reply; hence that alternative
+is itself not 2. For the second zero,
+$$
+G(1,1,0,1,d,0,1)=0\qquad(d\ge3\text{ odd}),
+$$
+by the fixed DFA. Neither alternative is an SG-2 reply.
+This does not affect the previously proved different candidate
+(1,1,1,0,d,0,1)=2. Zero positions may not be interchanged.
+
+### 14.2 Next Q checkpoint
+
+The next selected fixed position is X5(4,4), or a uniform extension
+from v=2 to larger positive even v. The old central and interface
+exclusions and the zero/one witnesses remain available. At v=4,
+the terminal-two child (1^4,5,1,1,2) can already delete its final 2
+to the newly proved X5(4,2)=2, so that child avoids 2.
+Other internal zero and merge children still require their own
+proved exclusions; their values are not inferred from this base.
+
+Complete equality on the original target domain is still known on
+u=0 and u=2, now augmented by the u=4,v=2 base. The whole u=4 strip,
+general even-even X5 equality, general Q!=2 and exact Q=3 remain open.
+For even u>=6,v=0, the SG-1 witness still remains missing.
+The arguments are symbolic mex proofs and exact finite-state identities,
+not an SG parameter sweep or a new CI/Lean certificate.
+
+
+## 15. Research hygiene
 
 - The P/N statement for odd-spike `X_d` is an application of Theorem 1 (OAE) and Theorem 2 (EAO, requiring more than one row and column and even Dyson rank), not a new result. Source: Bašić–Gottlieb–Krnc, [CRIM: A Natural Game on Integer Partitions](https://arxiv.org/abs/2606.16828v1), Sections 2.2 and 3.2.
 - The 40-parent / 840-child T audit remains finite evidence only.
