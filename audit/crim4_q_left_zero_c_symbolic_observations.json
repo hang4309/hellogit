@@ -1,0 +1,1705 @@
+{
+  "scope": "One-step affine identities and DFA E^2 cycles only; no SG evaluator, recursive game traversal, parameter sweep, or execution/import of old tests.",
+  "base_commit": "515f55df522f636b5b9543ab1c022d0f5902e399",
+  "original_draft_sha256": "0ba69ccd1952ed958d328f470f10e089278ca2a5ab73fd6d6d0d8f36c0313921",
+  "proof_artifact": "/workspace/scratch/261f044369bd/open-math-research/research/CRIM4_Q_LEFT_ZERO_C_REPLY.md",
+  "proof_sha256": "0afa86c6772847d0ad2301007e89831c67b931c30282121686f103f1b3e41055",
+  "pinned_input_hashes": {
+    "research/CRIM4_COMPOSITION_GAME.md": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67",
+    "research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md": "9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415",
+    "research/CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md": "8b8edb6232abf95dd0000267d123f4fda0032efaf223530adc88b1369ea16fb1",
+    "research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md": "2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e",
+    "research/CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md": "ba5afa2100691d0b2dfd81afb7ab5f86425759957eac5b03fceb0bb3872d06e9",
+    "research/CRIM4_Q_FIRST_LEFT_MERGE.md": "8b5e83a54f9a343a70f56cdedcabc22eb7d27a097023e1c886658c52ea764617",
+    "research/CRIM4_Q_LEFT_ZERO_BOUNDARY.md": "1bbc1afc79d0ce1acc5e6e6691e2c081e5d17b44677a9890f1676b67018f14d6",
+    "audit/crim4_q_boundary_replies_symbolic_check.py": "e324d768b79d5f6503e26b931bd53a36f5e66f1d383f2257d84ff92e78a09803"
+  },
+  "input_source": "git objects at BASE_COMMIT; original hashes enforced",
+  "positive_SG_values": "Named established inputs reviewed in the accompanying report; this script never computes SG values.",
+  "complete_option_sets": [
+    {
+      "family": "T",
+      "parent": "(1,0,1,0,d,0)",
+      "raw_move_count": 9,
+      "distinct_option_count": 6,
+      "covers_entire_domain": "all odd d>=3, including d=3",
+      "rows": [
+        {
+          "row": 1,
+          "child": "(1,0,d,0)",
+          "all_generating_moves": [
+            "decrement[1]"
+          ]
+        },
+        {
+          "row": 2,
+          "child": "(1,0,0,0,d,0)",
+          "all_generating_moves": [
+            "decrement[3]"
+          ]
+        },
+        {
+          "row": 3,
+          "child": "(1,0,1,0,d-1,0)",
+          "all_generating_moves": [
+            "decrement[5]"
+          ]
+        },
+        {
+          "row": 4,
+          "child": "(1,1,0,d,0)",
+          "all_generating_moves": [
+            "merge[1,2]",
+            "merge[2,3]"
+          ]
+        },
+        {
+          "row": 5,
+          "child": "(1,0,1,d,0)",
+          "all_generating_moves": [
+            "merge[3,4]",
+            "merge[4,5]"
+          ]
+        },
+        {
+          "row": 6,
+          "child": "(1,0,1,0,d)",
+          "all_generating_moves": [
+            "merge[5,6]",
+            "delete_final[6]"
+          ]
+        }
+      ],
+      "pairwise_affine_noncollision_certificates": [
+        {
+          "rows": [
+            1,
+            2
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            1,
+            3
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            1,
+            4
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            1,
+            5
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            1,
+            6
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            2,
+            3
+          ],
+          "collision": false,
+          "reason": "coordinate 3 differs by nonzero constant -1"
+        },
+        {
+          "rows": [
+            2,
+            4
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            2,
+            5
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            2,
+            6
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            3,
+            4
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            3,
+            5
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            3,
+            6
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            4,
+            5
+          ],
+          "collision": false,
+          "reason": "coordinate 2 differs by nonzero constant 1"
+        },
+        {
+          "rows": [
+            4,
+            6
+          ],
+          "collision": false,
+          "reason": "coordinate 2 differs by nonzero constant 1"
+        },
+        {
+          "rows": [
+            5,
+            6
+          ],
+          "collision": false,
+          "only_possible_root": "0",
+          "domain": "odd integer d >= 3"
+        }
+      ]
+    },
+    {
+      "family": "H",
+      "parent": "(1,1,1,0,d,0,0)",
+      "raw_move_count": 11,
+      "distinct_option_count": 8,
+      "covers_entire_domain": "all odd d>=3, including d=3",
+      "rows": [
+        {
+          "row": 1,
+          "child": "(1,1,0,d,0,0)",
+          "all_generating_moves": [
+            "decrement[1]"
+          ]
+        },
+        {
+          "row": 2,
+          "child": "(1,0,1,0,d,0,0)",
+          "all_generating_moves": [
+            "decrement[2]"
+          ]
+        },
+        {
+          "row": 3,
+          "child": "(1,1,0,0,d,0,0)",
+          "all_generating_moves": [
+            "decrement[3]"
+          ]
+        },
+        {
+          "row": 4,
+          "child": "(1,1,1,0,d-1,0,0)",
+          "all_generating_moves": [
+            "decrement[5]"
+          ]
+        },
+        {
+          "row": 5,
+          "child": "(2,1,0,d,0,0)",
+          "all_generating_moves": [
+            "merge[1,2]"
+          ]
+        },
+        {
+          "row": 6,
+          "child": "(1,2,0,d,0,0)",
+          "all_generating_moves": [
+            "merge[2,3]"
+          ]
+        },
+        {
+          "row": 7,
+          "child": "(1,1,1,d,0,0)",
+          "all_generating_moves": [
+            "merge[3,4]",
+            "merge[4,5]"
+          ]
+        },
+        {
+          "row": 8,
+          "child": "(1,1,1,0,d,0)",
+          "all_generating_moves": [
+            "merge[5,6]",
+            "merge[6,7]",
+            "delete_final[7]"
+          ]
+        }
+      ],
+      "pairwise_affine_noncollision_certificates": [
+        {
+          "rows": [
+            1,
+            2
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            1,
+            3
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            1,
+            4
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            1,
+            5
+          ],
+          "collision": false,
+          "reason": "coordinate 1 differs by nonzero constant -1"
+        },
+        {
+          "rows": [
+            1,
+            6
+          ],
+          "collision": false,
+          "reason": "coordinate 2 differs by nonzero constant -1"
+        },
+        {
+          "rows": [
+            1,
+            7
+          ],
+          "collision": false,
+          "reason": "coordinate 3 differs by nonzero constant -1"
+        },
+        {
+          "rows": [
+            1,
+            8
+          ],
+          "collision": false,
+          "reason": "coordinate 3 differs by nonzero constant -1"
+        },
+        {
+          "rows": [
+            2,
+            3
+          ],
+          "collision": false,
+          "reason": "coordinate 2 differs by nonzero constant -1"
+        },
+        {
+          "rows": [
+            2,
+            4
+          ],
+          "collision": false,
+          "reason": "coordinate 2 differs by nonzero constant -1"
+        },
+        {
+          "rows": [
+            2,
+            5
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            2,
+            6
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            2,
+            7
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            2,
+            8
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            3,
+            4
+          ],
+          "collision": false,
+          "reason": "coordinate 3 differs by nonzero constant -1"
+        },
+        {
+          "rows": [
+            3,
+            5
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            3,
+            6
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            3,
+            7
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            3,
+            8
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            4,
+            5
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            4,
+            6
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            4,
+            7
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            4,
+            8
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            5,
+            6
+          ],
+          "collision": false,
+          "reason": "coordinate 1 differs by nonzero constant 1"
+        },
+        {
+          "rows": [
+            5,
+            7
+          ],
+          "collision": false,
+          "reason": "coordinate 1 differs by nonzero constant 1"
+        },
+        {
+          "rows": [
+            5,
+            8
+          ],
+          "collision": false,
+          "reason": "coordinate 1 differs by nonzero constant 1"
+        },
+        {
+          "rows": [
+            6,
+            7
+          ],
+          "collision": false,
+          "reason": "coordinate 2 differs by nonzero constant 1"
+        },
+        {
+          "rows": [
+            6,
+            8
+          ],
+          "collision": false,
+          "reason": "coordinate 2 differs by nonzero constant 1"
+        },
+        {
+          "rows": [
+            7,
+            8
+          ],
+          "collision": false,
+          "only_possible_root": "0",
+          "domain": "odd integer d >= 3"
+        }
+      ]
+    },
+    {
+      "family": "C",
+      "parent": "(1,1,1,0,d,0,1)",
+      "raw_move_count": 12,
+      "distinct_option_count": 10,
+      "covers_entire_domain": "all odd d>=3, including d=3",
+      "rows": [
+        {
+          "row": 1,
+          "child": "(1,1,0,d,0,1)",
+          "all_generating_moves": [
+            "decrement[1]"
+          ]
+        },
+        {
+          "row": 2,
+          "child": "(1,0,1,0,d,0,1)",
+          "all_generating_moves": [
+            "decrement[2]"
+          ]
+        },
+        {
+          "row": 3,
+          "child": "(1,1,0,0,d,0,1)",
+          "all_generating_moves": [
+            "decrement[3]"
+          ]
+        },
+        {
+          "row": 4,
+          "child": "(1,1,1,0,d-1,0,1)",
+          "all_generating_moves": [
+            "decrement[5]"
+          ]
+        },
+        {
+          "row": 5,
+          "child": "(1,1,1,0,d,0,0)",
+          "all_generating_moves": [
+            "decrement[7]"
+          ]
+        },
+        {
+          "row": 6,
+          "child": "(2,1,0,d,0,1)",
+          "all_generating_moves": [
+            "merge[1,2]"
+          ]
+        },
+        {
+          "row": 7,
+          "child": "(1,2,0,d,0,1)",
+          "all_generating_moves": [
+            "merge[2,3]"
+          ]
+        },
+        {
+          "row": 8,
+          "child": "(1,1,1,d,0,1)",
+          "all_generating_moves": [
+            "merge[3,4]",
+            "merge[4,5]"
+          ]
+        },
+        {
+          "row": 9,
+          "child": "(1,1,1,0,d,1)",
+          "all_generating_moves": [
+            "merge[5,6]",
+            "merge[6,7]"
+          ]
+        },
+        {
+          "row": 10,
+          "child": "(1,1,1,0,d,0)",
+          "all_generating_moves": [
+            "delete_final[7]"
+          ]
+        }
+      ],
+      "pairwise_affine_noncollision_certificates": [
+        {
+          "rows": [
+            1,
+            2
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            1,
+            3
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            1,
+            4
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            1,
+            5
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            1,
+            6
+          ],
+          "collision": false,
+          "reason": "coordinate 1 differs by nonzero constant -1"
+        },
+        {
+          "rows": [
+            1,
+            7
+          ],
+          "collision": false,
+          "reason": "coordinate 2 differs by nonzero constant -1"
+        },
+        {
+          "rows": [
+            1,
+            8
+          ],
+          "collision": false,
+          "reason": "coordinate 3 differs by nonzero constant -1"
+        },
+        {
+          "rows": [
+            1,
+            9
+          ],
+          "collision": false,
+          "reason": "coordinate 3 differs by nonzero constant -1"
+        },
+        {
+          "rows": [
+            1,
+            10
+          ],
+          "collision": false,
+          "reason": "coordinate 3 differs by nonzero constant -1"
+        },
+        {
+          "rows": [
+            2,
+            3
+          ],
+          "collision": false,
+          "reason": "coordinate 2 differs by nonzero constant -1"
+        },
+        {
+          "rows": [
+            2,
+            4
+          ],
+          "collision": false,
+          "reason": "coordinate 2 differs by nonzero constant -1"
+        },
+        {
+          "rows": [
+            2,
+            5
+          ],
+          "collision": false,
+          "reason": "coordinate 2 differs by nonzero constant -1"
+        },
+        {
+          "rows": [
+            2,
+            6
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            2,
+            7
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            2,
+            8
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            2,
+            9
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            2,
+            10
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            3,
+            4
+          ],
+          "collision": false,
+          "reason": "coordinate 3 differs by nonzero constant -1"
+        },
+        {
+          "rows": [
+            3,
+            5
+          ],
+          "collision": false,
+          "reason": "coordinate 3 differs by nonzero constant -1"
+        },
+        {
+          "rows": [
+            3,
+            6
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            3,
+            7
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            3,
+            8
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            3,
+            9
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            3,
+            10
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            4,
+            5
+          ],
+          "collision": false,
+          "reason": "coordinate 5 differs by nonzero constant -1"
+        },
+        {
+          "rows": [
+            4,
+            6
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            4,
+            7
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            4,
+            8
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            4,
+            9
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            4,
+            10
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            5,
+            6
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            5,
+            7
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            5,
+            8
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            5,
+            9
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            5,
+            10
+          ],
+          "collision": false,
+          "reason": "different lengths"
+        },
+        {
+          "rows": [
+            6,
+            7
+          ],
+          "collision": false,
+          "reason": "coordinate 1 differs by nonzero constant 1"
+        },
+        {
+          "rows": [
+            6,
+            8
+          ],
+          "collision": false,
+          "reason": "coordinate 1 differs by nonzero constant 1"
+        },
+        {
+          "rows": [
+            6,
+            9
+          ],
+          "collision": false,
+          "reason": "coordinate 1 differs by nonzero constant 1"
+        },
+        {
+          "rows": [
+            6,
+            10
+          ],
+          "collision": false,
+          "reason": "coordinate 1 differs by nonzero constant 1"
+        },
+        {
+          "rows": [
+            7,
+            8
+          ],
+          "collision": false,
+          "reason": "coordinate 2 differs by nonzero constant 1"
+        },
+        {
+          "rows": [
+            7,
+            9
+          ],
+          "collision": false,
+          "reason": "coordinate 2 differs by nonzero constant 1"
+        },
+        {
+          "rows": [
+            7,
+            10
+          ],
+          "collision": false,
+          "reason": "coordinate 2 differs by nonzero constant 1"
+        },
+        {
+          "rows": [
+            8,
+            9
+          ],
+          "collision": false,
+          "only_possible_root": "0",
+          "domain": "odd integer d >= 3"
+        },
+        {
+          "rows": [
+            8,
+            10
+          ],
+          "collision": false,
+          "reason": "coordinate 6 differs by nonzero constant 1"
+        },
+        {
+          "rows": [
+            9,
+            10
+          ],
+          "collision": false,
+          "reason": "coordinate 6 differs by nonzero constant 1"
+        }
+      ]
+    }
+  ],
+  "one_step_replies": [
+    {
+      "label": "T.6",
+      "source": "(1,0,1,0,d)",
+      "target": "(1,1,0,d)",
+      "legal_moves": [
+        "merge[1,2]",
+        "merge[2,3]"
+      ],
+      "target_SG_input": 2,
+      "source_of_value": "Four I.6 / III.2"
+    },
+    {
+      "label": "H.1",
+      "source": "(1,1,0,d,0,0)",
+      "target": "(1,1,0,d,0)",
+      "legal_moves": [
+        "merge[4,5]",
+        "merge[5,6]",
+        "delete_final[6]"
+      ],
+      "target_SG_input": 1,
+      "source_of_value": "Four III.2 (2.4)"
+    },
+    {
+      "label": "H.6",
+      "source": "(1,2,0,d,0,0)",
+      "target": "(3,0,d,0,0)",
+      "legal_moves": [
+        "merge[1,2]"
+      ],
+      "target_SG_input": 1,
+      "source_of_value": "Old Corollary 1.1"
+    },
+    {
+      "label": "H.7",
+      "source": "(1,1,1,d,0,0)",
+      "target": "(2,1,d,0,0)",
+      "legal_moves": [
+        "merge[1,2]"
+      ],
+      "target_SG_input": 1,
+      "source_of_value": "First 3.1, auxiliary L_d"
+    },
+    {
+      "label": "C.2",
+      "source": "(1,0,1,0,d,0,1)",
+      "target": "(1,0,1,0,d,0)",
+      "legal_moves": [
+        "delete_final[7]"
+      ],
+      "target_SG_input": 2,
+      "source_of_value": "Current Section 2"
+    },
+    {
+      "label": "C.3",
+      "source": "(1,1,0,0,d,0,1)",
+      "target": "(1,1,0,0,d,0)",
+      "legal_moves": [
+        "delete_final[7]"
+      ],
+      "target_SG_input": 2,
+      "source_of_value": "Four I.6"
+    },
+    {
+      "label": "C.4",
+      "source": "(1,1,1,0,d-1,0,1)",
+      "target": "(1,1,0,0,d-1,0,1)",
+      "legal_moves": [
+        "decrement[3]"
+      ],
+      "target_SG_input": 2,
+      "source_of_value": "Four I.7 for d>=5; Closure 3.6 for d=3"
+    },
+    {
+      "label": "C.6",
+      "source": "(2,1,0,d,0,1)",
+      "target": "(3,0,d,0,1)",
+      "legal_moves": [
+        "merge[1,2]"
+      ],
+      "target_SG_input": 2,
+      "source_of_value": "Four I.4.3"
+    },
+    {
+      "label": "C.7",
+      "source": "(1,2,0,d,0,1)",
+      "target": "(3,0,d,0,1)",
+      "legal_moves": [
+        "merge[1,2]"
+      ],
+      "target_SG_input": 2,
+      "source_of_value": "Four I.4.3"
+    },
+    {
+      "label": "C.8",
+      "source": "(1,1,1,d,0,1)",
+      "target": "(1,1,d+1,0,1)",
+      "legal_moves": [
+        "merge[3,4]"
+      ],
+      "target_SG_input": 2,
+      "source_of_value": "S2 Section 3, c=d+1>=4 even"
+    },
+    {
+      "label": "Z to C",
+      "source": "(1,1,1,0,d,1,1)",
+      "target": "(1,1,1,0,d,0,1)",
+      "legal_moves": [
+        "decrement[6]"
+      ],
+      "target_SG_input": 2,
+      "source_of_value": "Current Section 4"
+    }
+  ],
+  "fixed_prefix_states": [
+    {
+      "prefix": "(1,0)",
+      "word": "ENN",
+      "path": [
+        0,
+        1,
+        3,
+        7
+      ],
+      "state": 7
+    },
+    {
+      "prefix": "(1,0,0,0)",
+      "word": "ENNNN",
+      "path": [
+        0,
+        1,
+        3,
+        7,
+        3,
+        7
+      ],
+      "state": 7
+    },
+    {
+      "prefix": "(1,0,1)",
+      "word": "ENNEN",
+      "path": [
+        0,
+        1,
+        3,
+        7,
+        8,
+        5
+      ],
+      "state": 5
+    },
+    {
+      "prefix": "(1,0,1,0)",
+      "word": "ENNENN",
+      "path": [
+        0,
+        1,
+        3,
+        7,
+        8,
+        5,
+        2
+      ],
+      "state": 2
+    },
+    {
+      "prefix": "(1,1,0)",
+      "word": "ENENN",
+      "path": [
+        0,
+        1,
+        3,
+        6,
+        10,
+        13
+      ],
+      "state": 13
+    },
+    {
+      "prefix": "(1,1,0,0)",
+      "word": "ENENNN",
+      "path": [
+        0,
+        1,
+        3,
+        6,
+        10,
+        13,
+        10
+      ],
+      "state": 10
+    },
+    {
+      "prefix": "(1,1,1,0)",
+      "word": "ENENENN",
+      "path": [
+        0,
+        1,
+        3,
+        6,
+        10,
+        1,
+        3,
+        7
+      ],
+      "state": 7
+    },
+    {
+      "prefix": "(2,1,0)",
+      "word": "EENENN",
+      "path": [
+        0,
+        1,
+        2,
+        5,
+        8,
+        5,
+        2
+      ],
+      "state": 2
+    }
+  ],
+  "unbounded_run_identities": [
+    {
+      "start": 7,
+      "anchor_exponent": 1,
+      "anchor_path": [
+        7,
+        8
+      ],
+      "EE_cycle": [
+        8,
+        5,
+        8
+      ],
+      "run_output": 8,
+      "domain": "d odd>=3"
+    },
+    {
+      "start": 5,
+      "anchor_exponent": 1,
+      "anchor_path": [
+        5,
+        8
+      ],
+      "EE_cycle": [
+        8,
+        5,
+        8
+      ],
+      "run_output": 8,
+      "domain": "d odd>=3"
+    },
+    {
+      "start": 2,
+      "anchor_exponent": 1,
+      "anchor_path": [
+        2,
+        4
+      ],
+      "EE_cycle": [
+        4,
+        2,
+        4
+      ],
+      "run_output": 4,
+      "domain": "d odd>=3"
+    },
+    {
+      "start": 10,
+      "anchor_exponent": 3,
+      "anchor_path": [
+        10,
+        1,
+        2,
+        4
+      ],
+      "EE_cycle": [
+        4,
+        2,
+        4
+      ],
+      "run_output": 4,
+      "domain": "d odd>=3"
+    },
+    {
+      "start": 13,
+      "anchor_exponent": 1,
+      "anchor_path": [
+        13,
+        15
+      ],
+      "EE_cycle": [
+        15,
+        12,
+        15
+      ],
+      "run_output": 15,
+      "domain": "d odd>=3"
+    },
+    {
+      "start": 2,
+      "anchor_exponent": 2,
+      "anchor_path": [
+        2,
+        4,
+        2
+      ],
+      "EE_cycle": [
+        2,
+        4,
+        2
+      ],
+      "run_output": 2,
+      "domain": "c positive even"
+    },
+    {
+      "start": 7,
+      "anchor_exponent": 2,
+      "anchor_path": [
+        7,
+        8,
+        5
+      ],
+      "EE_cycle": [
+        5,
+        8,
+        5
+      ],
+      "run_output": 5,
+      "domain": "c positive even"
+    }
+  ],
+  "fixed_suffix_identities": [
+    {
+      "start": 8,
+      "suffix": "NN",
+      "path": [
+        8,
+        5,
+        2
+      ],
+      "final": 2
+    },
+    {
+      "start": 2,
+      "suffix": "NN",
+      "path": [
+        2,
+        5,
+        2
+      ],
+      "final": 2
+    },
+    {
+      "start": 4,
+      "suffix": "NNN",
+      "path": [
+        4,
+        8,
+        5,
+        2
+      ],
+      "final": 2
+    },
+    {
+      "start": 5,
+      "suffix": "NNN",
+      "path": [
+        5,
+        2,
+        5,
+        2
+      ],
+      "final": 2
+    },
+    {
+      "start": 15,
+      "suffix": "NNEN",
+      "path": [
+        15,
+        12,
+        9,
+        11,
+        14
+      ],
+      "final": 14
+    }
+  ],
+  "uniform_P_rows": [
+    {
+      "label": "T.1",
+      "composition": "(1,0,d,0)",
+      "prefix": "ENN",
+      "prefix_state": 7,
+      "formal_exponent": "d",
+      "identity": "E^(d) = E^3 (EE)^k, d=3+2k, k>=0",
+      "base_run_path": [
+        7,
+        8,
+        5,
+        8
+      ],
+      "EE_cycle": [
+        8,
+        5,
+        8
+      ],
+      "suffix": "NN",
+      "suffix_path": [
+        8,
+        5,
+        2
+      ],
+      "accepting_final_state": 2
+    },
+    {
+      "label": "T.2",
+      "composition": "(1,0,0,0,d,0)",
+      "prefix": "ENNNN",
+      "prefix_state": 7,
+      "formal_exponent": "d",
+      "identity": "E^(d) = E^3 (EE)^k, d=3+2k, k>=0",
+      "base_run_path": [
+        7,
+        8,
+        5,
+        8
+      ],
+      "EE_cycle": [
+        8,
+        5,
+        8
+      ],
+      "suffix": "NN",
+      "suffix_path": [
+        8,
+        5,
+        2
+      ],
+      "accepting_final_state": 2
+    },
+    {
+      "label": "T.3",
+      "composition": "(1,0,1,0,d-1,0)",
+      "prefix": "ENNENN",
+      "prefix_state": 2,
+      "formal_exponent": "d-1",
+      "identity": "E^(d-1) = E^2 (EE)^k, d=3+2k, k>=0",
+      "base_run_path": [
+        2,
+        4,
+        2
+      ],
+      "EE_cycle": [
+        2,
+        4,
+        2
+      ],
+      "suffix": "NN",
+      "suffix_path": [
+        2,
+        5,
+        2
+      ],
+      "accepting_final_state": 2
+    },
+    {
+      "label": "T.5",
+      "composition": "(1,0,1,d,0)",
+      "prefix": "ENNEN",
+      "prefix_state": 5,
+      "formal_exponent": "d",
+      "identity": "E^(d) = E^3 (EE)^k, d=3+2k, k>=0",
+      "base_run_path": [
+        5,
+        8,
+        5,
+        8
+      ],
+      "EE_cycle": [
+        8,
+        5,
+        8
+      ],
+      "suffix": "NN",
+      "suffix_path": [
+        8,
+        5,
+        2
+      ],
+      "accepting_final_state": 2
+    },
+    {
+      "label": "H.2",
+      "composition": "(1,0,1,0,d,0,0)",
+      "prefix": "ENNENN",
+      "prefix_state": 2,
+      "formal_exponent": "d",
+      "identity": "E^(d) = E^3 (EE)^k, d=3+2k, k>=0",
+      "base_run_path": [
+        2,
+        4,
+        2,
+        4
+      ],
+      "EE_cycle": [
+        4,
+        2,
+        4
+      ],
+      "suffix": "NNN",
+      "suffix_path": [
+        4,
+        8,
+        5,
+        2
+      ],
+      "accepting_final_state": 2
+    },
+    {
+      "label": "H.3",
+      "composition": "(1,1,0,0,d,0,0)",
+      "prefix": "ENENNN",
+      "prefix_state": 10,
+      "formal_exponent": "d",
+      "identity": "E^(d) = E^3 (EE)^k, d=3+2k, k>=0",
+      "base_run_path": [
+        10,
+        1,
+        2,
+        4
+      ],
+      "EE_cycle": [
+        4,
+        2,
+        4
+      ],
+      "suffix": "NNN",
+      "suffix_path": [
+        4,
+        8,
+        5,
+        2
+      ],
+      "accepting_final_state": 2
+    },
+    {
+      "label": "H.4",
+      "composition": "(1,1,1,0,d-1,0,0)",
+      "prefix": "ENENENN",
+      "prefix_state": 7,
+      "formal_exponent": "d-1",
+      "identity": "E^(d-1) = E^2 (EE)^k, d=3+2k, k>=0",
+      "base_run_path": [
+        7,
+        8,
+        5
+      ],
+      "EE_cycle": [
+        5,
+        8,
+        5
+      ],
+      "suffix": "NNN",
+      "suffix_path": [
+        5,
+        2,
+        5,
+        2
+      ],
+      "accepting_final_state": 2
+    },
+    {
+      "label": "H.5",
+      "composition": "(2,1,0,d,0,0)",
+      "prefix": "EENENN",
+      "prefix_state": 2,
+      "formal_exponent": "d",
+      "identity": "E^(d) = E^3 (EE)^k, d=3+2k, k>=0",
+      "base_run_path": [
+        2,
+        4,
+        2,
+        4
+      ],
+      "EE_cycle": [
+        4,
+        2,
+        4
+      ],
+      "suffix": "NNN",
+      "suffix_path": [
+        4,
+        8,
+        5,
+        2
+      ],
+      "accepting_final_state": 2
+    },
+    {
+      "label": "H.8 / C.10",
+      "composition": "(1,1,1,0,d,0)",
+      "prefix": "ENENENN",
+      "prefix_state": 7,
+      "formal_exponent": "d",
+      "identity": "E^(d) = E^3 (EE)^k, d=3+2k, k>=0",
+      "base_run_path": [
+        7,
+        8,
+        5,
+        8
+      ],
+      "EE_cycle": [
+        8,
+        5,
+        8
+      ],
+      "suffix": "NN",
+      "suffix_path": [
+        8,
+        5,
+        2
+      ],
+      "accepting_final_state": 2
+    },
+    {
+      "label": "C.1",
+      "composition": "(1,1,0,d,0,1)",
+      "prefix": "ENENN",
+      "prefix_state": 13,
+      "formal_exponent": "d",
+      "identity": "E^(d) = E^3 (EE)^k, d=3+2k, k>=0",
+      "base_run_path": [
+        13,
+        15,
+        12,
+        15
+      ],
+      "EE_cycle": [
+        15,
+        12,
+        15
+      ],
+      "suffix": "NNEN",
+      "suffix_path": [
+        15,
+        12,
+        9,
+        11,
+        14
+      ],
+      "accepting_final_state": 14
+    }
+  ],
+  "protected_word_input": {
+    "position": "(3,0,d,0,0)",
+    "boundary_length": "d+8",
+    "length_parity": "odd for every odd d",
+    "initial_run": "EEE",
+    "terminal_run": "NNN",
+    "applied_theorem": "Old Corollary 1.1",
+    "SG_input": 1
+  },
+  "input_domain_checks": [
+    {
+      "reply": "(1,1,d+1,0,1)",
+      "parameter": "c=d+1",
+      "parity": "even",
+      "minimum": 4,
+      "theorem_domain": "S2 Section 3: even c>=4, q=0",
+      "d3_covered": true
+    },
+    {
+      "reply": "(1,1,0,0,d-1,0,1)",
+      "parameter": "c=d-1",
+      "parity": "even",
+      "partition": [
+        "d=3 gives the literal Closure 3.6 base (1,1,0,0,2,0,1)",
+        "odd d>3 implies d>=5, so even c>=4 and Four I.7 applies"
+      ],
+      "no_unproved_extension_to_c2": true
+    },
+    {
+      "reply": "(3,0,d,0,1)",
+      "theorem_domain": "Four I.4.3: odd d>=3; its auxiliary parameter d-1 is even>=2",
+      "d3_covered": true
+    },
+    {
+      "reply": "(1,1,0,d), (1,1,0,d,0), (1,1,0,0,d,0)",
+      "theorem_domains": "Four I.6 and III.2 include odd d>=3",
+      "d3_covered": true
+    },
+    {
+      "reply": "(2,1,d,0,0)",
+      "theorem_domain": "First 3.1 auxiliary L_d: odd d>=3",
+      "d3_covered": true
+    },
+    {
+      "child": "(1,1,1,0,d,1)",
+      "theorem_domain": "Zero Section 4: odd d>=3",
+      "bound": ">=3",
+      "independent_of_Z_exclusion": true
+    }
+  ],
+  "mex_obligations": [
+    {
+      "family": "T",
+      "target": 2,
+      "exact_rows": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 1,
+        "5": 0
+      },
+      "reply_rows": {
+        "6": 2
+      },
+      "lower_rows": {},
+      "logic": "All options avoid target; every smaller nonnegative value has an explicit exact witness.",
+      "coverage": "every distinct option, with no exact SG asserted for reply-excluded children"
+    },
+    {
+      "family": "H",
+      "target": 1,
+      "exact_rows": {
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "8": 0
+      },
+      "reply_rows": {
+        "1": 1,
+        "6": 1,
+        "7": 1
+      },
+      "lower_rows": {},
+      "logic": "All options avoid target; every smaller nonnegative value has an explicit exact witness.",
+      "coverage": "every distinct option, with no exact SG asserted for reply-excluded children"
+    },
+    {
+      "family": "C",
+      "target": 2,
+      "exact_rows": {
+        "1": 0,
+        "5": 1,
+        "10": 0
+      },
+      "reply_rows": {
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "6": 2,
+        "7": 2,
+        "8": 2
+      },
+      "lower_rows": {
+        "9": 3
+      },
+      "logic": "All options avoid target; every smaller nonnegative value has an explicit exact witness.",
+      "coverage": "every distinct option, with no exact SG asserted for reply-excluded children"
+    }
+  ],
+  "verification_result": "All declared symbolic identities and coverage obligations matched. Positive SG imports and DFA correctness remain the stated established inputs, not results computed by this script."
+}

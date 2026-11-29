@@ -118,69 +118,59 @@ A reply to an SG-1 position proves only that the parent child is not SG 1. It do
 
 **Status:** Q remains open. The module has an exact finite N=5 base case and a complete symbolic first-level child closure, but the positive-Grundy lemmas above are still open. Do not switch to T/U/V/D until the Q module is either proved or its obstruction is explicitly isolated. PR #5 remains Draft.
 
-### Current Q checkpoint: four base exclusions remain
+### Current Q checkpoint: three base exclusions remain
 
-The preceding four-left-one base closure and both restricted F domains
-remain proved; do not redo them. The current summary is
-[Q Section 12](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#12-four-boundary-exclusions-closed-four-remain-30-november-2026).
+The preceding B/F, interface, terminal-two and first-left-merge
+results remain proved; do not redo them. The current summary is
+[Q Section 13](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#13-the-internal-zero-reply-closes-one-more-child-30-november-2026).
+The preceding four-child checkpoint is retained as history in Section 12.
 
-This continuation adds:
+The user's proposed reply has now been proved:
+$$
+G(1,1,1,0,d,0,1)=2\qquad(d\ge3\text{ odd}).
+$$
+Thus decrementing the penultimate 1 of Z_d=(1,1,1,0,d,1,1)
+proves G(Z_d)!=2 throughout that domain. The complete
+[internal-zero proof](CRIM4_Q_LEFT_ZERO_C_REPLY.md) uses a ten-child
+mex table and the new independent short auxiliaries
+$$
+G(1,0,1,0,d,0)=2,\qquad
+G(1,1,1,0,d,0,0)=1.
+$$
+Their full option counts are six and eight. At d=3 the needed
+central-decrement response is covered by the existing
+Closure Section 3.6, not by extending Four's c>=4 range.
 
-| Proved result | Complete proof |
-|---|---|
-| `G(1^3,c,1)=1` for odd c>=1, `=2` for even c>=2; hence `G(X_c(3,2))!=2` for even c>=2 | [Interface](CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md) |
-| `G(1,2,1,d,2)=2` for odd d>=3 | [Terminal-two response](CRIM4_Q_FOUR_LEFT_ONES_TERMINAL_TWO.md), using [independent support](CRIM4_Q_TERMINAL_TWO_SUPPORT.md) |
-| `G(2,1,1,d,1,1)=1` for odd d>=3 | [First left merge](CRIM4_Q_FIRST_LEFT_MERGE.md) |
-| `G(1,2,0,d,1)=2` and `G(1^3,0,d,1)>=3` for odd d>=3 | [Left-zero reply obstruction](CRIM4_Q_LEFT_ZERO_BOUNDARY.md) |
+At X5(4,2), the fourteen distinct children now include eleven
+proved not to have value 2. The remaining exclusions are:
 
-For u=4 and every positive even v, the central `X4(4,v)`, right
-interface `X6(4,v-1)` and left interface `X6(3,v)` now all avoid 2.
-The existing SG-0 and SG-1 witnesses remain available.
+- G(1,0,1,1,5,1,1)!=2;
+- G(1,1,0,1,5,1,1)!=2;
+- G(1,1,2,5,1,1)!=2.
 
-At `X5(4,2)`, the old eight unclosed conditions have been reduced to
-these four children:
+Because the parent's zero and one witnesses are already proved,
+G(X5(4,2))=2 is equivalent to these three exclusions together.
+None of those three is established here. They are the next Q
+obligations; no exact value or unproved response is assumed for them.
 
-- `(1,0,1,1,5,1,1)`;
-- `(1,1,0,1,5,1,1)`;
-- `(1,1,1,0,5,1,1)`;
-- `(1,1,2,5,1,1)`.
+The previous failed reply Z_d -> (1,1,1,0,d,1) remains failed,
+because that child has value at least 3. The new successful reply
+is a different child. In the old twelve-child table, the candidate
+formerly called C_d^* is now SG 2; the other three former candidates
+need not be assigned exact values to obtain G(Z_d)!=2.
+See the [left-zero note's update](CRIM4_Q_LEFT_ZERO_BOUNDARY.md#7-subsequent-resolution-by-the-internal-zero-reply).
 
-The complete parent has fourteen different children, ten now known
-not to be 2. Thus `G(X5(4,2))=2` is equivalent to the simultaneous
-non-2 values of the four positions above. Those conditions remain
-unproved; the equality is not established.
+For u=4 and every positive even v, the central X4(4,v), right
+interface X6(4,v-1) and left interface X6(3,v) still avoid 2.
+The complete no-two proof for general v is not supplied by this
+v=2 progress. The original target remains G(X5(u,v))=2 for
+nonnegative even u,v with u+v>=6, with complete equality proved
+only on u=0 and u=2 within that target domain. For even u>=6,v=0,
+an SG-1 witness remains missing in addition to the no-two proof.
+General Q!=2 and exact Q=3 remain open.
 
-**Selected next position:** `Z_5=(1^3,0,5,1,1)`.
-Its last-deletion reply `K_5=(1^3,0,5,1)` is now rigorously known to
-be at least 3, so it cannot serve as an SG-2 reply. For general odd
-d>=3, its only remaining possible single-move SG-2 replies are
-
-- `(1,1,0,d,1,1)`;
-- `(1,0,1,0,d,1,1)`;
-- `(1,1,1,0,d,0,1)`;
-- `(2,1,0,d,1,1)`.
-
-The complete twelve-child table and exact mex equivalence are in the
-left-zero note. A zero child is already known; `Z_d!=2` may be shown
-either by proving no child has value 1 or by proving one of those four
-candidates has value 2. Neither route is proved here. Do not confuse
-these four grandchildren with the four remaining children of X5(4,2).
-
-The earlier shortcut through `C meld(d,1,1)`, C=(1,1,0,0), also fails:
-its terminal merge has the independently proved value
-`G(C meld(d,2))=2`. Similarly the examined even-center replies that
-can move to `E_c=(1^3,c,1)=2` are themselves not 2. These failed
-routes are documented in the first-left-merge and left-zero notes.
-
-The original main target remains `G(X5(u,v))=2` for nonnegative even
-u,v with u+v>=6. Complete equality is still proved only on u=0 and
-u=2. Larger positive even v at u=4 still require the other internal
-child exclusions; the four-position equivalence above is specific to
-v=2. For even u>=6,v=0, an SG-1 witness is still missing in addition
-to the no-two proof. General Q!=2 and exact Q=3 remain open.
-
-All new proofs use symbolic mex and induction, not a new SG table.
-The first-left-merge draft's incorrect P label at `(1^3,d,0,0)` was
-rejected and replaced by a valid SG-1 reply to `(2,1,d,0,0)`; do not
-reuse the false DFA label. Continue within Q, keep PR #5 Draft, do
-not merge or change main, and do not rerun old finite sweeps.
+All earlier proved results and failed-route warnings remain valid.
+In particular, (1^3,d,0,0) must not be labelled P: the established
+SG-1 reply to (2,1,d,0,0) is used instead.
+Continue within Q, keep PR #5 Draft, do not merge or change main,
+and do not rerun old finite sweeps.

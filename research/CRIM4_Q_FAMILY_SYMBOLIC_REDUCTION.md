@@ -1,12 +1,12 @@
 # CRIM Q-family: symbolic response reduction
 
-**Current checkpoint:** Section 12 closes four of the former eight
-boundary obligations at X5(4,2). Three left-zero children and one left-merge
-child remain; the full X5 and exact Q=3 statements are still open.
+**Current checkpoint:** Section 13 proves the proposed internal-zero
+reply and closes one more child at X5(4,2). Two left-zero children and
+one left-merge child remain; the full X5 and exact Q=3 statements are open.
 
 **Target:** prove `G(Q(a,b))=3` for `a,b>=0`, `a+b` odd, `a+b>=5`, where `Q(a,b)=(1^a,4,1^b)`.
 
-**Status:** the four-left-one F families remain proved. The new interface, terminal-two and first-left-merge lemmas close four more boundary exclusions. Section 12 states the exact remaining four-child condition at X5(4,2) and the failed last-deletion route for a selected left-zero child. Sections 7–11 are earlier checkpoints.
+**Status:** the earlier B/F, interface, terminal-two and first-left-merge results remain proved. Section 13 establishes G(1,1,1,0,d,0,1)=2 for every odd d>=3, hence excludes 2 from the selected left-zero child. Three child exclusions remain at X5(4,2). Sections 7–12 are earlier checkpoints.
 
 ## 1. Single-spike notation and partition form
 
@@ -904,6 +904,10 @@ exact Q=3, and the remaining even-even X5 domains are not claimed.
 
 ## 12. Four boundary exclusions closed; four remain (30 November 2026)
 
+**Historical checkpoint at 515f55d.** The four-child remaining set and
+selected unresolved reply below are superseded by Section 13. All proved
+results and the failed last-deletion certificate remain valid.
+
 This continuation uses the preceding base closure. It adds symbolic
 interface, terminal-two and first-left-merge proofs, and records a
 rigorously failed reply for one remaining left-zero child. The full
@@ -1049,7 +1053,75 @@ certificates. No finite parameter sweep, old certificate rerun, new
 CI certification or Lean formalization is claimed. PR #5 remains Draft.
 
 
-## 13. Research hygiene
+## 13. The internal-zero reply closes one more child (30 November 2026)
+
+The user's proposed candidate is now proved on its full stated domain:
+$$
+C_d=(1,1,1,0,d,0,1),\qquad
+\boxed{G(C_d)=2\quad(d\ge3\text{ odd}).}
+$$
+The complete argument is in
+[the internal-zero reply note](CRIM4_Q_LEFT_ZERO_C_REPLY.md).
+Its two new auxiliary lemmas are
+$$
+G(1,0,1,0,d,0)=2,\qquad
+G(1,1,1,0,d,0,0)=1
+\qquad(d\ge3\text{ odd}).
+$$
+They follow from complete lists of six and eight distinct options,
+respectively. The candidate itself has ten distinct options: five
+positive-increment decrements, four distinct adjacent-merge results,
+and one final deletion. The first or last child supplies 0; decrementing
+the final 1 supplies the displayed SG-1 auxiliary; every child avoids 2.
+
+The central-decrement reply uses Four I.7 at even c=d-1>=4. At d=3,
+the target (1,1,0,0,2,0,1) is covered separately by Closure Section 3.6.
+No old theorem is extended beyond its proved domain. The SG-1 argument
+uses the repaired auxiliary (2,1,d,0,0) from First Section 3.1, never
+the rejected P label for (1,1,1,d,0,0).
+
+For the former selected child
+$$
+Z_d=(1,1,1,0,d,1,1),
+$$
+decrementing its penultimate 1 is the legal move Z_d -> C_d. Hence
+$$
+\boxed{G(Z_d)\ne2\quad(d\ge3\text{ odd}).}
+$$
+This proves the second disjunct of Section 12.4's exact mex boundary.
+It does not assert an exact value for Z_d or that Z_d has an SG-1 option.
+The old last-deletion reply still has value at least 3 and remains failed.
+
+At X5(4,2), eleven of the fourteen distinct children are now known
+to avoid 2. The exact remaining set is
+$$
+\mathcal R_{\mathrm{new}}=
+\left\{
+\begin{aligned}
+ &(1,0,1,1,5,1,1),\\
+ &(1,1,0,1,5,1,1),\\
+ &(1,1,2,5,1,1)
+\end{aligned}
+\right\}.
+$$
+The already-proved zero and one witnesses give
+$$
+G(X_5(4,2))=2
+\quad\Longleftrightarrow\quad
+\forall P\in\mathcal R_{\mathrm{new}},\ G(P)\ne2.
+$$
+These three exclusions remain open. No further claim about their
+values is made by the C_d proof. The whole u=4 strip, the remaining
+even-even X5 theorem, general Q!=2 and exact Q=3 remain open.
+For even u>=6,v=0, the SG-1 witness also remains missing.
+
+The argument uses old symbolic inputs and complete mex reasoning,
+with separate review and a fresh verification pass. Its new finite-state
+and affine-move checks are transcription checks, not SG recursion,
+parameter sweeps, a new CI certificate, or Lean formalization.
+
+
+## 14. Research hygiene
 
 - The P/N statement for odd-spike `X_d` is an application of Theorem 1 (OAE) and Theorem 2 (EAO, requiring more than one row and column and even Dyson rank), not a new result. Source: Bašić–Gottlieb–Krnc, [CRIM: A Natural Game on Integer Partitions](https://arxiv.org/abs/2606.16828v1), Sections 2.2 and 3.2.
 - The 40-parent / 840-child T audit remains finite evidence only.

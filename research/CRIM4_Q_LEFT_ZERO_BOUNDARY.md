@@ -1,7 +1,9 @@
 # Q module: a failed left-zero reply and its remaining mex conditions
 
-**Status:** the proposed last-deletion reply is rigorously excluded below.
-The desired exclusion for the left-zero child itself remains **unproved**.
+**Status update:** the proposed last-deletion reply remains rigorously
+excluded. The later [internal-zero proof](CRIM4_Q_LEFT_ZERO_C_REPLY.md)
+now establishes G(Z_d)!=2 for every odd d>=3. Sections 1--6 preserve
+the preceding proof checkpoint; Section 7 records the resolution.
 No SG recursion or parameter sweep is used.
 
 **Proof inputs:** the Q notes at
@@ -33,9 +35,9 @@ Thus that proposed reply cannot supply SG 2, including at d=5.
 This is a uniform failure certificate for the reply, not a proof or
 refutation of $G(Z_d)\ne2$.
 
-The final section narrows the possible SG-2 replies from Z_d to four
-explicit children using existing independent lemmas. Their values remain
-unproved here. No new investigation of those four branches is undertaken.
+Section 6 narrows the possible SG-2 replies from Z_d to four explicit
+children using existing independent lemmas. At that checkpoint their
+values were unresolved. Section 7 links the subsequent proof of C_d^*=2.
 
 ## 2. A short odd-parameter SG-1 helper
 
@@ -224,3 +226,26 @@ no-one condition is not proved here either.
 This note establishes the failed-reply certificate (4)--(5) and the
 explicit boundary (7)--(9). The selected outstanding statement remains
 $G(1,1,1,0,5,1,1)\ne2$, and more generally the same exclusion at odd d>=3.
+
+## 7. Subsequent resolution by the internal-zero reply
+
+Sections 1--6 record the preceding checkpoint; their failed-reply
+certificate and complete option table remain valid. The later
+[internal-zero reply proof](CRIM4_Q_LEFT_ZERO_C_REPLY.md) now establishes
+$$
+G(C_d^*)=G(1,1,1,0,d,0,1)=2
+\qquad(d\ge3\text{ odd}).
+$$
+The penultimate-1 decrement Z_d -> C_d^* is therefore a legal SG-2
+reply, proving G(Z_d)!=2, in particular at d=5.
+
+This supplies the second disjunct of (9). It neither requires an
+SG-1 option of Z_d nor proves an exact value for Z_d. The other three
+members of the former unresolved set U_d are not assigned values here.
+K_d remains at least 3, so the failed last-deletion reply is unchanged.
+
+The new proof uses only the already-established lower bound for K_d
+from Section 4, as fixed at input commit 515f55d; it does not use
+this later resolution as an input. The proof dependency is acyclic.
+At X5(4,2), three child exclusions remain, listed in
+[Q Section 13](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#13-the-internal-zero-reply-closes-one-more-child-30-november-2026).
