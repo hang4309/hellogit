@@ -105,80 +105,76 @@ In particular, both `X_3(a,b)` and `X_5(a,b)` are P when `a+b` is odd.
 
 ## 5. Exact first-level option closure for Q
 
-This section records every first-level child of (Q(a,b)=X_4(a,b)), with its exact parameter map. Put (N=a+b), odd and at least 5.
+This section lists every first-level child of `Q(a,b)=X_4(a,b)), with its exact parameter map. Put `N=a+b`, odd and at least 5.
 
-Define the two zero-gap families
+Define
 ```
 ZL4(p,q,r) = (1^p,0,1^q,4,1^r),  p>=1,
 ZR4(p,q,r) = (1^p,4,1^q,0,1^r),  p>=0,
-```
-and the two ordered double-spike families
-```
 D24(p,q,r) = (1^p,2,1^q,4,1^r),
 D42(p,q,r) = (1^p,4,1^q,2,1^r).
 ```
 
-All Q options are exactly the following:
+All Q options are exactly:
 
-| Move in Q | Resulting family | Parameters |
-|---|---|---|
-| Decrement central 4 | (X_3(a,b)) | total (N), odd |
-| Decrement first left 1, if (a>0) | (X_4(a-1,b)) | total (N-1), even |
-| Decrement internal left 1 at (i=2,...,a) | (ZL4(i-1,a-i,b)) | total (N-1), even |
-| Decrement right 1 at (j=1,...,b) | (ZR4(a,j-1,b-j)) | total (N-1), even |
-| Merge two adjacent left 1s at (i,i+1), (1\le i<a) | (D24(i-1,a-i-1,b)) | total (N-2), odd |
-| Merge last left 1 with central 4, if (a>0) | (X_5(a-1,b)) | total (N-1), even |
-| Merge central 4 with first right 1, if (b>0) | (X_5(a,b-1)) | total (N-1), even |
-| Merge two adjacent right 1s at (j,j+1), (1\le j<b) | (D42(a,j-1,b-j-1)) | total (N-2), odd |
-| Delete top row, if (b>0) | (X_4(a,b-1)) | total (N-1), even |
-| Delete top row, if (b=0) | (S_a) | (a=N), odd |
+| Move in Q | Result | Parameter total |
+|---|---|---:|
+| Decrement central 4 | `X_3(a,b)` | `N`, odd |
+| Decrement first left 1, if `a>0` | `X_4(a-1,b)` | `N-1`, even |
+| Decrement internal left 1 at `i=2,...,a` | `ZL4(i-1,a-i,b)` | `N-1`, even |
+| Decrement right 1 at `j=1,...,b` | `ZR4(a,j-1,b-j)` | `N-1`, even |
+| Merge adjacent left 1s at `i,i+1`, `1<=i<a` | `D24(i-1,a-i-1,b)` | `N-2`, odd |
+| Merge last left 1 with central 4, if `a>0` | `X_5(a-1,b)` | `N-1`, even |
+| Merge central 4 with first right 1, if `b>0` | `X_5(a,b-1)` | `N-1`, even |
+| Merge adjacent right 1s at `j,j+1`, `1<=j<b` | `D42(a,j-1,b-j-1)` | `N-2`, odd |
+| Delete top row, if `b>0` | `X_4(a,b-1)` | `N-1`, even |
+| Delete top row, if `b=0` | `S_a` | `a=N`, odd |
 
-This is exhaustive: it lists every positive-increment decrement, every adjacent merge, and the final-increment deletion. In particular, the two ordered double-spike families must not be conflated; meld order matters in CRIM.
+This is exhaustive: it lists every positive-increment decrement, every adjacent merge, and the final-increment deletion. The two ordered double-spike families must remain distinct; meld order matters in CRIM.
 
 ### Exact P/N fingerprints of the new child families
 
-Raghav's already-public 17-state DFA has the transformation identity
-[
-delta^*(s,E^k)=delta^*(s,E^{k+2})qquad(kge2)
-]
-for every state (s). Hence the block (E^4N) induces exactly the same state transformation as (E^2N). Replacing each 4-spike block by a 2-spike block in the boundary word therefore preserves P/N status, even though it does not preserve Grundy value.
-
-Applying that DFA gives the following infinite P/N classifications:
-
+Raghav's public 17-state DFA has the transition identity
 ```
-ZL4(p,q,r) is P  iff p,r have opposite parity;
-ZR4(p,q,r) is P  iff p,r have the same parity;
-D24(p,q,r) is P  iff p,r have the same parity;
-D42(p,q,r) is P  iff p,r have the same parity.
+delta*(s, E^k) = delta*(s, E^(k+2))   for every state s and every k>=2.
 ```
+Consequently, the word block `E^4N` induces exactly the same state transformation as `E^2N`. Replacing a 4-spike block by a 2-spike block therefore preserves P/N status, although it does not preserve Grundy value.
 
-The middle parameter (q) is unrestricted in all four statements. More explicitly, the final DFA states are:
-- (ZL4): state 2 if (p) is odd and (r) even; state 8 if (p,r) are odd; state 9 if (p,r) are even; state 14 if (p) is even and (r) odd.
-- (ZR4,D24,D42): state 2 if (p,r) are even; state 8 if (p) is even and (r) odd; state 9 if (p) is odd and (r) even; state 14 if (p,r) are odd.
+Applying the DFA gives these infinite P/N classifications:
+```
+ZL4(p,q,r) is P iff p and r have opposite parity;
+ZR4(p,q,r) is P iff p and r have the same parity;
+D24(p,q,r) is P iff p and r have the same parity;
+D42(p,q,r) is P iff p and r have the same parity.
+```
+The middle parameter q is unrestricted in all four statements.
 
-The accepting states among these are 2 and 14. This is an application of the public DFA, not a new automaton or a positive-Grundy result. Source: [Raghav's R07 CRIM solution, Theorem 1](https://github.com/raghavs1729/Research-Math/blob/2fbe0ded702af68698f28916cbdf5a5f3521caef/2026-11-number-theory-q-series/07-other/conj-sweep/R07-crim.md).
+The final DFA states make the calculation explicit:
+- ZL4: state 2 for (p odd, r even); state 8 for (p odd, r odd); state 9 for (p even, r even); state 14 for (p even, r odd).
+- ZR4, D24, D42: state 2 for (p even, r even); state 8 for (p even, r odd); state 9 for (p odd, r even); state 14 for (p odd, r odd).
 
-### The exact conditional mex closure
+Among these states, 2 and 14 are accepting. This is an application of the existing DFA, not a new automaton or a positive-Grundy result. Source: [Raghav's R07 CRIM solution, Theorem 1](https://github.com/raghavs1729/Research-Math/blob/2fbe0ded702af68698f28916cbdf5a5f3521caef/2026-11-number-theory-q-series/07-other/conj-sweep/R07-crim.md).
 
-For every odd (N=a+b\ge7), the following five positive-Grundy statements would close the Q mex:
+### Exact conditional mex closure
 
-1. (G(X_4(u,v))=1) for even (u+v\ge6).
-2. (G(X_5(u,v))=2) for even (u+v\ge6).
-3. (G(ZL4(p,q,r))\in\{0,2}) for even (p+q+r\ge6).
-4. (G(ZR4(p,q,r))\in\{0,2}) for even (p+q+r\ge6).
-5. (G(D24(p,q,r)),G(D42(p,q,r))\in\{0,2}) for odd (p+q+r\ge5).
+For every odd `N=a+b>=7`, the following positive-Grundy statements would close the Q mex:
 
-Together with the proved odd-spike P lemma, these imply:
-- (Q) has an SG-0 option (X_3(a,b));
-- (Q) has an SG-1 option by decrementing the first left 1 (or, if (a=0), deleting the top row) to an even-total (X_4);
-- (Q) has an SG-2 option by merging the central 4 with an adjacent 1 to an even-total (X_5);
-- every other child is in one of the four new families and has value 0 or 2, so no child has value 3.
+1. `G(X_4(u,v))=1` for even `u+v>=6`.
+2. `G(X_5(u,v))=2` for even `u+v>=6`.
+3. `G(ZL4(p,q,r))` and `G(ZR4(p,q,r))` belong to `{0,2}` for even `p+q+r>=6`.
+4. `G(D24(p,q,r))` and `G(D42(p,q,r))` belong to `{0,2}` for odd `p+q+r>=5`.
 
-The one-sided boundary (b=0) additionally requires (G(S_a)\ne3) for odd (a\ge7), because deleting the top row gives (S_a). The exact staircase conjecture would imply this, but it cannot be assumed in this proof.
+Together with the proved odd-spike P lemma, these give:
+- an SG-0 option `X_3(a,b)`;
+- an SG-1 option by decrementing the first left 1, or, if `a=0`, deleting the top row, to an even-total `X_4`;
+- an SG-2 option by merging the central 4 with an adjacent 1 to an even-total `X_5`;
+- no SG-3 option, because every other child lies in ZL4, ZR4, D24, or D42 and has value 0 or 2.
 
-**Crucial status:** the four new ({0,2})-range statements and the even-total (X_4/X_5) positive-Grundy formulas are not proved here. The DFA above proves only which members are SG 0. It does not turn the rejecting states 8 and 9 into SG 2. This is the precise remaining positive-nimber closure, not a completed Q proof.
+The one-sided boundary `b=0` additionally requires `G(S_a)!=3` for odd `a>=7), because deleting the top row gives `S_a`. The exact staircase conjecture would imply this, but cannot be assumed here.
 
-## 5. Exact mex status, fixed base case, and the logical gap
+**Crucial status:** the four new `{0,2}`-range statements and the even-total X4/X5 positive-Grundy formulas are not proved here. The DFA proves only which members are SG 0; it does not turn rejecting states 8 and 9 into SG 2. This is the exact remaining positive-nimber closure, not a completed Q proof.
+
+## 6. Exact mex status, fixed base case, and the logical gap
 
 Take `N=a+b` odd, (N\ge5), and (Q(a,b)=X_4(a,b)).
 
