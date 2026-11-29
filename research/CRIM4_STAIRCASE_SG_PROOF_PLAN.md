@@ -133,3 +133,16 @@ The strict finite workflow checks these option masks directly and now also tests
 7. Formalize the resulting family theorem in Lean after the combinatorial proof is stable.
 
 **Kill criteria:** if any of the four child-family lemmas fails at a larger exact instance, discard that lemma and revise the decomposition; if a public proof of Conjecture 4 is found, kill the candidate immediately. Do not promote finite tables or auxiliary lemmas to theorems without an infinite proof.
+
+## 8. Existing CRIM theorems checked against the four families
+
+The source's Theorem 3 says that a meld of balanced rectairs is P. Its balanced condition uses the standard partition rank `λ_1 - ℓ(λ)` being even, together with `r,c>=2` and the stated odd-`r,c` restriction. This is not enough by itself for the current four families:
+
+- The natural split of `Z_L` contains rectair blocks `(1^u,0)` and `(1^v,2)` of rank `-1` and `+1`, respectively; these are unbalanced. The remaining staircase block is balanced only for even length.
+- `Z_R` has a useful split `S_u ⋄ R^v_(v+2,v+2) ⋄ S_w`. The middle square rectair is balanced for even `v`; Theorem 3 proves the subcase `u,w` both even, but not the subcase `u,w` both odd.
+- `D` contains two row factors `[2]`, which are not balanced rectairs; the obvious five-block split therefore does not satisfy Theorem 3's hypotheses.
+- `T` contains a row `[3]`, also not a balanced rectair.
+
+Theorem 1 (OAE partitions are P) and Theorem 2 (EAO P iff even rank) were also checked. The sample `Z`, `D` and `T` positions are generally neither OAE nor EAO, so those criteria do not settle the full families. They may still cover special parameter slices.
+
+**Research implication:** do not cite the balanced-rectair meld theorem as a proof of the four-family formulas. A new response pairing or a refined meld/Conway-pair lemma is required for the unbalanced cases.
