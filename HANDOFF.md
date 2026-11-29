@@ -94,10 +94,12 @@ Full option taxonomy: [CRIM4_ONE_DOMINO_OPTIONS.md](research/CRIM4_ONE_DOMINO_OP
 
 A new branch proof note, [CRIM4_PROVED_SUBFAMILIES.md](https://github.com/hang4309/open-math-research/blob/main/research/CRIM4_PROVED_SUBFAMILIES.md), derives two exact infinite subfamily results from the source paper's Theorems 1–3:
 
-1. **Odd-total T family:** (G(T(a,b))=0) for every odd (a+b). If (a) is even, the represented partition is OAE and Theorem 1 applies. If (a) is odd, it is EAO of rank 2 and Theorem 2 applies.
-2. **Zero-middle-gap Z_R family:** (G(Z_R(u,0,w))=0) whenever (u,w) have the same parity. If both are even, use (S_u\diamond R^0_{2,2}\diamond S_w) and Theorem 3. If both are odd, the partition is EAO of rank 0 and Theorem 2 applies.
+1. **Odd-total T family:** (G(T(a,b))=0) for every odd (a+b). If (a) is even, the represented partition is OAE and the OAE theorem applies. If (a) is odd, it is EAO of rank 2 and the EAO even-rank corollary applies.
+2. **Even-outer Z_R family:** (G(Z_R(u,v,w))=0) for every (v\ge0) when (u,w) are even. The exact meld is (S_u\diamond R^v_{v+2,v+2}\diamond S_w); all three factors are balanced rectairs for every (v).
+3. **Odd-outer, zero-gap Z_R family:** (G(Z_R(u,0,w))=0) when (u,w) are odd, by the EAO even-rank corollary. Together, the two Z_R results prove the full (v=0) slice whenever (u,w) have the same parity.
+4. **Two-domino endpoint:** (G(D(0,b,0))=0) for every odd (b), by the EAO even-rank corollary; the represented partition has rank 2.
 
-This corrects the previous statement that the (u,w) both-odd case was wholly uncovered: it is proved at (v=0), but **not** for general positive even (v). These results do not prove the remaining Z_L/Z_R, D, even-total T, or even-sum P lemmas.
+These results do not prove the remaining Z_R case with odd outer lengths and positive even (v), the general Z_L and non-endpoint D lemmas, the even-total T rule, or the even-sum P classification.
 
 ### Finite verification and exact SHA scope
 
