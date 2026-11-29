@@ -25,7 +25,7 @@ Source: Chakshu Gupta, [arXiv:2606.22614v3](https://arxiv.org/pdf/2606.22614v3),
 - Exact conjecture: `deg_n B_d^(s)(n) <= d-s-1` for `d>=4`, `2<=s<=d-2`.
 - The source explicitly says the unresolved central range is `d>=10`, `5<=s<=d-5`.
 - The sequel [arXiv:2607.05567v3](https://arxiv.org/abs/2607.05567) and the author's public Lean project prove the coarser total-degree bound `d-3` for a related non-single-side remainder. That does **not** prove the sharper short-side correction bound `d-s-1`.
-- The source lists correction formulas through `d=7`, selected `d=8) formulas, and the `s=d-2` formulas through `d=10`; it does not list `B_10^(5)`.
+- The source lists correction formulas through `d=7`, selected `d=8` formulas, and the `s=d-2` formulas through `d=10`; it does not list `B_10^(5)`.
 - Branch: `gupta-d10-s5-20261129`. Three exact transfer engines from the author's public code, pinned at `064e1a5551c1616ca7623a06f8989e742b2b31ee`, agree for `E_10(5,n)`, `n=9,...,18`.
 - Newton coefficients: `beta_0=275236874/5`, `beta_1=138879627/35`, `beta_2=-55332`, `beta_3=-14372`, `beta_4=2896`, `beta_5=beta_6=beta_7=0`.
 - Hold-outs `n=17,18` match exactly. Since `beta_4 != 0`, this fixed correction has degree exactly four, matching the cap.
