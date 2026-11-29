@@ -1,13 +1,12 @@
 # CRIM Q-family: symbolic response reduction
 
-**Current checkpoint:** Section 11 closes the four-left-one base and proves
-`G(X_c(4,b))!=2` for even `c>=4`, `b>=1`. Earlier checkpoints below retain
-their historical open conditions; the full even-even X5 and exact Q=3
-statements remain open.
+**Current checkpoint:** Section 12 closes four of the former eight
+boundary obligations at X5(4,2). Three left-zero children and one left-merge
+child remain; the full X5 and exact Q=3 statements are still open.
 
 **Target:** prove `G(Q(a,b))=3` for `a,b>=0`, `a+b` odd, `a+b>=5`, where `Q(a,b)=(1^a,4,1^b)`.
 
-**Status:** Section 11 proves the former four-left-one base obstruction, both restricted F domains, and `G(X_c(4,b))!=2` for even `c>=4`, `b>=1`. The exact X5 strips u=0 and u=2 remain proved; the other even-even X5 domains and exact Q=3 remain open. Sections 7–10 are earlier checkpoints.
+**Status:** the four-left-one F families remain proved. The new interface, terminal-two and first-left-merge lemmas close four more boundary exclusions. Section 12 states the exact remaining four-child condition at X5(4,2) and the failed last-deletion route for a selected left-zero child. Sections 7–11 are earlier checkpoints.
 
 ## 1. Single-spike notation and partition form
 
@@ -801,6 +800,9 @@ T/U/V module work. PR #5 remains Draft.
 
 ## 11. Four-left-one base closed and restricted F domains proved (30 November 2026)
 
+**Historical checkpoint at 7e2840e:** the proved F families and Q strip
+remain valid. Section 12 supersedes the eight-child remaining list below.
+
 Complete proof:
 [CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md](CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md).
 It uses the existing symbolic Q inputs and new complete mex arguments;
@@ -900,7 +902,154 @@ For all positive even v the SG-0 and SG-1 witnesses are already proved.
 For even u>=6,v=0 the one witness remains open as well. General Q!=2,
 exact Q=3, and the remaining even-even X5 domains are not claimed.
 
-## 12. Research hygiene
+## 12. Four boundary exclusions closed; four remain (30 November 2026)
+
+This continuation uses the preceding base closure. It adds symbolic
+interface, terminal-two and first-left-merge proofs, and records a
+rigorously failed reply for one remaining left-zero child. The full
+even-even X5 theorem and exact Q=3 remain open.
+
+### 12.1 The left-interface boundary is closed
+
+The [interface note](CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md) proves
+$$
+G(1,1,1,c,1)=
+\begin{cases}
+1,&c\ge1\text{ odd},\\
+2,&c\ge2\text{ even}.
+\end{cases}
+$$
+Consequently, dropping the final 1 gives
+$$
+G(X_c(3,2))\ne2\qquad(c\ge2\text{ even}).
+$$
+Together with S2 (8.4), this closes
+$$
+G(X_c(3,v))\ne2
+\qquad(c\ge4\text{ even},\ v\ge2\text{ even}).
+$$
+In particular the left-interface child X6(3,v) now avoids 2 throughout
+the positive-even-v part of the u=4 target. The odd-c E value is a
+necessary local induction input; this does not assert a new full
+odd-odd X5 theorem.
+
+### 12.2 Two terminal replies and one exact left-child value
+
+The [terminal-two proof](CRIM4_Q_FOUR_LEFT_ONES_TERMINAL_TWO.md), using
+the independent [support note](CRIM4_Q_TERMINAL_TWO_SUPPORT.md), proves
+$$
+G(1,2,1,d,2)=2\qquad(d\ge3\text{ odd}).
+$$
+It gives the two direct exclusions
+$$
+G(1^4,d,2)\ne2,\qquad
+G(1,2,1,d,1,1)\ne2.
+$$
+The first merges the second and third left 1s; the second merges its
+final two 1s. They close two of the former eight boundary obligations
+when d=5.
+
+Separately, the [first-left-merge note](CRIM4_Q_FIRST_LEFT_MERGE.md)
+proves the exact value
+$$
+G(2,1,1,d,1,1)=1\qquad(d\ge3\text{ odd}).
+$$
+Its proof uses the interface theorem but not the terminal-two theorem.
+A first draft incorrectly called (1^3,d,0,0) a P position; its DFA
+state is actually 9. The published proof instead gives it a legal
+SG-1 reply (2,1,d,0,0). The required exclusion is thereby proved
+without the false P claim.
+
+### 12.3 Exact remaining conditions at X5(4,2)
+
+The former eight unclosed children in Section 11 are now reduced to
+these four:
+$$
+\mathcal R=
+\left\{
+\begin{aligned}
+ &(1,0,1,1,5,1,1),\\
+ &(1,1,0,1,5,1,1),\\
+ &(1,1,1,0,5,1,1),\\
+ &(1,1,2,5,1,1)
+\end{aligned}
+\right\}.
+$$
+They are the three internal left decrements and the last of the
+three left-side merges. The first left merge now has value 1; the
+middle left merge, left interface and terminal right merge have
+explicit SG-2 replies and therefore avoid 2.
+
+The complete parent has fourteen distinct children. Ten are now
+proved to avoid 2; its SG-0 and SG-1 witnesses were already proved.
+Thus the precise fixed-boundary equivalence is
+$$
+G(X_5(4,2))=2
+\quad\Longleftrightarrow\quad
+\forall P\in\mathcal R,\ G(P)\ne2.
+$$
+This equivalence concerns v=2 only. It neither settles those four
+conditions nor reduces every larger even v to these four positions.
+
+### 12.4 A failed reply and a smaller candidate set inside one remaining child
+
+For the selected left-zero child put
+$$
+Z_d=(1^3,0,d,1,1),\qquad K_d=(1^3,0,d,1).
+$$
+The [left-zero boundary note](CRIM4_Q_LEFT_ZERO_BOUNDARY.md) proves
+$$
+G(1,2,0,d,1)=2,\qquad G(K_d)\ge3
+\qquad(d\ge3\text{ odd}).
+$$
+Therefore dropping the last 1 of Z_d is not an SG-2 reply.
+The attempted S2-prefix lift also fails its premise:
+G(1,0,d,1)=2 whereas G(3,0,d,1)=1.
+
+Among the twelve distinct children of Z_d, only the following four
+remain possible SG-2 replies:
+$$
+\mathcal U_d=
+\left\{
+\begin{aligned}
+ &(1,1,0,d,1,1),\\
+ &(1,0,1,0,d,1,1),\\
+ &(1,1,1,0,d,0,1),\\
+ &(2,1,0,d,1,1)
+\end{aligned}
+\right\}.
+$$
+The other eight children are proved not to be 2. This isolates the
+one-step reply route, not a necessary condition for G(Z_d)!=2.
+A zero child is known, so the full mex condition is
+$$
+G(Z_d)\ne2
+\quad\Longleftrightarrow\quad
+[\text{no child of }Z_d\text{ has value }1]
+\ \lor\
+[\exists Y\in\mathcal U_d:\ G(Y)=2].
+$$
+Neither disjunct is proved here. The next chosen position remains
+G(1,1,1,0,5,1,1)!=2, with the other three members of R also open.
+Do not revive the failed last-deletion reply or assume an SG-1 option
+of Z_d without proving it.
+
+### 12.5 Scope of this continuation
+
+The original even-even X5 equality remains proved on the u=0 and
+u=2 strips only. For u=4, all three central/interface exclusions now
+hold at every positive even v, but the complete no-two proof is not
+finished. For even u>=6,v=0, the SG-1 witness is still missing as well.
+General Q!=2 and exact Q=3 remain open.
+
+The new arguments are complete symbolic mex proofs and parameter
+inductions, checked by separate reviewers. Fixed/symbolic move and
+DFA checks are transcription aids, not SG recursion or infinite-proof
+certificates. No finite parameter sweep, old certificate rerun, new
+CI certification or Lean formalization is claimed. PR #5 remains Draft.
+
+
+## 13. Research hygiene
 
 - The P/N statement for odd-spike `X_d` is an application of Theorem 1 (OAE) and Theorem 2 (EAO, requiring more than one row and column and even Dyson rank), not a new result. Source: Bašić–Gottlieb–Krnc, [CRIM: A Natural Game on Integer Partitions](https://arxiv.org/abs/2606.16828v1), Sections 2.2 and 3.2.
 - The 40-parent / 840-child T audit remains finite evidence only.

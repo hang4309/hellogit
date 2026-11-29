@@ -118,48 +118,69 @@ A reply to an SG-1 position proves only that the parent child is not SG 1. It do
 
 **Status:** Q remains open. The module has an exact finite N=5 base case and a complete symbolic first-level child closure, but the positive-Grundy lemmas above are still open. Do not switch to T/U/V/D until the Q module is either proved or its obstruction is explicitly isolated. PR #5 remains Draft.
 
-### Current Q checkpoint: the four-left-one base is closed
+### Current Q checkpoint: four base exclusions remain
 
-Current proof:
-[CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md](CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md).
-Its input is the preceding
-[four-left-one reduction](CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md), whose
-conditional F theorem is now unconditional. The full summary and remaining
-child list are in [Q Section 11](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#11-four-left-one-base-closed-and-restricted-f-domains-proved-30-november-2026).
+The preceding four-left-one base closure and both restricted F domains
+remain proved; do not redo them. The current summary is
+[Q Section 12](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#12-four-boundary-exclusions-closed-four-remain-30-november-2026).
 
-**New proved values and exclusions:**
+This continuation adds:
 
-- `G(1^4,2,0,1)=2` and `G(1^4,2,0,0)=1`, by complete symbolic mex proofs.
-- The former obstruction `B=(1^4,3,0,1)` has the first position as a
-  one-step reply; therefore `G(B)!=2`. Its exact value is not asserted.
-- `G(1^4,c,1^q,0,1)=2` for even `c>=4` and every `q>=0`.
-- `G(1^4,d,1^q,0,0,1)=2` for odd `d>=5` and every `q>=0`.
-- `G(X_c(4,b))!=2` for even `c>=4`, `b>=1`; in particular
-  `G(Q(4,b))!=2` for every `b>=1`.
+| Proved result | Complete proof |
+|---|---|
+| `G(1^3,c,1)=1` for odd c>=1, `=2` for even c>=2; hence `G(X_c(3,2))!=2` for even c>=2 | [Interface](CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md) |
+| `G(1,2,1,d,2)=2` for odd d>=3 | [Terminal-two response](CRIM4_Q_FOUR_LEFT_ONES_TERMINAL_TWO.md), using [independent support](CRIM4_Q_TERMINAL_TWO_SUPPORT.md) |
+| `G(2,1,1,d,1,1)=1` for odd d>=3 | [First left merge](CRIM4_Q_FIRST_LEFT_MERGE.md) |
+| `G(1,2,0,d,1)=2` and `G(1^3,0,d,1)>=3` for odd d>=3 | [Left-zero reply obstruction](CRIM4_Q_LEFT_ZERO_BOUNDARY.md) |
 
-The new proof establishes its required c=2 prefix bases directly. It
-neither extrapolates the old c>=4 theorem nor relies on the old finite
-total-five certificate. The old failed replies to `(1^4,3,0)` and
-`(1^3,3,0,1)` remain failures; the successful reply decrements the central
-3 instead.
+For u=4 and every positive even v, the central `X4(4,v)`, right
+interface `X6(4,v-1)` and left interface `X6(3,v)` now all avoid 2.
+The existing SG-0 and SG-1 witnesses remain available.
 
-**Next task:** continue the even-even X5 target at `u=4`, even `v>=2`.
-The SG-0 and SG-1 witnesses are proved. The central `X4(4,v)` and right
-interface `X6(4,v-1)` now avoid 2 for every such v. The left interface
-`X6(3,v)` is already excluded for even `v>=4`, but the specific boundary
-`G(X6(3,2))!=2` remains unproved.
+At `X5(4,2)`, the old eight unclosed conditions have been reduced to
+these four children:
 
-This is only one of the remaining necessary child exclusions, not a
-one-position reduction of the whole X5 theorem. At `(u,v)=(4,2)`, the
-three internal left-zero children, three left-double children, and
-terminal-merge child `(1^4,5,2)` also remain outside the completed no-two
-argument. The new F families close right-zero tail lengths `r=1,2`;
-`r=0` was already covered by the SG-1 terminal-zero lemma, but longer
-right-zero tails and other double-spike children still need separate work.
+- `(1,0,1,1,5,1,1)`;
+- `(1,1,0,1,5,1,1)`;
+- `(1,1,1,0,5,1,1)`;
+- `(1,1,2,5,1,1)`.
 
-The original main target `G(X5(u,v))=2` remains proved on u=0 and u=2
-only. For even u>=6,v=0, an SG-1 witness is still missing in addition
-to the no-two proof. General Q!=2 and exact Q=3 remain distinct open
-goals. Do not rerun existing finite sweeps, assume arbitrary OAE-prefix
-positive-SG preservation, switch to another module, merge PR #5, or
-change its Draft status.
+The complete parent has fourteen different children, ten now known
+not to be 2. Thus `G(X5(4,2))=2` is equivalent to the simultaneous
+non-2 values of the four positions above. Those conditions remain
+unproved; the equality is not established.
+
+**Selected next position:** `Z_5=(1^3,0,5,1,1)`.
+Its last-deletion reply `K_5=(1^3,0,5,1)` is now rigorously known to
+be at least 3, so it cannot serve as an SG-2 reply. For general odd
+d>=3, its only remaining possible single-move SG-2 replies are
+
+- `(1,1,0,d,1,1)`;
+- `(1,0,1,0,d,1,1)`;
+- `(1,1,1,0,d,0,1)`;
+- `(2,1,0,d,1,1)`.
+
+The complete twelve-child table and exact mex equivalence are in the
+left-zero note. A zero child is already known; `Z_d!=2` may be shown
+either by proving no child has value 1 or by proving one of those four
+candidates has value 2. Neither route is proved here. Do not confuse
+these four grandchildren with the four remaining children of X5(4,2).
+
+The earlier shortcut through `C meld(d,1,1)`, C=(1,1,0,0), also fails:
+its terminal merge has the independently proved value
+`G(C meld(d,2))=2`. Similarly the examined even-center replies that
+can move to `E_c=(1^3,c,1)=2` are themselves not 2. These failed
+routes are documented in the first-left-merge and left-zero notes.
+
+The original main target remains `G(X5(u,v))=2` for nonnegative even
+u,v with u+v>=6. Complete equality is still proved only on u=0 and
+u=2. Larger positive even v at u=4 still require the other internal
+child exclusions; the four-position equivalence above is specific to
+v=2. For even u>=6,v=0, an SG-1 witness is still missing in addition
+to the no-two proof. General Q!=2 and exact Q=3 remain open.
+
+All new proofs use symbolic mex and induction, not a new SG table.
+The first-left-merge draft's incorrect P label at `(1^3,d,0,0)` was
+rejected and replaced by a valid SG-1 reply to `(2,1,d,0,0)`; do not
+reuse the false DFA label. Continue within Q, keep PR #5 Draft, do
+not merge or change main, and do not rerun old finite sweeps.
