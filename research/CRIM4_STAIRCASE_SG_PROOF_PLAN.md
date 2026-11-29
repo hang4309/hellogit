@@ -169,3 +169,6 @@ A separate proof note, [CRIM4_PROVED_SUBFAMILIES.md](https://github.com/hang4309
 The zero-middle-gap result combines the two (Z_R) cases above to cover all same-parity (u,w) at (v=0).
 
 These close only the indicated parity slices. In particular, (Z_R(u,v,w)) with positive even (v) and odd (u,w) remains open, as do the general (Z_L), (D), even-total (T), and even-sum (P) obligations.
+
+
+A stronger [automaton-based family reduction](https://github.com/hang4309/open-math-research/blob/main/research/CRIM4_AUTOMATON_FAMILY_REDUCTION.md) applies Raghav's public 17-state P/N DFA to all four families. It proves the full SG-zero branches: `Z_L` iff the middle gap is odd (even total), `Z_R` iff the middle gap is even (even total), `D` iff its middle gap is odd (odd total), and `T` iff its total is odd. It also proves `P(a,b)` is never SG zero. This settles P/N status only, not the exact positive nimbers.
