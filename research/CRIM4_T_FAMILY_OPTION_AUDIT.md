@@ -68,7 +68,7 @@ Every option belongs to one of `T`-reduction, `P`, `U_L`, `U_R`, `V_L`, `V_R`, o
 The branch C checker and independent Python recursion explicitly verify the T mex mask: every tested `T(a,b)` has options of SG 0 and 1 and no option of SG 2, and the candidate SG-one witness has SG 1 with its own mex mask checked.
 
 - C checks all 40 splits with even totals `m=6,8,10,12` in [run 46245096213](https://github.com/hang4309/open-math-research/actions/runs/46245096213). Its T-option Grundy union is `{0,1,3,4,5}`.
-- Independent Python originally checked 16 splits at `m=6,8` in the same [run 46245096213](https://github.com/hang4309/open-math-research/actions/runs/46245096213). A separate direct local recursion additionally explored 40 splits through `m=12`, but this local run was not yet part of CI.
+- Independent Python now checks the same 40 splits through `m=12`, including all candidate SG-one witnesses, in [run 46245359361](https://github.com/hang4309/open-math-research/actions/runs/46245359361). It independently obtains the same option-value union `{0,1,3,4,5}` and reports 1,062,270 memoized states.
 
 All of these are finite checks, not an infinite proof. In particular, the observed option-value union is not a theorem about arbitrary `a,b`.
 ## 5. Next proof target
