@@ -100,14 +100,14 @@ The parameter totals count the number of 1-increments, not the sum of all increm
 ### Candidate child-family lemmas
 
 For even `m>=6`:
-1. Every `Z_L(u,v,w)` and `Z_R(u,v,w)` with `u+v+w=m` has Grundy value in `{0,2}`.
+1. For `Z_L(u,v,w)` with `u+v+w=m`, the value is 2 when `v` is even and 0 when `v` is odd; for `Z_R(u,v,w)`, the parity is reversed.
 2. Every `T(a,b)` with `a+b=m` has Grundy value exactly 2.
 3. For even-sum one-domino positions `P(a,b)` with `a+b=m`:
    - `G(P(a,b))=1` if `a>b`;
    - `G(P(a,b))=3` if `a<b`;
    - `G(P(a,a))=5` when `m=6`, and `4` for even `m>=8`.
 
-For odd `m>=5`, every `D(a,b,c)` with `a+b+c=m` appears to have Grundy value in `{0,2}`.
+For odd `m>=5`, every `D(a,b,c)` with `a+b+c=m` appears to have Grundy value 2 when the middle gap `b` is even and 0 when `b` is odd.
 
 These are finite-data conjectures, not theorems.
 
