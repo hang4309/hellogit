@@ -48,6 +48,50 @@ def one_domino_word(a: int, b: int) -> str:
     return "".join("E" * c + "N" for c in ([1] * a + [2] + [1] * b))
 
 
+def composition_word(parts: tuple[int, ...]) -> str:
+    return "".join("E" * value + "N" for value in parts)
+
+
+def check_child_families(max_m: int = 8) -> int:
+    checked = 0
+    for m in range(6, max_m + 1, 2):
+        for u in range(1, m + 1):
+            for v in range(m - u + 1):
+                w = m - u - v
+                z_left = (1,) * u + (0,) + (1,) * v + (2,) + (1,) * w
+                g = grundy(composition_word(z_left))
+                assert g in (0, 2), ("ZL", u, v, w, g)
+                checked += 1
+
+        for u in range(m + 1):
+            for v in range(m - u + 1):
+                w = m - u - v
+                z_right = (1,) * u + (2,) + (1,) * v + (0,) + (1,) * w
+                g = grundy(composition_word(z_right))
+                assert g in (0, 2), ("ZR", u, v, w, g)
+                checked += 1
+
+        for a in range(m + 1):
+            b = m - a
+            t_three = (1,) * a + (3,) + (1,) * b
+            g_t = grundy(composition_word(t_three))
+            assert g_t == 2, ("T", a, b, g_t)
+            g_p = grundy(one_domino_word(a, b))
+            expected_p = 1 if a > b else (3 if a < b else (5 if m == 6 else 4))
+            assert g_p == expected_p, ("even-P", a, b, g_p, expected_p)
+            checked += 2
+
+    for m in range(5, max_m + 1, 2):
+        for a in range(m + 1):
+            for b in range(m - a + 1):
+                c = m - a - b
+                two_domino = (1,) * a + (2,) + (1,) * b + (2,) + (1,) * c
+                g = grundy(composition_word(two_domino))
+                assert g in (0, 2), ("D", a, b, c, g)
+                checked += 1
+    return checked
+
+
 def check_one_domino_family(max_sum: int = 8) -> int:
     checked = 0
     for total in range(max_sum + 1):
@@ -106,8 +150,10 @@ def main() -> int:
                 assert got == want, (n, top, one_hole, got, want)
                 checked += 1
     family_checked = check_one_domino_family(8)
+    child_checked = check_child_families(8)
     print(f"independent string recursion PASS; one-hole positions checked={checked}; "
           f"one-domino cases checked={family_checked}; "
+          f"child-family positions checked={child_checked}; "
           f"memoized states={grundy.cache_info().currsize}")
     return 0
 
