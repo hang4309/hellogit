@@ -9,6 +9,7 @@ on:
       - 'research/crim4_family_automaton_check.py'
       - 'research/crim4_one_domino_odd_base_check.py'
       - 'research/crim4_q_base_case_check.py'
+      - 'research/crim4_q_child_automaton_check.py'
       - 'research/CRIM4_ONE_DOMINO_OPTIONS.md'
       - 'research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md'
       - '.github/workflows/crim4-staircase-check.yml'
@@ -35,3 +36,5 @@ jobs:
         run: python3 research/crim4_one_domino_odd_base_check.py
       - name: Check Q total-five base cases and perpendicular-response boundaries
         run: python3 research/crim4_q_base_case_check.py
+      - name: Check Q child-family 17-state P/N fingerprints
+        run: python3 research/crim4_q_child_automaton_check.py
