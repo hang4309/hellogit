@@ -54,7 +54,21 @@ Build a symbolic **mex-witness matrix** for the four candidate SG-2 branches:
 
 Start with `T(a,b)` because it has one exceptional increment and its option taxonomy is shortest. Then attack `Z_L/Z_R`, followed by `D`. Do not add a family formula to the proved section until the three mex obligations are closed for every parameter value in its stated range.
 
-## 5. Validation policy
+## 5. First attack: the T(a,b) family
+
+Take `a+b=m` even with `m>=6`, so the candidate is `G(T(a,b))=2`.
+
+**Zero option is now explicit.** If `b>0`, delete the last increment to reach `T(a,b-1)`, whose two outer lengths have opposite parity; the unrestricted P/N automaton says it is P. If `b=0`, then `a=m` is even and deleting the final increment `3` leaves the even staircase `S_a`, which is P by the source theorem.
+
+**Candidate one-option is explicit but not yet proved.** Finite recursion suggests the following child always has SG 1:
+- If `a>b`, decrement the `1` immediately to the left of `3`, giving `(1^(a-1),0,3,1^b)`.
+- If `a<=b`, decrement the second `1` to the right of `3`, giving `(1^a,3,1,0,1^(b-2))`.
+
+The C and independent Python checks now include this proposed witness and verify its local mex mask (an option of SG 0, no option of SG 1) over their finite ranges. This is not yet an infinite lemma.
+
+**Remaining T obligation:** for every legal option `Y` of `T(a,b)`, prove `G(Y)!=2`. The next search is for a uniform reply from each non-P child to a previously proved SG-2 position, or a pair of explicit options of SG 0, 1, and 2 showing `G(Y)>=3`. Do not promote the T formula until this no-two-option condition is proved.
+
+## 6. Validation policy
 
 - The unrestricted automaton checker [crim4_family_automaton_check.py](crim4_family_automaton_check.py) verifies only the P/N transcription; it is not an SG proof.
 - The C/Python recursion is finite evidence only.
