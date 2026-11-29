@@ -138,7 +138,7 @@ The strict finite workflow checks these option masks directly and now also tests
 
 The source's Theorem 3 says that a meld of balanced rectairs is P. Its balanced condition uses the standard partition rank `λ_1 - ℓ(λ)` being even, together with `r,c>=2` and the stated odd-`r,c` restriction. This is not enough by itself for the current four families:
 
-- The natural split of `Z_L` contains rectair blocks `(1^u,0)` and `(1^v,2)` of rank `-1` and `+1`, respectively; these are unbalanced. The remaining staircase block is balanced only for even length.
+- Splitting `Z_L` as `(1^u,0) ⋄ P(v,w)` isolates one rectair block `(1^u,0)=R^(u-1)_(u+1,u)` of rank `-1`; the remaining one-domino block `P(v,w)` is not generally a rectair. Thus Theorem 3 does not cover the full `Z_L` family.
 - `Z_R` has a useful split `S_u ⋄ R^v_(v+2,v+2) ⋄ S_w`. The middle square rectair is balanced for even `v`; Theorem 3 proves the subcase `u,w` both even, but not the subcase `u,w` both odd.
 - `D` contains two row factors `[2]`, which are not balanced rectairs; the obvious five-block split therefore does not satisfy Theorem 3's hypotheses.
 - `T` contains a row `[3]`, also not a balanced rectair.
