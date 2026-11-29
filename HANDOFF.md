@@ -1,13 +1,15 @@
 ## Current live state — 29 November 2026
 
-- Re-fetch the latest `main` head on restart; README and STATUS link the T-family option audit, and HANDOFF is the restart point.
-- CRIM branch `crim4-staircase-sg-20261129` head: `26ef3894c966ea67acc7e93df6261e2b315ab1c0`. It includes the unrestricted P/N checker, the positive-nimber plan, the full T-family move taxonomy, and category-level C/Python mex checks.
-- New T-family result: all legal options of `T(a,b)` for even `a+b>=6` are grouped into end reductions, `P(a,b)`, `U_L/U_R), `V_L/V_R), and `Q) families. [CRIM4_T_FAMILY_OPTION_AUDIT.md](https://github.com/hang4309/open-math-research/blob/crim4-staircase-sg-20261129/research/CRIM4_T_FAMILY_OPTION_AUDIT.md) records the exact parameterization and the remaining no-SG-2 proof obligation.
-- Independent Python [run 46246815508](https://github.com/hang4309/open-math-research/actions/runs/46246815508) passed: 40 T parent splits, 840 child instances, and exact equality between the symbolic taxonomy and literal boundary-word deletion. Observed category SG sets: end reductions `{0}`, `P` `{1,3,4,5}`, `U_L/U_R` `{1,3}`, `V_L` `{1,3}`, `V_R` `{1,3,4,5}`, and `Q` `{3}`. This is finite evidence, not an infinite proof. C mex audit [run 46245096213](https://github.com/hang4309/open-math-research/actions/runs/46245096213) also passed 40 splits.
-- Latest branch Lean CI: [run 46247012920](https://github.com/hang4309/open-math-research/actions/runs/46247012920), successful. Latest main Lean CI: [run 46247047516](https://github.com/hang4309/open-math-research/actions/runs/46247047516), in progress at last check. These are repository Lean builds, not CRIM formal proofs.
-- Draft PR #5 remains open and unmerged; do not merge without user approval.
-- The unrestricted symbolic P/N criteria remain: `Z_L` is P iff outer lengths `u,w` have opposite parity; `Z_R` is P iff `u,w` have the same parity; `D` is P iff outer lengths `a,c` have the same parity; `T` is P iff `a,b` have opposite parity; `P(a,b)` is never P.
-- A Gmail search for new CRIM notices after 29 November returned no new messages; older failed-run notifications refer to historical commits.
+- Canonical repository: https://github.com/hang4309/open-math-research
+- Current `main` head before this handoff refresh: `dbb0d14673bd393c8aa12437be9ea0fbb5078683`.
+- Active research branch `crim4-staircase-sg-20261129` head: `26ef3894c966ea67acc7e93df6261e2b315ab1c0`.
+- Draft PR #5: open, Draft, unmerged; head matches the research branch; GitHub last reported `mergeable_state=clean`. Do not merge without explicit user approval.
+- Latest branch Lean CI: [run 46247012920](https://github.com/hang4309/open-math-research/actions/runs/46247012920), successful. Latest main Lean CI: [run 46247202852](https://github.com/hang4309/open-math-research/actions/runs/46247202852), successful. These are repository Lean builds, not a CRIM formal proof.
+- Latest T-family option-taxonomy finite audit: [run 46246815508](https://github.com/hang4309/open-math-research/actions/runs/46246815508), successful. It checked 40 even-total parent splits (totals 6, 8, 10, 12), 840 categorized children, and equality between the symbolic move-family list and literal boundary-word deletion.
+- Independent T-family finite mex check: [run 46245359361](https://github.com/hang4309/open-math-research/actions/runs/46245359361), successful; 40 splits, candidate SG-1 witnesses, 1,062,270 memoized states. C cross-check: [run 46245096213](https://github.com/hang4309/open-math-research/actions/runs/46245096213), successful.
+- Unrestricted P/N classification is proved by applying Raghav's public 17-state CRIM automaton; the derivation is in [CRIM4_AUTOMATON_FAMILY_REDUCTION.md](research/CRIM4_AUTOMATON_FAMILY_REDUCTION.md). It gives P iff: `Z_L(u,v,w)`, outer lengths `u,w` have opposite parity; `Z_R(u,v,w)`, outer lengths `u,w` have the same parity; `D(a,b,c)`, outer lengths `a,c` have the same parity; `T(a,b)`, outer lengths `a,b` have opposite parity. The one-domino `P(a,b)` family is never a P-position.
+- These are P/N statements only. No infinite proof of the positive Grundy formulas or the staircase conjecture has been obtained.
+- Gmail search for new GitHub/CRIM notices after 29 November returned no new messages. Existing hourly automation **Math GitHub Watch** remains enabled; reuse it rather than creating another.
 
 # Research handoff — 2026-11-29
 
@@ -72,61 +74,89 @@ It is sufficient to prove the odd-sum formula:
 
 Then the staircase follower set is {0,3} for n=3,5 (mex 1), and {0,1,3} for odd n>=7 (mex 2). The central decrement 2->1 gives an even staircase, hence SG 0.
 
-### Four child-family conjectures
+### Four child-family conjectures and current proof status
 
-The options of P(a,b) split into:
-- Z_L(u,v,w)=(1^u,0,1^v,2,1^w), u>=1;
-- Z_R(u,v,w)=(1^u,2,1^v,0,1^w), u>=0;
-- D(a,b,c)=(1^a,2,1^b,2,1^c);
-- T(a,b)=(1^a,3,1^b);
-- even-sum P children.
+Use the increment encoding in [CRIM4_COMPOSITION_GAME.md](research/CRIM4_COMPOSITION_GAME.md). The four option families from the one-domino parent are:
+- `Z_L(u,v,w)=(1^u,0,1^v,2,1^w)), with `u>=1`;
+- `Z_R(u,v,w)=(1^u,2,1^v,0,1^w)`;
+- `D(a,b,c)=(1^a,2,1^b,2,1^c)`;
+- `T(a,b)=(1^a,3,1^b)`.
 
-Finite exact data suggest:
-- for even u+v+w>=6, Z_L has SG 2 iff middle gap v is even; Z_R has the reverse parity;
-- T has SG 2 for even a+b>=6;
-- for odd a+b+c>=5, D has SG 2 iff middle gap b is even;
-- for even-sum P of total m>=6, SG is 1 if a>b, 3 if a<b, and diagonal value 5 at m=6 / 4 for even m>=8.
+**Infinite P/N classification already proved by application of prior public work:**
+- `Z_L` is a P-position iff `u,w` have opposite parity;
+- `Z_R` is a P-position iff `u,w` have the same parity;
+- `D` is a P-position iff `a,c` have the same parity;
+- `T` is a P-position iff `a,b` have opposite parity;
+- `P(a,b)=(1^a,2,1^b)` is never a P-position.
 
-These are conjectural formulas, not theorems.
+Source: Raghav's public [R07 CRIM solution](https://github.com/raghavs1729/Research-Math/blob/2fbe0ded702af68698f28916cbdf5a5f3521caef/2026-11-number-theory-q-series/07-other/conj-sweep/R07-crim.md), which itself records earlier public boundary-word work by Zijian Zeng. We claim neither the automaton nor its P/N theorem as new. Exact transition derivation: [CRIM4_AUTOMATON_FAMILY_REDUCTION.md](research/CRIM4_AUTOMATON_FAMILY_REDUCTION.md). Its transcription audit passed 37,884 parameter tuples through total 40 in [run 46238697015](https://github.com/hang4309/open-math-research/actions/runs/46238697015); the finite audit is a typo guard, while the infinite P/N conclusion follows from the cited automaton theorem and symbolic transitions.
 
-If all four family statements are proved, the mex argument gives the odd-sum P formula. For a>b and b=0, use P(a-1,0) to supply SG 1; for b>=1 use P(a,b-1). For a<b, even-sum P children avoid SG 1. Z and D children avoid SG 1 and 3; T supplies SG 2.
+**Positive-Grundy formulas remain conjectural.** The current finite-data targets are:
+- `Z_L`: for even `u+v+w>=6`, SG 2 when `v` is even (equivalently outer lengths same parity); SG 0 when `v` is odd.
+- `Z_R`: for even `u+v+w>=6`, SG 2 when `v` is odd (equivalently outer lengths opposite parity); SG 0 when `v` is even.
+- `D`: for odd `a+b+c>=5`, SG 2 when `b` is even (equivalently outer lengths opposite parity); SG 0 when `b` is odd.
+- `T`: for even `a+b>=6`, SG 2; its odd-total branch is SG 0 by the P/N theorem.
+- Even-sum `P(a,b)`: finite data suggest the off-diagonal 1/3 split and diagonal exceptions/values recorded in [CRIM4_ONE_DOMINO_OPTIONS.md](research/CRIM4_ONE_DOMINO_OPTIONS.md). None of these positive-nimber formulas is yet proved for all parameters.
 
-Full option taxonomy: [CRIM4_ONE_DOMINO_OPTIONS.md](research/CRIM4_ONE_DOMINO_OPTIONS.md). Composition encoding: [CRIM4_COMPOSITION_GAME.md](research/CRIM4_COMPOSITION_GAME.md). Proof plan: [CRIM4_STAIRCASE_SG_PROOF_PLAN.md](research/CRIM4_STAIRCASE_SG_PROOF_PLAN.md).
+### Proven subfamilies from source theorems
 
-### Proven subfamilies from the source
+[CRIM4_PROVED_SUBFAMILIES.md](research/CRIM4_PROVED_SUBFAMILIES.md) preserves direct infinite deductions from the original paper's OAE, EAO even-rank, and balanced-rectair meld results:
+1. `G(T(a,b))=0` for odd `a+b`;
+2. `G(Z_R(u,v,w))=0` for arbitrary `v` when both outer lengths are even;
+3. `G(Z_R(u,0,w))=0` when both outer lengths are odd;
+4. `G(D(0,b,0))=0` for odd `b`.
 
-A direct source-theorem proof note, [CRIM4_PROVED_SUBFAMILIES.md](https://github.com/hang4309/open-math-research/blob/main/research/CRIM4_PROVED_SUBFAMILIES.md), records four infinite subfamily derivations from the source paper's OAE, EAO even-rank, and balanced-rectair meld results:
+These are useful independent cross-checks, but the public automaton gives the stronger complete P/N classification above.
 
-1. **Odd-total T family:** (G(T(a,b))=0) for every odd (a+b). If (a) is even, the represented partition is OAE and the OAE theorem applies. If (a) is odd, it is EAO of rank 2 and the EAO even-rank corollary applies.
-2. **Even-outer Z_R family:** (G(Z_R(u,v,w))=0) for every (v\ge0) when (u,w) are even. The exact meld is (S_u\diamond R^v_{v+2,v+2}\diamond S_w); all three factors are balanced rectairs for every (v).
-3. **Odd-outer, zero-gap Z_R family:** (G(Z_R(u,0,w))=0) when (u,w) are odd, by the EAO even-rank corollary. Together, the two Z_R results prove the full (v=0) slice whenever (u,w) have the same parity.
-4. **Two-domino endpoint:** (G(D(0,b,0))=0) for every odd (b), by the EAO even-rank corollary; the represented partition has rank 2.
+### T-family attack: exact option taxonomy
 
-A stronger follow-up, [CRIM4_AUTOMATON_FAMILY_REDUCTION.md](https://github.com/hang4309/open-math-research/blob/main/research/CRIM4_AUTOMATON_FAMILY_REDUCTION.md), applies Raghav's public 17-state P/N automaton to all four child families. It proves the complete SG-zero branches: Z_L iff its middle gap is odd (even total), Z_R iff its middle gap is even (even total), D iff its middle gap is odd (odd total), and T iff its total is odd. It also proves P(a,b) is never SG zero. This is an application of prior public work, not a new automaton or priority claim.
+Target: prove `G(T(a,b))=2` for even `a+b>=6`.
 
-The remaining work is no longer P/N classification. It is positive-nimber control: prove SG=2 on the complementary nonzero branches of Z_L, Z_R, D, and T, and prove the exact SG 1/3/4/5 values for even-sum P(a,b).
+Dedicated note: [CRIM4_T_FAMILY_OPTION_AUDIT.md](https://github.com/hang4309/open-math-research/blob/crim4-staircase-sg-20261129/research/CRIM4_T_FAMILY_OPTION_AUDIT.md). It exhaustively classifies every legal move from `T(a,b)` into:
+- end reductions to a P-position;
+- central decrement to `P(a,b)`;
+- zero-gap families `U_L/U_R`;
+- mixed two-domino/three families `V_L/V_R`;
+- single-4 family `Q`.
 
-### Finite verification and exact SHA scope
+For the candidate SG-1 option from `T(a,b)`:
+- if `a>b`, decrement the left 1 adjacent to the 3, giving `U_L(a-1,0,b)`;
+- if `a<=b`, decrement the second 1 to the right of the 3, giving `U_R(a,1,b-2)` (here `b>=3) because `a+b>=6) is even).
 
-Exact middle-gap parity checks passed:
-- C bit-mask DP: [run 46205562280](https://github.com/hang4309/open-math-research/actions/runs/46205562280)
-- Independent Python recursion: [run 46205578532](https://github.com/hang4309/open-math-research/actions/runs/46205578532)
+The candidate child has finite SG 1 and its own local mex mask passed the checked ranges. The parent T positions have finite option SG union `{0,1,3,4,5}`, so the observed mex is 2. **The infinite no-SG-2 proof for every option remains open.**
 
-C tests canonical boundary words through length 30 and all parameter splits fitting its table: Z_L/Z_R and T at even totals 6,8,10,12; D at odd totals 5,7,9,11; even-sum P at totals 6,8,10,12. Python independently checks the smaller range and reports 219 child-family positions.
+Finite audit details from [run 46246815508](https://github.com/hang4309/open-math-research/actions/runs/46246815508), successful:
+| Option family | Instances across 40 parents | Observed SG values |
+|---|---:|---|
+| End reductions | 76 | `{0}` |
+| `P(a,b)` | 40 | `{1,3,4,5}` |
+| `U_L` | 154 | `{1,3}` |
+| `U_R` | 190 | `{1,3}` |
+| `V_L` | 154 | `{1,3}` |
+| `V_R` | 154 | `{1,3,4,5}` |
+| `Q` | 72 | `{3}` |
 
-These two CI runs tested code at SHA 15c62e200527c86a47f99884eedacbed65ab4dd6. Later commits through the inspected branch head were documentation/proof-note updates, not C/Python verifier changes. Re-fetch current branch state before proceeding.
+Total: 840 child instances. The checker verifies that the symbolic option-family list exactly equals literal deletion of each boundary-word letter. It is finite evidence only, not an infinite theorem.
 
-Repository-wide Lean CI [run 46206729336](https://github.com/hang4309/open-math-research/actions/runs/46206729336) passed, but it builds the existing MNS formalization. It is not a Lean proof of CRIM.
+### Finite verification scope
 
-### Next CRIM work
+- All-parity P/N automaton transcription audit: [run 46238697015](https://github.com/hang4309/open-math-research/actions/runs/46238697015), 37,884 tuples through total 40.
+- T-family C mex check: [run 46245096213](https://github.com/hang4309/open-math-research/actions/runs/46245096213), 40 splits at totals 6, 8, 10, 12.
+- Independent Python T-family mex/witness check: [run 46245359361](https://github.com/hang4309/open-math-research/actions/runs/46245359361), same 40 splits and 1,062,270 memoized states.
+- Exact taxonomy vs literal boundary-word deletion and category-wise SG audit: [run 46246815508](https://github.com/hang4309/open-math-research/actions/runs/46246815508), 40 parents / 840 children.
+- Latest branch Lean CI [run 46247012920](https://github.com/hang4309/open-math-research/actions/runs/46247012920) and latest main Lean CI [run 46247202852](https://github.com/hang4309/open-math-research/actions/runs/46247202852) both passed. These build the repository's existing Lean targets; **they do not formalize the CRIM proofs**.
 
-1. Re-fetch current branch, PR, and Actions state.
-2. Prove the four child-family lemmas; do not merely extend finite tables.
-3. Do not spend effort reproving P/N status: the public 17-state automaton now proves the SG-zero branches of all four child families.
-4. Attack the positive Grundy values: establish SG=2 for the complementary nonzero branches of Z_L, Z_R, D, and T; then determine the exact even-sum P(a,b) values. Seek a mex induction, response pairing, or refined meld/Conway-pair invariant.
-5. Check all edge cases against the option taxonomy.
-6. After the combinatorial proof is stable, formalize it in Lean and add a CRIM-specific Lean CI target.
-7. Keep PR #5 Draft until a genuinely useful review-ready result exists. Do not merge without approval.
+### Next CRIM work: exact continuation order
+
+1. Start from [CRIM4_T_FAMILY_OPTION_AUDIT.md](research/CRIM4_T_FAMILY_OPTION_AUDIT.md), not from old chat summaries.
+2. Prove the `Q) family (single increment 4) first; finite data show SG 3 in all 72 T-child instances.
+3. Prove `U_L/U_R` families next; finite data show values in `{1,3}` on the T-child ranges.
+4. Prove `V_L` then `V_R`; finite data show `V_L` in `{1,3}`, `V_R` in `{1,3,4,5}`.
+5. Prove the required positive Grundy values of `P(a,b)` independently; the P/N automaton only says these positions are non-P.
+6. Use those family lemmas to prove that no legal option of `T(a,b)` has SG 2, then establish the mex 2 result. Do not promote T to a theorem before this is complete.
+7. Only after T, attack `Z_L/Z_R`, then `D`, then close the one-domino/staircase induction.
+8. Formalize the stable combinatorial lemmas in Lean; do not mistake the existing repository-wide Lean CI for a CRIM formalization.
+9. Keep PR #5 Draft. Do not merge without user approval.
 
 ## Other research lines
 
@@ -152,9 +182,18 @@ The latest Gmail search surfaced a cluster of old CRIM failure notifications for
 
 ## GitHub state at handoff preparation
 
-- Main SHA before this handoff file: 0c58068560a1d2454a35ebb047c83e6856448ff2.
-- CRIM branch: crim4-staircase-sg-20261129; inspected SHA 09f28e1e2ae5678911dce1968e98e92800bc18f3, followed by proof-plan documentation commit f2ba812832eea82bc71a9df10404992cb856b7b1. Fetch latest head again.
-- PR #5 is open and Draft, reported mergeable, with no review comments at last check. Its base SHA was older than main; compare/rebase before considering merge.
-- Root STATUS.md is the short index. This file is the detailed restart note.
+- `main` head: `dbb0d14673bd393c8aa12437be9ea0fbb5078683` before this HANDOFF refresh.
+- CRIM branch `crim4-staircase-sg-20261129` head: `26ef3894c966ea67acc7e93df6261e2b315ab1c0`.
+- PR #5: open, Draft, unmerged; head equals the CRIM branch; GitHub reported mergeable / clean at the last fetch.
+- No new GitHub/CRIM email notifications were returned by the latest Gmail search.
+- Main Lean CI [run 46247202852](https://github.com/hang4309/open-math-research/actions/runs/46247202852) and branch Lean CI [run 46247012920](https://github.com/hang4309/open-math-research/actions/runs/46247012920) both passed. T-family finite taxonomy CI [run 46246815508](https://github.com/hang4309/open-math-research/actions/runs/46246815508) passed.
+- Re-fetch all refs, PR, Actions and relevant Gmail notices when starting the next window; these identifiers are a snapshot, not permanent truth.
 
-Fresh-chat startup: read this file, fetch latest GitHub refs and Actions, check Gmail, then resume the CRIM four-family proof obligations. Do not repeat the prior-art work already recorded here.
+## Fresh-window startup
+
+Read this file first, then fetch current `main`, branch `crim4-staircase-sg-20261129`, PR #5, and the latest Actions runs. Do not repeat the prior-art search or the P/N automaton derivation unless new evidence requires it.
+
+**Paste this exact instruction in the next window:**
+
+`Read HANDOFF.md, verify the latest GitHub branch/PR/CI state, then continue CRIM T-family positive-Grundy proofs from CRIM4_T_FAMILY_OPTION_AUDIT.md. Start with the Q family; prove it symbolically, not by extending finite tables. Keep PR #5 Draft.`
+
