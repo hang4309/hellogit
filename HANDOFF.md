@@ -99,7 +99,9 @@ A new branch proof note, [CRIM4_PROVED_SUBFAMILIES.md](https://github.com/hang43
 3. **Odd-outer, zero-gap Z_R family:** (G(Z_R(u,0,w))=0) when (u,w) are odd, by the EAO even-rank corollary. Together, the two Z_R results prove the full (v=0) slice whenever (u,w) have the same parity.
 4. **Two-domino endpoint:** (G(D(0,b,0))=0) for every odd (b), by the EAO even-rank corollary; the represented partition has rank 2.
 
-These results do not prove the remaining Z_R case with odd outer lengths and positive even (v), the general Z_L and non-endpoint D lemmas, the even-total T rule, or the even-sum P classification.
+A stronger follow-up, [CRIM4_AUTOMATON_FAMILY_REDUCTION.md](https://github.com/hang4309/open-math-research/blob/main/research/CRIM4_AUTOMATON_FAMILY_REDUCTION.md), applies Raghav's public 17-state P/N automaton to all four child families. It proves the complete SG-zero branches: Z_L iff its middle gap is odd (even total), Z_R iff its middle gap is even (even total), D iff its middle gap is odd (odd total), and T iff its total is odd. It also proves P(a,b) is never SG zero. This is an application of prior public work, not a new automaton or priority claim.
+
+The remaining work is no longer P/N classification. It is positive-nimber control: prove SG=2 on the complementary nonzero branches of Z_L, Z_R, D, and T, and prove the exact SG 1/3/4/5 values for even-sum P(a,b).
 
 ### Finite verification and exact SHA scope
 
@@ -117,8 +119,8 @@ Repository-wide Lean CI [run 46206729336](https://github.com/hang4309/open-math-
 
 1. Re-fetch current branch, PR, and Actions state.
 2. Prove the four child-family lemmas; do not merely extend finite tables.
-3. The Z_R slice v=0 with u,w of the same parity is now proved. First attack the remaining Z_R case with positive even v and odd u,w, plus the general Z_L parity rule, using exact parallel/perpendicular response strategies.
-4. Find a response pairing or refined meld/Conway-pair invariant for D and T.
+3. Do not spend effort reproving P/N status: the public 17-state automaton now proves the SG-zero branches of all four child families.
+4. Attack the positive Grundy values: establish SG=2 for the complementary nonzero branches of Z_L, Z_R, D, and T; then determine the exact even-sum P(a,b) values. Seek a mex induction, response pairing, or refined meld/Conway-pair invariant.
 5. Check all edge cases against the option taxonomy.
 6. After the combinatorial proof is stable, formalize it in Lean and add a CRIM-specific Lean CI target.
 7. Keep PR #5 Draft until a genuinely useful review-ready result exists. Do not merge without approval.
