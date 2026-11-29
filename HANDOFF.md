@@ -1,0 +1,145 @@
+# Research handoff — 2026-11-29
+
+Canonical public repository: https://github.com/hang4309/open-math-research
+
+This file is the restart point for a fresh ChatGPT conversation. Fetch current GitHub state before acting; SHAs and Actions statuses can change.
+
+## Operating rule: prior-art gate
+
+The user requires this order for every candidate:
+1. Read the exact latest primary statement and version history.
+2. Search GitHub first: repositories, code, issues, PRs, commits, releases, and equivalent formulations.
+3. Search papers and cited-paper chains: arXiv, Crossref, Google Scholar/OpenAlex/Semantic Scholar where accessible, plus conventional literature.
+4. Inspect apparent solutions rather than trusting titles or README claims.
+5. Check connected Gmail for correspondence and GitHub notices.
+6. Record search scope and positive prior art in a durable audit.
+7. If the same result already has a public proof, kill the candidate. Do not duplicate it.
+8. Only admitted candidates proceed to proof, exact computation, Lean formalization where appropriate, and public GitHub publication.
+
+Keep these categories separate: infinite theorem, fixed-parameter certificate, finite computation, conjectural pattern, and application of an existing theorem. Finite checks are never an infinite proof. Do not merge a draft PR without user approval.
+
+## Active target: CRIM staircase Grundy conjecture
+
+Source: Bašić, Gottlieb, Krnc, *CRIM: A Natural Game on Integer Partitions*, [arXiv:2606.16828v1](https://arxiv.org/abs/2606.16828v1), Section 5.
+
+For the staircase partition S_n=[n,n-1,...,1], the conjecture is:
+- G(S_n)=0 for even n;
+- G(S_n)=1 for n=1,3,5;
+- G(S_n)=2 for odd n>=7.
+
+The paper already proves the P/N status of staircases. The even case is known; the target is the exact positive Grundy values for odd staircases.
+
+### Prior art
+
+The staircase formula is the k=r-1 slice of the paper's square-rectair conjecture because R^(r-1)_(r,r)=S_r.
+
+The bounded GitHub-first search found:
+- a Lean refutation of the broader square-rectair formula only at the unrelated boundary r=1,k=0; this does not refute the staircase slice r>=2;
+- Raghav's public finite boundary-word computation, confirming staircases through n=15, but not an infinite proof;
+- no public infinite proof or Lean theorem of the exact staircase formula in the bounded search;
+- Omega Institute issue #34411 is about padded staircases, not this ordinary staircase target;
+- near-square rectair counterexamples concern a different family.
+
+Full record: [CRIM4_STAIRCASE_SG_PRIOR_ART.md](audit/priority/CRIM4_STAIRCASE_SG_PRIOR_ART.md).
+
+### Structural reduction
+
+Encode a partition by bottom-to-top row-length increments c_1=s_1 and c_i=s_i-s_(i-1). The legal CRIM moves become:
+1. decrement a positive increment by one (trim leading zero increments if the first becomes zero);
+2. merge adjacent increments by replacing them with their sum;
+3. delete the last increment.
+
+This is a merge-and-decrement composition game, not a disjunctive sum.
+
+The staircase is the all-ones sequence. Deleting a row gives S_(n-1) for the top row, and otherwise gives
+P(a,b)=(1^a,2,1^b)=S_a ⋄ [2] ⋄ S_b,
+where a=n-i, b=i-2 and a+b=n-2.
+
+It is sufficient to prove the odd-sum formula:
+- G(P(a,b))=3 when a+b=1 or 3;
+- for odd a+b>=5, G(P(a,b))=3 if a>b and G(P(a,b))=1 if a<b.
+
+Then the staircase follower set is {0,3} for n=3,5 (mex 1), and {0,1,3} for odd n>=7 (mex 2). The central decrement 2->1 gives an even staircase, hence SG 0.
+
+### Four child-family conjectures
+
+The options of P(a,b) split into:
+- Z_L(u,v,w)=(1^u,0,1^v,2,1^w), u>=1;
+- Z_R(u,v,w)=(1^u,2,1^v,0,1^w), u>=0;
+- D(a,b,c)=(1^a,2,1^b,2,1^c);
+- T(a,b)=(1^a,3,1^b);
+- even-sum P children.
+
+Finite exact data suggest:
+- for even u+v+w>=6, Z_L has SG 2 iff middle gap v is even; Z_R has the reverse parity;
+- T has SG 2 for even a+b>=6;
+- for odd a+b+c>=5, D has SG 2 iff middle gap b is even;
+- for even-sum P of total m>=6, SG is 1 if a>b, 3 if a<b, and diagonal value 5 at m=6 / 4 for even m>=8.
+
+These are conjectural formulas, not theorems.
+
+If all four family statements are proved, the mex argument gives the odd-sum P formula. For a>b and b=0, use P(a-1,0) to supply SG 1; for b>=1 use P(a,b-1). For a<b, even-sum P children avoid SG 1. Z and D children avoid SG 1 and 3; T supplies SG 2.
+
+Full option taxonomy: [CRIM4_ONE_DOMINO_OPTIONS.md](research/CRIM4_ONE_DOMINO_OPTIONS.md). Composition encoding: [CRIM4_COMPOSITION_GAME.md](research/CRIM4_COMPOSITION_GAME.md). Proof plan: [CRIM4_STAIRCASE_SG_PROOF_PLAN.md](research/CRIM4_STAIRCASE_SG_PROOF_PLAN.md).
+
+### Proven subcase from the source
+
+The source's theorem that the meld of balanced rectairs is losing proves the Z_R SG-0 subcase when u,v,w are all even:
+Z_R(u,v,w)=S_u ⋄ R^v_(v+2,v+2) ⋄ S_w.
+The nonempty factors are balanced rectairs. This does not prove the u,w both-odd case or the other family lemmas. Do not overstate this application.
+
+The source's move definitions and balanced-rectair theorem were inspected in this public source mirror:
+https://github.com/AlexenderSokolov/cross-theory-formal-database/blob/3b9207c03d9dc146f393f68bcb683bbc4583979a/editable-corpus/sources/202968/source0.tex
+
+### Finite verification and exact SHA scope
+
+Exact middle-gap parity checks passed:
+- C bit-mask DP: [run 46205562280](https://github.com/hang4309/open-math-research/actions/runs/46205562280)
+- Independent Python recursion: [run 46205578532](https://github.com/hang4309/open-math-research/actions/runs/46205578532)
+
+C tests canonical boundary words through length 30 and all parameter splits fitting its table: Z_L/Z_R and T at even totals 6,8,10,12; D at odd totals 5,7,9,11; even-sum P at totals 6,8,10,12. Python independently checks the smaller range and reports 219 child-family positions.
+
+These two CI runs tested code at SHA 15c62e200527c86a47f99884eedacbed65ab4dd6. Later commits through the inspected branch head were documentation/proof-note updates, not C/Python verifier changes. Re-fetch current branch state before proceeding.
+
+Repository-wide Lean CI [run 46206729336](https://github.com/hang4309/open-math-research/actions/runs/46206729336) passed, but it builds the existing MNS formalization. It is not a Lean proof of CRIM.
+
+### Next CRIM work
+
+1. Re-fetch current branch, PR, and Actions state.
+2. Prove the four child-family lemmas; do not merely extend finite tables.
+3. First attack Z_R with u,w both odd, and the general Z_L parity rule, using exact parallel/perpendicular response strategies.
+4. Find a response pairing or refined meld/Conway-pair invariant for D and T.
+5. Check all edge cases against the option taxonomy.
+6. After the combinatorial proof is stable, formalize it in Lean and add a CRIM-specific Lean CI target.
+7. Keep PR #5 Draft until a genuinely useful review-ready result exists. Do not merge without approval.
+
+## Other research lines
+
+### MNS Conjecture 4.2
+Source: [arXiv:2605.19083v2](https://arxiv.org/abs/2605.19083v2). The elementary proof and Lean formalization are in Main.lean. Latest repository-wide Lean CI run 46206729336 passed; theorem axiom closures contain only propext, Classical.choice, and Quot.sound. This is a formal proof candidate, not a global priority or peer-review claim.
+
+### Gupta Conjecture 5.18
+Source: [arXiv:2606.22614v3](https://arxiv.org/pdf/2606.22614v3). The exact fixed case (d,s)=(10,5) certificate was merged in [PR #4](https://github.com/hang4309/open-math-research/pull/4). Three transfer engines agreed; beta_4=2896 and beta_5=beta_6=beta_7=0, with hold-outs. Strict CI: [run 46197059543](https://github.com/hang4309/open-math-research/actions/runs/46197059543). This is one fixed-case computational certificate, not a proof of the uniform conjecture. A printed Appendix-B p_10 coefficient / interpolation-code affine discrepancy is disclosed in the result note and still merits author clarification.
+
+### Killed duplicates
+- OEIS A343368 Conjecture 1: already disproved in public Python/C and Lean repositories: [disproof](https://github.com/guirguispierre/oeis-a343368-disproof), [Lean proof](https://github.com/guirguispierre/oeis-a343368-lean). Draft PR #3 was closed. Do not duplicate.
+- OEIS A397434: complete paper proof and multiple public Lean proofs found in [HorneSci/oeis-proofs](https://github.com/HorneSci/oeis-proofs), [lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents), and [trureturing](https://github.com/the-omega-institute/trureturing). See [audit](audit/priority/OEIS_A397434_PRIOR_ART.md). Do not duplicate.
+
+## GitHub mail monitoring
+
+Hourly automation **Math GitHub Watch** is enabled:
+- ID: Automation_5d8191847f2081919122cff2b215157f
+- Timezone: Asia/Shanghai
+- It checks Gmail for GitHub Actions, CI annotations, PR reviews/comments, merge conflicts, security notices, issues/releases, and cross-checks live GitHub status/commit SHA.
+- Reuse it; do not create a duplicate.
+
+The latest Gmail search surfaced a cluster of old CRIM failure notifications for earlier commits through fb3cb23. The exact parity C/Python runs above succeeded. Treat those emails as historical unless a live run at the current SHA is failing. No PR #5 review comments were present at the last check.
+
+## GitHub state at handoff preparation
+
+- Main SHA before this handoff file: 0c58068560a1d2454a35ebb047c83e6856448ff2.
+- CRIM branch: crim4-staircase-sg-20261129; inspected SHA 09f28e1e2ae5678911dce1968e98e92800bc18f3, followed by proof-plan documentation commit f2ba812832eea82bc71a9df10404992cb856b7b1. Fetch latest head again.
+- PR #5 is open and Draft, reported mergeable, with no review comments at last check. Its base SHA was older than main; compare/rebase before considering merge.
+- Root STATUS.md is the short index. This file is the detailed restart note.
+
+Fresh-chat startup: read this file, fetch latest GitHub refs and Actions, check Gmail, then resume the CRIM four-family proof obligations. Do not repeat the prior-art work already recorded here.
