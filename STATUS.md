@@ -1,4 +1,4 @@
-# Research status checkpoint — 29 November 2026 (UTC+8)
+# Research status checkpoint — 30 November 2026 (UTC+8)
 
 Fresh-chat restart notes: [HANDOFF.md](HANDOFF.md).
 
@@ -31,7 +31,7 @@ Source: Chakshu Gupta, [arXiv:2606.22614v3](https://arxiv.org/pdf/2606.22614v3),
 - Branch: `gupta-d10-s5-20261129`. Three exact transfer engines from the author's public code, pinned at `064e1a5551c1616ca7623a06f8989e742b2b31ee`, agree for `E_10(5,n)`, `n=9,...,18`.
 - Newton coefficients: `beta_0=275236874/5`, `beta_1=138879627/35`, `beta_2=-55332`, `beta_3=-14372`, `beta_4=2896`, `beta_5=beta_6=beta_7=0`.
 - Hold-outs `n=17,18` match exactly. Since `beta_4 != 0`, this fixed correction has degree exactly four, matching the cap.
-- The printed Appendix-B `p_10) formula and the author's interpolation code differ by `137300147/35*(m+n)`; this exact affine discrepancy does not affect Newton coefficients `beta_l` for `l>=2` and is explicitly checked.
+- The printed Appendix-B `p_10` formula and the author's interpolation code differ by `137300147/35*(m+n)`; this exact affine discrepancy does not affect Newton coefficients `beta_l` for `l>=2` and is explicitly checked.
 - A strict CI gate now makes failure of the sharp target fatal. It passed in [run 46197059543](https://github.com/hang4309/open-math-research/actions/runs/46197059543) at proof-code commit `b64a0007869b2f3233b38b503e24c9d433d4bc77`. The run verified all three transfer engines, the zero high Newton coefficients, both hold-outs, the 25-node interpolation identity and the affine p10 discrepancy. A workflow path-filter cleanup is being checked separately.
 
 **Status:** the fixed-case computational certificate was published to `main` in [PR #4](https://github.com/hang4309/open-math-research/pull/4), merge commit `a5c09cbcb26b53b1ca65fd27c7058dd11a024e9e`. Strict CI passed in [run 46197059543](https://github.com/hang4309/open-math-research/actions/runs/46197059543). This is one fixed subcase, not a proof of uniform Conjecture 5.18.
