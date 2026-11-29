@@ -1,15 +1,17 @@
-## Current live state — 29 November 2026
+## Current live state — 30 November 2026 (UTC+8)
 
 - Canonical repository: https://github.com/hang4309/open-math-research
-- Current `main` head before this handoff refresh: `dbb0d14673bd393c8aa12437be9ea0fbb5078683`.
-- Active research branch `crim4-staircase-sg-20261129` head: `26ef3894c966ea67acc7e93df6261e2b315ab1c0`.
-- Draft PR #5: open, Draft, unmerged; head matches the research branch. The latest PR API read returned `mergeable_state=unknown` (mergeability recalculation); keep it Draft and do not merge without explicit user approval.
-- Latest branch Lean CI: [run 46247012920](https://github.com/hang4309/open-math-research/actions/runs/46247012920), successful. Latest completed main Lean CI before this handoff refresh: [run 46247202852](https://github.com/hang4309/open-math-research/actions/runs/46247202852), successful. The handoff commit starts a fresh main CI; re-fetch its status in the next window. These are repository Lean builds, not a CRIM formal proof.
-- Latest T-family option-taxonomy finite audit: [run 46246815508](https://github.com/hang4309/open-math-research/actions/runs/46246815508), successful. It checked 40 even-total parent splits (totals 6, 8, 10, 12), 840 categorized children, and equality between the symbolic move-family list and literal boundary-word deletion.
-- Independent T-family finite mex check: [run 46245359361](https://github.com/hang4309/open-math-research/actions/runs/46245359361), successful; 40 splits, candidate SG-1 witnesses, 1,062,270 memoized states. C cross-check: [run 46245096213](https://github.com/hang4309/open-math-research/actions/runs/46245096213), successful.
-- Unrestricted P/N classification is proved by applying Raghav's public 17-state CRIM automaton; the derivation is in [CRIM4_AUTOMATON_FAMILY_REDUCTION.md](research/CRIM4_AUTOMATON_FAMILY_REDUCTION.md). It gives P iff: `Z_L(u,v,w)`, outer lengths `u,w` have opposite parity; `Z_R(u,v,w)`, outer lengths `u,w` have the same parity; `D(a,b,c)`, outer lengths `a,c` have the same parity; `T(a,b)`, outer lengths `a,b` have opposite parity. The one-domino `P(a,b)` family is never a P-position.
-- These are P/N statements only. No infinite proof of the positive Grundy formulas or the staircase conjecture has been obtained.
-- Gmail search for new GitHub/CRIM notices after 29 November returned no new messages. Existing hourly automation **Math GitHub Watch** remains enabled; reuse it rather than creating another.
+- Current `main` head: `a2dce2b2bdfb4423e6c8620d783fdae8809ed51c` (STATUS notation/date cleanup; latest main Lean CI run 46285722698 was still in progress at last fetch).
+- Active research branch `crim4-staircase-sg-20261129` head: `a4428723e17134011546fd58f3375f4a2914e386`.
+- Draft PR #5: open, Draft, unmerged. The latest PR API read reported `mergeable=false`; do not merge. Recheck base/head and mergeability before any future update; user approval is required for merging.
+- Latest completed branch Lean CI before the most recent STATUS-only commit: [run 46285551236](https://github.com/hang4309/open-math-research/actions/runs/46285551236), successful at `bedf72bc8128bc2cce6d07d621f6fb3a56e7a480`. A later branch run [46285598985](https://github.com/hang4309/open-math-research/actions/runs/46285598985) for Q-note commit `af0fa89795d2c1159790a8182a9a7d6b18840ff5` was still in progress at last fetch. The latest branch head may trigger another run.
+- Latest main Lean CI [run 46285722698](https://github.com/hang4309/open-math-research/actions/runs/46285722698) was still in progress at last fetch.
+- These Lean workflows build the repository's existing Lean targets. They do **not** formalize the CRIM positive-Grundy proofs or execute the new Python base-case scripts.
+- Claude Code audit issues [#6](https://github.com/hang4309/open-math-research/issues/6) and [#7](https://github.com/hang4309/open-math-research/issues/7) were inspected. Issue #7's finite checks are useful independent consistency evidence, not infinite proofs. The Q note now corrects the central-row merge description and cites the exact source hypotheses: Theorem 1 (OAE) and Theorem 2 (EAO, with `lambda_1>1`, `r>1`, and even Dyson rank).
+- The one-domino note now has exact fixed-base masks and witnesses for odd totals 1, 3, and 5, with checker [crim4_one_domino_odd_base_check.py](research/crim4_one_domino_odd_base_check.py). The stable family argument is restricted to odd totals at least 7.
+- The Q-family note includes the exact total-5 Q base case and corrected mex logic. A response to SG 1 only excludes SG 1; it does not exclude SG 3. Q remains unproved.
+- Existing hourly automation **Math GitHub Watch** remains enabled; reuse it rather than creating another.
+
 
 # Research handoff — 2026-11-29
 
@@ -182,12 +184,13 @@ An earlier Gmail search surfaced a cluster of old CRIM failure notifications for
 
 ## GitHub state at handoff preparation
 
-- `main` head: `dbb0d14673bd393c8aa12437be9ea0fbb5078683` before this HANDOFF refresh.
-- CRIM branch `crim4-staircase-sg-20261129` head: `26ef3894c966ea67acc7e93df6261e2b315ab1c0`.
-- PR #5: open, Draft, unmerged; head equals the CRIM branch; latest API read returned mergeability unknown while GitHub recalculates.
-- No new GitHub/CRIM email notifications were returned by the latest Gmail search.
-- Main Lean CI [run 46247202852](https://github.com/hang4309/open-math-research/actions/runs/46247202852) and branch Lean CI [run 46247012920](https://github.com/hang4309/open-math-research/actions/runs/46247012920) both passed. T-family finite taxonomy CI [run 46246815508](https://github.com/hang4309/open-math-research/actions/runs/46246815508) passed.
-- Re-fetch all refs, PR, Actions and relevant Gmail notices when starting the next window; these identifiers are a snapshot, not permanent truth.
+- `main` head: `a2dce2b2bdfb4423e6c8620d783fdae8809ed51c`.
+- CRIM branch `crim4-staircase-sg-20261129` head: `a4428723e17134011546fd58f3375f4a2914e386`.
+- PR #5: open, Draft, unmerged; the latest API read reported `mergeable=false`. Keep it Draft and do not merge without explicit user approval.
+- Issue #6 identified false total-4 stable-range assertions and a Q total-5 base-case gap; both are now explicitly recorded and the total-5 Q finite base case is in the Q note.
+- Issue #7 verified multiple finite tables through small ranges and identified documentation gaps. The branch now has a CRIM section in `STATUS.md`; the one-domino odd-total base cases are recorded with complete option masks and explicit witnesses; Q's OAE/EAO theorem references and hypotheses are explicit; the Q central-row merge typo and STATUS notation typos are corrected.
+- The fixed-base scripts are finite certificates only. They do not establish the unbounded positive-Grundy family formulas.
+- Re-fetch refs, PR, Actions, and issue comments when starting the next window; these identifiers are a snapshot, not permanent truth.
 
 ## Fresh-window startup
 
