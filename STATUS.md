@@ -1,5 +1,7 @@
 # Research status checkpoint — 29 November 2026 (UTC+8)
 
+Fresh-chat restart notes: [HANDOFF.md](HANDOFF.md).
+
 Repository: [hang4309/open-math-research](https://github.com/hang4309/open-math-research)
 
 **Admission rule:** no substantive proof attempt starts until the exact claim has passed the paper and GitHub prior-art gate. If the same result already has a public proof, kill the candidate.
