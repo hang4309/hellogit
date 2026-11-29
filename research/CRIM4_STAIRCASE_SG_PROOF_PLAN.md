@@ -4,6 +4,8 @@
 **Status:** admitted target; no proof yet.  
 **Source:** Bašić–Gottlieb–Krnc, arXiv:2606.16828v1, Conjecture 4.
 
+The unrestricted P/N reduction is now complete. The next positive-nimber mex obligations are tracked separately in [CRIM4_POSITIVE_NIMBER_PROOF_PLAN.md](CRIM4_POSITIVE_NIMBER_PROOF_PLAN.md).
+
 ## 1. Exact statement
 
 Let `S_n=[n,n-1,...,1]`. In normal-play CRIM, a move removes one row or one column of the Young diagram and compresses the remainder. The target is:
