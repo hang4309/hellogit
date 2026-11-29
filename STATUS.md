@@ -1,4 +1,4 @@
-# Research status checkpoint — 29 November 2026 (UTC+8)
+# Research status checkpoint — 30 November 2026 (UTC+8)
 
 Repository: [hang4309/open-math-research](https://github.com/hang4309/open-math-research)
 
@@ -29,7 +29,7 @@ Source: Chakshu Gupta, [arXiv:2606.22614v3](https://arxiv.org/pdf/2606.22614v3),
 - Branch: `gupta-d10-s5-20261129`. Three exact transfer engines from the author's public code, pinned at `064e1a5551c1616ca7623a06f8989e742b2b31ee`, agree for `E_10(5,n)`, `n=9,...,18`.
 - Newton coefficients: `beta_0=275236874/5`, `beta_1=138879627/35`, `beta_2=-55332`, `beta_3=-14372`, `beta_4=2896`, `beta_5=beta_6=beta_7=0`.
 - Hold-outs `n=17,18` match exactly. Since `beta_4 != 0`, this fixed correction has degree exactly four, matching the cap.
-- The printed Appendix-B `p_10) formula and the author's interpolation code differ by `137300147/35*(m+n)`; this exact affine discrepancy does not affect Newton coefficients `beta_l` for `l>=2` and is explicitly checked.
+- The printed Appendix-B `p_10` formula and the author's interpolation code differ by `137300147/35*(m+n)`; this exact affine discrepancy does not affect Newton coefficients `beta_l` for `l>=2` and is explicitly checked.
 - A strict CI gate now makes failure of the sharp target fatal. It passed in [run 46197059543](https://github.com/hang4309/open-math-research/actions/runs/46197059543) at proof-code commit `b64a0007869b2f3233b38b503e24c9d433d4bc77`. The run verified all three transfer engines, the zero high Newton coefficients, both hold-outs, the 25-node interpolation identity and the affine p10 discrepancy. A workflow path-filter cleanup is being checked separately.
 
 **Status:** the fixed-case computational certificate was published to `main` in [PR #4](https://github.com/hang4309/open-math-research/pull/4), merge commit `a5c09cbcb26b53b1ca65fd27c7058dd11a024e9e`. Strict CI passed in [run 46197059543](https://github.com/hang4309/open-math-research/actions/runs/46197059543). This is one fixed subcase, not a proof of uniform Conjecture 5.18.
@@ -60,3 +60,18 @@ Our independent `n=101,108` reproduction remains on branch `oeis-a343368-c1-2026
 7. If the exact result is already publicly proved, kill it. If only a weaker or adjacent result exists, state the remaining gap before admission.
 
 Search-negative evidence is not proof of worldwide novelty. Public results are prioritized; traditional literature is checked before admission. Only admitted candidates proceed to proof, exact verification, formalization where appropriate, and public GitHub release.
+
+## 5. CRIM Conjecture 4 — ordinary staircase Grundy values
+
+Source: Bašić–Gottlieb–Krnc, [arXiv:2606.16828v1](https://arxiv.org/abs/2606.16828v1), Conjecture 4.
+
+- Target: `G(S_n)=0` for even n; `G(S_n)=1` for n in `{1,3,5}`; `G(S_n)=2` for odd n>=7.
+- The exact increment encoding is in [CRIM4_COMPOSITION_GAME.md](research/CRIM4_COMPOSITION_GAME.md). The game is decrement / adjacent merge / delete-last on finite increment sequences; it is not a disjunctive sum.
+- The unrestricted P/N classifications of `Z_L`, `Z_R`, `D`, `T`, and `P` are applications of Raghav's public 17-state CRIM automaton, not claimed as new positive-Grundy results.
+- The exact one-domino move taxonomy is in [CRIM4_ONE_DOMINO_OPTIONS.md](research/CRIM4_ONE_DOMINO_OPTIONS.md). The stable odd-total proof route for `P(a,b)` uses the four child families for odd totals at least 7. The previously missing total-5 base case is now listed separately with complete option-SG masks and explicit witnesses; exact fixed-base checker: [crim4_one_domino_odd_base_check.py](research/crim4_one_domino_odd_base_check.py).
+- The T-family exact move taxonomy and finite mex audit are in [CRIM4_T_FAMILY_OPTION_AUDIT.md](research/CRIM4_T_FAMILY_OPTION_AUDIT.md). The infinite no-SG-2 response map remains open.
+- The Q-family symbolic response reduction is in [CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md](research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md). It records the odd-spike P lemma by applying source Theorem 1 (OAE) and Theorem 2 (EAO with even Dyson rank, more than one row and column), and the exact cross-axis response index map. Q itself is not proved: a reply to SG 1 only excludes SG 1, not SG 3.
+- Claude Code's independent audit issues [#6](https://github.com/hang4309/open-math-research/issues/6) and [#7](https://github.com/hang4309/open-math-research/issues/7) were inspected. Issue #7's finite checks confirm many small-range formula tables but do not prove them for unbounded parameters. Its documentation findings are being corrected; all finite checks remain labelled as finite evidence.
+- Research branch: [crim4-staircase-sg-20261129](https://github.com/hang4309/open-math-research/tree/crim4-staircase-sg-20261129). Draft [PR #5](https://github.com/hang4309/open-math-research/pull/5) remains open, Draft, and unmerged.
+
+**Status:** active proof attempt; no infinite positive-Grundy proof of Q, T, the one-domino family, or the staircase conjecture is claimed.
