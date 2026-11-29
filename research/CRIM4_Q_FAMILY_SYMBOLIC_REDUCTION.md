@@ -102,12 +102,12 @@ Take `N=a+b` odd, `N>=5`, and `Q(a,b)=X_4(a,b)`.
 The SG-zero option is proved: decrement a central column to obtain `X_3(a,b)`, which is P by Section 4.
 
 For the remaining mex requirements, the natural candidate families are:
-- even-total `X_4(u,v)), empirically SG 1 once `u+v>=6`;
-- even-total `X_5(u,v)), empirically SG 2 once `u+v>=6`.
+- even-total `X_4(u,v)`, empirically SG 1 once `u+v>=6`;
+- even-total `X_5(u,v)`, empirically SG 2 once `u+v>=6`.
 
 The threshold matters. At total 4 there are exceptions: the `X_4` values by left parameter `u=0,...,4` are `1,1,1,2,2`; the `X_5` values are `2,2,4,1,1`. In particular, the split `X_5(2,2)` is SG 4, not SG 2. The boundary candidate moves therefore do not give a uniform witness for every total-5 Q split; the exceptional total-5 cases need their own exact option witnesses.
 
-**Critical correction to the previous draft.** The perpendicular-response lemma says that a non-central child `Y` has a reply to an even-total `X_4) position. If that target is SG 1, this proves only
+**Critical correction to the previous draft.** The perpendicular-response lemma says that a non-central child `Y` has a reply to an even-total `X_4` position. If that target is SG 1, this proves only
 ```
 G(Y) != 1.
 ```
