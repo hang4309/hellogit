@@ -212,6 +212,37 @@ static int check_child_families(void) {
                 ok = 0;
             }
 
+            /* Candidate SG-1 option for T(a,b), checked on every tested split:
+             * if a>b, decrement the left 1 adjacent to 3;
+             * otherwise decrement the second 1 to the right of 3.
+             */
+            int witness[32];
+            int witness_count = 0;
+            if (a > b) {
+                for (int i = 0; i < a - 1; ++i) witness[witness_count++] = 1;
+                witness[witness_count++] = 0;
+                witness[witness_count++] = 3;
+                for (int i = 0; i < b; ++i) witness[witness_count++] = 1;
+            } else {
+                for (int i = 0; i < a; ++i) witness[witness_count++] = 1;
+                witness[witness_count++] = 3;
+                witness[witness_count++] = 1;
+                witness[witness_count++] = 0;
+                for (int i = 0; i < b - 2; ++i) witness[witness_count++] = 1;
+            }
+            const int witness_g = composition_value(witness, witness_count);
+            int witness_len = 0;
+            const uint64_t witness_word =
+                composition_word(witness, witness_count, &witness_len);
+            const uint32_t witness_options =
+                follower_values(witness_word, witness_len);
+            if (witness_g != 1 || !has(witness_options, 0) ||
+                has(witness_options, 1)) {
+                printf("FAIL T SG-1 witness (%d,%d): G=%d options=%u\\n",
+                       a, b, witness_g, witness_options);
+                ok = 0;
+            }
+
             int len = 0;
             const uint64_t pword = one_domino_word(a, b, &len);
             const int pg = value_of(pword, len);
