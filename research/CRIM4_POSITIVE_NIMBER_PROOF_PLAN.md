@@ -87,15 +87,17 @@ A new symbolic note is now on this branch: [CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md
 
 It defines the single-spike family (X_d(a,b)=(1^a,d,1^b)), writes its partition explicitly, and proves a perpendicular-response lemma: every non-central move from (X_d(a,b)), apart from the one-sided top-row boundary, can be answered to (X_d(a-1,b)) or (X_d(a,b-1)). The proof is by exact row/column indices, not finite enumeration.
 
-For (Q=X_4) with odd (a+b\ge5), this gives a conditional mex certificate:
-- central-column deletion gives (X_3(a,b)), a P-position by the already-proved P/N classification;
-- a boundary move gives an even-total (X_4) child, the required SG-1 option if the even-total (X_4) lemma is proved;
-- merging the central 4 with an adjacent 1 gives an even-total (X_5) child, the required SG-2 option if the even-total (X_5) lemma is proved;
-- every other non-central child has a perpendicular reply to an even-total (X_4) position, so it cannot have SG 3 once that SG-1 lemma is available.
+For (Q=X_4) with odd (a+b\ge5), central-column deletion gives (X_3(a,b)), which is P by the odd-spike OAE/EAO deduction. The perpendicular-response lemma sends every non-central child, except the one-sided top-row boundary, to an even-total X_4 position in one further move.
 
-**Q is not yet proved.** The outstanding inputs are:
-1. (G(X_4(u,v))=1) for even (u+v\ge4);
-2. (G(X_5(u,v))=2) for even (u+v\ge4);
-3. the one-sided boundary (Q(a,0)\to S_a), for which at minimum (G(S_a)\ne3) is needed.
+**Logical limitation:** if that even-total X_4 target has SG 1, this only proves that the child is not SG 1. It does not exclude SG 3. The previous version incorrectly claimed that it did; that inference is withdrawn.
 
-Do not treat these three inputs as established by the finite tables. The Q proof is a symbolic reduction with explicit remaining obligations, not a theorem. Keep PR #5 Draft.
+The finite data suggest X_4 even-total SG 1 and X_5 even-total SG 2 in the stable range total >=6, but total-4 exceptions exist:
+- X_4(u,4-u), u=0,...,4: 1,1,1,2,2;
+- X_5(u,4-u), u=0,...,4: 2,2,4,1,1.
+
+Thus the total-5 Q boundary needs explicit handling as well. The genuine remaining obligations are:
+1. prove the stable even-total X_4 SG-1 formula and X_5 SG-2 formula;
+2. provide a separate SG-3 reply (or an independent exclusion certificate) for every non-central Q child;
+3. handle Q(a,0)->S_a without assuming the staircase conjecture.
+
+The Q result is not proved. Keep PR #5 Draft.
