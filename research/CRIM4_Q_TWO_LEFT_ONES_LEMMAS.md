@@ -541,6 +541,15 @@ not of value 2, while its bare width-two odd-height rectangle is.
 Sections 3--7 avoid this failed helper by using only even c>=4,k=1
 and odd d>=5,k=2, whose bases were proved separately.
 
+**Subsequent checkpoint:**
+[CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md](CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md)
+proves the required S4 prefix reply closure and the exact row values
+G(1^4,c)=1/2 for odd/even c. It reduces the selected u=4,c=4 F target
+in (9.1) to the single exclusion G(1^4,3,0,1)!=2, still unproved.
+It also proves the old odd-rectangle helper G(1^4,d,0)=2 false for
+odd d>=3; those values are at least 3. Thus no full u=4 X5 theorem
+or general Q(4,b) exclusion is claimed at that checkpoint.
+
 All new Q conclusions are exclusions of 2. General Q!=2 and exact
 Q=3 remain open. PR #5 remains Draft; this proof makes no change to
 its status, to other research modules, or to verification workflows.

@@ -2,7 +2,7 @@
 
 **Target:** prove `G(Q(a,b))=3` for `a,b>=0`, `a+b` odd, `a+b>=5`, where `Q(a,b)=(1^a,4,1^b)`.
 
-**Status:** Section 9 records the proved u=2 X5 strip, in addition to the u=0 boundary and the positive-right-side SG-1 witness from Section 8. The new direct Q exclusion is Q(2,b) != 2 for every b>=1, with Q(3,b) != 2 for even b>=4. General even-even X5 = 2 and exact Q = 3 remain open. Sections 7 and 8 are earlier checkpoints; Section 9 gives the current remaining domain.
+**Status:** Section 10 gives the latest reduction: the chosen four-left-one F reply lemma is equivalent to the single unproved exclusion G(1^4,3,0,1) != 2. Its full prefix reply closure, zero/one witnesses, q-induction, and the other q=0 child are now proved. The proposed odd-rectangle helper is rigorously refuted. The exact X5 strips u=0 and u=2 remain proved; general even-even X5 = 2 and exact Q = 3 remain open. Sections 7–9 are earlier checkpoints.
 
 ## 1. Single-spike notation and partition form
 
@@ -591,6 +591,8 @@ Lean formalization is claimed.
 
 ## 9. Two-left-one strip proved (30 November 2026)
 
+**Checkpoint at 23ad8b3.** Section 10 below further reduces the proposed u=4 F input; it does not yet prove that input.
+
 The complete new proof is
 [CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md](CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md),
 built on the preceding positive auxiliary note at parent commit 635078d.
@@ -684,7 +686,111 @@ General Q!=2 and exact Q=3 remain open. No odd-odd X5 family is needed
 or assumed. No new finite SG sweep, verifier change, or formalization
 is claimed. Work remains in Q and PR #5 remains Draft.
 
-## 10. Research hygiene
+## 10. Four-left-one F route reduced to a single position (30 November 2026)
+
+Complete symbolic proofs are in
+[CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md](CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md).
+This checkpoint does not prove another full X5 strip or general Q!=2.
+
+### 10.1 The exact current equivalence
+
+Set
+$$
+F_q=(1^4,4,1^q,0,1),\qquad B=(1^4,3,0,1).
+$$
+The new proof establishes
+$$
+\boxed{
+[\forall q\ge0\text{ even},\ G(F_q)=2]
+\ \Longleftrightarrow\
+[\forall q\ge0,\ G(F_q)=2]
+\ \Longleftrightarrow\
+G(B)\ne2.
+}
+$$
+The condition G(B)!=2 is still open. This equivalence must not be
+reported as a proof of the F equality.
+
+Every prefix-move child of F_q now has a proved SG-2 reply. The required
+prefix closure is empty, S2, D=(2,0), R=(3,1), C=(1,1,0,0), S4;
+all horizontal spills are even. The smaller D/R/C prefixes have proved
+restricted F values, and the protected-ends one-witness is proved
+independently of F.
+
+At q=0, the complete distinct suffix children are:
+
+| Child | Status |
+|---|---|
+| B=(1^4,3,0,1) | Its exclusion from SG 2 is the only unresolved mex condition |
+| (1^4,4,0,0) | SG 1, proved |
+| (1^4,4,1) | Not SG 2: drop the final 1 to (1^4,4), proved SG 2 |
+| (1^4,4,0) | P, proved |
+
+For every q>=1, each other suffix child has a legal reply to F_(q-1).
+Thus no extra odd-q theorem or infinite auxiliary hypothesis is missing:
+B!=2 alone supplies the base and closes the entire q-induction.
+
+### 10.2 New unconditional values and the failed helper
+
+The new row theorem is
+$$
+\boxed{G(1^4,c)=1\ (c\ge1\text{ odd}),\quad
+G(1^4,c)=2\ (c\ge2\text{ even}).}
+$$
+Its S5 base is proved by explicit mex witnesses, and all later cases
+follow by a complete joint induction on c. In particular,
+G(X_c(4,1))!=2 for every positive even c, by dropping the final 1.
+This supplies a symbolic proof of Q(4,1)!=2, without the old finite
+exact certificate.
+
+A separate proved SG-2 family is
+$$
+\boxed{G(1,2,1,d,0)=2\quad(d\ge3\text{ odd}).}
+$$
+Consequently G(1^4,d,0)>=3 for every odd d>=3: it has options
+of SG 0 (central decrement), 1 (drop zero to the row theorem),
+and 2 (merge the middle two left 1s to the displayed family).
+So the old proposed response
+$$
+(1^4,3,0,1)\longrightarrow(1^4,3,0)
+$$
+cannot certify exclusion of 2. This helper is proved false; the
+parent F target remains unproved rather than refuted.
+
+### 10.3 The first unclosed mex condition and minimal selected dependency
+
+The remaining obligation in this chosen route is exactly
+$$
+\boxed{G(1,1,1,1,3,0,1)\ne2.}
+$$
+There are no remaining unproved parameter-family inputs in the
+reduction to this position.
+
+One possible sufficient reply would be
+G(1^4,2,0,1)=2, obtained by decrementing the central 3. This is also
+unproved, is not necessary for the exclusion, and must not be inferred
+from its smaller S2 analogue. Its candidate SG-1 child
+(1^4,2,0,0), conjugate to (3,0,1^4), has not been proved SG 1;
+even that witness alone would not close its no-two condition.
+
+The leading-decrement reply (1^3,3,0,1) is known not to be 2:
+it can merge its left interface to the proved SG-2 position
+(1^2,4,0,1). The drop reply is ruled out by Section 10.2.
+Do not retry either as if it were a known SG-2 reply.
+
+If B!=2 is later proved, the resulting F theorem would exclude 2
+from Q(4,b) for every b>=2; b=1 is already handled above. This remains
+a conditional consequence and would not alone settle all X5(4,v)
+child types. The established X5 domains are still u=0 and u=2.
+For u>=4,v>=2 the full no-two condition remains open; for u>=6,v=0
+an SG-1 witness is also missing. The new X5(4,0)=1 value lies below
+the target's u+v>=6 threshold.
+
+General Q!=2 and exact Q=3 remain distinct open statements. This update
+contains no new finite SG sweep, no odd-odd X5 classification, and no
+T/U/V module work. PR #5 remains Draft.
+
+## 11. Research hygiene
 
 - The P/N statement for odd-spike `X_d` is an application of Theorem 1 (OAE) and Theorem 2 (EAO, requiring more than one row and column and even Dyson rank), not a new result. Source: Bašić–Gottlieb–Krnc, [CRIM: A Natural Game on Integer Partitions](https://arxiv.org/abs/2606.16828v1), Sections 2.2 and 3.2.
 - The 40-parent / 840-child T audit remains finite evidence only.

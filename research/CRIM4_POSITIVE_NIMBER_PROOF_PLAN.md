@@ -118,53 +118,64 @@ A reply to an SG-1 position proves only that the parent child is not SG 1. It do
 
 **Status:** Q remains open. The module has an exact finite N=5 base case and a complete symbolic first-level child closure, but the positive-Grundy lemmas above are still open. Do not switch to T/U/V/D until the Q module is either proved or its obstruction is explicitly isolated. PR #5 remains Draft.
 
-### Current Q checkpoint: u=2 strip proved (30 November 2026)
+### Current Q checkpoint: the next F lemma has one explicit remaining position
 
-Proofs:
+Current proof and exact obstruction:
+[CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md](CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md).
+Earlier proved inputs:
 [positive auxiliaries and u=0 boundary](CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md),
 [two-left-one proof](CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md).
-Current summary:
-[Q proof note, Section 9](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#9-two-left-one-strip-proved-30-november-2026).
+Summary: [Q proof note, Section 10](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#10-four-left-one-f-route-reduced-to-a-single-position-30-november-2026).
 
-The user-selected target remains
-$G(X_5(u,v))=2$ for even $u,v\ge0$ with $u+v\ge6$.
-The even-even bridge from Q is proved and unchanged.
+The user-selected main target remains G(X5(u,v))=2 for nonnegative
+even u,v with u+v>=6. Exact u=0 and u=2 strips are proved; for all
+positive even v, the SG-0 and SG-1 witnesses are proved.
 
-**Proved positive-nimber results:**
+**This checkpoint's narrow target:** G(F_q)=2, with
+F_q=(1^4,4,1^q,0,1). The even-q version is now proved equivalent
+to the all-q version and to the single exclusion
+$$
+\boxed{G(B)\ne2,\qquad B=(1,1,1,1,3,0,1).}
+$$
+B!=2 remains unproved. Do not promote the equivalence to a theorem
+that F_q actually has value 2.
 
-1. $G(1^u,5,1^{v-1},0)=1$ for every even $u\ge0$ and even $v\ge2$.
-   This supplies the X5 one-witness through an OAE prefix without X4=1.
-2. $G(d,1^q,0^k,1)=2$ for $d\ge3,k\ge1,q\ge0,d+k$ odd.
-   After the specific prefix S2, the necessary two domains are also
-   proved: even $d\ge4,k=1$ and odd $d\ge5,k=2$.
-3. $G(X_d(0,n))=G(X_d(2,n))=2$ for odd $d\ge5$ and even $n\ge4$.
-   Both proofs close every child type, with symbolic bases. The
-   second equality is new at this checkpoint; it does not assert
-   a general OAE-prefix preservation theorem.
-4. $G(Q(0,b))\ne2$ and $G(Q(2,b))\ne2$ for every $b\ge1$.
-   Also $G(Q(1,b))\ne2$ and $G(Q(3,b))\ne2$ for even $b\ge4$.
-   The new Q(2,b) proof directly includes b=3. Q(3,2) is not inferred
-   from X5(2,2); that X5 position is explicitly proved not to be 2.
-5. The interface exclusions $G(X_c(1,v))\ne2$ for even $c\ge4,v\ge0$
-   and $G(X_c(3,v))\ne2$ for even $c\ge4,v\ge4$ are proved.
+**Proved new ingredients:**
 
-**Exact remaining work:**
+- Every S4 prefix move in F_q has an SG-2 reply. The closed smaller
+  prefix set is empty, S2, (2,0), (3,1), (1,1,0,0); their required
+  restricted F values are all proved, with explicit q=0 bases.
+- The zero and one F witnesses are proved, and the q>=1 suffix
+  response list always returns to F_(q-1). No new infinite family
+  input remains after the one-position base exclusion.
+- G(1^4,c)=1 for positive odd c and 2 for positive even c, by a full
+  symbolic induction with an independently proved S5 base.
+  Therefore G(X_c(4,1))!=2 for positive even c, including Q(4,1).
+- G(1,2,1,d,0)=2 for every odd d>=3. Hence G(1^4,d,0)>=3 in that
+  range. The former proposed odd-rectangle helper is rigorously
+  false and cannot be used as a value-2 response.
 
-- For even $u\ge4,v\ge2$, zero and one witnesses are proved;
-  the complete no-SG-2 condition remains.
-- A concrete necessary child exclusion is $G(X_4(u,v))\ne2$.
-  Its penultimate-right-1 reply route would be supplied by
-  $G(1^u,4,1^q,0,1)=2$ for even $u\ge4$ and even $q\ge0$;
-  the first new prefix length is u=4. This is an unproved sufficient
-  input for that one reply, not a necessary condition or a complete
-  replacement for all remaining no-two cases.
-- For even $u\ge6,v=0$, an SG-1 witness and the full no-SG-2
-  condition remain.
-- General Q!=2 and exact Q=3 remain unproved and distinct.
+**Do not repeat failed shortcuts:**
 
-The same-family reply obstruction is overcome on u=0 and u=2 by
-proved auxiliary SG-2 families. Arbitrary OAE-prefix preservation
-of positive values is false; the new proof gives explicit examples
-and avoids the failed helpers. No odd-odd X5 classification is used.
-No new finite SG enumeration was performed. Continue within Q;
-do not merge PR #5 or change its Draft status.
+- Dropping B's final 1 reaches (1^4,3,0), now proved at least 3.
+- Decrementing its first left 1 reaches (1^3,3,0,1), which is not 2
+  because it has a move to the already proved value-2 (1^2,4,0,1).
+- The candidate central reply (1^4,2,0,1)=2 is unproved; its candidate
+  one-option (1^4,2,0,0), conjugate to (3,0,1^4), is also unproved,
+  and proving that one-option alone would not finish its mex.
+- An examined merge reply (2,1,1,3,0,1) has not been proved 2. Its
+  no-two check still includes (2,2,3,0,1), (2,1,1,3,1), and
+  (2,1,1,2,0,1); do not import that exploratory route as a theorem.
+
+**Exact remaining scope:** B!=2 is the smallest obligation of the
+chosen F route. If proved, it would give Q(4,b)!=2 for all b>=1,
+using F_(b-2) when b>=2 and the row result at b=1. That implication
+is conditional; it does not by itself close the other X5(4,v) options.
+For the main target, u>=4,v>=2 still needs the complete no-SG-2
+condition, and u>=6,v=0 still lacks an SG-1 witness as well.
+The established Q exclusions on the earlier a=0,1,2,3 ranges remain
+unchanged. General Q!=2 and exact Q=3 are not proved.
+
+Continue within Q, addressing the explicit B exclusion. Do not redo
+finite SG sweeps, assume arbitrary OAE-prefix SG preservation, switch
+to T/U/V, merge PR #5, or change its Draft status.
