@@ -152,6 +152,6 @@ The source's Theorem 3 does prove one nontrivial slice of the `Z_R` parity lemma
 
 `Z_R(u,v,w) = S_u ⋄ R^v_(v+2,v+2) ⋄ S_w`,
 
-where the middle block has increment sequence `(2,1^v,0)` and is the square rectair `R^v_(v+2,v+2)`. Each of the three factors is balanced: the staircases have even side lengths, and the middle square rectair has even side length `v+2`. Hence Theorem 3 gives `G(Z_R)=0` in this subcase, agreeing with the parity formula.
+where the middle block has increment sequence `(2,1^v,0)` and is the square rectair `R^v_(v+2,v+2)`. The nonempty factors are balanced: the staircase factors have even side lengths, and the middle square rectair has even side length `v+2` (an empty `S_0` factor is omitted). Hence Theorem 3 gives `G(Z_R)=0` in this subcase, agreeing with the parity formula.
 
 Because `u+v+w` is even and `v` is even, `u,w` have the same parity. The case `u,w` both odd remains uncovered by this decomposition. The other three family lemmas are also not direct applications of Theorem 3: their obvious blocks include unbalanced rectairs or single-row factors `[2]`/`[3]`.
