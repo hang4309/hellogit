@@ -99,6 +99,6 @@ The fixed-base checker also runs a bounded transcription guard for the perpendic
 
 The stable-range candidate formulas must therefore start at total at least 6, not 4. The (N=5) Q cases are handled as a separate finite base case.
 
-**Important logical correction:** a child having a reply to an SG-1 position is only thereby shown not to have SG 1; this does not exclude SG 3. The previous use of the perpendicular response for the no-SG-3 obligation is withdrawn. Q remains unproved. The remaining work is to prove the stable even-total (X_4)/(X_5) lemmas, construct a genuine SG-3 exclusion certificate for every non-central Q option, and handle the one-sided staircase boundary without assuming the staircase conjecture.
+**Important logical correction:** a child having a reply to an SG-1 position is only thereby shown not to have SG 1; this does not exclude SG 3. The previous use of the cross-axis response for the no-SG-3 obligation is withdrawn. Q remains unproved. The remaining work is to prove the stable even-total (X_4)/(X_5) lemmas, construct a genuine SG-3 exclusion certificate for every non-central Q option, and handle the one-sided staircase boundary without assuming the staircase conjecture.
 
 PR #5 remains Draft and must not be merged without explicit user approval.
