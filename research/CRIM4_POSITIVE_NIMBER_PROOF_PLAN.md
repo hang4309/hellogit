@@ -118,39 +118,41 @@ A reply to an SG-1 position proves only that the parent child is not SG 1. It do
 
 **Status:** Q remains open. The module has an exact finite N=5 base case and a complete symbolic first-level child closure, but the positive-Grundy lemmas above are still open. Do not switch to T/U/V/D until the Q module is either proved or its obstruction is explicitly isolated. PR #5 remains Draft.
 
-### Current narrowed task: even-even X5 only (30 November 2026)
+### Current Q checkpoint: positive lemmas proved (30 November 2026)
 
-The current task supersedes the broad simultaneous package as the immediate
-work item. The target is $G(X_5(u,v))=2$ only for nonnegative even
-$u,v$ with $u+v\ge6$. The precise argument and obstruction are in
-[Q proof note, Section 7](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#7-narrow-even-even-x5-route-for-q--2-30-november-2026).
+Full proof:
+[CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md](CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md).
+Current summary:
+[Q proof note, Section 8](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#8-proved-positive-nimber-progress-30-november-2026).
 
-For odd-total $Q(a,b)$ with $a+b\ge7$, reduce the unique odd side
-by one: $(u,v)=(a-1,b)$ if $a$ is odd, otherwise $(a,b-1)$.
-Q has options to both $X_4(u,v)$ and $X_5(u,v)$, and
-$X_5(u,v)\to X_4(u,v)$. Thus the narrow X5 equality would imply
-$Q\ne2$, without an odd-odd X5 lemma or any assumed exact X4 value.
+The user-selected target remains
+$G(X_5(u,v))=2$ for even $u,v\ge0$ with $u+v\ge6$.
+The even-even bridge from Q is proved and unchanged.
 
-**Proved this step:** all SG-zero children of this even-even X5 target
-are exactly its endpoint children. Every other child has odd canonical
-boundary-word length and is N by the existing full P/N theorem.
-The only N children admitting a one-step reply to even-even X5 are
-$(1,0,1^{u-2},5,1^v)\to X_5(u-2,v)$ and
-$(1^u,5,1^{v-2},2)\to X_5(u,v-2)$.
+**New proved positive-nimber results:**
 
-**First unclosed mex condition:** existence of an SG-1 child.
-The central candidate needs the still-unproved even-even equality
-$G(X_4(u,v))=1$. This equality is sufficient for that chosen witness,
-not logically necessary for X5=2.
+1. $G(1^u,5,1^{v-1},0)=1$ for every even $u\ge0$ and even $v\ge2$.
+   This supplies the X5 one-witness directly, using OAE prefix
+   pairing and a terminal-zero suffix; it does not assume X4=1.
+2. $G(d,1^q,0^k,1)=2$ for $d\ge3,k\ge1,q\ge0,d+k$ odd,
+   with explicit zero/one witnesses and an exhaustive response induction.
+3. $G(X_d(0,n))=2$ for odd $d\ge5$ and even $n\ge4$.
+   The proof closes every zero-gap and double-spike child using
+   further proved reply families; its base is symbolic, not tabulated.
+4. $G(Q(0,b))\ne2$ for $b\ge1$, and $G(Q(1,b))\ne2$
+   for even $b\ge4$. These are unconditional infinite Q results.
 
-**Independent remaining condition:** every X5 child must avoid SG 2.
-The mandatory interface children $X_6(u-1,v)$ or $X_6(u,v-1)$
-are already explicit unresolved cases. Neither can reply to an
-even-even X5; central decrement reaches odd-total X5 of SG 0.
-Hence a same-family reply induction does not close.
+**Exact current remaining work:**
 
-Status: X5=2, the resulting general Q!=2 claim, and exact Q=3 remain
-unproved. No new finite enumeration was performed. Do not expand to
-T/U/V, assume an odd-odd X5 result, merge PR #5, or change its Draft
-status on the strength of this reduction.
+- For even $u>0,v\ge2,u+v\ge6$, zero and one witnesses are proved;
+  the full no-SG-2 condition remains.
+- For even $u\ge6,v=0$, a one-witness and the full no-SG-2 condition
+  remain.
+- The a=0 and a=1 Q strips are excluded from SG 2. General Q!=2
+  and exact Q=3 are not yet proved.
 
+The simple same-family reply obstruction from the preceding checkpoint
+remains true; it is overcome on u=0 by the new auxiliary SG-2 families,
+not by reinterpreting P/N states as positive nimbers. No odd-odd X5
+classification is assumed. No new finite SG enumeration was performed.
+Continue within Q; do not merge PR #5 or change its Draft status.

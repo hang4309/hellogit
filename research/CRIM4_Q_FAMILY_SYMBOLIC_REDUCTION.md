@@ -2,7 +2,7 @@
 
 **Target:** prove `G(Q(a,b))=3` for `a,b>=0`, `a+b` odd, `a+b>=5`, where `Q(a,b)=(1^a,4,1^b)`.
 
-**Status:** this is a reduction, **not yet an infinite Grundy proof**. Section 7 records the current narrow even-even X5 target, its conditional implication for Q != 2, and the first unclosed mex condition. The exact Q = 3 claim remains open.
+**Status:** Section 8 records proved infinite positive-nimber lemmas, the full u=0 X5 boundary equality, and Q != 2 on the a=0 and a=1 strips. General even-even X5 = 2 and exact Q = 3 remain open. Section 7 is the preceding checkpoint, whose partial obstructions are updated by Section 8.
 
 ## 1. Single-spike notation and partition form
 
@@ -239,7 +239,7 @@ G(X_5(u,v))=2
 (u,v\in 2\mathbb Z_{\ge0},\ u+v\ge6).
 $$
 
-**Status: H is not proved.** The conditional bridge to Q, the exact zero-option
+**Checkpoint status at 7777355: H is not proved.** Section 8 below supersedes the open subcases resolved since this checkpoint. The conditional bridge to Q, the exact zero-option
 classification, and the obstruction to a same-family response induction below
 are proved symbolically. No new finite SG enumeration is used.
 
@@ -494,7 +494,100 @@ one-sided staircase boundary in Section 6.
 This update adds no finite SG sweep, changes no verifier or workflow,
 and does not merge PR #5 or change its Draft status.
 
-## 8. Research hygiene
+## 8. Proved positive-nimber progress (30 November 2026)
+
+Complete proofs are in
+[CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md](CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md).
+The preceding Section 7 remains the record of the earlier obstruction;
+the following results replace its unresolved claims on the stated subdomains.
+
+### 8.1 The one-witness now covers every positive even right side
+
+For even $u\ge0$ and even $v\ge2$,
+$
+\boxed{G(1^u,5,1^{v-1},0)=1.}
+$
+Decrementing the last 1 of $X_5(u,v)$ reaches this position.
+Its proof lifts a terminal-zero SG-1 suffix through an OAE prefix:
+suffix moves are P by the existing automaton, while every prefix
+move has a paired reply into a strictly shorter SG-1 position.
+The extra E's produced by a row-pair reply are even in number, so
+the odd-spike hypothesis is preserved. The induction uses total
+word length, even when the spike grows.
+
+Thus the SG-0 and SG-1 option conditions are proved for all
+even-even X5 with $v\ge2$. The central X4=1 candidate from Section 7
+is no longer required for this witness. The $v=0$ boundary remains
+separate.
+
+### 8.2 An exact SG-2 reply family
+
+The auxiliary theorem
+$
+\boxed{
+G(d,1^q,0^k,1)=2
+\quad(d\ge3,\ k\ge1,\ q\ge0,\ d+k\text{ odd})
+}
+$
+is proved by an induction on $d+k$ at $q=0$, followed by induction
+on $q$. Its zero and one options come from protected boundary
+ends; each other option has an explicit SG-2 reply.
+
+An immediate unconditional consequence is
+$
+G(X_c(0,b))\ne2
+\quad(c\ge4\text{ even},\ b\ge1).
+$
+For $b\ge2$, decrement the penultimate 1 to reach
+$(c,1^{b-2},0,1)$ of SG 2; for $b=1$, drop the final 1 to an
+even row of SG 2.
+
+### 8.3 Exact odd-spike boundary theorem
+
+The remaining zero-gap and double-spike options are handled by
+additional proved SG-2 reply families in the same proof note.
+All dependencies are established before use. In particular, the
+terminal-2 base $(d,1,1,2)$ is proved SG 1 symbolically, not assumed
+from a finite table. This closes the induction
+$
+\boxed{
+G(X_d(0,n))=2
+\quad(d\ge5\text{ odd},\ n\ge4\text{ even}).
+}
+$
+
+Consequently, the target equality is now proved on the entire
+required $u=0$ boundary:
+$
+G(X_5(0,v))=2\quad(v\ge4\text{ even}).
+$
+
+### 8.4 What this proves for Q and what remains
+
+There are now unconditional infinite Q exclusions:
+$
+\boxed{
+G(Q(0,b))\ne2\ (b\ge1),\qquad
+G(Q(1,b))\ne2\ (b\ge4\text{ even}).
+}
+$
+The first follows from the even-spike reply family. For the second,
+merge the left 1 with the central 4 to reach $X_5(0,b)$ of SG 2.
+These cover every a=0 and a=1 member of the original odd-total
+Q target.
+
+| Remaining X5 parameter domain | Zero option | One option | No SG-2 option |
+|---|---|---|---|
+| $u=0,\ v\ge6$ even | Proved | Proved | Proved; exact value 2 |
+| $u>0$ even, $v\ge2$ even, $u+v\ge6$ | Proved | Proved | Still open in full |
+| $u\ge6$ even, $v=0$ | Proved | Still open | Still open in full |
+
+General Q!=2 and exact Q=3 remain open. No symmetry between the
+two parameter axes is assumed. These are symbolic positive-nimber
+proofs using the existing P/N theorem; no new finite SG sweep or
+Lean formalization is claimed.
+
+## 9. Research hygiene
 
 - The P/N statement for odd-spike `X_d` is an application of Theorem 1 (OAE) and Theorem 2 (EAO, requiring more than one row and column and even Dyson rank), not a new result. Source: Bašić–Gottlieb–Krnc, [CRIM: A Natural Game on Integer Partitions](https://arxiv.org/abs/2606.16828v1), Sections 2.2 and 3.2.
 - The 40-parent / 840-child T audit remains finite evidence only.
