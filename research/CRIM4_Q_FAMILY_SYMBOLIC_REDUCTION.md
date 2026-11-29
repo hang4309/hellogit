@@ -1,8 +1,6 @@
 # CRIM Q-family: symbolic response reduction
 
-**Target:** prove
-`G(Q(a,b))=3` for `a,b>=0`, `a+b` odd, `a+b>=5`, where
-`Q(a,b)=(1^a,4,1^b)`.
+**Target:** prove `G(Q(a,b))=3` for `a,b>=0`, `a+b` odd, `a+b>=5`, where `Q(a,b)=(1^a,4,1^b)`.
 
 **Status:** the symbolic move/response geometry is derived below. This is a reduction, **not yet an infinite Grundy proof**. The remaining positive-nimber inputs are stated explicitly; no finite table is promoted to a theorem.
 
@@ -24,10 +22,10 @@ Equivalently, as a partition in decreasing order,
 
 ```
 lambda_d(a,b) =
-(a+b+d, a+b+d-1, ..., a+d, a, a-1, ..., 1),
+(N+d, N+d-1, ..., a+d, a, a-1, ..., 1).
 ```
 
-with the empty lower tail omitted when `a=0`. Thus
+The empty lower tail is omitted when `a=0`. Thus
 
 ```
 Q(a,b) = X_4(a,b) = S_a ⋄ [4] ⋄ S_b.
@@ -46,7 +44,7 @@ Use the proved increment-game encoding: a column deletion decrements one positiv
 Every move from `X_d(a,b)` is in exactly one of these classes.
 
 1. **Central-column deletion.** Any of the `d` columns in the central gap decrements `d` to `d-1`, giving `X_(d-1)(a,b)`.
-2. **Left-staircase column deletion.** A column in the left staircase decrements one of the left-hand 1-increments. Deleting the first column trims the leading zero and gives `X_d(a-1,b)); any other such deletion creates one zero increment.
+2. **Left-staircase column deletion.** A column in the left staircase decrements one of the left-hand 1-increments. Deleting the first column trims the leading zero and gives `X_d(a-1,b)`; any other such deletion creates one zero increment.
 3. **Right-staircase column deletion.** A column in the right staircase creates one zero increment among the right-hand 1-increments.
 4. **Left-staircase row deletion.** Merging two adjacent left 1-increments creates a 2; deleting the row immediately below the central gap merges `1+d` to `d+1`.
 5. **Right-staircase row deletion.** Merging two adjacent right 1-increments creates a 2; deleting the central row, when a right staircase exists, merges `d+1` to `d+1`.
@@ -62,9 +60,7 @@ For a row deletion, define its perpendicular response to be deletion of the colu
 
 In particular, the response target is independent of the location of the deleted row or column within its staircase block.
 
-**Proof.**
-
-Write `N=a+b`, so the partition has `N+1` rows.
+**Proof.** Write `N=a+b`, so the partition has `N+1` rows.
 
 - Suppose column `j` is deleted in the left staircase, with `2<=j<=a`. Its height is `N+2-j`. In increment coordinates, the first move changes the `j`-th increment from 1 to 0. Deleting row `N+2-j` is, in bottom-to-top indexing, deletion of row `j`. This merges the zero increment with the next increment. If `j<a`, that next increment is 1; if `j=a`, it is the central `d`. In either case the resulting sequence is `X_d(a-1,b)`. For `j=1`, the first move itself trims the leading zero and already gives `X_d(a-1,b)`.
 
@@ -74,17 +70,38 @@ Write `N=a+b`, so the partition has `N+1` rows.
 
 - Suppose a non-top row in the right staircase is deleted. If it is the central row and `b>0`, the first move merges `d+1` into `d+1`, and deleting column `a+d` decrements it back to `d`, giving `X_d(a,b-1)`. If it is farther up the right staircase, the first move creates a 2 from two adjacent 1-increments; the deleted row's length is the first column in that new 2-increment, so deleting that column decrements 2 to 1 and gives `X_d(a,b-1)`.
 
-- Deleting the top row directly gives `X_d(a,b-1)) when `b>0`. When `b=0`, it gives `S_a`; there is no column of length `a+d` left in the resulting staircase, so this is the genuine exceptional boundary case.
+- Deleting the top row directly gives `X_d(a,b-1)` when `b>0`. When `b=0`, it gives `S_a`; there is no column of length `a+d` left in the resulting staircase, so this is the genuine exceptional boundary case.
 
 This covers all non-central row and column moves. `QED`
 
-## 4. What the response lemma gives for Q
+## 4. The SG-zero witness is an infinite theorem
+
+A useful source-theorem application is available for every odd spike, not just `d=3`.
+
+**Lemma.** If `d>=3` is odd and `a+b` is odd, then `X_d(a,b)` is a P-position.
+
+**Proof.** Put `N=a+b`. The partition is
+
+```
+lambda_d(a,b) = (N+d, N+d-1, ..., a+d, a, a-1, ..., 1).
+```
+
+There are two parity cases.
+
+- If `a` is even and `b` is odd, then the partition is OAE: every odd-indexed row has even length, and every odd-indexed column has even height. For rows, the upper block has lengths `N+d+1-i`; since `N+d` is even, these are even at odd `i`. In the lower block, `b+1` is even, so odd row indices correspond to odd offsets `t`, and `a+1-t` is even. For columns, the heights are `N+2-j` for `j<=a`, `b+1` for `a<j<=a+d`, and `N+d+1-j` for `j>a+d`; these are all even at odd `j`.
+- If `a` is odd and `b` is even, then the partition is EAO: every even-indexed row has odd length, and every even-indexed column has odd height. The same formulas show this, since `b+1` is odd, `a+1` is even, and `N+d+1` is odd.
+
+In the second case the Dyson rank is `d-1`, which is even. The paper's OAE theorem and its EAO-even-rank theorem therefore make both cases P-positions. This is an application of the source's theorems, not a new P/N result. `QED`
+
+In particular, both `X_3(a,b)` and `X_5(a,b)` are P when `a+b` is odd.
+
+## 5. What the response lemma gives for Q
 
 Take `N=a+b` odd, `N>=5`, and `Q(a,b)=X_4(a,b)`.
 
 The following three mex witnesses are explicit:
 
-- **SG 0 candidate:** delete a central column, giving `X_3(a,b)). The existing unrestricted P/N classification says `X_3(a,b)` is P when `a+b` is odd.
+- **SG 0 candidate:** delete a central column, giving `X_3(a,b)`. The odd-spike lemma above proves this is P.
 - **SG 1 candidate:** if `a>0`, delete the first column to get `X_4(a-1,b)`; if `a=0`, delete the top row to get `X_4(0,b-1)`. The target has even total at least 4.
 - **SG 2 candidate:** delete the row immediately adjacent to the central gap on a nonempty side. This merges `4` with a neighboring 1 and gives `X_5(a-1,b)` or `X_5(a,b-1)`, again with even total at least 4.
 
@@ -102,11 +119,11 @@ The remaining exceptions and inputs are not being hidden:
 2. The even-total `X_5` SG-2 lemma is still unproved.
 3. When `b=0`, deleting the top row gives `S_a`. To complete the no-SG-3 clause at this boundary, one needs the weaker statement `G(S_a) != 3` for odd `a>=5`; the exact staircase conjecture would imply it, but cannot be assumed here.
 
-Consequently, the symbolic response geometry is proved, but **`G(Q(a,b))=3` is not yet promoted to a theorem**. The next attack is to prove the `X_4)-even and `X_5`-even single-spike lemmas (and isolate the one-sided staircase boundary), rather than extend the finite Q table.
+Consequently, the symbolic response geometry is proved, but **`G(Q(a,b))=3` is not yet promoted to a theorem**. The next attack is to prove the `X_4`-even and `X_5`-even single-spike lemmas (and isolate the one-sided staircase boundary), rather than extend the finite Q table.
 
-## 5. Research hygiene
+## 6. Research hygiene
 
-- The P/N statement for `X_3(a,b)` is an application of the already-public CRIM automaton/theorem, not a new result.
+- The P/N statement for odd-spike `X_d) is an application of the paper's OAE/EAO theorems, not a new result. Source: Bašić–Gottlieb–Krnc, [CRIM: A Natural Game on Integer Partitions](https://arxiv.org/abs/2606.16828v1).
 - The 40-parent / 840-child T audit remains finite evidence only.
 - No Grundy value for `X_4`, `X_5`, or the Q family is claimed from finite recursion.
 - PR #5 must remain Draft.
