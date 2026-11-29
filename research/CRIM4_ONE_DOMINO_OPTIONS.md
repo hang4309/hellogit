@@ -124,4 +124,11 @@ The complete arguments are in [CRIM4_PROVED_SUBFAMILIES.md](https://github.com/h
 These are exact infinite subfamily results. They do not establish the remaining four-family conjectures or Conjecture 4.
 
 
-A stronger [automaton-based family reduction](https://github.com/hang4309/open-math-research/blob/main/research/CRIM4_AUTOMATON_FAMILY_REDUCTION.md) applies Raghav's public 17-state P/N DFA to all four families. It proves the full SG-zero branches: `Z_L` iff the middle gap is odd (even total), `Z_R` iff the middle gap is even (even total), `D` iff its middle gap is odd (odd total), and `T` iff its total is odd. It also proves `P(a,b)` is never SG zero. This settles P/N status only, not the exact positive nimbers.
+The [automaton-based family reduction](https://github.com/hang4309/open-math-research/blob/main/research/CRIM4_AUTOMATON_FAMILY_REDUCTION.md) applies Raghav's public 17-state P/N DFA and proves the unrestricted SG-zero classification:
+- `Z_L(u,v,w)) is P iff `u,w` have opposite parity;
+- `Z_R(u,v,w)) is P iff `u,w` have the same parity;
+- `D(a,b,c)) is P iff `a,c` have the same parity;
+- `T(a,b)) is P iff `a,b` have opposite parity;
+- `P(a,b)) is never P.
+
+No total-parity restrictions are needed. The transition transcription passed 37,884 parameter tuples through total 40 in [CI run 46238697015](https://github.com/hang4309/open-math-research/actions/runs/46238697015). This is a finite consistency check of the symbolic derivation; it does not determine positive Grundy values.
