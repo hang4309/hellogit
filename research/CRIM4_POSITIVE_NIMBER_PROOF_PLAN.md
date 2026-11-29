@@ -85,30 +85,30 @@ The latest checker also verifies that the symbolic option-family list exactly ma
 
 Dedicated proof note: [CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md).
 
-Target: (Q(a,b)=X_4(a,b)=(1^a,4,1^b)), (a+b) odd and at least 5; conjectured (G(Q)=3).
+Target: `Q(a,b)=X_4(a,b)=(1^a,4,1^b)`, `a+b` odd and at least 5; conjectured `G(Q)=3`.
 
 ### Proved ingredients
 
-- The odd-spike P lemma: (X_d(a,b)) is P for odd (d\ge3) and odd (a+b), by source Theorem 1 (OAE) and Theorem 2 (EAO with even Dyson rank and more than one row and column).
+- The odd-spike P lemma: `X_d(a,b)` is P for odd `d>=3` and odd `a+b`, by source Theorem 1 (OAE) and Theorem 2 (EAO with even Dyson rank and more than one row and column).
 - The exact single-spike move taxonomy.
-- The cross-axis index-matching response map for every noncentral move, with (a=0) and (b=0) boundaries.
-- The Q total-five base case: all six splits have exact option-SG sets ({0,1,2}), ({0,1,2,4}), or ({0,1,2,4,5}), so every split has mex 3. Checker: [crim4_q_base_case_check.py](crim4_q_base_case_check.py).
-- The complete first-level option taxonomy for general Q, including the two distinct ordered double-spike families (D24,D42).
-- Applying Raghav's public 17-state DFA and its (E^k) two-step periodicity proves the SG-zero fingerprints:
-  - (ZL4(p,q,r)) is P iff (p,r) have opposite parity;
-  - (ZR4(p,q,r)) is P iff (p,r) have the same parity;
-  - (D24(p,q,r)) and (D42(p,q,r)) are P iff (p,r) have the same parity.
+- The cross-axis index-matching response map for every noncentral move, with `a=0` and `b=0` boundaries.
+- The Q total-five base case: all six splits have exact option-SG sets `{0,1,2}`, `{0,1,2,4}`, or `{0,1,2,4,5}`, so every split has mex 3. Checker: [crim4_q_base_case_check.py](crim4_q_base_case_check.py).
+- The complete first-level option taxonomy for general Q, including the two distinct ordered double-spike families `D24,D42`.
+- Applying Raghav's public 17-state DFA and its `E^k` two-step periodicity proves the SG-zero fingerprints:
+  - `ZL4(p,q,r)` is P iff `p,r` have opposite parity;
+  - `ZR4(p,q,r)` is P iff `p,r` have the same parity;
+  - `D24(p,q,r)` and `D42(p,q,r)` are P iff `p,r` have the same parity.
   These are P/N results only.
 
 ### Stronger sufficient package for exact Q=3 (not the current narrow target)
 
 A sufficient simultaneous positive-Grundy package is:
 
-1. (G(X_4(u,v))=1) for even (u+v\ge6).
-2. (G(X_5(u,v))=2) for even (u+v\ge6).
-3. (G(ZL4),G(ZR4)\in{0,2}) for even total at least 6.
-4. (G(D24),G(D42)\in{0,2}) for odd total at least 5.
-5. For the one-sided boundary (b=0), (G(S_a)\ne3) for odd (a\ge7).
+1. `G(X_4(u,v))=1` for even `u+v>=6`.
+2. `G(X_5(u,v))=2` for even `u+v>=6`.
+3. `G(ZL4),G(ZR4) in {0,2}` for even total at least 6.
+4. `G(D24),G(D42) in {0,2}` for odd total at least 5.
+5. For the one-sided boundary `b=0`, `G(S_a)!=3` for odd `a>=7`.
 
 These conditions give Q options of SG 0, 1, and 2 and exclude SG 3 from every child. The stable-range formulas are conjectural, not proved. The DFA only distinguishes P from N; its rejecting states 8 and 9 do not mean SG 2.
 

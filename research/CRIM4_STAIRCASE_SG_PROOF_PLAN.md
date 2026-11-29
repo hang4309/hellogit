@@ -141,7 +141,7 @@ The strict finite workflow checks these option masks directly and now also tests
 The source's Theorem 3 says that a meld of balanced rectairs is P. Its balanced condition uses the standard partition rank `λ_1 - ℓ(λ)` being even, together with `r,c>=2` and the stated odd-`r,c` restriction. This is not enough by itself for the current four families:
 
 - Splitting `Z_L` as `(1^u,0) ⋄ P(v,w)` isolates one rectair block `(1^u,0)=R^(u-1)_(u+1,u)` of rank `-1`; the remaining one-domino block `P(v,w)` is not generally a rectair. Thus Theorem 3 does not cover the full `Z_L` family.
-- `Z_R` has a useful split `S_u ⋄ R^v_(v+2,v+2) ⋄ S_w`. The middle square rectair is balanced for even `v`; Theorem 3 proves the subcase `u,w` both even, but not the subcase `u,w` both odd.
+- `Z_R` has a useful split `S_u ⋄ R^v_(v+2,v+2) ⋄ S_w`. The middle square rectair is balanced for every `v>=0`; Theorem 3 proves the subcase `u,w` both even with arbitrary `v`, but not the subcase `u,w` both odd.
 - `D` contains two row factors `[2]`, which are not balanced rectairs; the obvious five-block split therefore does not satisfy Theorem 3's hypotheses.
 - `T` contains a row `[3]`, also not a balanced rectair.
 
@@ -150,13 +150,13 @@ Theorem 1 (OAE partitions are P) and Theorem 2 (EAO P iff even rank) were also c
 **Research implication:** do not cite the balanced-rectair meld theorem as a proof of the four-family formulas. A new response pairing or a refined meld/Conway-pair lemma is required for the unbalanced cases.
 ### Partial application of the balanced-rectair meld theorem
 
-The source's Theorem 3 does prove one nontrivial slice of the `Z_R` parity lemma. If `u,v,w` are all even, then
+The source's Theorem 3 does prove one nontrivial slice of the `Z_R` parity lemma. If `u,w` are both even and `v>=0` is arbitrary, then
 
 `Z_R(u,v,w) = S_u ⋄ R^v_(v+2,v+2) ⋄ S_w`,
 
-where the middle block has increment sequence `(2,1^v,0)` and is the square rectair `R^v_(v+2,v+2)`. The nonempty factors are balanced: the staircase factors have even side lengths, and the middle square rectair has even side length `v+2` (an empty `S_0` factor is omitted). Hence Theorem 3 gives `G(Z_R)=0` in this subcase, agreeing with the parity formula.
+where the middle block has increment sequence `(2,1^v,0)` and is the square rectair `R^v_(v+2,v+2)`. The nonempty factors are balanced: the staircase factors have even side lengths (an empty `S_0` factor is omitted), and the middle square rectair has rank `0` with `r=c=v+2>=2`; when `v` is odd, the additional restriction is `v<v+1`. Hence Theorem 3 gives `G(Z_R)=0` in this subcase, agreeing with the parity formula.
 
-Because `u+v+w` is even and `v` is even, `u,w` have the same parity. The case `u,w` both odd remains uncovered by this decomposition. The other three family lemmas are also not direct applications of Theorem 3: their obvious blocks include unbalanced rectairs or single-row factors `[2]`/`[3]`.
+The case `u,w` both odd remains uncovered by this decomposition. The other three family lemmas are also not direct applications of Theorem 3: their obvious blocks include unbalanced rectairs or single-row factors `[2]`/`[3]`.
 
 
 ## 9. Newly proved subfamilies
