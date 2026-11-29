@@ -47,7 +47,7 @@ Every move from `X_d(a,b)` is in exactly one of these classes.
 2. **Left-staircase column deletion.** A column in the left staircase decrements one of the left-hand 1-increments. Deleting the first column trims the leading zero and gives `X_d(a-1,b)`; any other such deletion creates one zero increment.
 3. **Right-staircase column deletion.** A column in the right staircase creates one zero increment among the right-hand 1-increments.
 4. **Left-staircase row deletion.** Merging two adjacent left 1-increments creates a 2; deleting the row immediately below the central gap merges `1+d` to `d+1`.
-5. **Right-staircase row deletion.** Merging two adjacent right 1-increments creates a 2; deleting the central row, when a right staircase exists, merges `d+1` to `d+1`.
+5. **Right-staircase row deletion.** Merging two adjacent right 1-increments creates a 2; deleting the central row, when a right staircase exists, merges the adjacent increments `d` and `1` into `d+1`.
 6. **Top-row deletion.** If `b>0`, this gives `X_d(a,b-1)`. If `b=0`, the top row is the central row and the result is the staircase `S_a`.
 
 These cases are exhaustive because the increment encoding has only three legal move types: decrement a positive increment, merge adjacent increments, or delete the final increment.
