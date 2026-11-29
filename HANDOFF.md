@@ -2,7 +2,7 @@
 
 - Main was at `26bca9447efc874af17446b8430a462d1b8a0389` before this handoff refresh.
 - Main now publicly contains `research/CRIM4_PROVED_SUBFAMILIES.md`; `STATUS.md` and the CRIM branch proof plan/option taxonomy link to it. Latest branch head after those link updates: `f8c7342a0b5b3188464da39313eb2eb797605c04`.
-- Draft PR #5 remains open and unmerged. The PR description now records the two proved subfamilies.
+- Draft PR #5 remains open and unmerged. The PR description records the two proved subfamilies. Its base SHA predates the current main; GitHub currently reports `mergeable_state=unstable`, so recheck/rebase before any merge.
 - Lean CI for the latest branch head is running: [run 46209345461](https://github.com/hang4309/open-math-research/actions/runs/46209345461). It is not a CRIM proof; it is the repository's existing Lean build.
 - The C/Python CRIM verifier sources were not changed in these documentation/proof-note commits. Their last strict successful runs remain [C run 46205562280](https://github.com/hang4309/open-math-research/actions/runs/46205562280) and [Python run 46205578532](https://github.com/hang4309/open-math-research/actions/runs/46205578532).
 
