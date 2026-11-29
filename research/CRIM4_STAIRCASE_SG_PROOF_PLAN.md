@@ -114,20 +114,22 @@ Thus the open subproblem is the exact Grundy classification of a **merge-and-dec
 
 ## 6. Exact option taxonomy and mex reduction
 
-The standalone [one-domino option decomposition](CRIM4_ONE_DOMINO_OPTIONS.md) now lists every legal decrement, adjacent merge and top-row deletion from `P(a,b)=(1^a,2,1^b)`. It also isolates the three child families that block a proof: one-zero compositions, two-domino compositions and one-three compositions.
+The standalone [one-domino option decomposition](CRIM4_ONE_DOMINO_OPTIONS.md) now lists every legal decrement, adjacent merge and top-row deletion from `P(a,b)=(1^a,2,1^b)`. The exact children reduce to four families: one-zero `Z_L/Z_R`, two-domino `D`, one-three `T`, and even-sum one-domino `P`.
 
 The central decrement `2->1` always gives the even staircase `S_(a+b+1)` when `a+b` is odd, so every odd-sum `P(a,b)` has an SG-0 option. The remaining proof obligations are exactly the missing mex values:
 - SG-1 case (`a<b`): prove no option has SG 1.
 - SG-3 case (`a>b`): prove options of SG 1 and 2 exist and no option has SG 3.
 
-The strict finite workflow now checks these option masks directly, not only the resulting Grundy values.
+The strict finite workflow checks these option masks directly and now also tests the four child-family conjectures: `Z_L/Z_R` and `T` for even one-counts 6 through 12, `D` for odd one-counts 5 through 11, and even-sum `P` through total 12. The C run checks all such parameter splits in the length-30 table; an independent Python recursion checks the smaller range. See [the latest C run](https://github.com/hang4309/open-math-research/actions/runs/46204906609) and [Python run](https://github.com/hang4309/open-math-research/actions/runs/46204938521).
 
 ## 7. Next proof obligations
 
-1. Derive the exact row/column option families of `P(a,b)=S_a ⋄ [2] ⋄ S_b`, including the edge cases `a=0` or `b=0`.
-2. Find a response strategy or induction invariant proving `G(P(a,b))=1` for `a<b` and `=3` for `a>b` once `a+b>=5`; handle `a+b=1,3` separately.
-3. For SG-1, prove that every option of `P(a,b)` has an option of SG-1, while `P(a,b)` itself has a P-option. For SG-3, prove that every option has an option of SG-3, while `P(a,b)` has options of SG 0, 1 and 2.
-4. Check whether the source's parallel/perpendicular responses or Conway-pair methods give the needed responses; finite pattern matching is not a substitute for a response proof.
-5. Formalize the resulting family theorem and derive the staircase conjecture as a short mex corollary.
+1. Prove `G(Z_L),G(Z_R) in {0,2}` for even `u+v+w>=6`.
+2. Prove `G(T(a,b))=2` for even `a+b>=6`.
+3. Prove `G(D(a,b,c)) in {0,2}` for odd `a+b+c>=5`.
+4. Prove the even-sum one-domino classification: for even `m>=6`, `G(P(a,b))=1` if `a>b`, `=3` if `a<b`, and diagonal value 5 at `m=6` / 4 at `m>=8`.
+5. Use the four lemmas to prove the odd-sum one-domino formula by mex, then derive Conjecture 4 as the staircase mex corollary.
+6. Check whether the source's parallel/perpendicular responses, balanced-rectair meld theorem, or Conway-pair methods prove the four child-family lemmas. Finite pattern matching is not a substitute for a response proof.
+7. Formalize the resulting family theorem in Lean after the combinatorial proof is stable.
 
 **Kill criteria:** if H fails at a larger exact instance, discard H and retain the original target; if a public proof of Conjecture 4 is found, kill the candidate immediately. Do not promote the finite table or the auxiliary lemma to a theorem without a proof.
