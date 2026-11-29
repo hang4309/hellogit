@@ -1,10 +1,11 @@
 ## Current live state — 29 November 2026
 
-- Current `main` head: `8dd6261807f79034a1d70ab4c4663db39590e72c`. The public README, STATUS, HANDOFF and proved-subfamilies note now reflect the latest CRIM results.
-- CRIM branch `crim4-staircase-sg-20261129` head: `05a8f4f71132caf0751ca774aadaa577c2d4e41e`. Its proof plan and option taxonomy link to the main-branch proof note.
-- Draft PR #5 remains open and unmerged. Its head is the CRIM branch above. The PR base snapshot is 32 commits behind current main; GitHub reports the PR clean/mergeable, but keep it Draft and do not merge without user approval.
-- Latest branch Lean CI: [run 46210433948](https://github.com/hang4309/open-math-research/actions/runs/46210433948), successful. Latest main Lean CI: [run 46210575169](https://github.com/hang4309/open-math-research/actions/runs/46210575169), running at the last check. These are repository Lean builds, not CRIM formal proofs.
-- The C/Python CRIM verifier sources were not changed in these proof-note commits. Their last strict successful runs remain [C run 46205562280](https://github.com/hang4309/open-math-research/actions/runs/46205562280) and [Python run 46205578532](https://github.com/hang4309/open-math-research/actions/runs/46205578532).
+- Current `main` head: `3f763d6c4d502976cdebc397d967f6bb1cdf1503`. The README, STATUS, HANDOFF, direct source-theorem note, and automaton-family reduction are published.
+- CRIM branch `crim4-staircase-sg-20261129` head: `c1fed2b5ba50e061717371c697aadd08c507cd79`. The proof plan and option taxonomy link to the automaton reduction on main.
+- Draft PR #5 remains open and unmerged. Its head is the CRIM branch above; its base snapshot is 32 commits behind current main. GitHub reports `mergeable_state=unstable`; keep it Draft and do not merge without user approval.
+- Latest branch Lean CI: [run 46211275236](https://github.com/hang4309/open-math-research/actions/runs/46211275236), in progress at the last check. Latest main Lean CI: [run 46211342902](https://github.com/hang4309/open-math-research/actions/runs/46211342902), also in progress. These are repository Lean builds, not CRIM formal proofs.
+- The C/Python CRIM verifier sources were not changed. Their last strict successful runs remain [C run 46205562280](https://github.com/hang4309/open-math-research/actions/runs/46205562280) and [Python run 46205578532](https://github.com/hang4309/open-math-research/actions/runs/46205578532).
+- New central result: [CRIM4_AUTOMATON_FAMILY_REDUCTION.md](https://github.com/hang4309/open-math-research/blob/main/research/CRIM4_AUTOMATON_FAMILY_REDUCTION.md) applies Raghav's public 17-state P/N automaton to prove the SG-zero branch of all four child families and that `P(a,b)` is never SG zero. It is prior-work application, not a new automaton.
 
 # Research handoff — 2026-11-29
 
@@ -92,7 +93,7 @@ Full option taxonomy: [CRIM4_ONE_DOMINO_OPTIONS.md](research/CRIM4_ONE_DOMINO_OP
 
 ### Proven subfamilies from the source
 
-A new branch proof note, [CRIM4_PROVED_SUBFAMILIES.md](https://github.com/hang4309/open-math-research/blob/main/research/CRIM4_PROVED_SUBFAMILIES.md), derives two exact infinite subfamily results from the source paper's Theorems 1–3:
+A direct source-theorem proof note, [CRIM4_PROVED_SUBFAMILIES.md](https://github.com/hang4309/open-math-research/blob/main/research/CRIM4_PROVED_SUBFAMILIES.md), records four infinite subfamily derivations from the source paper's OAE, EAO even-rank, and balanced-rectair meld results:
 
 1. **Odd-total T family:** (G(T(a,b))=0) for every odd (a+b). If (a) is even, the represented partition is OAE and the OAE theorem applies. If (a) is odd, it is EAO of rank 2 and the EAO even-rank corollary applies.
 2. **Even-outer Z_R family:** (G(Z_R(u,v,w))=0) for every (v\ge0) when (u,w) are even. The exact meld is (S_u\diamond R^v_{v+2,v+2}\diamond S_w); all three factors are balanced rectairs for every (v).
