@@ -95,35 +95,35 @@ In the second case the Dyson rank is `d-1`, which is even. The paper's OAE theor
 
 In particular, both `X_3(a,b)` and `X_5(a,b)` are P when `a+b` is odd.
 
-## 5. What the response lemma gives for Q
+## 5. Exact mex status and the logical gap
 
 Take `N=a+b` odd, `N>=5`, and `Q(a,b)=X_4(a,b)`.
 
-The following three mex witnesses are explicit:
+The SG-zero option is proved: decrement a central column to obtain `X_3(a,b)`, which is P by Section 4.
 
-- **SG 0 candidate:** delete a central column, giving `X_3(a,b)`. The odd-spike lemma above proves this is P.
-- **SG 1 candidate:** if `a>0`, delete the first column to get `X_4(a-1,b)`; if `a=0`, delete the top row to get `X_4(0,b-1)`. The target has even total at least 4.
-- **SG 2 candidate:** delete the row immediately adjacent to the central gap on a nonempty side. This merges `4` with a neighboring 1 and gives `X_5(a-1,b)` or `X_5(a,b-1)`, again with even total at least 4.
+For the remaining mex requirements, the natural candidate families are:
+- even-total `X_4(u,v)), empirically SG 1 once `u+v>=6`;
+- even-total `X_5(u,v)), empirically SG 2 once `u+v>=6`.
 
-The perpendicular-response lemma also gives the key exclusion reduction: every non-central child of Q, apart from the exceptional top-row deletion when `b=0`, has a reply to an even-total `X_4` position. Therefore, **if** the even-total single-spike lemma
+The threshold matters. At total 4 there are exceptions: the `X_4` values by left parameter `u=0,...,4` are `1,1,1,2,2`; the `X_5` values are `2,2,4,1,1`. In particular, the split `X_5(2,2)` is SG 4, not SG 2. The boundary candidate moves therefore do not give a uniform witness for every total-5 Q split; the exceptional total-5 cases need their own exact option witnesses.
 
+**Critical correction to the previous draft.** The perpendicular-response lemma says that a non-central child `Y` has a reply to an even-total `X_4) position. If that target is SG 1, this proves only
 ```
-G(X_4(u,v)) = 1    whenever u+v is even and u+v >= 4
+G(Y) != 1.
 ```
+It does **not** prove `G(Y) != 3`. A position of Grundy value 3 is required to have an SG-1 option, so the earlier inference was logically invalid. The response lemma is still valid as a structural move-pairing statement; its previous use as the no-SG-3 proof is withdrawn.
 
-is established, none of those children can have Grundy value 3.
+The actual unresolved mex obligations are now stated without shortcuts:
 
-The remaining exceptions and inputs are not being hidden:
+1. Exhibit SG-1 and SG-2 options for every Q, including the total-5 exceptional splits.
+2. Prove that **no** legal Q-option has SG 3. For each non-central child this needs a genuine SG-3 reply (or another independent certificate excluding 3), not merely an SG-1 reply.
+3. Handle the one-sided top-row deletion `Q(a,0)->S_a`; the exact staircase conjecture cannot be assumed to discharge it.
 
-1. The even-total `X_4` SG-1 lemma is still unproved.
-2. The even-total `X_5` SG-2 lemma is still unproved.
-3. When `b=0`, deleting the top row gives `S_a`. To complete the no-SG-3 clause at this boundary, one needs the weaker statement `G(S_a) != 3` for odd `a>=5`; the exact staircase conjecture would imply it, but cannot be assumed here.
-
-Consequently, the symbolic response geometry is proved, but **`G(Q(a,b))=3` is not yet promoted to a theorem**. The next attack is to prove the `X_4`-even and `X_5`-even single-spike lemmas (and isolate the one-sided staircase boundary), rather than extend the finite Q table.
+Consequently, the odd-spike P lemma and the perpendicular-response geometry are proved, but **`G(Q(a,b))=3` remains unproved**. The next attack is to classify the zero-gap and two-spike child families created by Q moves and search for explicit SG-3 replies, while separately proving the even-total `X_4` and `X_5` formulas. Do not extend finite tables as a substitute.
 
 ## 6. Research hygiene
 
-- The P/N statement for odd-spike `X_d) is an application of the paper's OAE/EAO theorems, not a new result. Source: Bašić–Gottlieb–Krnc, [CRIM: A Natural Game on Integer Partitions](https://arxiv.org/abs/2606.16828v1).
+- The P/N statement for odd-spike `X_d` is an application of the paper's OAE/EAO theorems, not a new result. Source: Bašić–Gottlieb–Krnc, [CRIM: A Natural Game on Integer Partitions](https://arxiv.org/abs/2606.16828v1).
 - The 40-parent / 840-child T audit remains finite evidence only.
 - No Grundy value for `X_4`, `X_5`, or the Q family is claimed from finite recursion.
 - PR #5 must remain Draft.
