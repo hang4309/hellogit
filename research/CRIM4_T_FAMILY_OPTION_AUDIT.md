@@ -70,6 +70,22 @@ The branch C checker and independent Python recursion explicitly verify the T me
 - C checks all 40 splits with even totals `m=6,8,10,12` in [run 46245096213](https://github.com/hang4309/open-math-research/actions/runs/46245096213). Its T-option Grundy union is `{0,1,3,4,5}`.
 - Independent Python now checks the same 40 splits through `m=12`, including all candidate SG-one witnesses, in [run 46245359361](https://github.com/hang4309/open-math-research/actions/runs/46245359361). It independently obtains the same option-value union `{0,1,3,4,5}` and reports 1,062,270 memoized states.
 
+**Family-by-family finite breakdown.** The new independent checker also matches the symbolic option taxonomy against literal deletion of every boundary-word letter for all 40 parent splits. It records the following child-family value ranges:
+
+| Option family | Instances | Observed SG values |
+|---|---:|---|
+| End reductions to `T` / staircase | 76 | `{0}` |
+| `P(a,b)` after decrementing `3` | 40 | `{1,3,4,5}` |
+| `U_L` | 154 | `{1,3}` |
+| `U_R` | 190 | `{1,3}` |
+| `V_L` | 154 | `{1,3}` |
+| `V_R` | 154 | `{1,3,4,5}` |
+| `Q` (single `4`) | 72 | `{3}` |
+
+All 840 categorized child instances avoided SG 2 in this finite range. The category-specific value sets are useful proof targets, but none is yet an infinite theorem. In particular, the `P`, `U`, `V`, and `Q` rows still need independent structural proofs.
+
+CI evidence: [run 46246815508](https://github.com/hang4309/open-math-research/actions/runs/46246815508) passed the exact taxonomy-vs-literal-deletion comparison, the 40 T mex masks, and the 40 candidate SG-one witness checks. It also rechecked the unrestricted automaton transcription through total 40.
+
 All of these are finite checks, not an infinite proof. In particular, the observed option-value union is not a theorem about arbitrary `a,b`.
 ## 5. Next proof target
 
