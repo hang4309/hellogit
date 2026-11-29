@@ -81,23 +81,24 @@ The latest checker also verifies that the symbolic option-family list exactly ma
 - Formalize the final family lemmas in Lean only after the combinatorial induction is stable.
 
 
-## 7. Q-family symbolic response reduction (29 November 2026)
+## 7. Q-family symbolic response reduction and Issue #6 audit (29 November 2026)
 
-A new symbolic note is now on this branch: [CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md).
+The current symbolic note is [CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md); the exact fixed-base checker is [crim4_q_base_case_check.py](crim4_q_base_case_check.py).
 
-It defines the single-spike family (X_d(a,b)=(1^a,d,1^b)), writes its partition explicitly, and proves a perpendicular-response lemma: every non-central move from (X_d(a,b)), apart from the one-sided top-row boundary, can be answered to (X_d(a-1,b)) or (X_d(a,b-1)). The proof is by exact row/column indices, not finite enumeration.
+The Q note now contains:
+- the single-spike partition and increment encodings;
+- an exact perpendicular-response index table covering all decrement, merge, and top-row deletion cases, including (a=0), (b=0), and zero increments;
+- the odd-spike SG-zero lemma, deduced from the source OAE and EAO theorems;
+- a complete finite (N=5) Q base-case audit, with all six splits having option-SG sets among ({0,1,2}), ({0,1,2,4}), and ({0,1,2,4,5}), hence mex 3.
 
-For (Q=X_4) with odd (a+b\ge5), central-column deletion gives (X_3(a,b)), which is P by the odd-spike OAE/EAO deduction. The perpendicular-response lemma sends every non-central child, except the one-sided top-row boundary, to an even-total X_4 position in one further move.
+The fixed-base checker also runs a bounded transcription guard for the perpendicular-response map. Its finite range is not the proof; the index argument in the note is symbolic.
 
-**Logical limitation:** if that even-total X_4 target has SG 1, this only proves that the child is not SG 1. It does not exclude SG 3. The previous version incorrectly claimed that it did; that inference is withdrawn.
+**Issue #6 from Claude Code was inspected and its findings accepted.** It correctly identified the (N=4) exceptions:
+- (X_4(u,4-u)), (u=0,...,4): SG (1,1,1,2,2);
+- (X_5(u,4-u)), (u=0,...,4): SG (2,2,4,1,1).
 
-The finite data suggest X_4 even-total SG 1 and X_5 even-total SG 2 in the stable range total >=6, but total-4 exceptions exist:
-- X_4(u,4-u), u=0,...,4: 1,1,1,2,2;
-- X_5(u,4-u), u=0,...,4: 2,2,4,1,1.
+The stable-range candidate formulas must therefore start at total at least 6, not 4. The (N=5) Q cases are handled as a separate finite base case.
 
-Thus the total-5 Q boundary needs explicit handling as well. The genuine remaining obligations are:
-1. prove the stable even-total X_4 SG-1 formula and X_5 SG-2 formula;
-2. provide a separate SG-3 reply (or an independent exclusion certificate) for every non-central Q child;
-3. handle Q(a,0)->S_a without assuming the staircase conjecture.
+**Important logical correction:** a child having a reply to an SG-1 position is only thereby shown not to have SG 1; this does not exclude SG 3. The previous use of the perpendicular response for the no-SG-3 obligation is withdrawn. Q remains unproved. The remaining work is to prove the stable even-total (X_4)/(X_5) lemmas, construct a genuine SG-3 exclusion certificate for every non-central Q option, and handle the one-sided staircase boundary without assuming the staircase conjecture.
 
-The Q result is not proved. Keep PR #5 Draft.
+PR #5 remains Draft and must not be merged without explicit user approval.
