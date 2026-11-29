@@ -115,6 +115,10 @@ All these results are finite exact computations, not proofs for unbounded parame
 See [CRIM4_PROVED_SUBFAMILIES.md](https://github.com/hang4309/open-math-research/blob/main/research/CRIM4_PROVED_SUBFAMILIES.md) for complete proofs from the source's OAE/EAO and balanced-rectair theorems:
 
 - (T(a,b)) is losing for every odd (a+b).
-- (Z_R(u,0,w)) is losing whenever (u,w) have the same parity.
+- (Z_R(u,v,w)) is losing whenever both outer lengths (u,w) are even, for arbitrary middle gap (v).
+- (Z_R(u,0,w)) is losing whenever both outer lengths (u,w) are odd.
+- (D(0,b,0)) is losing for every odd (b).
+
+The complete arguments are in [CRIM4_PROVED_SUBFAMILIES.md](https://github.com/hang4309/open-math-research/blob/main/research/CRIM4_PROVED_SUBFAMILIES.md). These results do not establish the remaining four-family formulas or Conjecture 4.
 
 These are exact infinite subfamily results. They do not establish the remaining four-family conjectures or Conjecture 4.
