@@ -1,10 +1,10 @@
 ## Current live state — 29 November 2026
 
-- Main was at `26bca9447efc874af17446b8430a462d1b8a0389` before this handoff refresh.
-- Main now publicly contains `research/CRIM4_PROVED_SUBFAMILIES.md`; `STATUS.md` and the CRIM branch proof plan/option taxonomy link to it. Latest branch head after those link updates: `f8c7342a0b5b3188464da39313eb2eb797605c04`.
-- Draft PR #5 remains open and unmerged. The PR description records the two proved subfamilies. Its base SHA predates the current main; GitHub currently reports `mergeable_state=unstable`, so recheck/rebase before any merge.
-- Lean CI for the latest branch head is running: [run 46209345461](https://github.com/hang4309/open-math-research/actions/runs/46209345461). It is not a CRIM proof; it is the repository's existing Lean build.
-- The C/Python CRIM verifier sources were not changed in these documentation/proof-note commits. Their last strict successful runs remain [C run 46205562280](https://github.com/hang4309/open-math-research/actions/runs/46205562280) and [Python run 46205578532](https://github.com/hang4309/open-math-research/actions/runs/46205578532).
+- Current `main` head: `8dd6261807f79034a1d70ab4c4663db39590e72c`. The public README, STATUS, HANDOFF and proved-subfamilies note now reflect the latest CRIM results.
+- CRIM branch `crim4-staircase-sg-20261129` head: `05a8f4f71132caf0751ca774aadaa577c2d4e41e`. Its proof plan and option taxonomy link to the main-branch proof note.
+- Draft PR #5 remains open and unmerged. Its head is the CRIM branch above. The PR base snapshot is 32 commits behind current main; GitHub reports the PR clean/mergeable, but keep it Draft and do not merge without user approval.
+- Latest branch Lean CI: [run 46210433948](https://github.com/hang4309/open-math-research/actions/runs/46210433948), successful. Latest main Lean CI: [run 46210575169](https://github.com/hang4309/open-math-research/actions/runs/46210575169), running at the last check. These are repository Lean builds, not CRIM formal proofs.
+- The C/Python CRIM verifier sources were not changed in these proof-note commits. Their last strict successful runs remain [C run 46205562280](https://github.com/hang4309/open-math-research/actions/runs/46205562280) and [Python run 46205578532](https://github.com/hang4309/open-math-research/actions/runs/46205578532).
 
 # Research handoff — 2026-11-29
 
