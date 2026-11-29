@@ -52,8 +52,9 @@ def composition_word(parts: tuple[int, ...]) -> str:
     return "".join("E" * value + "N" for value in parts)
 
 
-def check_child_families(max_m: int = 8) -> int:
+def check_child_families(max_m: int = 8) -> tuple[int, int]:
     checked = 0
+    t_one_witnesses = 0
     for m in range(6, max_m + 1, 2):
         for u in range(1, m + 1):
             for v in range(m - u + 1):
@@ -78,6 +79,24 @@ def check_child_families(max_m: int = 8) -> int:
             t_three = (1,) * a + (3,) + (1,) * b
             g_t = grundy(composition_word(t_three))
             assert g_t == 2, ("T", a, b, g_t)
+
+            # Candidate SG-1 option: remove the left 1 adjacent to 3 if a>b;
+            # otherwise remove the second 1 to the right of 3.
+            if a > b:
+                t_witness = (1,) * (a - 1) + (0, 3) + (1,) * b
+            else:
+                t_witness = (1,) * a + (3, 1, 0) + (1,) * (b - 2)
+            witness_word = composition_word(t_witness)
+            witness_g = grundy(witness_word)
+            witness_options = {
+                grundy(canon(witness_word[:i] + witness_word[i + 1:]))
+                for i in range(len(witness_word))
+            }
+            assert witness_g == 1 and 0 in witness_options and 1 not in witness_options, (
+                "T-SG1-witness", a, b, t_witness, witness_g, witness_options
+            )
+            t_one_witnesses += 1
+
             g_p = grundy(one_domino_word(a, b))
             expected_p = 1 if a > b else (3 if a < b else (5 if m == 6 else 4))
             assert g_p == expected_p, ("even-P", a, b, g_p, expected_p)
@@ -92,7 +111,7 @@ def check_child_families(max_m: int = 8) -> int:
                 expected = 2 if b % 2 == 0 else 0
                 assert g == expected, ("D", a, b, c, g, expected)
                 checked += 1
-    return checked
+    return checked, t_one_witnesses
 
 
 def check_one_domino_family(max_sum: int = 8) -> int:
@@ -153,10 +172,11 @@ def main() -> int:
                 assert got == want, (n, top, one_hole, got, want)
                 checked += 1
     family_checked = check_one_domino_family(8)
-    child_checked = check_child_families(8)
+    child_checked, t_one_witnesses = check_child_families(8)
     print(f"independent string recursion PASS; one-hole positions checked={checked}; "
           f"one-domino cases checked={family_checked}; "
           f"child-family positions checked={child_checked}; "
+          f"T SG-1 witnesses checked={t_one_witnesses}; "
           f"memoized states={grundy.cache_info().currsize}")
     return 0
 
