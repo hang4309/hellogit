@@ -174,8 +174,9 @@ static int check_child_families(void) {
                 parts[k++] = 2;
                 for (int i = 0; i < w; ++i) parts[k++] = 1;
                 const int g = composition_value(parts, k);
-                if (g != 0 && g != 2) {
-                    printf("FAIL ZL(%d,%d,%d)=%d\\n", u, v, w, g);
+                const int expected = (v % 2 == 0) ? 2 : 0;
+                if (g != expected) {
+                    printf("FAIL ZL(%d,%d,%d)=%d expected=%d\\n", u, v, w, g, expected);
                     ok = 0;
                 }
             }
@@ -191,8 +192,9 @@ static int check_child_families(void) {
                 parts[k++] = 0;
                 for (int i = 0; i < w; ++i) parts[k++] = 1;
                 const int g = composition_value(parts, k);
-                if (g != 0 && g != 2) {
-                    printf("FAIL ZR(%d,%d,%d)=%d\\n", u, v, w, g);
+                const int expected = (v % 2 == 0) ? 0 : 2;
+                if (g != expected) {
+                    printf("FAIL ZR(%d,%d,%d)=%d expected=%d\\n", u, v, w, g, expected);
                     ok = 0;
                 }
             }
@@ -233,8 +235,9 @@ static int check_child_families(void) {
                 parts[k++] = 2;
                 for (int i = 0; i < d; ++i) parts[k++] = 1;
                 const int g = composition_value(parts, k);
-                if (g != 0 && g != 2) {
-                    printf("FAIL D(%d,%d,%d)=%d\\n", a, b, d, g);
+                const int expected = (b % 2 == 0) ? 2 : 0;
+                if (g != expected) {
+                    printf("FAIL D(%d,%d,%d)=%d expected=%d\\n", a, b, d, g, expected);
                     ok = 0;
                 }
             }
