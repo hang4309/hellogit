@@ -108,3 +108,13 @@ The independent Python string recursion checks the same families through the sma
 The strengthened exact middle-gap parity checks passed in [C run 46205562280](https://github.com/hang4309/open-math-research/actions/runs/46205562280) and [independent Python run 46205578532](https://github.com/hang4309/open-math-research/actions/runs/46205578532). Python checked 219 child-family positions.
 
 All these results are finite exact computations, not proofs for unbounded parameters.
+
+
+## 6. Proven complementary parity slices
+
+See [CRIM4_PROVED_SUBFAMILIES.md](CRIM4_PROVED_SUBFAMILIES.md) for complete proofs from the source's OAE/EAO and balanced-rectair theorems:
+
+- (T(a,b)) is losing for every odd (a+b).
+- (Z_R(u,0,w)) is losing whenever (u,w) have the same parity.
+
+These are exact infinite subfamily results. They do not establish the remaining four-family conjectures or Conjecture 4.
