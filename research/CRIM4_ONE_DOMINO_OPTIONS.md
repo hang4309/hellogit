@@ -110,25 +110,15 @@ The strengthened exact middle-gap parity checks passed in [C run 46205562280](ht
 All these results are finite exact computations, not proofs for unbounded parameters.
 
 
-## 6. Proven complementary parity slices
-
-See [CRIM4_PROVED_SUBFAMILIES.md](https://github.com/hang4309/open-math-research/blob/main/research/CRIM4_PROVED_SUBFAMILIES.md) for complete proofs from the source's OAE/EAO and balanced-rectair theorems:
-
-- (T(a,b)) is losing for every odd (a+b).
-- (Z_R(u,v,w)) is losing whenever both outer lengths (u,w) are even, for arbitrary middle gap (v).
-- (Z_R(u,0,w)) is losing whenever both outer lengths (u,w) are odd.
-- (D(0,b,0)) is losing for every odd (b).
-
-The complete arguments are in [CRIM4_PROVED_SUBFAMILIES.md](https://github.com/hang4309/open-math-research/blob/main/research/CRIM4_PROVED_SUBFAMILIES.md). These results do not establish the remaining four-family formulas or Conjecture 4.
-
-These are exact infinite subfamily results. They do not establish the remaining four-family conjectures or Conjecture 4.
-
+## 6. Proved P/N classification from the public automaton
 
 The [automaton-based family reduction](https://github.com/hang4309/open-math-research/blob/main/research/CRIM4_AUTOMATON_FAMILY_REDUCTION.md) applies Raghav's public 17-state P/N DFA and proves the unrestricted SG-zero classification:
 - `Z_L(u,v,w)) is P iff `u,w` have opposite parity;
 - `Z_R(u,v,w)) is P iff `u,w` have the same parity;
 - `D(a,b,c)) is P iff `a,c` have the same parity;
-- `T(a,b)) is P iff `a,b` have opposite parity;
-- `P(a,b)) is never P.
+- `T(a,b)` is P iff `a,b` have opposite parity;
+- `P(a,b)` is never P.
 
 No total-parity restrictions are needed. The transition transcription passed 37,884 parameter tuples through total 40 in [CI run 46238697015](https://github.com/hang4309/open-math-research/actions/runs/46238697015). This is a finite consistency check of the symbolic derivation; it does not determine positive Grundy values.
+
+The next positive-nimber task is tracked in [CRIM4_POSITIVE_NIMBER_PROOF_PLAN.md](https://github.com/hang4309/open-math-research/blob/crim4-staircase-sg-20261129/research/CRIM4_POSITIVE_NIMBER_PROOF_PLAN.md). The dedicated [T-family option audit](https://github.com/hang4309/open-math-research/blob/crim4-staircase-sg-20261129/research/CRIM4_T_FAMILY_OPTION_AUDIT.md) records the exhaustive move taxonomy and finite mex evidence; the infinite no-SG-2 proof remains open.
