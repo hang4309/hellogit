@@ -127,6 +127,43 @@ def check_child_families(max_m: int = 8) -> tuple[int, int, tuple[int, ...]]:
     return checked, t_one_witnesses, tuple(sorted(t_option_union))
 
 
+def check_t_family(max_total: int = 12) -> tuple[int, tuple[int, ...]]:
+    """Independent direct SG audit of T(a,b) and its candidate SG-1 witness."""
+    checked = 0
+    option_union: set[int] = set()
+    for total in range(6, max_total + 1, 2):
+        for a in range(total + 1):
+            b = total - a
+            t_word = composition_word((1,) * a + (3,) + (1,) * b)
+            got = grundy(t_word)
+            assert got == 2, ("T", a, b, got)
+            option_values = {
+                grundy(canon(t_word[:i] + t_word[i + 1:]))
+                for i in range(len(t_word))
+            }
+            assert 0 in option_values and 1 in option_values and 2 not in option_values, (
+                "T-mex-mask", a, b, option_values
+            )
+            option_union.update(option_values)
+
+            if a > b:
+                witness = (1,) * (a - 1) + (0, 3) + (1,) * b
+            else:
+                # Since a<=b and a+b>=6 is even, b>=3.
+                witness = (1,) * a + (3, 1, 0) + (1,) * (b - 2)
+            witness_word = composition_word(witness)
+            witness_g = grundy(witness_word)
+            witness_options = {
+                grundy(canon(witness_word[:i] + witness_word[i + 1:]))
+                for i in range(len(witness_word))
+            }
+            assert witness_g == 1 and 0 in witness_options and 1 not in witness_options, (
+                "T-SG1-witness", a, b, witness_g, witness_options
+            )
+            checked += 1
+    return checked, tuple(sorted(option_union))
+
+
 def check_one_domino_family(max_sum: int = 8) -> int:
     checked = 0
     for total in range(max_sum + 1):
@@ -185,11 +222,13 @@ def main() -> int:
                 assert got == want, (n, top, one_hole, got, want)
                 checked += 1
     family_checked = check_one_domino_family(8)
-    child_checked, t_one_witnesses, t_option_union = check_child_families(8)
+    child_checked, t_one_witnesses, child_t_option_union = check_child_families(8)
+    t_checked, t_option_union = check_t_family(12)
     print(f"independent string recursion PASS; one-hole positions checked={checked}; "
           f"one-domino cases checked={family_checked}; "
           f"child-family positions checked={child_checked}; "
           f"T SG-1 witnesses checked={t_one_witnesses}; "
+          f"T family mex splits checked={t_checked}; "
           f"T option SG union={t_option_union}; "
           f"memoized states={grundy.cache_info().currsize}")
     return 0
