@@ -1,11 +1,11 @@
 ## Current live state — 29 November 2026
 
-- Current `main` head: `3f763d6c4d502976cdebc397d967f6bb1cdf1503`. The README, STATUS, HANDOFF, direct source-theorem note, and automaton-family reduction are published.
-- CRIM branch `crim4-staircase-sg-20261129` head: `c1fed2b5ba50e061717371c697aadd08c507cd79`. The proof plan and option taxonomy link to the automaton reduction on main.
-- Draft PR #5 remains open and unmerged. Its head is the CRIM branch above; its base snapshot is 32 commits behind current main. GitHub reports `mergeable_state=unstable`; keep it Draft and do not merge without user approval.
-- Latest branch Lean CI: [run 46211275236](https://github.com/hang4309/open-math-research/actions/runs/46211275236), in progress at the last check. Latest main Lean CI: [run 46211342902](https://github.com/hang4309/open-math-research/actions/runs/46211342902), also in progress. These are repository Lean builds, not CRIM formal proofs.
-- The C/Python CRIM verifier sources were not changed. Their last strict successful runs remain [C run 46205562280](https://github.com/hang4309/open-math-research/actions/runs/46205562280) and [Python run 46205578532](https://github.com/hang4309/open-math-research/actions/runs/46205578532).
-- New central result: [CRIM4_AUTOMATON_FAMILY_REDUCTION.md](https://github.com/hang4309/open-math-research/blob/main/research/CRIM4_AUTOMATON_FAMILY_REDUCTION.md) applies Raghav's public 17-state P/N automaton to prove the SG-zero branch of all four child families and that `P(a,b)` is never SG zero. It is prior-work application, not a new automaton.
+- Current `main` head: `49ce3e0d478b6c327a01e031048570dc5f9e0116`. README, STATUS, HANDOFF, direct source-theorem note, and [automaton family reduction](https://github.com/hang4309/open-math-research/blob/main/research/CRIM4_AUTOMATON_FAMILY_REDUCTION.md) are public.
+- CRIM branch `crim4-staircase-sg-20261129` head: `4dc60c59031eee92d7528877b11b10735a9d41ae`. It includes the finite automaton transcription checker and updated positive-nimber proof plan.
+- Draft PR #5 remains open and unmerged. Its head is the CRIM branch above; its base snapshot is 32 commits behind current main. GitHub reports mergeability as unknown at the last fetch; keep it Draft and do not merge without user approval.
+- Latest branch Lean CI: [run 46212227923](https://github.com/hang4309/open-math-research/actions/runs/46212227923), in progress. Latest branch CRIM finite cross-check: [run 46212083008](https://github.com/hang4309/open-math-research/actions/runs/46212083008), successful. Latest main Lean CI: [run 46212256483](https://github.com/hang4309/open-math-research/actions/runs/46212256483), in progress. Repository Lean builds are not CRIM formal proofs.
+- The automaton transcription checker passed 19,965 parameter tuples through total 40. The infinite SG-zero branch claims follow from the symbolic transition calculations and Raghav's public 17-state P/N automaton theorem, not from the finite checker.
+- The C/Python CRIM SG verifier sources were not changed. Their last strict successful runs remain [C run 46205562280](https://github.com/hang4309/open-math-research/actions/runs/46205562280) and [Python run 46205578532](https://github.com/hang4309/open-math-research/actions/runs/46205578532).
 
 # Research handoff — 2026-11-29
 
