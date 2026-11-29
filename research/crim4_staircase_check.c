@@ -161,6 +161,8 @@ static int has(uint32_t mask, int value) {
 static int check_child_families(void) {
     int ok = 1;
     int parts[32];
+    int t_checked = 0;
+    uint32_t t_option_union = 0;
 
     /* Even one-count: one-zero and one-three families, and even P(a,b). */
     for (int m = 6; m <= 12; m += 2) {
@@ -209,6 +211,16 @@ static int check_child_families(void) {
             const int g = composition_value(parts, k);
             if (g != 2) {
                 printf("FAIL T(%d,%d)=%d\\n", a, b, g);
+                ok = 0;
+            }
+
+            int t_len = 0;
+            const uint64_t t_word = composition_word(parts, k, &t_len);
+            const uint32_t t_options = follower_values(t_word, t_len);
+            t_option_union |= t_options;
+            ++t_checked;
+            if (!has(t_options, 0) || !has(t_options, 1) || has(t_options, 2)) {
+                printf("FAIL T mex mask (%d,%d): %u\\n", a, b, t_options);
                 ok = 0;
             }
 
@@ -275,6 +287,15 @@ static int check_child_families(void) {
         }
     }
 
+    printf("T mex audit: %d splits; option SG union={", t_checked);
+    int first_t = 1;
+    for (int value = 0; value < 32; ++value) {
+        if (has(t_option_union, value)) {
+            printf("%s%d", first_t ? "" : ",", value);
+            first_t = 0;
+        }
+    }
+    puts("}");
     puts(ok ? "CHILD-FAMILY PATTERNS PASS (finite data only)" :
               "CHILD-FAMILY PATTERNS FAIL");
     return ok;
