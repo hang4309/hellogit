@@ -3,8 +3,8 @@
 - Canonical repository: https://github.com/hang4309/open-math-research
 - Current `main` head before this handoff refresh: `dbb0d14673bd393c8aa12437be9ea0fbb5078683`.
 - Active research branch `crim4-staircase-sg-20261129` head: `26ef3894c966ea67acc7e93df6261e2b315ab1c0`.
-- Draft PR #5: open, Draft, unmerged; head matches the research branch; GitHub last reported `mergeable_state=clean`. Do not merge without explicit user approval.
-- Latest branch Lean CI: [run 46247012920](https://github.com/hang4309/open-math-research/actions/runs/46247012920), successful. Latest main Lean CI: [run 46247202852](https://github.com/hang4309/open-math-research/actions/runs/46247202852), successful. These are repository Lean builds, not a CRIM formal proof.
+- Draft PR #5: open, Draft, unmerged; head matches the research branch. The latest PR API read returned `mergeable_state=unknown` (mergeability recalculation); keep it Draft and do not merge without explicit user approval.
+- Latest branch Lean CI: [run 46247012920](https://github.com/hang4309/open-math-research/actions/runs/46247012920), successful. Latest completed main Lean CI before this handoff refresh: [run 46247202852](https://github.com/hang4309/open-math-research/actions/runs/46247202852), successful. The handoff commit starts a fresh main CI; re-fetch its status in the next window. These are repository Lean builds, not a CRIM formal proof.
 - Latest T-family option-taxonomy finite audit: [run 46246815508](https://github.com/hang4309/open-math-research/actions/runs/46246815508), successful. It checked 40 even-total parent splits (totals 6, 8, 10, 12), 840 categorized children, and equality between the symbolic move-family list and literal boundary-word deletion.
 - Independent T-family finite mex check: [run 46245359361](https://github.com/hang4309/open-math-research/actions/runs/46245359361), successful; 40 splits, candidate SG-1 witnesses, 1,062,270 memoized states. C cross-check: [run 46245096213](https://github.com/hang4309/open-math-research/actions/runs/46245096213), successful.
 - Unrestricted P/N classification is proved by applying Raghav's public 17-state CRIM automaton; the derivation is in [CRIM4_AUTOMATON_FAMILY_REDUCTION.md](research/CRIM4_AUTOMATON_FAMILY_REDUCTION.md). It gives P iff: `Z_L(u,v,w)`, outer lengths `u,w` have opposite parity; `Z_R(u,v,w)`, outer lengths `u,w` have the same parity; `D(a,b,c)`, outer lengths `a,c` have the same parity; `T(a,b)`, outer lengths `a,b` have opposite parity. The one-domino `P(a,b)` family is never a P-position.
@@ -178,13 +178,13 @@ Hourly automation **Math GitHub Watch** is enabled:
 - It checks Gmail for GitHub Actions, CI annotations, PR reviews/comments, merge conflicts, security notices, issues/releases, and cross-checks live GitHub status/commit SHA.
 - Reuse it; do not create a duplicate.
 
-The latest Gmail search surfaced a cluster of old CRIM failure notifications for earlier commits through fb3cb23. The exact parity C/Python runs above succeeded. Treat those emails as historical unless a live run at the current SHA is failing. No PR #5 review comments were present at the last check.
+An earlier Gmail search surfaced a cluster of old CRIM failure notifications for commits through fb3cb23; treat those as historical. The latest Gmail search returned no new GitHub/CRIM notices. No PR #5 review comments were present at the last check.
 
 ## GitHub state at handoff preparation
 
 - `main` head: `dbb0d14673bd393c8aa12437be9ea0fbb5078683` before this HANDOFF refresh.
 - CRIM branch `crim4-staircase-sg-20261129` head: `26ef3894c966ea67acc7e93df6261e2b315ab1c0`.
-- PR #5: open, Draft, unmerged; head equals the CRIM branch; GitHub reported mergeable / clean at the last fetch.
+- PR #5: open, Draft, unmerged; head equals the CRIM branch; latest API read returned mergeability unknown while GitHub recalculates.
 - No new GitHub/CRIM email notifications were returned by the latest Gmail search.
 - Main Lean CI [run 46247202852](https://github.com/hang4309/open-math-research/actions/runs/46247202852) and branch Lean CI [run 46247012920](https://github.com/hang4309/open-math-research/actions/runs/46247012920) both passed. T-family finite taxonomy CI [run 46246815508](https://github.com/hang4309/open-math-research/actions/runs/46246815508) passed.
 - Re-fetch all refs, PR, Actions and relevant Gmail notices when starting the next window; these identifiers are a snapshot, not permanent truth.
