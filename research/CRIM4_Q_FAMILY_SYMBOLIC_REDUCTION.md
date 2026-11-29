@@ -54,9 +54,7 @@ These cases are exhaustive because the increment encoding has only three legal m
 
 ## 3. Perpendicular-response lemma with all boundary indices
 
-Let the increment sequence be
-`c=(c_1,...,c_{N+1})=(1^a,d,1^b)`, with (N=a+b), and let
-`s_i=c_1+...+c_i) be the bottom-to-top row lengths.
+Let the increment sequence be `c=(c_1,...,c_{N+1})=(1^a,d,1^b)`, where `N=a+b`. Let `s_i=c_1+...+c_i` be the bottom-to-top row lengths.
 
 The response used below is the standard perpendicular response:
 - after deleting bottom-to-top row (i), delete column (s_i) of the resulting partition;
@@ -84,6 +82,8 @@ A separate transcription guard is in `research/crim4_q_base_case_check.py`. It c
 
 ## 4. The SG-zero witness is an infinite theorem
 
+The source definitions and hypotheses are explicit. For a partition `lambda=[lambda_1,...,lambda_r]` with conjugate `lambda'`, the paper defines OAE by requiring both `lambda_i` and `lambda'_i` to be even for every odd index `i`; EAO requires both to be odd for every even index `i` (Section 2.2, p. 4). Theorem 1 states that every OAE partition is a P-position. Theorem 2 states that an EAO partition is a P-position if and only if it has even Dyson rank, under the hypotheses `lambda_1>1` columns and `r>1` rows (Section 3.2, pp. 8-9; arXiv:2606.16828v1).
+
 A useful source-theorem application is available for every odd spike, not just `d=3`.
 
 **Lemma.** If `d>=3` is odd and `a+b` is odd, then `X_d(a,b)` is a P-position.
@@ -99,7 +99,7 @@ There are two parity cases.
 - If `a` is even and `b` is odd, then the partition is OAE: every odd-indexed row has even length, and every odd-indexed column has even height. For rows, the upper block has lengths `N+d+1-i`; since `N+d` is even, these are even at odd `i`. In the lower block, `b+1` is even, so odd row indices correspond to odd offsets `t`, and `a+1-t` is even. For columns, the heights are `N+2-j` for `j<=a`, `b+1` for `a<j<=a+d`, and `N+d+1-j` for `j>a+d`; these are all even at odd `j`.
 - If `a` is odd and `b` is even, then the partition is EAO: every even-indexed row has odd length, and every even-indexed column has odd height. The same formulas show this, since `b+1` is odd, `a+1` is even, and `N+d+1` is odd.
 
-In the second case the Dyson rank is `d-1`, which is even. The paper's OAE theorem and its EAO-even-rank theorem therefore make both cases P-positions. This is an application of the source's theorems, not a new P/N result. `QED`
+In the second case the number of rows is `r=N+1>1`, the number of columns is `lambda_1=N+d>1`, and the Dyson rank is `|r-lambda_1|=d-1`, which is even. Thus Theorem 2 applies. In the first case Theorem 1 applies without further hypotheses. This is an application of the source's theorems, not a new P/N result. `QED`
 
 In particular, both `X_3(a,b)` and `X_5(a,b)` are P when `a+b` is odd.
 
@@ -157,7 +157,7 @@ Consequently, the odd-spike P lemma, the exact perpendicular-response map, and t
 
 ## 6. Research hygiene
 
-- The P/N statement for odd-spike `X_d` is an application of the paper's OAE/EAO theorems, not a new result. Source: Bašić–Gottlieb–Krnc, [CRIM: A Natural Game on Integer Partitions](https://arxiv.org/abs/2606.16828v1).
+- The P/N statement for odd-spike `X_d` is an application of Theorem 1 (OAE) and Theorem 2 (EAO, requiring more than one row and column and even Dyson rank), not a new result. Source: Bašić–Gottlieb–Krnc, [CRIM: A Natural Game on Integer Partitions](https://arxiv.org/abs/2606.16828v1), Sections 2.2 and 3.2.
 - The 40-parent / 840-child T audit remains finite evidence only.
 - No Grundy value for `X_4`, `X_5`, or the Q family is claimed from finite recursion.
 - PR #5 must remain Draft.
