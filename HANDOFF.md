@@ -10,7 +10,7 @@ $$
 $$
 因此整条 **Q(4,b) 不取 2（b>=1）** 已有符号证明。下一窗只继续 Q，承接这些结果推进偶偶 X5 的 u=4 部分；完整 X5 主引理、一般 Q 不取 2、精确 Q=3 均未证明。
 
-下方原有总交接按字节完整保留为历史记录。它的旧 SHA、邮件/CI 快照和启动提示不代表当前断点。前一版 Q 交接可在用户指定的 [06c127f 固定版本](https://github.com/hang4309/open-math-research/blob/06c127f867f866950712377ec5a25139c9a8f7f0/HANDOFF.md) 查阅；无需搬运旧聊天或重做其中已证部分。
+下方原有总交接除修正 3 处反引号排版外逐字保留为历史记录。它的旧 SHA、邮件/CI 快照和启动提示不代表当前断点。前一版 Q 交接可在用户指定的 [06c127f 固定版本](https://github.com/hang4309/open-math-research/blob/06c127f867f866950712377ec5a25139c9a8f7f0/HANDOFF.md) 查阅；无需搬运旧聊天或重做其中已证部分。
 
 ## 1. 分支、固定版本与读取顺序
 
@@ -127,7 +127,7 @@ $$
 
 ## 以下完整保留原有总交接（历史快照）
 
-原文来源：[main@f82d732/HANDOFF.md](https://github.com/hang4309/open-math-research/blob/f82d7321cad795548e12c22adcfe503092250e91/HANDOFF.md)。下方内容逐字保留；其中“Current”“latest”“下一步”等措辞属于该旧快照，当前 Q 续接请以上文为准。
+原文来源：[main@f82d732/HANDOFF.md](https://github.com/hang4309/open-math-research/blob/f82d7321cad795548e12c22adcfe503092250e91/HANDOFF.md)。下方内容除修正 3 处反引号排版外逐字保留；其中“Current”“latest”“下一步”等措辞属于该旧快照，当前 Q 续接请以上文为准。
 
 ---
 
@@ -137,7 +137,7 @@ $$
 - Current `main` head before this handoff refresh: `7872fb0b96208be63af4bac4bd038449e1f76a18`. Latest main Lean CI [run 46285903989](https://github.com/hang4309/open-math-research/actions/runs/46285903989) passed.
 - Active research branch `crim4-staircase-sg-20261129` head: `9172061b1785705cc4b5d95355b536c7925c61a0`.
 - Draft PR #5: open, Draft, unmerged. GitHub reports `mergeable=false` / `mergeable_state=dirty` against base SHA `719e5f86e362dec284885ec2377d2d35e4d380e6`; do not merge. It needs a separate base-sync/conflict-resolution pass before any future merge, and user approval is required.
-- Latest completed CRIM finite-check CI [run 46286349753](https://github.com/hang4309/open-math-research/actions/runs/46286349753) passed at Q-note commit `8a30d5989fa347b06efb16dadc485fef5f6ae835). It ran the C finite verifier, independent Python recursion, 17-state automaton transcription, exact odd one-domino base checker (totals 1, 3, 5), and Q total-five/cross-axis boundary checker. The one-domino checker assertion was corrected after the first run exposed an overly strong witness-key assertion; the failed development run [46286014849](https://github.com/hang4309/open-math-research/actions/runs/46286014849) is retained transparently.
+- Latest completed CRIM finite-check CI [run 46286349753](https://github.com/hang4309/open-math-research/actions/runs/46286349753) passed at Q-note commit `8a30d5989fa347b06efb16dadc485fef5f6ae835`). It ran the C finite verifier, independent Python recursion, 17-state automaton transcription, exact odd one-domino base checker (totals 1, 3, 5), and Q total-five/cross-axis boundary checker. The one-domino checker assertion was corrected after the first run exposed an overly strong witness-key assertion; the failed development run [46286014849](https://github.com/hang4309/open-math-research/actions/runs/46286014849) is retained transparently.
 - Latest branch Lean CI before the most recent note/plan updates: [run 46285598985](https://github.com/hang4309/open-math-research/actions/runs/46285598985), successful. Main Lean CI [run 46285903989](https://github.com/hang4309/open-math-research/actions/runs/46285903989), successful.
 - Lean CI builds the repository's existing Lean targets; it does **not** formalize the CRIM positive-Grundy proofs. The Python scripts are exact finite base certificates, not infinite proofs.
 - Claude Code audit issues [#6](https://github.com/hang4309/open-math-research/issues/6) and [#7](https://github.com/hang4309/open-math-research/issues/7) have been inspected and their requested documentation/base-case fixes are complete. The stable-range conjectures and the infinite Q/T/staircase proofs remain open.
@@ -212,7 +212,7 @@ Then the staircase follower set is {0,3} for n=3,5 (mex 1), and {0,1,3} for odd 
 ### Four child-family conjectures and current proof status
 
 Use the increment encoding in [CRIM4_COMPOSITION_GAME.md](research/CRIM4_COMPOSITION_GAME.md). The four option families from the one-domino parent are:
-- `Z_L(u,v,w)=(1^u,0,1^v,2,1^w)), with `u>=1`;
+- `Z_L(u,v,w)=(1^u,0,1^v,2,1^w)`, with `u>=1`;
 - `Z_R(u,v,w)=(1^u,2,1^v,0,1^w)`;
 - `D(a,b,c)=(1^a,2,1^b,2,1^c)`;
 - `T(a,b)=(1^a,3,1^b)`.
@@ -284,7 +284,7 @@ Total: 840 child instances. The checker verifies that the symbolic option-family
 ### Next CRIM work: exact continuation order
 
 1. Start from [CRIM4_T_FAMILY_OPTION_AUDIT.md](research/CRIM4_T_FAMILY_OPTION_AUDIT.md), not from old chat summaries.
-2. Prove the `Q) family (single increment 4) first; finite data show SG 3 in all 72 T-child instances.
+2. Prove the `Q` family (single increment 4) first; finite data show SG 3 in all 72 T-child instances.
 3. Prove `U_L/U_R` families next; finite data show values in `{1,3}` on the T-child ranges.
 4. Prove `V_L` then `V_R`; finite data show `V_L` in `{1,3}`, `V_R` in `{1,3,4,5}`.
 5. Prove the required positive Grundy values of `P(a,b)` independently; the P/N automaton only says these positions are non-P.
