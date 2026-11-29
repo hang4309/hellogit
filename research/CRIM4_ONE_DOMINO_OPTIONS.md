@@ -41,7 +41,7 @@ For `P(a,b)=(1^a,2,1^b)`, the options fall into the following exact classes.
 1. Decrement the first left `1` (if `a>=1`): after trimming the leading zero, this is `P(a-1,b)`.
 2. Decrement an internal left `1` at position `j`, `2<=j<=a`:
    `(1^(j-1),0,1^(a-j),2,1^b)`.
-3. Decrement the central `2`: this gives the all-ones composition `(1^(a+b+1))), i.e. `S_(a+b+1)`.
+3. Decrement the central `2`: this gives the all-ones composition `(1^(a+b+1))`, i.e. `S_(a+b+1)`.
 4. Decrement a right `1` at position `t`, `1<=t<=b`:
    `(1^a,2,1^(t-1),0,1^(b-t))`.
 
@@ -59,7 +59,7 @@ For `P(a,b)=(1^a,2,1^b)`, the options fall into the following exact classes.
 ### Top-row deletion
 
 - If `b>=1`, deleting the last increment gives `P(a,b-1)`.
-- If `b=0`, it deletes the central `2` and gives `(1^a)), the staircase `S_a` (empty when `a=0`).
+- If `b=0`, it deletes the central `2` and gives `(1^a)`, the staircase `S_a` (empty when `a=0`).
 
 This list is exhaustive because it enumerates every positive-increment decrement, every adjacent-pair merge, and the one last-increment deletion.
 
@@ -86,3 +86,45 @@ The options of `P(a,b)` introduce three new kinds of families:
 A proof must classify enough of these families to establish the required mex masks uniformly. It is not enough to compute more one-domino instances or to prove only the recurrence for the staircase positions.
 
 The next attack is to find response pairings between these option families, ideally using the source's parallel/perpendicular response machinery and meld lemmas. Every proposed pairing must be checked against the exact option taxonomy above, including the edge cases `a=0`, `b=0`, `a=1`, and `b=1`.
+
+## 5. Empirical child-family reduction (new proof target)
+
+The exact option taxonomy splits the children of an odd-sum one-domino position into four structured families. Finite exact recursion suggests the following stronger family lemmas.
+
+Define:
+- `Z_L(u,v,w)=(1^u,0,1^v,2,1^w)`, with `u>=1`;
+- `Z_R(u,v,w)=(1^u,2,1^v,0,1^w)`, with `u>=0`;
+- `D(a,b,c)=(1^a,2,1^b,2,1^c)`;
+- `T(a,b)=(1^a,3,1^b)`.
+
+The parameter totals below count the number of 1-increments, not the sum of all increments.
+
+### Candidate child-family lemmas
+
+For even `m>=6):
+1. Every `Z_L(u,v,w)` and `Z_R(u,v,w)` with `u+v+w=m` has Grundy value in `{0,2}`.
+2. Every `T(a,b)` with `a+b=m` has Grundy value exactly 2.
+3. For the even-sum one-domino positions `P(a,b)` with `a+b=m`:
+   - `G(P(a,b))=1` if `a>b`;
+   - `G(P(a,b))=3` if `a<b`;
+   - `G(P(a,a))=5` when `m=6), and `4` for even `m>=8`.
+
+For odd `m>=5), every `D(a,b,c)` with `a+b+c=m` appears to have Grundy value in `{0,2}`.
+
+These are finite-data conjectures, not theorems. The C DP has now been extended to test the full parameter ranges that fit in its length-30 table; the independent Python checker tests the smaller cases.
+
+### Why these lemmas would prove the odd one-domino formula
+
+Let `P(a,b)) have odd `a+b>=7`.
+
+- The central decrement gives an even staircase, hence SG 0.
+- Every internal decrement of a 1 gives a `Z_L` or `Z_R` child, with SG in `{0,2}).
+- Every merge of two 1s gives a `D) child, with SG in `{0,2}).
+- Every merge of the central 2 with an adjacent 1 gives a `T) child, with SG 2.
+- The remaining end decrement/top-row deletion moves are even-sum one-domino positions `P(a-1,b)` and `P(a,b-1)`, whose candidate formula determines whether they have SG 1 or avoid it.
+
+If `a<b`, both even-sum P-children have no SG 1 (they are on the left-heavy/right-heavy side or diagonal), while the other child families have values only 0 or 2. Thus the mex is 1.
+
+If `a>b`, the child `P(a,b-1)` is even-sum with first parameter larger, so it has SG 1; a `T)-child supplies SG 2, and the central decrement supplies SG 0. All child-family lemmas exclude SG 3, so the mex is 3.
+
+This reduces the staircase proof to four explicit family lemmas. The remaining hard work is to prove the `Z`, `D`, `T`, and even-`P` classifications by parallel/perpendicular response strategies or another structural invariant.
