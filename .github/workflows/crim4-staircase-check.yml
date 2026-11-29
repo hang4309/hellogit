@@ -6,6 +6,7 @@ on:
     paths:
       - 'research/crim4_staircase_check.c'
       - 'research/crim4_staircase_check.py'
+      - 'research/crim4_family_automaton_check.py'
       - '.github/workflows/crim4-staircase-check.yml'
   workflow_dispatch:
 
@@ -24,3 +25,5 @@ jobs:
         run: /tmp/crim4-check 15
       - name: Cross-check by independent memoized string recursion and one-domino cases through a+b=8
         run: python3 research/crim4_staircase_check.py 8
+      - name: Verify public 17-state automaton family transition formulas
+        run: python3 research/crim4_family_automaton_check.py --max-total 40
