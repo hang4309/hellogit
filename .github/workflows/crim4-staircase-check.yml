@@ -7,6 +7,10 @@ on:
       - 'research/crim4_staircase_check.c'
       - 'research/crim4_staircase_check.py'
       - 'research/crim4_family_automaton_check.py'
+      - 'research/crim4_one_domino_odd_base_check.py'
+      - 'research/crim4_q_base_case_check.py'
+      - 'research/CRIM4_ONE_DOMINO_OPTIONS.md'
+      - 'research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md'
       - '.github/workflows/crim4-staircase-check.yml'
   workflow_dispatch:
 
@@ -27,3 +31,7 @@ jobs:
         run: python3 research/crim4_staircase_check.py 8
       - name: Verify public 17-state automaton family transition formulas
         run: python3 research/crim4_family_automaton_check.py --max-total 40
+      - name: Check exact odd one-domino base cases (totals 1, 3 and 5)
+        run: python3 research/crim4_one_domino_odd_base_check.py
+      - name: Check Q total-five base cases and perpendicular-response boundaries
+        run: python3 research/crim4_q_base_case_check.py
