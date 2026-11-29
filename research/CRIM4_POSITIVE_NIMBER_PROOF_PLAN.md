@@ -24,23 +24,23 @@ These are conjectural positive-nimber formulas. The automaton proves only the ze
 For any proposed SG-2 family position `X`, the proof must establish:
 
 1. **A zero option:** exhibit a legal move to a P-position. The automaton now classifies P/N for all members of the child families, so this part can be searched symbolically by parameter parity.
-2. **A one option:** exhibit a legal move to a position already proved to have SG 1. The candidate may be a one-domino `P)-position or a new auxiliary shape; it must not be inferred from finite data.
+2. **A one option:** exhibit a legal move to a position already proved to have SG 1. The candidate may be a one-domino `P`-position or a new auxiliary shape; it must not be inferred from finite data.
 3. **No two option:** for every legal move `X -> Y`, prove `G(Y) != 2`. A sufficient certificate is either (a) `Y` is P, or (b) `Y` has a legal move to a position of SG 2. This is the central response-pairing obligation.
 
-For proposed SG-1 positions `X`, prove that they have a zero option and that no option has SG 1. A sufficient exclusion certificate for each child `Y) is either `Y` is P, or `Y` has an option of SG 1. Keep these two certificate types separate; a P/N classification alone cannot exclude positive nimbers.
+For proposed SG-1 positions `X`, prove that they have a zero option and that no option has SG 1. A sufficient exclusion certificate for each child `Y` is either `Y` is P, or `Y` has an option of SG 1. Keep these two certificate types separate; a P/N classification alone cannot exclude positive nimbers.
 
 ## 3. Where the current option taxonomy leads
 
 For `P(a,b)=(1^a,2,1^b)`, the exhaustive move list in [CRIM4_ONE_DOMINO_OPTIONS.md](CRIM4_ONE_DOMINO_OPTIONS.md) produces:
-- zero-containing `Z_L/Z_R) positions from decrementing an internal 1;
-- two-domino `D) positions from merging adjacent 1s;
-- three-increment `T) positions from merging the central 2 with a neighboring 1;
+- zero-containing `Z_L/Z_R` positions from decrementing an internal 1;
+- two-domino `D` positions from merging adjacent 1s;
+- three-increment `T` positions from merging the central 2 with a neighboring 1;
 - one-domino positions of smaller total from end moves;
 - an odd staircase from decrementing the central 2.
 
 The unrestricted P/N theorem now determines exactly which of these options are zero. This removes the old need to split the proof by total parity just to locate P-options.
 
-For `Z_L,Z_R,D,T), however, a move can create an additional zero, an additional 2, or a larger increment (4 or more). The current four-family list is therefore not closed under all options. A proof cannot simply assume the four candidate formulas recursively. It needs either:
+For `Z_L,Z_R,D,T`, however, a move can create an additional zero, an additional 2, or a larger increment (4 or more). The current four-family list is therefore not closed under all options. A proof cannot simply assume the four candidate formulas recursively. It needs either:
 - a finite set of auxiliary shape families closed under a chosen response map; or
 - a direct pairing that sends every non-P child to a known SG-2 position; or
 - a stronger invariant that controls the mex without classifying every child individually.
@@ -56,6 +56,9 @@ Start with `T(a,b)` because it has one exceptional increment and its option taxo
 
 ## 5. First attack: the T(a,b) family
 
+The exhaustive move taxonomy and current finite mex-mask evidence are recorded in [CRIM4_T_FAMILY_OPTION_AUDIT.md](CRIM4_T_FAMILY_OPTION_AUDIT.md). The key unresolved point is still the infinite no-SG-2 response map.
+
+
 Take `a+b=m` even with `m>=6`, so the candidate is `G(T(a,b))=2`.
 
 **Zero option is now explicit.** If `b>0`, delete the last increment to reach `T(a,b-1)`, whose two outer lengths have opposite parity; the unrestricted P/N automaton says it is P. If `b=0`, then `a=m` is even and deleting the final increment `3` leaves the even staircase `S_a`, which is P by the source theorem.
@@ -64,7 +67,7 @@ Take `a+b=m` even with `m>=6`, so the candidate is `G(T(a,b))=2`.
 - If `a>b`, decrement the `1` immediately to the left of `3`, giving `(1^(a-1),0,3,1^b)`.
 - If `a<=b`, decrement the second `1` to the right of `3`, giving `(1^a,3,1,0,1^(b-2))`.
 
-The C and independent Python checks now include this proposed witness and verify its local mex mask (an option of SG 0, no option of SG 1). C checked all 40 splits with even totals 6, 8, 10, and 12; [run 46240045030](https://github.com/hang4309/open-math-research/actions/runs/46240045030) passed. Independent Python checked 16 splits at totals 6 and 8; [run 46240069554](https://github.com/hang4309/open-math-research/actions/runs/46240069554) passed. This is not yet an infinite lemma.
+The C and independent Python checks now include this proposed witness and verify its local mex mask (an option of SG 0, no option of SG 1). C checked all 40 splits with even totals 6, 8, 10, and 12; [run 46245096213](https://github.com/hang4309/open-math-research/actions/runs/46245096213) passed. Independent Python checked 16 splits at totals 6 and 8; [run 46245096213](https://github.com/hang4309/open-math-research/actions/runs/46245096213) passed. This is not yet an infinite lemma.
 
 **Remaining T obligation:** for every legal option `Y` of `T(a,b)`, prove `G(Y)!=2`. The next search is for a uniform reply from each non-P child to a previously proved SG-2 position, or a pair of explicit options of SG 0, 1, and 2 showing `G(Y)>=3`. Do not promote the T formula until this no-two-option condition is proved.
 
