@@ -1,0 +1,32 @@
+{
+  "core_manifest_sha256": "cd5debae91965ee486f6aef571bb33fc978e60192731b48f262246f7701a979b",
+  "reviewer": {
+    "accepted": true,
+    "P0": 0,
+    "P1": 0,
+    "directory": "q_d4_publication_review",
+    "manifest": "SHA256SUMS.txt",
+    "manifest_sha256": "db3f741b9becf792f22c31d1829ea9125671eedfedb6edc5ccb7a10fc275dc11",
+    "manifest_hash_file": "SHA256SUMS.sha256.txt",
+    "report": "REPORT_PUBLICATION.md",
+    "report_sha256": "cff72d77f1b697d47d2c2c40df5b6afb726766f9460958a197f65a3d3315f349",
+    "execution_history": "11 recorded payload invocations including one publication checker, plus 12 nested read-only git commands; all 23 exit 0. No mathematical rerun."
+  },
+  "verifier": {
+    "accepted": true,
+    "P0": 0,
+    "P1": 0,
+    "directory": "q_d4_fresh_verification/sealed_publication",
+    "manifest": "SHA256SUMS.txt",
+    "manifest_sha256": "52557964d40ce1068e2b3b1b75c8b920a14b576f62e30fd48f8dd83e38818e61",
+    "report": "INDEPENDENT_PUBLICATION_VERDICT.md",
+    "report_sha256": "eeec24206f32415f211cf203cadd111088bb7de58ecd2318a9641d917c0fadbc",
+    "execution_history": "Eight publication read/check runs: exits 0,0,0,1,0,1,0,0. Run-004 omitted run.json metadata; run-006 incorrectly required aliases where exact tuples were present. Both retained, with no core modification. Run-008 completed all required byte/archive/scope/link checks. No mathematical rerun."
+  },
+  "extra_receipts": [
+    {
+      "directory": "q_d4_fresh_verification/publication_work/runs/run-009",
+      "destination": "verifier_publication_seal_receipt"
+    }
+  ]
+}

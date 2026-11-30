@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/runs/run-004/executed_source.py", line 278, in <module>
+    verified['B']=verify_family('B',B,odd,gap_B,gap_profiles[1],(12,10,2,8))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/runs/run-004/executed_source.py", line 250, in verify_family
+    ops=[re.match(r'(?:D\d+|M\d+|drop)',x).group(0) for x in ops]
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'group'

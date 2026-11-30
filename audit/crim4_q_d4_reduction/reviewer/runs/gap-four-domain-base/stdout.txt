@@ -1,0 +1,136 @@
+### Inputs already proved in the repository
+
+We use conjugation invariance, the exact row and rectangle values, the
+protected-ends P/N lemma, the odd-spike odd-total P lemma, and the S2
+note's formulas
+$$
+\begin{array}{c|cc}
+ & c\text{ odd}&c\text{ even}\\\hline
+(1,c),(c,1)&0&3\\
+(1,c,0)&3&1\\
+(1,c,1)&1&2\\
+(1,0,c),(2,c)&3&0\\
+(1,1,c)&1&2\\
+(1,1,c,0)&2&0.
+\end{array}
+$$
+The final row in the published note has odd c>=3. Its c=1 case follows
+from the elementary base below. The remaining rows hold for c>=1.
+
+Hooks (1,0^k,c), k>=0,c>=1, have value 3 when k+c is even and 0 when
+k+c is odd. This is exactly the already-public hook theorem: the
+partition has width c+1 and height k+2, both at least 2, and SG is
+3 when these dimensions have different parity and 0 otherwise.
+A zero last increment is a column and is treated separately below.
+
+We also use the following direct two-increment facts (or derive them
+immediately by the four legal move types): (3,c) is P for odd c and
+SG 2 for positive even c; (4,c) is P for even c and SG 3 for odd c.
+For (3,c_even), the two decrement children are P and the two row
+children are odd rows of value 1. For (4,c_odd), the two decrement
+children are P and its row children have values 1 and 2.
+
+### 1. Small base needed to include a width-one rectangle after S2
+
+Let B=(2,0,1). Its distinct options have values
+$$
+G(1,0,1)=3,\quad G(2,0,0)=2,\quad G(2,1)=3,\quad G(2,0)=0,
+$$
+so G(B)=1.
+Let C=(2,1,1). Its complete options are
+$$
+(1,1,1),\ (2,0,1),\ (2,1,0),\ (3,1),\ (2,2),\ (2,1).
+$$
+Their values are respectively 1,1,0,0,0,3, giving G(C)=2.
+Here S3=(1,1,1)=1 is already proved by the S2 note's K_1 formula.
+The three asserted zeros follow from the P/N automaton.
+Since (1,1,1,0) is conjugate to C, it also has value 2.
+Thus G(1,1,c,0)=2 holds for every positive odd c, including c=1.
+
+### 2. Row and rectangle families ending after two leading zeros
+
+Write
+$$
+D_c=(2,0,c),\quad R_c=(1,1,0,c).
+$$
+For positive c,
+$$
+G(D_c)=\begin{cases}1&c\text{ odd},\\2&c\text{ even},\end{cases}
+\qquad
+G(R_c)=\begin{cases}2&c\text{ odd},\\1&c\text{ even}.\end{cases}
+\tag{2.1}
+$$
+D's complete options are
+$$
+(1,0,c),\quad D_{c-1},\quad(2,c),\quad(2,0).
+$$
+D_0=(2,0,0) has value 2. The option sets are {0,2,3} at odd c and
+{0,1} at even c, proving the first recurrence.
+R's complete options are
+$$
+(1,0,c),\ (1,0,0,c),\ R_{c-1},\ D_c,\ (1,1,c),\ (1,1,0).
+$$
+R_0=(1,1,0,0) is P. Using the hook and S2 values, odd c gives
+{0,1,3} and even c gives {0,2,3}, proving the second recurrence.
+
+Let D^0_c=(2,0,c,0). Then
+$$
+G(D^0_c)=2\ (c\text{ odd}),\qquad G(D^0_c)=0\ (c\text{ even}),
+\tag{2.2}
+$$
+for positive c. Even c is protected-ends P. At odd c, the complete
+options are (1,0,c,0), D^0_(c-1), (2,c,0), D_c. The first three
+are P: the first follows from the fixed DFA chain ENN E^(odd)NN
+ending in state 2, the second uses its even case (at c=1 it is the
+2-by-4 rectangle), and the third is protected-ends even length.
+The last option is 1 by (2.1). Thus mex is 2.
+
+For clarity, the odd-run transition used above is
+$$
+0\xrightarrow{ENN}7\xrightarrow{E(EE)^m}8\xrightarrow{NN}2.
+$$
+
+Next set A_c=(1,0,c,0). Odd c is P by that same transition.
+For positive even c, its complete options are
+$$
+(c,0),\quad A_{c-1},\quad(1,c,0),\quad(1,0,c),
+$$
+with values 0,0,1,0, so G(A_c)=2.
+
+Set B_c=(1,0,0,c,0). Its complete options are
+$$
+(c,0),\quad B_{c-1},\quad A_c,\quad(1,0,0,c).
+$$
+B_0=(1,0,0,0,0) is an odd column of value 1. The recurrence gives
+$$
+G(B_c)=3\ (c\text{ odd}),\qquad G(B_c)=1\ (c\text{ even}).\tag{2.3}
+$$
+Indeed the odd option set is {0,1,2} and the even set is {0,2,3}.
+
+Finally set N_c=(1,1,0,c,0). Its complete options are
+$$
+A_c,\ B_c,\ N_{c-1},\ D^0_c,\ (1,1,c,0),\ R_c.
+$$
+N_0=(1,1,0,0,0) is conjugate to (4,1), hence has value 3.
+The previous formulas give
+$$
+\boxed{G(N_c)=1\ (c\text{ odd}),\qquad G(N_c)=3\ (c\text{ even}).}
+\tag{2.4}
+$$
+The odd option set is {0,2,3}; the even option set is {0,1,2}.
+All recurrences start at their displayed actual normalized positions.
+
+### 3. Two short row families and the corrected V formula
+
+Set Y_c=(1,2,c). Its complete options are
+$$
+(2,c),\ (1,1,c),\ Y_{c-1},\ (3,c),\ (1,c+2),\ (1,2).
+$$
+Y_0=(1,2,0) has value 1. The odd option set is {0,1,3} and the
+even set is {0,2,3}. Thus
+$$
+G(Y_c)=2\ (c\text{ odd}),\qquad G(Y_c)=1\ (c\text{ even}).\tag{3.1}
+$$
+
+Set Z_c=(1,3,c). Its complete options are
+$$

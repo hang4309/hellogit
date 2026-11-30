@@ -1,0 +1,949 @@
+{
+  "S_even": {
+    "raw": 8,
+    "distinct": 6,
+    "rows": [
+      {
+        "ops": [
+          "D1"
+        ],
+        "tuple": "(2,p)",
+        "affine": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "profile": {
+          "u": "EEN",
+          "q": 5,
+          "exponent": 2,
+          "r": 5,
+          "EE": 5,
+          "tail": "N",
+          "state": 2
+        },
+        "P": true
+      },
+      {
+        "ops": [
+          "D4"
+        ],
+        "tuple": "(1,0,0,1,p)",
+        "affine": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "profile": {
+          "u": "ENNNEN",
+          "q": 10,
+          "exponent": 2,
+          "r": 2,
+          "EE": 2,
+          "tail": "N",
+          "state": 5
+        },
+        "P": false
+      },
+      {
+        "ops": [
+          "D5"
+        ],
+        "tuple": "(1,0,0,2,p-1)",
+        "affine": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "profile": {
+          "u": "ENNNEEN",
+          "q": 12,
+          "exponent": 1,
+          "r": 15,
+          "EE": 15,
+          "tail": "N",
+          "state": 12
+        },
+        "P": false
+      },
+      {
+        "ops": [
+          "M1_2",
+          "M2_3",
+          "M3_4"
+        ],
+        "tuple": "(1,0,2,p)",
+        "affine": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "profile": {
+          "u": "ENNEEN",
+          "q": 2,
+          "exponent": 2,
+          "r": 2,
+          "EE": 2,
+          "tail": "N",
+          "state": 5
+        },
+        "P": false
+      },
+      {
+        "ops": [
+          "M4_5"
+        ],
+        "tuple": "(1,0,0,p+2)",
+        "affine": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "profile": {
+          "u": "ENNN",
+          "q": 3,
+          "exponent": 4,
+          "r": 9,
+          "EE": 9,
+          "tail": "N",
+          "state": 12
+        },
+        "P": false
+      },
+      {
+        "ops": [
+          "drop"
+        ],
+        "tuple": "(1,0,0,2)",
+        "affine": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "profile": {
+          "word": "ENNNEEN",
+          "state": 12
+        },
+        "P": false
+      }
+    ],
+    "collisions": [
+      {
+        "i": 1,
+        "j": 0,
+        "reason": "different lengths"
+      },
+      {
+        "i": 2,
+        "j": 0,
+        "reason": "different lengths"
+      },
+      {
+        "i": 2,
+        "j": 1,
+        "reason": "incompatible constants"
+      },
+      {
+        "i": 3,
+        "j": 0,
+        "reason": "different lengths"
+      },
+      {
+        "i": 3,
+        "j": 1,
+        "reason": "different lengths"
+      },
+      {
+        "i": 3,
+        "j": 2,
+        "reason": "different lengths"
+      },
+      {
+        "i": 4,
+        "j": 0,
+        "reason": "different lengths"
+      },
+      {
+        "i": 4,
+        "j": 1,
+        "reason": "different lengths"
+      },
+      {
+        "i": 4,
+        "j": 2,
+        "reason": "different lengths"
+      },
+      {
+        "i": 4,
+        "j": 3,
+        "reason": "incompatible constants"
+      },
+      {
+        "i": 5,
+        "j": 0,
+        "reason": "different lengths"
+      },
+      {
+        "i": 5,
+        "j": 1,
+        "reason": "different lengths"
+      },
+      {
+        "i": 5,
+        "j": 2,
+        "reason": "different lengths"
+      },
+      {
+        "i": 5,
+        "j": 3,
+        "reason": "incompatible constants"
+      },
+      {
+        "i": 5,
+        "j": 4,
+        "reason": "outside domain:0"
+      }
+    ]
+  },
+  "B_odd": {
+    "raw": 12,
+    "distinct": 10,
+    "rows": [
+      {
+        "ops": [
+          "D1"
+        ],
+        "tuple": "(1,1,p,1)",
+        "affine": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "profile": {
+          "u": "ENEN",
+          "q": 10,
+          "exponent": 3,
+          "r": 4,
+          "EE": 4,
+          "tail": "NEN",
+          "state": 2
+        },
+        "P": true
+      },
+      {
+        "ops": [
+          "D4"
+        ],
+        "tuple": "(1,0,0,0,1,p,1)",
+        "affine": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "profile": {
+          "u": "ENNNNEN",
+          "q": 5,
+          "exponent": 3,
+          "r": 8,
+          "EE": 8,
+          "tail": "NEN",
+          "state": 5
+        },
+        "P": false
+      },
+      {
+        "ops": [
+          "D5"
+        ],
+        "tuple": "(1,0,0,1,0,p,1)",
+        "affine": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "profile": {
+          "u": "ENNNENN",
+          "q": 13,
+          "exponent": 3,
+          "r": 15,
+          "EE": 15,
+          "tail": "NEN",
+          "state": 12
+        },
+        "P": false
+      },
+      {
+        "ops": [
+          "D6"
+        ],
+        "tuple": "(1,0,0,1,1,p-1,1)",
+        "affine": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "profile": {
+          "u": "ENNNENEN",
+          "q": 3,
+          "exponent": 2,
+          "r": 9,
+          "EE": 9,
+          "tail": "NEN",
+          "state": 12
+        },
+        "P": false
+      },
+      {
+        "ops": [
+          "D7"
+        ],
+        "tuple": "(1,0,0,1,1,p,0)",
+        "affine": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "profile": {
+          "u": "ENNNENEN",
+          "q": 3,
+          "exponent": 3,
+          "r": 11,
+          "EE": 11,
+          "tail": "NN",
+          "state": 12
+        },
+        "P": false
+      },
+      {
+        "ops": [
+          "M1_2",
+          "M2_3",
+          "M3_4"
+        ],
+        "tuple": "(1,0,1,1,p,1)",
+        "affine": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "profile": {
+          "u": "ENNENEN",
+          "q": 5,
+          "exponent": 3,
+          "r": 8,
+          "EE": 8,
+          "tail": "NEN",
+          "state": 5
+        },
+        "P": false
+      },
+      {
+        "ops": [
+          "M4_5"
+        ],
+        "tuple": "(1,0,0,2,p,1)",
+        "affine": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "profile": {
+          "u": "ENNNEEN",
+          "q": 12,
+          "exponent": 3,
+          "r": 15,
+          "EE": 15,
+          "tail": "NEN",
+          "state": 12
+        },
+        "P": false
+      },
+      {
+        "ops": [
+          "M5_6"
+        ],
+        "tuple": "(1,0,0,1,p+1,1)",
+        "affine": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "profile": {
+          "u": "ENNNEN",
+          "q": 10,
+          "exponent": 4,
+          "r": 2,
+          "EE": 2,
+          "tail": "NEN",
+          "state": 5
+        },
+        "P": false
+      },
+      {
+        "ops": [
+          "M6_7"
+        ],
+        "tuple": "(1,0,0,1,1,p+1)",
+        "affine": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "profile": {
+          "u": "ENNNENEN",
+          "q": 3,
+          "exponent": 4,
+          "r": 9,
+          "EE": 9,
+          "tail": "N",
+          "state": 12
+        },
+        "P": false
+      },
+      {
+        "ops": [
+          "drop"
+        ],
+        "tuple": "(1,0,0,1,1,p)",
+        "affine": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "profile": {
+          "u": "ENNNENEN",
+          "q": 3,
+          "exponent": 3,
+          "r": 11,
+          "EE": 11,
+          "tail": "N",
+          "state": 14
+        },
+        "P": true
+      }
+    ],
+    "collisions": [
+      {
+        "i": 1,
+        "j": 0,
+        "reason": "different lengths"
+      },
+      {
+        "i": 2,
+        "j": 0,
+        "reason": "different lengths"
+      },
+      {
+        "i": 2,
+        "j": 1,
+        "reason": "incompatible constants"
+      },
+      {
+        "i": 3,
+        "j": 0,
+        "reason": "different lengths"
+      },
+      {
+        "i": 3,
+        "j": 1,
+        "reason": "incompatible constants"
+      },
+      {
+        "i": 3,
+        "j": 2,
+        "reason": "incompatible constants"
+      },
+      {
+        "i": 4,
+        "j": 0,
+        "reason": "different lengths"
+      },
+      {
+        "i": 4,
+        "j": 1,
+        "reason": "incompatible constants"
+      },
+      {
+        "i": 4,
+        "j": 2,
+        "reason": "incompatible constants"
+      },
+      {
+        "i": 4,
+        "j": 3,
+        "reason": "incompatible constants"
+      },
+      {
+        "i": 5,
+        "j": 0,
+        "reason": "different lengths"
+      },
+      {
+        "i": 5,
+        "j": 1,
+        "reason": "different lengths"
+      },
+      {
+        "i": 5,
+        "j": 2,
+        "reason": "different lengths"
+      },
+      {
+        "i": 5,
+        "j": 3,
+        "reason": "different lengths"
+      },
+      {
+        "i": 5,
+        "j": 4,
+        "reason": "different lengths"
+      },
+      {
+        "i": 6,
+        "j": 0,
+        "reason": "different lengths"
+      },
+      {
+        "i": 6,
+        "j": 1,
+        "reason": "different lengths"
+      },
+      {
+        "i": 6,
+        "j": 2,
+        "reason": "different lengths"
+      },
+      {
+        "i": 6,
+        "j": 3,
+        "reason": "different lengths"
+      },
+      {
+        "i": 6,
+        "j": 4,
+        "reason": "different lengths"
+      },
+      {
+        "i": 6,
+        "j": 5,
+        "reason": "incompatible constants"
+      },
+      {
+        "i": 7,
+        "j": 0,
+        "reason": "different lengths"
+      },
+      {
+        "i": 7,
+        "j": 1,
+        "reason": "different lengths"
+      },
+      {
+        "i": 7,
+        "j": 2,
+        "reason": "different lengths"
+      },
+      {
+        "i": 7,
+        "j": 3,
+        "reason": "different lengths"
+      },
+      {
+        "i": 7,
+        "j": 4,
+        "reason": "different lengths"
+      },
+      {
+        "i": 7,
+        "j": 5,
+        "reason": "incompatible constants"
+      },
+      {
+        "i": 7,
+        "j": 6,
+        "reason": "incompatible constants"
+      },
+      {
+        "i": 8,
+        "j": 0,
+        "reason": "different lengths"
+      },
+      {
+        "i": 8,
+        "j": 1,
+        "reason": "different lengths"
+      },
+      {
+        "i": 8,
+        "j": 2,
+        "reason": "different lengths"
+      },
+      {
+        "i": 8,
+        "j": 3,
+        "reason": "different lengths"
+      },
+      {
+        "i": 8,
+        "j": 4,
+        "reason": "different lengths"
+      },
+      {
+        "i": 8,
+        "j": 5,
+        "reason": "incompatible constants"
+      },
+      {
+        "i": 8,
+        "j": 6,
+        "reason": "incompatible constants"
+      },
+      {
+        "i": 8,
+        "j": 7,
+        "reason": "outside domain:0"
+      },
+      {
+        "i": 9,
+        "j": 0,
+        "reason": "different lengths"
+      },
+      {
+        "i": 9,
+        "j": 1,
+        "reason": "different lengths"
+      },
+      {
+        "i": 9,
+        "j": 2,
+        "reason": "different lengths"
+      },
+      {
+        "i": 9,
+        "j": 3,
+        "reason": "different lengths"
+      },
+      {
+        "i": 9,
+        "j": 4,
+        "reason": "different lengths"
+      },
+      {
+        "i": 9,
+        "j": 5,
+        "reason": "incompatible constants"
+      },
+      {
+        "i": 9,
+        "j": 6,
+        "reason": "incompatible constants"
+      },
+      {
+        "i": 9,
+        "j": 7,
+        "reason": "incompatible equations"
+      },
+      {
+        "i": 9,
+        "j": 8,
+        "reason": "incompatible constants"
+      }
+    ]
+  }
+}

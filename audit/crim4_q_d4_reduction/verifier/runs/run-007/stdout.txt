@@ -1,0 +1,1935 @@
+ODD_INPUT_SHA256 c59dc979f2eacfa1289d9c85786c37f0844f07bf2729b9bf4cb72930f754f51b
+ODD_MANUSCRIPT
+# Q: an odd terminal support reduces the D4 short gap to two conditions
+
+**Status:** author proof awaiting independent mathematical review.
+**Fixed accepted input:** `b7084d4cd0c3bdc12126109f3278a7b51a7d896c`.
+
+For arbitrary odd integers d>=3, define
+
+$$J_d=(1,0,2,d),\qquad W_d=(1,0,0,2,d,0).$$
+
+We prove
+
+$$\boxed{G(J_d)=G(W_d)=1\qquad(d\ge3\text{ odd}).}\tag{1}$$
+
+Then the actual M45 reply from U3=(1,0,0,1,1,d,0) reaches W_d,
+proving G(U3)!=1. Together with two old-value replies below, this
+reduces the companion's five-condition B test to exactly two
+unsettled exclusions. No value of B, the larger endpoint A,
+original D4 H, the original parent, or general Q is assigned here.
+
+## 1. Source contracts and the separately frozen dependency
+
+[Game](CRIM4_COMPOSITION_GAME.md), Sections 1-2, gives positive
+decrement with leading-zero trimming, adjacent merge, and final
+deletion. Internal and final zeros remain. Every reply index below
+belongs to its displayed child.
+
+The companion [even short support](CRIM4_Q_D4_GAP_S_SUPPORT.md)
+has frozen SHA-256
+`d07d2a06fa4c053b164677d5bb51c3ca5d9579a18d6ac504b446891f5f8b063c`.
+It proves S_c=(1,0,0,2,c)=1 for all even c>=0, with the actual S0
+base. Its complete ten-child B table and five-condition equivalence
+are reused unchanged. That manuscript uses no J,W or any theorem
+in this supplement. The present proof is conditional only on its
+separate mathematical acceptance and the accepted inputs below.
+
+| Abbreviation | Exact accepted value | Source and domain used |
+|---|---|---|
+| S2Rows | G(2,t)=G(1,0,t)=3 | [S2](CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md), Section 2.2; positive odd t=d or d+2 |
+| Pold | G(1,0,1,d)=2 | [Four](CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md), Part II Section 2; positive odd d |
+| Yold | G(1,2,t)=2 for odd t>=1, 1 for even t>=0 | Four Part III Section 3, equation (3.1); t=d and t=d-1>=2 |
+| Hold | G(1,0,0,1,t)=1 for positive odd t | Four Part II Section 2, equation (2.2); t=d and d+2 |
+| Brect | G(1,0,0,t,0)=3 for positive odd t | Four Part III Section 2, equation (2.3); t=d+2>=5 |
+| Three | G(1,1,1,d,1)=1 for positive odd d | [Three-left interface](CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md), equation (1); same d>=3 |
+
+The accepted 17-state DFA is used solely for P/N. It starts at 0,
+has transition columns E,N and accepting states {0,1,2,4,10,14,16}.
+The literal data are read by AST, not by executing the old program.
+A rejecting state gives no positive nimber. Every non-P row below
+has either an exact accepted value other than 1, or a specified
+legal move to value 1. Both full tables therefore have a zero
+option and omit 1, which proves their mex is 1.
+
+## 2. All-parameter profile and collision convention
+
+Each variable tuple has word u E^(d+b) v. The table records
+q=delta(0,u), r=delta(q,E^(3+b)), delta(r,EE)=r and final state
+delta(r,v). Since d=3+2k for arbitrary k>=0, this proves each
+listed state for the entire domain. The fixed drop word of J is
+read directly. No parameter is sampled or extrapolated.
+
+For distinct displayed rows, equality is tested by all affine
+coordinate equations with equal tuple length, intersected with
+odd d>=3. All 15 pairs for each table are unequal throughout that
+domain. The grouped zero merges and final merge/drop are exactly
+the duplicate groups shown; no additional endpoint collision occurs.
+
+## 3. Complete J table: `(1,0,2,d)`
+
+7 raw operations, 6 distinct children: 1 P and 5 N.
+
+| Operation(s) | Exact child | DFA state | Complete exclusion of one |
+|---|---|---:|---|
+| D1 | `(2,d)` | 5 | 3 by S2 Section 2.2: (2,d), positive odd d |
+| D3 | `(1,0,1,d)` | 5 | 2 by Four II.2: (1,0,1,d), positive odd d |
+| D4 | `(1,0,2,d-1)` | 5 | M12 to old (1,2,d-1)=1, even d-1>=2 |
+| M12, M23 | `(1,2,d)` | 12 | 2 by Four III.3 (3.1): (1,2,d), positive odd d |
+| M34 | `(1,0,d+2)` | 5 | 3 by S2 Section 2.2: (1,0,d+2), positive odd d+2 |
+| drop | `(1,0,2)` | 2 | P, value 0 |
+
+All legal positive decrements, adjacent merges, and final deletion are listed. The full option set contains zero and omits one, so this family has SG 1.
+
+| Operation(s) | Prefix u | q | 3+b | r=delta(r,EE) | Tail v | Final state |
+|---|---|---:|---:|---:|---|---:|
+| D1 | `EEN` | 5 | 3 | 8 | `N` | 5 |
+| D3 | `ENNEN` | 5 | 3 | 8 | `N` | 5 |
+| D4 | `ENNEEN` | 2 | 2 | 2 | `N` | 5 |
+| M12, M23 | `ENEEN` | 12 | 3 | 15 | `N` | 12 |
+| M34 | `ENN` | 7 | 5 | 8 | `N` | 5 |
+| drop | fixed `ENNEEN` | - | - | - | - | 2 |
+
+## 4. Complete W table: `(1,0,0,2,d,0)`
+
+9 raw operations, 6 distinct children: 1 P and 5 N.
+
+| Operation(s) | Exact child | DFA state | Complete exclusion of one |
+|---|---|---:|---|
+| D1 | `(2,d,0)` | 2 | P, value 0 |
+| D4 | `(1,0,0,1,d,0)` | 5 | drop to old H_d=(1,0,0,1,d)=1 |
+| D5 | `(1,0,0,2,d-1,0)` | 12 | drop to companion S_(d-1)=1 |
+| M12, M23, M34 | `(1,0,2,d,0)` | 5 | drop to new J_d=1 |
+| M45 | `(1,0,0,d+2,0)` | 12 | 3 by Four III.2 (2.3), parameter d+2 odd |
+| M56, drop | `(1,0,0,2,d)` | 12 | D5 to companion S_(d-1)=1 |
+
+All legal positive decrements, adjacent merges, and final deletion are listed. The full option set contains zero and omits one, so this family has SG 1.
+
+| Operation(s) | Prefix u | q | 3+b | r=delta(r,EE) | Tail v | Final state |
+|---|---|---:|---:|---:|---|---:|
+| D1 | `EEN` | 5 | 3 | 8 | `NN` | 2 |
+| D4 | `ENNNEN` | 10 | 3 | 4 | `NN` | 5 |
+| D5 | `ENNNEEN` | 12 | 2 | 12 | `NN` | 12 |
+| M12, M23, M34 | `ENNEEN` | 2 | 3 | 4 | `NN` | 5 |
+| M45 | `ENNN` | 3 | 5 | 11 | `NN` | 12 |
+| M56, drop | `ENNNEEN` | 12 | 3 | 15 | `N` | 12 |
+
+## 5. Actual moves, least parameter, and dependency direction
+
+In J's D1 operation both the new first zero and the following old
+zero are trimmed. In W's D1 operation all three leading zeros are
+trimmed, leaving (2,d,0). Only leading zeros are removed this way.
+
+The J central child has even parameter d-1>=2. M12 merges 1+0,
+reaching (1,2,d-1), within Yold's full even domain. This proves J
+without an induction or a value at J1. W then uses the already
+proved J as a reply from its common zero-merge child.
+
+W's D5 child is (1,0,0,2,d-1,0); deleting its final zero gives
+exactly S_(d-1). Its common M56/drop child is S_d at an odd
+parameter; decrementing that child's fifth coordinate reaches the
+same S_(d-1). No value for odd S_d is asserted. The companion S
+theorem is only called at even d-1>=2, including S2 when d=3.
+The other new supports use old odd-domain values at d>=3 or d+2>=5.
+No theorem restricted to even c>=4 is applied at c=2.
+
+The dependency graph is accepted old inputs -> J, and accepted
+inputs plus the independent even S theorem plus J -> W. Then W
+feeds the U3 exclusion below. There is no backward dependence on
+B, A, H, or a later positive-value assertion.
+
+## 6. The remaining B test has two unresolved children
+
+Write B_d=(1,0,0,1,1,d,1). Its full 12-operation/10-child table
+in the frozen companion has two P rows; three other rows already
+avoid 1; and five unresolved rows U1,...,U5. The following three
+literal replies settle U3,U4,U5:
+
+| B child | One legal reply | Proven value of target |
+|---|---|---|
+| U3=(1,0,0,1,1,d,0) | M45 -> W_d=(1,0,0,2,d,0) | 1, equation (1) |
+| U4=(1,0,1,1,d,1) | M12 -> (1,1,1,d,1) | 1, Three at odd d>=3 |
+| U5=(1,0,0,1,d+1,1) | M56 -> (1,0,0,1,d+2) | 1, Hold at odd d+2>=5 |
+
+Each of these three children therefore differs from 1. Reusing
+the companion's complete table gives the sharpened exact theorem
+
+$$\boxed{G(B_d)=1\quad\Longleftrightarrow\quad
+G(1,0,0,1,0,d,1)\ne1\quad\text{and}\quad
+G(1,0,0,1,1,d-1,1)\ne1.}\tag{2}$$
+
+Equivalently, B_d differs from 1 exactly when at least one of these
+two remaining children has value 1. Neither alternative is proved
+here. The earlier five-condition and three-condition formulations
+remain logically valid stages of the reduction; equation (2) is
+the current sharper statement. This supplement does not turn a
+child's having an SG-1 reply into any exclusion of value 2 or 3.
+
+## 7. Evidence boundary
+
+The new mathematical checks concern exactly two named one-step
+tables (16 raw operations, 12 distinct successors, 30 pair
+comparisons) and the eight specified reply identities above.
+There is no SG evaluator, recursive game expansion, parameter
+sampling/sweep, execution of old programs/tests/certificates, or CI.
+This author object requires separate Reviewer and fresh-context
+Verifier acceptance. The full earlier frozen manuscripts are not
+edited to erase their intermediate states or prior unsuccessful
+candidate routes.
+
+### Accepted source hashes
+
+| Source | SHA-256 |
+|---|---|
+
+| `research/CRIM4_COMPOSITION_GAME.md` | `4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67` |
+| `research/crim4_family_automaton_check.py` | `74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66` |
+| `research/CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md` | `8b8edb6232abf95dd0000267d123f4fda0032efaf223530adc88b1369ea16fb1` |
+| `research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md` | `2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e` |
+| `research/CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md` | `39894967d3afb38ec7c3937ba17ff3bd679df31a2bf8f6e6b3edef63e9b88126` |
+
+
+SOURCE CRIM4_Q_SIX_LEFT_D4_ODD_B.md SHA256 98a3c8575939f8069d7ac4598a66d7e975a36c25e658864164ff520173f0e57f
+HEADER
+# Q: an odd B row supplies the D4 no-two reply
+
+**Status:** independently reviewed proof, relative to the fixed inputs.
+See the [review record](../audit/CRIM4_Q_SIX_LEFT_ODD_BOUNDARY_REVIEW.md) for the separate Reviewer and
+fresh-context Verifier evidence. Review requirements in the preserved
+author text below have been met for this note's stated scope.
+Frozen input hashes identify the archived author objects, before these
+publication-only status edits. The combined current conclusion is in
+[the odd-boundary assembly](CRIM4_Q_SIX_LEFT_ODD_BOUNDARY_CLOSURE.md).
+**Fixed accepted-input checkpoint:**
+`f03275461ca53370cce7fc7686566c8dbeb6a59d`.
+
+For odd d>=3, put
+
+$$B_d=(1,1,0,1,1,d).$$
+
+This note proves the user's proposed lemma
+
+$$\boxed{G(B_d)=2\qquad(d\ge3\text{ odd}).}\tag{1}$$
+
+The proof has one necessary short auxiliary: the even-row position
+Lambda_c=(2,0,1,c) has value 2. The fixed Four note only used a
+no-one assertion for that position; an exact value is not imported from
+that weaker assertion. Section 2 supplies its complete six-child mex.
+
+The resulting actual move
+
+$$
+(1,1,1,0,1,1,d)\longrightarrow(1,1,0,1,1,d)=B_d
+$$
+
+decrements the first 1 and trims the resulting leading zero. It proves
+that the D4 child of X_d(6,0) avoids 2 for every odd d>=3.
+At d=5 this closes D4 in the current parent ledger. The other five
+parent no-two obligations are not proved by this note.
+
+## 1. Exact fixed inputs
+
+All statements in the table below refer to the fixed commit above.
+Write **Four** for
+[the four-left-one reduction](CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md).
+Indices for operations are always local to the displayed parent.
+
+| Input | Exact accepted statement used |
+|---|---|
+| Composition rules | [Composition game](CRIM4_COMPOSITION_GAME.md), Sections 1–2: decrement a positive increment, trimming leading zeros; merge an adjacent pair; or delete the last increment. Trailing zeros remain. |
+| D row | Four I.2, also II (0.1): G(2,0,c)=1 for positive odd c and 2 for positive even c. |
+| Short drop | Four II.1: G(2,0,1)=1. |
+| P row | Four II.2: P_c=(1,0,1,c) has value 2 for positive odd c and 0 for positive even c. In particular P_1=(1,0,1,1)=2. |
+| Short B-star | Four II.
+SECTION ## 1. 
+## 1. Exact fixed inputs
+
+All statements in the table below refer to the fixed commit above.
+Write **Four** for
+[the four-left-one reduction](CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md).
+Indices for operations are always local to the displayed parent.
+
+| Input | Exact accepted statement used |
+|---|---|
+| Composition rules | [Composition game](CRIM4_COMPOSITION_GAME.md), Sections 1–2: decrement a positive increment, trimming leading zeros; merge an adjacent pair; or delete the last increment. Trailing zeros remain. |
+| D row | Four I.2, also II (0.1): G(2,0,c)=1 for positive odd c and 2 for positive even c. |
+| Short drop | Four II.1: G(2,0,1)=1. |
+| P row | Four II.2: P_c=(1,0,1,c) has value 2 for positive odd c and 0 for positive even c. In particular P_1=(1,0,1,1)=2. |
+| Short B-star | Four II.2: B_*=(1,1,0,1) has complete option-value set {0,1,3}, hence SG 2. |
+| Four-left row | Four II statement: A_c=(1,1,1,1,c) has value 1 for positive odd c and 2 for positive even c. |
+| Z row | Four II.2 (2.1): Z_c=(1,1,0,1,c) has value 1 for every even c>=2. |
+| Zero classification | The adopted fixed 17-state P/N DFA, used only to identify zero/nonzero; accepting states {0,1,2,4,10,14,16}. Its exact one-variable calculations are in Section 4. |
+| Current parent ledger | [Q Section 20](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#20-the-six-left-even-row-supplies-the-one-witness-30-november-2026): X4(6,0)=1 supplies the one-witness for X5(6,0); D4,D5,D6,M12,M23,M34 remain its six no-two obligations. |
+
+The short values P_1 and B_* are exact analytic inputs, not finite SG
+table lookups. Their fixed proofs do not use (1), Lambda_c, or the
+new six-left even-row theorem. No other positive value is assumed.
+
+
+SOURCE CRIM4_Q_FIVE_LEFT_ODD_TERMINAL_ZERO.md SHA256 6c67668167c390e86075a00db03baf96cb8e2870e65e71e51b4d558eaa7f70b3
+HEADER
+# Q: the five-left odd-spike terminal-zero row has value one
+
+**Status:** independently reviewed for the stated new support lemmas,
+odd terminal-zero and even-interface values, and the scoped central
+application. The parent X5(6,2)=2 remains unproved. See the
+[separate review record](../audit/CRIM4_Q_FIVE_LEFT_EVEN_REVIEW.md).
+Review requirements in the preserved author body have been met for
+its stated scope; the original frozen hashes and evidence are archived.
+**Fixed accepted-source checkpoint:**
+`afe4b9966ab4cc5b2ae1cc478ef231bd405a7205`.
+
+For positive integers t define the local family
+
+$$Z_t=(1,1,1,1,1,t,0).$$
+
+The result proved here is
+
+$$\boxed{G(Z_d)=1\qquad(d\ge3\text{ odd}).}\tag{1}$$
+
+The proof gives all thirteen legal composition operations and their
+twelve distinct children. Six children are P. Each of the other six
+has an actual single-move SG-1 reply. The only induction decreases
+the odd parameter by two from an independently accepted d=1 base.
+No value of the even interface X_c(5,1) is assumed.
+
+An immediate consequence is that the earlier sufficient candidate
+
+$$I_d=(1,1,1,1,1,d,1)$$
+
+does not have value 1 on this domain:
+
+$$\boxed{G(I_d)\ne1\qquad(d\ge3\text{ odd}).}\tag{2}$$
+
+Indeed its final 1 can decrease to Z_d. No exact value of I_d or
+of the larger parent X_d(6,2) follows from this exclusion alone.
+The local Z notation here is the displayed terminal-zero tuple;
+it does not refer to earlier differently defined Z families.
+
+## 1. Exact fixed inputs and one new short support
+
+All old inputs below are read at the fixed commit above. Write
+**Old** for `CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md` and
+**Four** for `CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md`.
+
+| Input | Exact source and domain used |
+|---|---|
+| Positive decrement, adjacent merge and final deletion | `CRIM4_COMPOSITION_GAME.md`, Sections 1-2; leading zeros are trimmed, internal and trailing zeros remain |
+| Initial EE, final NN and even canonical length imply P | Old Lemma 1 |
+| Conjugation reverses the boundary word and exchanges E/N, preserving G | Old Section 3.2, as used in the accepted short-base notes |
+| G(1,1,1,1,d)=1 | Four Part II, the exact row formula for every positive odd d; 
+SECTION ## 1. 
+## 1. Exact fixed inputs and one new short support
+
+All old inputs below are read at the fixed commit above. Write
+**Old** for `CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md` and
+**Four** for `CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md`.
+
+| Input | Exact source and domain used |
+|---|---|
+| Positive decrement, adjacent merge and final deletion | `CRIM4_COMPOSITION_GAME.md`, Sections 1-2; leading zeros are trimmed, internal and trailing zeros remain |
+| Initial EE, final NN and even canonical length imply P | Old Lemma 1 |
+| Conjugation reverses the boundary word and exchanges E/N, preserving G | Old Section 3.2, as used in the accepted short-base notes |
+| G(1,1,1,1,d)=1 | Four Part II, the exact row formula for every positive odd d; used only at d>=3 |
+| G(2,0,1,1,d,0)=1 | `CRIM4_Q_SIX_LEFT_V2_ZERO_REPLY_OBSTRUCTION.md`, equation (1), its V-star theorem for every odd d>=3 |
+| G(3,1,1,d,0)=1 | `CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md`, Section 7.2, the complete H_d all-P mex for odd d>=3 |
+| G(2,1,1,0,d)=2 | `CRIM4_Q_SIX_LEFT_ODD_U_SUPPORT.md`, equation (1), odd d>=3 |
+| G(2,1,1,1,1,1)=1 | `CRIM4_Q_SIX_LEFT_EVEN_BASE.md`, equation (1), the fixed K base |
+| P classification | The accepted 17-state DFA; only its literal transition data and accepting-state consequences are used |
+| New G(1,1,3,d,0)=1 | Separate `CRIM4_Q_FIVE_LEFT_ZERO_M45_SUPPORT.md`, equation (1), odd d>=3 |
+
+The last new input is frozen at
+`/workspace/scratch/261f044369bd/even5_zero_author/terminal_support/CRIM4_Q_FIVE_LEFT_ZERO_M45_SUPPORT.md`,
+SHA-256
+`eed24c7f2ce4812103af46b92f90937056da87d7edac00edbf09e996f4ff7fdb`.
+Its hash was matched and its complete proof read before this note
+was frozen. It first proves the two bare values (3,d,0)=(5,d,0)=1
+by complete four-child all-P mex arguments, then gives all eight
+distinct children after S2. It uses only fixed old P inputs and
+the specific S2 prefix replies; it assumes neither (1), (2), nor
+any new odd/even interface equality.
+
+The old V-star and H inputs are already accepted at afe4b996.
+They were proved without assuming I_d=1. Their earlier use in
+failed-certificate analyses does not make their positive support
+values conditional. Those old proofs are reused, not repeated here.
+
+
+SOURCE CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md SHA256 1e2e68e2d488a1183a94ac1542b317fb9a781aef5f7704d45fbe1549af036973
+HEADER
+# Q: the original D6 child has value one for every odd d >= 3
+
+**Status:** independently reviewed for the stated scope. See the
+[D6 review record](../audit/CRIM4_Q_D6_REVIEW.md) for separate
+Reviewer and fresh-context Verifier judgments. Frozen author
+statements below are retained as historical provenance; the
+current result and remaining obligations are in
+[Q Section 26](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#26-complete-zero-gap-replies-close-original-d6-30-november-2026).
+
+**Fixed accepted input:**
+`6eacee8f915d56d170e84354bb65e81f395f6e90`, research branch
+`crim4-staircase-sg-20261129`, PR #5 Open and Draft.
+
+For an arbitrary odd integer d>=3, let
+
+\[
+H_d=(1,1,1,1,1,0,d,1,1).
+\]
+
+This is the original D6 child of X_d(6,2)=(1^6,d,1,1). We prove
+
+\[
+\boxed{G(H_d)=1\qquad(d\ge3\text{ odd}).}                 \tag{1}
+\]
+
+Its complete ledger has 17 raw composition operations and 16 distinct
+children. Seven children are P. Each of the other nine has one actual
+legal reply of value one. The new short interface
+
+\[
+A_d=(1,1,1,1,0,d,1),\qquad G(A_d)=1
+\]
+
+supplies the two endpoint replies. Its proof is included in full and
+does not assume the value of the literal common D5/D6 child defined in Section 6. The other
+seven replies use four separately proved terminal-zero supports, one
+exact old OAE suffix lift, the accepted D8 support C_d, and the even
+five-left interface at c=d+1>=4. No old theorem is extended to c=2.
+
+Only the original D6 exclusion of value two is concluded. This proof
+does not assign the parent X_d(6,2) a value or close another original
+parent row, general Q, or a staircase conjecture.
+
+## 1. Exact accepted inputs and the separate support manuscript
+
+All accepted files below are read at the fixed commit above. Names are
+local abbreviations; the displayed tuples and domains determine each use.
+
+| Name | Exact accepted statement and location | Domain used here |
+|---|---|---|
+| Game | [Composition game](CRIM4_COMPOSITION_GAME.md), Sections 1-2: positive decrement with leading-zero trimming, adjacent merge, final deletion | All displayed canonical increment tuples; internal and trailing zeros remain |
+| DFA | Literal transitions in `crim4_family_automaton_ch
+SECTION ### 3.1 
+### 3.1 B: `(2,0,1,d,0)`
+
+Domain: odd d>=3. 8 raw operations, 6 distinct children: 6 P and 0 N.
+
+| Operation(s) | Exact child | State / profile | Exclusion of SG 1 |
+|---|---|---|---|
+| D1 | `(1,0,1,d,0)` | 2 / p1 | P, hence SG 0 |
+| D3 | `(2,0,0,d,0)` | 2 / p1 | P, hence SG 0 |
+| D4 | `(2,0,1,d-1,0)` | 2 / p2 | P, hence SG 0 |
+| M12, M23 | `(2,1,d,0)` | 2 / p1 | P, hence SG 0 |
+| M34 | `(2,0,d+1,0)` | 2 / p3 | P, hence SG 0 |
+| M45, drop | `(2,0,1,d)` | 2 / p4 | P, hence SG 0 |
+
+The table supplies a zero option and excludes value one from every option. Its complete mex is one.
+
+SECTION ### 4.1 
+### 4.1 Wv: `(2,0,1,0,d,1)`
+
+Domain: odd d>=3. 10 raw operations, 8 distinct children: 5 P and 3 N.
+
+| Operation(s) | Exact child | State / profile | Exclusion of SG 1 |
+|---|---|---|---|
+| D1 | `(1,0,1,0,d,1)` | 2 / p9 | P, hence SG 0 |
+| D3 | `(2,0,0,0,d,1)` | 2 / p9 | P, hence SG 0 |
+| D5 | `(2,0,1,0,d-1,1)` | 8 / p10 | D6 to `(2,0,1,0,d-1,0)` = 1 (Ev_d = E^v_(d-1), equation (3)) |
+| D6 | `(2,0,1,0,d,0)` | 2 / p1 | P, hence SG 0 |
+| M12, M23 | `(2,1,0,d,1)` | 2 / p9 | P, hence SG 0 |
+| M34, M45 | `(2,0,1,d,1)` | 8 / p11 | D5 to `(2,0,1,d,0)` = 1 (B_d, equation (3)) |
+| M56 | `(2,0,1,0,d+1)` | 2 / p12 | P, hence SG 0 |
+| drop | `(2,0,1,0,d)` | 5 / p13 | M12 to `(2,1,0,d)` = 1 (OldT, Four Part II (4.3)) |
+
+The table supplies a zero option and excludes value one from every option. Its complete mex is one.
+
+
+SOURCE CRIM4_Q_SIX_LEFT_M34_ODD_SUPPORT.md SHA256 8f7bb04eebcf51448a11649c41a383479cd86728712e491ef99f0a8726316e28
+HEADER
+# Q: the original M34 child at two right ones has value one
+
+**Status:** independently reviewed for the stated scope. See the
+[M34 review record](../audit/CRIM4_Q_M34_REVIEW.md) for separate
+Reviewer and fresh-context Verifier judgments. Frozen author-review
+and authorship statements below are preserved as historical provenance;
+the current result and remaining obligations are in
+[Q Section 27](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#27-a-proved-short-interface-closes-original-m34-30-november-2026).
+
+**Fixed accepted input:**
+`9b1535a18da79a7b65d1c0bd6d3033e035957f87`.
+All accepted source contracts below refer to their bytes at this commit.
+
+For every odd integer d>=3 define
+
+\[
+ A_d=(1,2,1,1,d,1),\qquad
+ L_d=(1,1,2,1,1,d,1,1).
+\]
+
+The original M34 move in X_d(6,2)=(1^6,d,1,1) reaches exactly L_d.
+This note proves the two scoped assertions
+
+\[
+\boxed{G(A_d)=1,\qquad G(L_d)=1\quad(d\ge3\text{ odd}).} \tag{1}
+\]
+
+Consequently this original M34 child is excluded from value two.
+No value of the original parent X_d(6,2), no other unresolved
+original-parent row, and no full Q or staircase conclusion is a
+premise or conclusion here.
+
+The A proof precedes the L proof. It supplies both endpoint replies
+in L: the D1 child drops its final 1 to A, and the final-deletion
+child decrements its first 1 and trims to A. Their supports are
+proved from complete legal tables and mex, without assuming that
+two differently named candidates share a positive value.
+
+## 1. Exact inputs and move conventions
+
+The accepted [composition rules](CRIM4_COMPOSITION_GAME.md),
+Sections 1-2, supply all legal moves. D_i decrements positive
+coordinate i; only resulting leading zero coordinates are trimmed.
+M_ij, j=i+1, merges that adjacent pair. `drop` deletes the final
+coordinate, including a zero. All reply indices refer to the
+displayed child on which the reply is made. Internal and trailing
+zeros are retained until an actual move removes them.
+
+The accepted DFA is used only for P/N. Its accepting set is
+{0,1,2,4,10,14,16}; acceptance means SG zero. No exact positive
+value is obtained from a rejecting state. The literal transitions
+and accepting set in `crim4_family_automaton_check.py` are the
+fixed 
+SECTION ### 5.1 
+### 5.1 The six-child direct mex for B_d
+
+All three coordinates are positive. The three decrements, two merges
+and final deletion give exactly six distinct children throughout the
+odd domain $d\ge1$:
+
+| Move | Child | Exclusion of value one |
+|---|---|---|
+| D1 | $(1,2,d)$ | SG 2 by Four III.3 |
+| D2 | $(2,1,d)$ | D1 reaches $(1,1,d)$ of SG 1 by S2 2.2 |
+| D3 | $(2,2,d-1)$ | D1 reaches $(1,2,d-1)$ of SG 1 by Four III.3, including its explicit $d-1=0$ base |
+| M12 | $(4,d)$ | SG 3 by Four I.3 |
+| M23 | $(2,d+2)$ | SG 3 by S2 2.2 |
+| drop | $(2,2)$ | P, DFA state 2 |
+
+The length-three children are distinguished by initial 1, middle 1,
+or the unchanged initial pair $(2,2)$ with the decreased final
+coordinate. Among the length-two children, the first has initial 4;
+the other two end in $d+2\ge3$ and 2. Thus no additional collision
+occurs, including at $d=1$.
+
+The final row supplies zero. Each other row is an exact old value
+different from one or has the displayed legal SG-1 option. Hence
+$G(B_d)=1$ directly, without induction or a larger candidate's value.
+
+
+SOURCE CRIM4_Q_TERMINAL_TWO_SUPPORT.md SHA256 63231e2d79b2bf7d7cdca530aeb1258da2cb1a70dbe9171a16013dc53af98b2f
+HEADER
+# Q module: independent support for the terminal-two response
+
+**Proof inputs:** the established Q notes at [2bda035](https://github.com/hang4309/open-math-research/commit/2bda03505c880ad7cfcc0e0cf4c1bf97a17bdfbc).
+This note gives complete symbolic mex arguments; no SG recursion or
+parameter sweep is used. It is independent of the new interface theorem.
+
+## Target and stronger auxiliary
+
+For odd d>=3 define
+$$
+ C_d=(1,2,0,d,2),\qquad N_d=(1,1,0,d,2).
+$$
+This note proves
+$$
+ \boxed{G(N_d)=1,\qquad G(C_d)\ge3\quad(d\ge3\text{ odd}).}
+\tag{1}
+$$
+In particular the required exclusion $G(C_d)\ne2$ holds in particular at the
+required d=5 boundary.
+
+The proof does not use the later result
+$G(1,2,1,d,2)=2$, and does not assume an exact value for C_d.
+It is independent of the new interface E_c theorem.
+
+References below are to the already-established Q notes:
+
+- **Old:** [CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md](CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md).
+- **S2:** [CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md](CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md).
+- **Four:** [CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md](CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md).
+
+Increment moves are positive decrement with leading-zero trimming,
+adjacent merge, and final-increment deletion. Conjugation preserves G.
+
+## 1. Existing short inputs
+
+For c>=1 the following values are already proved:
+
+$$
+\begin{array}{c|cc}
+ \text{position}&c\text{ odd}&c\text{ even}\\\hline
+ (c,1)&0&3\\
+ (1,c,1)&1&2\\
+ (1,0,c)&3&0\\
+ (1,0,c,0)&0&2\\
+ (1,0,0,c,0)&3&1\\
+ (1,1,0,c)&2&1
+\end{array}
+\tag{2}
+$$
+The first three rows are S2 Section 2. The next two are Four III.2,
+and the last is Four I.6 / III.2.
+
+The ordinary hook formula, already attributed in Four I.6 and III,
+gives for c>=1
+$$
+ G(1,0,0,c)=0\ (c\text{ odd}),\qquad
+ G(1,0,0,c)=3\ (c\text{ even}).
+\tag{3}
+$$
+Also, for odd d>=3,
+$$
+ G(d,2)=G(1,1,d,2)=2
+\tag{4}
+$$
+by S2 Section 2.4, and
+$$
+ G(2,0,d)=1,\qquad G(1,1,0,d,0)=1
+\tag{5}
+$$
+by Four I.2 and Four III.2. OAE-prefix P/N preservation for
+EE-initial suffixes is Old Lemma 3.1.
+
+## 2. Two short parity recurrences
+
+Define, for positive c,
+$$
+ U_c=(1,0,c,1),\qquad V_c=(1,0,0,c,1).
+$$
+We prove
+$$
+ \boxed{
+ G(U_c)=2\ (c\text{ odd}),\quad G(U_c)=1\ (c\text{ 
+SECTION ## 2. 
+## 2. Two short parity recurrences
+
+Define, for positive c,
+$$
+ U_c=(1,0,c,1),\qquad V_c=(1,0,0,c,1).
+$$
+We prove
+$$
+ \boxed{
+ G(U_c)=2\ (c\text{ odd}),\quad G(U_c)=1\ (c\text{ even});
+ \qquad
+ G(V_c)=1\ (c\text{ odd}),\quad G(V_c)=2\ (c\text{ even}).}
+\tag{6}
+$$
+These auxiliary names are local to this proof and do not import any
+other research module.
+
+### 2.1 U
+
+The actual base U1 is conjugate to $(1,1,2)$, so has value 2
+by the S2 row formula. For c>=2 the complete distinct options are
+$$
+ (c,1),\quad U_{c-1},\quad(1,0,c,0),\quad
+ (1,c,1),\quad(1,0,c+1),\quad(1,0,c).
+\tag{7}
+$$
+At even c the six values, in this order, are
+$$
+ 3,\ 2,\ 2,\ 2,\ 3,\ 0,
+$$
+so the mex is 1. At odd c>=3 they are
+$$
+ 0,\ 1,\ 0,\ 1,\ 0,\ 3,
+$$
+so the mex is 2. This proves the first formula in (6), including
+c=2 without any extra assumed boundary value.
+
+### 2.2 V
+
+The actual base V1 is conjugate to $(1,1,3)$, so has value 1
+by the S2 row formula. For c>=2 its complete distinct options are
+$$
+ (c,1),\quad V_{c-1},\quad(1,0,0,c,0),\quad
+ U_c,\quad(1,0,0,c+1),\quad(1,0,0,c).
+\tag{8}
+$$
+All three merges involving the two-zero block give U_c. The other merge combines c
+with its final 1, and the final deletion gives the last displayed hook.
+
+At even c the option values are
+$$
+ 3,\ 1,\ 1,\ 1,\ 0,\ 3,
+$$
+whose mex is 2. At odd c>=3 they are
+$$
+ 0,\ 2,\ 3,\ 2,\ 3,\ 0,
+$$
+whose mex is 1. This proves the second formula in (6).
+
+
+SOURCE CRIM4_Q_SECOND_ZERO_LAST_REPLY.md SHA256 ddf2afbdeaa7e46d7b9857f3cd4090049257addda81679b63dd938c957a3b2bd
+HEADER
+# Q module: the second left-zero child has a value-two last deletion
+
+**Status:** proved by complete symbolic mex arguments on the stated domains.
+**Input checkpoint:** [a388675](https://github.com/hang4309/open-math-research/commit/a38867595284c3eb0d2bc1a6f8de761e0f88ddef).
+
+All names in this note are local. For odd d>=3 define
+$$
+ B_d=(1,1,0,1,d,1,1),\qquad
+ K_d=(1,1,0,1,d,1).
+$$
+We prove
+$$
+ \boxed{G(K_d)=2,\qquad G(B_d)\ne2\quad(d\ge3\text{ odd}).}
+\tag{1}
+$$
+The second conclusion follows by deleting B_d's final 1. It assigns no
+exact value to B_d. At d=5 it closes the second internal-left-zero child
+of X5(4,2); the complete X5 mex requires the other child exclusions too.
+
+The alternative penultimate-1 decrement is rigorously rejected in
+Section 5: its target is P, not SG 2. No SG recursion or parameter sweep
+is used.
+
+## 1. Established inputs
+
+We use only existing results at the input checkpoint:
+
+- **Old:** [positive auxiliary lemmas](CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md).
+- **S2:** [two-left-one lemmas](CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md).
+- **Four:** [four-left-one reduction](CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md).
+- **Interface:** [three-left-one interface](CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md).
+- **Support:** [terminal-two support](CRIM4_Q_TERMINAL_TWO_SUPPORT.md).
+
+The exact imported positive values are:
+
+| Position | Stated input used |
+|---|---|
+| (1,0,0,c,1) | Support Section 2: value 1 for positive odd c; value 2 for positive even c |
+| (2,0,0,c) | Four I.6 / II input table: value 3 for positive odd c; value 0 for positive even c |
+| (1,d,1) | S2 Section 2.1: value 1 for positive odd d |
+| (1,0,1,d) | Four II.2: value 2 for positive odd d |
+| (1,1,0,0,d,0) | Four I.6: value 2 for odd d>=3 |
+| (1,1,1,d,1) | Interface: value 1 for positive odd d |
+| (1,1,0,1,c) | Four II.2: value 1 for positive even c |
+| (1,1,0,1) | Four II.2: fixed base value 2 |
+
+Every parameter substitution below lies in these domains. P assertions
+use the already-adopted complete DFA and Old's protected-ends consequence.
+Only the automaton's zero/nonzero classification is used, never a
+positive nimber inferred from a rejecting state.
+
+## 2. A short two-zero helper
+
+For odd d>=3 set
+
+SECTION ## 2. 
+## 2. A short two-zero helper
+
+For odd d>=3 set
+$$
+ D_d=(2,0,0,d,1).
+$$
+We prove
+$$
+ \boxed{G(D_d)=2.}
+\tag{2}
+$$
+Its complete distinct option set is:
+
+| Child | Information excluding SG 2 |
+|---|---|
+| (1,0,0,d,1) | SG 1 by Support Section 2 |
+| (2,0,0,d-1,1) | Decrement first 2 to reach (1,0,0,d-1,1), SG 2 by Support Section 2 |
+| (2,0,0,d,0) | P by even-length protected ends |
+| (2,0,d,1) | P |
+| (2,0,0,d+1) | P by the existing positive-even row formula |
+| (2,0,0,d) | SG 3 by the existing positive-odd row formula |
+
+There are three positive-increment decrements. The three adjacent
+merges involving the two initial zeros all give the fourth row; the last
+merge gives the fifth row; final deletion gives the sixth. Thus eight
+formal move types give exactly six distinct children.
+
+For the second row, d-1>=2 is positive even, including d=3.
+No exact value for that child is required. The protected child in row
+three has word length d+7, which is even, with initial EE and final NN.
+For row four, the prefix (2,0) takes the DFA to state 2; an odd E-run
+takes 2 to 4, and NEN takes 4 to accepting state 2.
+
+Rows three through five supply value 0; row one supplies value 1.
+Every row avoids 2, so mex is 2. This proves (2) without introducing
+an unnecessary parity formula for D at even parameters.
+
+SECTION ## 4. 
+## 4. Complete ten-child mex for K_d
+
+For odd d>=3, K_d=(1,1,0,1,d,1) has exactly the following ten
+distinct options:
+
+| Move class | Child | Information excluding SG 2 |
+|---|---|---|
+| Decrement first 1 and trim | (1,0,1,d,1)=U_d | At least 3 by (3) |
+| Decrement second 1 | (1,0,0,1,d,1) | P |
+| Decrement isolated 1 after zero | (1,1,0,0,d,1) | P |
+| Decrement d | (1,1,0,1,d-1,1) | P |
+| Decrement final 1 | (1,1,0,1,d,0) | Decrement the isolated 1 to (1,1,0,0,d,0), SG 2 by Four I.6 |
+| Merge first two 1s | (2,0,1,d,1) | Decrement its isolated 1 to D_d, SG 2 by (2) |
+| Merge at either edge of zero | (1,1,1,d,1) | SG 1 by Interface |
+| Merge isolated 1 with d | (1,1,0,d+1,1) | P |
+| Merge d with final 1 | (1,1,0,1,d+1) | SG 1 by Four II.2 |
+| Delete final increment | (1,1,0,1,d) | Delete d to (1,1,0,1), the SG-2 base in Four II.2 |
+
+The five positive increments produce the first five rows. Five adjacent
+merges produce four distinct rows because the two edges incident to the
+zero coincide. Final deletion supplies the last row. Thus eleven formal
+move types give ten distinct children for every odd d>=3.
+
+The four P claims follow from these uniform DFA identities:
+
+| Child | Prefix before the variable run | Prefix state | E-run output | Suffix | Final state |
+|---|---|---:|---:|---|---:|
+| (1,0,0,1,d,1) | (1,0,0,1) | 10 | 4 | NEN | 2 |
+| (1,1,0,0,d,1) | (1,1,0,0) | 10 | 4 | NEN | 2 |
+| (1,1,0,1,d-1,1) | (1,1,0,1) | 12 | 12 | NEN | 14 |
+| (1,1,0,d+1,1) | (1,1,0) | 13 | 12 | NEN | 14 |
+
+For odd d>=3, EEE sends state 10 to 4 and EE fixes 4.
+For d-1>=2 even, EE fixes state 12.
+For d+1>=4 even, the first EE sends state 13 to 12 and every later
+EE fixes 12. Finally NEN sends 4 to 2 and sends 12 to 14.
+Both 2 and 14 are accepting states.
+
+The second SG-1 row uses c=d+1, which is positive even. All imported
+values cover the smallest d=3 without a new boundary exception.
+There are zero options and one options, while all ten options avoid
+2. Hence G(K_d)=2.
+
+Deleting the last 1 of B_d reaches K_d. Therefore G(B_d)!=2,
+proving (1).
+
+
+SOURCE CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md SHA256 39894967d3afb38ec7c3937ba17ff3bd679df31a2bf8f6e6b3edef63e9b88126
+HEADER
+# Q module: the three-left-one interface reply
+
+**Proof inputs:** the established Q notes at [2bda035](https://github.com/hang4309/open-math-research/commit/2bda03505c880ad7cfcc0e0cf4c1bf97a17bdfbc).
+The argument gives complete symbolic mex lists and a parity induction.
+No SG recursion, parameter sweep or new P/N classification is used.
+
+## Statement
+
+Let
+$$
+ E_c=(1,1,1,c,1)\qquad(c\ge1).
+$$
+This note proves, by complete symbolic mex lists,
+$$
+ \boxed{
+ G(E_c)=
+ \begin{cases}
+ 1,&c\text{ odd},\\
+ 2,&c\text{ even}.
+ \end{cases}}
+\tag{1}
+$$
+In particular, deleting the final 1 of $X_c(3,2)=(1,1,1,c,1,1)$
+reaches $E_c$. Therefore
+$$
+ \boxed{G(X_c(3,2))\ne2\quad(c\ge2\text{ even}).}
+\tag{2}
+$$
+The requested case is c=6. No exact value for $X_c(3,2)$, and no
+full X5 theorem, is asserted.
+
+The odd-c half of (1) is a short auxiliary used in the same induction;
+it does not assert an unrestricted odd-odd X5 parameter family.
+
+## 1. Existing proof inputs
+
+Use the already-established Q notes:
+
+- **Old:** [positive auxiliary lemmas](CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md).
+- **S2:** [two-left-one lemmas](CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md).
+- **Four:** [four-left-one reduction](CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md).
+- **Closure:** [four-left-one base closure](CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md).
+
+The proof below needs only Old, S2 and Four; the newly proved Closure
+results remain available but are not required for this particular reply.
+Meld denotes boundary-word concatenation, and the legal moves are positive
+increment decrement with leading-zero trimming, adjacent merge, and final
+increment deletion. A complete option list may omit repeated copies of
+one child.
+
+The following inputs are already symbolic theorems, not tabulated values:
+
+1. From S2 Section 2.1, for positive c:
+   $$
+   G(1,c,1)=1\ (c\text{ odd}),\qquad G(1,c,1)=2\ (c\text{ even}),
+   \tag{3}
+   $$
+   and $G(c,1)=0$ for odd c, 3 for even c.
+2. From S2 Section 2.2:
+   $$
+   G(2,c)=3\ (c\text{ odd}),\qquad G(2,c)=0\ (c\text{ even}),
+   \tag{4}
+   $$
+   $$
+   G(1,1,c)=1\ (c\text{ odd}),\qquad G(1,1,c)=2\ (c\text{ even}).
+   \tag{5}
+   $$
+   In particular $G(S_3)=G(1,1,1)=1$.
+3. $G(2,c,0)=0$ for positive odd c, by 
+SECTION ## 1. 
+## 1. Existing proof inputs
+
+Use the already-established Q notes:
+
+- **Old:** [positive auxiliary lemmas](CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md).
+- **S2:** [two-left-one lemmas](CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md).
+- **Four:** [four-left-one reduction](CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md).
+- **Closure:** [four-left-one base closure](CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md).
+
+The proof below needs only Old, S2 and Four; the newly proved Closure
+results remain available but are not required for this particular reply.
+Meld denotes boundary-word concatenation, and the legal moves are positive
+increment decrement with leading-zero trimming, adjacent merge, and final
+increment deletion. A complete option list may omit repeated copies of
+one child.
+
+The following inputs are already symbolic theorems, not tabulated values:
+
+1. From S2 Section 2.1, for positive c:
+   $$
+   G(1,c,1)=1\ (c\text{ odd}),\qquad G(1,c,1)=2\ (c\text{ even}),
+   \tag{3}
+   $$
+   and $G(c,1)=0$ for odd c, 3 for even c.
+2. From S2 Section 2.2:
+   $$
+   G(2,c)=3\ (c\text{ odd}),\qquad G(2,c)=0\ (c\text{ even}),
+   \tag{4}
+   $$
+   $$
+   G(1,1,c)=1\ (c\text{ odd}),\qquad G(1,1,c)=2\ (c\text{ even}).
+   \tag{5}
+   $$
+   In particular $G(S_3)=G(1,1,1)=1$.
+3. $G(2,c,0)=0$ for positive odd c, by protected ends; and
+   $G(2,c,0)=2$ for positive even c, by Four I.4.2.
+4. $G(2,1,c,0)=1$ for every positive even c, including c=2
+   (Four III.4). Also $G(2,1,c)=0$ for positive even c
+   (the DFA calculation used in Four I.3 / II.4).
+5. $G(1,1,c,0)=0$ for positive even c, and
+   $G(1,1,d,0)=2$ for odd d>=3 (S2 Section 2.3).
+6. $G(1,1,0,d,0)=1$ for odd d>=1 (Four III.2, equation (2.4)).
+7. $G(1,1,1,d,0)\ge3$ for odd d>=3 (Four III.4).
+8. $G(S_5)=1$ has its independent symbolic proof in Four II.1;
+   $S_4$ is P. The odd-spike odd-total P theorem applies to
+   $X_d(a,b)$ for odd d>=3 and odd a+b.
+9. The S2 prefix reply lemma is S2 Section 1: if a suffix W and
+   the suffix obtained by raising its first increment by 2 both have
+   value j, then every prefix-move child of $(1,1)\diamond W$
+   has an SG-j reply. This includes the prefix/suffix interface merge.
+
+The only P/N theorem used is the already-adopted R07 DFA through the
+existing Q notes. No new P/N theorem or automaton is claimed.
+
+
+SOURCE CRIM4_Q_SIX_LEFT_V2_ZERO_REPLY_OBSTRUCTION.md SHA256 aed65d89782d07c50251e343d6f2f57c130282fe6004dd6a919576e8afcdce44
+HEADER
+# Q: a value-one terminal helper rules out one E5 reply certificate
+
+**Status:** independently reviewed for the stated auxiliary lemmas,
+conditional reductions and certificate obstructions. The target
+X5(6,2)=2 remains unproved. See the
+[separate review record](../audit/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REVIEW.md).
+Review requirements in the preserved author body have been met for
+this stated scope; frozen originals and revisions remain archived.
+**Fixed input checkpoint:** `5275716774783ba7434176e07e4f6d64d6062fac`.
+
+For every odd d>=3 define
+
+$$V^*_d=(2,0,1,1,d,0),\qquad
+\Delta_d=(1,1,0,1,1,d,0).$$
+
+We prove
+
+$$\boxed{G(V^*_d)=1,\qquad G(\Delta_d)\ne1.}\tag{1}$$
+
+This is a negative certificate for one proposed reply from the D3 child
+of the interface E5_d=X_d(5,1). It does not assign the value of that
+interface, its D3 child, or the principal target X_d(6,2).
+
+## 1. Exact fixed inputs
+
+Use `CRIM4_COMPOSITION_GAME.md`, Section 2 for the legal moves,
+`CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md`, Lemma 1 for protected
+EE/NN even-length P words, and the accepted 17-state DFA for the
+one exceptional P classification below. In addition use only
+`CRIM4_Q_SIX_LEFT_EVEN_ROW.md`, Section 2, equation (2):
+
+$$G(2,0,1,1,c)=1\qquad(c\ge0\text{ even}).\tag{2}$$
+
+No new central-child reduction or other proof from this continuation
+is needed. In every application below, c=d-1 is even and at least 2.
+
+## 2. Complete eight-child mex
+
+V*_d has four positive coordinates, five adjacent pairs and a final
+deletion, hence ten operation types. They give exactly eight distinct
+children; the only repeated groups are M12=M23 and M56=final deletion.
+
+| Operation, using local coordinates | Complete child | Exclusion of SG 1 |
+|---|---|---|
+| D1 | (1,0,1,1,d,0) | P by the exact DFA chain below |
+| D3 | (2,0,0,1,d,0) | Protected EE/NN even-length P |
+| D4 | (2,0,1,0,d,0) | Protected EE/NN even-length P |
+| D5 | (2,0,1,1,d-1,0) | Protected EE/NN even-length P |
+| M12 or M23 | (2,1,1,d,0) | Protected EE/NN even-length P |
+| M34 | (2,0,2,d,0) | Protected EE/NN even-length P |
+| M45 | (2,0,1,d+1,0) | Protected EE/NN even-length P |
+| M56 or delete final 0 | (2,0,1,1,d) | Decrement final d to the fixed SG-1 tu
+SECTION ## 1. 
+## 1. Exact fixed inputs
+
+Use `CRIM4_COMPOSITION_GAME.md`, Section 2 for the legal moves,
+`CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md`, Lemma 1 for protected
+EE/NN even-length P words, and the accepted 17-state DFA for the
+one exceptional P classification below. In addition use only
+`CRIM4_Q_SIX_LEFT_EVEN_ROW.md`, Section 2, equation (2):
+
+$$G(2,0,1,1,c)=1\qquad(c\ge0\text{ even}).\tag{2}$$
+
+No new central-child reduction or other proof from this continuation
+is needed. In every application below, c=d-1 is even and at least 2.
+
+
+SOURCE CRIM4_Q_SIX_LEFT_EVEN_ROW.md SHA256 6308267004d537603b81069b3118a760d622118e11293bfaf4f9217935ca401e
+HEADER
+# Q: the six-left-one even row has SG 1
+
+**Status:** independently reviewed theorem, together with the separate
+short base. The [audit](../audit/CRIM4_Q_SIX_LEFT_EVEN_ROW_REVIEW.md)
+preserves the distinct Reviewer and fresh-context Verifier evidence.
+**Fixed old-input checkpoint:** 9061df7a0679e423c644145caa33c061f113dff5.
+
+## 1. Statement, inputs and dependency order
+
+The user's proposed row lemma is true:
+
+$$
+\boxed{G(X_c(6,0))=G(1,1,1,1,1,1,c)=1
+\qquad(c\ge2\text{ even}).}
+\tag{1}
+$$
+
+We prove it by induction in steps of two. The complete first-move
+table is in Section 5. Its eight P children are removed by the
+accepted P/N classification; every other child has an explicit SG-1
+reply. At c=2 the central-decrement child is S7, and the reply merges
+its first two ones to the separately proved K=(2,1,1,1,1,1)=1.
+
+Use the fixed composition rules: decrement a positive coordinate,
+trim leading zeros, merge adjacent coordinates, or delete the last
+coordinate. A trailing zero is retained. Every old input below is
+read at the fixed checkpoint, not from a moving branch:
+
+| Name | Exact input used |
+|---|---|
+| Old | [Positive auxiliary lemmas](CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md), Lemma 2: G(d,1^n,0)=1 for odd d>=3 and odd n>=1; Section 3.3, Theorem 3 lifts this specific suffix through any OAE prefix |
+| Four | [Four-left-one reduction](CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md), II.1: G(S5)=1; III.4: G(3,1,c)=1 for even c>=2 and G(3,1,d,0)=1 for positive odd d, including d=1 |
+| Interface | [Three-left-one interface](CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md), Section 4.2: G(1,1,1,c,0)>=3 for even c>=2, including c=2 |
+| Endpoint | [Short endpoint](CRIM4_Q_SIX_LEFT_TERMINAL_OBSTRUCTION.md), equation (1): G(1,2,1,1,0)=2 |
+| P/N | The adopted exact 17-state DFA, used solely for zero/nonzero status, and the fixed even-staircase P theorem |
+| New Base | [Separate short base](CRIM4_Q_SIX_LEFT_EVEN_BASE.md), equations (1) and (2): K=(2,1^5) and E=(2,0,1,1,0) both have SG 1 |
+
+The reviewed New Base input was frozen with SHA-256
+37ebf4e32869455f82d638b4f23b77bcfad1f6b6da03e464f503fce7e89b6725.
+The audit archives that original and binds its publication-only
+status and source-locator edit
+SECTION ## 2. 
+## 2. Four even-row SG-1 helpers
+
+For even c>=0 define
+
+$$
+\begin{aligned}
+V_c&=(2,0,1,1,c),&
+U_c&=(2,1,1,0,c),\\
+R_c&=(3,1,1,1,c),&
+W_c&=(5,1,c).
+\end{aligned}
+$$
+
+Then
+
+$$\boxed{G(V_c)=G(U_c)=G(R_c)=G(W_c)=1
+\qquad(c\ge0\text{ even}).}\tag{2}
+$$
+
+The four c=0 bases are exact fixed or separately established values:
+
+| Base | Justification for SG 1 |
+|---|---|
+| V0=(2,0,1,1,0) | E in New Base |
+| U0=(2,1,1,0,0) | Conjugate to (3,1,1,0), Four III.4 at odd parameter 1 |
+| R0=(3,1,1,1,0) | Old Lemma 2 at d=3,n=3 |
+| W0=(5,1,0) | Old Lemma 2 at d=5,n=1 |
+
+For each family at even c>=2, the central-decrement child is its
+same row at c-1. All other distinct children are listed here; every
+listed child ends in fixed DFA state 2 and is P:
+
+| Parent | Complete noncentral distinct children |
+|---|---|
+| V_c | (1,0,1,1,c); (2,0,0,1,c); (2,0,1,0,c); (2,1,1,c); (2,0,2,c); (2,0,1,c+1); (2,0,1,1) |
+| U_c | (1,1,1,0,c); (2,0,1,0,c); (2,1,0,0,c); (3,1,0,c); (2,2,0,c); (2,1,1,c); (2,1,1,0) |
+| R_c | (2,1,1,1,c); (3,0,1,1,c); (3,1,0,1,c); (3,1,1,0,c); (4,1,1,c); (3,2,1,c); (3,1,2,c); (3,1,1,c+1); (3,1,1,1) |
+| W_c | (4,1,c); (5,0,c); (6,c); (5,c+1); (5,1) |
+
+Including the central child, the distinct-child counts are respectively
+8,8,10,6. V's two merges adjacent to its zero coincide; U's two
+merges adjacent to its zero also coincide. There are no other collisions
+on c>=2. These lists exhaust all positive decrements, adjacent merges
+and final deletion.
+
+Induct on even c, starting from the four c=0 bases. The central
+child at c-1 has the legal reply obtained by decrementing its last
+coordinate once more, to its same family at c-2. This has value 1
+by induction, including c=2 replying to the stated c=0 base.
+Consequently that child cannot have value 1. All other children
+are P, so zero is present and one absent in the complete option
+set. Its mex is 1. This proves (2) without assigning a value to
+the odd-parameter central child.
+
+
+SOURCE CRIM4_Q_SIX_LEFT_D6_TERMINAL_SUPPORTS.md SHA256 0b17e2660d89c2273a60a7b4dcda1410dc9707442ef96568c3658e851c992583
+HEADER
+# Q: eight terminal-zero supports for the original D6 child
+
+**Status:** independently reviewed for the stated scope. See the
+[D6 review record](../audit/CRIM4_Q_D6_REVIEW.md) for separate
+Reviewer and fresh-context Verifier judgments. Frozen author
+statements below are retained as historical provenance; the
+current result and remaining obligations are in
+[Q Section 26](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#26-complete-zero-gap-replies-close-original-d6-30-november-2026).
+The fixed accepted repository source is
+`6eacee8f915d56d170e84354bb65e81f395f6e90`.
+
+Every parameter below is an arbitrary odd integer d>=3. Define
+
+\[
+\begin{aligned}
+V_d&=(1,0,1,0,d,1,0),&J_d&=(2,1,0,d,1,0),\\
+P3_d&=(3,0,1,0,d,1,0),&P4_d&=(4,1,0,d,1,0),\\
+T1_d&=(1,0,1,1,1,0,d,1,0),\\
+T2_d&=(1,1,1,0,1,0,d,1,0),\\
+T3_d&=(2,1,1,1,0,d,1,0),\\
+T4_d&=(1,1,2,1,0,d,1,0).
+\end{aligned}
+\]
+
+This note proves the eight unconditional statements
+
+\[
+\boxed{G(V_d)=G(J_d)=G(P3_d)=G(P4_d)
+=G(T1_d)=G(T2_d)=G(T3_d)=G(T4_d)=1
+\quad(d\ge3\text{ odd}).}
+\tag{1}
+\]
+
+The labels P3 and P4 are local support names. They are not claims
+about original-parent move numbers or about any older family bearing
+a similar name. T1,T2,T3,T4 supply respectively the final-decrement
+replies for the local D2,D4,M12,M34 rows of
+H_d=(1^5,0,d,1,1). The complete H theorem is outside this auxiliary
+note; no value of H, of X_d(6,2), of general Q, or of a staircase is
+assumed here.
+
+## 1. Accepted inputs and exact positive-value calls
+
+The accepted [composition rules](CRIM4_COMPOSITION_GAME.md), Sections
+1-2, give all moves: decrement any positive increment, trimming only
+leading zeros; merge adjacent increments; delete the final increment.
+Internal and trailing zeros remain. Every move label in a reply is
+local to the displayed child.
+
+The accepted 17-state P/N DFA is read from the literal `TRANSITIONS`
+and the literal set inside `ACCEPTING` in
+`crim4_family_automaton_check.py`, through Python AST parsing only.
+Its accepting states are {0,1,2,4,10,14,16}. Accepting means SG 0;
+a rejecting state alone supplies no exact positive value.
+
+The sole accepted positive-value theorem invoked is
+[Old Theorem 3](CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md#33
+SECTION ## 8. 
+## 8. T2: `(1,1,1,0,1,0,d,1,0)`
+
+Domain: odd d>=3. There are 15 raw operations and 12 distinct children: 9 P and 3 N.
+
+| Operation(s) | Exact child | State / profile | Exclusion of SG 1 |
+|---|---|---|---|
+| D1 | `(1,1,0,1,0,d,1,0)` | 12 / p8 | D1 to `(1,0,1,0,d,1,0)` = 1 (V) |
+| D2 | `(1,0,1,0,1,0,d,1,0)` | 2 / p5 | P, hence SG 0 |
+| D3 | `(1,1,0,0,1,0,d,1,0)` | 2 / p1 | P, hence SG 0 |
+| D5 | `(1,1,1,0,0,0,d,1,0)` | 2 / p1 | P, hence SG 0 |
+| D7 | `(1,1,1,0,1,0,d-1,1,0)` | 2 / p2 | P, hence SG 0 |
+| D8 | `(1,1,1,0,1,0,d,0,0)` | 2 / p3 | P, hence SG 0 |
+| M12 | `(2,1,0,1,0,d,1,0)` | 2 / p5 | P, hence SG 0 |
+| M23 | `(1,2,0,1,0,d,1,0)` | 9 / p9 | M12 to `(3,0,1,0,d,1,0)` = 1 (P3) |
+| M34, M45 | `(1,1,1,1,0,d,1,0)` | 9 / p4 | M45 to `(1,1,1,1,d,1,0)` = 1 (OldS4) |
+| M56, M67 | `(1,1,1,0,1,d,1,0)` | 2 / p5 | P, hence SG 0 |
+| M78 | `(1,1,1,0,1,0,d+1,0)` | 2 / p6 | P, hence SG 0 |
+| M89, drop | `(1,1,1,0,1,0,d,1)` | 2 / p7 | P, hence SG 0 |
+
+The table contains a P option, and every N option has the stated value-one reply. Thus G(T2_d)=1 for every odd d>=3.
+
+
+SOURCE CRIM4_Q_SIX_LEFT_D8_ODD_SUPPORT.md SHA256 48f1076cc5b0039f7f43799be9ffd748e30967f5743ca05295f28f015301f5ea
+HEADER
+# Q: the D8 terminal-zero child has value one for odd d >= 5
+
+**Status:** independently reviewed for the stated scope. See the
+[D8 review record](../audit/CRIM4_Q_D8_REVIEW.md) for the separate
+Reviewer and fresh-context Verifier evidence. The combined all-odd
+D8 result is stated in [Q Section 25](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#25-terminal-zero-replies-close-original-d8-30-november-2026).
+
+**Fixed accepted source:**
+`b0d32b10887aee19d98c3dde1443591f208e63d5`, PR #5 research branch.
+Only Q is treated. The parent equality and the full Q statement remain
+outside this proof.
+
+Let
+
+\[
+ K_d=(1,1,1,1,1,1,d,0,1).
+\]
+
+This is the original D8 child of X_d(6,2). We prove
+
+\[
+ \boxed{G(K_d)=1\qquad(d\ge5\text{ odd}).} \tag{1}
+\]
+
+The existing 17-operation / 16-child table has seven P children.
+Every one of its nine non-P children now has an actual one-move
+SG-1 reply. Five principal new double-zero supports and eleven short
+supports are proved below for all odd d >= 3. The restriction d >= 5
+in (1) occurs only at the old protected-even reply with c=d-1>=4.
+No assertion at c=2, and no conclusion about K_3, is inferred here.
+
+## 1. Exact inputs, notation, and proof rule
+
+All source files in this section are read at the fixed commit above.
+
+| Name | Accepted statement and exact domain used |
+|---|---|
+| Game | [Composition game](CRIM4_COMPOSITION_GAME.md), Sections 1-2: decrement a positive coordinate and trim leading zeros; merge adjacent coordinates; delete the final coordinate. Internal and trailing zeros remain. |
+| DFA | The accepted 17-state P/N DFA, literal transitions in `crim4_family_automaton_check.py`; accepting states {0,1,2,4,10,14,16}. Only its transition data are read. |
+| Old | [Positive auxiliary lemmas](CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md), Lemma 1 and Corollary 1.1: a canonical word with EE/NN ends is P exactly at even length; a word with EEE/NNN ends at odd length has SG 1. |
+| FirstMerge | [First left merge](CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md), Section 3.1 equation (5): J3_d=(2,1,1,1,d,0,0) and J4_d=(2,1,1,1,1,d,0,0) have SG 1 for odd d>=3. |
+| FiveLeftZero | [Five-left odd terminal zero](CRIM4_Q_FIVE_LEFT_ODD_TERMINAL_ZERO.md), equation (
+SECTION ## 5. 
+## 5. The five principal double-zero supports
+
+The five targets A,B,C,U,V below are the final-1-decrement replies
+needed for the K rows D2,D4,D6,M34,M56 respectively. The accepted
+J4_d target supplies the corresponding reply for the K row M12.
+
+### A: `(1,0,1,1,1,1,d,0,0)`
+
+Domain: odd d >= 3. 15 raw operations, 12 distinct children: 11 P and 1 non-P.
+
+| Operation(s) | Exact child | DFA state / profile | Exclusion of SG 1 |
+|---|---|---|---|
+| D1 | `(1,1,1,1,d,0,0)` | 2 / p1 | P, hence SG 0 |
+| D3 | `(1,0,0,1,1,1,d,0,0)` | 2 / p1 | P, hence SG 0 |
+| D4 | `(1,0,1,0,1,1,d,0,0)` | 2 / p2 | P, hence SG 0 |
+| D5 | `(1,0,1,1,0,1,d,0,0)` | 2 / p4 | P, hence SG 0 |
+| D6 | `(1,0,1,1,1,0,d,0,0)` | 2 / p2 | P, hence SG 0 |
+| D7 | `(1,0,1,1,1,1,d-1,0,0)` | 2 / p3 | P, hence SG 0 |
+| M12, M23 | `(1,1,1,1,1,d,0,0)` | 9 / p7 | M12 to `(2,1,1,1,d,0,0)` = 1 (J3) |
+| M34 | `(1,0,2,1,1,d,0,0)` | 2 / p2 | P, hence SG 0 |
+| M45 | `(1,0,1,2,1,d,0,0)` | 2 / p4 | P, hence SG 0 |
+| M56 | `(1,0,1,1,2,d,0,0)` | 2 / p2 | P, hence SG 0 |
+| M67 | `(1,0,1,1,1,d+1,0,0)` | 2 / p5 | P, hence SG 0 |
+| M78, M89, drop | `(1,0,1,1,1,1,d,0)` | 2 / p6 | P, hence SG 0 |
+
+The displayed P rows supply a zero option. Each remaining child has the displayed legal reply of value one, so it cannot itself have value one. The complete mex is therefore G(A_d)=1.
+
+### B: `(1,1,1,0,1,1,d,0,0)`
+
+Domain: odd d >= 3. 15 raw operations, 12 distinct children: 9 P and 3 non-P.
+
+| Operation(s) | Exact child | DFA state / profile | Exclusion of SG 1 |
+|---|---|---|---|
+| D1 | `(1,1,0,1,1,d,0,0)` | 12 / p14 | D1 to `(1,0,1,1,d,0,0)` = 1 (R1) |
+| D2 | `(1,0,1,0,1,1,d,0,0)` | 2 / p2 | P, hence SG 0 |
+| D3 | `(1,1,0,0,1,1,d,0,0)` | 2 / p1 | P, hence SG 0 |
+| D5 | `(1,1,1,0,0,1,d,0,0)` | 2 / p1 | P, hence SG 0 |
+| D6 | `(1,1,1,0,1,0,d,0,0)` | 2 / p2 | P, hence SG 0 |
+| D7 | `(1,1,1,0,1,1,d-1,0,0)` | 2 / p3 | P, hence SG 0 |
+| M12 | `(2,1,0,1,1,d,0,0)` | 2 / p2 | P, hence SG 0 |
+| M23 | `(1,2,0,1,1,d,0,0)` | 9 / p13 | M12 to `(3,0,1,1,d,0,0)` = 1 (Old Corollary 1.1) |
+| M34, M45 | `(1,1,1,1,1,d,0,0)` | 9 / p7 | M12 to `(2,1,1,1,d,0,0)` = 1 (J3) |
+| M56 | `(1,1,1,0,2,d,0,0)` | 2 / p2 | P, hence SG 0 |
+| M67 | `(1,1,1,0,1,d+1,0,0)` | 2 / p5 | P, hence SG 0 |
+| M78, M89, drop | `(1,1,1,0,1,1,d,0)` | 2 / p6 | P, hence SG 0 |
+
+The displayed P rows supply a zero option. Each remaining child has the displayed legal reply of value one, so it cannot itself have value one. The complete mex is therefore G(B_d)=1.
+
+### C: `(1,1,1,1,1,0,d,0,0)`
+
+Domain: odd d >= 3. 15 raw operations, 12 distinct children: 7 P and 5 non-P.
+
+| Operation(s) | Exact child | DFA state / profile | Exclusion of SG 1 |
+|---|---|---|---|
+| D1 | `(1,1,1,1,0,d,0,0)` | 12 / p12 | D1 to `(1,1,1,0,d,0,0)` = 1 (R2) |
+| D2 | `(1,0,1,1,1,0,d,0,0)` | 2 / p2 | P, hence SG 0 |
+| D3 | `(1,1,0,1,1,0,d,0,0)` | 9 / p13 | M12 to `(2,0,1,1,0,d,0,0)` = 1 (H1) |
+| D4 | `(1,1,1,0,1,0,d,0,0)` | 2 / p2 | P, hence SG 0 |
+| D5 | `(1,1,1,1,0,0,d,0,0)` | 2 / p1 | P, hence SG 0 |
+| D7 | `(1,1,1,1,1,0,d-1,0,0)` | 2 / p10 | P, hence SG 0 |
+| M12 | `(2,1,1,1,0,d,0,0)` | 2 / p2 | P, hence SG 0 |
+| M23 | `(1,2,1,1,0,d,0,0)` | 9 / p13 | M12 to `(3,1,1,0,d,0,0)` = 1 (Old Corollary 1.1) |
+| M34 | `(1,1,2,1,0,d,0,0)` | 2 / p2 | P, hence SG 0 |
+| M45 | `(1,1,1,2,0,d,0,0)` | 9 / p13 | M12 to `(2,1,2,0,d,0,0)` = 1 (H2) |
+| M56, M67 | `(1,1,1,1,1,d,0,0)` | 9 / p7 | M12 to `(2,1,1,1,d,0,0)` = 1 (J3) |
+| M78, M89, drop | `(1,1,1,1,1,0,d,0)` | 2 / p11 | P, hence SG 0 |
+
+The displayed P rows supply a zero option. Each remaining child has the displayed legal reply of value one, so it cannot itself have value one. The complete mex is therefore G(C_d)=1.
+
+### U: `(1,1,2,1,1,d,0,0)`
+
+Domain: odd d >= 3. 14 raw operations, 12 distinct children: 9 P and 3 non-P.
+
+| Operation(s) | Exact child | DFA state / profile | Exclusion of SG 1 |
+|---|---|---|---|
+| D1 | `(1,2,1,1,d,0,0)` | 12 / p14 | D1 to `(2,1,1,d,0,0)` = 1 (J2) |
+| D2 | `(1,0,2,1,1,d,0,0)` | 2 / p2 | P, hence SG 0 |
+| D3 | `(1,1,1,1,1,d,0,0)` | 9 / p7 | M12 to `(2,1,1,1,d,0,0)` = 1 (J3) |
+| D4 | `(1,1,2,0,1,d,0,0)` | 2 / p4 | P, hence SG 0 |
+| D5 | `(1,1,2,1,0,d,0,0)` | 2 / p2 | P, hence SG 0 |
+| D6 | `(1,1,2,1,1,d-1,0,0)` | 2 / p3 | P, hence SG 0 |
+| M12 | `(2,2,1,1,d,0,0)` | 2 / p2 | P, hence SG 0 |
+| M23 | `(1,3,1,1,d,0,0)` | 9 / p15 | M12 to `(4,1,1,d,0,0)` = 1 (Old Corollary 1.1) |
+| M34 | `(1,1,3,1,d,0,0)` | 2 / p2 | P, hence SG 0 |
+| M45 | `(1,1,2,2,d,0,0)` | 2 / p2 | P, hence SG 0 |
+| M56 | `(1,1,2,1,d+1,0,0)` | 2 / p5 | P, hence SG 0 |
+| M67, M78, drop | `(1,1,2,1,1,d,0)` | 2 / p6 | P, hence SG 0 |
+
+The displayed P rows supply a zero option. Each remaining child has the displayed legal reply of value one, so it cannot itself have value one. The complete mex is therefore G(U_d)=1.
+
+### V: `(1,1,1,1,2,d,0,0)`
+
+Domain: odd d >= 3. 14 raw operations, 12 distinct children: 7 P and 5 non-P.
+
+| Operation(s) | Exact child | DFA state / profile | Exclusion of SG 1 |
+|---|---|---|---|
+| D1 | `(1,1,1,2,d,0,0)` | 12 / p14 | D1 to `(1,1,2,d,0,0)` = 1 (R3) |
+| D2 | `(1,0,1,1,2,d,0,0)` | 2 / p2 | P, hence SG 0 |
+| D3 | `(1,1,0,1,2,d,0,0)` | 9 / p13 | M12 to `(2,0,1,2,d,0,0)` = 1 (H3) |
+| D4 | `(1,1,1,0,2,d,0,0)` | 2 / p2 | P, hence SG 0 |
+| D5 | `(1,1,1,1,1,d,0,0)` | 9 / p7 | M12 to `(2,1,1,1,d,0,0)` = 1 (J3) |
+| D6 | `(1,1,1,1,2,d-1,0,0)` | 2 / p3 | P, hence SG 0 |
+| M12 | `(2,1,1,2,d,0,0)` | 2 / p2 | P, hence SG 0 |
+| M23 | `(1,2,1,2,d,0,0)` | 9 / p13 | M12 to `(3,1,2,d,0,0)` = 1 (Old Corollary 1.1) |
+| M34 | `(1,1,2,2,d,0,0)` | 2 / p2 | P, hence SG 0 |
+| M45 | `(1,1,1,3,d,0,0)` | 9 / p15 | M12 to `(2,1,3,d,0,0)` = 1 (H4) |
+| M56 | `(1,1,1,1,d+2,0,0)` | 2 / p16 | P, hence SG 0 |
+| M67, M78, drop | `(1,1,1,1,2,d,0)` | 2 / p6 | P, hence SG 0 |
+
+The displayed P rows supply a zero option. Each remaining child has the displayed legal reply of value one, so it cannot itself have value one. The complete mex is therefore G(V_d)=1.
+
+
+SOURCE CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md SHA256 94e6abc2f8eb45f484538650b0eaca199c52bd30a403733b144112be6e479a8d
+HEADER
+# Q: the first left merge at two right ones has one exact residual condition
+
+**Current update:** the [odd terminal support](CRIM4_Q_SIX_LEFT_M12_ODD_SUPPORT.md)
+now proves G(2,1^4,d)=1 for odd d>=3. Deleting the last 1 of T_d
+therefore excludes 1, and this note's accepted equivalence yields
+G(L_d)=1. The residual and I_d=1 discussion below is the preserved
+historical checkpoint; I_d=1 has independently been refuted.
+
+**Status:** independently reviewed for the stated auxiliary lemmas,
+conditional reductions and certificate obstructions. The target
+X5(6,2)=2 remains unproved. See the
+[separate review record](../audit/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REVIEW.md).
+Review requirements in the preserved author body have been met for
+this stated scope; frozen originals and revisions remain archived.
+**Fixed accepted-source checkpoint:**
+`5275716774783ba7434176e07e4f6d64d6062fac`.
+
+For odd d>=3 define
+
+$$L_d=(2,1,1,1,1,d,1,1),\qquad
+T_d=(2,1,1,1,1,d,1),\qquad I_d=(1,1,1,1,1,d,1).$$
+
+L_d is the M12 child of the current parent X_d(6,2). The new result is
+
+$$\boxed{G(L_d)=1\quad\Longleftrightarrow\quad G(T_d)\ne1.}\tag{1}$$
+
+The complete L table has sixteen distinct children: eight are P,
+seven have actual zero and one options and therefore value at least 2,
+and only the final-deletion child T_d is unresolved for exclusion of 1.
+In particular
+
+$$G(I_d)=1\ \Longrightarrow\ G(T_d)\ne1\ \Longrightarrow\ G(L_d)=1,\tag{2}$$
+
+because decrementing T_d's initial 2 reaches I_d. No exact value
+of I_d or T_d is assumed or established in (1).
+
+Section 6 records the complete fourteen-child reduction for the
+candidate I_d=1: six rows are closed and eight remain. It does not
+declare that candidate true. Section 7 gives two failed reply
+certificates and records three rejected P guesses.
+
+## 1. Exact accepted inputs
+
+Write **Old** for `CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md`,
+**Four** for `CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md`, and
+**Interface** for `CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md`, read
+at the fixed commit above. Meld means literal canonical-word
+concatenation. Indices in every table refer to the displayed tuple.
+
+| Input | Exact source and domain used |
+|---|---|
+| Legal moves and leading-ze
+SECTION ## 2. 
+## 2. Four fixed prefixes before the terminal-zero one-witness
+
+Set
+
+$$
+P_1=(2,1,0,1,1),\quad P_2=(2,1,1,1,0),\quad
+P_3=(2,2,1,1),\quad P_4=(2,1,1,2).
+$$
+
+Each prefix word has length 10, starts with EE, and ends in DFA
+state 2. We prove the four narrow assertions
+
+$$G(P_i\diamond(d,1,0))=1\qquad(1\le i\le4,\ d\ge3\text{ odd}).\tag{3}$$
+
+This is a list of four fixed prefixes, not a general prefix principle.
+
+### Complete deletion classification
+
+Each whole word has length d+14, which is odd. Apart from deleting
+one of its first two E letters or one of its last two N letters,
+every single-letter deletion preserves initial EE and terminal NN
+at even length, with no canonical trimming. Every such child is
+therefore P by Old Lemma 1. The first two E deletions coincide at
+the initial-2 decrement. Its complete exception and reply table is:
+
+| Prefix | Exceptional first-E child | Actual SG-1 reply |
+|---|---|---|
+| P1 | (1,1,0,1,1,d,1,0) | Merge the zero with its next 1 to (1^4,d,1,0) |
+| P2 | (1,1,1,1,0,d,1,0) | Merge the zero with d to (1^4,d,1,0) |
+| P3 | (1,2,1,1,d,1,0) | Decrement the 2 to (1^4,d,1,0) |
+| P4 | (1,1,1,2,d,1,0) | Decrement the 2 to (1^4,d,1,0) |
+
+The reply value is exactly 1 by Old Theorem 3 with OAE prefix S4,
+odd d>=3 and suffix tail length 1. Thus no exceptional first-E
+child has value 1.
+
+Either final-N deletion gives P_i meld(d,1), a P-position. Indeed,
+from prefix state 2 an odd E block of length at least 3 reaches 4;
+N then reaches 8 and the final EN reaches accepting state 2.
+This also supplies an actual zero option.
+
+These three deletion classes cover every legal composition operation.
+For P1 and P2 there are fourteen raw operations and twelve distinct
+children: the two zero-adjacent merges at the internal zero coincide,
+and the final merge with 0 coincides with final deletion. For P3
+and P4 there are thirteen operations and twelve children, with only
+the final merge/drop duplicate. No further collision can occur at
+d=3: changed coordinates, prefix shapes, and the last positive
+parameter distinguish the remaining tuples.
+
+Zero occurs and one is omitted, proving (3). Therefore the literal
+final deletion and final decrement give
+
+$$G(P_i\diamond(d,1,1))\ge2\qquad(1\le i\le4).\tag{4}$$
+
+This is only a lower bound, sufficient to exclude 1 from the four
+children where it is used. No exact value 2 is inferred.
+
+
+SOURCE CRIM4_Q_FIVE_LEFT_EVEN_INTERFACE.md SHA256 89f0e441bba2935dd9918ee396d9f893554895f968af07050fcbb0e32f3acc58
+HEADER
+# Q: the even five-left-one interface has value one
+
+**Status:** independently reviewed for the stated new support lemmas,
+odd terminal-zero and even-interface values, and the scoped central
+application. The parent X5(6,2)=2 remains unproved. See the
+[separate review record](../audit/CRIM4_Q_FIVE_LEFT_EVEN_REVIEW.md).
+Review requirements in the preserved author body have been met for
+its stated scope; the original frozen hashes and evidence are archived.
+Fixed accepted repository checkpoint:
+`afe4b9966ab4cc5b2ae1cc478ef231bd405a7205`.
+The new odd terminal-zero theorem cited in Section 1 is a separate
+new dependency, not an input silently attributed to that checkpoint.
+
+For every even integer c>=4, put
+
+\[
+ E_c=X_c(5,1)=(1,1,1,1,1,c,1).
+\]
+
+Subject only to acceptance of the separately frozen odd terminal-zero
+proof specified in Section 1, this note proves
+
+\[
+ \boxed{G(E_c)=1\qquad(c\ge4\text{ even}).}                 \tag{1}
+\]
+
+The proof lists all fourteen different options of E_c. Six are P;
+each of the other eight has an actual single legal move to an
+established value-one position. The new supporting families also
+have complete option classifications. There is no induction in c,
+no assertion about an exact positive value from a rejecting DFA
+state, and no hypothesis that an odd I_d=(1^5,d,1) has value one.
+
+## 1. Exact inputs, notation and dependency order
+
+All old results below are read at the fixed checkpoint above.
+**Four** is `CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md`;
+**FirstMerge** is `CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md`;
+**Old** is `CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md`.
+
+| Accepted input | Exact location and domain used |
+|---|---|
+| G(1^4,t)=1 for positive odd t | Four Part II, exact row formula; here t=c+1>=5 |
+| G(S5)=1, S5=(1^5) | Four Part II.1 |
+| G(1,1,0,1,c)=1 for even c>=2 | Four Part II.2, equation (2.1); here c>=4 |
+| G(2,1,c,0)=1 for even c>=2 | Four Part III.4, final complete all-P argument; here c>=4 |
+| G(2,1,1,1,c,0)=1 for even c>=2 | FirstMerge Section 3.2, first equality in (7); here c>=4 |
+| Initial EE, final NN, even canonical length implies P | Old Lemma 1 |
+| The complete P/N classification | Fixed 17-state DFA, used solely
+SECTION ## 1. 
+## 1. Exact inputs, notation and dependency order
+
+All old results below are read at the fixed checkpoint above.
+**Four** is `CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md`;
+**FirstMerge** is `CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md`;
+**Old** is `CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md`.
+
+| Accepted input | Exact location and domain used |
+|---|---|
+| G(1^4,t)=1 for positive odd t | Four Part II, exact row formula; here t=c+1>=5 |
+| G(S5)=1, S5=(1^5) | Four Part II.1 |
+| G(1,1,0,1,c)=1 for even c>=2 | Four Part II.2, equation (2.1); here c>=4 |
+| G(2,1,c,0)=1 for even c>=2 | Four Part III.4, final complete all-P argument; here c>=4 |
+| G(2,1,1,1,c,0)=1 for even c>=2 | FirstMerge Section 3.2, first equality in (7); here c>=4 |
+| Initial EE, final NN, even canonical length implies P | Old Lemma 1 |
+| The complete P/N classification | Fixed 17-state DFA, used solely to prove SG 0 or to label an option as N |
+
+The sole new external input is
+
+\[
+ G(Z_d)=1,\qquad Z_d=(1,1,1,1,1,d,0),\quad d\ge3\text{ odd}. \tag{Z}
+\]
+
+The separately frozen source for (Z) is
+`/workspace/scratch/261f044369bd/even5_zero_author/CRIM4_Q_FIVE_LEFT_ODD_TERMINAL_ZERO.md`,
+SHA-256
+`f141326d85cb4af9cffe3cbee56d89050c46fc8f7248bed1fc393ffee136d7b3`.
+Its separate new M45 support is
+`CRIM4_Q_FIVE_LEFT_ZERO_M45_SUPPORT.md`, SHA-256
+`eed24c7f2ce4812103af46b92f90937056da87d7edac00edbf09e996f4ff7fdb`.
+Both hashes were matched and the full Z proof was read to check its
+scope and dependency direction before this note was frozen. Both
+proofs still require independent review. The present note uses (Z) only in the
+D6 row of Section 5, at d=c-1>=3. No helper in Sections 2--4 uses
+(Z). Conversely the separate proof of (Z) does not use (1) or any
+helper in this note; the dependency is one-way.
+
+Canonical increments retain trailing zeros. D_i means decrementing
+positive coordinate i by one and trimming any leading zeros;
+M_ij, with j=i+1, means merging those adjacent coordinates; `drop`
+means deleting the final coordinate, even when it is zero. Every
+move label in a reply refers to its displayed child, not to an
+earlier ancestor. A position with a value-one option cannot itself
+have value one, by the defining mex rule.
+
+Every parameter in Sections 2--5 is the same arbitrary even c>=4.
+We will establish the new helpers in this acyclic order:
+
+\[
+ H_1,H_2,H_3,H_4\ ;\ \Theta\ ;\ A,B,C\ ;\ E.
+\]
+
+
+SOURCE CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md SHA256 a521e2f96f3223818e6a7b663d9b094fff690224c6291e7e5c6286e360a46b8c
+HEADER
+# Q: the exact eighteen-child reduction for X_d(6,2)
+
+**Current update:** this is the preserved original-parent ledger.
+[Q Section 27](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#27-a-proved-short-interface-closes-original-m34-30-november-2026)
+adds original M34 for every odd d>=3, following the accepted
+D6, D8 and M12 closures and D7 for odd d>=5. At d=5 there
+are thirteen closed exclusions and five open: D3,D4,D5,M23,M45.
+At d=3 original D7 additionally remains open, giving twelve
+closed and six open. The original proof body below is preserved.
+
+**Status:** independently reviewed for the stated auxiliary lemmas,
+conditional reductions and certificate obstructions. The target
+X5(6,2)=2 remains unproved. See the
+[separate review record](../audit/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REVIEW.md).
+Review requirements in the preserved author body have been met for
+this stated scope; frozen originals and revisions remain archived.
+**Fixed accepted-input checkpoint:**
+`5275716774783ba7434176e07e4f6d64d6062fac`.
+
+Write
+
+$$P_d=X_d(6,2)=(1,1,1,1,1,1,d,1,1),\qquad d\ge3\text{ odd}.$$
+
+This note supplies a complete symbolic one-step ledger and the exact
+scope of its already justified exclusions. In particular its selected
+target is P5. It does not infer a positive value from a rejecting DFA
+state or from a parameter sample.
+
+## 1. Fixed inputs and the eight immediate exclusions
+
+All the following are accepted inputs at the fixed checkpoint:
+
+| Name | Exact statement used |
+|---|---|
+| Composition | `CRIM4_COMPOSITION_GAME.md`, Section 2: positive decrement, leading-zero trimming, adjacent merge, and final deletion |
+| Old | `CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md`: odd spike with odd outer total is P; Section 3.3 Theorem 3 gives the specified OAE-prefix terminal-zero value one |
+| V2 | `CRIM4_Q_FOUR_LEFT_BASE_D3.md`, equation (1): G(X_t(4,2))=2 for every odd t>=3 |
+| Odd6 | `CRIM4_Q_SIX_LEFT_ODD_BOUNDARY_CLOSURE.md`, equation (1): G(X_t(6,0))=2 for every odd t>=3 |
+| P/N | The accepted 17-state DFA, read as a literal transition table only; no old checker is executed |
+
+The prefix S6=(1^6) is OAE. Old's specific lift, applied to
+Y_d(1)=(d,1,0), gives G(1^6,d,1,0)=1. This is not a general
+claim
+SECTION ## 2. 
+## 2. Complete parent option table
+
+D_i decrements coordinate i of P_d; M_ij merges its adjacent
+coordinates i,j. Indices in a reply are local to the displayed child.
+
+| Parent move | Complete child | Justification from the fixed inputs |
+|---|---|---|
+| D1 and trim | (1,1,1,1,1,d,1,1)=X_d(5,2) | 0 by Old, odd outer total 7 |
+| D2 | (1,0,1,1,1,1,d,1,1) | Decrement the leading 1 and trim both leading zeros to X_d(4,2)=2 |
+| D3 | (1,1,0,1,1,1,d,1,1) | Not closed by these fixed-input replies |
+| D4 | (1,1,1,0,1,1,d,1,1) | Not closed by these fixed-input replies |
+| D5 | (1,1,1,1,0,1,d,1,1) | Not closed by these fixed-input replies |
+| D6 | (1,1,1,1,1,0,d,1,1) | Not closed by these fixed-input replies |
+| D7 | (1,1,1,1,1,1,d-1,1,1)=X_(d-1)(6,2) | Not closed by these fixed-input replies |
+| D8 | (1,1,1,1,1,1,d,0,1) | Not closed by these fixed-input replies |
+| D9 | (1,1,1,1,1,1,d,1,0) | 1 by the specified Old OAE-prefix Y_d(1) theorem |
+| M12 | (2,1,1,1,1,d,1,1) | Not closed by these fixed-input replies |
+| M23 | (1,2,1,1,1,d,1,1) | Not closed by these fixed-input replies |
+| M34 | (1,1,2,1,1,d,1,1) | Not closed by these fixed-input replies |
+| M45 | (1,1,1,2,1,d,1,1) | Not closed by these fixed-input replies |
+| M56 | (1,1,1,1,2,d,1,1) | Merge local coordinates 5,6 (2+d) to X_(d+2)(4,2)=2 |
+| M67 | (1,1,1,1,1,d+1,1,1) | Merge local coordinates 5,6 (1+d+1) to X_(d+2)(4,2)=2 |
+| M78 | (1,1,1,1,1,1,d+1,1) | Merge local coordinates 7,8 to X_(d+2)(6,0)=2 |
+| M89 | (1,1,1,1,1,1,d,2) | Delete the final 2 to X_d(6,0)=2 |
+| Delete final 1 | (1,1,1,1,1,1,d,1)=X_d(6,1) | 0 by Old, odd outer total 7 |
+
+All nine coordinates are positive. Thus the nine decrements, eight
+adjacent merges, and final deletion exhaust the legal operation types.
+They give eighteen distinct children, including at d=3:
+
+- D2--D9 have nine coordinates. Seven have one zero in mutually
+  different positions; D7 has no zero and has d-1>=2 in position 7.
+- The ten other children have eight coordinates. D1 and final deletion
+  have their sole entry d>=3 in different positions. M12--M56 have
+  d in position 6 and a 2 at a different one of positions 1--5.
+  M67 and M78 have their sole entry d+1>=4 in positions 6 and 7.
+  M89 has d in position 7 and a final 2. None can coincide.
+
+Every recorded reply is one legal move, and each target parameter is
+either odd d>=3 or odd d+2>=5. Hence V2 and Odd6 are used within
+their exact proved domains. These eight exclusions do not depend on
+the value of P_d or of an unproved smaller instance P_(d-2).
+
+
+SOURCE CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md SHA256 2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e
+HEADER
+# Q module: the four-left-one reply lemma reduces to one explicit position
+
+**Parent checkpoint:** PR #5 at
+[23ad8b3](https://github.com/hang4309/open-math-research/commit/23ad8b37166d35e1f6aba6aaddc140eaa398dce0).
+
+**Current status:** the proposed equality
+$$
+G(1^4,4,1^q,0,1)=2\qquad(q\ge0\text{ even})
+$$
+remains **unproved**. This note proves that it is equivalent to the
+single explicit exclusion
+$$
+\boxed{G(1,1,1,1,3,0,1)\ne2.}
+$$
+If this exclusion holds, the F equality follows for every q>=0,
+including odd q. The exclusion itself is not claimed here.
+
+The proved new ingredients are:
+
+1. The complete paired-prefix reply closure for S4, with exact
+   restricted F values after the three required smaller prefixes.
+2. The unbounded row formula
+   $G(1^4,c)=1$ for positive odd c and $=2$ for positive even c.
+3. The unbounded exact value $G(1,2,1,d,0)=2$ for odd d>=3,
+   which disproves the proposed helper $G(1^4,d,0)=2$.
+4. The exact equivalence above, with every other mex condition and
+   the whole q-induction closed.
+
+Throughout, G is normal-play SG, $X_d(a,b)=(1^a,d,1^b)$, and
+meld is boundary-word concatenation. The legal increment moves are
+positive decrement with leading-zero trimming, adjacent merge,
+and final-increment deletion. All reasoning is symbolic; no recursive
+SG enumeration or finite parameter sweep is used.
+
+**Fixed positive-value inputs.** “Old” denotes
+[CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md at the parent](https://github.com/hang4309/open-math-research/blob/23ad8b37166d35e1f6aba6aaddc140eaa398dce0/research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md),
+and “S2 note” denotes
+[CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md at the parent](https://github.com/hang4309/open-math-research/blob/23ad8b37166d35e1f6aba6aaddc140eaa398dce0/research/CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md).
+The complete P/N input is the pinned public
+[R07 theorem](https://github.com/raghavs1729/Research-Math/blob/2fbe0ded702af68698f28916cbdf5a5f3521caef/2026-11-number-theory-q-series/07-other/conj-sweep/R07-crim.md).
+Ordinary hook values are the already published Theorem 19 of
+[Bašić–Gottlieb–Krnc, CRIM](https://arxiv.org/abs/2606.16828v1).
+These source results are inputs, not new claims of this project.
+
+*
+SECTION ### 6. 
+### 6. C-prefix row and rectangle inputs
+
+The ordinary hook formula used here is the published elementary CRIM
+formula: a hook with both height and width greater than one has value
+0 when their parities agree and 3 when they differ. This is Theorem 19
+of the source paper, not a new research claim. It also follows directly
+by the usual height+width induction.
+
+Set M_c=(2,0,0,c) and N_c=(1,1,0,c), c>=1. M has options
+(1,0,0,c), M_{c-1}, (2,0,c), (2,0,0).
+The hook has value 0 for odd c and 3 for even c; the third option has
+value 1 for odd c and 2 for even c; the last is a width-two height-three
+rectangle of SG 2. M_0=(2,0,0,0) is P. Thus parity induction gives
+G(M_c)=3 for odd c and 0 for even c.
+
+The complete N options are
+(1,0,c), (1,0,0,c), N_{c-1}, (2,0,c), (1,1,c), (1,1,0).
+The first two hook values are respectively 3/0 and 0/3 (odd/even c).
+The next two nonrecursive helpers after N_{c-1} both have odd value 1
+and even value 2, and (1,1,0)=3. N_0=C is OAE, hence P. Therefore
+G(N_c)=2 for odd c and 1 for even c, by induction.
+
+Let A_c=C meld (c)=(1,1,0,0,c). Its complete options are
+(1,0,0,c), (1,0,0,0,c), M_c, N_c, A_{c-1}, C.
+The two hooks have values (0,3) for odd c and (3,0) for even c.
+Together with M,N and C, the nonrecursive values are {0,2,3} for odd c
+and {0,1,3} for even c. A_0=(1,1,0,0,0) is conjugate to (4,1),
+already proved SG 3. This closes the recurrence and proves
+
+G(C meld (c))=1 for odd c, and 2 for positive even c.
+
+Let B_e=C meld (e,0). For positive even e, it is P by OAE-prefix
+preservation of the EE-initial P suffix. For odd e>=3, all options
+and their exclusions are:
+
+| Child | Information |
+|---|---|
+| (1,0,0,e,0) | Has SG-2 reply: decrement leading 1 and trim to (e,0) |
+| (1,0,0,0,e,0) | P: ENNNN -> state 7, E^odd ->8, NN ->2 |
+| (2,0,0,e,0) | P by even-length protected ends |
+| (1,1,0,e,0) | Has SG-2 reply: merge first two 1s to (2,0,e,0) |
+| C meld (e-1,0) | P by the even case |
+| C meld (e) | SG 1 by the just-proved row formula |
+
+Thus 0 and 1 occur and all options avoid 2. Consequently
+G(C meld (e,0))=2 for odd e>=3.
+
+SECTION ## Part II. 
+## Part II. Exact row values after S4
+
+This part proves the exact row formula using the finite class of
+prefix contractions established in Part I. It does not assume any S4-prefixed F
+value and contains no recursive SG enumeration.
+
+### Statement
+
+For every positive c, put A_c=(1,1,1,1,c). Then
+$$
+\boxed{G(A_c)=1\quad(c\text{ odd}),\qquad
+G(A_c)=2\quad(c\text{ even}).}
+$$
+The proof uses a separate analytic S5 base and a joint induction on c.
+
+### Dependencies, with no S4 circularity
+
+The published S2 note establishes the following formulas for c>=1:
+$$
+\begin{array}{c|cc}
+ &c\text{ odd}&c\text{ even}\\\hline
+I_c=(1,c),\ \bar I_c=(c,1)&0&3\\
+L_c=(1,c,0)&3&1\\
+K_c=(1,c,1)&1&2\\
+(1,0,c),\ (2,c)&3&0\\
+R^*_c=(1,1,c)&1&2.
+\end{array}
+$$
+In particular S3=K_1 has value 1, and the even staircase S4 is P.
+We also use the odd-spike odd-total P theorem, the protected-ends P/N
+lemma, conjugation invariance, and the published hook formula. A hook
+(1,0^k,c), k>=0,c>=1, has value 3 when k+c is even and 0 otherwise;
+its width is c+1 and height k+2, both greater than one.
+
+Part I, Sections 2 and 6, proves:
+$$
+\begin{array}{c|cc}
+ &c\text{ odd}&c\text{ even}\\\hline
+D_c=(2,0,c)&1&2\\
+M_c=(2,0,0,c)&3&0\\
+N_c=(1,1,0,c)&2&1\\
+C_c=(1,1,0,0,c)&1&2.
+\end{array}\tag{0.1}
+$$
+All four hold for positive c. Their proofs use only hooks, the published
+S2 formulas, and smaller prefix families; none uses the target A_c.
+The same draft proves the required row P/N identities by the pinned
+DFA. The proof below supplies every additional positive-value input.
+
+### 1. Elementary bases and the SG value of S5
+
+Let B=(2,0,1). Its complete options have values
+$$
+G(1,0,1)=3,\quad G(2,0,0)=2,\quad G(2,1)=3,\quad G(2,0)=0,
+$$
+so G(B)=1.
+Let C=(2,1,1). Its options are
+$$
+S_3,\quad B,\quad(2,1,0),\quad(3,1),\quad(2,2),\quad(2,1),
+$$
+with values 1,1,0,0,0,3, so G(C)=2.
+The zero claims are fixed P/N identities; there is no unknown small
+SG value in this list.
+
+Let D=(2,2,0). Its complete options are
+$$
+(1,2,0),\quad(2,1,0),\quad(4,0),\quad(2,2),
+$$
+with values 1,0,0,0, hence G(D)=2.
+Let E=(2,2,1). Its complete options are
+$$
+(1,2,1),\quad C,\quad D,\quad(4,1),\quad(2,3),\quad(2,2),
+$$
+with values 2,2,2,3,3,0, hence G(E)=1.
+
+S5 is self-conjugate. Its endpoint row deletion gives S4 of value 0.
+Every other row-deletion type has explicit options of values 0,1,2:
+
+| Child of S5 | Its SG-0 option | Its SG-1 option | Its SG-2 option |
+|---|---|---|---|
+| (1,1,1,2) | decrement 2 to S4 | merge 1+2 to Rstar_3 | delete first 1 to Rstar_2 |
+| (1,1,2,1) | decrement 2 to S4 | merge 2+1 to Rstar_3 | drop final 1 to Rstar_2 |
+| (1,2,1,1) | decrement 2 to S4 | merge 2 with its first following 1 to K_3 | drop final 1 to K_2 |
+| (2,1,1,1) | decrement 2 to S4 | merge its first two following 1s to E | drop final 1 to C |
+
+Thus every internal row child has value at least 3 and is not SG 1.
+Every column child is conjugate to a row child and has the same value.
+The option set of S5 contains 0 and contains no 1. Therefore
+$$
+\boxed{G(S_5)=1.}\tag{1.1}
+$$
+This is the actual A_1 base, proved by a complete finite *type*
+argument. It is not inferred from a table of enumerated SG values.
+
+The same elementary C and the published values K_2=Rstar_2=2 show
+that every nonendpoint child of S4 has SG 2: its three internal row
+types are C, K_2 and Rstar_2, and its internal column types are their
+conjugates. Its two endpoint move types instead give S3 of SG 1.
+
+### 2. The positive SG-1 witness for every even c
+
+We prove
+$$
+\boxed{G(Z_c)=1\quad(c\ge2\text{ even}),\qquad
+Z_c=(1,1,0,1,c).}\tag{2.1}
+$$
+This is the child obtained by decrementing the third left 1 of A_c.
+
+First define P_c=(1,0,1,c) and H_c=(1,0,0,1,c). Their complete
+options are respectively
+$$
+I_c,\ (1,0,0,c),\ P_{c-1},\ R^*_c,\ (1,0,c+1),\ (1,0,1),
+$$
+and
+$$
+I_c,\ (1,0,0,0,c),\ H_{c-1},\ P_c,\ (1,0,0,c+1),\ (1,0,0,1).
+$$
+At zero, P_0=(1,0,1,0) is P by the fixed DFA; H_0=(1,0,0,1,0)
+is conjugate to (2,3), whose value is 3 by the published S2 formulas.
+Using the hook and S2 values gives the complete inductions
+$$
+G(P_c)=2\ (c\text{ odd}),\quad G(P_c)=0\ (c\text{ even}),
+$$
+$$
+G(H_c)=1\ (c\text{ odd}),\quad G(H_c)=2\ (c\text{ even}).\tag{2.2}
+$$
+For P the odd option set is {0,1,3} and the even set is {2,3};
+for H it is {0,2,3} at odd c and {0,1,3} at even c.
+The actual zero-parameter positions above supply the c=1 starts.
+
+The complete options of Z_c are
+$$
+P_c,\ H_c,\ C_c,\ Z_{c-1},\ J_c=(2,0,1,c),\
+X_c(3,0),\ N_{c+1},\ B_*=(1,1,0,1).
+$$
+There is no assumption about a value denoted Z_0: the last option
+B_* is obtained by deleting c, not by decrementing it to zero.
+We have G(B_*)=2. Indeed its complete option-value set is {0,1,3}:
+its children are (1,0,1) of value 3, the even-by-even hook
+(1,0,0,1) of value 0, (1,1,0,0) of value 0, B=(2,0,1) of
+value 1, S3 of value 1, and (1,1,0)=L_1 of value 3.
+
+For positive even c:
+
+- P_c=0, H_c=2 and C_c=2 by (2.2),(0.1).
+- Z_(c-1) has a move decrementing its isolated 1 after the zero
+  to C_(c-1), of SG 1 because c-1 is positive odd. Thus it is not 1.
+- J_c merges its last two increments to D_(c+1), of value 1 by
+  (0.1); hence it is not 1.
+- X_c(3,0) drops c to S3 of value 1; hence it is not 1.
+- N_(c+1)=2 by (0.1), and B_*=2 as just proved.
+
+Thus there is an SG-0 option and no SG-1 option, proving (2.1).
+Every claim remains valid at c=2; no nonexistent preceding 1 or
+zero-parameter positive family is invoked.
+
+### 3. Why every noncentral child of an even A_c avoids 2
+
+Consider the eight prefix-letter deletions from A_c, with positive
+suffix increment c. Exclude for the moment the first prefix E and
+the last prefix N.
+
+For every other prefix deletion, the last increment c is unchanged.
+Deleting it next leaves exactly a nonendpoint child of S4. Every
+such child has SG 2 by Section 1. Thus every internal prefix-move
+child of A_c has an SG-2 option and is not 2.
+
+Deleting the first prefix E gives X_c(3,0), while deleting the last
+prefix N gives X_(c+1)(3,0). Neither has value 2:
+
+- For odd spike >=3, these are P by the odd-spike odd-total lemma.
+  The spike-one case is S4, also P.
+- For even spike e>=2, X_e(3,0) has an SG-2 option Rstar_e by
+  deleting its first left 1, an SG-1 option S3 by deleting e, and
+  an SG-0 option X_(e-1)(3,0) by decrementing e. At e=2 this last
+  option is S4; otherwise the odd-spike P theorem applies.
+  Hence this whole even-spike family has SG at least 3.
+
+The final-increment deletion from A_c gives S4 of value 0. Therefore
+all A_c options o

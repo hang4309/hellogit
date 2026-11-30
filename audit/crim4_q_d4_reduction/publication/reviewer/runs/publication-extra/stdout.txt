@@ -1,0 +1,1049 @@
+CURRENT_ADDITION
+HANDOFF.md
+# Q 模块最新交接 — 2026-11-30（UTC+8）
+
+**本轮只继续原 D4；D4 排二尚未闭合，原父开放项计数不变。**
+已核验十个窄 SG-1 支持及两个失败候选，给出 D4、短接口 A、删末接口 R 的完整合法表和精确 mex 条件。
+原 D4 的 SG=1 路线现只剩本局面的 D1、D5、删末三个后继排一；
+短接口中 Bgap 的嵌套测试进一步由五项、三项缩到两项。
+这些是已证明的支持与条件归约，不是 D4=1、R=2 或父局面=2 的证明。
+
+## 1. 固定输入与当前入口
+
+- 研究分支：`crim4-staircase-sg-20261129`。
+- [PR #5](https://github.com/hang4309/open-math-research/pull/5)：Open、Draft、未合并；不改 main，不同步基线。
+- 本轮固定数学输入：[b7084d4](https://github.com/hang4309/open-math-research/commit/b7084d4cd0c3bdc12126109f3278a7b51a7d896c)，其中原 M34 已证到全部奇 d>=3。
+- 本条实际根目录交接与新证明、审计记录同次提交；实际最新 HEAD 以读取 PR/分支为准。
+
+| 用途 | 文件 |
+|---|---|
+| 当前 D4 状态、十个支持和剩余义务 | [Q Section 28](research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#28-original-d4-complete-reductions-and-two-short-gap-conditions-30-november-2026) |
+| D4、A、R 完整表；E、Y、L 的新证明；X 失败候选 | [D4 主归约](research/CRIM4_Q_ORIGINAL_D4_REDUCTION.md) |
+| 两个主末零回复和两个短支持 | [D4 末零支持](research/CRIM4_Q_D4_TERMINAL_SUPPORTS.md) |
+| 偶 S 的实际 S0 归纳、Z 排一、原五条件账 | [偶 S 与 gap 账](research/CRIM4_Q_D4_GAP_S_SUPPORT.md) |
+| J、W 的完整 mex，最新 Bgap 两条件 | [奇参数补充](research/CRIM4_Q_D4_ODD_GAP_REPLIES.md) |
+| 独立数学复核、失败记录及发布绑定 | [D4 审计](audit/CRIM4_Q_D4_REDUCTION_REVIEW.md) |
+| 原父完整十八子账 | [父局面历史账](research/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md) |
+
+主稿中的“三条件”和偶 S 稿中的“五条件”是保留的冻结阶段；它们的等价式仍有效。
+当前 Bgap 断点以奇参数补充的两条件式为准。不要把保留正文中的“current”当作更晚进度。
+
+## 2. 原 D4 的完整 SG-1 路线只剩三行
+
+对所有奇 d>=3，原 D4 为
+
+$$H_d=(1,1,1,0,1,1,d,1,1).$$
+
+H 有 17 个合法操作、16 个不同后继；唯一合并碰撞是 M34=M45。
+六个 P 行为 D7、D9、M23、M34=M45、M67、M89。
+十个非 P 行中七行已有实际 SG-1 回复：
+
+| H 的行 | 一步回复及依据 |
+|---|---|
+| D2 | D9 减末项到新 T2=(1,0,1,0,1,1,d,1,0)=1 |
+| D3 | D9 到 (1,1,0,0,1,1,d,1,0)=1；精确 OAE 前缀 ENEN\|NN\|ENEN 后接 (d,1,0) |
+| D6 | D9 到旧 D6 T2=(1,1,1,0,1,0,d,1,0)=1 |
+| D8 | D9 到旧 D8 B=(1,1,1,0,1,1,d,0,0)=1，含 d=3 |
+| M12 | D8 到旧指定 P1 前缀支持 (2,1,0,1,1,d,1,0)=1 |
+| M56 | D8 到新 T56=(1,1,1,0,2,d,1,0)=1 |
+| M78 | M34 合并掉内部零，到旧 (1^5,d+1,1)=1；c=d+1>=4 |
+
+尚未排一的三个后继恰为
+
+$$S^{end}_d=(1,1,0,1,1,d,1,1),\quad
+O_d=(1,1,1,0,0,1,d,1,1),\quad
+R_d=(1,1,1,0,1,1,d,1).$$
+
+完整 mex 给出 G(H_d)=1 当且仅当这三项都不等于 1。
+其中 S_end 删末、R 首减修剪都到 A_d=(1,1,0,1,1,d,1)。
+O 的末减候选 (1,1,1,0,0,1,d,1,0) 仍未证明为 1，不能按末零外形填补。
+
+## 3. A 与 Bgap：需要的方向不能倒置
+
+A 的 13 个操作合成 12 个不同后继，4 P、8 非 P。
+新 Y_d=(2,0,2,d,1)=1 通过实际 M12 回复闭合 A 的 M45 行。
+其余已完成行复用旧三左接口、D6 Wv、Delta 排一、偶 V 和旧 B=2。
+准确地，
+
+$$G(A_d)=1\iff G(B^{gap}_d)\ne1\ \text{且}\ G(C^{gap}_d)\ne1,$$
+
+其中 Bgap=(1,0,0,1,1,d,1)，Cgap=(1,1,0,0,1,d,1)。
+两者均未赋值，A=1 既未证明也未否定。
+
+Bgap 的完整表是 12 个操作、10 个后继、2 P、8 非 P。
+偶 S、旧回复和最后的奇 W 补充逐步排除其六条非 P 行后，精确剩余为
+
+$$U_1(d)=(1,0,0,1,0,d,1),\qquad
+U_2(d)=(1,0,0,1,1,d-1,1),$$
+
+$$\boxed{G(B^{gap}_d)=1\iff G(U_1(d))\ne1\ \text{且}\ G(U_2(d))\ne1.}$$
+
+因此要为 A 证明所需的 Bgap!=1，必须证明 U1、U2 中至少一项等于 1；
+证明两者都不等于 1 反而会得到 Bgap=1，进而否定 A=1。
+另一缺口 Cgap 仍需独立排一。以下两个回复候选不能充当其值一见证：
+
+- X=(2,0,0,1,d,1) 经 M45 到新 L_(d+1)=(2,0,0,d+1,1)=1，故 X!=1。
+- Cgap 合并两个零到 (1,1,0,1,d,1)，旧定理给出的值是 2。
+
+Bgap 的自然合并子 Z=(1,0,0,2,d,1) 同样不是值一：M56 到新 S_(d+1)=(1,0,0,2,d+1)=1。
+这些只否定指定回复，不决定 Cgap、Bgap、A 或原 D4 的值。
+
+## 4. 新支持的准确域与 d=3
+
+| 新证 SG-1 家族 | 完整适用域 |
+|---|---|
+| (2,0,2,c,0) | 偶 c>=2，完整 all-P 表含 c=2 |
+| (2,0,2,d,1) | 奇 d>=3，中心回复使用上一行的 c=d-1 |
+| (2,0,0,c,1) | **偶 c>=4**；不声称 c=2 |
+| (1,0,2,d,1,0)、(3,0,2,d,1,0) | 奇 d>=3 |
+| (1,0,1,0,1,1,d,1,0)、(1,1,1,0,2,d,1,0) | 奇 d>=3 |
+| (1,0,0,2,c) | 偶 c>=0；使用实际末零 S0 基例 |
+| (1,0,2,d)、(1,0,0,2,d,0) | 奇 d>=3 |
+
+最后两行先证 J=(1,0,2,d)=1，再用独立偶 S 证 W=(1,0,0,2,d,0)=1。
+实际边 (1,0,0,1,1,d,0) 经 M45 到 W，闭合 Bgap 的旧 U3 条件。
+d=3 使用新 E2、新 S2；旧偶五左接口与 L 只在 c=d+1=4 调用。
+没有把 c>=4 的旧结论套到 c=2，没有从拒绝 DFA 状态推断正 nimber。
+
+## 5. 另一路 R=2 仍缺排二和见证
+
+H 可删末到 R，但 R=2 尚未证明。R 有 15 个操作、14 个后继，8 P、6 非 P。
+其 D1 子 A 和删末子 (1,1,1,0,1,1,d) 都有实际旧 SG-2 回复，故这两行已排二。
+仍需 R 的 D7、M23、M34=M45、M67 四行排二，并另有一个 SG-1 后继。
+旧 I=(1^5,d,1)!=1，只能从见证集合移去 I；不能据两个已排二的子项有 SG-2 回复而排除它们值为 1。
+完整必要充分条件在主稿第 3 节；这是不同于 H=1 路线的备选归约。
+
+## 6. 原父准确进度与下一步
+
+奇 d>=5 时，X_d(6,2) 的十三项排二仍为
+D1、D2、D6、D7、D8、D9、M12、M34、M56、M67、M78、M89、删末。
+**五项仍开放：D3、D4、D5、M23、M45。**
+d=3 为十二项闭合、六项开放：这五项再加原 D7=(1^6,2,1,1)。
+本轮没有把任何原父义务从开放表移出。
+父 SG=2、一般 Q 排二、精确 Q=3 和阶梯结论仍未证明。
+
+下一窗先读最新 HEAD、实际 HANDOFF、Q 第 28 节及本轮审计。
+若继续 D4 短接口路线，应从 U1、U2 的实际 SG-1 可能性或 Cgap 的实际排一回复选择一项，
+先列完整合法表再决定候选；O 的末零支持亦保持单列缺口。
+不要重做已接受的 M34/D6/D8/M12，亦不要假定旧 I=1、一般 OAE 正值保持或 D5/D6 共用候选的值。
+
+## 7. 审计、证据和外部状态
+
+本轮先核最新远端及公开 #9/#12/#15 与 #11 建议，未见新增相关 Q P0/P1 继承缺口。
+#11 属于 main/MNS 的 Lean CI 加固建议，未据此改本轮 Q 证明范围或改 main。
+四份冻结数学稿分别交独立 Reviewer 与无历史上下文启动的 Verifier。
+两路在判断前只读数学正文与固定接受源，独立重建完整表、全域碰撞、DFA 恒等式、回复、域和 mex；
+作者程序与作者“通过”输出不作为独立判断。判断封存后再做发布字节和范围核对，不重跑数学。
+
+保留 gap 作者在偶 B 的 c=2 固定点断言失败；该偶 B 没有被修补后偷换成已证结论。
+保留此前不充分的 B=1 猜想更正、R 的见证集合逻辑修正、被否定的 X/Z 以及未推进的 M45 探索。
+独立核验工具的解析失败也按真实退出码留档。没有以外层记录器成功掩盖内层失败。
+不跑 SG 求值/递归、游戏树展开、参数扫表、旧数学程序/测试/证书或 CI。
+这是模型分工核验的符号数学，不是 CRIM Lean 形式化。
+
+邮件仅查询已授权个人 Gmail 的本仓库 GitHub 通知，仍只有已知公开 #11 通知作为对应事项；
+未访问工作邮箱、未重新授权、未发邮件或评论。公开记录不包含个人邮箱资料或邮件正文。
+实际 main 仍为 `f82d7321cad795548e12c22adcfe503092250e91`。
+经核验的成果与本条根目录交接提交同一研究分支，PR #5 保持 Draft。
+
+下方历史总交接逐字节保留：17,004 字节，SHA-256
+`a1fb38f4b519294662cc9fe6f68913616560211a24ce8fe3960247b454304b45`。
+其中两个既有失效导航链接仍只是已披露的历史文档事项，不是新证明输入。
+
+---
+
+
+CURRENT_ADDITION
+research/CRIM4_POSITIVE_NIMBER_PROOF_PLAN.md
+ original D4 reductions with two nested short-gap conditions
+
+[Q Section 28](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#28-original-d4-complete-reductions-and-two-short-gap-conditions-30-november-2026)
+is the current entry. The [main D4 note](CRIM4_Q_ORIGINAL_D4_REDUCTION.md)
+and its [terminal](CRIM4_Q_D4_TERMINAL_SUPPORTS.md),
+[even-S](CRIM4_Q_D4_GAP_S_SUPPORT.md) and
+[odd-gap](CRIM4_Q_D4_ODD_GAP_REPLIES.md) companions prove ten exact
+narrow SG-1 supports and complete conditional mex reductions.
+Original D4 remains open; no original-parent obligation was removed.
+
+H=(1,1,1,0,1,1,d,1,1), the original D4 child, has seventeen
+operations and sixteen different successors. Six are P and seven
+other rows have actual value-one replies. Its SG=1 route therefore
+has exactly three remaining no-one conditions: local D1,D5,drop.
+The two endpoint rows each move to A=(1,1,0,1,1,d,1), whose
+complete table leaves Bgap and Cgap as its two no-one conditions.
+
+The latest odd-gap supplement reduces the Bgap test to
+
+$$G(1,0,0,1,1,d,1)=1\iff
+G(1,0,0,1,0,d,1)\ne1\quad\text{and}\quad
+G(1,0,0,1,1,d-1,1)\ne1.$$
+
+Hence obtaining the **needed opposite** Bgap!=1 requires at least
+one of these two remaining children to have value one. Neither
+alternative is decided. Cgap=(1,1,0,0,1,d,1) is also unresolved.
+The proposed replies X=(2,0,0,1,d,1) and Z=(1,0,0,2,d,1)
+are now strictly excluded from one by actual moves to new value-one
+families. They must not be substituted as SG-1 witnesses.
+
+The alternate route H -> R=(1,1,1,0,1,1,d,1) via drop would
+close original D4 if R=2. R's complete table still needs four
+no-two exclusions and a separate one-witness. Its A and drop
+children remain possible one-witnesses even though each has a
+value-two reply. No exact R value is concluded.
+
+For X_d(6,2), odd d>=5, thirteen exclusions are still closed and
+the five open are D3,D4,D5,M23,M45. At d=3 original D7 is an
+additional gap, for twelve closed and six open. The parent equality,
+general Q exclusion, exact Q=3 and staircase remain open.
+
+The [current audit](../audit/CRIM4_Q_D4_REDUCTION_REVIEW.md) records
+independent checks of all four frozen manuscripts and preserves the
+unsuccessful hypotheses and actual failed executions. Complete named
+symbolic tables, exact affine collisions, literal replies, DFA
+seed/EE identities, source domains and actual bases are the only
+mathematical execution scope. No SG evaluator/recursion, game-tree
+expansion, parameter sweep, old test/certificate or CI execution.
+PR #5 stays Draft; do not merge, synchronize its base or modify main.
+
+CURRENT_ADDITION
+research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md
+# CRIM Q-family: symbolic response reduction
+
+**Current checkpoint:** Section 28 continues original D4 with ten
+proved narrow SG-1 supports and complete conditional mex reductions.
+H=(1,1,1,0,1,1,d,1,1) still needs three local no-one exclusions
+for its SG=1 route. Its short endpoint A remains conditional;
+the latest nested Bgap test has two unsettled children. Original D4
+is not closed. For X5(6,2), thirteen exclusions of two remain closed
+and D3,D4,D5,M23,M45 remain open. Original D7 also remains open
+at d=3; no parent equality or general Q result is inferred.
+
+**Target:** prove `G(Q(a,b))=3` for `a,b>=0`, `a+b` odd, `a+b>=5`, where `Q(a,b)=(1^a,4,1^b)`.
+
+**Status:** continue only Q at Section 28's precise remaining tests.
+Sections 7–27 preserve earlier checkpoints; accepted four-left strip,
+six-left zero-right boundary, D7 within its domain, M12, D8, D6 and
+original M34 remain proved and are not tasks to redo. The rejected
+I_d=1 detour, new X/Z reply candidates, and unproved D4/A/R values
+must not be silently reused as positive-value premises.
+
+## 28. Original D4: complete reductions and two short-gap conditions (30 November 2026)
+
+The [main D4 note](CRIM4_Q_ORIGINAL_D4_REDUCTION.md),
+[terminal supports](CRIM4_Q_D4_TERMINAL_SUPPORTS.md),
+[even short support](CRIM4_Q_D4_GAP_S_SUPPORT.md), and
+[odd-gap supplement](CRIM4_Q_D4_ODD_GAP_REPLIES.md) are independently
+reviewed relative to fixed accepted input b7084d4. They prove the exact
+support values and conditional reductions below. **Original D4 is still
+open; this continuation removes no original-parent obligation.**
+
+### 28.1 The original H table leaves three no-one conditions
+
+For every odd d>=3 set
+
+$$H_d=(1,1,1,0,1,1,d,1,1),\qquad R_d=(1,1,1,0,1,1,d,1).$$
+
+H is precisely original D4 of X_d(6,2). Its seventeen raw operations
+give sixteen distinct successors, with only M34=M45 duplicated.
+The six P rows are D7,D9,M23,M34=M45,M67,M89. Seven of the ten
+N rows now have actual value-one replies:
+
+| H row | Actual reply | Exact SG-1 target/source |
+|---|---|---|
+| D2 | D9 | New (1,0,1,0,1,1,d,1,0) |
+| D3 | D9 | (1,1,0,0,1,1,d,1,0), exact Old OAE lift |
+| D6 | D9 | Accepted D6 T2=(1,1,1,0,1,0,d,1,0) |
+| D8 | D9 | Accepted D8 B=(1,1,1,0,1,1,d,0,0), including d=3 |
+| M12 | D8 | Accepted specific prefix (2,1,0,1,1,d,1,0) |
+| M56 | D8 | New (1,1,1,0,2,d,1,0) |
+| M78 | M34 | Accepted (1^5,d+1,1), even parameter >=4 |
+
+The OAE prefix in H D3 is exactly (1,1,0,0,1,1), with word
+ENEN|NN|ENEN; the suffix is precisely (d,1,0). No arbitrary
+positive-value prefix lift is used. The three remaining children are
+
+$$S^{end}_d=(1,1,0,1,1,d,1,1),\quad
+O_d=(1,1,1,0,0,1,d,1,1),\quad R_d.$$
+
+Consequently the complete mex gives
+
+$$G(H_d)=1\iff G(S^{end}_d),G(O_d),G(R_d)\ne1.$$
+
+This abbreviates three separate inequalities and does not prove them.
+S_end drops to A=(1,1,0,1,1,d,1); R decrements its first coordinate
+and trims to the same A. The value of A remains conditional. The
+terminal-decrement target (1,1,1,0,0,1,d,1,0) from O remains unproved.
+
+### 28.2 The endpoint A and the nested gap B
+
+A has thirteen operations and twelve distinct children, four P and
+eight N. The new Y_d=(2,0,2,d,1)=1 supplies its M45 child's M12
+reply. Six N rows are now excluded from one. Thus
+
+$$G(A_d)=1\iff G(B^{gap}_d)\ne1\quad\text{and}\quad G(C^{gap}_d)\ne1,$$
+
+where Bgap=(1,0,0,1,1,d,1) and Cgap=(1,1,0,0,1,d,1).
+Neither has an exact value assigned by this continuation.
+
+Bgap's complete table has twelve raw operations, ten distinct
+successors, two P and eight N. The companion even-S note first
+isolates five unresolved rows; the main note's two exact old-value
+replies reduce them to three. The later odd supplement proves
+
+$$J_d=(1,0,2,d),\qquad W_d=(1,0,0,2,d,0),\qquad
+G(J_d)=G(W_d)=1$$
+
+for all odd d>=3. Its actual edge
+
+$$(1,0,0,1,1,d,0)\xrightarrow{M45}W_d$$
+
+removes the third remaining no-one condition. The **current** exact
+residual is therefore
+
+$$\boxed{G(B^{gap}_d)=1\iff
+G(U_1(d))\ne1\quad\text{and}\quad G(U_2(d))\ne1,}$$
+
+$$U_1(d)=(1,0,0,1,0,d,1),\qquad U_2(d)=(1,0,0,1,1,d-1,1).$$
+
+Equivalently, the needed Bgap!=1 holds exactly when at least one of
+U1,U2 has value one. Proving both avoid one would instead prove
+Bgap=1 and refute A=1. The earlier five- and three-condition frozen
+statements remain valid intermediate equivalences; the supplement
+is the latest sharpening, not an in-place rewrite of those objects.
+
+### 28.3 Ten exact narrow supports and rejected reply candidates
+
+| New family of value one | Proved domain |
+|---|---|
+| (2,0,2,c,0) | Even c>=2 |
+| (2,0,2,d,1) | Odd d>=3 |
+| (2,0,0,c,1) | Even c>=4 only |
+| (1,0,2,d,1,0), (3,0,2,d,1,0) | Odd d>=3 |
+| (1,0,1,0,1,1,d,1,0), (1,1,1,0,2,d,1,0) | Odd d>=3 |
+| (1,0,0,2,c) | Even c>=0, anchored at actual S0 |
+| (1,0,2,d), (1,0,0,2,d,0) | Odd d>=3 |
+
+Each has its complete legal table and mex proof. Only even S uses
+induction, on c/2 from the retained final-zero S0. The new even E
+table proves its own c=2 endpoint. The old five-left even interface
+and the new L=(2,0,0,c,1) are used only at c=d+1>=4. At d=3
+the odd supplement uses S2, not an unsupported c>=4 theorem at 2.
+
+Two natural proposed value-one replies are rigorously invalid:
+
+$$X_d=(2,0,0,1,d,1)\xrightarrow{M45}(2,0,0,d+1,1)=1,$$
+
+$$Z_d=(1,0,0,2,d,1)\xrightarrow{M56}(1,0,0,2,d+1)=1.$$
+
+Thus X and Z both differ from one. Cgap's other proposed zero-merge
+reply (1,1,0,1,d,1) is already proved to have value two, which
+also cannot supply a value-one reply. These exclusions do not
+decide Cgap, Bgap, A or H.
+
+### 28.4 The separate R=2 route retains its one-witness condition
+
+H's drop to R would exclude H from two if R=2 were established.
+R has fifteen operations and fourteen distinct children: eight P
+and six N. Its A child and its final-deletion child each have a
+literal reply to the old (1,1,0,1,1,d)=2, so those two avoid two.
+The four other rows D7,M23,M34=M45,M67 still require no-two
+proofs, together with a value-one option. The old I=(1^5,d,1)
+is excluded from one; the possible witness set must still retain
+A and the drop child, since a value-two reply does not exclude one.
+The main note gives the exact necessary and sufficient mex condition.
+It is a separate sufficient route toward original D4's no-two
+statement, not an already completed parent exclusion.
+
+### 28.5 Original-parent accounting and evidence discipline
+
+The original-parent count is unchanged: odd d>=5 has thirteen
+closed exclusions and exactly five open,
+
+$$\boxed{D3,D4,D5,M23,M45.}$$
+
+At d=3, original D7 additionally remains open, giving twelve closed
+and six open. The parent value two, general Q exclusion, exact Q=3
+and the staircase conclusion remain unproved.
+
+The [D4 review record](../audit/CRIM4_Q_D4_REDUCTION_REVIEW.md) binds
+the four frozen mathematical objects, independent Reviewer and
+fresh-context Verifier decisions, author execution history and the
+separate publication-only checks. The gap author's failed even-B
+c=2 EE assertion and all tool/parser failures remain archived.
+The initial tentative B=1 guess, the corrected R witness-set mistake,
+rejected X/Z and unused M45 exploration are not promoted as results.
+No SG evaluator/recursion, game-tree expansion, parameter sweep,
+old mathematical program/test/certificate or CI run was used.
+
+Continue only Q from these exact gaps. The actual root HANDOFF is
+updated in the same publication; its historical tail is unchanged.
+PR #5 remains Draft, with no merge, main edit or base synchronization.
+
+
+
+CURRENT_ADDITION
+research/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md
+# Q: the exact eighteen-child reduction for X_d(6,2)
+
+**Current update:** this is the preserved original-parent ledger.
+[Q Section 28](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#28-original-d4-complete-reductions-and-two-short-gap-conditions-30-november-2026)
+continues original D4 through exact support theorems and conditional
+mex reductions, without closing original D4. The latest Bgap test
+has two unresolved children. Accepted M34, D6, D8 and M12 cover
+every odd d>=3, and D7 covers odd d>=5. There remain thirteen
+closed exclusions and five open for odd d>=5: D3,D4,D5,M23,M45.
+At d=3 original D7 additionally remains open, giving twelve closed
+and six open. The original proof body below is preserved.
+
+**Status:** independently reviewed for the stated auxiliary lemmas,
+conditional reductions and certificate obstructions. The target
+X5(6,2)=2 remains unproved. See the
+[separate review record](../audit/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REVIEW.md).
+Review requirements in the preserved author body have been met for
+this stated scope; frozen originals and revisions remain archived.
+**Fixed accepted-input checkpoint:**
+`5275716774783ba7434176e07e4f6d64d6062fac`.
+
+Write
+
+$$P_d=X_d(6,2)=(1,1,1,1,1,1,d,1,1),\qquad d\ge3\text{ odd}.$$
+
+This note supplies a complete symbolic one-step ledger and the exact
+scope of its already justified exclusions. In particular its selected
+target is P5. It does not infer a positive value from a rejecting DFA
+state or from a parameter sample.
+
+
+EXECUTION_RECORD
+author/even_gap/run01/run.json
+{
+  "started": "2026-11-30T13:11:49.091623+00:00",
+  "finished": "2026-11-30T13:11:49.139763+00:00",
+  "source_sha256": "cb2eea47d6322daf0d955e3dc02382eaba358ecc14b5b560d5f346aafdcd496b",
+  "exit_code": 0,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/ed9e1de5dec9/q_d4_gap_author/checker.py"
+  ]
+}
+
+EXECUTION_RECORD
+author/even_gap/run02/run.json
+{
+  "started": "2026-11-30T13:13:00.517853+00:00",
+  "finished": "2026-11-30T13:13:00.571393+00:00",
+  "source_sha256": "ddb3c94c76f67742e18a7e1159d4fb2be33368b05abda2b7a1e52a4e4b237784",
+  "exit_code": 0,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/ed9e1de5dec9/q_d4_gap_author/terminal_checker.py"
+  ]
+}
+
+EXECUTION_RECORD
+author/even_gap/run03/run.json
+{
+  "started": "2026-11-30T13:13:51.658496+00:00",
+  "finished": "2026-11-30T13:13:51.699664+00:00",
+  "source_sha256": "11e7132abf36a634c286745ec419d4f4d7112c96abbc802d4fa5bf6c08983dcf",
+  "exit_code": 1,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/ed9e1de5dec9/q_d4_gap_author/even_checker.py"
+  ]
+}
+
+EXECUTION_RECORD
+author/even_gap/run04/run.json
+{
+  "started": "2026-11-30T13:15:59.019032+00:00",
+  "finished": "2026-11-30T13:15:59.077416+00:00",
+  "source_sha256": "737ac35869d57e7c611b5f22f1ad24f4d066d786ca99607a219c6726c7ecb06f",
+  "exit_code": 0,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/ed9e1de5dec9/q_d4_gap_author/reply_checks.py"
+  ]
+}
+
+EXECUTION_RECORD
+author/main/inventory_v1.exit
+0
+
+EXECUTION_RECORD
+author/main/inventory_v2.exit
+0
+
+EXECUTION_RECORD
+author/main/inventory_v3.exit
+0
+
+EXECUTION_RECORD
+author/main/inventory_v4.exit
+0
+
+EXECUTION_RECORD
+author/main/inventory_v5.exit
+0
+
+EXECUTION_RECORD
+author/main/replies_v1.exit
+0
+
+EXECUTION_RECORD
+verifier/EXECUTION_INDEX.json
+[
+  {
+    "run": "run-001",
+    "exit_status": 0,
+    "source_sha256": "f418fd886744ffba0f4daa03d8145eaa3bb2314403c9bcd96933c867eeef7037",
+    "source_original": "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/01_inputs.py",
+    "stdout_bytes": 103693,
+    "stderr_bytes": 0
+  },
+  {
+    "run": "run-002",
+    "exit_status": 1,
+    "source_sha256": "56e0082463fc86b1f2b4c7897d6725ebc00528140d1c2aedd547fab2698f7de3",
+    "source_original": "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/02_sources.py",
+    "stdout_bytes": 60145,
+    "stderr_bytes": 1249
+  },
+  {
+    "run": "run-003",
+    "exit_status": 0,
+    "source_sha256": "095679df9dedcf2e4261d6bdf8cba5c2ccb254e3bd1ef834d7b7d89784986297",
+    "source_original": "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/03_source_contracts.py",
+    "stdout_bytes": 7958,
+    "stderr_bytes": 0
+  },
+  {
+    "run": "run-004",
+    "exit_status": 1,
+    "source_sha256": "40d1acba6c886834add9bb11de1fe0155b34d5b47d298e98a19385577ebc0ecc",
+    "source_original": "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/04_independent_math.py",
+    "stdout_bytes": 304,
+    "stderr_bytes": 608
+  },
+  {
+    "run": "run-005",
+    "exit_status": 0,
+    "source_sha256": "23729e142a55ef805a1fc86cff334db50455e769469d60a81eeb0f1bcb3f4cd2",
+    "source_original": "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/04_independent_math.py",
+    "stdout_bytes": 2105,
+    "stderr_bytes": 0
+  },
+  {
+    "run": "run-006",
+    "exit_status": 0,
+    "source_sha256": "5dcb0b3e4c053efa6b324ea7fa0f0ec501706cd490d0c432aef5fb9794c8ba2c",
+    "source_original": "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/05_read_main.py",
+    "stdout_bytes": 29352,
+    "stderr_bytes": 0
+  },
+  {
+    "run": "run-007",
+    "exit_status": 0,
+    "source_sha256": "d436a8ebc9c3ed031c08a57b57c71278dbcc87ba405de5fed66157047220a0ba",
+    "source_original": "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/06_additional_sources.py",
+    "stdout_bytes": 83140,
+    "stderr_bytes": 0
+  },
+  {
+    "run": "run-008",
+    "exit_status": 0,
+    "source_sha256": "7f6f209f85a6e3d32ef2b3bf016d6c1562f4f8662a96d0026c0e9678ce26917a",
+    "source_original": "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/07_precise_contracts.py",
+    "stdout_bytes": 28800,
+    "stderr_bytes": 0
+  },
+  {
+    "run": "run-009",
+    "exit_status": 0,
+    "source_sha256": "e836ed6a8d6206516d1436eaeab6f84388a3fec3159de255ee451ee8b97b222a",
+    "source_original": "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/08_build_additional.py",
+    "stdout_bytes": 120,
+    "stderr_bytes": 0
+  },
+  {
+    "run": "run-010",
+    "exit_status": 0,
+    "source_sha256": "7a738577481b31692ce8861de4e5154b86cccd9d7b1ef27187aedfc3dee9b6eb",
+    "source_original": "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/09_main_and_odd_math.py",
+    "stdout_bytes": 2498,
+    "stderr_bytes": 0
+  }
+]
+
+EXECUTION_RECORD
+verifier/runs/run-001/status.json
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/runs/run-001/executed_source.py"
+  ],
+  "cwd": "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification",
+  "source_original": "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/01_inputs.py",
+  "source_sha256": "f418fd886744ffba0f4daa03d8145eaa3bb2314403c9bcd96933c867eeef7037",
+  "started_unix": 1796044695.5410202,
+  "finished_unix": 1796044695.5857418,
+  "exit_status": 0
+}
+
+EXECUTION_RECORD
+verifier/runs/run-002/status.json
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/runs/run-002/executed_source.py"
+  ],
+  "cwd": "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification",
+  "source_original": "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/02_sources.py",
+  "source_sha256": "56e0082463fc86b1f2b4c7897d6725ebc00528140d1c2aedd547fab2698f7de3",
+  "started_unix": 1796044717.6611369,
+  "finished_unix": 1796044717.7212896,
+  "exit_status": 1
+}
+
+EXECUTION_RECORD
+verifier/runs/run-003/status.json
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/runs/run-003/executed_source.py"
+  ],
+  "cwd": "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification",
+  "source_original": "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/03_source_contracts.py",
+  "source_sha256": "095679df9dedcf2e4261d6bdf8cba5c2ccb254e3bd1ef834d7b7d89784986297",
+  "started_unix": 1796044739.2886305,
+  "finished_unix": 1796044739.3283246,
+  "exit_status": 0
+}
+
+EXECUTION_RECORD
+verifier/runs/run-004/status.json
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/runs/run-004/executed_source.py"
+  ],
+  "cwd": "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification",
+  "source_original": "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/04_independent_math.py",
+  "source_sha256": "40d1acba6c886834add9bb11de1fe0155b34d5b47d298e98a19385577ebc0ecc",
+  "started_unix": 1796044987.0561974,
+  "finished_unix": 1796044987.198092,
+  "exit_status": 1
+}
+
+EXECUTION_RECORD
+verifier/runs/run-005/status.json
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/runs/run-005/executed_source.py"
+  ],
+  "cwd": "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification",
+  "source_original": "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/04_independent_math.py",
+  "source_sha256": "23729e142a55ef805a1fc86cff334db50455e769469d60a81eeb0f1bcb3f4cd2",
+  "started_unix": 1796045016.5640514,
+  "finished_unix": 1796045016.7611175,
+  "exit_status": 0
+}
+
+EXECUTION_RECORD
+verifier/runs/run-006/status.json
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/runs/run-006/executed_source.py"
+  ],
+  "cwd": "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification",
+  "source_original": "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/05_read_main.py",
+  "source_sha256": "5dcb0b3e4c053efa6b324ea7fa0f0ec501706cd490d0c432aef5fb9794c8ba2c",
+  "started_unix": 1796045027.6097171,
+  "finished_unix": 1796045027.6416929,
+  "exit_status": 0
+}
+
+EXECUTION_RECORD
+verifier/runs/run-007/status.json
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/runs/run-007/executed_source.py"
+  ],
+  "cwd": "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification",
+  "source_original": "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/06_additional_sources.py",
+  "source_sha256": "d436a8ebc9c3ed031c08a57b57c71278dbcc87ba405de5fed66157047220a0ba",
+  "started_unix": 1796045116.0530455,
+  "finished_unix": 1796045116.1211412,
+  "exit_status": 0
+}
+
+EXECUTION_RECORD
+verifier/runs/run-008/status.json
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/runs/run-008/executed_source.py"
+  ],
+  "cwd": "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification",
+  "source_original": "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/07_precise_contracts.py",
+  "source_sha256": "7f6f209f85a6e3d32ef2b3bf016d6c1562f4f8662a96d0026c0e9678ce26917a",
+  "started_unix": 1796045135.844381,
+  "finished_unix": 1796045135.8982358,
+  "exit_status": 0
+}
+
+EXECUTION_RECORD
+verifier/runs/run-009/status.json
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/runs/run-009/executed_source.py"
+  ],
+  "cwd": "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification",
+  "source_original": "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/08_build_additional.py",
+  "source_sha256": "e836ed6a8d6206516d1436eaeab6f84388a3fec3159de255ee451ee8b97b222a",
+  "started_unix": 1796045434.8474247,
+  "finished_unix": 1796045434.8717597,
+  "exit_status": 0
+}
+
+EXECUTION_RECORD
+verifier/runs/run-010/status.json
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/runs/run-010/executed_source.py"
+  ],
+  "cwd": "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification",
+  "source_original": "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/09_main_and_odd_math.py",
+  "source_sha256": "7a738577481b31692ce8861de4e5154b86cccd9d7b1ef27187aedfc3dee9b6eb",
+  "started_unix": 1796045435.3924305,
+  "finished_unix": 1796045435.593121,
+  "exit_status": 0
+}
+
+EXECUTION_RECORD
+verifier_seal_receipt/status.json
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/runs/run-011/executed_source.py"
+  ],
+  "cwd": "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification",
+  "source_original": "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/10_seal_math.py",
+  "source_sha256": "7f133d8e7bdd2b6a7c40e3b671d4b4f3406c58b2b8ec5803d97ea0a67c83036d",
+  "started_unix": 1796045696.8628278,
+  "finished_unix": 1796045697.0039618,
+  "exit_status": 0
+}
+
+ROOT_ASSEMBLY
+assembly_run_001
+status.json
+{
+  "start_utc": "2026-11-30T13:44:34.152019+00:00",
+  "end_utc": "2026-11-30T13:44:34.208435+00:00",
+  "exit_code": 1,
+  "source_sha256": "55d74691cce0102424e0b5d6ff33c557056087d62371a3162c13dc4e89dca641"
+}
+
+ROOT_ASSEMBLY
+assembly_run_001
+stdout.txt
+
+ROOT_ASSEMBLY
+assembly_run_001
+stderr.txt
+Traceback (most recent call last):
+  File "/workspace/scratch/ed9e1de5dec9/q_d4_publication/assembly_run_001/executed_source.py", line 13, in <module>
+    gate=json.loads((HERE/'accepted_reports.json').read_text())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/ed9e1de5dec9/q_d4_publication/assembly_run_001/accepted_reports.json'
+
+ROOT_ASSEMBLY_SOURCE_HEAD
+assembly_run_001
+"""Publication assembly only. Never imports/runs mathematical checkers."""
+from pathlib import Path
+import hashlib,json,re,shutil,subprocess
+BASE=Path('/workspace/scratch/ed9e1de5dec9')
+ROOT=BASE/'open-math-research'
+HERE=Path(__file__).parent
+FIXED='b7084d4cd0c3bdc12126109f3278a7b51a7d896c'
+AUD=ROOT/'audit/crim4_q_d4_reduction'
+def sha(b):return hashlib.sha256(b).hexdigest()
+def git(*args):return subprocess.check_output(['git',*args],cwd=ROOT)
+assert git('rev-parse','HEAD').decode().strip()==FIXED
+assert not git('status','--porcelain').strip(),'Unexpected pre-existing repository changes'
+gate=json.loads((HERE/'accepted_reports.json').read_text())
+assert gate['fixed_input']==FIXED and gate['reviewer_all_accepted'] and gate['fresh_verifier_all_accepted']
+for item in gate['reports']:
+    p=BASE/item['source'];assert sha(p.read_bytes())==item['sha256'],str(p)
+def write(rel,data):
+    p=ROOT/rel;p.parent.mkdir(parents=True,exist_ok=True)
+    p.write_bytes(data.encode() if isinstance(data,str) else data)
+def copy_json_archive(folder,manifest,dest):
+    src=BASE/folder;obj=json.loads((src/manifest).read_text())
+    entries=obj.get('files',obj.get('artifacts'))
+    for item in entries:
+        rel=item['path'];p=(src/rel).resolve();assert p.is_relative_to(src)
+        data=p.read_bytes();assert sha(data)==item['sha256'] and len(data)==item['bytes']
+        assert '__pycache__' not in p.parts
+        data.decode('utf-8')
+        write(f'audit/crim4_q_d4_reduction/{dest}/{rel}',data)
+    write(f'audit/crim4_q_d4_reduction/{dest}/{manifest}',(src/manifest).read_bytes())
+def copy_checksum_archive(spec,dest):
+    src=BASE/spec['directory'];mf=src/spec['manifest']
+    assert sha(mf.read_bytes())==spec['manifest_sha256']
+    copied=set()
+    for line in mf.read_text().splitlines():
+        if not line.strip():continue
+        mt=re.fullmatch(r'([0-9a-f]{64})\s+\*?(.+)',line);assert mt,line
+        h,rel=mt.groups();p=(src/rel).resolve();assert p.is_relative_to(src),rel
+        data=p.read_bytes();assert sha(data)==h,rel
+        assert '__pycache__' not in p.parts
+        data.decode('utf-8')
+        write(f'audit/crim4_q_d4_reduction/{dest}/{rel}',data);copied.add(rel)
+    if spec['manifest'] not in copied:write(f'audit/crim4_q_d4_reduction/{dest}/{spec["manifest"]}',mf.read_bytes())
+    if spec.get('manifest_hash_file'):
+        hp=src/spec['manifest_hash_file']
+        assert hp.read_text().split()[0]==spec['manifest_sha256']
+        write(f'audit/crim4_q_d4_reduction/{dest}/{spec["manifest_hash_file"]}',hp.read_bytes())
+    return len(copied)
+for folder,manifest,dest in [
+ ('q_d4_author','AUTHOR_MANIFEST.json','author/main'),
+ ('q_d4_gap_author','AUTHOR_MANIFEST.json','author/even_gap'),
+ ('q_d4_terminal_author','AUTHOR_MANIFEST.json','author/terminal'),
+ ('q_d4_odd_gap_author','AUTHOR_MANIFEST.json','author/odd_gap'),
+ ('q_m45_author','EXPLORATION_MANIFEST.json','author/m45_exploration'),
+ ('q_continue_audit','AUDIT_MANIFEST.json','source_audit')]:copy_json_archive(folder,manifest,dest)
+role_counts={role:copy_checksum_archive(gate[role],role) for role in ('reviewer','verifier')}
+receipt=BASE/'q_d4_fresh_verification/runs/run-011'
+for p in sorted(receipt.iterdir()):
+    if p.is_file():write('audit/crim4_q_d4_reduction/verifier_seal_receipt/'+p.name,p.read_bytes())
+
+anchor='28-original-d4-complete-reductions-and-two-short-gap-conditions-30-november-2026'
+status=('**Status:** independently reviewed for the exact support and conditional scopes. '
+        'See the [D4 review record](../audit/CRIM4_Q_D4_REDUCTION_REVIEW.md) and '
+        f'[current Q Section 28](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#{anchor}). '
+        'Original D4 remains open. The frozen mathematical body below is preserved. '
+        'Earlier five- and three-condition Bgap statements are valid intermediate stages; '
+        'the [odd-gap supplement](CRIM4_Q_D4_ODD_GAP_REPLIES.md) gives the current two-condition test.\n\n')
+proofs=[
+ ('q_d4_terminal_author','CRIM4_Q_D4_TERMINAL_SUPPORTS.md','77f95920555b5e28e3b6d96ff79df5062a8610664595d820c680720df5aca7df'),
+ ('q_d4_gap_author','CRIM4_Q_D4_GAP_S_SUPPORT.md','d07d2a06fa4c053b164677d5bb51c3ca5d9579a18d6ac504b446891f5f8b063c'),
+ ('q_d4_author','CRIM4_Q_ORIGINAL_D4_REDUCTION.md','c0890f4f98208aaee82b2afd04bd9435401bd747928b0ea0aa153c17d5e7ed75'),
+ ('q_d4_odd_gap_author','CRIM4_Q_D4_ODD_GAP_REPLIES.md','c59dc979f2eacfa1289d9c85786c37f0844f07bf2729b9bf4cb72930f754f51b')]
+bindings=[]
+marker=b'**Fixed accepted input:**'
+for folder,name,h in proofs:
+    data=(BASE/folder/'frozen'/name).read_bytes();assert sha(data)==h
+    body=data[data.index(marker):]
+    published=data.split(b'\n',1)[0]+b'\n\n'+status.encode()+body
+    assert published[published.index(marker):]==body
+    write('research/'+name,published);write('audit/crim4_q_d4_reduction/frozen/'+name,data)
+    bindings.append({'path':'research/'+name,'frozen_path':'audit/crim4_q_d4_reduction/frozen/'+name,'frozen_sha256':h,'published_sha256':sha(published),'body_marker':marker.decode(),'body_bytes':len(body),'body_sha256':sha(body)})
+
+old_hand=git('show',FIXED+':HANDOFF.md');tail_marker='## 以下完整保留原有总交接（历史快照）'.encode()
+tail=old_hand[old_hand.index(tail_marker):]
+assert len(tail)==17004 and sha(tail)=='a1fb38f4b519294662cc9fe6f68913616560211a24ce8fe3960247b454304b45'
+write('HANDOFF.md',(HERE/'handoff_prefix.md').read_bytes()+tail)
+qpath='research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md'
+old_q=git('show',FIXED+':'+qpath);qbody=old_q[old_q.index(b'## 1. Single-spike'):old_q.index(b'## 28. Research hygiene')]
+hyg=old_q[old_q.index(b'## 28. Research hygiene')+len(b'## 28. Research hygiene'):]
+write(qpath,(HERE/'q_header.md').read_bytes()+qbody+(HERE/'q_section.md').read_bytes()+b'\n## 29. Research hygiene'+hyg)
+ppath='research/CRIM4_POSITIVE_NIMBER_PROOF_PLAN.md';old_plan=git('show',FIXED+':'+ppath)
+plan_prefix=old_plan[:old_plan.index(b'### Current Q checkpoint:')]
+write(ppath,plan_prefix+(HERE/'plan_block.md').read_bytes())
+lpath='research/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md';old_ledger=git('show',FIXED+':'+lpath)
+ledger_body=old_ledger[old_ledger.index(b'**Status:**'):]
+write(lpath,(HERE/'parent_header.md').read_bytes()+ledger_body)
+
+judge=['| Independent role and scope | Sealed report | Report SHA-256 |','|---|---|---|']
+for r in gate['reports']:
+    judge.append(f'| {r["label"]} | [{r["report_name"]}](crim4_q_d4_reduction/{r["archive_report"]}) | `{r["sha256"]}` |')
+audit=(HERE/'audit_text.md').read_text().replace('{{JUDGMENT_TABLE}}','\n'.join(judge)).replace('{{INDEPENDENT_EXECUTION_HISTORY}}',gate['independent_execution_history'])
+ROOT_ASSEMBLY
+assembly_run_002
+command.json
+[
+  "python",
+  "/workspace/scratch/ed9e1de5dec9/q_d4_publication/assembly_run_002/executed_source.py"
+]
+
+ROOT_ASSEMBLY
+assembly_run_002
+status.json
+{
+  "start_utc": "2026-11-30T13:45:07.953285+00:00",
+  "end_utc": "2026-11-30T13:45:08.151673+00:00",
+  "exit_code": 0,
+  "source_sha256": "66d2518a884df75c2eb4b5dc0f2cd6b82cf8a071c3ae8f01978af97b3157f42c"
+}
+
+ROOT_ASSEMBLY
+assembly_run_002
+stdout.txt
+{
+  "core_files": 466,
+  "core_bytes": 5707813,
+  "core_manifest_sha256": "cd5debae91965ee486f6aef571bb33fc978e60192731b48f262246f7701a979b",
+  "modified": [
+    "HANDOFF.md",
+    "research/CRIM4_POSITIVE_NIMBER_PROOF_PLAN.md",
+    "research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md",
+    "research/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md"
+  ],
+  "new": 462,
+  "role_file_counts": {
+    "reviewer": 267,
+    "verifier": 63
+  }
+}
+
+ROOT_ASSEMBLY
+assembly_run_002
+stderr.txt
+
+ROOT_ASSEMBLY_SOURCE_HEAD
+assembly_run_002
+"""Publication assembly only. Never imports/runs mathematical checkers."""
+from pathlib import Path
+import hashlib,json,re,shutil,subprocess
+BASE=Path('/workspace/scratch/ed9e1de5dec9')
+ROOT=BASE/'open-math-research'
+HERE=BASE/'q_d4_publication'
+FIXED='b7084d4cd0c3bdc12126109f3278a7b51a7d896c'
+AUD=ROOT/'audit/crim4_q_d4_reduction'
+def sha(b):return hashlib.sha256(b).hexdigest()
+def git(*args):return subprocess.check_output(['git',*args],cwd=ROOT)
+assert git('rev-parse','HEAD').decode().strip()==FIXED
+assert not git('status','--porcelain').strip(),'Unexpected pre-existing repository changes'
+gate=json.loads((HERE/'accepted_reports.json').read_text())
+assert gate['fixed_input']==FIXED and gate['reviewer_all_accepted'] and gate['fresh_verifier_all_accepted']
+for item in gate['reports']:
+    p=BASE/item['source'];assert sha(p.read_bytes())==item['sha256'],str(p)
+def write(rel,data):
+    p=ROOT/rel;p.parent.mkdir(parents=True,exist_ok=True)
+    p.write_bytes(data.encode() if isinstance(data,str) else data)
+def copy_json_archive(folder,manifest,dest):
+    src=BASE/folder;obj=json.loads((src/manifest).read_text())
+    entries=obj.get('files',obj.get('artifacts'))
+    for item in entries:
+        rel=item['path'];p=(src/rel).resolve();assert p.is_relative_to(src)
+        data=p.read_bytes();assert sha(data)==item['sha256'] and len(data)==item['bytes']
+        assert '__pycache__' not in p.parts
+        data.decode('utf-8')
+        write(f'audit/crim4_q_d4_reduction/{dest}/{rel}',data)
+    write(f'audit/crim4_q_d4_reduction/{dest}/{manifest}',(src/manifest).read_bytes())
+def copy_checksum_archive(spec,dest):
+    src=BASE/spec['directory'];mf=src/spec['manifest']
+    assert sha(mf.read_bytes())==spec['manifest_sha256']
+    copied=set()
+    for line in mf.read_text().splitlines():
+        if not line.strip():continue
+        mt=re.fullmatch(r'([0-9a-f]{64})\s+\*?(.+)',line);assert mt,line
+        h,rel=mt.groups();p=(src/rel).resolve();assert p.is_relative_to(src),rel
+        data=p.read_bytes();assert sha(data)==h,rel
+        assert '__pycache__' not in p.parts
+        data.decode('utf-8')
+        write(f'audit/crim4_q_d4_reduction/{dest}/{rel}',data);copied.add(rel)
+    if spec['manifest'] not in copied:write(f'audit/crim4_q_d4_reduction/{dest}/{spec["manifest"]}',mf.read_bytes())
+    if spec.get('manifest_hash_file'):
+        hp=src/spec['manifest_hash_file']
+        assert hp.read_text().split()[0]==spec['manifest_sha256']
+        write(f'audit/crim4_q_d4_reduction/{dest}/{spec["manifest_hash_file"]}',hp.read_bytes())
+    return len(copied)
+for folder,manifest,dest in [
+ ('q_d4_author','AUTHOR_MANIFEST.json','author/main'),
+ ('q_d4_gap_author','AUTHOR_MANIFEST.json','author/even_gap'),
+ ('q_d4_terminal_author','AUTHOR_MANIFEST.json','author/terminal'),
+ ('q_d4_odd_gap_author','AUTHOR_MANIFEST.json','author/odd_gap'),
+ ('q_m45_author','EXPLORATION_MANIFEST.json','author/m45_exploration'),
+ ('q_continue_audit','AUDIT_MANIFEST.json','source_audit')]:copy_json_archive(folder,manifest,dest)
+role_counts={role:copy_checksum_archive(gate[role],role) for role in ('reviewer','verifier')}
+receipt=BASE/'q_d4_fresh_verification/runs/run-011'
+for p in sorted(receipt.iterdir()):
+    if p.is_file():write('audit/crim4_q_d4_reduction/verifier_seal_receipt/'+p.name,p.read_bytes())
+
+anchor='28-original-d4-complete-reductions-and-two-short-gap-conditions-30-november-2026'
+status=('**Status:** independently reviewed for the exact support and conditional scopes. '
+        'See the [D4 review record](../audit/CRIM4_Q_D4_REDUCTION_REVIEW.md) and '
+        f'[current Q Section 28](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#{anchor}). '
+        'Original D4 remains open. The frozen mathematical body below is preserved. '
+        'Earlier five- and three-condition Bgap statements are valid intermediate stages; '
+        'the [odd-gap supplement](CRIM4_Q_D4_ODD_GAP_REPLIES.md) gives the current two-condition test.\n\n')
+proofs=[
+ ('q_d4_terminal_author','CRIM4_Q_D4_TERMINAL_SUPPORTS.md','77f95920555b5e28e3b6d96ff79df5062a8610664595d820c680720df5aca7df'),
+ ('q_d4_gap_author','CRIM4_Q_D4_GAP_S_SUPPORT.md','d07d2a06fa4c053b164677d5bb51c3ca5d9579a18d6ac504b446891f5f8b063c'),
+ ('q_d4_author','CRIM4_Q_ORIGINAL_D4_REDUCTION.md','c0890f4f98208aaee82b2afd04bd9435401bd747928b0ea0aa153c17d5e7ed75'),
+ ('q_d4_odd_gap_author','CRIM4_Q_D4_ODD_GAP_REPLIES.md','c59dc979f2eacfa1289d9c85786c37f0844f07bf2729b9bf4cb72930f754f51b')]
+bindings=[]
+marker=b'**Fixed accepted input:**'
+for folder,name,h in proofs:
+    data=(BASE/folder/'frozen'/name).read_bytes();assert sha(data)==h
+    body=data[data.index(marker):]
+    published=data.split(b'\n',1)[0]+b'\n\n'+status.encode()+body
+    assert published[published.index(marker):]==body
+    write('research/'+name,published);write('audit/crim4_q_d4_reduction/frozen/'+name,data)
+    bindings.append({'path':'research/'+name,'frozen_path':'audit/crim4_q_d4_reduction/frozen/'+name,'frozen_sha256':h,'published_sha256':sha(published),'body_marker':marker.decode(),'body_bytes':len(body),'body_sha256':sha(body)})
+
+old_hand=git('show',FIXED+':HANDOFF.md');tail_marker='## 以下完整保留原有总交接（历史快照）'.encode()
+tail=old_hand[old_hand.index(tail_marker):]
+assert len(tail)==17004 and sha(tail)=='a1fb38f4b519294662cc9fe6f68913616560211a24ce8fe3960247b454304b45'
+write('HANDOFF.md',(HERE/'handoff_prefix.md').read_bytes()+tail)
+qpath='research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md'
+old_q=git('show',FIXED+':'+qpath);qbody=old_q[old_q.index(b'## 1. Single-spike'):old_q.index(b'## 28. Research hygiene')]
+hyg=old_q[old_q.index(b'## 28. Research hygiene')+len(b'## 28. Research hygiene'):]
+write(qpath,(HERE/'q_header.md').read_bytes()+qbody+(HERE/'q_section.md').read_bytes()+b'\n## 29. Research hygiene'+hyg)
+ppath='research/CRIM4_POSITIVE_NIMBER_PROOF_PLAN.md';old_plan=git('show',FIXED+':'+ppath)
+plan_prefix=old_plan[:old_plan.index(b'### Current Q checkpoint:')]
+write(ppath,plan_prefix+(HERE/'plan_block.md').read_bytes())
+lpath='research/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md';old_ledger=git('show',FIXED+':'+lpath)
+ledger_body=old_ledger[old_ledger.index(b'**Status:**'):]
+write(lpath,(HERE/'parent_header.md').read_bytes()+ledger_body)
+
+judge=['| Independent role and scope | Sealed report | Report SHA-256 |','|---|---|---|']
+for r in gate['reports']:
+    judge.append(f'| {r["label"]} | [{r["report_name"]}](crim4_q_d4_reduction/{r["archive_report"]}) | `{r["sha256"]}` |')
+audit=(HERE/'audit_text.md').read_text().replace('{{JUDGMENT_TABLE}}','\n'.join(judge)).replace('{{INDEPENDENT_EXECUTION_HISTORY}}',gate['independent_execution_history'])
+AUTHOR_MAIN_ARTIFACT_NAMES
+author/main/AUTHOR_MANIFEST.json
+author/main/AUTHOR_PROVENANCE.md
+author/main/CRIM4_Q_ORIGINAL_D4_REDUCTION.md
+author/main/append_proof.py
+author/main/freeze_author.py
+author/main/frozen/CRIM4_Q_ORIGINAL_D4_REDUCTION.md
+author/main/inventory_v1.exit
+author/main/inventory_v1.json
+author/main/inventory_v1.out
+author/main/inventory_v1.py
+author/main/inventory_v2.exit
+author/main/inventory_v2.json
+author/main/inventory_v2.out
+author/main/inventory_v2.py
+author/main/inventory_v3.exit
+author/main/inventory_v3.json
+author/main/inventory_v3.out
+author/main/inventory_v3.py
+author/main/inventory_v4.exit
+author/main/inventory_v4.json
+author/main/inventory_v4.out
+author/main/inventory_v4.py
+author/main/inventory_v5.exit
+author/main/inventory_v5.json
+author/main/inventory_v5.out
+author/main/inventory_v5.py
+author/main/replies_v1.exit
+author/main/replies_v1.json
+author/main/replies_v1.out
+author/main/replies_v1.py
+ROOT_POSTCORE_ARTIFACT_NAMES

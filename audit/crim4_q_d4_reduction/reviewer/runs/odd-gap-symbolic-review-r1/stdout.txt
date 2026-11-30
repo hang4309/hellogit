@@ -1,0 +1,61 @@
+ODD_GAP_INPUT_SHA256 c59dc979f2eacfa1289d9c85786c37f0844f07bf2729b9bf4cb72930f754f51b
+ACCEPTED_SOURCE_HASH research/CRIM4_COMPOSITION_GAME.md 4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67
+ACCEPTED_SOURCE_HASH research/crim4_family_automaton_check.py 74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66
+ACCEPTED_SOURCE_HASH research/CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md 8b8edb6232abf95dd0000267d123f4fda0032efaf223530adc88b1369ea16fb1
+ACCEPTED_SOURCE_HASH research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md 2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e
+ACCEPTED_SOURCE_HASH research/CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md 39894967d3afb38ec7c3937ba17ff3bd679df31a2bf8f6e6b3edef63e9b88126
+ROW J {"operations": ["D1"], "child": "(2,d)", "kind": "variable", "u": "EEN", "q": 5, "seed_exponent": 3, "r": 8, "EE(r)": 8, "v": "N", "state": 5, "PN": "N"}
+ROW J {"operations": ["D3"], "child": "(1,0,1,d)", "kind": "variable", "u": "ENNEN", "q": 5, "seed_exponent": 3, "r": 8, "EE(r)": 8, "v": "N", "state": 5, "PN": "N"}
+ROW J {"operations": ["D4"], "child": "(1,0,2,d-1)", "kind": "variable", "u": "ENNEEN", "q": 2, "seed_exponent": 2, "r": 2, "EE(r)": 2, "v": "N", "state": 5, "PN": "N"}
+ROW J {"operations": ["M12", "M23"], "child": "(1,2,d)", "kind": "variable", "u": "ENEEN", "q": 12, "seed_exponent": 3, "r": 15, "EE(r)": 15, "v": "N", "state": 12, "PN": "N"}
+ROW J {"operations": ["M34"], "child": "(1,0,d+2)", "kind": "variable", "u": "ENN", "q": 7, "seed_exponent": 5, "r": 8, "EE(r)": 8, "v": "N", "state": 5, "PN": "N"}
+ROW J {"operations": ["drop"], "child": "(1,0,2)", "kind": "fixed", "word": "ENNEEN", "state": 2, "PN": "P"}
+COLLISION {"family": "J", "left": ["D1"], "right": ["D3"], "kind": "different_length"}
+COLLISION {"family": "J", "left": ["D1"], "right": ["D4"], "kind": "different_length"}
+COLLISION {"family": "J", "left": ["D1"], "right": ["M12", "M23"], "kind": "different_length"}
+COLLISION {"family": "J", "left": ["D1"], "right": ["M34"], "kind": "different_length"}
+COLLISION {"family": "J", "left": ["D1"], "right": ["drop"], "kind": "different_length"}
+COLLISION {"family": "J", "left": ["D3"], "right": ["D4"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, -1], [0, 1]], "contradictory_coordinates": [3, 4]}
+COLLISION {"family": "J", "left": ["D3"], "right": ["M12", "M23"], "kind": "different_length"}
+COLLISION {"family": "J", "left": ["D3"], "right": ["M34"], "kind": "different_length"}
+COLLISION {"family": "J", "left": ["D3"], "right": ["drop"], "kind": "different_length"}
+COLLISION {"family": "J", "left": ["D4"], "right": ["M12", "M23"], "kind": "different_length"}
+COLLISION {"family": "J", "left": ["D4"], "right": ["M34"], "kind": "different_length"}
+COLLISION {"family": "J", "left": ["D4"], "right": ["drop"], "kind": "different_length"}
+COLLISION {"family": "J", "left": ["M12", "M23"], "right": ["M34"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 2], [0, -2]], "contradictory_coordinates": [2, 3]}
+COLLISION {"family": "J", "left": ["M12", "M23"], "right": ["drop"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 2], [1, -2]], "contradictory_coordinates": [2]}
+COLLISION {"family": "J", "left": ["M34"], "right": ["drop"], "kind": "excluded_root", "equations": [[0, 0], [0, 0], [1, 0]], "root": "0"}
+COUNTS {"family": "J", "raw": 7, "distinct": 6, "P": 1, "pair_results": {"different_length": 11, "constant_contradiction": 3, "excluded_root": 1}}
+ROW W {"operations": ["D1"], "child": "(2,d,0)", "kind": "variable", "u": "EEN", "q": 5, "seed_exponent": 3, "r": 8, "EE(r)": 8, "v": "NN", "state": 2, "PN": "P"}
+ROW W {"operations": ["D4"], "child": "(1,0,0,1,d,0)", "kind": "variable", "u": "ENNNEN", "q": 10, "seed_exponent": 3, "r": 4, "EE(r)": 4, "v": "NN", "state": 5, "PN": "N"}
+ROW W {"operations": ["D5"], "child": "(1,0,0,2,d-1,0)", "kind": "variable", "u": "ENNNEEN", "q": 12, "seed_exponent": 2, "r": 12, "EE(r)": 12, "v": "NN", "state": 12, "PN": "N"}
+ROW W {"operations": ["M12", "M23", "M34"], "child": "(1,0,2,d,0)", "kind": "variable", "u": "ENNEEN", "q": 2, "seed_exponent": 3, "r": 4, "EE(r)": 4, "v": "NN", "state": 5, "PN": "N"}
+ROW W {"operations": ["M45"], "child": "(1,0,0,d+2,0)", "kind": "variable", "u": "ENNN", "q": 3, "seed_exponent": 5, "r": 11, "EE(r)": 11, "v": "NN", "state": 12, "PN": "N"}
+ROW W {"operations": ["M56", "drop"], "child": "(1,0,0,2,d)", "kind": "variable", "u": "ENNNEEN", "q": 12, "seed_exponent": 3, "r": 15, "EE(r)": 15, "v": "N", "state": 12, "PN": "N"}
+COLLISION {"family": "W", "left": ["D1"], "right": ["D4"], "kind": "different_length"}
+COLLISION {"family": "W", "left": ["D1"], "right": ["D5"], "kind": "different_length"}
+COLLISION {"family": "W", "left": ["D1"], "right": ["M12", "M23", "M34"], "kind": "different_length"}
+COLLISION {"family": "W", "left": ["D1"], "right": ["M45"], "kind": "different_length"}
+COLLISION {"family": "W", "left": ["D1"], "right": ["M56", "drop"], "kind": "different_length"}
+COLLISION {"family": "W", "left": ["D4"], "right": ["D5"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, 0], [0, -1], [0, 1], [0, 0]], "contradictory_coordinates": [4, 5]}
+COLLISION {"family": "W", "left": ["D4"], "right": ["M12", "M23", "M34"], "kind": "different_length"}
+COLLISION {"family": "W", "left": ["D4"], "right": ["M45"], "kind": "different_length"}
+COLLISION {"family": "W", "left": ["D4"], "right": ["M56", "drop"], "kind": "different_length"}
+COLLISION {"family": "W", "left": ["D5"], "right": ["M12", "M23", "M34"], "kind": "different_length"}
+COLLISION {"family": "W", "left": ["D5"], "right": ["M45"], "kind": "different_length"}
+COLLISION {"family": "W", "left": ["D5"], "right": ["M56", "drop"], "kind": "different_length"}
+COLLISION {"family": "W", "left": ["M12", "M23", "M34"], "right": ["M45"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, 2], [0, -2], [0, 0]], "contradictory_coordinates": [3, 4]}
+COLLISION {"family": "W", "left": ["M12", "M23", "M34"], "right": ["M56", "drop"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, 2], [1, -2], [-1, 0]], "contradictory_coordinates": [3]}
+COLLISION {"family": "W", "left": ["M45"], "right": ["M56", "drop"], "kind": "excluded_root", "equations": [[0, 0], [0, 0], [0, 0], [1, 0], [-1, 0]], "root": "0"}
+COUNTS {"family": "W", "raw": 9, "distinct": 6, "P": 1, "pair_results": {"different_length": 11, "constant_contradiction": 3, "excluded_root": 1}}
+LEGAL_REPLY {"name": "J D4", "from": "(1,0,2,d-1)", "operation": "M12", "to": "(1,2,d-1)", "justification": "old Y_even SG1; even d-1>=2"}
+LEGAL_REPLY {"name": "W D4", "from": "(1,0,0,1,d,0)", "operation": "drop", "to": "(1,0,0,1,d)", "justification": "old H_odd SG1, odd d>=3"}
+LEGAL_REPLY {"name": "W D5", "from": "(1,0,0,2,d-1,0)", "operation": "drop", "to": "(1,0,0,2,d-1)", "justification": "independently approved S_even SG1; even d-1>=2; final zero alone deleted"}
+LEGAL_REPLY {"name": "W zero-merges", "from": "(1,0,2,d,0)", "operation": "drop", "to": "(1,0,2,d)", "justification": "new J SG1, proved first"}
+LEGAL_REPLY {"name": "W final merge/drop", "from": "(1,0,0,2,d)", "operation": "D5", "to": "(1,0,0,2,d-1)", "justification": "independently approved S_even SG1; no exact value for odd S_d assumed"}
+LEGAL_REPLY {"name": "B U3", "from": "(1,0,0,1,1,d,0)", "operation": "M45", "to": "(1,0,0,2,d,0)", "justification": "new W SG1 => U3!=1 only"}
+LEGAL_REPLY {"name": "B U4", "from": "(1,0,1,1,d,1)", "operation": "M12", "to": "(1,1,1,d,1)", "justification": "accepted ThreeOdd SG1 at positive odd d"}
+LEGAL_REPLY {"name": "B U5", "from": "(1,0,0,1,d+1,1)", "operation": "M56", "to": "(1,0,0,1,d+2)", "justification": "accepted H_odd SG1 at d+2>=5"}
+B_FINAL_PARTITION {"zero": ["D1", "drop"], "old_not_one": ["D4", "M45", "M67"], "new_not_one": ["D7", "M12", "M56"], "remaining_U1_U2": ["D5", "D6"], "logical_claim": "G(B)=1 iff both remaining children avoid1; B exact value remains unresolved"}
+TOTALS {"named_tables": 2, "raw": 16, "distinct": 12, "P": 2, "pairs": 30, "pair_results": {"different_length": 22, "constant_contradiction": 6, "excluded_root": 2}, "actual_reply_edges": 8}
+REVIEWER_CHECKER_RESULT: exact assertions satisfied; the complete mathematical judgment is in the sealed report

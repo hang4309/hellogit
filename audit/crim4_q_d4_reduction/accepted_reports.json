@@ -1,0 +1,54 @@
+{
+  "fixed_input": "b7084d4cd0c3bdc12126109f3278a7b51a7d896c",
+  "reviewer_all_accepted": true,
+  "fresh_verifier_all_accepted": true,
+  "reports": [
+    {
+      "source": "q_d4_review/REPORT_TERMINAL.md",
+      "sha256": "d1db2dabeaf0a91c7bceb640e6c91c8a182175e4cb3773090b981eb89f0d8f8a",
+      "label": "Reviewer: terminal",
+      "report_name": "Terminal review",
+      "archive_report": "reviewer/REPORT_TERMINAL.md"
+    },
+    {
+      "source": "q_d4_review/REPORT_GAP.md",
+      "sha256": "9404ac9bc5b64876bfbfe3ce08482cda8476254a1857238038e9656da11927f5",
+      "label": "Reviewer: even S / gap",
+      "report_name": "Even-S review",
+      "archive_report": "reviewer/REPORT_GAP.md"
+    },
+    {
+      "source": "q_d4_review/REPORT_MAIN.md",
+      "sha256": "1f05ca5f7241fd298c099b9826ae00c2c3152360f81348e46fc5945a80e6795e",
+      "label": "Reviewer: main",
+      "report_name": "Main review",
+      "archive_report": "reviewer/REPORT_MAIN.md"
+    },
+    {
+      "source": "q_d4_review/REPORT_ODD_GAP.md",
+      "sha256": "fdf13db47dd1902d908299816cd6de6d12396ebbf0954b73abbf4dfa22ee189e",
+      "label": "Reviewer: odd J/W",
+      "report_name": "Odd-gap review",
+      "archive_report": "reviewer/REPORT_ODD_GAP.md"
+    },
+    {
+      "source": "q_d4_fresh_verification/sealed_math/INDEPENDENT_MATHEMATICAL_VERDICT.md",
+      "sha256": "2a10bc331c5e712703bc01b83f0e202501bd8d3deebfdf389a9cc651ea8fdd54",
+      "label": "Fresh Verifier: all four frozen inputs",
+      "report_name": "Independent mathematical verdict",
+      "archive_report": "verifier/INDEPENDENT_MATHEMATICAL_VERDICT.md"
+    }
+  ],
+  "reviewer": {
+    "directory": "q_d4_review",
+    "manifest": "MATH_ARCHIVE_SHA256SUMS.txt",
+    "manifest_sha256": "5d6debc8ccf1303fd807fd320d86e4c8430ddf3f1fc77e844efa5fbb0391b9fb",
+    "manifest_hash_file": "MATH_ARCHIVE_SHA256SUMS.sha256.txt"
+  },
+  "verifier": {
+    "directory": "q_d4_fresh_verification/sealed_math",
+    "manifest": "SHA256SUMS.txt",
+    "manifest_sha256": "36968f351040c15a33526564519744046a3154b0a395b14fe3151df3ece74665"
+  },
+  "independent_execution_history": "The Reviewer ran four independent mathematical checkers, all exit 0 with\nempty stderr. Its final execution inventory distinguishes 26 captured payload\ninvocations, 24 nested fixed-commit git reads, and two initial hash/read\ncommands: 52 recorded command invocations in total, with zero failures.\nThis count includes read/seal operations and is not a claim of 52 mathematical\nchecks. Exact commands, executed sources, hashes, stdout, stderr and statuses\nare preserved in the reviewer archive and its final immutable checksum list.\n\nThe fresh Verifier preserves all ten mathematical/read executions, including\ntwo preliminary failures: run-002 exited 1 while trying to literal-evaluate\na frozenset call, and run-004 exited 1 while parsing an operation cell that\nalso contained explanatory prose. Corrected literal-argument extraction and\nan explicit D/M/drop parser were used in later recorded runs. Neither failure\nchanged a frozen manuscript or a mathematical expectation. The successful\ncompanion pass is run-005; main plus odd supplement is run-010. Its evidence\nrecords 1,302 and 1,674 assertions respectively, with complete sources and\nfull streams. These are checker bookkeeping, not independent theorem counts.\nThe 216-case R check concerns abstract {one,two,higher} memberships only.\nThe later run-011 seal assembly is preserved separately from the immutable\nmathematical archive. No mathematical checker was rerun after either role's\nfinal mathematical seal."
+}

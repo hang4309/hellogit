@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/publication_work/runs/run-006/executed_source.py", line 243, in <module>
+    scope_clause('plan',pcur,['Original D4 remains open','at least one','U1','U2','thirteen','five','twelve','six'])
+  File "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/publication_work/runs/run-006/executed_source.py", line 237, in scope_clause
+    for clause in clauses:check('current scope '+name+' '+clause,clause in normalized,clause)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/ed9e1de5dec9/q_d4_fresh_verification/publication_work/runs/run-006/executed_source.py", line 21, in check
+    if not ok:raise AssertionError((name,observed))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('current scope plan U1', 'U1')

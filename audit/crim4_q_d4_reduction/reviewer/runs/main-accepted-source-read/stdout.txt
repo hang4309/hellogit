@@ -1,0 +1,262 @@
+{"path": "research/CRIM4_COMPOSITION_GAME.md", "sha256": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67"}
+1: # CRIM as a merge-and-decrement game on compositions
+6: ## 1. Increment encoding
+22: ## 2. Exact translation of legal moves
+24: ### Column deletion
+34: ### Row deletion
+49: ## 3. Staircases and one-hole followers
+64: ## 4. Stronger empirical pattern
+81: ## 5. Proof target and response obligations
+{"path": "research/crim4_family_automaton_check.py", "sha256": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66"}
+1: #!/usr/bin/env python3
+13: # State order: 0,...,16. Each row gives (transition on E, transition on N).
+{"path": "research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md", "sha256": "2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e"}
+1: # Q module: the four-left-one reply lemma reduces to one explicit position
+52: ## Part I. The complete prefix reply closure
+66: ### 1. The exact prefix contraction closure
+101: ### 2. D-prefix F is fully proved
+132: ### 3. Why the old R base replies fail
+158: ### 4. Three replacement SG-2 families for R
+164: #### 4.1 U_c has value 2
+182: #### 4.2 V_c has value 2
+200: #### 4.3 W_e has value 2
+218: ### 5. R-prefix F is fully proved
+232: ### 6. C-prefix row and rectangle inputs
+279: ### 7. C-prefix F and the S4 prefix-move condition
+309: ## Part II. Exact row values after S4
+315: ### Statement
+324: ### Dependencies, with no S4 circularity
+358: ### 1. Elementary bases and the SG value of S5
+408: ### 2. The positive SG-1 witness for every even c
+465: ### 3. Why every noncentral child of an even A_c avoids 2
+491: ### 4. SG-1 replies for every prefix child of an odd A_d
+551: ### 5. Joint induction on the final increment
+573: ## Part III. Why the old odd-rectangle reply fails
+580: ### Result
+607: ### Inputs already proved in the repository
+639: ### 1. Small base needed to include a width-one rectangle after S2
+656: ### 2. Row and rectangle families ending after two leading zeros
+729: ### 3. Two short row families and the corrected V formula
+790: ### 4. Three no-two witnesses used by the final family
+834: ### 5. The exact middouble child and the failed S4 rectangle helper
+869: ## Part IV. Exact reduction and current research boundary
+871: ### 1. The one-position equivalence
+927: ### 2. Proven failure of the old drop reply
+958: ### 3. What is open, with the smallest selected input
+982: ### 4. Consequences that are actually available
+{"path": "research/CRIM4_Q_SIX_LEFT_D4_ODD_B.md", "sha256": "98a3c8575939f8069d7ac4598a66d7e975a36c25e658864164ff520173f0e57f"}
+1: # Q: an odd B row supplies the D4 no-two reply
+37: ## 1. Exact fixed inputs
+60: ## 2. The required even-row target has SG 2
+91: ## 3. Complete ten-child mex for B_d
+129: ### 3.1 The d=3 endpoint
+141: ### 3.2 Distinctness for the full domain
+152: ## 4. Exact all-parameter P/N certificates
+187: ## 5. Consequence and remaining Q scope
+210: ## 6. Frozen source bindings and review boundary
+{"path": "research/CRIM4_Q_FIVE_LEFT_ODD_TERMINAL_ZERO.md", "sha256": "6c67668167c390e86075a00db03baf96cb8e2870e65e71e51b4d558eaa7f70b3"}
+1: # Q: the five-left odd-spike terminal-zero row has value one
+39: ## 1. Exact fixed inputs and one new short support
+74: ## 2. A short terminal-zero support for D5
+119: ## 3. The actual odd-induction base
+140: ## 4. The complete twelve-child Z table
+163: ### Completeness, collisions, and all reply indices
+186: ### The six P rows on the full odd domain
+207: ## 5. Odd induction and the immediate interface exclusion
+232: ## 6. Failure records and exact scope
+258: ## 7. Dependency order and fixed source hashes
+{"path": "research/CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md", "sha256": "1e2e68e2d488a1183a94ac1542b317fb9a781aef5f7704d45fbe1549af036973"}
+1: # Q: the original D6 child has value one for every odd d >= 3
+44: ## 1. Exact accepted inputs and the separate support manuscript
+87: ### Move labels and the mex rule
+101: ## 2. Complete-domain DFA identities and collision accounting
+136: ## 3. Four elementary all-P supports
+166: ### 3.1 B: `(2,0,1,d,0)`
+181: ### 3.2 Ev: `(2,0,1,0,d-1,0)`
+196: ### 3.3 Ej: `(2,1,0,0,d-1,0)`
+211: ### 3.4 Ep: `(3,1,0,d-1,0)`
+226: ## 4. Three short replies before the isolated zero
+251: ### 4.1 Wv: `(2,0,1,0,d,1)`
+268: ### 4.2 Wj: `(2,1,0,0,d,1)`
+285: ### 4.3 Wp: `(3,1,0,d,1)`
+302: ## 5. The new four-left isolated-zero interface
+317: ### 5.1 Complete A table: `(1,1,1,1,0,d,1)`
+345: ## 6. The exact OAE reply and the literal common child
+382: ## 7. Complete original-D6 mex and conclusion
+404: ### 7.1 Complete H table: `(1,1,1,1,1,0,d,1,1)`
+434: ## 8. Endpoint and dependency audit
+464: ## Appendix A. Exact DFA profiles for the nine tables in this note
+504: ## Appendix B. Exact accepted-source and author evidence binding
+{"path": "research/CRIM4_Q_SIX_LEFT_M34_ODD_SUPPORT.md", "sha256": "8f7bb04eebcf51448a11649c41a383479cd86728712e491ef99f0a8726316e28"}
+1: # Q: the original M34 child at two right ones has value one
+39: ## 1. Exact inputs and move conventions
+100: ## 2. Complete-table and exact-domain method
+125: ## 3. The even J reply for A's M23 child
+138: ### 3.1 The all-P H support includes the required c=2 endpoint
+174: ### 3.2 The actual J0 base
+202: ### 3.3 Complete even induction for J
+240: ### 3.4 Exact DFA identities
+285: ## 4. A short even reply for A's final merge
+329: ## 5. The odd P reply for A's M34 child
+341: ### 5.1 The six-child direct mex for B_d
+366: ### 5.2 The actual four-child base support F
+382: ### 5.3 Complete odd induction for P_d
+417: ### 5.4 Full-domain DFA certificates
+448: ### 5.5 The literal reply needed by the short M34 interface
+460: ## 6. Complete proof of the shorter interface A
+499: ## 7. Exact terminal and OAE supports for the long table
+531: ## 8. Complete original-M34 mex
+580: ## 9. Endpoints and dependency scope
+606: ## Appendix A. Exact DFA profiles for A and L
+614: ### A profiles
+631: ### L profiles
+652: ## Appendix B. Fixed accepted-source hashes
+673: ## Appendix C. New source and authorship binding
+{"path": "research/CRIM4_Q_TERMINAL_TWO_SUPPORT.md", "sha256": "63231e2d79b2bf7d7cdca530aeb1258da2cb1a70dbe9171a16013dc53af98b2f"}
+1: # Q module: independent support for the terminal-two response
+7: ## Target and stronger auxiliary
+34: ## 1. Existing short inputs
+73: ## 2. Two short parity recurrences
+90: ### 2.1 U
+110: ### 2.2 V
+132: ## 3. An odd-parameter child with values 0,1,2 among its options
+151: ## 4. The D-prefix terminal-2 value, included to keep the chain independent
+182: ## 5. Complete mex proof that N_d is SG 1
+229: ## 6. The required exclusion for C_d
+{"path": "research/CRIM4_Q_SECOND_ZERO_LAST_REPLY.md", "sha256": "ddf2afbdeaa7e46d7b9857f3cd4090049257addda81679b63dd938c957a3b2bd"}
+1: # Q module: the second left-zero child has a value-two last deletion
+24: ## 1. Established inputs
+52: ## 2. A short two-zero helper
+89: ## 3. A short lower-bound witness
+112: ## 4. Complete ten-child mex for K_d
+158: ## 5. The penultimate-decrement candidate is P
+178: ## 6. Scope
+{"path": "research/CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md", "sha256": "39894967d3afb38ec7c3937ba17ff3bd679df31a2bf8f6e6b3edef63e9b88126"}
+1: # Q module: the three-left-one interface reply
+7: ## Statement
+35: ## 1. Existing proof inputs
+89: ## 2. A three-increment helper
+124: ## 3. The exact even-c value of $Q_c=(1,1,c,1)$
+145: ## 4. Three exclusions needed for the even step
+149: ### 4.1 $G(1,1,1,c)\ge3$
+162: ### 4.2 $G(1,1,1,c,0)\ge3$
+175: ### 4.3 $G(2,1,c,1)\ge3$
+188: ## 5. Two elementary P facts used in the same step
+207: ## 6. Complete joint induction for $E_c$
+226: ### 6.1 The even step: c>=2
+244: ### 6.2 The odd step: d>=3
+263: ## 7. Consequence for the selected interface
+279: ## 8. A previously tempting reply remains invalid
+{"path": "research/CRIM4_Q_SIX_LEFT_V2_ZERO_REPLY_OBSTRUCTION.md", "sha256": "aed65d89782d07c50251e343d6f2f57c130282fe6004dd6a919576e8afcdce44"}
+1: # Q: a value-one terminal helper rules out one E5 reply certificate
+24: ## 1. Exact fixed inputs
+37: ## 2. Complete eight-child mex
+77: ## 3. The actual rejected reply route
+100: ## 4. Verification scope and dependency order
+{"path": "research/CRIM4_Q_SIX_LEFT_EVEN_ROW.md", "sha256": "6308267004d537603b81069b3118a760d622118e11293bfaf4f9217935ca401e"}
+1: # Q: the six-left-one even row has SG 1
+8: ## 1. Statement, inputs and dependency order
+47: ## 2. Four even-row SG-1 helpers
+101: ## 3. The remaining S2-prefixed even row
+133: ## 4. Two direct SG-1 replies for the internal zero children
+187: ## 5. Complete mex and induction for X_c(6,0)
+238: ## 6. Exact consequences and remaining parent scope
+263: ## 7. All-parameter verification and frozen source bindings
+{"path": "research/CRIM4_Q_SIX_LEFT_D6_TERMINAL_SUPPORTS.md", "sha256": "0b17e2660d89c2273a60a7b4dcda1410dc9707442ef96568c3658e851c992583"}
+1: # Q: eight terminal-zero supports for the original D6 child
+42: ## 1. Accepted inputs and exact positive-value calls
+78: ## 2. Uniform classification and complete-table proof rule
+118: ## 3. V: `(1,0,1,0,d,1,0)`
+135: ## 4. J: `(2,1,0,d,1,0)`
+152: ## 5. P3: `(3,0,1,0,d,1,0)`
+169: ## 6. P4: `(4,1,0,d,1,0)`
+186: ## 7. T1: `(1,0,1,1,1,0,d,1,0)`
+207: ## 8. T2: `(1,1,1,0,1,0,d,1,0)`
+228: ## 9. T3: `(2,1,1,1,0,d,1,0)`
+249: ## 10. T4: `(1,1,2,1,0,d,1,0)`
+270: ## 11. The shared long-support reply and endpoint accounting
+290: ## Appendix A. Exact DFA profiles
+309: ## Appendix B. Provenance and fixed source binding
+{"path": "research/CRIM4_Q_SIX_LEFT_D8_ODD_SUPPORT.md", "sha256": "48f1076cc5b0039f7f43799be9ffd748e30967f5743ca05295f28f015301f5ea"}
+1: # Q: the D8 terminal-zero child has value one for odd d >= 5
+32: ## 1. Exact inputs, notation, and proof rule
+59: ## 2. Why every DFA classification is uniform in d
+84: ## 3. Short supports and protected replies
+115: ### J1: `(2,1,d,0,0)`
+130: ### J0: `(2,d,0,0)`
+143: ### J2: `(2,1,1,d,0,0)`
+160: ### R0: `(1,0,d,0,0)`
+173: ### R1: `(1,0,1,1,d,0,0)`
+190: ### R2: `(1,1,1,0,d,0,0)`
+207: ### R3: `(1,1,2,d,0,0)`
+224: ## 4. Four further all-P supports
+231: ### H1: `(2,0,1,1,0,d,0,0)`
+248: ### H2: `(2,1,2,0,d,0,0)`
+265: ### H3: `(2,0,1,2,d,0,0)`
+282: ### H4: `(2,1,3,d,0,0)`
+299: ## 5. The five principal double-zero supports
+305: ### A: `(1,0,1,1,1,1,d,0,0)`
+326: ### B: `(1,1,1,0,1,1,d,0,0)`
+347: ### C: `(1,1,1,1,1,0,d,0,0)`
+368: ### U: `(1,1,2,1,1,d,0,0)`
+389: ### V: `(1,1,1,1,2,d,0,0)`
+410: ## 6. Complete D8 table and conclusion
+428: ### K: `(1,1,1,1,1,1,d,0,1)`
+458: ## 7. Independence and boundary accounting
+473: ## Appendix A. Exact DFA profiles
+510: ## Appendix B. Reproducibility and exact source ledger
+{"path": "research/CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md", "sha256": "94e6abc2f8eb45f484538650b0eaca199c52bd30a403733b144112be6e479a8d"}
+1: # Q: the first left merge at two right ones has one exact residual condition
+42: ## 1. Exact accepted inputs
+67: ## 2. Four fixed prefixes before the terminal-zero one-witness
+83: ### Complete deletion classification
+125: ## 3. The two other suffix lower bounds
+127: ### 3.1 A double-zero one-witness
+160: ### 3.2 A positive even-spike one-witness
+191: ## 4. The one OAE prefix used for a lower bound
+206: ## 5. Complete sixteen-child table and exact condition
+248: ### Exact finite-state identities for the zero rows
+269: ## 6. The proposed five-left, one-right interface has eight residual rows
+322: ## 7. Failed shortcuts, with exact reasons
+324: ### 7.1 Appending two ones does not preserve the old B value
+340: ### 7.2 Neither the odd interface base nor its naive S2 lift is available
+374: ## 8. Dependencies, hashes, and exact open scope
+{"path": "research/CRIM4_Q_FIVE_LEFT_EVEN_INTERFACE.md", "sha256": "89f0e441bba2935dd9918ee396d9f893554895f968af07050fcbb0e32f3acc58"}
+1: # Q: the even five-left-one interface has value one
+34: ## 1. Exact inputs, notation and dependency order
+86: ## 2. Four protected-end helpers
+160: ## 3. A shorter zero-containing terminal helper
+191: ## 4. Three terminal-zero replies for the even interface
+206: ### 4.1 The first-zero helper A
+225: ### 4.2 The later-zero helper B
+244: ### 4.3 The middle-two helper C
+267: ## 5. All fourteen children of the even interface
+306: ## 6. Scope and evidence record
+{"path": "research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md", "sha256": "9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415"}
+1: # Q module: proved positive-nimber auxiliary lemmas
+29: ## 1. A P/N lemma for words with doubled ends
+57: ## 2. A terminal-zero SG-1 lemma
+84: ## 3. Lifting this SG-1 suffix across an OAE prefix
+89: ### 3.1 OAE words and their three possible automaton states
+130: ### 3.2 Paired deletions in the whole OAE prefix
+165: ### 3.3 The SG-1 lifting theorem
+224: ## 4. An exact SG-2 family with a zero block and a final 1
+239: ### 4.1 Zero and one options for every parameter
+257: ### 4.2 Elementary exact values used at the boundary
+269: ### 4.3 Base family q=0, by induction on d+k
+308: ### 4.4 Induction on q
+331: ## 5. An unconditional Q boundary result
+366: ## 6. Closing the other boundary-child types
+372: ### 6.1 Two even-spike terminal families
+430: ### 6.2 An even spike followed by a 2 and a final 1
+468: ### 6.3 Two zero gaps before the final 1
+504: ### 6.4 A 2-spike before a final zero and 1
+536: ## 7. The terminal-2 boundary base, proved without a table
+589: ## 8. Exact X5 boundary equality and two proved Q strips
+638: ## 9. Remaining Q scope
+{"path": "research/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md", "sha256": "a521e2f96f3223818e6a7b663d9b094fff690224c6291e7e5c6286e360a46b8c"}
+1: # Q: the exact eighteen-child reduction for X_d(6,2)
+29: ## 1. Fixed inputs and the eight immediate exclusions
+50: ## 2. Complete parent option table
+93: ## 3. Exact P/N inventory and limits of the reduction
+121: ## 4. New symbolic verification scope

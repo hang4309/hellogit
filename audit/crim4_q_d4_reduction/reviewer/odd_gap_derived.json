@@ -1,0 +1,747 @@
+{
+  "tables": {
+    "J": [
+      {
+        "operations": [
+          "D1"
+        ],
+        "child": "(2,d)",
+        "kind": "variable",
+        "u": "EEN",
+        "q": 5,
+        "seed_exponent": 3,
+        "r": 8,
+        "EE(r)": 8,
+        "v": "N",
+        "state": 5,
+        "PN": "N"
+      },
+      {
+        "operations": [
+          "D3"
+        ],
+        "child": "(1,0,1,d)",
+        "kind": "variable",
+        "u": "ENNEN",
+        "q": 5,
+        "seed_exponent": 3,
+        "r": 8,
+        "EE(r)": 8,
+        "v": "N",
+        "state": 5,
+        "PN": "N"
+      },
+      {
+        "operations": [
+          "D4"
+        ],
+        "child": "(1,0,2,d-1)",
+        "kind": "variable",
+        "u": "ENNEEN",
+        "q": 2,
+        "seed_exponent": 2,
+        "r": 2,
+        "EE(r)": 2,
+        "v": "N",
+        "state": 5,
+        "PN": "N"
+      },
+      {
+        "operations": [
+          "M12",
+          "M23"
+        ],
+        "child": "(1,2,d)",
+        "kind": "variable",
+        "u": "ENEEN",
+        "q": 12,
+        "seed_exponent": 3,
+        "r": 15,
+        "EE(r)": 15,
+        "v": "N",
+        "state": 12,
+        "PN": "N"
+      },
+      {
+        "operations": [
+          "M34"
+        ],
+        "child": "(1,0,d+2)",
+        "kind": "variable",
+        "u": "ENN",
+        "q": 7,
+        "seed_exponent": 5,
+        "r": 8,
+        "EE(r)": 8,
+        "v": "N",
+        "state": 5,
+        "PN": "N"
+      },
+      {
+        "operations": [
+          "drop"
+        ],
+        "child": "(1,0,2)",
+        "kind": "fixed",
+        "word": "ENNEEN",
+        "state": 2,
+        "PN": "P"
+      }
+    ],
+    "W": [
+      {
+        "operations": [
+          "D1"
+        ],
+        "child": "(2,d,0)",
+        "kind": "variable",
+        "u": "EEN",
+        "q": 5,
+        "seed_exponent": 3,
+        "r": 8,
+        "EE(r)": 8,
+        "v": "NN",
+        "state": 2,
+        "PN": "P"
+      },
+      {
+        "operations": [
+          "D4"
+        ],
+        "child": "(1,0,0,1,d,0)",
+        "kind": "variable",
+        "u": "ENNNEN",
+        "q": 10,
+        "seed_exponent": 3,
+        "r": 4,
+        "EE(r)": 4,
+        "v": "NN",
+        "state": 5,
+        "PN": "N"
+      },
+      {
+        "operations": [
+          "D5"
+        ],
+        "child": "(1,0,0,2,d-1,0)",
+        "kind": "variable",
+        "u": "ENNNEEN",
+        "q": 12,
+        "seed_exponent": 2,
+        "r": 12,
+        "EE(r)": 12,
+        "v": "NN",
+        "state": 12,
+        "PN": "N"
+      },
+      {
+        "operations": [
+          "M12",
+          "M23",
+          "M34"
+        ],
+        "child": "(1,0,2,d,0)",
+        "kind": "variable",
+        "u": "ENNEEN",
+        "q": 2,
+        "seed_exponent": 3,
+        "r": 4,
+        "EE(r)": 4,
+        "v": "NN",
+        "state": 5,
+        "PN": "N"
+      },
+      {
+        "operations": [
+          "M45"
+        ],
+        "child": "(1,0,0,d+2,0)",
+        "kind": "variable",
+        "u": "ENNN",
+        "q": 3,
+        "seed_exponent": 5,
+        "r": 11,
+        "EE(r)": 11,
+        "v": "NN",
+        "state": 12,
+        "PN": "N"
+      },
+      {
+        "operations": [
+          "M56",
+          "drop"
+        ],
+        "child": "(1,0,0,2,d)",
+        "kind": "variable",
+        "u": "ENNNEEN",
+        "q": 12,
+        "seed_exponent": 3,
+        "r": 15,
+        "EE(r)": 15,
+        "v": "N",
+        "state": 12,
+        "PN": "N"
+      }
+    ]
+  },
+  "collisions": [
+    {
+      "family": "J",
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "D3"
+      ],
+      "kind": "different_length"
+    },
+    {
+      "family": "J",
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "D4"
+      ],
+      "kind": "different_length"
+    },
+    {
+      "family": "J",
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "M12",
+        "M23"
+      ],
+      "kind": "different_length"
+    },
+    {
+      "family": "J",
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "M34"
+      ],
+      "kind": "different_length"
+    },
+    {
+      "family": "J",
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "drop"
+      ],
+      "kind": "different_length"
+    },
+    {
+      "family": "J",
+      "left": [
+        "D3"
+      ],
+      "right": [
+        "D4"
+      ],
+      "kind": "constant_contradiction",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "contradictory_coordinates": [
+        3,
+        4
+      ]
+    },
+    {
+      "family": "J",
+      "left": [
+        "D3"
+      ],
+      "right": [
+        "M12",
+        "M23"
+      ],
+      "kind": "different_length"
+    },
+    {
+      "family": "J",
+      "left": [
+        "D3"
+      ],
+      "right": [
+        "M34"
+      ],
+      "kind": "different_length"
+    },
+    {
+      "family": "J",
+      "left": [
+        "D3"
+      ],
+      "right": [
+        "drop"
+      ],
+      "kind": "different_length"
+    },
+    {
+      "family": "J",
+      "left": [
+        "D4"
+      ],
+      "right": [
+        "M12",
+        "M23"
+      ],
+      "kind": "different_length"
+    },
+    {
+      "family": "J",
+      "left": [
+        "D4"
+      ],
+      "right": [
+        "M34"
+      ],
+      "kind": "different_length"
+    },
+    {
+      "family": "J",
+      "left": [
+        "D4"
+      ],
+      "right": [
+        "drop"
+      ],
+      "kind": "different_length"
+    },
+    {
+      "family": "J",
+      "left": [
+        "M12",
+        "M23"
+      ],
+      "right": [
+        "M34"
+      ],
+      "kind": "constant_contradiction",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          -2
+        ]
+      ],
+      "contradictory_coordinates": [
+        2,
+        3
+      ]
+    },
+    {
+      "family": "J",
+      "left": [
+        "M12",
+        "M23"
+      ],
+      "right": [
+        "drop"
+      ],
+      "kind": "constant_contradiction",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          -2
+        ]
+      ],
+      "contradictory_coordinates": [
+        2
+      ]
+    },
+    {
+      "family": "J",
+      "left": [
+        "M34"
+      ],
+      "right": [
+        "drop"
+      ],
+      "kind": "excluded_root",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "root": "0"
+    },
+    {
+      "family": "W",
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "D4"
+      ],
+      "kind": "different_length"
+    },
+    {
+      "family": "W",
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "D5"
+      ],
+      "kind": "different_length"
+    },
+    {
+      "family": "W",
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "M12",
+        "M23",
+        "M34"
+      ],
+      "kind": "different_length"
+    },
+    {
+      "family": "W",
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "M45"
+      ],
+      "kind": "different_length"
+    },
+    {
+      "family": "W",
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "M56",
+        "drop"
+      ],
+      "kind": "different_length"
+    },
+    {
+      "family": "W",
+      "left": [
+        "D4"
+      ],
+      "right": [
+        "D5"
+      ],
+      "kind": "constant_contradiction",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "contradictory_coordinates": [
+        4,
+        5
+      ]
+    },
+    {
+      "family": "W",
+      "left": [
+        "D4"
+      ],
+      "right": [
+        "M12",
+        "M23",
+        "M34"
+      ],
+      "kind": "different_length"
+    },
+    {
+      "family": "W",
+      "left": [
+        "D4"
+      ],
+      "right": [
+        "M45"
+      ],
+      "kind": "different_length"
+    },
+    {
+      "family": "W",
+      "left": [
+        "D4"
+      ],
+      "right": [
+        "M56",
+        "drop"
+      ],
+      "kind": "different_length"
+    },
+    {
+      "family": "W",
+      "left": [
+        "D5"
+      ],
+      "right": [
+        "M12",
+        "M23",
+        "M34"
+      ],
+      "kind": "different_length"
+    },
+    {
+      "family": "W",
+      "left": [
+        "D5"
+      ],
+      "right": [
+        "M45"
+      ],
+      "kind": "different_length"
+    },
+    {
+      "family": "W",
+      "left": [
+        "D5"
+      ],
+      "right": [
+        "M56",
+        "drop"
+      ],
+      "kind": "different_length"
+    },
+    {
+      "family": "W",
+      "left": [
+        "M12",
+        "M23",
+        "M34"
+      ],
+      "right": [
+        "M45"
+      ],
+      "kind": "constant_contradiction",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          -2
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "contradictory_coordinates": [
+        3,
+        4
+      ]
+    },
+    {
+      "family": "W",
+      "left": [
+        "M12",
+        "M23",
+        "M34"
+      ],
+      "right": [
+        "M56",
+        "drop"
+      ],
+      "kind": "constant_contradiction",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          -2
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "contradictory_coordinates": [
+        3
+      ]
+    },
+    {
+      "family": "W",
+      "left": [
+        "M45"
+      ],
+      "right": [
+        "M56",
+        "drop"
+      ],
+      "kind": "excluded_root",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "root": "0"
+    }
+  ],
+  "replies": [
+    {
+      "name": "J D4",
+      "from": "(1,0,2,d-1)",
+      "operation": "M12",
+      "to": "(1,2,d-1)",
+      "justification": "old Y_even SG1; even d-1>=2"
+    },
+    {
+      "name": "W D4",
+      "from": "(1,0,0,1,d,0)",
+      "operation": "drop",
+      "to": "(1,0,0,1,d)",
+      "justification": "old H_odd SG1, odd d>=3"
+    },
+    {
+      "name": "W D5",
+      "from": "(1,0,0,2,d-1,0)",
+      "operation": "drop",
+      "to": "(1,0,0,2,d-1)",
+      "justification": "independently approved S_even SG1; even d-1>=2; final zero alone deleted"
+    },
+    {
+      "name": "W zero-merges",
+      "from": "(1,0,2,d,0)",
+      "operation": "drop",
+      "to": "(1,0,2,d)",
+      "justification": "new J SG1, proved first"
+    },
+    {
+      "name": "W final merge/drop",
+      "from": "(1,0,0,2,d)",
+      "operation": "D5",
+      "to": "(1,0,0,2,d-1)",
+      "justification": "independently approved S_even SG1; no exact value for odd S_d assumed"
+    },
+    {
+      "name": "B U3",
+      "from": "(1,0,0,1,1,d,0)",
+      "operation": "M45",
+      "to": "(1,0,0,2,d,0)",
+      "justification": "new W SG1 => U3!=1 only"
+    },
+    {
+      "name": "B U4",
+      "from": "(1,0,1,1,d,1)",
+      "operation": "M12",
+      "to": "(1,1,1,d,1)",
+      "justification": "accepted ThreeOdd SG1 at positive odd d"
+    },
+    {
+      "name": "B U5",
+      "from": "(1,0,0,1,d+1,1)",
+      "operation": "M56",
+      "to": "(1,0,0,1,d+2)",
+      "justification": "accepted H_odd SG1 at d+2>=5"
+    }
+  ],
+  "B_remaining": [
+    "D5",
+    "D6"
+  ]
+}

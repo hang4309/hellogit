@@ -1,0 +1,5 @@
+[
+  "python",
+  "-c",
+  "import json;from pathlib import Path;c=json.loads(Path(\"publication_core_manifest.json\").read_text());print(\"\\n\".join(x[\"path\"] for x in c[\"files\"] if any(t in x[\"path\"] for t in (\"author/even_gap/run\", \"author/terminal/run\", \"author/odd_gap/run\", \"author/m45_exploration\", \"reviewer/MATH_EXECUTION\", \"author/main/inventory_v1.json\"))))"
+]

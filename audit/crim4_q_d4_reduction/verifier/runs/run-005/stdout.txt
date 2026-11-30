@@ -1,0 +1,61 @@
+FAMILY V2 counts (10, 8, 7, 1) pair_count 28 DFA_profiles 8
+FAMILY F2 counts (10, 8, 8, 0) pair_count 28 DFA_profiles 8
+FAMILY T2 counts (15, 12, 11, 1) pair_count 66 DFA_profiles 12
+FAMILY T56 counts (14, 12, 9, 3) pair_count 66 DFA_profiles 12
+FAMILY S counts (8, 6, 1, 5) pair_count 15 DFA_profiles 6
+FAMILY B counts (12, 10, 2, 8) pair_count 45 DFA_profiles 10
+FAMILY T5 counts (15, 12, 8, 4) pair_count 66 DFA_profiles 12
+FAMILY V0 counts (11, 8, 6, 2) pair_count 28 DFA_profiles 8
+FAMILY F0 counts (12, 8, 7, 1) pair_count 28 DFA_profiles 8
+FAMILY F1 counts (11, 8, 7, 1) pair_count 28 DFA_profiles 8
+FAMILY E counts (11, 8, 7, 1) pair_count 28 DFA_profiles 8
+FAMILY gap_T counts (11, 8, 4, 4) pair_count 28 DFA_profiles 8
+FAMILY gap_Y counts (10, 8, 0, 8) pair_count 28 DFA_profiles 8
+ACCEPTED_SCOPES {
+  "terminal_accepted": [
+    "G(V_d)=1",
+    "G(F_d)=1",
+    "G(T2_d)=1",
+    "G(T56_d)=1",
+    "H local D2 and M56 children exclude 1"
+  ],
+  "terminal_domain": "arbitrary odd d>=3",
+  "gap_accepted": [
+    "G(S_c)=1 for all even c>=0",
+    "G(Z_d)!=1 for odd d>=3",
+    "complete B table",
+    "B_d=1 iff all five U_i(d)!=1",
+    "equivalent complement",
+    "A D2 child literally B"
+  ],
+  "refused": [
+    "exact or exclusion value for B",
+    "exact or exclusion value for A",
+    "exact value for H",
+    "original D4 exclusion of 2",
+    "parent X_d(6,2)",
+    "general Q",
+    "staircase",
+    "positive values for exploratory inventories",
+    "even-B result"
+  ],
+  "premises": "fixed accepted mathematical source contracts and accepted DFA P/N theorem; no positive value derived from a rejecting state"
+}
+TOTAL_CHECKS 1302 ALL_PASSED True
+TOTAL_NAMED_TABLES 13
+FINDINGS [
+  {
+    "severity": "P0",
+    "count": 0
+  },
+  {
+    "severity": "P1",
+    "count": 0
+  },
+  {
+    "severity": "P2",
+    "count": 1,
+    "kind": "protocol limitation",
+    "description": "Historical author-execution claims are outside this verifier input scope; author scripts/output/provenance were deliberately not read. This verifies manuscript mathematics and this verifier own execution discipline."
+  }
+]

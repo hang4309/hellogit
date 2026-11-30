@@ -1,0 +1,246 @@
+INPUT_SHA256 77f95920555b5e28e3b6d96ff79df5062a8610664595d820c680720df5aca7df
+DFA_LITERAL_DATA {"transitions": [[1, 0], [2, 3], [4, 5], [6, 7], [2, 8], [8, 2], [9, 10], [8, 3], [5, 5], [11, 12], [1, 13], [9, 14], [15, 9], [15, 10], [16, 12], [12, 12], [14, 9]], "accepting": [0, 1, 2, 4, 10, 14, 16]}
+ROW V2 {"labels": ["D1"], "child": "(2,d,1,0)", "u": "EEN", "q": 5, "seed_exponent": 3, "r": 8, "EE(r)": 8, "v": "NENN", "state": 2, "PN": "P"}
+ROW V2 {"labels": ["D3"], "child": "(1,0,1,d,1,0)", "u": "ENNEN", "q": 5, "seed_exponent": 3, "r": 8, "EE(r)": 8, "v": "NENN", "state": 2, "PN": "P"}
+ROW V2 {"labels": ["D4"], "child": "(1,0,2,d-1,1,0)", "u": "ENNEEN", "q": 2, "seed_exponent": 2, "r": 2, "EE(r)": 2, "v": "NENN", "state": 2, "PN": "P"}
+ROW V2 {"labels": ["D5"], "child": "(1,0,2,d,0,0)", "u": "ENNEEN", "q": 2, "seed_exponent": 3, "r": 4, "EE(r)": 4, "v": "NNN", "state": 2, "PN": "P"}
+ROW V2 {"labels": ["M12", "M23"], "child": "(1,2,d,1,0)", "u": "ENEEN", "q": 12, "seed_exponent": 3, "r": 15, "EE(r)": 15, "v": "NENN", "state": 9, "PN": "N"}
+ROW V2 {"labels": ["M34"], "child": "(1,0,d+2,1,0)", "u": "ENN", "q": 7, "seed_exponent": 5, "r": 8, "EE(r)": 8, "v": "NENN", "state": 2, "PN": "P"}
+ROW V2 {"labels": ["M45"], "child": "(1,0,2,d+1,0)", "u": "ENNEEN", "q": 2, "seed_exponent": 4, "r": 2, "EE(r)": 2, "v": "NN", "state": 2, "PN": "P"}
+ROW V2 {"labels": ["M56", "drop"], "child": "(1,0,2,d,1)", "u": "ENNEEN", "q": 2, "seed_exponent": 3, "r": 4, "EE(r)": 4, "v": "NEN", "state": 2, "PN": "P"}
+COLLISION {"family": "V2", "left": ["D1"], "right": ["D3"], "kind": "different_length"}
+COLLISION {"family": "V2", "left": ["D1"], "right": ["D4"], "kind": "different_length"}
+COLLISION {"family": "V2", "left": ["D1"], "right": ["D5"], "kind": "different_length"}
+COLLISION {"family": "V2", "left": ["D1"], "right": ["M12", "M23"], "kind": "different_length"}
+COLLISION {"family": "V2", "left": ["D1"], "right": ["M34"], "kind": "different_length"}
+COLLISION {"family": "V2", "left": ["D1"], "right": ["M45"], "kind": "different_length"}
+COLLISION {"family": "V2", "left": ["D1"], "right": ["M56", "drop"], "kind": "different_length"}
+COLLISION {"family": "V2", "left": ["D3"], "right": ["D4"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, -1]]}
+COLLISION {"family": "V2", "left": ["D3"], "right": ["D5"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, -1]]}
+COLLISION {"family": "V2", "left": ["D3"], "right": ["M12", "M23"], "kind": "different_length"}
+COLLISION {"family": "V2", "left": ["D3"], "right": ["M34"], "kind": "different_length"}
+COLLISION {"family": "V2", "left": ["D3"], "right": ["M45"], "kind": "different_length"}
+COLLISION {"family": "V2", "left": ["D3"], "right": ["M56", "drop"], "kind": "different_length"}
+COLLISION {"family": "V2", "left": ["D4"], "right": ["D5"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, 0], [0, -1]]}
+COLLISION {"family": "V2", "left": ["D4"], "right": ["M12", "M23"], "kind": "different_length"}
+COLLISION {"family": "V2", "left": ["D4"], "right": ["M34"], "kind": "different_length"}
+COLLISION {"family": "V2", "left": ["D4"], "right": ["M45"], "kind": "different_length"}
+COLLISION {"family": "V2", "left": ["D4"], "right": ["M56", "drop"], "kind": "different_length"}
+COLLISION {"family": "V2", "left": ["D5"], "right": ["M12", "M23"], "kind": "different_length"}
+COLLISION {"family": "V2", "left": ["D5"], "right": ["M34"], "kind": "different_length"}
+COLLISION {"family": "V2", "left": ["D5"], "right": ["M45"], "kind": "different_length"}
+COLLISION {"family": "V2", "left": ["D5"], "right": ["M56", "drop"], "kind": "different_length"}
+COLLISION {"family": "V2", "left": ["M12", "M23"], "right": ["M34"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 2]]}
+COLLISION {"family": "V2", "left": ["M12", "M23"], "right": ["M45"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 2]]}
+COLLISION {"family": "V2", "left": ["M12", "M23"], "right": ["M56", "drop"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 2]]}
+COLLISION {"family": "V2", "left": ["M34"], "right": ["M45"], "kind": "excluded_root", "equations": [[0, 0], [0, 0], [1, 0], [-1, 0], [0, 0]], "root": "0"}
+COLLISION {"family": "V2", "left": ["M34"], "right": ["M56", "drop"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [1, 0], [-1, 1], [0, -1]]}
+COLLISION {"family": "V2", "left": ["M45"], "right": ["M56", "drop"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, 0], [0, 1]]}
+COUNTS V2 (10, 8, 7, 1)
+ROW F2 {"labels": ["D1"], "child": "(2,0,2,d,1,0)", "u": "EENNEEN", "q": 5, "seed_exponent": 3, "r": 8, "EE(r)": 8, "v": "NENN", "state": 2, "PN": "P"}
+ROW F2 {"labels": ["D3"], "child": "(3,0,1,d,1,0)", "u": "EEENNEN", "q": 5, "seed_exponent": 3, "r": 8, "EE(r)": 8, "v": "NENN", "state": 2, "PN": "P"}
+ROW F2 {"labels": ["D4"], "child": "(3,0,2,d-1,1,0)", "u": "EEENNEEN", "q": 2, "seed_exponent": 2, "r": 2, "EE(r)": 2, "v": "NENN", "state": 2, "PN": "P"}
+ROW F2 {"labels": ["D5"], "child": "(3,0,2,d,0,0)", "u": "EEENNEEN", "q": 2, "seed_exponent": 3, "r": 4, "EE(r)": 4, "v": "NNN", "state": 2, "PN": "P"}
+ROW F2 {"labels": ["M12", "M23"], "child": "(3,2,d,1,0)", "u": "EEENEEN", "q": 5, "seed_exponent": 3, "r": 8, "EE(r)": 8, "v": "NENN", "state": 2, "PN": "P"}
+ROW F2 {"labels": ["M34"], "child": "(3,0,d+2,1,0)", "u": "EEENN", "q": 5, "seed_exponent": 5, "r": 8, "EE(r)": 8, "v": "NENN", "state": 2, "PN": "P"}
+ROW F2 {"labels": ["M45"], "child": "(3,0,2,d+1,0)", "u": "EEENNEEN", "q": 2, "seed_exponent": 4, "r": 2, "EE(r)": 2, "v": "NN", "state": 2, "PN": "P"}
+ROW F2 {"labels": ["M56", "drop"], "child": "(3,0,2,d,1)", "u": "EEENNEEN", "q": 2, "seed_exponent": 3, "r": 4, "EE(r)": 4, "v": "NEN", "state": 2, "PN": "P"}
+COLLISION {"family": "F2", "left": ["D1"], "right": ["D3"], "kind": "constant_contradiction", "equations": [[0, -1]]}
+COLLISION {"family": "F2", "left": ["D1"], "right": ["D4"], "kind": "constant_contradiction", "equations": [[0, -1]]}
+COLLISION {"family": "F2", "left": ["D1"], "right": ["D5"], "kind": "constant_contradiction", "equations": [[0, -1]]}
+COLLISION {"family": "F2", "left": ["D1"], "right": ["M12", "M23"], "kind": "different_length"}
+COLLISION {"family": "F2", "left": ["D1"], "right": ["M34"], "kind": "different_length"}
+COLLISION {"family": "F2", "left": ["D1"], "right": ["M45"], "kind": "different_length"}
+COLLISION {"family": "F2", "left": ["D1"], "right": ["M56", "drop"], "kind": "different_length"}
+COLLISION {"family": "F2", "left": ["D3"], "right": ["D4"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, -1]]}
+COLLISION {"family": "F2", "left": ["D3"], "right": ["D5"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, -1]]}
+COLLISION {"family": "F2", "left": ["D3"], "right": ["M12", "M23"], "kind": "different_length"}
+COLLISION {"family": "F2", "left": ["D3"], "right": ["M34"], "kind": "different_length"}
+COLLISION {"family": "F2", "left": ["D3"], "right": ["M45"], "kind": "different_length"}
+COLLISION {"family": "F2", "left": ["D3"], "right": ["M56", "drop"], "kind": "different_length"}
+COLLISION {"family": "F2", "left": ["D4"], "right": ["D5"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, 0], [0, -1]]}
+COLLISION {"family": "F2", "left": ["D4"], "right": ["M12", "M23"], "kind": "different_length"}
+COLLISION {"family": "F2", "left": ["D4"], "right": ["M34"], "kind": "different_length"}
+COLLISION {"family": "F2", "left": ["D4"], "right": ["M45"], "kind": "different_length"}
+COLLISION {"family": "F2", "left": ["D4"], "right": ["M56", "drop"], "kind": "different_length"}
+COLLISION {"family": "F2", "left": ["D5"], "right": ["M12", "M23"], "kind": "different_length"}
+COLLISION {"family": "F2", "left": ["D5"], "right": ["M34"], "kind": "different_length"}
+COLLISION {"family": "F2", "left": ["D5"], "right": ["M45"], "kind": "different_length"}
+COLLISION {"family": "F2", "left": ["D5"], "right": ["M56", "drop"], "kind": "different_length"}
+COLLISION {"family": "F2", "left": ["M12", "M23"], "right": ["M34"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 2]]}
+COLLISION {"family": "F2", "left": ["M12", "M23"], "right": ["M45"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 2]]}
+COLLISION {"family": "F2", "left": ["M12", "M23"], "right": ["M56", "drop"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 2]]}
+COLLISION {"family": "F2", "left": ["M34"], "right": ["M45"], "kind": "excluded_root", "equations": [[0, 0], [0, 0], [1, 0], [-1, 0], [0, 0]], "root": "0"}
+COLLISION {"family": "F2", "left": ["M34"], "right": ["M56", "drop"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [1, 0], [-1, 1], [0, -1]]}
+COLLISION {"family": "F2", "left": ["M45"], "right": ["M56", "drop"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, 0], [0, 1]]}
+COUNTS F2 (10, 8, 8, 0)
+ROW T2 {"labels": ["D1"], "child": "(1,0,1,1,d,1,0)", "u": "ENNENEN", "q": 5, "seed_exponent": 3, "r": 8, "EE(r)": 8, "v": "NENN", "state": 2, "PN": "P"}
+ROW T2 {"labels": ["D3"], "child": "(1,0,0,0,1,1,d,1,0)", "u": "ENNNNENEN", "q": 5, "seed_exponent": 3, "r": 8, "EE(r)": 8, "v": "NENN", "state": 2, "PN": "P"}
+ROW T2 {"labels": ["D5"], "child": "(1,0,1,0,0,1,d,1,0)", "u": "ENNENNNEN", "q": 5, "seed_exponent": 3, "r": 8, "EE(r)": 8, "v": "NENN", "state": 2, "PN": "P"}
+ROW T2 {"labels": ["D6"], "child": "(1,0,1,0,1,0,d,1,0)", "u": "ENNENNENN", "q": 5, "seed_exponent": 3, "r": 8, "EE(r)": 8, "v": "NENN", "state": 2, "PN": "P"}
+ROW T2 {"labels": ["D7"], "child": "(1,0,1,0,1,1,d-1,1,0)", "u": "ENNENNENEN", "q": 2, "seed_exponent": 2, "r": 2, "EE(r)": 2, "v": "NENN", "state": 2, "PN": "P"}
+ROW T2 {"labels": ["D8"], "child": "(1,0,1,0,1,1,d,0,0)", "u": "ENNENNENEN", "q": 2, "seed_exponent": 3, "r": 4, "EE(r)": 4, "v": "NNN", "state": 2, "PN": "P"}
+ROW T2 {"labels": ["M12", "M23"], "child": "(1,1,0,1,1,d,1,0)", "u": "ENENNENEN", "q": 12, "seed_exponent": 3, "r": 15, "EE(r)": 15, "v": "NENN", "state": 9, "PN": "N"}
+ROW T2 {"labels": ["M34", "M45"], "child": "(1,0,1,1,1,d,1,0)", "u": "ENNENENEN", "q": 5, "seed_exponent": 3, "r": 8, "EE(r)": 8, "v": "NENN", "state": 2, "PN": "P"}
+ROW T2 {"labels": ["M56"], "child": "(1,0,1,0,2,d,1,0)", "u": "ENNENNEEN", "q": 5, "seed_exponent": 3, "r": 8, "EE(r)": 8, "v": "NENN", "state": 2, "PN": "P"}
+ROW T2 {"labels": ["M67"], "child": "(1,0,1,0,1,d+1,1,0)", "u": "ENNENNEN", "q": 8, "seed_exponent": 4, "r": 8, "EE(r)": 8, "v": "NENN", "state": 2, "PN": "P"}
+ROW T2 {"labels": ["M78"], "child": "(1,0,1,0,1,1,d+1,0)", "u": "ENNENNENEN", "q": 2, "seed_exponent": 4, "r": 2, "EE(r)": 2, "v": "NN", "state": 2, "PN": "P"}
+ROW T2 {"labels": ["M89", "drop"], "child": "(1,0,1,0,1,1,d,1)", "u": "ENNENNENEN", "q": 2, "seed_exponent": 3, "r": 4, "EE(r)": 4, "v": "NEN", "state": 2, "PN": "P"}
+COLLISION {"family": "T2", "left": ["D1"], "right": ["D3"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D1"], "right": ["D5"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D1"], "right": ["D6"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D1"], "right": ["D7"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D1"], "right": ["D8"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D1"], "right": ["M12", "M23"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D1"], "right": ["M34", "M45"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D1"], "right": ["M56"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D1"], "right": ["M67"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D1"], "right": ["M78"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D1"], "right": ["M89", "drop"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D3"], "right": ["D5"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, -1]]}
+COLLISION {"family": "T2", "left": ["D3"], "right": ["D6"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, -1]]}
+COLLISION {"family": "T2", "left": ["D3"], "right": ["D7"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, -1]]}
+COLLISION {"family": "T2", "left": ["D3"], "right": ["D8"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, -1]]}
+COLLISION {"family": "T2", "left": ["D3"], "right": ["M12", "M23"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D3"], "right": ["M34", "M45"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D3"], "right": ["M56"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D3"], "right": ["M67"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D3"], "right": ["M78"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D3"], "right": ["M89", "drop"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D5"], "right": ["D6"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, 0], [0, 0], [0, -1]]}
+COLLISION {"family": "T2", "left": ["D5"], "right": ["D7"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, 0], [0, 0], [0, -1]]}
+COLLISION {"family": "T2", "left": ["D5"], "right": ["D8"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, 0], [0, 0], [0, -1]]}
+COLLISION {"family": "T2", "left": ["D5"], "right": ["M12", "M23"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D5"], "right": ["M34", "M45"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D5"], "right": ["M56"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D5"], "right": ["M67"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D5"], "right": ["M78"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D5"], "right": ["M89", "drop"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D6"], "right": ["D7"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, -1]]}
+COLLISION {"family": "T2", "left": ["D6"], "right": ["D8"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, -1]]}
+COLLISION {"family": "T2", "left": ["D6"], "right": ["M12", "M23"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D6"], "right": ["M34", "M45"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D6"], "right": ["M56"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D6"], "right": ["M67"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D6"], "right": ["M78"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D6"], "right": ["M89", "drop"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D7"], "right": ["D8"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, -1]]}
+COLLISION {"family": "T2", "left": ["D7"], "right": ["M12", "M23"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D7"], "right": ["M34", "M45"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D7"], "right": ["M56"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D7"], "right": ["M67"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D7"], "right": ["M78"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D7"], "right": ["M89", "drop"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D8"], "right": ["M12", "M23"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D8"], "right": ["M34", "M45"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D8"], "right": ["M56"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D8"], "right": ["M67"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D8"], "right": ["M78"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["D8"], "right": ["M89", "drop"], "kind": "different_length"}
+COLLISION {"family": "T2", "left": ["M12", "M23"], "right": ["M34", "M45"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 1]]}
+COLLISION {"family": "T2", "left": ["M12", "M23"], "right": ["M56"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 1]]}
+COLLISION {"family": "T2", "left": ["M12", "M23"], "right": ["M67"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 1]]}
+COLLISION {"family": "T2", "left": ["M12", "M23"], "right": ["M78"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 1]]}
+COLLISION {"family": "T2", "left": ["M12", "M23"], "right": ["M89", "drop"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 1]]}
+COLLISION {"family": "T2", "left": ["M34", "M45"], "right": ["M56"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, 0], [0, 1]]}
+COLLISION {"family": "T2", "left": ["M34", "M45"], "right": ["M67"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, 0], [0, 1]]}
+COLLISION {"family": "T2", "left": ["M34", "M45"], "right": ["M78"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, 0], [0, 1]]}
+COLLISION {"family": "T2", "left": ["M34", "M45"], "right": ["M89", "drop"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, 0], [0, 1]]}
+COLLISION {"family": "T2", "left": ["M56"], "right": ["M67"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, 0], [0, 0], [0, 1]]}
+COLLISION {"family": "T2", "left": ["M56"], "right": ["M78"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, 0], [0, 0], [0, 1]]}
+COLLISION {"family": "T2", "left": ["M56"], "right": ["M89", "drop"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, 0], [0, 0], [0, 1]]}
+COLLISION {"family": "T2", "left": ["M67"], "right": ["M78"], "kind": "excluded_root", "equations": [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [1, 0], [-1, 0], [0, 0]], "root": "0"}
+COLLISION {"family": "T2", "left": ["M67"], "right": ["M89", "drop"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [1, 0], [-1, 1], [0, -1]]}
+COLLISION {"family": "T2", "left": ["M78"], "right": ["M89", "drop"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 1]]}
+COUNTS T2 (15, 12, 11, 1)
+ROW T56 {"labels": ["D1"], "child": "(1,1,0,2,d,1,0)", "u": "ENENNEEN", "q": 9, "seed_exponent": 3, "r": 11, "EE(r)": 11, "v": "NENN", "state": 12, "PN": "N"}
+ROW T56 {"labels": ["D2"], "child": "(1,0,1,0,2,d,1,0)", "u": "ENNENNEEN", "q": 5, "seed_exponent": 3, "r": 8, "EE(r)": 8, "v": "NENN", "state": 2, "PN": "P"}
+ROW T56 {"labels": ["D3"], "child": "(1,1,0,0,2,d,1,0)", "u": "ENENNNEEN", "q": 5, "seed_exponent": 3, "r": 8, "EE(r)": 8, "v": "NENN", "state": 2, "PN": "P"}
+ROW T56 {"labels": ["D5"], "child": "(1,1,1,0,1,d,1,0)", "u": "ENENENNEN", "q": 5, "seed_exponent": 3, "r": 8, "EE(r)": 8, "v": "NENN", "state": 2, "PN": "P"}
+ROW T56 {"labels": ["D6"], "child": "(1,1,1,0,2,d-1,1,0)", "u": "ENENENNEEN", "q": 2, "seed_exponent": 2, "r": 2, "EE(r)": 2, "v": "NENN", "state": 2, "PN": "P"}
+ROW T56 {"labels": ["D7"], "child": "(1,1,1,0,2,d,0,0)", "u": "ENENENNEEN", "q": 2, "seed_exponent": 3, "r": 4, "EE(r)": 4, "v": "NNN", "state": 2, "PN": "P"}
+ROW T56 {"labels": ["M12"], "child": "(2,1,0,2,d,1,0)", "u": "EENENNEEN", "q": 5, "seed_exponent": 3, "r": 8, "EE(r)": 8, "v": "NENN", "state": 2, "PN": "P"}
+ROW T56 {"labels": ["M23"], "child": "(1,2,0,2,d,1,0)", "u": "ENEENNEEN", "q": 12, "seed_exponent": 3, "r": 15, "EE(r)": 15, "v": "NENN", "state": 9, "PN": "N"}
+ROW T56 {"labels": ["M34", "M45"], "child": "(1,1,1,2,d,1,0)", "u": "ENENENEEN", "q": 12, "seed_exponent": 3, "r": 15, "EE(r)": 15, "v": "NENN", "state": 9, "PN": "N"}
+ROW T56 {"labels": ["M56"], "child": "(1,1,1,0,d+2,1,0)", "u": "ENENENN", "q": 7, "seed_exponent": 5, "r": 8, "EE(r)": 8, "v": "NENN", "state": 2, "PN": "P"}
+ROW T56 {"labels": ["M67"], "child": "(1,1,1,0,2,d+1,0)", "u": "ENENENNEEN", "q": 2, "seed_exponent": 4, "r": 2, "EE(r)": 2, "v": "NN", "state": 2, "PN": "P"}
+ROW T56 {"labels": ["M78", "drop"], "child": "(1,1,1,0,2,d,1)", "u": "ENENENNEEN", "q": 2, "seed_exponent": 3, "r": 4, "EE(r)": 4, "v": "NEN", "state": 2, "PN": "P"}
+COLLISION {"family": "T56", "left": ["D1"], "right": ["D2"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D1"], "right": ["D3"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D1"], "right": ["D5"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D1"], "right": ["D6"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D1"], "right": ["D7"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D1"], "right": ["M12"], "kind": "constant_contradiction", "equations": [[0, -1]]}
+COLLISION {"family": "T56", "left": ["D1"], "right": ["M23"], "kind": "constant_contradiction", "equations": [[0, 0], [0, -1]]}
+COLLISION {"family": "T56", "left": ["D1"], "right": ["M34", "M45"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, -1]]}
+COLLISION {"family": "T56", "left": ["D1"], "right": ["M56"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, -1]]}
+COLLISION {"family": "T56", "left": ["D1"], "right": ["M67"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, -1]]}
+COLLISION {"family": "T56", "left": ["D1"], "right": ["M78", "drop"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, -1]]}
+COLLISION {"family": "T56", "left": ["D2"], "right": ["D3"], "kind": "constant_contradiction", "equations": [[0, 0], [0, -1]]}
+COLLISION {"family": "T56", "left": ["D2"], "right": ["D5"], "kind": "constant_contradiction", "equations": [[0, 0], [0, -1]]}
+COLLISION {"family": "T56", "left": ["D2"], "right": ["D6"], "kind": "constant_contradiction", "equations": [[0, 0], [0, -1]]}
+COLLISION {"family": "T56", "left": ["D2"], "right": ["D7"], "kind": "constant_contradiction", "equations": [[0, 0], [0, -1]]}
+COLLISION {"family": "T56", "left": ["D2"], "right": ["M12"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D2"], "right": ["M23"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D2"], "right": ["M34", "M45"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D2"], "right": ["M56"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D2"], "right": ["M67"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D2"], "right": ["M78", "drop"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D3"], "right": ["D5"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, -1]]}
+COLLISION {"family": "T56", "left": ["D3"], "right": ["D6"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, -1]]}
+COLLISION {"family": "T56", "left": ["D3"], "right": ["D7"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, -1]]}
+COLLISION {"family": "T56", "left": ["D3"], "right": ["M12"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D3"], "right": ["M23"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D3"], "right": ["M34", "M45"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D3"], "right": ["M56"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D3"], "right": ["M67"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D3"], "right": ["M78", "drop"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D5"], "right": ["D6"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, 0], [0, 0], [0, -1]]}
+COLLISION {"family": "T56", "left": ["D5"], "right": ["D7"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, 0], [0, 0], [0, -1]]}
+COLLISION {"family": "T56", "left": ["D5"], "right": ["M12"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D5"], "right": ["M23"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D5"], "right": ["M34", "M45"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D5"], "right": ["M56"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D5"], "right": ["M67"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D5"], "right": ["M78", "drop"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D6"], "right": ["D7"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, -1]]}
+COLLISION {"family": "T56", "left": ["D6"], "right": ["M12"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D6"], "right": ["M23"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D6"], "right": ["M34", "M45"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D6"], "right": ["M56"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D6"], "right": ["M67"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D6"], "right": ["M78", "drop"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D7"], "right": ["M12"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D7"], "right": ["M23"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D7"], "right": ["M34", "M45"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D7"], "right": ["M56"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D7"], "right": ["M67"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["D7"], "right": ["M78", "drop"], "kind": "different_length"}
+COLLISION {"family": "T56", "left": ["M12"], "right": ["M23"], "kind": "constant_contradiction", "equations": [[0, 1]]}
+COLLISION {"family": "T56", "left": ["M12"], "right": ["M34", "M45"], "kind": "constant_contradiction", "equations": [[0, 1]]}
+COLLISION {"family": "T56", "left": ["M12"], "right": ["M56"], "kind": "constant_contradiction", "equations": [[0, 1]]}
+COLLISION {"family": "T56", "left": ["M12"], "right": ["M67"], "kind": "constant_contradiction", "equations": [[0, 1]]}
+COLLISION {"family": "T56", "left": ["M12"], "right": ["M78", "drop"], "kind": "constant_contradiction", "equations": [[0, 1]]}
+COLLISION {"family": "T56", "left": ["M23"], "right": ["M34", "M45"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 1]]}
+COLLISION {"family": "T56", "left": ["M23"], "right": ["M56"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 1]]}
+COLLISION {"family": "T56", "left": ["M23"], "right": ["M67"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 1]]}
+COLLISION {"family": "T56", "left": ["M23"], "right": ["M78", "drop"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 1]]}
+COLLISION {"family": "T56", "left": ["M34", "M45"], "right": ["M56"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, 0], [0, 2]]}
+COLLISION {"family": "T56", "left": ["M34", "M45"], "right": ["M67"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, 0], [0, 2]]}
+COLLISION {"family": "T56", "left": ["M34", "M45"], "right": ["M78", "drop"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, 0], [0, 2]]}
+COLLISION {"family": "T56", "left": ["M56"], "right": ["M67"], "kind": "excluded_root", "equations": [[0, 0], [0, 0], [0, 0], [0, 0], [1, 0], [-1, 0], [0, 0]], "root": "0"}
+COLLISION {"family": "T56", "left": ["M56"], "right": ["M78", "drop"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, 0], [0, 0], [1, 0], [-1, 1], [0, -1]]}
+COLLISION {"family": "T56", "left": ["M67"], "right": ["M78", "drop"], "kind": "constant_contradiction", "equations": [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 1]]}
+COUNTS T56 (14, 12, 9, 3)
+OLD_THEOREM_3_DOMAIN {"prefix": [1, 1], "word": "ENEN", "rows_top_down": [2, 1], "columns_left_right": [2, 1], "suffix": "Y_d(1)", "d": "odd >=3", "n": 1, "OAE": true}
+OLD_THEOREM_3_DOMAIN {"prefix": [1, 1, 1, 1], "word": "ENENENEN", "rows_top_down": [4, 3, 2, 1], "columns_left_right": [4, 3, 2, 1], "suffix": "Y_d(1)", "d": "odd >=3", "n": 1, "OAE": true}
+LEGAL_REPLY {"family": "V2", "child_operations": ["M12", "M23"], "child": "(1,2,d,1,0)", "reply": "D2", "target_name": "OldS2", "target": "(1,1,d,1,0)", "dependency_rank_from": 1, "dependency_rank_to": 0}
+LEGAL_REPLY {"family": "T2", "child_operations": ["M12", "M23"], "child": "(1,1,0,1,1,d,1,0)", "reply": "M23", "target_name": "OldS4", "target": "(1,1,1,1,d,1,0)", "dependency_rank_from": 2, "dependency_rank_to": 0}
+LEGAL_REPLY {"family": "T56", "child_operations": ["D1"], "child": "(1,1,0,2,d,1,0)", "reply": "D1", "target_name": "V2", "target": "(1,0,2,d,1,0)", "dependency_rank_from": 2, "dependency_rank_to": 1}
+LEGAL_REPLY {"family": "T56", "child_operations": ["M23"], "child": "(1,2,0,2,d,1,0)", "reply": "M12", "target_name": "F2", "target": "(3,0,2,d,1,0)", "dependency_rank_from": 2, "dependency_rank_to": 1}
+LEGAL_REPLY {"family": "T56", "child_operations": ["M34", "M45"], "child": "(1,1,1,2,d,1,0)", "reply": "D4", "target_name": "OldS4", "target": "(1,1,1,1,d,1,0)", "dependency_rank_from": 2, "dependency_rank_to": 0}
+H_ROW_EXCLUSION {"H_operation": "D2", "H_child": "(1,0,1,0,1,1,d,1,1)", "reply": "D9", "target": "T2", "assertion": "child SG != 1 only"}
+H_ROW_EXCLUSION {"H_operation": "M56", "H_child": "(1,1,1,0,2,d,1,1)", "reply": "D8", "target": "T56", "assertion": "child SG != 1 only"}
+COLLISION_SUMMARY {"constant_contradiction": 73, "different_length": 111, "excluded_root": 4}
+TOTALS {"N": 5, "P": 35, "distinct": 40, "raw": 49}
+REVIEWER_CHECKER_RESULT: all exact symbolic assertions satisfied; mathematical grade is in sealed reviewer report

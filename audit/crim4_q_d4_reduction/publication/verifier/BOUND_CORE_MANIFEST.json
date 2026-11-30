@@ -1,0 +1,2869 @@
+{
+  "fixed_input": "b7084d4cd0c3bdc12126109f3278a7b51a7d896c",
+  "scope": "Q original D4 support and conditional reductions; no original-parent closure",
+  "modified_existing": [
+    "HANDOFF.md",
+    "research/CRIM4_POSITIVE_NIMBER_PROOF_PLAN.md",
+    "research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md",
+    "research/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md"
+  ],
+  "new_paths": [
+    "audit/CRIM4_Q_D4_REDUCTION_REVIEW.md",
+    "audit/crim4_q_d4_reduction/accepted_reports.json",
+    "audit/crim4_q_d4_reduction/author/even_gap/AUTHOR_MANIFEST.json",
+    "audit/crim4_q_d4_reduction/author/even_gap/AUTHOR_PROVENANCE.md",
+    "audit/crim4_q_d4_reduction/author/even_gap/CRIM4_Q_D4_GAP_S_SUPPORT.md",
+    "audit/crim4_q_d4_reduction/author/even_gap/checker.py",
+    "audit/crim4_q_d4_reduction/author/even_gap/even_checker.py",
+    "audit/crim4_q_d4_reduction/author/even_gap/frozen/CRIM4_Q_D4_GAP_S_SUPPORT.md",
+    "audit/crim4_q_d4_reduction/author/even_gap/record.py",
+    "audit/crim4_q_d4_reduction/author/even_gap/reply_checks.py",
+    "audit/crim4_q_d4_reduction/author/even_gap/run01/checker.py",
+    "audit/crim4_q_d4_reduction/author/even_gap/run01/run.json",
+    "audit/crim4_q_d4_reduction/author/even_gap/run01/stderr.txt",
+    "audit/crim4_q_d4_reduction/author/even_gap/run01/stdout.txt",
+    "audit/crim4_q_d4_reduction/author/even_gap/run02/run.json",
+    "audit/crim4_q_d4_reduction/author/even_gap/run02/stderr.txt",
+    "audit/crim4_q_d4_reduction/author/even_gap/run02/stdout.txt",
+    "audit/crim4_q_d4_reduction/author/even_gap/run02/terminal_checker.py",
+    "audit/crim4_q_d4_reduction/author/even_gap/run03/even_checker.py",
+    "audit/crim4_q_d4_reduction/author/even_gap/run03/run.json",
+    "audit/crim4_q_d4_reduction/author/even_gap/run03/stderr.txt",
+    "audit/crim4_q_d4_reduction/author/even_gap/run03/stdout.txt",
+    "audit/crim4_q_d4_reduction/author/even_gap/run04/reply_checks.py",
+    "audit/crim4_q_d4_reduction/author/even_gap/run04/run.json",
+    "audit/crim4_q_d4_reduction/author/even_gap/run04/stderr.txt",
+    "audit/crim4_q_d4_reduction/author/even_gap/run04/stdout.txt",
+    "audit/crim4_q_d4_reduction/author/even_gap/terminal_checker.py",
+    "audit/crim4_q_d4_reduction/author/m45_exploration/EXPLORATION_MANIFEST.json",
+    "audit/crim4_q_d4_reduction/author/m45_exploration/EXPLORATION_REPORT.md",
+    "audit/crim4_q_d4_reduction/author/m45_exploration/inspect_named.json",
+    "audit/crim4_q_d4_reduction/author/m45_exploration/inspect_named.py",
+    "audit/crim4_q_d4_reduction/author/m45_exploration/run01/execution.json",
+    "audit/crim4_q_d4_reduction/author/m45_exploration/run01/inspect_named.py",
+    "audit/crim4_q_d4_reduction/author/m45_exploration/run01/stderr.txt",
+    "audit/crim4_q_d4_reduction/author/m45_exploration/run01/stdout.txt",
+    "audit/crim4_q_d4_reduction/author/main/AUTHOR_MANIFEST.json",
+    "audit/crim4_q_d4_reduction/author/main/AUTHOR_PROVENANCE.md",
+    "audit/crim4_q_d4_reduction/author/main/CRIM4_Q_ORIGINAL_D4_REDUCTION.md",
+    "audit/crim4_q_d4_reduction/author/main/append_proof.py",
+    "audit/crim4_q_d4_reduction/author/main/freeze_author.py",
+    "audit/crim4_q_d4_reduction/author/main/frozen/CRIM4_Q_ORIGINAL_D4_REDUCTION.md",
+    "audit/crim4_q_d4_reduction/author/main/inventory_v1.exit",
+    "audit/crim4_q_d4_reduction/author/main/inventory_v1.json",
+    "audit/crim4_q_d4_reduction/author/main/inventory_v1.out",
+    "audit/crim4_q_d4_reduction/author/main/inventory_v1.py",
+    "audit/crim4_q_d4_reduction/author/main/inventory_v2.exit",
+    "audit/crim4_q_d4_reduction/author/main/inventory_v2.json",
+    "audit/crim4_q_d4_reduction/author/main/inventory_v2.out",
+    "audit/crim4_q_d4_reduction/author/main/inventory_v2.py",
+    "audit/crim4_q_d4_reduction/author/main/inventory_v3.exit",
+    "audit/crim4_q_d4_reduction/author/main/inventory_v3.json",
+    "audit/crim4_q_d4_reduction/author/main/inventory_v3.out",
+    "audit/crim4_q_d4_reduction/author/main/inventory_v3.py",
+    "audit/crim4_q_d4_reduction/author/main/inventory_v4.exit",
+    "audit/crim4_q_d4_reduction/author/main/inventory_v4.json",
+    "audit/crim4_q_d4_reduction/author/main/inventory_v4.out",
+    "audit/crim4_q_d4_reduction/author/main/inventory_v4.py",
+    "audit/crim4_q_d4_reduction/author/main/inventory_v5.exit",
+    "audit/crim4_q_d4_reduction/author/main/inventory_v5.json",
+    "audit/crim4_q_d4_reduction/author/main/inventory_v5.out",
+    "audit/crim4_q_d4_reduction/author/main/inventory_v5.py",
+    "audit/crim4_q_d4_reduction/author/main/replies_v1.exit",
+    "audit/crim4_q_d4_reduction/author/main/replies_v1.json",
+    "audit/crim4_q_d4_reduction/author/main/replies_v1.out",
+    "audit/crim4_q_d4_reduction/author/main/replies_v1.py",
+    "audit/crim4_q_d4_reduction/author/odd_gap/AUTHOR_MANIFEST.json",
+    "audit/crim4_q_d4_reduction/author/odd_gap/AUTHOR_PROVENANCE.md",
+    "audit/crim4_q_d4_reduction/author/odd_gap/CRIM4_Q_D4_ODD_GAP_REPLIES.md",
+    "audit/crim4_q_d4_reduction/author/odd_gap/MATH_BINDING.json",
+    "audit/crim4_q_d4_reduction/author/odd_gap/finalize_math.py",
+    "audit/crim4_q_d4_reduction/author/odd_gap/frozen/CRIM4_Q_D4_ODD_GAP_REPLIES.md",
+    "audit/crim4_q_d4_reduction/author/odd_gap/inventory.py",
+    "audit/crim4_q_d4_reduction/author/odd_gap/record_run.py",
+    "audit/crim4_q_d4_reduction/author/odd_gap/run01_console.txt",
+    "audit/crim4_q_d4_reduction/author/odd_gap/run02_console.txt",
+    "audit/crim4_q_d4_reduction/author/odd_gap/run_01/execution.json",
+    "audit/crim4_q_d4_reduction/author/odd_gap/run_01/inventory.py",
+    "audit/crim4_q_d4_reduction/author/odd_gap/run_01/stderr.txt",
+    "audit/crim4_q_d4_reduction/author/odd_gap/run_01/stdout.txt",
+    "audit/crim4_q_d4_reduction/author/odd_gap/run_02/execution.json",
+    "audit/crim4_q_d4_reduction/author/odd_gap/run_02/finalize_math.py",
+    "audit/crim4_q_d4_reduction/author/odd_gap/run_02/stderr.txt",
+    "audit/crim4_q_d4_reduction/author/odd_gap/run_02/stdout.txt",
+    "audit/crim4_q_d4_reduction/author/terminal/AUTHOR_MANIFEST.json",
+    "audit/crim4_q_d4_reduction/author/terminal/AUTHOR_PROVENANCE.md",
+    "audit/crim4_q_d4_reduction/author/terminal/CRIM4_Q_D4_TERMINAL_SUPPORTS.md",
+    "audit/crim4_q_d4_reduction/author/terminal/MATH_BINDING.json",
+    "audit/crim4_q_d4_reduction/author/terminal/finalize_math.py",
+    "audit/crim4_q_d4_reduction/author/terminal/frozen/CRIM4_Q_D4_TERMINAL_SUPPORTS.md",
+    "audit/crim4_q_d4_reduction/author/terminal/inventory.py",
+    "audit/crim4_q_d4_reduction/author/terminal/record_run.py",
+    "audit/crim4_q_d4_reduction/author/terminal/run02_console.txt",
+    "audit/crim4_q_d4_reduction/author/terminal/run03_console.txt",
+    "audit/crim4_q_d4_reduction/author/terminal/run_01/execution.json",
+    "audit/crim4_q_d4_reduction/author/terminal/run_01/inventory.py",
+    "audit/crim4_q_d4_reduction/author/terminal/run_01/stderr.txt",
+    "audit/crim4_q_d4_reduction/author/terminal/run_01/stdout.txt",
+    "audit/crim4_q_d4_reduction/author/terminal/run_02/execution.json",
+    "audit/crim4_q_d4_reduction/author/terminal/run_02/short_inventory.py",
+    "audit/crim4_q_d4_reduction/author/terminal/run_02/stderr.txt",
+    "audit/crim4_q_d4_reduction/author/terminal/run_02/stdout.txt",
+    "audit/crim4_q_d4_reduction/author/terminal/run_03/execution.json",
+    "audit/crim4_q_d4_reduction/author/terminal/run_03/finalize_math.py",
+    "audit/crim4_q_d4_reduction/author/terminal/run_03/stderr.txt",
+    "audit/crim4_q_d4_reduction/author/terminal/run_03/stdout.txt",
+    "audit/crim4_q_d4_reduction/author/terminal/short_inventory.py",
+    "audit/crim4_q_d4_reduction/author_seal_readback.json",
+    "audit/crim4_q_d4_reduction/external_refresh.json",
+    "audit/crim4_q_d4_reduction/external_status.json",
+    "audit/crim4_q_d4_reduction/frozen/CRIM4_Q_D4_GAP_S_SUPPORT.md",
+    "audit/crim4_q_d4_reduction/frozen/CRIM4_Q_D4_ODD_GAP_REPLIES.md",
+    "audit/crim4_q_d4_reduction/frozen/CRIM4_Q_D4_TERMINAL_SUPPORTS.md",
+    "audit/crim4_q_d4_reduction/frozen/CRIM4_Q_ORIGINAL_D4_REDUCTION.md",
+    "audit/crim4_q_d4_reduction/publication_body_binding.json",
+    "audit/crim4_q_d4_reduction/reviewer/GAP_SHA256SUMS.sha256.txt",
+    "audit/crim4_q_d4_reduction/reviewer/GAP_SHA256SUMS.txt",
+    "audit/crim4_q_d4_reduction/reviewer/MAIN_SHA256SUMS.sha256.txt",
+    "audit/crim4_q_d4_reduction/reviewer/MAIN_SHA256SUMS.txt",
+    "audit/crim4_q_d4_reduction/reviewer/MATH_ARCHIVE_INDEX.json",
+    "audit/crim4_q_d4_reduction/reviewer/MATH_ARCHIVE_SHA256SUMS.sha256.txt",
+    "audit/crim4_q_d4_reduction/reviewer/MATH_ARCHIVE_SHA256SUMS.txt",
+    "audit/crim4_q_d4_reduction/reviewer/MATH_EXECUTION_INVENTORY.json",
+    "audit/crim4_q_d4_reduction/reviewer/ODD_GAP_SHA256SUMS.sha256.txt",
+    "audit/crim4_q_d4_reduction/reviewer/ODD_GAP_SHA256SUMS.txt",
+    "audit/crim4_q_d4_reduction/reviewer/REPORT_GAP.md",
+    "audit/crim4_q_d4_reduction/reviewer/REPORT_MAIN.md",
+    "audit/crim4_q_d4_reduction/reviewer/REPORT_ODD_GAP.md",
+    "audit/crim4_q_d4_reduction/reviewer/REPORT_TERMINAL.md",
+    "audit/crim4_q_d4_reduction/reviewer/TERMINAL_SHA256SUMS.sha256.txt",
+    "audit/crim4_q_d4_reduction/reviewer/TERMINAL_SHA256SUMS.txt",
+    "audit/crim4_q_d4_reduction/reviewer/accepted/CRIM4_COMPOSITION_GAME.md",
+    "audit/crim4_q_d4_reduction/reviewer/accepted/CRIM4_COMPOSITION_GAME.md.command.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted/CRIM4_COMPOSITION_GAME.md.status.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted/CRIM4_COMPOSITION_GAME.md.stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/accepted/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md",
+    "audit/crim4_q_d4_reduction/reviewer/accepted/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md.command.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md.status.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md.stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/accepted/crim4_family_automaton_check.py",
+    "audit/crim4_q_d4_reduction/reviewer/accepted/crim4_family_automaton_check.py.command.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted/crim4_family_automaton_check.py.status.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted/crim4_family_automaton_check.py.stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_gap/CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_gap/CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md.command.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_gap/CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md.status.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_gap/CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md.stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_gap/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_gap/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md.command.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_gap/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md.status.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_gap/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md.stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_gap/CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_gap/CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md.command.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_gap/CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md.status.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_gap/CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md.stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_COMPOSITION_GAME.md",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_COMPOSITION_GAME.md.command.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_COMPOSITION_GAME.md.status.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_COMPOSITION_GAME.md.stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_FIVE_LEFT_EVEN_INTERFACE.md",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_FIVE_LEFT_EVEN_INTERFACE.md.command.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_FIVE_LEFT_EVEN_INTERFACE.md.status.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_FIVE_LEFT_EVEN_INTERFACE.md.stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_FIVE_LEFT_ODD_TERMINAL_ZERO.md",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_FIVE_LEFT_ODD_TERMINAL_ZERO.md.command.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_FIVE_LEFT_ODD_TERMINAL_ZERO.md.status.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_FIVE_LEFT_ODD_TERMINAL_ZERO.md.stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md.command.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md.status.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md.stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md.command.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md.status.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md.stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SECOND_ZERO_LAST_REPLY.md",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SECOND_ZERO_LAST_REPLY.md.command.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SECOND_ZERO_LAST_REPLY.md.status.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SECOND_ZERO_LAST_REPLY.md.stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_D4_ODD_B.md",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_D4_ODD_B.md.command.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_D4_ODD_B.md.status.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_D4_ODD_B.md.stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md.command.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md.status.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md.stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_D6_TERMINAL_SUPPORTS.md",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_D6_TERMINAL_SUPPORTS.md.command.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_D6_TERMINAL_SUPPORTS.md.status.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_D6_TERMINAL_SUPPORTS.md.stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_D8_ODD_SUPPORT.md",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_D8_ODD_SUPPORT.md.command.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_D8_ODD_SUPPORT.md.status.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_D8_ODD_SUPPORT.md.stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_EVEN_ROW.md",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_EVEN_ROW.md.command.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_EVEN_ROW.md.status.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_EVEN_ROW.md.stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_M34_ODD_SUPPORT.md",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_M34_ODD_SUPPORT.md.command.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_M34_ODD_SUPPORT.md.status.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_M34_ODD_SUPPORT.md.stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md.command.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md.status.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md.stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md.command.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md.status.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md.stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_V2_ZERO_REPLY_OBSTRUCTION.md",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_V2_ZERO_REPLY_OBSTRUCTION.md.command.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_V2_ZERO_REPLY_OBSTRUCTION.md.status.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_V2_ZERO_REPLY_OBSTRUCTION.md.stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_TERMINAL_TWO_SUPPORT.md",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_TERMINAL_TWO_SUPPORT.md.command.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_TERMINAL_TWO_SUPPORT.md.status.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_TERMINAL_TWO_SUPPORT.md.stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md.command.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md.status.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md.stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/crim4_family_automaton_check.py",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/crim4_family_automaton_check.py.command.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/crim4_family_automaton_check.py.status.json",
+    "audit/crim4_q_d4_reduction/reviewer/accepted_main/crim4_family_automaton_check.py.stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/capture.py",
+    "audit/crim4_q_d4_reduction/reviewer/gap_derived.json",
+    "audit/crim4_q_d4_reduction/reviewer/gap_input.md",
+    "audit/crim4_q_d4_reduction/reviewer/gap_review.py",
+    "audit/crim4_q_d4_reduction/reviewer/initial_read_records.json",
+    "audit/crim4_q_d4_reduction/reviewer/main_derived.json",
+    "audit/crim4_q_d4_reduction/reviewer/main_input.md",
+    "audit/crim4_q_d4_reduction/reviewer/main_review.py",
+    "audit/crim4_q_d4_reduction/reviewer/main_source_excerpts.py",
+    "audit/crim4_q_d4_reduction/reviewer/odd_gap_derived.json",
+    "audit/crim4_q_d4_reduction/reviewer/odd_gap_input.md",
+    "audit/crim4_q_d4_reduction/reviewer/odd_gap_review.py",
+    "audit/crim4_q_d4_reduction/reviewer/read_accepted.py",
+    "audit/crim4_q_d4_reduction/reviewer/read_gap_accepted.py",
+    "audit/crim4_q_d4_reduction/reviewer/read_main_accepted.py",
+    "audit/crim4_q_d4_reduction/reviewer/runs/accepted-source-read/command.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/accepted-source-read/source.py",
+    "audit/crim4_q_d4_reduction/reviewer/runs/accepted-source-read/source.sha256",
+    "audit/crim4_q_d4_reduction/reviewer/runs/accepted-source-read/status.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/accepted-source-read/stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/accepted-source-read/stdout.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-accepted-source-read/command.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-accepted-source-read/source.py",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-accepted-source-read/source.sha256",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-accepted-source-read/status.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-accepted-source-read/stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-accepted-source-read/stdout.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-four-domain-base/command.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-four-domain-base/status.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-four-domain-base/stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-four-domain-base/stdout.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-four-domain-h/command.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-four-domain-h/status.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-four-domain-h/stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-four-domain-h/stdout.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-four-headings/command.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-four-headings/status.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-four-headings/stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-four-headings/stdout.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-math-hash/command.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-math-hash/status.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-math-hash/stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-math-hash/stdout.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-math-read/command.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-math-read/status.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-math-read/stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-math-read/stdout.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-s2-domain-k/command.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-s2-domain-k/status.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-s2-domain-k/stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-s2-domain-k/stdout.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-s2-headings/command.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-s2-headings/status.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-s2-headings/stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-s2-headings/stdout.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-seal-r1/command.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-seal-r1/source.py",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-seal-r1/source.sha256",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-seal-r1/status.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-seal-r1/stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-seal-r1/stdout.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-symbolic-review-r1/command.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-symbolic-review-r1/source.py",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-symbolic-review-r1/source.sha256",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-symbolic-review-r1/status.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-symbolic-review-r1/stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/gap-symbolic-review-r1/stdout.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-accepted-source-read/command.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-accepted-source-read/source.py",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-accepted-source-read/source.sha256",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-accepted-source-read/status.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-accepted-source-read/stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-accepted-source-read/stdout.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-math-hash/command.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-math-hash/status.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-math-hash/stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-math-hash/stdout.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-math-read/command.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-math-read/status.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-math-read/stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-math-read/stdout.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-seal-r1/command.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-seal-r1/source.py",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-seal-r1/source.sha256",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-seal-r1/status.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-seal-r1/stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-seal-r1/stdout.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-source-domains-a/command.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-source-domains-a/source.py",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-source-domains-a/source.sha256",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-source-domains-a/status.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-source-domains-a/stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-source-domains-a/stdout.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-source-domains-b/command.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-source-domains-b/source.py",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-source-domains-b/source.sha256",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-source-domains-b/status.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-source-domains-b/stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-source-domains-b/stdout.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-symbolic-review-r1/command.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-symbolic-review-r1/source.py",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-symbolic-review-r1/source.sha256",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-symbolic-review-r1/status.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-symbolic-review-r1/stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/main-symbolic-review-r1/stdout.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/math-archive-seal-check/command.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/math-archive-seal-check/source.py",
+    "audit/crim4_q_d4_reduction/reviewer/runs/math-archive-seal-check/source.sha256",
+    "audit/crim4_q_d4_reduction/reviewer/runs/math-archive-seal-check/status.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/math-archive-seal-check/stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/math-archive-seal-check/stdout.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-math-hash/command.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-math-hash/status.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-math-hash/stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-math-hash/stdout.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-math-read/command.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-math-read/status.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-math-read/stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-math-read/stdout.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-s2-domain/command.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-s2-domain/status.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-s2-domain/stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-s2-domain/stdout.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-seal-r1/command.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-seal-r1/source.py",
+    "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-seal-r1/source.sha256",
+    "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-seal-r1/status.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-seal-r1/stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-seal-r1/stdout.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-symbolic-review-r1/command.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-symbolic-review-r1/source.py",
+    "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-symbolic-review-r1/source.sha256",
+    "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-symbolic-review-r1/status.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-symbolic-review-r1/stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-symbolic-review-r1/stdout.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/terminal-seal-r1/command.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/terminal-seal-r1/source.py",
+    "audit/crim4_q_d4_reduction/reviewer/runs/terminal-seal-r1/source.sha256",
+    "audit/crim4_q_d4_reduction/reviewer/runs/terminal-seal-r1/status.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/terminal-seal-r1/stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/terminal-seal-r1/stdout.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/terminal-symbolic-review-r1/command.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/terminal-symbolic-review-r1/source.py",
+    "audit/crim4_q_d4_reduction/reviewer/runs/terminal-symbolic-review-r1/source.sha256",
+    "audit/crim4_q_d4_reduction/reviewer/runs/terminal-symbolic-review-r1/status.json",
+    "audit/crim4_q_d4_reduction/reviewer/runs/terminal-symbolic-review-r1/stderr.txt",
+    "audit/crim4_q_d4_reduction/reviewer/runs/terminal-symbolic-review-r1/stdout.txt",
+    "audit/crim4_q_d4_reduction/reviewer/seal_gap.py",
+    "audit/crim4_q_d4_reduction/reviewer/seal_main.py",
+    "audit/crim4_q_d4_reduction/reviewer/seal_math_archive.py",
+    "audit/crim4_q_d4_reduction/reviewer/seal_odd_gap.py",
+    "audit/crim4_q_d4_reduction/reviewer/seal_terminal.py",
+    "audit/crim4_q_d4_reduction/reviewer/symbolic_core.py",
+    "audit/crim4_q_d4_reduction/reviewer/terminal_derived.json",
+    "audit/crim4_q_d4_reduction/reviewer/terminal_input.md",
+    "audit/crim4_q_d4_reduction/reviewer/terminal_review.py",
+    "audit/crim4_q_d4_reduction/reviewer/validate_math_seals.py",
+    "audit/crim4_q_d4_reduction/source_audit/AUDIT_MANIFEST.json",
+    "audit/crim4_q_d4_reduction/source_audit/INHERITED_SOURCE_AUDIT.md",
+    "audit/crim4_q_d4_reduction/source_audit/PUBLIC_INTAKE.json",
+    "audit/crim4_q_d4_reduction/source_audit/REMOTE_STATE.json",
+    "audit/crim4_q_d4_reduction/source_audit/STATIC_SOURCE_READBACK.json",
+    "audit/crim4_q_d4_reduction/source_audit/STATIC_SOURCE_READBACK_FOLLOWUP.json",
+    "audit/crim4_q_d4_reduction/verifier/EXECUTION_INDEX.json",
+    "audit/crim4_q_d4_reduction/verifier/INDEPENDENT_MATHEMATICAL_VERDICT.md",
+    "audit/crim4_q_d4_reduction/verifier/INPUT_BINDINGS.json",
+    "audit/crim4_q_d4_reduction/verifier/SHA256SUMS.txt",
+    "audit/crim4_q_d4_reduction/verifier/bootstrap.json",
+    "audit/crim4_q_d4_reduction/verifier/companion_evidence.json",
+    "audit/crim4_q_d4_reduction/verifier/frozen_inputs/CRIM4_Q_D4_GAP_S_SUPPORT.md",
+    "audit/crim4_q_d4_reduction/verifier/frozen_inputs/CRIM4_Q_D4_ODD_GAP_REPLIES.md",
+    "audit/crim4_q_d4_reduction/verifier/frozen_inputs/CRIM4_Q_D4_TERMINAL_SUPPORTS.md",
+    "audit/crim4_q_d4_reduction/verifier/frozen_inputs/CRIM4_Q_ORIGINAL_D4_REDUCTION.md",
+    "audit/crim4_q_d4_reduction/verifier/main_and_odd_evidence.json",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-001/executed_source.py",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-001/runner_source.py",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-001/status.json",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-001/stderr.txt",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-001/stdout.txt",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-002/executed_source.py",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-002/runner_source.py",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-002/status.json",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-002/stderr.txt",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-002/stdout.txt",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-003/executed_source.py",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-003/runner_source.py",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-003/status.json",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-003/stderr.txt",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-003/stdout.txt",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-004/executed_source.py",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-004/runner_source.py",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-004/status.json",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-004/stderr.txt",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-004/stdout.txt",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-005/executed_source.py",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-005/independent_math_evidence.json",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-005/runner_source.py",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-005/status.json",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-005/stderr.txt",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-005/stdout.txt",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-006/executed_source.py",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-006/runner_source.py",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-006/status.json",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-006/stderr.txt",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-006/stdout.txt",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-007/executed_source.py",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-007/runner_source.py",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-007/status.json",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-007/stderr.txt",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-007/stdout.txt",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-008/executed_source.py",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-008/runner_source.py",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-008/status.json",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-008/stderr.txt",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-008/stdout.txt",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-009/executed_source.py",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-009/runner_source.py",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-009/status.json",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-009/stderr.txt",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-009/stdout.txt",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-010/executed_source.py",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-010/main_math_evidence.json",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-010/runner_source.py",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-010/status.json",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-010/stderr.txt",
+    "audit/crim4_q_d4_reduction/verifier/runs/run-010/stdout.txt",
+    "audit/crim4_q_d4_reduction/verifier/seal_assembly_source.py",
+    "audit/crim4_q_d4_reduction/verifier_seal_receipt/executed_source.py",
+    "audit/crim4_q_d4_reduction/verifier_seal_receipt/runner_source.py",
+    "audit/crim4_q_d4_reduction/verifier_seal_receipt/status.json",
+    "audit/crim4_q_d4_reduction/verifier_seal_receipt/stderr.txt",
+    "audit/crim4_q_d4_reduction/verifier_seal_receipt/stdout.txt",
+    "research/CRIM4_Q_D4_GAP_S_SUPPORT.md",
+    "research/CRIM4_Q_D4_ODD_GAP_REPLIES.md",
+    "research/CRIM4_Q_D4_TERMINAL_SUPPORTS.md",
+    "research/CRIM4_Q_ORIGINAL_D4_REDUCTION.md"
+  ],
+  "files": [
+    {
+      "path": "HANDOFF.md",
+      "bytes": 25488,
+      "sha256": "598a4e39945899fb9f80c9ca92f8292a6467dfe834e52d82a8f568f9ab128b5a"
+    },
+    {
+      "path": "audit/CRIM4_Q_D4_REDUCTION_REVIEW.md",
+      "bytes": 15167,
+      "sha256": "e8fd8ad8004e40c6c069fe06ff75beeb993b64a92c92ea0e572a084b9b505b53"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/accepted_reports.json",
+      "bytes": 3592,
+      "sha256": "59c0f1a7788fb92fd70b05aec25eb66366c1c6a1e4aed306524fca1dadfe6165"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/even_gap/AUTHOR_MANIFEST.json",
+      "bytes": 3799,
+      "sha256": "8d61d94d95df49893b13f0101fb0b85064e7b9a456b98b5839e52ac1631be86f"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/even_gap/AUTHOR_PROVENANCE.md",
+      "bytes": 2604,
+      "sha256": "73ec39f654a91d10f7fe1b2c216b8bab09eedbd0b4b41642d4ef652a20d86338"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/even_gap/CRIM4_Q_D4_GAP_S_SUPPORT.md",
+      "bytes": 9939,
+      "sha256": "d07d2a06fa4c053b164677d5bb51c3ca5d9579a18d6ac504b446891f5f8b063c"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/even_gap/checker.py",
+      "bytes": 3027,
+      "sha256": "cb2eea47d6322daf0d955e3dc02382eaba358ecc14b5b560d5f346aafdcd496b"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/even_gap/even_checker.py",
+      "bytes": 3026,
+      "sha256": "11e7132abf36a634c286745ec419d4f4d7112c96abbc802d4fa5bf6c08983dcf"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/even_gap/frozen/CRIM4_Q_D4_GAP_S_SUPPORT.md",
+      "bytes": 9939,
+      "sha256": "d07d2a06fa4c053b164677d5bb51c3ca5d9579a18d6ac504b446891f5f8b063c"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/even_gap/record.py",
+      "bytes": 738,
+      "sha256": "f6b7c30c4d918ccea8788d367e6a2004e99b8500a259792f6171c7b31c787bc4"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/even_gap/reply_checks.py",
+      "bytes": 1952,
+      "sha256": "737ac35869d57e7c611b5f22f1ad24f4d066d786ca99607a219c6726c7ecb06f"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/even_gap/run01/checker.py",
+      "bytes": 3027,
+      "sha256": "cb2eea47d6322daf0d955e3dc02382eaba358ecc14b5b560d5f346aafdcd496b"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/even_gap/run01/run.json",
+      "bytes": 372,
+      "sha256": "d33cbb2306e8bfc58eba2d34a349558e9ea68aa78d5afc6a8897d9881a9c9988"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/even_gap/run01/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/even_gap/run01/stdout.txt",
+      "bytes": 15358,
+      "sha256": "ac6f3e04145fbc093e3523cb6f8d9e28928c386df12292121715cf4f5b9754a3"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/even_gap/run02/run.json",
+      "bytes": 381,
+      "sha256": "8492e1b361274794ae0e59ba3299853dc1688f7847deb78b211c83c0cba8b8bb"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/even_gap/run02/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/even_gap/run02/stdout.txt",
+      "bytes": 15382,
+      "sha256": "f10164ac4c8944029bec506a8c4db450c2930332ef0dea2d78cee20344a76eac"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/even_gap/run02/terminal_checker.py",
+      "bytes": 3028,
+      "sha256": "ddb3c94c76f67742e18a7e1159d4fb2be33368b05abda2b7a1e52a4e4b237784"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/even_gap/run03/even_checker.py",
+      "bytes": 3026,
+      "sha256": "11e7132abf36a634c286745ec419d4f4d7112c96abbc802d4fa5bf6c08983dcf"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/even_gap/run03/run.json",
+      "bytes": 377,
+      "sha256": "20a7d53cc76b236623944e65cc59f533be93a1b83757ddeecb4a234c845b011d"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/even_gap/run03/stderr.txt",
+      "bytes": 553,
+      "sha256": "78135edc46d2caef7eb694037166ded3ff65dd77f8df5cdaaefec8f2dc268c73"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/even_gap/run03/stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/even_gap/run04/reply_checks.py",
+      "bytes": 1952,
+      "sha256": "737ac35869d57e7c611b5f22f1ad24f4d066d786ca99607a219c6726c7ecb06f"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/even_gap/run04/run.json",
+      "bytes": 377,
+      "sha256": "c8ba5d0feeb62161d78916ec810ddc05f931da78e3fac4b2b2f63c492037223b"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/even_gap/run04/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/even_gap/run04/stdout.txt",
+      "bytes": 4843,
+      "sha256": "00f469461274dad7c5c32b231b24399bac49c18b9185b4c501166d0fa425e331"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/even_gap/terminal_checker.py",
+      "bytes": 3028,
+      "sha256": "ddb3c94c76f67742e18a7e1159d4fb2be33368b05abda2b7a1e52a4e4b237784"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/m45_exploration/EXPLORATION_MANIFEST.json",
+      "bytes": 1262,
+      "sha256": "ec5b546cd302879cf55ee70ac078a3cf7760651c29641ad47c5643c8e764ade7"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/m45_exploration/EXPLORATION_REPORT.md",
+      "bytes": 3952,
+      "sha256": "ca057ed35fa379c93be22ac21f0b484906adb01d79cdba0217ea8ba23aa0faa2"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/m45_exploration/inspect_named.json",
+      "bytes": 31968,
+      "sha256": "bfe8030b8718eb61d7cccd0c6196fe7423285dc5c5f531e512a294e3ffcba0f8"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/m45_exploration/inspect_named.py",
+      "bytes": 2364,
+      "sha256": "e37bb7be190056b8a7829c02f1701bcbdbbd9d82867c5b929cbb8a284faec1f0"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/m45_exploration/run01/execution.json",
+      "bytes": 153,
+      "sha256": "a7e06fb84eae5052fd5ca1a0145743f8e7b370ed4fd9e80500d4d33ade9a11f1"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/m45_exploration/run01/inspect_named.py",
+      "bytes": 2364,
+      "sha256": "e37bb7be190056b8a7829c02f1701bcbdbbd9d82867c5b929cbb8a284faec1f0"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/m45_exploration/run01/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/m45_exploration/run01/stdout.txt",
+      "bytes": 1036,
+      "sha256": "27f7f201fca12be33e61579cf74d6ebb51e4d17a44e4a0fc7c93443654a8e0ca"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/main/AUTHOR_MANIFEST.json",
+      "bytes": 6483,
+      "sha256": "0675f556d19c75c2136b63567e1f8ce9ad4eb52418e2b20177b7f44364cad05d"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/main/AUTHOR_PROVENANCE.md",
+      "bytes": 4053,
+      "sha256": "e29a451741cf6054e08e61a66d7bc2ad416b3c2b855ec30f1460595a13f108c7"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/main/CRIM4_Q_ORIGINAL_D4_REDUCTION.md",
+      "bytes": 29268,
+      "sha256": "c0890f4f98208aaee82b2afd04bd9435401bd747928b0ea0aa153c17d5e7ed75"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/main/append_proof.py",
+      "bytes": 15074,
+      "sha256": "b19323580d213acfdeb878ac1b7a39d85c4ea68c4d41858450e060d1c153ee4b"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/main/freeze_author.py",
+      "bytes": 5941,
+      "sha256": "f7ca0b959d62851c97bf9f03bd793d2bec660a786aaae4c9d7f7ef1b173d2e7e"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/main/frozen/CRIM4_Q_ORIGINAL_D4_REDUCTION.md",
+      "bytes": 29268,
+      "sha256": "c0890f4f98208aaee82b2afd04bd9435401bd747928b0ea0aa153c17d5e7ed75"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/main/inventory_v1.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/main/inventory_v1.json",
+      "bytes": 20847,
+      "sha256": "2c104e5acc69cf22f8985c0bd503b9c680e3c5cab26a883dedaa71d69b277db2"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/main/inventory_v1.out",
+      "bytes": 804,
+      "sha256": "9d8f3923ce74267acbfe2b990822748e8b9f2e8f60da9cced390aa28c453def9"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/main/inventory_v1.py",
+      "bytes": 2786,
+      "sha256": "ca716fc58c412e8f7d6aaaf9ad4695a3ad977a2388b2dda5e0001fd72fd22232"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/main/inventory_v2.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/main/inventory_v2.json",
+      "bytes": 16369,
+      "sha256": "4e565349b0d663fe6f9a7ae55931ee612584a745271812344c0c4a71b78524e3"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/main/inventory_v2.out",
+      "bytes": 695,
+      "sha256": "44bff65a623586225c3fe3103f33000c0e09d29430551ef38ac0c7cf602c93ec"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/main/inventory_v2.py",
+      "bytes": 344,
+      "sha256": "315901c1446aeec0a9f42e93abba9195d09e85d786bea64e54b4783c41be70f4"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/main/inventory_v3.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/main/inventory_v3.json",
+      "bytes": 14674,
+      "sha256": "67cfb42bc1e8f14c7b0c567d8ff4d386bc17b28d7328d00f6fb8b3a4cfa908b9"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/main/inventory_v3.out",
+      "bytes": 702,
+      "sha256": "d7fd34023316866bd0d7c80d4553d53fd68c3334c5414466ea80f8e9ee895840"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/main/inventory_v3.py",
+      "bytes": 378,
+      "sha256": "5fa9fb83a6a0512c969d83d60bc333cc6dd81d3f0e0c3277a8f0afdb5006e29f"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/main/inventory_v4.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/main/inventory_v4.json",
+      "bytes": 8967,
+      "sha256": "aee72a2730c7579a0d18ea173740f2e3cb66c39347fac989981474affa71cd92"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/main/inventory_v4.out",
+      "bytes": 396,
+      "sha256": "0d40d52df30c3df3a14908959e9471c6903bd9e6f242a8177e9a160db7598477"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/main/inventory_v4.py",
+      "bytes": 243,
+      "sha256": "d4bd99c225b6f3b09b68724fedc7ffceec255591b937d84024bc3ad8e31d58d3"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/main/inventory_v5.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/main/inventory_v5.json",
+      "bytes": 6292,
+      "sha256": "931d7922cbfae1b8834317ee8c34caa92fe47b4f8a07e315d4555096aaa96d3f"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/main/inventory_v5.out",
+      "bytes": 310,
+      "sha256": "915cad39b3dcc79a78d356fbf729bc16e0aa07f990e409adaf12d68610904a1d"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/main/inventory_v5.py",
+      "bytes": 301,
+      "sha256": "0680423887aac54662cddaab130c9ff9e4ea5779b3da4ccd5e9bfb338f8d669a"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/main/replies_v1.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/main/replies_v1.json",
+      "bytes": 5851,
+      "sha256": "76c9ccc7df2e7b30a25be6e71b55facf1b51473fc24d33db986fae204ed1a09c"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/main/replies_v1.out",
+      "bytes": 1090,
+      "sha256": "1e2ece256fb78da060c2caebe809d72cb47b7164f31a7d0b1176ef0db645bf52"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/main/replies_v1.py",
+      "bytes": 3774,
+      "sha256": "5bda241aab55e453a51635242726c81b74be70ecc6c8193c4acaf9b4a0355466"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/odd_gap/AUTHOR_MANIFEST.json",
+      "bytes": 2931,
+      "sha256": "91ed688c4c0e79af6b650e15492a0e1996807a8f5e6a417396f2416a3a233d36"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/odd_gap/AUTHOR_PROVENANCE.md",
+      "bytes": 2265,
+      "sha256": "374f262caf9ada65d06cca981186f8f28b7907861308fe6a0b364b4ed078d463"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/odd_gap/CRIM4_Q_D4_ODD_GAP_REPLIES.md",
+      "bytes": 9068,
+      "sha256": "c59dc979f2eacfa1289d9c85786c37f0844f07bf2729b9bf4cb72930f754f51b"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/odd_gap/MATH_BINDING.json",
+      "bytes": 2867,
+      "sha256": "0bcd4c5434bc81cd9c7d4c1ee799989e3cbc852e54c303c0d3280d19e6bc9a4b"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/odd_gap/finalize_math.py",
+      "bytes": 10329,
+      "sha256": "9103468b5f9cafe545cd6432f46bdd8ebc713b525bc04769e46807138ed5c827"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/odd_gap/frozen/CRIM4_Q_D4_ODD_GAP_REPLIES.md",
+      "bytes": 9068,
+      "sha256": "c59dc979f2eacfa1289d9c85786c37f0844f07bf2729b9bf4cb72930f754f51b"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/odd_gap/inventory.py",
+      "bytes": 3044,
+      "sha256": "c9c6a3d314af9bcff09bd67708c49f783075b704aee6b3d12664b93aa86fa3f3"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/odd_gap/record_run.py",
+      "bytes": 815,
+      "sha256": "29aa2ea06bc52494e9f037ef9f7813934617da1210c75549a9e7a34c9e5cee67"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/odd_gap/run01_console.txt",
+      "bytes": 9053,
+      "sha256": "0969d77345db0121e0500a0fc4c6d438f77406fd1f42b30274b7de8a7296c3ab"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/odd_gap/run02_console.txt",
+      "bytes": 3096,
+      "sha256": "04db7e4eccebb8a0debb5ed37e95fef6446bae581c0b94e1e33ada2bf4022178"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/odd_gap/run_01/execution.json",
+      "bytes": 378,
+      "sha256": "a51715f007b80be0b86a3422f5117c61c32fbbb6100eeb3eabc26224c5c2e7f6"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/odd_gap/run_01/inventory.py",
+      "bytes": 3044,
+      "sha256": "c9c6a3d314af9bcff09bd67708c49f783075b704aee6b3d12664b93aa86fa3f3"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/odd_gap/run_01/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/odd_gap/run_01/stdout.txt",
+      "bytes": 8697,
+      "sha256": "2b0119f7a9dc7559cc42e210fd29bd9538b9c32505336111a512dfa14cc8606a"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/odd_gap/run_02/execution.json",
+      "bytes": 382,
+      "sha256": "2f6318cdfe0e43630a75d25bc70abd61076e68a71b1274ff574cd9bd0d9cbe6b"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/odd_gap/run_02/finalize_math.py",
+      "bytes": 10329,
+      "sha256": "9103468b5f9cafe545cd6432f46bdd8ebc713b525bc04769e46807138ed5c827"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/odd_gap/run_02/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/odd_gap/run_02/stdout.txt",
+      "bytes": 2736,
+      "sha256": "6ba5ac36c50be5e5436e03b93543a2882d1cf123cfa47dbea041093466778743"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/terminal/AUTHOR_MANIFEST.json",
+      "bytes": 3718,
+      "sha256": "539ad51de78a0af6f5de1eafc15df89ca6919a09021cdcaf89ae31edc803b751"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/terminal/AUTHOR_PROVENANCE.md",
+      "bytes": 3028,
+      "sha256": "9de62f0ec63f1a348a7e0aeda1a2d7b1ad87d09c6602cca540a8c48e4bbfa5bc"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/terminal/CRIM4_Q_D4_TERMINAL_SUPPORTS.md",
+      "bytes": 11490,
+      "sha256": "77f95920555b5e28e3b6d96ff79df5062a8610664595d820c680720df5aca7df"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/terminal/MATH_BINDING.json",
+      "bytes": 3268,
+      "sha256": "2719c0932c4751d707eb94bd3f9405a114393ce055dd6987f9411f4fd69413b6"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/terminal/finalize_math.py",
+      "bytes": 9233,
+      "sha256": "307973f44f496164e4f977a27b07e2ef3047e39b86feadb0c411f0733e321564"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/terminal/frozen/CRIM4_Q_D4_TERMINAL_SUPPORTS.md",
+      "bytes": 11490,
+      "sha256": "77f95920555b5e28e3b6d96ff79df5062a8610664595d820c680720df5aca7df"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/terminal/inventory.py",
+      "bytes": 3096,
+      "sha256": "e99197982dcc5e33a3927e771fb3afc21dfada8ab2f946a40a2aa9b888df93ab"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/terminal/record_run.py",
+      "bytes": 815,
+      "sha256": "29aa2ea06bc52494e9f037ef9f7813934617da1210c75549a9e7a34c9e5cee67"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/terminal/run02_console.txt",
+      "bytes": 44935,
+      "sha256": "62e612031b6c6a4bcf414ad1660166a5a7bd52732517a381eddf17dcf15cdd09"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/terminal/run03_console.txt",
+      "bytes": 3510,
+      "sha256": "5c946f42d5466d9dc530799e7eea619b9300de1d17e7d49cb405e175a25de60d"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/terminal/run_01/execution.json",
+      "bytes": 379,
+      "sha256": "c0fd692b478d87e48bbb95b9fd941395c20c71943c48fcd83259f8d624a3c95b"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/terminal/run_01/inventory.py",
+      "bytes": 3096,
+      "sha256": "e99197982dcc5e33a3927e771fb3afc21dfada8ab2f946a40a2aa9b888df93ab"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/terminal/run_01/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/terminal/run_01/stdout.txt",
+      "bytes": 42561,
+      "sha256": "c59c8872f24c6cecd14dc7f6f9df3dd54b58ac5beffdf535e28eed7bfe30e8e1"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/terminal/run_02/execution.json",
+      "bytes": 385,
+      "sha256": "57d9bee9a8093308e6fd56565172b8574d54ebf0a2fdf3488beaf620e59519cc"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/terminal/run_02/short_inventory.py",
+      "bytes": 3225,
+      "sha256": "7c7201954add3150630db2299205c10581342dc869b0b80a8640ba39b4b9c283"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/terminal/run_02/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/terminal/run_02/stdout.txt",
+      "bytes": 44572,
+      "sha256": "e6269c8b96e0cb9d546dfd410424862b59e39fbea2da68f6e4e39631c163240e"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/terminal/run_03/execution.json",
+      "bytes": 383,
+      "sha256": "619706fb9ce893566a574bb9d5ade5126d03fbd722da1a5b4eb269cefee62cf8"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/terminal/run_03/finalize_math.py",
+      "bytes": 9233,
+      "sha256": "307973f44f496164e4f977a27b07e2ef3047e39b86feadb0c411f0733e321564"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/terminal/run_03/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/terminal/run_03/stdout.txt",
+      "bytes": 3149,
+      "sha256": "1b194e81aefae1e344ed5240a82696c27574fed986e7a6d0cbb8556db573878d"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author/terminal/short_inventory.py",
+      "bytes": 3225,
+      "sha256": "7c7201954add3150630db2299205c10581342dc869b0b80a8640ba39b4b9c283"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/author_seal_readback.json",
+      "bytes": 1378,
+      "sha256": "918da0d470af86e292b6ca39b7749b395458c3f4e8697e016c438b5c3cd74052"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/external_refresh.json",
+      "bytes": 1311,
+      "sha256": "4110e0a1543421873a644c7585e1e6919bdc9c47e853005fe20989a07231563f"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/external_status.json",
+      "bytes": 4389,
+      "sha256": "1c8879ff713622701d3d343ed6177bb3e9ba775b30b096dd4a675381ddfe1401"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/frozen/CRIM4_Q_D4_GAP_S_SUPPORT.md",
+      "bytes": 9939,
+      "sha256": "d07d2a06fa4c053b164677d5bb51c3ca5d9579a18d6ac504b446891f5f8b063c"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/frozen/CRIM4_Q_D4_ODD_GAP_REPLIES.md",
+      "bytes": 9068,
+      "sha256": "c59dc979f2eacfa1289d9c85786c37f0844f07bf2729b9bf4cb72930f754f51b"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/frozen/CRIM4_Q_D4_TERMINAL_SUPPORTS.md",
+      "bytes": 11490,
+      "sha256": "77f95920555b5e28e3b6d96ff79df5062a8610664595d820c680720df5aca7df"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/frozen/CRIM4_Q_ORIGINAL_D4_REDUCTION.md",
+      "bytes": 29268,
+      "sha256": "c0890f4f98208aaee82b2afd04bd9435401bd747928b0ea0aa153c17d5e7ed75"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/publication_body_binding.json",
+      "bytes": 2792,
+      "sha256": "40d6e72f6e6a1b37bf208f3f27751f443182dc366a3b88661172e2fe4f4b80ad"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/GAP_SHA256SUMS.sha256.txt",
+      "bytes": 85,
+      "sha256": "2916727f695500e4001ddd99f2ce59a5b36a69feb57f8582fffd7ce5b58806d4"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/GAP_SHA256SUMS.txt",
+      "bytes": 6593,
+      "sha256": "044edc762b4a3ed79612de144287756387eeea01e24aec6ce8de1a02841fce01"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/MAIN_SHA256SUMS.sha256.txt",
+      "bytes": 86,
+      "sha256": "d1376f3ad48b6d1822ca06e515efacea4e2777c623adb53a9f79839a3ed6ce4f"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/MAIN_SHA256SUMS.txt",
+      "bytes": 13677,
+      "sha256": "1ea0edb4765710886be60d008fd2924d49e4a1e5e4aeec1e597b3b7dafc06b70"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/MATH_ARCHIVE_INDEX.json",
+      "bytes": 1222,
+      "sha256": "be6d58bc7a5aac16534f52f8b9fcd46b391d424b2af45179de93e28353252739"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/MATH_ARCHIVE_SHA256SUMS.sha256.txt",
+      "bytes": 94,
+      "sha256": "ab66d7b60df250fd1b1c3f0066e16ae6b921f0cf92dcc8f576e1282a70778ad8"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/MATH_ARCHIVE_SHA256SUMS.txt",
+      "bytes": 28734,
+      "sha256": "5d6debc8ccf1303fd807fd320d86e4c8430ddf3f1fc77e844efa5fbb0391b9fb"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/MATH_EXECUTION_INVENTORY.json",
+      "bytes": 26893,
+      "sha256": "7fb5fe99a48e269972628659352e6f9b160bfb7c7fe5cb6229754cf9929cca34"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/ODD_GAP_SHA256SUMS.sha256.txt",
+      "bytes": 89,
+      "sha256": "4832bc253b8c13d760edc4a83719d8cf60f6d40c047282e1f1cb7a905ce39250"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/ODD_GAP_SHA256SUMS.txt",
+      "bytes": 3529,
+      "sha256": "2af4fa7216e765a6217992ec69377471297f45ed2784f9a1d072e27a277691ea"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/REPORT_GAP.md",
+      "bytes": 9909,
+      "sha256": "9404ac9bc5b64876bfbfe3ce08482cda8476254a1857238038e9656da11927f5"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/REPORT_MAIN.md",
+      "bytes": 16235,
+      "sha256": "1f05ca5f7241fd298c099b9826ae00c2c3152360f81348e46fc5945a80e6795e"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/REPORT_ODD_GAP.md",
+      "bytes": 9142,
+      "sha256": "fdf13db47dd1902d908299816cd6de6d12396ebbf0954b73abbf4dfa22ee189e"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/REPORT_TERMINAL.md",
+      "bytes": 11154,
+      "sha256": "d1db2dabeaf0a91c7bceb640e6c91c8a182175e4cb3773090b981eb89f0d8f8a"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/TERMINAL_SHA256SUMS.sha256.txt",
+      "bytes": 90,
+      "sha256": "f7d2131aece227723a5bfe9a5d4caecb36734ed94b8a4a6832ec3b643c3f5b6b"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/TERMINAL_SHA256SUMS.txt",
+      "bytes": 3353,
+      "sha256": "ea7a7ddcf8ed5cacd0baabf6508c6c8e903a0b02043414fe9f108fc903e2e3dd"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted/CRIM4_COMPOSITION_GAME.md",
+      "bytes": 4677,
+      "sha256": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted/CRIM4_COMPOSITION_GAME.md.command.json",
+      "bytes": 155,
+      "sha256": "e61d1bac7ab4cc3b4525068bb42c798112c4657c8426b03cbbfb3a7bbdbde462"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted/CRIM4_COMPOSITION_GAME.md.status.json",
+      "bytes": 17,
+      "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted/CRIM4_COMPOSITION_GAME.md.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md",
+      "bytes": 24557,
+      "sha256": "9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md.command.json",
+      "bytes": 166,
+      "sha256": "417964cf439f57fb14fd419061bc3f38af07b3038946403580eeb7c682a3e3b1"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md.status.json",
+      "bytes": 17,
+      "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted/crim4_family_automaton_check.py",
+      "bytes": 3490,
+      "sha256": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted/crim4_family_automaton_check.py.command.json",
+      "bytes": 161,
+      "sha256": "e733b7287ea3526e8d831655e57db8d2e7e4afce07a1b968c5e066d01c63d2e8"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted/crim4_family_automaton_check.py.status.json",
+      "bytes": 17,
+      "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted/crim4_family_automaton_check.py.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_gap/CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md",
+      "bytes": 19514,
+      "sha256": "ba5afa2100691d0b2dfd81afb7ab5f86425759957eac5b03fceb0bb3872d06e9"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_gap/CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md.command.json",
+      "bytes": 168,
+      "sha256": "a2b1ee6f1d6bc3bed83bf1a4c1a5b1014ac3614b4485d25511bef749772ef2c6"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_gap/CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md.status.json",
+      "bytes": 17,
+      "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_gap/CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_gap/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md",
+      "bytes": 40775,
+      "sha256": "2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_gap/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md.command.json",
+      "bytes": 165,
+      "sha256": "e07fb25f33d9942e0409f7b5ed9316d6f458120b6076e3a82cec2d474ad99da6"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_gap/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md.status.json",
+      "bytes": 17,
+      "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_gap/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_gap/CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md",
+      "bytes": 23579,
+      "sha256": "8b8edb6232abf95dd0000267d123f4fda0032efaf223530adc88b1369ea16fb1"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_gap/CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md.command.json",
+      "bytes": 161,
+      "sha256": "6c82b8f411eaa9b1394b9ce633566883ff457b71644c9dbd90c69f576fb15892"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_gap/CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md.status.json",
+      "bytes": 17,
+      "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_gap/CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_COMPOSITION_GAME.md",
+      "bytes": 4677,
+      "sha256": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_COMPOSITION_GAME.md.command.json",
+      "bytes": 155,
+      "sha256": "e61d1bac7ab4cc3b4525068bb42c798112c4657c8426b03cbbfb3a7bbdbde462"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_COMPOSITION_GAME.md.status.json",
+      "bytes": 17,
+      "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_COMPOSITION_GAME.md.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_FIVE_LEFT_EVEN_INTERFACE.md",
+      "bytes": 13517,
+      "sha256": "89f0e441bba2935dd9918ee396d9f893554895f968af07050fcbb0e32f3acc58"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_FIVE_LEFT_EVEN_INTERFACE.md.command.json",
+      "bytes": 165,
+      "sha256": "06cf11496a05be6e5d7af00179da86ea05cf687d0f1906f1808c88a976461661"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_FIVE_LEFT_EVEN_INTERFACE.md.status.json",
+      "bytes": 17,
+      "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_FIVE_LEFT_EVEN_INTERFACE.md.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_FIVE_LEFT_ODD_TERMINAL_ZERO.md",
+      "bytes": 13706,
+      "sha256": "6c67668167c390e86075a00db03baf96cb8e2870e65e71e51b4d558eaa7f70b3"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_FIVE_LEFT_ODD_TERMINAL_ZERO.md.command.json",
+      "bytes": 168,
+      "sha256": "d144962079b1ad48f94b27c98f57a114967621ccfc40827bd6ee5f4b0bbfa055"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_FIVE_LEFT_ODD_TERMINAL_ZERO.md.status.json",
+      "bytes": 17,
+      "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_FIVE_LEFT_ODD_TERMINAL_ZERO.md.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md",
+      "bytes": 40775,
+      "sha256": "2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md.command.json",
+      "bytes": 165,
+      "sha256": "e07fb25f33d9942e0409f7b5ed9316d6f458120b6076e3a82cec2d474ad99da6"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md.status.json",
+      "bytes": 17,
+      "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md",
+      "bytes": 24557,
+      "sha256": "9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md.command.json",
+      "bytes": 166,
+      "sha256": "417964cf439f57fb14fd419061bc3f38af07b3038946403580eeb7c682a3e3b1"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md.status.json",
+      "bytes": 17,
+      "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SECOND_ZERO_LAST_REPLY.md",
+      "bytes": 7289,
+      "sha256": "ddf2afbdeaa7e46d7b9857f3cd4090049257addda81679b63dd938c957a3b2bd"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SECOND_ZERO_LAST_REPLY.md.command.json",
+      "bytes": 163,
+      "sha256": "7a81f1a667dd8ee0d1d71f3c5fd217e4b6425c7c4c245cf990f2cc41daa5b458"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SECOND_ZERO_LAST_REPLY.md.status.json",
+      "bytes": 17,
+      "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SECOND_ZERO_LAST_REPLY.md.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_D4_ODD_B.md",
+      "bytes": 10258,
+      "sha256": "98a3c8575939f8069d7ac4598a66d7e975a36c25e658864164ff520173f0e57f"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_D4_ODD_B.md.command.json",
+      "bytes": 158,
+      "sha256": "00ca4e43b3283929ad35a06753f890829965845871875684011cdcf8c0419812"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_D4_ODD_B.md.status.json",
+      "bytes": 17,
+      "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_D4_ODD_B.md.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md",
+      "bytes": 25609,
+      "sha256": "1e2e68e2d488a1183a94ac1542b317fb9a781aef5f7704d45fbe1549af036973"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md.command.json",
+      "bytes": 164,
+      "sha256": "aee1f468afbb37a5cad9ddc4c7f9b0e487c5e232c7ac6e194d6899ce3d2d71dc"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md.status.json",
+      "bytes": 17,
+      "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_D6_TERMINAL_SUPPORTS.md",
+      "bytes": 14977,
+      "sha256": "0b17e2660d89c2273a60a7b4dcda1410dc9707442ef96568c3658e851c992583"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_D6_TERMINAL_SUPPORTS.md.command.json",
+      "bytes": 170,
+      "sha256": "dd209a9fdb39a64ee6e23b3ad853c21a45a6e4582e83583f593dd4f8215f5e4e"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_D6_TERMINAL_SUPPORTS.md.status.json",
+      "bytes": 17,
+      "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_D6_TERMINAL_SUPPORTS.md.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_D8_ODD_SUPPORT.md",
+      "bytes": 26764,
+      "sha256": "48f1076cc5b0039f7f43799be9ffd748e30967f5743ca05295f28f015301f5ea"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_D8_ODD_SUPPORT.md.command.json",
+      "bytes": 164,
+      "sha256": "c52c9b0657464112ba6c2b1cf24fa776ae6e01d2eaacc017899808b820096e9e"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_D8_ODD_SUPPORT.md.status.json",
+      "bytes": 17,
+      "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_D8_ODD_SUPPORT.md.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_EVEN_ROW.md",
+      "bytes": 13065,
+      "sha256": "6308267004d537603b81069b3118a760d622118e11293bfaf4f9217935ca401e"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_EVEN_ROW.md.command.json",
+      "bytes": 158,
+      "sha256": "da4303f194c0bbc615b5bd1f2af844a8f7e76bc0ed8486774c2102baf4039e7e"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_EVEN_ROW.md.status.json",
+      "bytes": 17,
+      "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_EVEN_ROW.md.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_M34_ODD_SUPPORT.md",
+      "bytes": 31371,
+      "sha256": "8f7bb04eebcf51448a11649c41a383479cd86728712e491ef99f0a8726316e28"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_M34_ODD_SUPPORT.md.command.json",
+      "bytes": 165,
+      "sha256": "fb6a6035c9fb17e4982de5a43f2fc2fb0d2c32d99ed94ee41cbd0e0dff2e9670"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_M34_ODD_SUPPORT.md.status.json",
+      "bytes": 17,
+      "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_M34_ODD_SUPPORT.md.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md",
+      "bytes": 6786,
+      "sha256": "a521e2f96f3223818e6a7b663d9b094fff690224c6291e7e5c6286e360a46b8c"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md.command.json",
+      "bytes": 169,
+      "sha256": "1f356be1a14b5196c0cfbfcaf4ba942025cf71bcf69316818496878fc4422438"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md.status.json",
+      "bytes": 17,
+      "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md",
+      "bytes": 18426,
+      "sha256": "94e6abc2f8eb45f484538650b0eaca199c52bd30a403733b144112be6e479a8d"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md.command.json",
+      "bytes": 174,
+      "sha256": "48523b3b7accd54a073960b166de4a35e30dc13fddd471b87f5fec8506447980"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md.status.json",
+      "bytes": 17,
+      "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_V2_ZERO_REPLY_OBSTRUCTION.md",
+      "bytes": 4801,
+      "sha256": "aed65d89782d07c50251e343d6f2f57c130282fe6004dd6a919576e8afcdce44"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_V2_ZERO_REPLY_OBSTRUCTION.md.command.json",
+      "bytes": 175,
+      "sha256": "ded00a51b0b7a8a600d2f18a80cdc673942f5359cc236ab78f16f9763625ee84"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_V2_ZERO_REPLY_OBSTRUCTION.md.status.json",
+      "bytes": 17,
+      "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_SIX_LEFT_V2_ZERO_REPLY_OBSTRUCTION.md.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_TERMINAL_TWO_SUPPORT.md",
+      "bytes": 7380,
+      "sha256": "63231e2d79b2bf7d7cdca530aeb1258da2cb1a70dbe9171a16013dc53af98b2f"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_TERMINAL_TWO_SUPPORT.md.command.json",
+      "bytes": 161,
+      "sha256": "3577dffc75d41a88ab7294138ccd93b5c713ef309104e5acb19281f3defeba8a"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_TERMINAL_TWO_SUPPORT.md.status.json",
+      "bytes": 17,
+      "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_TERMINAL_TWO_SUPPORT.md.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md",
+      "bytes": 9436,
+      "sha256": "39894967d3afb38ec7c3937ba17ff3bd679df31a2bf8f6e6b3edef63e9b88126"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md.command.json",
+      "bytes": 166,
+      "sha256": "8745fa8094557304663830c1e074d4446e9e96954cdd1de3554a73ef6b3c65b5"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md.status.json",
+      "bytes": 17,
+      "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/crim4_family_automaton_check.py",
+      "bytes": 3490,
+      "sha256": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/crim4_family_automaton_check.py.command.json",
+      "bytes": 161,
+      "sha256": "e733b7287ea3526e8d831655e57db8d2e7e4afce07a1b968c5e066d01c63d2e8"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/crim4_family_automaton_check.py.status.json",
+      "bytes": 17,
+      "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/accepted_main/crim4_family_automaton_check.py.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/capture.py",
+      "bytes": 1190,
+      "sha256": "79abd5197239aae3adee582109a6dcdcdc5d6034ace54a95aaa26d9c8d0bcc10"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/gap_derived.json",
+      "bytes": 23176,
+      "sha256": "5ebcaf5d5b1b11112df01f7239c2a8d8274f791f1ca44d95d410d14b11480eb6"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/gap_input.md",
+      "bytes": 9939,
+      "sha256": "d07d2a06fa4c053b164677d5bb51c3ca5d9579a18d6ac504b446891f5f8b063c"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/gap_review.py",
+      "bytes": 7568,
+      "sha256": "2da143d11a85916a5fe1822ca049da88fefe93c8e744ca4f296092f67550019c"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/initial_read_records.json",
+      "bytes": 687,
+      "sha256": "5c0aa44a66217ae8e1d833ad97cce432719b64e23c00d1ae85226f56604b9492"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/main_derived.json",
+      "bytes": 140387,
+      "sha256": "a683bf25469489e79618d210d1f772b2f93813c95cf543d4f27f88790616ecf0"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/main_input.md",
+      "bytes": 29268,
+      "sha256": "c0890f4f98208aaee82b2afd04bd9435401bd747928b0ea0aa153c17d5e7ed75"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/main_review.py",
+      "bytes": 12188,
+      "sha256": "222160346669f1796c7a990dbb9fbbe27d48ffaa74db8172bab24cb0a4f4a34c"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/main_source_excerpts.py",
+      "bytes": 1310,
+      "sha256": "7e34b4c61a1650326cc2108fec4818a4da14c464288a562d9decb4837f43b869"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/odd_gap_derived.json",
+      "bytes": 11950,
+      "sha256": "7744d040a5a7e992d8e1f14775f97950318fbfdb6eee312ac1fb9436a70b08c5"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/odd_gap_input.md",
+      "bytes": 9068,
+      "sha256": "c59dc979f2eacfa1289d9c85786c37f0844f07bf2729b9bf4cb72930f754f51b"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/odd_gap_review.py",
+      "bytes": 6970,
+      "sha256": "7e63a76c1b814ac3f96acae49b3915fba0f3be1bd8707e3a9244e43cf240f27f"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/read_accepted.py",
+      "bytes": 1587,
+      "sha256": "fe8551009f622287a1fa7775f59fd502ebaba1a667a4170064e5b4c583bdccff"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/read_gap_accepted.py",
+      "bytes": 1585,
+      "sha256": "ab2c07cf457301ad4d9df8b92ff9755bfe2ee0a7c3424d4186d65935998107a9"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/read_main_accepted.py",
+      "bytes": 1536,
+      "sha256": "3638c78ad89561bb52b5ba348ad86847a74eabbcc47ead1fd33b8b06a491c07a"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/accepted-source-read/command.json",
+      "bytes": 81,
+      "sha256": "2e6ee4781de4590a628ba3c06545cd69dff0c9182ac0d9b513788dc1e3d5158b"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/accepted-source-read/source.py",
+      "bytes": 1587,
+      "sha256": "fe8551009f622287a1fa7775f59fd502ebaba1a667a4170064e5b4c583bdccff"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/accepted-source-read/source.sha256",
+      "bytes": 65,
+      "sha256": "ab197fea5834afb71bb7ade010149d0f330ce8d83f2d50289a8e7324d624d965"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/accepted-source-read/status.json",
+      "bytes": 21,
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/accepted-source-read/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/accepted-source-read/stdout.txt",
+      "bytes": 33281,
+      "sha256": "bf75060a21cf55f85aff35ee6202521a24a0528e92a75ffe90860dd31308b5e5"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-accepted-source-read/command.json",
+      "bytes": 85,
+      "sha256": "d0d96bb5cccbb6769b5afca09046e41d675b20e5885a83718dfdac2f08e0495c"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-accepted-source-read/source.py",
+      "bytes": 1585,
+      "sha256": "ab2c07cf457301ad4d9df8b92ff9755bfe2ee0a7c3424d4186d65935998107a9"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-accepted-source-read/source.sha256",
+      "bytes": 65,
+      "sha256": "5202187fa5a6a1718028b09dd328310d56d5d191660a41fd5e16e35394a9b677"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-accepted-source-read/status.json",
+      "bytes": 21,
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-accepted-source-read/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-accepted-source-read/stdout.txt",
+      "bytes": 84437,
+      "sha256": "7a34084300ff23cc26be127ce4813b27d6015b94b27e17cbbcd237ae92520811"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-four-domain-base/command.json",
+      "bytes": 132,
+      "sha256": "92930d067ca9bd584ba1da8c35d70367ef87e5f99b37e1b2404d4a7cc56c325e"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-four-domain-base/status.json",
+      "bytes": 21,
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-four-domain-base/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-four-domain-base/stdout.txt",
+      "bytes": 4388,
+      "sha256": "d1ebdd0b60a81ca6a1d95236043e6532fcf7d4a3886eb846383bd2f126e3f0ed"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-four-domain-h/command.json",
+      "bytes": 132,
+      "sha256": "1dcc474dee8bd5a54bcafd8e7d9cc2b29a06ba515509971a0da8b469473fc32b"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-four-domain-h/status.json",
+      "bytes": 21,
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-four-domain-h/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-four-domain-h/stdout.txt",
+      "bytes": 940,
+      "sha256": "186ac537f54db2e3d5758396e613ffee8a319f5fe7f7487222b039cdcb3cd1c2"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-four-headings/command.json",
+      "bytes": 150,
+      "sha256": "638895bb72acdc48fe0016a26c4fd7d4273b1ecd45d11b0976e1a36230266233"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-four-headings/status.json",
+      "bytes": 21,
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-four-headings/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-four-headings/stdout.txt",
+      "bytes": 5624,
+      "sha256": "f3c7c58399f6a840769c8b0e83258ac6f8af545a266c8a569c5939f781a87695"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-math-hash/command.json",
+      "bytes": 106,
+      "sha256": "a70f83bf861e269055e23916027cf8de1eb62460099adebf6ccb21f7f11b19f3"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-math-hash/status.json",
+      "bytes": 21,
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-math-hash/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-math-hash/stdout.txt",
+      "bytes": 149,
+      "sha256": "1ef3672b1c798eb791b20e79084e793fe7e9fe26b25c403c794485948164282c"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-math-read/command.json",
+      "bytes": 100,
+      "sha256": "22d539c910cc2cc48a2a4394a0cb73c9df87134d2067874f1a4349e90f763217"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-math-read/status.json",
+      "bytes": 21,
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-math-read/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-math-read/stdout.txt",
+      "bytes": 9939,
+      "sha256": "d07d2a06fa4c053b164677d5bb51c3ca5d9579a18d6ac504b446891f5f8b063c"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-s2-domain-k/command.json",
+      "bytes": 127,
+      "sha256": "9eeb6db67e9bcc443dedf7d174c3486d3f7e73700d762f1874ba0d6dff48429b"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-s2-domain-k/status.json",
+      "bytes": 21,
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-s2-domain-k/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-s2-domain-k/stdout.txt",
+      "bytes": 2085,
+      "sha256": "f0de1b427511cc42191ced53ce4ca16cac964d33bfee38584717f4bbf41c2da1"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-s2-headings/command.json",
+      "bytes": 135,
+      "sha256": "3cae49f78e4c26a6a9df064be23bf610d2beef34f0f01ba74d985328b0720085"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-s2-headings/status.json",
+      "bytes": 21,
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-s2-headings/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-s2-headings/stdout.txt",
+      "bytes": 1691,
+      "sha256": "5df17b4a42766427c2aa7d7cc3e389adbf5c4d10d336b6bf9fb40cb48087b1b3"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-seal-r1/command.json",
+      "bytes": 76,
+      "sha256": "06972feb298a4d0ceb37496abd97f9d7410675a2ae67d9ab52f2adad1a8b6468"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-seal-r1/source.py",
+      "bytes": 1291,
+      "sha256": "acc90b7af842ffc2c70096d0b135ef8fe48d12a8e66fbed1187c5f87910645a5"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-seal-r1/source.sha256",
+      "bytes": 65,
+      "sha256": "c9b30a9f830275db1bd709d33ffcbdcc953b0c720046a4e84792c8ba2c68e77a"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-seal-r1/status.json",
+      "bytes": 21,
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-seal-r1/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-seal-r1/stdout.txt",
+      "bytes": 246,
+      "sha256": "f37fa03e707333ab4db43065e88df1f4bc782480f8e377b66bdc3f6219539340"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-symbolic-review-r1/command.json",
+      "bytes": 78,
+      "sha256": "582d05421b0bdd06497c0cf1b3455c9c70b0ea36421ea785bfb1bf2b49ffdf17"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-symbolic-review-r1/source.py",
+      "bytes": 7568,
+      "sha256": "2da143d11a85916a5fe1822ca049da88fefe93c8e744ca4f296092f67550019c"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-symbolic-review-r1/source.sha256",
+      "bytes": 65,
+      "sha256": "d8d7313880dabea9b26b6e5d2e1f52bc6c9e1c6c444491f9a9edbd37c86b77b2"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-symbolic-review-r1/status.json",
+      "bytes": 21,
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-symbolic-review-r1/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/gap-symbolic-review-r1/stdout.txt",
+      "bytes": 12878,
+      "sha256": "b6e78670d0da37c57784719dc507480b7baeda8c3ffdbe7b4ce9ca8163275191"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-accepted-source-read/command.json",
+      "bytes": 86,
+      "sha256": "81a6c48893b5139e4386f3dfa03d3149253fe3d633f4e7e11bc94b8f48f0e2d7"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-accepted-source-read/source.py",
+      "bytes": 1536,
+      "sha256": "3638c78ad89561bb52b5ba348ad86847a74eabbcc47ead1fd33b8b06a491c07a"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-accepted-source-read/source.sha256",
+      "bytes": 65,
+      "sha256": "7ed4d2fb97e48ad9e8b3e29afca8292a55f3c46d4053b2c2965325c861750660"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-accepted-source-read/status.json",
+      "bytes": 21,
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-accepted-source-read/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-accepted-source-read/stdout.txt",
+      "bytes": 13742,
+      "sha256": "f232c2b89d5c2b3c6d1566bff27cfa580576ec101b97975b8de8f523eb8cebaf"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-math-hash/command.json",
+      "bytes": 107,
+      "sha256": "b6d1963a2cfb4a29d37d247760b4ba0b3d9ab6db18b5deaa7f1f897ea7714039"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-math-hash/status.json",
+      "bytes": 21,
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-math-hash/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-math-hash/stdout.txt",
+      "bytes": 150,
+      "sha256": "a322aebe86f83f3b695f09882689f48aace675d5fc2d9380659c013f27a3445c"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-math-read/command.json",
+      "bytes": 101,
+      "sha256": "57a4f32f0eb4e731b8fd38e9e74a3854aecbde0d942f73812ab5624cbcf2aa68"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-math-read/status.json",
+      "bytes": 21,
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-math-read/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-math-read/stdout.txt",
+      "bytes": 29268,
+      "sha256": "c0890f4f98208aaee82b2afd04bd9435401bd747928b0ea0aa153c17d5e7ed75"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-seal-r1/command.json",
+      "bytes": 77,
+      "sha256": "4ebf036b16251cb5d94354576c24cbf9da7c8c7d931673df306956deca98928f"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-seal-r1/source.py",
+      "bytes": 1328,
+      "sha256": "a978c8450dfd4f098fe48a9c1f0cae07ae3c534cec0ee9359c4ede8ccb6481e7"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-seal-r1/source.sha256",
+      "bytes": 65,
+      "sha256": "e2ee1d12c64a4ebb7be25597cfd230ab1a5ce9daa2154b49529408e48ce68855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-seal-r1/status.json",
+      "bytes": 21,
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-seal-r1/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-seal-r1/stdout.txt",
+      "bytes": 239,
+      "sha256": "288288af63cd9c41cb0f7460c82a952137a736ba1c437760ba8b9a75f85fed97"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-source-domains-a/command.json",
+      "bytes": 95,
+      "sha256": "2416f24eebc03ed0fce36718be94b051d189af5882a8d8d0b2726aa36349e0e0"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-source-domains-a/source.py",
+      "bytes": 1310,
+      "sha256": "7e34b4c61a1650326cc2108fec4818a4da14c464288a562d9decb4837f43b869"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-source-domains-a/source.sha256",
+      "bytes": 65,
+      "sha256": "415fe68c12cef14e17a813d971a61fb9a3d67f96215654e1becd9727e1e2b628"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-source-domains-a/status.json",
+      "bytes": 21,
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-source-domains-a/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-source-domains-a/stdout.txt",
+      "bytes": 20321,
+      "sha256": "26a5b111e78cc74fa67a1bc5bf973bfe30ca49bd300f631d3df5deee31349a9d"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-source-domains-b/command.json",
+      "bytes": 95,
+      "sha256": "14def683ecf6ee5594835b062b93b63c1d44fdcc69d074b131cde3b708377c2f"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-source-domains-b/source.py",
+      "bytes": 1310,
+      "sha256": "7e34b4c61a1650326cc2108fec4818a4da14c464288a562d9decb4837f43b869"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-source-domains-b/source.sha256",
+      "bytes": 65,
+      "sha256": "415fe68c12cef14e17a813d971a61fb9a3d67f96215654e1becd9727e1e2b628"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-source-domains-b/status.json",
+      "bytes": 21,
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-source-domains-b/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-source-domains-b/stdout.txt",
+      "bytes": 23738,
+      "sha256": "aebce8a7a90273384beeead2919c04d8391035e157479aaeedc1757c930bbb8b"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-symbolic-review-r1/command.json",
+      "bytes": 79,
+      "sha256": "e66254d000cdc22514ddb20870c2723c96579d614393059a33d05871e5baabf3"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-symbolic-review-r1/source.py",
+      "bytes": 12188,
+      "sha256": "222160346669f1796c7a990dbb9fbbe27d48ffaa74db8172bab24cb0a4f4a34c"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-symbolic-review-r1/source.sha256",
+      "bytes": 65,
+      "sha256": "f286666336c752f6d5c3b464f4d8a47ad3a16304f17b6e32d1222a236c7a2307"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-symbolic-review-r1/status.json",
+      "bytes": 21,
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-symbolic-review-r1/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/main-symbolic-review-r1/stdout.txt",
+      "bytes": 20632,
+      "sha256": "8e4467bc2e96d19696365317254febe9a94a6bcf15c0cfa24b97dfd215487e2e"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/math-archive-seal-check/command.json",
+      "bytes": 153,
+      "sha256": "f041a416105834ff310d32d7a79f6ad33e2a4c4f0dd124e97b9e457230c7cc70"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/math-archive-seal-check/source.py",
+      "bytes": 1342,
+      "sha256": "20c5e4a9fdb5013074337551b0719a010fe6b0057c9cd3a053a1ba73825da1da"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/math-archive-seal-check/source.sha256",
+      "bytes": 65,
+      "sha256": "022e7afeaeb1c05ff803f71f5f008d107e0c34650d1742b04f1085f1cd55aa8d"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/math-archive-seal-check/status.json",
+      "bytes": 21,
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/math-archive-seal-check/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/math-archive-seal-check/stdout.txt",
+      "bytes": 1324,
+      "sha256": "34c21c201f25df0fba55a64f6c75a53de649ab3eef84117b4bdc42d1a3d0992c"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-math-hash/command.json",
+      "bytes": 112,
+      "sha256": "52ab763bfc5f1b58f2e804da8500aa933075410e8debb94e6c49b721a46b48fc"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-math-hash/status.json",
+      "bytes": 21,
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-math-hash/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-math-hash/stdout.txt",
+      "bytes": 155,
+      "sha256": "c718655bb52c678591a949195c64b294fdab8edf551119115c0e84b56b5b4713"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-math-read/command.json",
+      "bytes": 106,
+      "sha256": "28912f2553e8b009e3c40274731c710d0b36f29cb176df62ef6a2d59102b7072"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-math-read/status.json",
+      "bytes": 21,
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-math-read/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-math-read/stdout.txt",
+      "bytes": 9068,
+      "sha256": "c59dc979f2eacfa1289d9c85786c37f0844f07bf2729b9bf4cb72930f754f51b"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-s2-domain/command.json",
+      "bytes": 128,
+      "sha256": "bf9618351fcb20b075de103e9ddb59672938ec92fae02f0bed06dcd5d305ff7c"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-s2-domain/status.json",
+      "bytes": 21,
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-s2-domain/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-s2-domain/stdout.txt",
+      "bytes": 770,
+      "sha256": "c7ad51a1fb32657ab686bf6f118e56b56340e173348846f07257789bf7b93b6f"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-seal-r1/command.json",
+      "bytes": 80,
+      "sha256": "f8cb4a1f6139fdcb5cc340b591610fe3edc2124c5b92badc010329f823fac7a2"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-seal-r1/source.py",
+      "bytes": 1534,
+      "sha256": "99ad0dca2a800875fe745fa09a081131f32a050912c95cc4a8cba3bb41b19046"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-seal-r1/source.sha256",
+      "bytes": 65,
+      "sha256": "551fa11a0c7dc9a539995cf89df84a77765dbd6d50242d2b5650e6cd8c6da127"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-seal-r1/status.json",
+      "bytes": 21,
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-seal-r1/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-seal-r1/stdout.txt",
+      "bytes": 288,
+      "sha256": "15c37b2e4e07f6179ef14f7e12928caa437eb6d7426c33ce9b70b7db5f113263"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-symbolic-review-r1/command.json",
+      "bytes": 82,
+      "sha256": "17a1e9fe55ce173b22a98b3f90a37c5c998b48bddc8f0d08a8c42ec5eca4e1ed"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-symbolic-review-r1/source.py",
+      "bytes": 6970,
+      "sha256": "7e63a76c1b814ac3f96acae49b3915fba0f3be1bd8707e3a9244e43cf240f27f"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-symbolic-review-r1/source.sha256",
+      "bytes": 65,
+      "sha256": "141551ffd4f043485b2b94cf6278a08d58d44cdb14b08ede6b6bc28486c3279c"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-symbolic-review-r1/status.json",
+      "bytes": 21,
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-symbolic-review-r1/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/odd-gap-symbolic-review-r1/stdout.txt",
+      "bytes": 8292,
+      "sha256": "4a635c97172aef433f372f4f92935baba6f30e361f7ed0771a2bf06c5b27f0eb"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/terminal-seal-r1/command.json",
+      "bytes": 81,
+      "sha256": "975f1a3cc817c83ba06b556a9e7a783139b407128204278109751b45f6f3310b"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/terminal-seal-r1/source.py",
+      "bytes": 1259,
+      "sha256": "80fb0ac680a312a14ad6dbd9220f6d5dac9fae4f57cb8af8eb23af64aac14951"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/terminal-seal-r1/source.sha256",
+      "bytes": 65,
+      "sha256": "689b13ca333a466f928e37d3c81b3ebbabbf964908888898375a13af5951c07d"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/terminal-seal-r1/status.json",
+      "bytes": 21,
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/terminal-seal-r1/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/terminal-seal-r1/stdout.txt",
+      "bytes": 235,
+      "sha256": "dcccc71c54e7017fefa58f746c34f0e354ef8a08373b01b99dfb229c2be6abc9"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/terminal-symbolic-review-r1/command.json",
+      "bytes": 83,
+      "sha256": "65992551be3b7c28d1e9c176ce74dd9c9efa55663dcf0a09398f89e9a09e67c4"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/terminal-symbolic-review-r1/source.py",
+      "bytes": 12006,
+      "sha256": "231f473e6fd34f6bd26c075c9450f8c4dd48a85c0b2b9b909fbacfe61e2375c6"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/terminal-symbolic-review-r1/source.sha256",
+      "bytes": 65,
+      "sha256": "21d478ecec0d668584a49aef965a574bff5376ac5faeda24c4e5718feaa3d6d6"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/terminal-symbolic-review-r1/status.json",
+      "bytes": 21,
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/terminal-symbolic-review-r1/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/runs/terminal-symbolic-review-r1/stdout.txt",
+      "bytes": 29865,
+      "sha256": "bfc594d947b5a0d61b552e621b281ad7193a3e27078d2ca428ff3e9cbbc3084f"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/seal_gap.py",
+      "bytes": 1291,
+      "sha256": "acc90b7af842ffc2c70096d0b135ef8fe48d12a8e66fbed1187c5f87910645a5"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/seal_main.py",
+      "bytes": 1328,
+      "sha256": "a978c8450dfd4f098fe48a9c1f0cae07ae3c534cec0ee9359c4ede8ccb6481e7"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/seal_math_archive.py",
+      "bytes": 6194,
+      "sha256": "4b1fcae219e8288d55a10947f3569c5f52bee85bf4cf3608047dc78d2840f1d8"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/seal_odd_gap.py",
+      "bytes": 1534,
+      "sha256": "99ad0dca2a800875fe745fa09a081131f32a050912c95cc4a8cba3bb41b19046"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/seal_terminal.py",
+      "bytes": 1259,
+      "sha256": "80fb0ac680a312a14ad6dbd9220f6d5dac9fae4f57cb8af8eb23af64aac14951"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/symbolic_core.py",
+      "bytes": 5423,
+      "sha256": "f2ba758c09f6d33097d03327ee0b46a1500f61f18d49c82d37fc7e263e30eec6"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/terminal_derived.json",
+      "bytes": 56108,
+      "sha256": "040870ebb9beda06a3b2adcb0ccde91948472df6db4d34f46808d66b84617338"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/terminal_input.md",
+      "bytes": 11490,
+      "sha256": "77f95920555b5e28e3b6d96ff79df5062a8610664595d820c680720df5aca7df"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/terminal_review.py",
+      "bytes": 12006,
+      "sha256": "231f473e6fd34f6bd26c075c9450f8c4dd48a85c0b2b9b909fbacfe61e2375c6"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/reviewer/validate_math_seals.py",
+      "bytes": 1342,
+      "sha256": "20c5e4a9fdb5013074337551b0719a010fe6b0057c9cd3a053a1ba73825da1da"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/source_audit/AUDIT_MANIFEST.json",
+      "bytes": 877,
+      "sha256": "6818f781f566b9c602352c460a5d1cbbdb4c13f0f265704358ad3c102d402941"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/source_audit/INHERITED_SOURCE_AUDIT.md",
+      "bytes": 6662,
+      "sha256": "4440e5cc1a6fbbb716f0d1b569befeba8d768e789f6dcb6b091e418ba645be35"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/source_audit/PUBLIC_INTAKE.json",
+      "bytes": 23776,
+      "sha256": "48be8c5ec950ab8893cf4626c583d5915ebc074b540d9e5084cd15913466c5a0"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/source_audit/REMOTE_STATE.json",
+      "bytes": 474,
+      "sha256": "50ecc39b747bdad943b0a2e0d936a26a80303911b6ec0043deb59bd224f4e4e7"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/source_audit/STATIC_SOURCE_READBACK.json",
+      "bytes": 2972,
+      "sha256": "148a5ed645374bbb21047a581448b831681ec9e763ac97a1c811607417b7daf6"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/source_audit/STATIC_SOURCE_READBACK_FOLLOWUP.json",
+      "bytes": 692,
+      "sha256": "405d03df272c846dab0e2742f3c891f017d2713107a4284f9981f7210611c484"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/EXECUTION_INDEX.json",
+      "bytes": 2940,
+      "sha256": "55b1ef4b49919a60f190f3f8a666192d86d1cc370affd83bf86e41c00ee3fe93"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/INDEPENDENT_MATHEMATICAL_VERDICT.md",
+      "bytes": 15009,
+      "sha256": "2a10bc331c5e712703bc01b83f0e202501bd8d3deebfdf389a9cc651ea8fdd54"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/INPUT_BINDINGS.json",
+      "bytes": 5732,
+      "sha256": "07b2afcdf86b79d2a3a57bfbca33c806b11ba48d300c3b283aad9d686b278239"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/SHA256SUMS.txt",
+      "bytes": 5935,
+      "sha256": "36968f351040c15a33526564519744046a3154b0a395b14fe3151df3ece74665"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/bootstrap.json",
+      "bytes": 399,
+      "sha256": "ff8fc6fb639f4f947beb1c5049e249d5e2b856e4f74346f603b4b467e59a95c8"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/companion_evidence.json",
+      "bytes": 650155,
+      "sha256": "5911463fe8e042221b876d3cc4574b70025a9919b17a784186a766e01dc8b215"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/frozen_inputs/CRIM4_Q_D4_GAP_S_SUPPORT.md",
+      "bytes": 9939,
+      "sha256": "d07d2a06fa4c053b164677d5bb51c3ca5d9579a18d6ac504b446891f5f8b063c"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/frozen_inputs/CRIM4_Q_D4_ODD_GAP_REPLIES.md",
+      "bytes": 9068,
+      "sha256": "c59dc979f2eacfa1289d9c85786c37f0844f07bf2729b9bf4cb72930f754f51b"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/frozen_inputs/CRIM4_Q_D4_TERMINAL_SUPPORTS.md",
+      "bytes": 11490,
+      "sha256": "77f95920555b5e28e3b6d96ff79df5062a8610664595d820c680720df5aca7df"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/frozen_inputs/CRIM4_Q_ORIGINAL_D4_REDUCTION.md",
+      "bytes": 29268,
+      "sha256": "c0890f4f98208aaee82b2afd04bd9435401bd747928b0ea0aa153c17d5e7ed75"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/main_and_odd_evidence.json",
+      "bytes": 809944,
+      "sha256": "9d8106e9732e68837014f83d120a0aebe640d95e98d03917ac10778824703fb6"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-001/executed_source.py",
+      "bytes": 1023,
+      "sha256": "f418fd886744ffba0f4daa03d8145eaa3bb2314403c9bcd96933c867eeef7037"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-001/runner_source.py",
+      "bytes": 1353,
+      "sha256": "534bb521abd3c2d3eb99261c1743c979046a2b7a8734b24e7f8a30966e630694"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-001/status.json",
+      "bytes": 539,
+      "sha256": "95e438a4b4acddcd303942b8379b5d4434771430c49632ba56296efae76353dc"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-001/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-001/stdout.txt",
+      "bytes": 103693,
+      "sha256": "4030118042a9ba2f2a1042720212a5e96dbc891527381a5935173d9a83ebb9c9"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-002/executed_source.py",
+      "bytes": 2014,
+      "sha256": "56e0082463fc86b1f2b4c7897d6725ebc00528140d1c2aedd547fab2698f7de3"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-002/runner_source.py",
+      "bytes": 1353,
+      "sha256": "534bb521abd3c2d3eb99261c1743c979046a2b7a8734b24e7f8a30966e630694"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-002/status.json",
+      "bytes": 540,
+      "sha256": "4c984afb613957cae216ab1ce32210a25bfc75060648ac0b1525050df6295a26"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-002/stderr.txt",
+      "bytes": 1249,
+      "sha256": "5eb1660a4525e1e6471f95190dd7ff0ce0609541c7faafdec5e4b361af5b877f"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-002/stdout.txt",
+      "bytes": 60145,
+      "sha256": "18d60123ec93098ee95e4d07554314b0e7cb140b228f55fcb08f7f9fd05848dd"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-003/executed_source.py",
+      "bytes": 1586,
+      "sha256": "095679df9dedcf2e4261d6bdf8cba5c2ccb254e3bd1ef834d7b7d89784986297"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-003/runner_source.py",
+      "bytes": 1353,
+      "sha256": "534bb521abd3c2d3eb99261c1743c979046a2b7a8734b24e7f8a30966e630694"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-003/status.json",
+      "bytes": 549,
+      "sha256": "b78bba24dfe8040e565efb321362987c35acb7334fa381263a0f848fb39fe379"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-003/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-003/stdout.txt",
+      "bytes": 7958,
+      "sha256": "a60f57586c626b60dfad84f8001b67f8b4d38ba1580e36fd777c32c809a0a60d"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-004/executed_source.py",
+      "bytes": 27204,
+      "sha256": "40d1acba6c886834add9bb11de1fe0155b34d5b47d298e98a19385577ebc0ecc"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-004/runner_source.py",
+      "bytes": 1353,
+      "sha256": "534bb521abd3c2d3eb99261c1743c979046a2b7a8734b24e7f8a30966e630694"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-004/status.json",
+      "bytes": 548,
+      "sha256": "c533fd70ca7c8a7ee3af36c1985f04c70aad9fb6e1a8235918512d10fc6b3170"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-004/stderr.txt",
+      "bytes": 608,
+      "sha256": "c56ecea2fb267cd5399dc2bb3cdf40e6e3102a8ce7c07d6df655189965f4701d"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-004/stdout.txt",
+      "bytes": 304,
+      "sha256": "17685b4361b7e92560af665b84d44e7754139eab1d7b440491fb9097887cd907"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-005/executed_source.py",
+      "bytes": 27265,
+      "sha256": "23729e142a55ef805a1fc86cff334db50455e769469d60a81eeb0f1bcb3f4cd2"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-005/independent_math_evidence.json",
+      "bytes": 650155,
+      "sha256": "5911463fe8e042221b876d3cc4574b70025a9919b17a784186a766e01dc8b215"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-005/runner_source.py",
+      "bytes": 1579,
+      "sha256": "fce8d3b3f7d2c99f8593a58694fe1f9085f377297af52d61c5f4c14273bd6fa6"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-005/status.json",
+      "bytes": 549,
+      "sha256": "0378523f4a266f12e7a34576a6d118d68596bd2187e5e592e11e859abd9bf05f"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-005/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-005/stdout.txt",
+      "bytes": 2105,
+      "sha256": "e6cc5e6de18e1d7800ccd4b6eef84258634d13854d953597ab0fa70968371662"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-006/executed_source.py",
+      "bytes": 337,
+      "sha256": "5dcb0b3e4c053efa6b324ea7fa0f0ec501706cd490d0c432aef5fb9794c8ba2c"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-006/runner_source.py",
+      "bytes": 1579,
+      "sha256": "fce8d3b3f7d2c99f8593a58694fe1f9085f377297af52d61c5f4c14273bd6fa6"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-006/status.json",
+      "bytes": 542,
+      "sha256": "7be5a473c9bb6bc7c480facd64d8f74e0af7e9a34a9ef565bb2b594292292614"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-006/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-006/stdout.txt",
+      "bytes": 29352,
+      "sha256": "871667adeda235069d9b7412df26f948ac40f81750d5f41747821166eb451d95"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-007/executed_source.py",
+      "bytes": 2263,
+      "sha256": "d436a8ebc9c3ed031c08a57b57c71278dbcc87ba405de5fed66157047220a0ba"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-007/runner_source.py",
+      "bytes": 1579,
+      "sha256": "fce8d3b3f7d2c99f8593a58694fe1f9085f377297af52d61c5f4c14273bd6fa6"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-007/status.json",
+      "bytes": 551,
+      "sha256": "c7a0e488bf83e8314cbd1d64fc75e1a4447da6f862b3e730e0be1cbea2973841"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-007/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-007/stdout.txt",
+      "bytes": 83140,
+      "sha256": "6fda48d64d1eb70f92578e6a67040473662c80eb6fb2de70e8cc4e710a6fcf60"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-008/executed_source.py",
+      "bytes": 1075,
+      "sha256": "7f6f209f85a6e3d32ef2b3bf016d6c1562f4f8662a96d0026c0e9678ce26917a"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-008/runner_source.py",
+      "bytes": 1579,
+      "sha256": "fce8d3b3f7d2c99f8593a58694fe1f9085f377297af52d61c5f4c14273bd6fa6"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-008/status.json",
+      "bytes": 549,
+      "sha256": "c5dc8d42e8573031fbf7570dd1797749755c9ef187c8a7d9ac0d5ea0b11b7b87"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-008/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-008/stdout.txt",
+      "bytes": 28800,
+      "sha256": "c9d9276e8cd80907c7b2a161f0772ef0d476631a115e9736113549f095cd37a8"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-009/executed_source.py",
+      "bytes": 28373,
+      "sha256": "e836ed6a8d6206516d1436eaeab6f84388a3fec3159de255ee451ee8b97b222a"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-009/runner_source.py",
+      "bytes": 1579,
+      "sha256": "fce8d3b3f7d2c99f8593a58694fe1f9085f377297af52d61c5f4c14273bd6fa6"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-009/status.json",
+      "bytes": 549,
+      "sha256": "1c946c0c95e1776ee63ce4c14249bdaecaff3a2d260ea7f4b26fb91ee856bce5"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-009/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-009/stdout.txt",
+      "bytes": 120,
+      "sha256": "84dc9e6aa3c65777e69dd872e18210259d1227badba7c313c8f3398725979327"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-010/executed_source.py",
+      "bytes": 35612,
+      "sha256": "7a738577481b31692ce8861de4e5154b86cccd9d7b1ef27187aedfc3dee9b6eb"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-010/main_math_evidence.json",
+      "bytes": 809669,
+      "sha256": "a780ee6e8c6ee4ed9e37644ca507dc1eeb31b70932198276d8dcf9c7346b2550"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-010/runner_source.py",
+      "bytes": 1579,
+      "sha256": "fce8d3b3f7d2c99f8593a58694fe1f9085f377297af52d61c5f4c14273bd6fa6"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-010/status.json",
+      "bytes": 549,
+      "sha256": "387f7a42f27b1654e91befade13b9e3345d496b027aab192c2c21d061a8d2523"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-010/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/runs/run-010/stdout.txt",
+      "bytes": 2498,
+      "sha256": "a433238f4e6a1c813ecb1307ea2143458d478257dacd742389cdc71895369727"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier/seal_assembly_source.py",
+      "bytes": 18360,
+      "sha256": "7f133d8e7bdd2b6a7c40e3b671d4b4f3406c58b2b8ec5803d97ea0a67c83036d"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier_seal_receipt/executed_source.py",
+      "bytes": 18360,
+      "sha256": "7f133d8e7bdd2b6a7c40e3b671d4b4f3406c58b2b8ec5803d97ea0a67c83036d"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier_seal_receipt/runner_source.py",
+      "bytes": 1579,
+      "sha256": "fce8d3b3f7d2c99f8593a58694fe1f9085f377297af52d61c5f4c14273bd6fa6"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier_seal_receipt/status.json",
+      "bytes": 542,
+      "sha256": "f6e589805cacc75fe4857368025cf5f425db59fed12020691e9385a0d3742ac2"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier_seal_receipt/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/crim4_q_d4_reduction/verifier_seal_receipt/stdout.txt",
+      "bytes": 357,
+      "sha256": "478e390bf6a8ec943cfa1048220589cec4e4f8b8c7e1c91286033c520630eab1"
+    },
+    {
+      "path": "research/CRIM4_POSITIVE_NIMBER_PROOF_PLAN.md",
+      "bytes": 12286,
+      "sha256": "915e92d78b73cdf6628b465c347e6a78749d87b7e94154da4c38246bf5da54af"
+    },
+    {
+      "path": "research/CRIM4_Q_D4_GAP_S_SUPPORT.md",
+      "bytes": 10404,
+      "sha256": "8cd96e768ed4a9212682bdc96e92273f4308020341373afe9c66a3310cd8d3a9"
+    },
+    {
+      "path": "research/CRIM4_Q_D4_ODD_GAP_REPLIES.md",
+      "bytes": 9548,
+      "sha256": "b81aeccb9f767acdef5331b9fafb0f8c40769166770dade2556af50975469e44"
+    },
+    {
+      "path": "research/CRIM4_Q_D4_TERMINAL_SUPPORTS.md",
+      "bytes": 11969,
+      "sha256": "4e6ac4192d119a944fd372c759c36623fffd211910c5625dd5b23393c5890031"
+    },
+    {
+      "path": "research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md",
+      "bytes": 118394,
+      "sha256": "315df358fd8cd2aab80310f3d165cc1bbf3c629c54b1da56553dcbe04f3342da"
+    },
+    {
+      "path": "research/CRIM4_Q_ORIGINAL_D4_REDUCTION.md",
+      "bytes": 29537,
+      "sha256": "e4b3f8b5a7e516e3fc0c746f97b63fd6b13ce7455e0e6d63de127651a02cc6f2"
+    },
+    {
+      "path": "research/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md",
+      "bytes": 6944,
+      "sha256": "6ea7f370e03c072ae194bf9fcbe6d8bd1201da57ea56dfd5402c79d9e2fb1854"
+    }
+  ],
+  "total_bytes": 5707813,
+  "proof_body_bindings": [
+    {
+      "path": "research/CRIM4_Q_D4_TERMINAL_SUPPORTS.md",
+      "frozen_path": "audit/crim4_q_d4_reduction/frozen/CRIM4_Q_D4_TERMINAL_SUPPORTS.md",
+      "frozen_sha256": "77f95920555b5e28e3b6d96ff79df5062a8610664595d820c680720df5aca7df",
+      "published_sha256": "4e6ac4192d119a944fd372c759c36623fffd211910c5625dd5b23393c5890031",
+      "body_marker": "**Fixed accepted input:**",
+      "body_bytes": 11352,
+      "body_sha256": "5fefd02a26e7dc3342587e3ccd41b550e9435e422a55f7dde31a03ae9ff157b1"
+    },
+    {
+      "path": "research/CRIM4_Q_D4_GAP_S_SUPPORT.md",
+      "frozen_path": "audit/crim4_q_d4_reduction/frozen/CRIM4_Q_D4_GAP_S_SUPPORT.md",
+      "frozen_sha256": "d07d2a06fa4c053b164677d5bb51c3ca5d9579a18d6ac504b446891f5f8b063c",
+      "published_sha256": "8cd96e768ed4a9212682bdc96e92273f4308020341373afe9c66a3310cd8d3a9",
+      "body_marker": "**Fixed accepted input:**",
+      "body_bytes": 9787,
+      "body_sha256": "67326ff5db512238190aa0b45cdb0e005cf1c0e9e384ad96b618e573a6597d2e"
+    },
+    {
+      "path": "research/CRIM4_Q_ORIGINAL_D4_REDUCTION.md",
+      "frozen_path": "audit/crim4_q_d4_reduction/frozen/CRIM4_Q_ORIGINAL_D4_REDUCTION.md",
+      "frozen_sha256": "c0890f4f98208aaee82b2afd04bd9435401bd747928b0ea0aa153c17d5e7ed75",
+      "published_sha256": "e4b3f8b5a7e516e3fc0c746f97b63fd6b13ce7455e0e6d63de127651a02cc6f2",
+      "body_marker": "**Fixed accepted input:**",
+      "body_bytes": 28929,
+      "body_sha256": "74f7d73eb59b84dfcfd4fed97f98bc6011f79b9f982f5a330206f99e7382d6c0"
+    },
+    {
+      "path": "research/CRIM4_Q_D4_ODD_GAP_REPLIES.md",
+      "frozen_path": "audit/crim4_q_d4_reduction/frozen/CRIM4_Q_D4_ODD_GAP_REPLIES.md",
+      "frozen_sha256": "c59dc979f2eacfa1289d9c85786c37f0844f07bf2729b9bf4cb72930f754f51b",
+      "published_sha256": "b81aeccb9f767acdef5331b9fafb0f8c40769166770dade2556af50975469e44",
+      "body_marker": "**Fixed accepted input:**",
+      "body_bytes": 8928,
+      "body_sha256": "91a0dd41f1e56c1bd33767aa5912c6b39bee3db8308edadf44ece001f5279854"
+    }
+  ],
+  "preservation": {
+    "handoff_tail": {
+      "marker": "## \u4ee5\u4e0b\u5b8c\u6574\u4fdd\u7559\u539f\u6709\u603b\u4ea4\u63a5\uff08\u5386\u53f2\u5feb\u7167\uff09",
+      "bytes": 17004,
+      "sha256": "a1fb38f4b519294662cc9fe6f68913616560211a24ce8fe3960247b454304b45"
+    },
+    "q_sections_1_27_sha256": "1ba5ae85676479faff47db37d21b208433f30c997ef9fdfec8460b993f23e27a",
+    "q_hygiene_body_sha256": "dba400f0ed9551b7e7ae878a6fd37cab5718272336f4934b41136693c30dc476",
+    "plan_before_current_sha256": "65ac6bae527b00811be50a6f466c2baf0f2bfd2aa800557821974c5d4905e99c",
+    "parent_ledger_body_sha256": "ebd65970fa43f16937a0878857ceb96028f2c4ccdec18cfb0457ba93ac60d02d"
+  },
+  "sealed_role_file_counts": {
+    "reviewer": 267,
+    "verifier": 63
+  },
+  "declared_post_core_supplement_paths": [
+    "audit/crim4_q_d4_reduction/publication/reviewer/",
+    "audit/crim4_q_d4_reduction/publication/verifier/",
+    "audit/crim4_q_d4_reduction/publication/root/",
+    "audit/crim4_q_d4_reduction/publication_acceptance.json"
+  ],
+  "planned_current_forward_links": [
+    "audit/crim4_q_d4_reduction/publication_acceptance.json"
+  ]
+}

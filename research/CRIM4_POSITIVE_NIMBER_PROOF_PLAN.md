@@ -118,47 +118,52 @@ A reply to an SG-1 position proves only that the parent child is not SG 1. It do
 
 **Status:** Q remains open. The module has an exact finite N=5 base case and a complete symbolic first-level child closure, but the positive-Grundy lemmas above are still open. Do not switch to T/U/V/D until the Q module is either proved or its obstruction is explicitly isolated. PR #5 remains Draft.
 
-### Current Q checkpoint: a proved short interface closes original M34
+### Current Q checkpoint: original D4 reductions with two nested short-gap conditions
 
-[Q Section 27](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#27-a-proved-short-interface-closes-original-m34-30-november-2026)
-is the current entry. The new [M34 proof](CRIM4_Q_SIX_LEFT_M34_ODD_SUPPORT.md)
-first establishes A_d=(1,2,1,1,d,1)=1 and then proves
-L_d=(1,1,2,1,1,d,1,1)=1 for every odd d>=3. This is the original
-M34 child of X_d(6,2); it is distinct from the old zero-right M34.
+[Q Section 28](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#28-original-d4-complete-reductions-and-two-short-gap-conditions-30-november-2026)
+is the current entry. The [main D4 note](CRIM4_Q_ORIGINAL_D4_REDUCTION.md)
+and its [terminal](CRIM4_Q_D4_TERMINAL_SUPPORTS.md),
+[even-S](CRIM4_Q_D4_GAP_S_SUPPORT.md) and
+[odd-gap](CRIM4_Q_D4_ODD_GAP_REPLIES.md) companions prove ten exact
+narrow SG-1 supports and complete conditional mex reductions.
+Original D4 remains open; no original-parent obligation was removed.
 
-A has twelve different children: four P and eight with actual
-SG-1 replies. Its new J_c=(1,3,1,c,1) support includes the actual
-even c=0 base; P_d=(3,2,d,1) includes the actual odd d=1 base.
-Their two-step inductions handle the d=3 boundary. Eshort_c=(3,1,1,c)
-and H_c=(4,1,c,0) have complete new proofs on even c>=2.
+H=(1,1,1,0,1,1,d,1,1), the original D4 child, has seventeen
+operations and sixteen different successors. Six are P and seven
+other rows have actual value-one replies. Its SG=1 route therefore
+has exactly three remaining no-one conditions: local D1,D5,drop.
+The two endpoint rows each move to A=(1,1,0,1,1,d,1), whose
+complete table leaves Bgap and Cgap as its two no-one conditions.
 
-The [terminal support note](CRIM4_Q_M34_TERMINAL_SUPPORTS.md)
-proves R=(4,2,d,1,0), Z=(1,1,2,2,d,1,0),
-U=(1,3,1,1,d,0,1), and V=(1,0,2,1,1,d,1,0) have SG 1.
-T=(1,2,2,d,1,0) is first excluded from one by its actual D1
-reply to the accepted fixed-prefix tuple (2,2,d,1,0)=1.
-There is no reverse edge to Z or circular assumption.
+The latest odd-gap supplement reduces the Bgap test to
 
-L's sixteen different children comprise six P and ten with actual
-SG-1 replies. The first-decrement and final-deletion gaps both use
-the independently proved A. The U reply decreases the penultimate
-1, not the final coordinate. D6 and D8 supports, the exact OAE
-prefix (1,1,3,1) with suffix (d,1,0), and the old five-left even
-interface at c=d+1>=4 cover the remaining rows.
+$$G(1,0,0,1,1,d,1)=1\iff
+G(1,0,0,1,0,d,1)\ne1\quad\text{and}\quad
+G(1,0,0,1,1,d-1,1)\ne1.$$
 
-For X_d(6,2), odd d>=5, thirteen exclusions of 2 are closed:
-D1,D2,D6,D7,D8,D9,M12,M34,M56,M67,M78,M89 and final deletion.
-The five still open are D3,D4,D5,M23,M45. At d=3, original D7
-additionally remains open, giving twelve closed and six open.
-The parent equality, general Q!=2, exact Q=3 and the staircase
-conclusion remain open.
+Hence obtaining the **needed opposite** Bgap!=1 requires at least
+one of these two remaining children to have value one. Neither
+alternative is decided. Cgap=(1,1,0,0,1,d,1) is also unresolved.
+The proposed replies X=(2,0,0,1,d,1) and Z=(1,0,0,2,d,1)
+are now strictly excluded from one by actual moves to new value-one
+families. They must not be substituted as SG-1 witnesses.
 
-This continuation investigates only M34 and supports needed for
-its proof. The [current audit](../audit/CRIM4_Q_M34_REVIEW.md)
-records separate mathematical and publication checks at fixed
-input 9b1535a. Use complete named symbolic tables, actual legal
-replies, exact affine collisions, DFA seed/EE identities and source
-domain checks. No SG evaluator/recursion, game-tree expansion,
-parameter sweep, old mathematical program/test/certificate or CI
-execution. PR #5 stays Draft; do not merge, synchronize its base
-or modify main.
+The alternate route H -> R=(1,1,1,0,1,1,d,1) via drop would
+close original D4 if R=2. R's complete table still needs four
+no-two exclusions and a separate one-witness. Its A and drop
+children remain possible one-witnesses even though each has a
+value-two reply. No exact R value is concluded.
+
+For X_d(6,2), odd d>=5, thirteen exclusions are still closed and
+the five open are D3,D4,D5,M23,M45. At d=3 original D7 is an
+additional gap, for twelve closed and six open. The parent equality,
+general Q exclusion, exact Q=3 and staircase remain open.
+
+The [current audit](../audit/CRIM4_Q_D4_REDUCTION_REVIEW.md) records
+independent checks of all four frozen manuscripts and preserves the
+unsuccessful hypotheses and actual failed executions. Complete named
+symbolic tables, exact affine collisions, literal replies, DFA
+seed/EE identities, source domains and actual bases are the only
+mathematical execution scope. No SG evaluator/recursion, game-tree
+expansion, parameter sweep, old test/certificate or CI execution.
+PR #5 stays Draft; do not merge, synchronize its base or modify main.

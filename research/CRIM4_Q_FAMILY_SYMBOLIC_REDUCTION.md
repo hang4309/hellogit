@@ -1,20 +1,22 @@
 # CRIM Q-family: symbolic response reduction
 
-**Current checkpoint:** Section 27 first proves the short interface
-A_d=(1,2,1,1,d,1)=1 and then original M34=(1,1,2,1,1,d,1,1)
-has SG 1 for every odd d>=3. Actual J_0 and P_1 bases cover
-the endpoint without extending old c>=4 contracts. For the
-selected X5(6,2), thirteen exclusions of 2 are closed and five
-remain. The parent equality and general Q are still unproved.
-Original D7 still requires odd d>=5.
+**Current checkpoint:** Section 28 continues original D4 with ten
+proved narrow SG-1 supports and complete conditional mex reductions.
+H=(1,1,1,0,1,1,d,1,1) still needs three local no-one exclusions
+for its SG=1 route. Its short endpoint A remains conditional;
+the latest nested Bgap test has two unsettled children. Original D4
+is not closed. For X5(6,2), thirteen exclusions of two remain closed
+and D3,D4,D5,M23,M45 remain open. Original D7 also remains open
+at d=3; no parent equality or general Q result is inferred.
 
 **Target:** prove `G(Q(a,b))=3` for `a,b>=0`, `a+b` odd, `a+b>=5`, where `Q(a,b)=(1^a,4,1^b)`.
 
-**Status:** continue only Q at Section 27's remaining five parent
-obligations for d=5. Sections 7–26 retain historical checkpoints;
-their M34/D6/D8/M12 residuals and proposed I_d=1 detour are superseded.
-The accepted four-left strip, six-left zero-right boundary, D7
-in its stated domain, M12, D8, D6 and original M34 are not tasks to redo.
+**Status:** continue only Q at Section 28's precise remaining tests.
+Sections 7–27 preserve earlier checkpoints; accepted four-left strip,
+six-left zero-right boundary, D7 within its domain, M12, D8, D6 and
+original M34 remain proved and are not tasks to redo. The rejected
+I_d=1 detour, new X/Z reply candidates, and unproved D4/A/R values
+must not be silently reused as positive-value premises.
 
 ## 1. Single-spike notation and partition form
 
@@ -2544,7 +2546,160 @@ D8, M12, D7 in its domain, zero-right boundary and four-left strip.
 Keep PR #5 Draft; do not merge, synchronize its base or modify main.
 
 
-## 28. Research hygiene
+## 28. Original D4: complete reductions and two short-gap conditions (30 November 2026)
+
+The [main D4 note](CRIM4_Q_ORIGINAL_D4_REDUCTION.md),
+[terminal supports](CRIM4_Q_D4_TERMINAL_SUPPORTS.md),
+[even short support](CRIM4_Q_D4_GAP_S_SUPPORT.md), and
+[odd-gap supplement](CRIM4_Q_D4_ODD_GAP_REPLIES.md) are independently
+reviewed relative to fixed accepted input b7084d4. They prove the exact
+support values and conditional reductions below. **Original D4 is still
+open; this continuation removes no original-parent obligation.**
+
+### 28.1 The original H table leaves three no-one conditions
+
+For every odd d>=3 set
+
+$$H_d=(1,1,1,0,1,1,d,1,1),\qquad R_d=(1,1,1,0,1,1,d,1).$$
+
+H is precisely original D4 of X_d(6,2). Its seventeen raw operations
+give sixteen distinct successors, with only M34=M45 duplicated.
+The six P rows are D7,D9,M23,M34=M45,M67,M89. Seven of the ten
+N rows now have actual value-one replies:
+
+| H row | Actual reply | Exact SG-1 target/source |
+|---|---|---|
+| D2 | D9 | New (1,0,1,0,1,1,d,1,0) |
+| D3 | D9 | (1,1,0,0,1,1,d,1,0), exact Old OAE lift |
+| D6 | D9 | Accepted D6 T2=(1,1,1,0,1,0,d,1,0) |
+| D8 | D9 | Accepted D8 B=(1,1,1,0,1,1,d,0,0), including d=3 |
+| M12 | D8 | Accepted specific prefix (2,1,0,1,1,d,1,0) |
+| M56 | D8 | New (1,1,1,0,2,d,1,0) |
+| M78 | M34 | Accepted (1^5,d+1,1), even parameter >=4 |
+
+The OAE prefix in H D3 is exactly (1,1,0,0,1,1), with word
+ENEN|NN|ENEN; the suffix is precisely (d,1,0). No arbitrary
+positive-value prefix lift is used. The three remaining children are
+
+$$S^{end}_d=(1,1,0,1,1,d,1,1),\quad
+O_d=(1,1,1,0,0,1,d,1,1),\quad R_d.$$
+
+Consequently the complete mex gives
+
+$$G(H_d)=1\iff G(S^{end}_d),G(O_d),G(R_d)\ne1.$$
+
+This abbreviates three separate inequalities and does not prove them.
+S_end drops to A=(1,1,0,1,1,d,1); R decrements its first coordinate
+and trims to the same A. The value of A remains conditional. The
+terminal-decrement target (1,1,1,0,0,1,d,1,0) from O remains unproved.
+
+### 28.2 The endpoint A and the nested gap B
+
+A has thirteen operations and twelve distinct children, four P and
+eight N. The new Y_d=(2,0,2,d,1)=1 supplies its M45 child's M12
+reply. Six N rows are now excluded from one. Thus
+
+$$G(A_d)=1\iff G(B^{gap}_d)\ne1\quad\text{and}\quad G(C^{gap}_d)\ne1,$$
+
+where Bgap=(1,0,0,1,1,d,1) and Cgap=(1,1,0,0,1,d,1).
+Neither has an exact value assigned by this continuation.
+
+Bgap's complete table has twelve raw operations, ten distinct
+successors, two P and eight N. The companion even-S note first
+isolates five unresolved rows; the main note's two exact old-value
+replies reduce them to three. The later odd supplement proves
+
+$$J_d=(1,0,2,d),\qquad W_d=(1,0,0,2,d,0),\qquad
+G(J_d)=G(W_d)=1$$
+
+for all odd d>=3. Its actual edge
+
+$$(1,0,0,1,1,d,0)\xrightarrow{M45}W_d$$
+
+removes the third remaining no-one condition. The **current** exact
+residual is therefore
+
+$$\boxed{G(B^{gap}_d)=1\iff
+G(U_1(d))\ne1\quad\text{and}\quad G(U_2(d))\ne1,}$$
+
+$$U_1(d)=(1,0,0,1,0,d,1),\qquad U_2(d)=(1,0,0,1,1,d-1,1).$$
+
+Equivalently, the needed Bgap!=1 holds exactly when at least one of
+U1,U2 has value one. Proving both avoid one would instead prove
+Bgap=1 and refute A=1. The earlier five- and three-condition frozen
+statements remain valid intermediate equivalences; the supplement
+is the latest sharpening, not an in-place rewrite of those objects.
+
+### 28.3 Ten exact narrow supports and rejected reply candidates
+
+| New family of value one | Proved domain |
+|---|---|
+| (2,0,2,c,0) | Even c>=2 |
+| (2,0,2,d,1) | Odd d>=3 |
+| (2,0,0,c,1) | Even c>=4 only |
+| (1,0,2,d,1,0), (3,0,2,d,1,0) | Odd d>=3 |
+| (1,0,1,0,1,1,d,1,0), (1,1,1,0,2,d,1,0) | Odd d>=3 |
+| (1,0,0,2,c) | Even c>=0, anchored at actual S0 |
+| (1,0,2,d), (1,0,0,2,d,0) | Odd d>=3 |
+
+Each has its complete legal table and mex proof. Only even S uses
+induction, on c/2 from the retained final-zero S0. The new even E
+table proves its own c=2 endpoint. The old five-left even interface
+and the new L=(2,0,0,c,1) are used only at c=d+1>=4. At d=3
+the odd supplement uses S2, not an unsupported c>=4 theorem at 2.
+
+Two natural proposed value-one replies are rigorously invalid:
+
+$$X_d=(2,0,0,1,d,1)\xrightarrow{M45}(2,0,0,d+1,1)=1,$$
+
+$$Z_d=(1,0,0,2,d,1)\xrightarrow{M56}(1,0,0,2,d+1)=1.$$
+
+Thus X and Z both differ from one. Cgap's other proposed zero-merge
+reply (1,1,0,1,d,1) is already proved to have value two, which
+also cannot supply a value-one reply. These exclusions do not
+decide Cgap, Bgap, A or H.
+
+### 28.4 The separate R=2 route retains its one-witness condition
+
+H's drop to R would exclude H from two if R=2 were established.
+R has fifteen operations and fourteen distinct children: eight P
+and six N. Its A child and its final-deletion child each have a
+literal reply to the old (1,1,0,1,1,d)=2, so those two avoid two.
+The four other rows D7,M23,M34=M45,M67 still require no-two
+proofs, together with a value-one option. The old I=(1^5,d,1)
+is excluded from one; the possible witness set must still retain
+A and the drop child, since a value-two reply does not exclude one.
+The main note gives the exact necessary and sufficient mex condition.
+It is a separate sufficient route toward original D4's no-two
+statement, not an already completed parent exclusion.
+
+### 28.5 Original-parent accounting and evidence discipline
+
+The original-parent count is unchanged: odd d>=5 has thirteen
+closed exclusions and exactly five open,
+
+$$\boxed{D3,D4,D5,M23,M45.}$$
+
+At d=3, original D7 additionally remains open, giving twelve closed
+and six open. The parent value two, general Q exclusion, exact Q=3
+and the staircase conclusion remain unproved.
+
+The [D4 review record](../audit/CRIM4_Q_D4_REDUCTION_REVIEW.md) binds
+the four frozen mathematical objects, independent Reviewer and
+fresh-context Verifier decisions, author execution history and the
+separate publication-only checks. The gap author's failed even-B
+c=2 EE assertion and all tool/parser failures remain archived.
+The initial tentative B=1 guess, the corrected R witness-set mistake,
+rejected X/Z and unused M45 exploration are not promoted as results.
+No SG evaluator/recursion, game-tree expansion, parameter sweep,
+old mathematical program/test/certificate or CI run was used.
+
+Continue only Q from these exact gaps. The actual root HANDOFF is
+updated in the same publication; its historical tail is unchanged.
+PR #5 remains Draft, with no merge, main edit or base synchronization.
+
+
+## 29. Research hygiene
 
 - The P/N statement for odd-spike `X_d` is an application of Theorem 1 (OAE) and Theorem 2 (EAO, requiring more than one row and column and even Dyson rank), not a new result. Source: Bašić–Gottlieb–Krnc, [CRIM: A Natural Game on Integer Partitions](https://arxiv.org/abs/2606.16828v1), Sections 2.2 and 3.2.
 - The 40-parent / 840-child T audit remains finite evidence only.

@@ -1,0 +1,90 @@
+FAMILY R counts (15, 14, 8, 6) pair_count 91 DFA_profiles 14
+FAMILY EY counts (8, 6, 6, 0) pair_count 15 DFA_profiles 6
+FAMILY Y counts (9, 8, 5, 3) pair_count 28 DFA_profiles 8
+FAMILY L counts (8, 6, 1, 5) pair_count 15 DFA_profiles 6
+FAMILY A counts (13, 12, 4, 8) pair_count 66 DFA_profiles 12
+FAMILY H counts (17, 16, 6, 10) pair_count 120 DFA_profiles 16
+FAMILY L_PN_only_c>=2 counts (8, 6, 1, 5) pair_count 15 DFA_profiles 6
+FAMILY X_exploratory counts (10, 8, 4, 4) pair_count 28 DFA_profiles 8
+FAMILY EX_exploratory counts (9, 6, 6, 0) pair_count 15 DFA_profiles 6
+FAMILY K_exploratory counts (6, 6, 1, 5) pair_count 15 DFA_profiles 6
+FAMILY Z_exploratory counts (10, 8, 3, 5) pair_count 28 DFA_profiles 8
+FAMILY J counts (7, 6, 1, 5) pair_count 15 DFA_profiles 6
+FAMILY W counts (9, 6, 1, 5) pair_count 15 DFA_profiles 6
+MAIN_AND_ODD_CHECKS 1674 ALL_PASSED True
+SCOPE {
+  "main_exact_positive": [
+    "E_c=(2,0,2,c,0)=1, even c>=2",
+    "Y_d=(2,0,2,d,1)=1, odd d>=3",
+    "L_c=(2,0,0,c,1)=1, even c>=4"
+  ],
+  "main_exclusions": [
+    "X_d!=1, odd d>=3",
+    "Ezero_c!=1, even c>=2",
+    "Cgap!=2 by actual SG-2 reply"
+  ],
+  "main_conditional": [
+    "complete R mex-two iff including A and T as possible one-witnesses",
+    "complete A mex-one iff",
+    "complete H mex-one iff",
+    "Bgap five-to-three refinement and nested A iff"
+  ],
+  "odd_exact_positive": [
+    "J_d=(1,0,2,d)=1, odd d>=3",
+    "W_d=(1,0,0,2,d,0)=1, odd d>=3"
+  ],
+  "odd_refinement": [
+    "U3!=1",
+    "U4!=1",
+    "U5!=1",
+    "B=1 iff U1!=1 and U2!=1",
+    "B!=1 iff U1=1 or U2=1"
+  ],
+  "refused": [
+    "B value or unconditional B exclusion",
+    "A value or unconditional A exclusion",
+    "H value or original D4 closure",
+    "R=2",
+    "R=1",
+    "original parent value",
+    "general Q",
+    "staircase",
+    "L=1 at c=2",
+    "even-B theorem",
+    "positive values for named explorations"
+  ],
+  "parent_open_set": {
+    "odd_d>=5": [
+      "D3",
+      "D4",
+      "D5",
+      "M23",
+      "M45"
+    ],
+    "d=3": [
+      "D3",
+      "D4",
+      "D5",
+      "D7",
+      "M23",
+      "M45"
+    ]
+  }
+}
+EXACT_CALLS 43 LITERAL_REPLIES 40
+FINDINGS [
+  {
+    "severity": "P0",
+    "count": 0
+  },
+  {
+    "severity": "P1",
+    "count": 0
+  },
+  {
+    "severity": "P2",
+    "count": 1,
+    "kind": "scope boundary",
+    "description": "Author execution history was excluded from inputs. Current mathematical claims and this verifier own computations are checked; no historical-author-run attestation."
+  }
+]

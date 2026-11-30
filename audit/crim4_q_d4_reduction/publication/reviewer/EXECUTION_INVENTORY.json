@@ -1,0 +1,336 @@
+{
+  "counting_rule": "Captured payloads and their explicitly retained nested read-only git subprocesses count once each. Recorder/seal orchestration and interactive inspection are not additional checks.",
+  "captured_payload_invocations": 11,
+  "publication_checker_invocations": 1,
+  "nested_read_only_git_invocations": 12,
+  "total_recorded_invocations": 23,
+  "failed_recorded_invocations": 0,
+  "payloads": [
+    {
+      "run": "author-provenance",
+      "command": [
+        "cat",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research/audit/crim4_q_d4_reduction/author/main/AUTHOR_PROVENANCE.md",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research/audit/crim4_q_d4_reduction/author/even_gap/AUTHOR_PROVENANCE.md",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research/audit/crim4_q_d4_reduction/author/terminal/AUTHOR_PROVENANCE.md",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research/audit/crim4_q_d4_reduction/author/odd_gap/AUTHOR_PROVENANCE.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "643be8f52d8830dcefd7ee07ff62a39ea0242b3bc058784ebe54cfd37d87c3b5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 11950,
+      "stderr_bytes": 0
+    },
+    {
+      "run": "core-binding-schema",
+      "command": [
+        "python",
+        "-c",
+        "import json;from pathlib import Path;b=Path(\"/workspace/scratch/ed9e1de5dec9/open-math-research/audit/crim4_q_d4_reduction\");d=json.loads(Path(\"publication_core_manifest.json\").read_text());print(json.dumps(d[\"preservation\"],indent=2));print(json.dumps(json.loads((b/\"publication_body_binding.json\").read_text()),indent=2));g=json.loads((b/\"accepted_reports.json\").read_text());print(json.dumps(g,indent=2))"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "fb8cedecbda6fcb792ea78e7ae96d1b2faff76d97763b811ca297666ff8993c9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 7026,
+      "stderr_bytes": 0
+    },
+    {
+      "run": "core-hash",
+      "command": [
+        "sha256sum",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research/audit/crim4_q_d4_reduction/publication_core_manifest.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "16d804df03f60cf94891957d2f8c1ec97029963a5a1d98491d48ce26a1872fd6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 175,
+      "stderr_bytes": 0
+    },
+    {
+      "run": "core-read",
+      "command": [
+        "cat",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research/audit/crim4_q_d4_reduction/publication_core_manifest.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "cd5debae91965ee486f6aef571bb33fc978e60192731b48f262246f7701a979b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 134617,
+      "stderr_bytes": 0
+    },
+    {
+      "run": "execution-artifact-paths",
+      "command": [
+        "python",
+        "-c",
+        "import json;from pathlib import Path;c=json.loads(Path(\"publication_core_manifest.json\").read_text());print(\"\\n\".join(x[\"path\"] for x in c[\"files\"] if any(t in x[\"path\"] for t in (\"author/even_gap/run\", \"author/terminal/run\", \"author/odd_gap/run\", \"author/m45_exploration\", \"reviewer/MATH_EXECUTION\", \"author/main/inventory_v1.json\"))))"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "2da14e2c7efa1b06fb559067738b91f2a0e8dc22879791e4a9fd6d7a92b3c894",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 3154,
+      "stderr_bytes": 0
+    },
+    {
+      "run": "execution-record-schema",
+      "command": [
+        "python",
+        "-c",
+        "import json;from pathlib import Path;b=Path(\"/workspace/scratch/ed9e1de5dec9/open-math-research/audit/crim4_q_d4_reduction\");ps=[\"author/even_gap/run03/run.json\",\"author/terminal/run_01/execution.json\",\"author/odd_gap/run_01/execution.json\",\"author/m45_exploration/run01/execution.json\",\"reviewer/MATH_EXECUTION_INVENTORY.json\",\"author_seal_readback.json\"];[(print(p),print((b/p).read_text())) for p in ps];j=json.loads((b/\"author/main/inventory_v1.json\").read_text());print(\"MAIN_JSON\",list(j) if isinstance(j,dict) else {\"type\":str(type(j)),\"length\":len(j)});print(\"MAIN_OUT_PREFIX\",(b/\"author/main/inventory_v1.out\").read_text()[:500])"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "33e12d81c1562a3a3ec83f0f7e3872cd1505d39ce3f82d4b072a7982648c4f1e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 30346,
+      "stderr_bytes": 0
+    },
+    {
+      "run": "publication-check-r1",
+      "command": [
+        "python",
+        "publication_check.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "170977e7b15b80c4fa8fffcf0cde3ebbd3169e900659c66dca7cd923bc1bd05d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 5735,
+      "stderr_bytes": 0,
+      "source_sha256": "8882f263d4ecbec3a1a9dbf2991444d2aef2b32cee7d9a667d2574e29edf92ac"
+    },
+    {
+      "run": "publication-extra",
+      "command": [
+        "python",
+        "inspect_publication_extra.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "200b3cac5bdfb34198a1478c5929a6c3adf94e1bc06788fb58f45815c42852a2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 48312,
+      "stderr_bytes": 0,
+      "source_sha256": "b44a216f3e312ad4c150f76f1c588c8fd23421d743f03a54664f2e0e0c9c0c8f"
+    },
+    {
+      "run": "publication-parts",
+      "command": [
+        "python",
+        "/workspace/scratch/ed9e1de5dec9/q_d4_publication_review/inspect_publication_parts.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "49e184040902919ccb1f9f69f367fcd432f09908dd99f27c6dbf6a9f03b6cbaf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 16435,
+      "stderr_bytes": 0,
+      "source_sha256": "c5baa84666f0761f8be6c013582cd935aa315a7279e1d57a376088b5215dced3"
+    },
+    {
+      "run": "publication-read",
+      "command": [
+        "python",
+        "/workspace/scratch/ed9e1de5dec9/q_d4_publication_review/read_publication.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "970ce91e421fc04925a057344336873864ef8b417847206da52b97a03f072f5e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 68750,
+      "stderr_bytes": 0,
+      "source_sha256": "72c09d7b017c623dd457eb55d524dde5a0946cf58224953fdfdf69395b131455"
+    },
+    {
+      "run": "root-assembly-list",
+      "command": [
+        "rg",
+        "--files",
+        "/workspace/scratch/ed9e1de5dec9/q_d4_publication/assembly_run_001",
+        "/workspace/scratch/ed9e1de5dec9/q_d4_publication/assembly_run_002"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "9e4b4d2f355f1f4c773225b34ec055d0b4717576521e6f284229d917c82c8efa",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 713,
+      "stderr_bytes": 0
+    }
+  ],
+  "nested_git": [
+    {
+      "group": "git_reads",
+      "run": "diff_four",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "diff",
+        "b7084d4cd0c3bdc12126109f3278a7b51a7d896c",
+        "--",
+        "HANDOFF.md",
+        "research/CRIM4_POSITIVE_NIMBER_PROOF_PLAN.md",
+        "research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md",
+        "research/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "25de4208c3967ead2c33011389f10deb17224ffe95bc0f3827e74892b43ee28d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "group": "git_reads",
+      "run": "head",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "dfbd08d089f7b6050f9fe50c7da551cdb40bc5ea46d04cdb09d55dd5be2bae85",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "group": "git_reads",
+      "run": "old_0",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "show",
+        "b7084d4cd0c3bdc12126109f3278a7b51a7d896c:HANDOFF.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "654da0a8efffdd76cfb0433ea7aee387673f7eff8b1ff95428316961b7924575",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "group": "git_reads",
+      "run": "old_1",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "show",
+        "b7084d4cd0c3bdc12126109f3278a7b51a7d896c:research/CRIM4_POSITIVE_NIMBER_PROOF_PLAN.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "66f04d1e70bccc47e640843f77e54075d4dfb40952b4e0d654775cd8bae3e14e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "group": "git_reads",
+      "run": "old_2",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "show",
+        "b7084d4cd0c3bdc12126109f3278a7b51a7d896c:research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "63357bf634d87c47a3643b0091181381b8d7a9f8f26cae6f039e6db6b4813307",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "group": "git_reads",
+      "run": "old_3",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "show",
+        "b7084d4cd0c3bdc12126109f3278a7b51a7d896c:research/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "a521e2f96f3223818e6a7b663d9b094fff690224c6291e7e5c6286e360a46b8c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "group": "git_reads",
+      "run": "tracked_diff",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "diff",
+        "--name-status",
+        "b7084d4cd0c3bdc12126109f3278a7b51a7d896c"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "967d2288a4e1d23ca31fdd992e794b9b94de22f0a1609f0d8e43cecfe4cbf66f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "group": "git_reads",
+      "run": "untracked",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "ls-files",
+        "--others",
+        "--exclude-standard",
+        "-z"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e14e60b59ec4616f1e1fdfdbbb583c4d1b8d27f20128b5c90adbb7d5a48d4f23",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "group": "check_git",
+      "run": "all-untracked",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "ls-files",
+        "--others",
+        "-z"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e14e60b59ec4616f1e1fdfdbbb583c4d1b8d27f20128b5c90adbb7d5a48d4f23",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "group": "check_git",
+      "run": "changed",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "diff",
+        "--name-status",
+        "--no-renames",
+        "b7084d4cd0c3bdc12126109f3278a7b51a7d896c",
+        "--"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "967d2288a4e1d23ca31fdd992e794b9b94de22f0a1609f0d8e43cecfe4cbf66f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "group": "check_git",
+      "run": "head",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "dfbd08d089f7b6050f9fe50c7da551cdb40bc5ea46d04cdb09d55dd5be2bae85",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "group": "check_git",
+      "run": "tracked",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "ls-files",
+        "-z"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "831fa0619ab0912f62d1887e9667a89cebf0dd693fca4eaac9db76e2331769e4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

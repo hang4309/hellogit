@@ -1,0 +1,118 @@
+MAIN_INPUT_SHA256 c0890f4f98208aaee82b2afd04bd9435401bd747928b0ea0aa153c17d5e7ed75
+ROW R {"operations": ["D1"], "child": "(1,1,0,1,1,d,1)", "kind": "variable", "u": "ENENNENEN", "q": 12, "seed_exponent": 3, "r": 15, "EE(r)": 15, "v": "NEN", "state": 12, "PN": "N"}
+ROW R {"operations": ["D2"], "child": "(1,0,1,0,1,1,d,1)", "kind": "variable", "u": "ENNENNENEN", "q": 2, "seed_exponent": 3, "r": 4, "EE(r)": 4, "v": "NEN", "state": 2, "PN": "P"}
+ROW R {"operations": ["D3"], "child": "(1,1,0,0,1,1,d,1)", "kind": "variable", "u": "ENENNNENEN", "q": 10, "seed_exponent": 3, "r": 4, "EE(r)": 4, "v": "NEN", "state": 2, "PN": "P"}
+ROW R {"operations": ["D5"], "child": "(1,1,1,0,0,1,d,1)", "kind": "variable", "u": "ENENENNNEN", "q": 10, "seed_exponent": 3, "r": 4, "EE(r)": 4, "v": "NEN", "state": 2, "PN": "P"}
+ROW R {"operations": ["D6"], "child": "(1,1,1,0,1,0,d,1)", "kind": "variable", "u": "ENENENNENN", "q": 2, "seed_exponent": 3, "r": 4, "EE(r)": 4, "v": "NEN", "state": 2, "PN": "P"}
+ROW R {"operations": ["D7"], "child": "(1,1,1,0,1,1,d-1,1)", "kind": "variable", "u": "ENENENNENEN", "q": 5, "seed_exponent": 2, "r": 5, "EE(r)": 5, "v": "NEN", "state": 8, "PN": "N"}
+ROW R {"operations": ["D8"], "child": "(1,1,1,0,1,1,d,0)", "kind": "variable", "u": "ENENENNENEN", "q": 5, "seed_exponent": 3, "r": 8, "EE(r)": 8, "v": "NN", "state": 2, "PN": "P"}
+ROW R {"operations": ["M12"], "child": "(2,1,0,1,1,d,1)", "kind": "variable", "u": "EENENNENEN", "q": 2, "seed_exponent": 3, "r": 4, "EE(r)": 4, "v": "NEN", "state": 2, "PN": "P"}
+ROW R {"operations": ["M23"], "child": "(1,2,0,1,1,d,1)", "kind": "variable", "u": "ENEENNENEN", "q": 9, "seed_exponent": 3, "r": 11, "EE(r)": 11, "v": "NEN", "state": 9, "PN": "N"}
+ROW R {"operations": ["M34", "M45"], "child": "(1,1,1,1,1,d,1)", "kind": "variable", "u": "ENENENENEN", "q": 3, "seed_exponent": 3, "r": 11, "EE(r)": 11, "v": "NEN", "state": 9, "PN": "N"}
+ROW R {"operations": ["M56"], "child": "(1,1,1,0,2,d,1)", "kind": "variable", "u": "ENENENNEEN", "q": 2, "seed_exponent": 3, "r": 4, "EE(r)": 4, "v": "NEN", "state": 2, "PN": "P"}
+ROW R {"operations": ["M67"], "child": "(1,1,1,0,1,d+1,1)", "kind": "variable", "u": "ENENENNEN", "q": 5, "seed_exponent": 4, "r": 5, "EE(r)": 5, "v": "NEN", "state": 8, "PN": "N"}
+ROW R {"operations": ["M78"], "child": "(1,1,1,0,1,1,d+1)", "kind": "variable", "u": "ENENENNENEN", "q": 5, "seed_exponent": 4, "r": 5, "EE(r)": 5, "v": "N", "state": 2, "PN": "P"}
+ROW R {"operations": ["drop"], "child": "(1,1,1,0,1,1,d)", "kind": "variable", "u": "ENENENNENEN", "q": 5, "seed_exponent": 3, "r": 8, "EE(r)": 8, "v": "N", "state": 5, "PN": "N"}
+NONTRIVIAL_COLLISION {"family": "R", "left": ["M67"], "right": ["M78"], "kind": "excluded_root", "equations": [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [1, 0], [-1, 0]], "root": "0"}
+NONTRIVIAL_COLLISION {"family": "R", "left": ["M67"], "right": ["drop"], "kind": "inconsistent_roots", "equations": [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [1, 0], [-1, 1]], "roots": ["0", "1"]}
+TABLE_COUNTS {"family": "R", "raw": 15, "distinct": 14, "P": 8, "pair_count": 91, "pair_results": {"different_length": 48, "constant_contradiction": 41, "excluded_root": 1, "inconsistent_roots": 1}}
+ROW E {"operations": ["D1"], "child": "(1,0,2,c,0)", "kind": "variable", "u": "ENNEEN", "q": 2, "seed_exponent": 2, "r": 2, "EE(r)": 2, "v": "NN", "state": 2, "PN": "P"}
+ROW E {"operations": ["D3"], "child": "(2,0,1,c,0)", "kind": "variable", "u": "EENNEN", "q": 8, "seed_exponent": 2, "r": 8, "EE(r)": 8, "v": "NN", "state": 2, "PN": "P"}
+ROW E {"operations": ["D4"], "child": "(2,0,2,c-1,0)", "kind": "variable", "u": "EENNEEN", "q": 5, "seed_exponent": 1, "r": 8, "EE(r)": 8, "v": "NN", "state": 2, "PN": "P"}
+ROW E {"operations": ["M12", "M23"], "child": "(2,2,c,0)", "kind": "variable", "u": "EENEEN", "q": 2, "seed_exponent": 2, "r": 2, "EE(r)": 2, "v": "NN", "state": 2, "PN": "P"}
+ROW E {"operations": ["M34"], "child": "(2,0,c+2,0)", "kind": "variable", "u": "EENN", "q": 2, "seed_exponent": 4, "r": 2, "EE(r)": 2, "v": "NN", "state": 2, "PN": "P"}
+ROW E {"operations": ["M45", "drop"], "child": "(2,0,2,c)", "kind": "variable", "u": "EENNEEN", "q": 5, "seed_exponent": 2, "r": 5, "EE(r)": 5, "v": "N", "state": 2, "PN": "P"}
+NONTRIVIAL_COLLISION {"family": "E", "left": ["M34"], "right": ["M45", "drop"], "kind": "excluded_root", "equations": [[0, 0], [0, 0], [1, 0], [-1, 0]], "root": "0"}
+TABLE_COUNTS {"family": "E", "raw": 8, "distinct": 6, "P": 6, "pair_count": 15, "pair_results": {"constant_contradiction": 5, "different_length": 9, "excluded_root": 1}}
+ROW Y {"operations": ["D1"], "child": "(1,0,2,d,1)", "kind": "variable", "u": "ENNEEN", "q": 2, "seed_exponent": 3, "r": 4, "EE(r)": 4, "v": "NEN", "state": 2, "PN": "P"}
+ROW Y {"operations": ["D3"], "child": "(2,0,1,d,1)", "kind": "variable", "u": "EENNEN", "q": 8, "seed_exponent": 3, "r": 5, "EE(r)": 5, "v": "NEN", "state": 8, "PN": "N"}
+ROW Y {"operations": ["D4"], "child": "(2,0,2,d-1,1)", "kind": "variable", "u": "EENNEEN", "q": 5, "seed_exponent": 2, "r": 5, "EE(r)": 5, "v": "NEN", "state": 8, "PN": "N"}
+ROW Y {"operations": ["D5"], "child": "(2,0,2,d,0)", "kind": "variable", "u": "EENNEEN", "q": 5, "seed_exponent": 3, "r": 8, "EE(r)": 8, "v": "NN", "state": 2, "PN": "P"}
+ROW Y {"operations": ["M12", "M23"], "child": "(2,2,d,1)", "kind": "variable", "u": "EENEEN", "q": 2, "seed_exponent": 3, "r": 4, "EE(r)": 4, "v": "NEN", "state": 2, "PN": "P"}
+ROW Y {"operations": ["M34"], "child": "(2,0,d+2,1)", "kind": "variable", "u": "EENN", "q": 2, "seed_exponent": 5, "r": 4, "EE(r)": 4, "v": "NEN", "state": 2, "PN": "P"}
+ROW Y {"operations": ["M45"], "child": "(2,0,2,d+1)", "kind": "variable", "u": "EENNEEN", "q": 5, "seed_exponent": 4, "r": 5, "EE(r)": 5, "v": "N", "state": 2, "PN": "P"}
+ROW Y {"operations": ["drop"], "child": "(2,0,2,d)", "kind": "variable", "u": "EENNEEN", "q": 5, "seed_exponent": 3, "r": 8, "EE(r)": 8, "v": "N", "state": 5, "PN": "N"}
+NONTRIVIAL_COLLISION {"family": "Y", "left": ["M34"], "right": ["M45"], "kind": "excluded_root", "equations": [[0, 0], [0, 0], [1, 0], [-1, 0]], "root": "0"}
+NONTRIVIAL_COLLISION {"family": "Y", "left": ["M34"], "right": ["drop"], "kind": "inconsistent_roots", "equations": [[0, 0], [0, 0], [1, 0], [-1, 1]], "roots": ["0", "1"]}
+TABLE_COUNTS {"family": "Y", "raw": 9, "distinct": 8, "P": 5, "pair_count": 28, "pair_results": {"constant_contradiction": 10, "different_length": 16, "excluded_root": 1, "inconsistent_roots": 1}}
+ROW L {"operations": ["D1"], "child": "(1,0,0,c,1)", "kind": "variable", "u": "ENNN", "q": 3, "seed_exponent": 4, "r": 9, "EE(r)": 9, "v": "NEN", "state": 12, "PN": "N"}
+ROW L {"operations": ["D4"], "child": "(2,0,0,c-1,1)", "kind": "variable", "u": "EENNN", "q": 5, "seed_exponent": 3, "r": 8, "EE(r)": 8, "v": "NEN", "state": 5, "PN": "N"}
+ROW L {"operations": ["D5"], "child": "(2,0,0,c,0)", "kind": "variable", "u": "EENNN", "q": 5, "seed_exponent": 4, "r": 5, "EE(r)": 5, "v": "NN", "state": 5, "PN": "N"}
+ROW L {"operations": ["M12", "M23", "M34"], "child": "(2,0,c,1)", "kind": "variable", "u": "EENN", "q": 2, "seed_exponent": 4, "r": 2, "EE(r)": 2, "v": "NEN", "state": 5, "PN": "N"}
+ROW L {"operations": ["M45"], "child": "(2,0,0,c+1)", "kind": "variable", "u": "EENNN", "q": 5, "seed_exponent": 5, "r": 8, "EE(r)": 8, "v": "N", "state": 5, "PN": "N"}
+ROW L {"operations": ["drop"], "child": "(2,0,0,c)", "kind": "variable", "u": "EENNN", "q": 5, "seed_exponent": 4, "r": 5, "EE(r)": 5, "v": "N", "state": 2, "PN": "P"}
+NONTRIVIAL_COLLISION {"family": "L", "left": ["M12", "M23", "M34"], "right": ["M45"], "kind": "excluded_root", "equations": [[0, 0], [0, 0], [1, 0], [-1, 0]], "root": "0"}
+NONTRIVIAL_COLLISION {"family": "L", "left": ["M12", "M23", "M34"], "right": ["drop"], "kind": "inconsistent_roots", "equations": [[0, 0], [0, 0], [1, 0], [-1, 1]], "roots": ["0", "1"]}
+TABLE_COUNTS {"family": "L", "raw": 8, "distinct": 6, "P": 1, "pair_count": 15, "pair_results": {"constant_contradiction": 4, "different_length": 9, "excluded_root": 1, "inconsistent_roots": 1}}
+ROW A {"operations": ["D1"], "child": "(1,0,1,1,d,1)", "kind": "variable", "u": "ENNENEN", "q": 5, "seed_exponent": 3, "r": 8, "EE(r)": 8, "v": "NEN", "state": 5, "PN": "N"}
+ROW A {"operations": ["D2"], "child": "(1,0,0,1,1,d,1)", "kind": "variable", "u": "ENNNENEN", "q": 3, "seed_exponent": 3, "r": 11, "EE(r)": 11, "v": "NEN", "state": 9, "PN": "N"}
+ROW A {"operations": ["D4"], "child": "(1,1,0,0,1,d,1)", "kind": "variable", "u": "ENENNNEN", "q": 3, "seed_exponent": 3, "r": 11, "EE(r)": 11, "v": "NEN", "state": 9, "PN": "N"}
+ROW A {"operations": ["D5"], "child": "(1,1,0,1,0,d,1)", "kind": "variable", "u": "ENENNENN", "q": 9, "seed_exponent": 3, "r": 11, "EE(r)": 11, "v": "NEN", "state": 9, "PN": "N"}
+ROW A {"operations": ["D6"], "child": "(1,1,0,1,1,d-1,1)", "kind": "variable", "u": "ENENNENEN", "q": 12, "seed_exponent": 2, "r": 12, "EE(r)": 12, "v": "NEN", "state": 14, "PN": "P"}
+ROW A {"operations": ["D7"], "child": "(1,1,0,1,1,d,0)", "kind": "variable", "u": "ENENNENEN", "q": 12, "seed_exponent": 3, "r": 15, "EE(r)": 15, "v": "NN", "state": 9, "PN": "N"}
+ROW A {"operations": ["M12"], "child": "(2,0,1,1,d,1)", "kind": "variable", "u": "EENNENEN", "q": 2, "seed_exponent": 3, "r": 4, "EE(r)": 4, "v": "NEN", "state": 2, "PN": "P"}
+ROW A {"operations": ["M23", "M34"], "child": "(1,1,1,1,d,1)", "kind": "variable", "u": "ENENENEN", "q": 10, "seed_exponent": 3, "r": 4, "EE(r)": 4, "v": "NEN", "state": 2, "PN": "P"}
+ROW A {"operations": ["M45"], "child": "(1,1,0,2,d,1)", "kind": "variable", "u": "ENENNEEN", "q": 9, "seed_exponent": 3, "r": 11, "EE(r)": 11, "v": "NEN", "state": 9, "PN": "N"}
+ROW A {"operations": ["M56"], "child": "(1,1,0,1,d+1,1)", "kind": "variable", "u": "ENENNEN", "q": 12, "seed_exponent": 4, "r": 12, "EE(r)": 12, "v": "NEN", "state": 14, "PN": "P"}
+ROW A {"operations": ["M67"], "child": "(1,1,0,1,1,d+1)", "kind": "variable", "u": "ENENNENEN", "q": 12, "seed_exponent": 4, "r": 12, "EE(r)": 12, "v": "N", "state": 9, "PN": "N"}
+ROW A {"operations": ["drop"], "child": "(1,1,0,1,1,d)", "kind": "variable", "u": "ENENNENEN", "q": 12, "seed_exponent": 3, "r": 15, "EE(r)": 15, "v": "N", "state": 12, "PN": "N"}
+NONTRIVIAL_COLLISION {"family": "A", "left": ["M56"], "right": ["M67"], "kind": "excluded_root", "equations": [[0, 0], [0, 0], [0, 0], [0, 0], [1, 0], [-1, 0]], "root": "0"}
+NONTRIVIAL_COLLISION {"family": "A", "left": ["M56"], "right": ["drop"], "kind": "inconsistent_roots", "equations": [[0, 0], [0, 0], [0, 0], [0, 0], [1, 0], [-1, 1]], "roots": ["0", "1"]}
+TABLE_COUNTS {"family": "A", "raw": 13, "distinct": 12, "P": 4, "pair_count": 66, "pair_results": {"different_length": 35, "constant_contradiction": 29, "excluded_root": 1, "inconsistent_roots": 1}}
+ROW H {"operations": ["D1"], "child": "(1,1,0,1,1,d,1,1)", "kind": "variable", "u": "ENENNENEN", "q": 12, "seed_exponent": 3, "r": 15, "EE(r)": 15, "v": "NENEN", "state": 12, "PN": "N"}
+ROW H {"operations": ["D2"], "child": "(1,0,1,0,1,1,d,1,1)", "kind": "variable", "u": "ENNENNENEN", "q": 2, "seed_exponent": 3, "r": 4, "EE(r)": 4, "v": "NENEN", "state": 8, "PN": "N"}
+ROW H {"operations": ["D3"], "child": "(1,1,0,0,1,1,d,1,1)", "kind": "variable", "u": "ENENNNENEN", "q": 10, "seed_exponent": 3, "r": 4, "EE(r)": 4, "v": "NENEN", "state": 8, "PN": "N"}
+ROW H {"operations": ["D5"], "child": "(1,1,1,0,0,1,d,1,1)", "kind": "variable", "u": "ENENENNNEN", "q": 10, "seed_exponent": 3, "r": 4, "EE(r)": 4, "v": "NENEN", "state": 8, "PN": "N"}
+ROW H {"operations": ["D6"], "child": "(1,1,1,0,1,0,d,1,1)", "kind": "variable", "u": "ENENENNENN", "q": 2, "seed_exponent": 3, "r": 4, "EE(r)": 4, "v": "NENEN", "state": 8, "PN": "N"}
+ROW H {"operations": ["D7"], "child": "(1,1,1,0,1,1,d-1,1,1)", "kind": "variable", "u": "ENENENNENEN", "q": 5, "seed_exponent": 2, "r": 5, "EE(r)": 5, "v": "NENEN", "state": 2, "PN": "P"}
+ROW H {"operations": ["D8"], "child": "(1,1,1,0,1,1,d,0,1)", "kind": "variable", "u": "ENENENNENEN", "q": 5, "seed_exponent": 3, "r": 8, "EE(r)": 8, "v": "NNEN", "state": 8, "PN": "N"}
+ROW H {"operations": ["D9"], "child": "(1,1,1,0,1,1,d,1,0)", "kind": "variable", "u": "ENENENNENEN", "q": 5, "seed_exponent": 3, "r": 8, "EE(r)": 8, "v": "NENN", "state": 2, "PN": "P"}
+ROW H {"operations": ["M12"], "child": "(2,1,0,1,1,d,1,1)", "kind": "variable", "u": "EENENNENEN", "q": 2, "seed_exponent": 3, "r": 4, "EE(r)": 4, "v": "NENEN", "state": 8, "PN": "N"}
+ROW H {"operations": ["M23"], "child": "(1,2,0,1,1,d,1,1)", "kind": "variable", "u": "ENEENNENEN", "q": 9, "seed_exponent": 3, "r": 11, "EE(r)": 11, "v": "NENEN", "state": 14, "PN": "P"}
+ROW H {"operations": ["M34", "M45"], "child": "(1,1,1,1,1,d,1,1)", "kind": "variable", "u": "ENENENENEN", "q": 3, "seed_exponent": 3, "r": 11, "EE(r)": 11, "v": "NENEN", "state": 14, "PN": "P"}
+ROW H {"operations": ["M56"], "child": "(1,1,1,0,2,d,1,1)", "kind": "variable", "u": "ENENENNEEN", "q": 2, "seed_exponent": 3, "r": 4, "EE(r)": 4, "v": "NENEN", "state": 8, "PN": "N"}
+ROW H {"operations": ["M67"], "child": "(1,1,1,0,1,d+1,1,1)", "kind": "variable", "u": "ENENENNEN", "q": 5, "seed_exponent": 4, "r": 5, "EE(r)": 5, "v": "NENEN", "state": 2, "PN": "P"}
+ROW H {"operations": ["M78"], "child": "(1,1,1,0,1,1,d+1,1)", "kind": "variable", "u": "ENENENNENEN", "q": 5, "seed_exponent": 4, "r": 5, "EE(r)": 5, "v": "NEN", "state": 8, "PN": "N"}
+ROW H {"operations": ["M89"], "child": "(1,1,1,0,1,1,d,2)", "kind": "variable", "u": "ENENENNENEN", "q": 5, "seed_exponent": 3, "r": 8, "EE(r)": 8, "v": "NEEN", "state": 2, "PN": "P"}
+ROW H {"operations": ["drop"], "child": "(1,1,1,0,1,1,d,1)", "kind": "variable", "u": "ENENENNENEN", "q": 5, "seed_exponent": 3, "r": 8, "EE(r)": 8, "v": "NEN", "state": 5, "PN": "N"}
+NONTRIVIAL_COLLISION {"family": "H", "left": ["M67"], "right": ["M78"], "kind": "excluded_root", "equations": [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [1, 0], [-1, 0], [0, 0]], "root": "0"}
+NONTRIVIAL_COLLISION {"family": "H", "left": ["M67"], "right": ["drop"], "kind": "inconsistent_roots", "equations": [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [1, 0], [-1, 1], [0, 0]], "roots": ["0", "1"]}
+TABLE_COUNTS {"family": "H", "raw": 17, "distinct": 16, "P": 6, "pair_count": 120, "pair_results": {"different_length": 63, "constant_contradiction": 55, "excluded_root": 1, "inconsistent_roots": 1}}
+LEGAL_EDGE {"name": "original D4", "from": "(1,1,1,1,1,1,p,1,1)", "op": "D4", "to": "(1,1,1,0,1,1,p,1,1)", "justification": "identity only; original ledger exact tuple"}
+LEGAL_EDGE {"name": "H drop", "from": "(1,1,1,0,1,1,p,1,1)", "op": "drop", "to": "(1,1,1,0,1,1,p,1)", "justification": "R remains conditional; R=2 would imply H!=2"}
+LEGAL_EDGE {"name": "R D1 child drop", "from": "(1,1,0,1,1,p,1)", "op": "drop", "to": "(1,1,0,1,1,p)", "justification": "accepted odd B SG2; implies A!=2 only"}
+LEGAL_EDGE {"name": "R drop child D1", "from": "(1,1,1,0,1,1,p)", "op": "D1", "to": "(1,1,0,1,1,p)", "justification": "accepted odd B SG2; implies T!=2 only"}
+LEGAL_EDGE {"name": "R I child", "from": "(1,1,1,1,1,p,1)", "op": "D7", "to": "(1,1,1,1,1,p,0)", "justification": "accepted FiveOddTerminal SG1 d>=3; implies I!=1"}
+LEGAL_EDGE {"name": "Y D3", "from": "(2,0,1,p,1)", "op": "D5", "to": "(2,0,1,p,0)", "justification": "accepted D6 OldB SG1 for odd d>=3"}
+LEGAL_EDGE {"name": "Y D4", "from": "(2,0,2,p-1,1)", "op": "D5", "to": "(2,0,2,p-1,0)", "justification": "new E_(d-1) SG1; even d-1>=2, E before Y"}
+LEGAL_EDGE {"name": "Y drop", "from": "(2,0,2,p)", "op": "M12", "to": "(2,2,p)", "justification": "accepted M34 Old22 SG1 for positive odd d; d>=3 here"}
+LEGAL_EDGE {"name": "L D5", "from": "(2,0,0,p,0)", "op": "D1", "to": "(1,0,0,p,0)", "justification": "accepted Four III B_c SG1 for positive even c"}
+LEGAL_EDGE {"name": "L zero-merge", "from": "(2,0,p,1)", "op": "D1", "to": "(1,0,p,1)", "justification": "accepted TerminalTwo U_c SG1 for positive even c"}
+LEGAL_EDGE {"name": "X exclusion", "from": "(2,0,0,1,p,1)", "op": "M45", "to": "(2,0,0,p+1,1)", "justification": "new L_(d+1) SG1; even d+1>=4"}
+LEGAL_EDGE {"name": "Ezero exclusion", "from": "(2,0,0,p,0)", "op": "D1", "to": "(1,0,0,p,0)", "justification": "accepted Four III positive even c; SG1 target, no Ezero exact value"}
+LEGAL_EDGE {"name": "A D1", "from": "(1,0,1,1,p,1)", "op": "M12", "to": "(1,1,1,p,1)", "justification": "accepted ThreeOdd SG1 for positive odd d"}
+LEGAL_EDGE {"name": "A D5", "from": "(1,1,0,1,0,p,1)", "op": "M12", "to": "(2,0,1,0,p,1)", "justification": "accepted Wv SG1 odd d>=3"}
+LEGAL_EDGE {"name": "A D7 Delta", "from": "(1,1,0,1,1,p,0)", "op": "M12", "to": "(2,0,1,1,p,0)", "justification": "accepted Vstar SG1 odd d>=3"}
+LEGAL_EDGE {"name": "A M45", "from": "(1,1,0,2,p,1)", "op": "M12", "to": "(2,0,2,p,1)", "justification": "new Y SG1, proved without A"}
+LEGAL_EDGE {"name": "A M67", "from": "(1,1,0,1,1,p+1)", "op": "M12", "to": "(2,0,1,1,p+1)", "justification": "accepted EvenV c=d+1 even>=4, allowed c>=0"}
+LEGAL_EDGE {"name": "Cgap rejected X reply", "from": "(1,1,0,0,1,p,1)", "op": "M12", "to": "(2,0,0,1,p,1)", "justification": "X!=1; this edge supplies no SG1 reply"}
+LEGAL_EDGE {"name": "Cgap SG2 reply", "from": "(1,1,0,0,1,p,1)", "op": "M34", "to": "(1,1,0,1,p,1)", "justification": "accepted SecondZero SG2 odd d>=3; proves Cgap!=2 only"}
+LEGAL_EDGE {"name": "H D2", "from": "(1,0,1,0,1,1,p,1,1)", "op": "D9", "to": "(1,0,1,0,1,1,p,1,0)", "justification": "SG1 from independently sealed terminal review"}
+LEGAL_EDGE {"name": "H D3", "from": "(1,1,0,0,1,1,p,1,1)", "op": "D9", "to": "(1,1,0,0,1,1,p,1,0)", "justification": "accepted Old Theorem3 on exact OAE prefix and Y_d(1)"}
+OAE_GEOMETRY {"increments": [1, 1, 0, 0, 1, 1], "rows_top_down": [4, 3, 2, 2, 2, 1], "columns_left_right": [6, 5, 2, 1], "word": "ENENNNENEN", "suffix": "(d,1,0)", "domain": "odd d>=3; n=1"}
+LEGAL_EDGE {"name": "H D6", "from": "(1,1,1,0,1,0,p,1,1)", "op": "D9", "to": "(1,1,1,0,1,0,p,1,0)", "justification": "accepted D6 T2old SG1, odd d>=3"}
+LEGAL_EDGE {"name": "H D8", "from": "(1,1,1,0,1,1,p,0,1)", "op": "D9", "to": "(1,1,1,0,1,1,p,0,0)", "justification": "accepted D8 support B SG1, odd d>=3 independently of narrower old main"}
+LEGAL_EDGE {"name": "H M12", "from": "(2,1,0,1,1,p,1,1)", "op": "D8", "to": "(2,1,0,1,1,p,1,0)", "justification": "accepted exact P1=(2,1,0,1,1) prefix SG1, odd d>=3"}
+LEGAL_EDGE {"name": "H M56", "from": "(1,1,1,0,2,p,1,1)", "op": "D8", "to": "(1,1,1,0,2,p,1,0)", "justification": "SG1 from independently sealed terminal review"}
+LEGAL_EDGE {"name": "H M78", "from": "(1,1,1,0,1,1,p+1,1)", "op": "M34", "to": "(1,1,1,1,1,p+1,1)", "justification": "accepted FiveEven c=d+1 even>=4 gives SG1"}
+LEGAL_EDGE {"name": "H D1 endpoint", "from": "(1,1,0,1,1,p,1,1)", "op": "drop", "to": "(1,1,0,1,1,p,1)", "justification": "A conditional, no value assigned"}
+LEGAL_EDGE {"name": "R endpoint", "from": "(1,1,1,0,1,1,p,1)", "op": "D1", "to": "(1,1,0,1,1,p,1)", "justification": "A conditional, no value assigned"}
+LEGAL_EDGE {"name": "H O candidate", "from": "(1,1,1,0,0,1,p,1,1)", "op": "D9", "to": "(1,1,1,0,0,1,p,1,0)", "justification": "candidate only; no SG1 theorem supplied"}
+R_MEX_PARTITION {"zero": ["D2", "D3", "D5", "D6", "D8", "M12", "M56", "M78"], "known_not2": ["D1", "drop"], "need_not2": ["D7", "M23", "M34", "M67"], "possible_one_witnesses": ["D1", "D7", "M23", "M67", "drop"], "known_not1": ["M34"]}
+CONDITIONAL_MEX_PARTITION {"family": "A", "zero": ["D6", "M12", "M23", "M56"], "proved_not1": ["D1", "D5", "D7", "M45", "M67", "drop"], "remaining_not1_conditions": ["D2", "D4"]}
+CONDITIONAL_MEX_PARTITION {"family": "H", "zero": ["D7", "D9", "M23", "M34", "M67", "M89"], "proved_not1": ["D2", "D3", "D6", "D8", "M12", "M56", "M78"], "remaining_not1_conditions": ["D1", "D5", "drop"]}
+LEGAL_EDGE {"name": "Bgap U4", "from": "(1,0,1,1,p,1)", "op": "M12", "to": "(1,1,1,p,1)", "justification": "accepted ThreeOdd SG1 odd d>=3"}
+LEGAL_EDGE {"name": "Bgap U5", "from": "(1,0,0,1,p+1,1)", "op": "M56", "to": "(1,0,0,1,p+2)", "justification": "accepted Four H_(d+2) SG1 positive odd>=5"}
+BGAP_REFINEMENT {"old_five_representatives": ["D5", "D6", "D7", "M12", "M56"], "two_actual_reply_removals": ["M12", "M56"], "remaining_U1_U2_U3": ["D5", "D6", "D7"], "conclusion": "SG(Bgap)=1 iff all three avoid1; no unconditional Bgap value"}
+TOTALS {"raw": 70, "distinct": 62, "P": 30, "affine_pairs": 335, "pair_results": {"different_length": 180, "constant_contradiction": 144, "excluded_root": 6, "inconsistent_roots": 5}, "literal_edges": 31}
+REVIEWER_CHECKER_RESULT: exact assertions satisfied; no conditional value assumed; mathematical grade in sealed report

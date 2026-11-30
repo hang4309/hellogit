@@ -1,0 +1,154 @@
+# D4 main-author execution and correction provenance
+
+Fixed input: b7084d4cd0c3bdc12126109f3278a7b51a7d896c. Author only; no independent grade is claimed.
+
+## Actual executions
+
+Six mathematical executions occurred: inventory_v1 through inventory_v5, then replies_v1. All six returned exit 0. Each retains its executed Python source, full stdout/stderr, numeric exit-status file and produced JSON ledger. The inventory scripts import only the author's newly written inventory_v1 helper. The old DFA source is AST-read as literal constants; it is never imported or executed. No old proof/test/certificate was run.
+
+- inventory_v1 reconstructed H and A.
+- inventory_v2 reconstructed X,Y and Bgap (label A_D2), with no positive SG assignments.
+- inventory_v3 reconstructed EX,EY,Ezero and Z. Ezero's non-P first child invalidated the proposed all-P route; no assertion failure occurred because the exploratory program reported actual states instead of asserting conjectural ones.
+- inventory_v4 reconstructed R, the final-deletion interface.
+- inventory_v5 reconstructed K_even=(2,c,1) and L_even=(2,0,0,c,1) on the even c>=2 P/N domain. Only L receives a new positive theorem, restricted to c>=4. K is archived exploration, not a proof dependency.
+- replies_v1 checked 27 specifically listed affine one-step identities, including the unproved O-to-T5 candidate as an identity only, one exact fixed OAE prefix, and byte identity of 18 accepted sources against the fixed git commit. It did not rerun any complete table, DFA classification or prior certificate.
+
+append_proof.py and freeze_author.py are document-assembly/byte-recording programs, not new mathematics. The initial R-only text was assembled into the final manuscript before any proof was frozen. Source files retain actual current file modification metadata; individual inventory execution start timestamps were not separately recorded, and no fabricated start times are supplied.
+
+## Prefreeze corrections and rejected hypotheses
+
+1. An informal proposed R witness set wrongly removed A and R's drop child merely because they have SG-2 replies. This was caught while writing the first proof text and immediately corrected in a message to the parent. A move to value two excludes two, not one. The frozen Section 3 retains A and the drop child in the one-witness disjunction.
+2. The initial idea to use X=(2,0,0,1,d,1) as an SG-1 target fails. Its M45 reaches L_(d+1), whose complete mex proves value one for even parameter >=4. Thus X!=1. An attempted terminal support Ezero=(2,0,0,c,0) also cannot be one: D1 reaches the old value-one (1,0,0,c,0).
+3. An informal expectation that L's central predecessor was P was rejected by inventory_v5's actual state 5. The final proof uses the exact accepted odd predecessor value two, restricting L to c>=4. No false P assertion was frozen.
+4. The draft citation for old (2,2,d)=1 was initially mistyped as M34 Section 4.1; source reading corrected it to Section 5.1 before freeze.
+5. No Bgap value was ever accepted. Its author's five-condition frozen residual was read only after a hash match. The main manuscript supplies two additional old-value replies, reducing that residual to three. The companion bytes remain unchanged.
+6. Main-author candidates EX, K_even, Z and the full X option inventory remain archived exploration. There is no general OAE positive-value preservation, no SG evaluator, recursion, game-tree expansion or parameter sweep, and no hidden positive nimber lookup.
+
+## Incoming mathematical handoffs
+
+Only frozen proof text was read for the companion terminal support and gap support. No author checker, transcript or success claim from those authors was used as independent certification. Frozen SHA-256 values were verified before read:
+
+- Terminal support: 77f95920555b5e28e3b6d96ff79df5062a8610664595d820c680720df5aca7df.
+- Gap support: d07d2a06fa4c053b164677d5bb51c3ca5d9579a18d6ac504b446891f5f8b063c.
+
+The main proof and both companions still require separate Reviewer and fresh-context Verifier review before promotion.
+# D4 short-gap author provenance
+
+This role drafted a short support and a conditional residual theorem. It did not independently grade them, alter the repository, or publish externally.
+
+## Actual mathematical executions
+
+| Run | Source | Exit | Actual scope |
+|---|---|---:|---|
+| 01 | checker.py | 0 | Complete S_even and B_odd named one-step tables, 60 affine pair obligations, exact finite DFA seeds and EE fixed points. |
+| 02 | terminal_checker.py | 0 | Exploratory named T=(1,0,0,1,1,d,0) and Y=(1,0,1,1,d,0) immediate tables and DFA profiles; no positive values inferred. |
+| 03 | even_checker.py | 1 | Attempted B_even then B0 inventory. Failed within B_even at child (1,0,0,1,1,c-1,1) because the c=2 seed state 6 is not fixed by EE (it goes to 11). B_even unfinished, B0 never reached, no even-B claim. |
+| 04 | reply_checks.py | 0 | Only six displayed reply identities and five fixed-source byte/hash bindings. No previous table or finite-state proof rerun. |
+
+Every run directory contains the exact executed source snapshot, stdout, stderr, UTC timestamps and actual process exit code. There were no repaired versions or repeated executions after run 03. An attempted display of run 03's empty stdout as JSON also failed with JSONDecodeError; this was an output-reading failure, not another mathematical execution. Its content is reproduced below because that read was not wrapped in the mathematical recorder:
+
+```
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+```
+
+## Corrected preliminary hypothesis
+
+Before the full B ledger was inspected, the author tentatively suggested B=1 might follow from two short replies. The full run 01 ledger instead has eight N children. The author immediately corrected the tentative message to the parent and did not assert B=1 in the manuscript. Only three N rows are closed (D4, M45, M67); five remain exactly as stated in the residual equivalence. This correction is conceptual completeness, not a changed SG result or hidden accepted draft.
+
+## Accepted versus exploratory scope
+
+The manuscript proves S_c=1 for all even c>=0 and Z_d!=1 for odd d>=3, then states the complete five-condition equivalence for B. The attempted even-B branch, exploratory T/Y inventories and any suggestion of B or A values are not mathematical premises. The actual base S0 is an accepted source theorem. No SG evaluator, game-tree expansion, sweep, old mathematical executable or CI was run. New author checkers use only immediate legal operations, fixed DFA literals, exact affine identities, explicit single replies and static source matching.
+# Terminal-support author provenance
+
+Role: root as author of the terminal-support manuscript. This is author
+evidence, not an independent mathematical judgment. Fixed source commit:
+`b7084d4cd0c3bdc12126109f3278a7b51a7d896c`.
+
+## Actual mathematical execution history
+
+| Run | Executed source | Actual exit | Scope |
+|---|---|---:|---|
+| 01 | `inventory.py` | 0 | Named one-step T2, T5, T56 tables, all-domain DFA profiles and affine collisions |
+| 02 | `short_inventory.py` | 0 | Named one-step V0,V2,F0,F1,F2,E tables and the same exact checks; E means c=d+1>=4 |
+| 03 | `finalize_math.py` | 0 | Read the recorded inventories; check exactly five specified legal replies and OAE geometry of S2/S4; assemble the math text |
+
+Each run directory contains the executed source bytes, unabridged stdout,
+stderr, timestamps, source hash and inner exit code. The command output
+for run 01 was truncated only in the interactive display; the saved stdout
+is complete. Later compact table displays read saved JSON and did not rerun
+the mathematical checks. There were no failed mathematical executions by
+this author in this turn.
+
+The three final principal candidates were initially T2,T5,T56. The complete
+tables left four N rows for T5; it was not proved. Further expressly named
+short candidates V0,F0,F1,E also had N exceptions, so the hoped-for all-P
+shortcut did not hold for them. Their exact inventories are retained, but
+none is assigned a positive value or used as a theorem dependency. Only
+V2,F2,T2,T56 appear in the frozen proved scope. Their totals are 49 raw
+operations, 40 distinct successors, 35 P rows, five actual SG-1 replies and
+188 distinct-row pair comparisons.
+
+After run 03, before any handoff, the title was corrected from "three
+terminal replies" to "two terminal replies". The unchanged mathematical
+body proves four families: two principal terminal replies and two shorter
+supports. Both the executed assembly source and its original output hash
+remain in run 03; `MATH_BINDING.json` discloses the title-only correction.
+
+## Source and independence boundary
+
+The old automaton program was parsed for literal data via AST; it was
+never imported or executed. No SG evaluation/recursion, game-tree
+expansion, parameter sampling/sweep, old test/certificate or CI was run.
+Only exact Old Theorem 3 with the OAE prefixes S2 and S4 and suffix
+(d,1,0) is used for positive input values.
+
+The author read accepted repository documents and exchanged research
+directions with the main author. The author did not read any new Reviewer
+or Verifier result while drafting this frozen mathematical object. The
+separate roles receive its hash and proof text, without author code or
+output, before their own mathematical judgments. Later root publication
+integration may read their sealed reports; that is a separate phase and
+must not be represented as an independent grade by this author.
+
+No value is concluded for original D4, its endpoint candidate A, its
+unresolved T5 terminal target, or the original parent X_d(6,2).
+# Odd-gap supplement author provenance
+
+Role: root as author, not independent reviewer. Fixed accepted input is
+`b7084d4cd0c3bdc12126109f3278a7b51a7d896c`. The only new external
+mathematical dependency is the proof-only frozen even-S manuscript with
+SHA-256 `d07d2a06fa4c053b164677d5bb51c3ca5d9579a18d6ac504b446891f5f8b063c`.
+Its hash was verified before reading. The later main author's equivalent
+U4/U5 observations were known, but no main-author checker/output or
+Reviewer/Verifier mathematical judgment was used to draft this note.
+
+## Actual mathematical executions
+
+| Run | Source | Inner exit | Scope |
+|---|---|---:|---|
+| 01 | `inventory.py` | 0 | Only named J=(1,0,2,d) and W=(1,0,0,2,d,0), complete one-step tables, exact affine collisions and DFA seed/EE identities |
+| 02 | `finalize_math.py` | 0 | Read recorded inventories; check eight specified legal replies; bind exact old sources and frozen S input; assemble proof |
+
+The inventory's general affine/move bookkeeping was copied from this
+same root author's fresh terminal-support helper, not from any accepted
+repository program. Its executed bytes are preserved in run 01.
+No old checker was imported or executed. The mathematical runs each
+completed once; there were no failed runs or repetitions. Subsequent
+terminal displays read saved output only.
+
+After assembly and before handoff, equation (2)'s escaped whitespace
+was replaced by explicit `quad` spacing. No formula, tuple, condition,
+reply, domain or proof paragraph changed. The original executed source
+and output hash remain archived; `MATH_BINDING.json` discloses this
+format-only correction and binds the actually handed-off frozen bytes.
+
+This supplement proves J and W and eliminates U3 from the companion's
+B residual. It also checks the U4/U5 replies explicitly, so its final
+two-condition equivalence depends on the companion's complete table
+and fixed sources, without relying on the main author's later stage.
+It does not decide either remaining condition, B's value, A's value,
+original D4, or the original parent's value.
+
+No SG evaluator/recursion, game-tree expansion, parameter sampling,
+parameter sweep, old test/certificate or CI execution was used.
+Independent mathematical acceptance is required before publication.

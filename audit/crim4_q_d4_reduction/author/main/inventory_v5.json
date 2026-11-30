@@ -1,0 +1,394 @@
+[
+  {
+    "name": "K_even",
+    "parent": "(2,d-1,1)",
+    "raw": 6,
+    "distinct": 6,
+    "pairs": 15,
+    "rows": [
+      {
+        "ops": [
+          "D1"
+        ],
+        "child": "(1,d-1,1)",
+        "tuple": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "profile": {
+          "prefix": "EN",
+          "seed_exponent": 2,
+          "q": 3,
+          "r": 9,
+          "tail": "NEN",
+          "state": 12
+        },
+        "P": false
+      },
+      {
+        "ops": [
+          "D2"
+        ],
+        "child": "(2,d-2,1)",
+        "tuple": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            -2
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "profile": {
+          "prefix": "EEN",
+          "seed_exponent": 1,
+          "q": 5,
+          "r": 8,
+          "tail": "NEN",
+          "state": 5
+        },
+        "P": false
+      },
+      {
+        "ops": [
+          "D3"
+        ],
+        "child": "(2,d-1,0)",
+        "tuple": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "profile": {
+          "prefix": "EEN",
+          "seed_exponent": 2,
+          "q": 5,
+          "r": 5,
+          "tail": "NN",
+          "state": 5
+        },
+        "P": false
+      },
+      {
+        "ops": [
+          "M12"
+        ],
+        "child": "(d+1,1)",
+        "tuple": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "profile": {
+          "prefix": "",
+          "seed_exponent": 4,
+          "q": 0,
+          "r": 2,
+          "tail": "NEN",
+          "state": 5
+        },
+        "P": false
+      },
+      {
+        "ops": [
+          "M23"
+        ],
+        "child": "(2,d)",
+        "tuple": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "profile": {
+          "prefix": "EEN",
+          "seed_exponent": 3,
+          "q": 5,
+          "r": 8,
+          "tail": "N",
+          "state": 5
+        },
+        "P": false
+      },
+      {
+        "ops": [
+          "drop"
+        ],
+        "child": "(2,d-1)",
+        "tuple": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "profile": {
+          "prefix": "EEN",
+          "seed_exponent": 2,
+          "q": 5,
+          "r": 5,
+          "tail": "N",
+          "state": 2
+        },
+        "P": true
+      }
+    ]
+  },
+  {
+    "name": "R_even",
+    "parent": "(2,0,0,d-1,1)",
+    "raw": 8,
+    "distinct": 6,
+    "pairs": 15,
+    "rows": [
+      {
+        "ops": [
+          "D1"
+        ],
+        "child": "(1,0,0,d-1,1)",
+        "tuple": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "profile": {
+          "prefix": "ENNN",
+          "seed_exponent": 2,
+          "q": 3,
+          "r": 9,
+          "tail": "NEN",
+          "state": 12
+        },
+        "P": false
+      },
+      {
+        "ops": [
+          "D4"
+        ],
+        "child": "(2,0,0,d-2,1)",
+        "tuple": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            -2
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "profile": {
+          "prefix": "EENNN",
+          "seed_exponent": 1,
+          "q": 5,
+          "r": 8,
+          "tail": "NEN",
+          "state": 5
+        },
+        "P": false
+      },
+      {
+        "ops": [
+          "D5"
+        ],
+        "child": "(2,0,0,d-1,0)",
+        "tuple": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "profile": {
+          "prefix": "EENNN",
+          "seed_exponent": 2,
+          "q": 5,
+          "r": 5,
+          "tail": "NN",
+          "state": 5
+        },
+        "P": false
+      },
+      {
+        "ops": [
+          "M12",
+          "M23",
+          "M34"
+        ],
+        "child": "(2,0,d-1,1)",
+        "tuple": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "profile": {
+          "prefix": "EENN",
+          "seed_exponent": 2,
+          "q": 2,
+          "r": 2,
+          "tail": "NEN",
+          "state": 5
+        },
+        "P": false
+      },
+      {
+        "ops": [
+          "M45"
+        ],
+        "child": "(2,0,0,d)",
+        "tuple": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "profile": {
+          "prefix": "EENNN",
+          "seed_exponent": 3,
+          "q": 5,
+          "r": 8,
+          "tail": "N",
+          "state": 5
+        },
+        "P": false
+      },
+      {
+        "ops": [
+          "drop"
+        ],
+        "child": "(2,0,0,d-1)",
+        "tuple": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "profile": {
+          "prefix": "EENNN",
+          "seed_exponent": 2,
+          "q": 5,
+          "r": 5,
+          "tail": "N",
+          "state": 2
+        },
+        "P": true
+      }
+    ]
+  }
+]

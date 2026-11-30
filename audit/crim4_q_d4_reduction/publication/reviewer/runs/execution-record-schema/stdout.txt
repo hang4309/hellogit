@@ -1,0 +1,796 @@
+author/even_gap/run03/run.json
+{
+  "started": "2026-11-30T13:13:51.658496+00:00",
+  "finished": "2026-11-30T13:13:51.699664+00:00",
+  "source_sha256": "11e7132abf36a634c286745ec419d4f4d7112c96abbc802d4fa5bf6c08983dcf",
+  "exit_code": 1,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/ed9e1de5dec9/q_d4_gap_author/even_checker.py"
+  ]
+}
+
+author/terminal/run_01/execution.json
+{
+  "started": "2026-11-30T13:07:04.512852+00:00",
+  "finished": "2026-11-30T13:07:04.545742+00:00",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/ed9e1de5dec9/q_d4_terminal_author/inventory.py"
+  ],
+  "source_sha256": "e99197982dcc5e33a3927e771fb3afc21dfada8ab2f946a40a2aa9b888df93ab",
+  "exit_code": 0
+}
+
+author/odd_gap/run_01/execution.json
+{
+  "started": "2026-11-30T13:22:21.848380+00:00",
+  "finished": "2026-11-30T13:22:21.908386+00:00",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/ed9e1de5dec9/q_d4_odd_gap_author/inventory.py"
+  ],
+  "source_sha256": "c9c6a3d314af9bcff09bd67708c49f783075b704aee6b3d12664b93aa86fa3f3",
+  "exit_code": 0
+}
+
+author/m45_exploration/run01/execution.json
+{
+  "exit_code": 0,
+  "source_sha256": "e37bb7be190056b8a7829c02f1701bcbdbbd9d82867c5b929cbb8a284faec1f0",
+  "utc": "2026-11-30T13:05:58.019177+00:00"
+}
+
+reviewer/MATH_EXECUTION_INVENTORY.json
+{
+  "counting_rule": "A captured payload invocation counts once; its nested git reads are additionally counted as their own recorded subprocesses. Recording/sealing wrappers, apply_patch file writes, and skill-provider reads are not separate payloads. No author execution history is included.",
+  "captured_payload_invocations": 26,
+  "nested_accepted_git_reads": 24,
+  "initial_hash_and_read_commands": 2,
+  "total_recorded_command_invocations": 52,
+  "failed_recorded_commands": 0,
+  "mathematical_checker_invocations": 4,
+  "failed_mathematical_checker_invocations": 0,
+  "captured_payload_records": [
+    {
+      "run": "accepted-source-read",
+      "command": [
+        "python",
+        "/workspace/scratch/ed9e1de5dec9/q_d4_review/read_accepted.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf75060a21cf55f85aff35ee6202521a24a0528e92a75ffe90860dd31308b5e5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "executed_source_sha256": "fe8551009f622287a1fa7775f59fd502ebaba1a667a4170064e5b4c583bdccff"
+    },
+    {
+      "run": "gap-accepted-source-read",
+      "command": [
+        "python",
+        "/workspace/scratch/ed9e1de5dec9/q_d4_review/read_gap_accepted.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "7a34084300ff23cc26be127ce4813b27d6015b94b27e17cbbcd237ae92520811",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "executed_source_sha256": "ab2c07cf457301ad4d9df8b92ff9755bfe2ee0a7c3424d4186d65935998107a9"
+    },
+    {
+      "run": "gap-four-domain-base",
+      "command": [
+        "sed",
+        "-n",
+        "607,742p",
+        "/workspace/scratch/ed9e1de5dec9/q_d4_review/accepted_gap/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "d1ebdd0b60a81ca6a1d95236043e6532fcf7d4a3886eb846383bd2f126e3f0ed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "run": "gap-four-domain-h",
+      "command": [
+        "sed",
+        "-n",
+        "408,438p",
+        "/workspace/scratch/ed9e1de5dec9/q_d4_review/accepted_gap/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "186ac537f54db2e3d5758396e613ffee8a319f5fe7f7487222b039cdcb3cd1c2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "run": "gap-four-headings",
+      "command": [
+        "rg",
+        "-n",
+        "^#|hook|B_2|H_c|Y_c|3.1|2.2",
+        "/workspace/scratch/ed9e1de5dec9/q_d4_review/accepted_gap/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "f3c7c58399f6a840769c8b0e83258ac6f8af545a266c8a569c5939f781a87695",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "run": "gap-math-hash",
+      "command": [
+        "sha256sum",
+        "/workspace/scratch/ed9e1de5dec9/q_d4_gap_author/frozen/CRIM4_Q_D4_GAP_S_SUPPORT.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "1ef3672b1c798eb791b20e79084e793fe7e9fe26b25c403c794485948164282c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "run": "gap-math-read",
+      "command": [
+        "cat",
+        "/workspace/scratch/ed9e1de5dec9/q_d4_gap_author/frozen/CRIM4_Q_D4_GAP_S_SUPPORT.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "d07d2a06fa4c053b164677d5bb51c3ca5d9579a18d6ac504b446891f5f8b063c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "run": "gap-s2-domain-k",
+      "command": [
+        "sed",
+        "-n",
+        "76,125p",
+        "/workspace/scratch/ed9e1de5dec9/q_d4_review/accepted_gap/CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "f0de1b427511cc42191ced53ce4ca16cac964d33bfee38584717f4bbf41c2da1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "run": "gap-s2-headings",
+      "command": [
+        "rg",
+        "-n",
+        "^#|K_c|2.1|1,d,1",
+        "/workspace/scratch/ed9e1de5dec9/q_d4_review/accepted_gap/CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "5df17b4a42766427c2aa7d7cc3e389adbf5c4d10d336b6bf9fb40cb48087b1b3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "run": "gap-seal-r1",
+      "command": [
+        "python",
+        "/workspace/scratch/ed9e1de5dec9/q_d4_review/seal_gap.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "f37fa03e707333ab4db43065e88df1f4bc782480f8e377b66bdc3f6219539340",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "executed_source_sha256": "acc90b7af842ffc2c70096d0b135ef8fe48d12a8e66fbed1187c5f87910645a5"
+    },
+    {
+      "run": "gap-symbolic-review-r1",
+      "command": [
+        "python",
+        "/workspace/scratch/ed9e1de5dec9/q_d4_review/gap_review.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "b6e78670d0da37c57784719dc507480b7baeda8c3ffdbe7b4ce9ca8163275191",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "executed_source_sha256": "2da143d11a85916a5fe1822ca049da88fefe93c8e744ca4f296092f67550019c"
+    },
+    {
+      "run": "main-accepted-source-read",
+      "command": [
+        "python",
+        "/workspace/scratch/ed9e1de5dec9/q_d4_review/read_main_accepted.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "f232c2b89d5c2b3c6d1566bff27cfa580576ec101b97975b8de8f523eb8cebaf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "executed_source_sha256": "3638c78ad89561bb52b5ba348ad86847a74eabbcc47ead1fd33b8b06a491c07a"
+    },
+    {
+      "run": "main-math-hash",
+      "command": [
+        "sha256sum",
+        "/workspace/scratch/ed9e1de5dec9/q_d4_author/frozen/CRIM4_Q_ORIGINAL_D4_REDUCTION.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "a322aebe86f83f3b695f09882689f48aace675d5fc2d9380659c013f27a3445c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "run": "main-math-read",
+      "command": [
+        "cat",
+        "/workspace/scratch/ed9e1de5dec9/q_d4_author/frozen/CRIM4_Q_ORIGINAL_D4_REDUCTION.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "c0890f4f98208aaee82b2afd04bd9435401bd747928b0ea0aa153c17d5e7ed75",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "run": "main-seal-r1",
+      "command": [
+        "python",
+        "/workspace/scratch/ed9e1de5dec9/q_d4_review/seal_main.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "288288af63cd9c41cb0f7460c82a952137a736ba1c437760ba8b9a75f85fed97",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "executed_source_sha256": "a978c8450dfd4f098fe48a9c1f0cae07ae3c534cec0ee9359c4ede8ccb6481e7"
+    },
+    {
+      "run": "main-source-domains-a",
+      "command": [
+        "python",
+        "/workspace/scratch/ed9e1de5dec9/q_d4_review/main_source_excerpts.py",
+        "a"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "26a5b111e78cc74fa67a1bc5bf973bfe30ca49bd300f631d3df5deee31349a9d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "executed_source_sha256": "7e34b4c61a1650326cc2108fec4818a4da14c464288a562d9decb4837f43b869"
+    },
+    {
+      "run": "main-source-domains-b",
+      "command": [
+        "python",
+        "/workspace/scratch/ed9e1de5dec9/q_d4_review/main_source_excerpts.py",
+        "b"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "aebce8a7a90273384beeead2919c04d8391035e157479aaeedc1757c930bbb8b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "executed_source_sha256": "7e34b4c61a1650326cc2108fec4818a4da14c464288a562d9decb4837f43b869"
+    },
+    {
+      "run": "main-symbolic-review-r1",
+      "command": [
+        "python",
+        "/workspace/scratch/ed9e1de5dec9/q_d4_review/main_review.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "8e4467bc2e96d19696365317254febe9a94a6bcf15c0cfa24b97dfd215487e2e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "executed_source_sha256": "222160346669f1796c7a990dbb9fbbe27d48ffaa74db8172bab24cb0a4f4a34c"
+    },
+    {
+      "run": "math-archive-seal-check",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/ed9e1de5dec9/q_d4_review/validate_math_seals.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "34c21c201f25df0fba55a64f6c75a53de649ab3eef84117b4bdc42d1a3d0992c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "executed_source_sha256": "20c5e4a9fdb5013074337551b0719a010fe6b0057c9cd3a053a1ba73825da1da"
+    },
+    {
+      "run": "odd-gap-math-hash",
+      "command": [
+        "sha256sum",
+        "/workspace/scratch/ed9e1de5dec9/q_d4_odd_gap_author/frozen/CRIM4_Q_D4_ODD_GAP_REPLIES.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "c718655bb52c678591a949195c64b294fdab8edf551119115c0e84b56b5b4713",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "run": "odd-gap-math-read",
+      "command": [
+        "cat",
+        "/workspace/scratch/ed9e1de5dec9/q_d4_odd_gap_author/frozen/CRIM4_Q_D4_ODD_GAP_REPLIES.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "c59dc979f2eacfa1289d9c85786c37f0844f07bf2729b9bf4cb72930f754f51b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "run": "odd-gap-s2-domain",
+      "command": [
+        "sed",
+        "-n",
+        "126,147p",
+        "/workspace/scratch/ed9e1de5dec9/q_d4_review/accepted_gap/CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "c7ad51a1fb32657ab686bf6f118e56b56340e173348846f07257789bf7b93b6f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "run": "odd-gap-seal-r1",
+      "command": [
+        "python",
+        "/workspace/scratch/ed9e1de5dec9/q_d4_review/seal_odd_gap.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "15c37b2e4e07f6179ef14f7e12928caa437eb6d7426c33ce9b70b7db5f113263",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "executed_source_sha256": "99ad0dca2a800875fe745fa09a081131f32a050912c95cc4a8cba3bb41b19046"
+    },
+    {
+      "run": "odd-gap-symbolic-review-r1",
+      "command": [
+        "python",
+        "/workspace/scratch/ed9e1de5dec9/q_d4_review/odd_gap_review.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "4a635c97172aef433f372f4f92935baba6f30e361f7ed0771a2bf06c5b27f0eb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "executed_source_sha256": "7e63a76c1b814ac3f96acae49b3915fba0f3be1bd8707e3a9244e43cf240f27f"
+    },
+    {
+      "run": "terminal-seal-r1",
+      "command": [
+        "python",
+        "/workspace/scratch/ed9e1de5dec9/q_d4_review/seal_terminal.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "dcccc71c54e7017fefa58f746c34f0e354ef8a08373b01b99dfb229c2be6abc9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "executed_source_sha256": "80fb0ac680a312a14ad6dbd9220f6d5dac9fae4f57cb8af8eb23af64aac14951"
+    },
+    {
+      "run": "terminal-symbolic-review-r1",
+      "command": [
+        "python",
+        "/workspace/scratch/ed9e1de5dec9/q_d4_review/terminal_review.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bfc594d947b5a0d61b552e621b281ad7193a3e27078d2ca428ff3e9cbbc3084f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "executed_source_sha256": "231f473e6fd34f6bd26c075c9450f8c4dd48a85c0b2b9b909fbacfe61e2375c6"
+    }
+  ],
+  "nested_git_records": [
+    {
+      "accepted_snapshot": "accepted/CRIM4_COMPOSITION_GAME.md",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "show",
+        "b7084d4cd0c3bdc12126109f3278a7b51a7d896c:research/CRIM4_COMPOSITION_GAME.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "accepted_snapshot": "accepted/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "show",
+        "b7084d4cd0c3bdc12126109f3278a7b51a7d896c:research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "accepted_snapshot": "accepted/crim4_family_automaton_check.py",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "show",
+        "b7084d4cd0c3bdc12126109f3278a7b51a7d896c:research/crim4_family_automaton_check.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "accepted_snapshot": "accepted_gap/CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "show",
+        "b7084d4cd0c3bdc12126109f3278a7b51a7d896c:research/CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "ba5afa2100691d0b2dfd81afb7ab5f86425759957eac5b03fceb0bb3872d06e9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "accepted_snapshot": "accepted_gap/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "show",
+        "b7084d4cd0c3bdc12126109f3278a7b51a7d896c:research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "accepted_snapshot": "accepted_gap/CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "show",
+        "b7084d4cd0c3bdc12126109f3278a7b51a7d896c:research/CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "8b8edb6232abf95dd0000267d123f4fda0032efaf223530adc88b1369ea16fb1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "accepted_snapshot": "accepted_main/CRIM4_COMPOSITION_GAME.md",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "show",
+        "b7084d4cd0c3bdc12126109f3278a7b51a7d896c:research/CRIM4_COMPOSITION_GAME.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "accepted_snapshot": "accepted_main/CRIM4_Q_FIVE_LEFT_EVEN_INTERFACE.md",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "show",
+        "b7084d4cd0c3bdc12126109f3278a7b51a7d896c:research/CRIM4_Q_FIVE_LEFT_EVEN_INTERFACE.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "89f0e441bba2935dd9918ee396d9f893554895f968af07050fcbb0e32f3acc58",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "accepted_snapshot": "accepted_main/CRIM4_Q_FIVE_LEFT_ODD_TERMINAL_ZERO.md",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "show",
+        "b7084d4cd0c3bdc12126109f3278a7b51a7d896c:research/CRIM4_Q_FIVE_LEFT_ODD_TERMINAL_ZERO.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "6c67668167c390e86075a00db03baf96cb8e2870e65e71e51b4d558eaa7f70b3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "accepted_snapshot": "accepted_main/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "show",
+        "b7084d4cd0c3bdc12126109f3278a7b51a7d896c:research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "accepted_snapshot": "accepted_main/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "show",
+        "b7084d4cd0c3bdc12126109f3278a7b51a7d896c:research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "accepted_snapshot": "accepted_main/CRIM4_Q_SECOND_ZERO_LAST_REPLY.md",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "show",
+        "b7084d4cd0c3bdc12126109f3278a7b51a7d896c:research/CRIM4_Q_SECOND_ZERO_LAST_REPLY.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "ddf2afbdeaa7e46d7b9857f3cd4090049257addda81679b63dd938c957a3b2bd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "accepted_snapshot": "accepted_main/CRIM4_Q_SIX_LEFT_D4_ODD_B.md",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "show",
+        "b7084d4cd0c3bdc12126109f3278a7b51a7d896c:research/CRIM4_Q_SIX_LEFT_D4_ODD_B.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "98a3c8575939f8069d7ac4598a66d7e975a36c25e658864164ff520173f0e57f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "accepted_snapshot": "accepted_main/CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "show",
+        "b7084d4cd0c3bdc12126109f3278a7b51a7d896c:research/CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "1e2e68e2d488a1183a94ac1542b317fb9a781aef5f7704d45fbe1549af036973",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "accepted_snapshot": "accepted_main/CRIM4_Q_SIX_LEFT_D6_TERMINAL_SUPPORTS.md",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "show",
+        "b7084d4cd0c3bdc12126109f3278a7b51a7d896c:research/CRIM4_Q_SIX_LEFT_D6_TERMINAL_SUPPORTS.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "0b17e2660d89c2273a60a7b4dcda1410dc9707442ef96568c3658e851c992583",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "accepted_snapshot": "accepted_main/CRIM4_Q_SIX_LEFT_D8_ODD_SUPPORT.md",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "show",
+        "b7084d4cd0c3bdc12126109f3278a7b51a7d896c:research/CRIM4_Q_SIX_LEFT_D8_ODD_SUPPORT.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "48f1076cc5b0039f7f43799be9ffd748e30967f5743ca05295f28f015301f5ea",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "accepted_snapshot": "accepted_main/CRIM4_Q_SIX_LEFT_EVEN_ROW.md",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "show",
+        "b7084d4cd0c3bdc12126109f3278a7b51a7d896c:research/CRIM4_Q_SIX_LEFT_EVEN_ROW.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "6308267004d537603b81069b3118a760d622118e11293bfaf4f9217935ca401e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "accepted_snapshot": "accepted_main/CRIM4_Q_SIX_LEFT_M34_ODD_SUPPORT.md",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "show",
+        "b7084d4cd0c3bdc12126109f3278a7b51a7d896c:research/CRIM4_Q_SIX_LEFT_M34_ODD_SUPPORT.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "8f7bb04eebcf51448a11649c41a383479cd86728712e491ef99f0a8726316e28",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "accepted_snapshot": "accepted_main/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "show",
+        "b7084d4cd0c3bdc12126109f3278a7b51a7d896c:research/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "a521e2f96f3223818e6a7b663d9b094fff690224c6291e7e5c6286e360a46b8c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "accepted_snapshot": "accepted_main/CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "show",
+        "b7084d4cd0c3bdc12126109f3278a7b51a7d896c:research/CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "94e6abc2f8eb45f484538650b0eaca199c52bd30a403733b144112be6e479a8d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "accepted_snapshot": "accepted_main/CRIM4_Q_SIX_LEFT_V2_ZERO_REPLY_OBSTRUCTION.md",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "show",
+        "b7084d4cd0c3bdc12126109f3278a7b51a7d896c:research/CRIM4_Q_SIX_LEFT_V2_ZERO_REPLY_OBSTRUCTION.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "aed65d89782d07c50251e343d6f2f57c130282fe6004dd6a919576e8afcdce44",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "accepted_snapshot": "accepted_main/CRIM4_Q_TERMINAL_TWO_SUPPORT.md",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "show",
+        "b7084d4cd0c3bdc12126109f3278a7b51a7d896c:research/CRIM4_Q_TERMINAL_TWO_SUPPORT.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "63231e2d79b2bf7d7cdca530aeb1258da2cb1a70dbe9171a16013dc53af98b2f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "accepted_snapshot": "accepted_main/CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "show",
+        "b7084d4cd0c3bdc12126109f3278a7b51a7d896c:research/CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "39894967d3afb38ec7c3937ba17ff3bd679df31a2bf8f6e6b3edef63e9b88126",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "accepted_snapshot": "accepted_main/crim4_family_automaton_check.py",
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/ed9e1de5dec9/open-math-research",
+        "show",
+        "b7084d4cd0c3bdc12126109f3278a7b51a7d896c:research/crim4_family_automaton_check.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    }
+  ],
+  "initial_records": [
+    {
+      "command": [
+        "sha256sum",
+        "/workspace/scratch/ed9e1de5dec9/q_d4_terminal_author/frozen/CRIM4_Q_D4_TERMINAL_SUPPORTS.md"
+      ],
+      "stdout": "77f95920555b5e28e3b6d96ff79df5062a8610664595d820c680720df5aca7df  /workspace/scratch/ed9e1de5dec9/q_d4_terminal_author/frozen/CRIM4_Q_D4_TERMINAL_SUPPORTS.md\n",
+      "stderr": "",
+      "exit_code": 0,
+      "order": "before first content read"
+    },
+    {
+      "command": [
+        "cat",
+        "/workspace/scratch/ed9e1de5dec9/q_d4_terminal_author/frozen/CRIM4_Q_D4_TERMINAL_SUPPORTS.md"
+      ],
+      "stdout_path": "terminal_input.md",
+      "stdout_sha256": "77f95920555b5e28e3b6d96ff79df5062a8610664595d820c680720df5aca7df",
+      "stderr": "",
+      "exit_code": 0
+    }
+  ]
+}
+
+author_seal_readback.json
+[
+  {
+    "directory": "q_d4_author",
+    "manifest": "AUTHOR_MANIFEST.json",
+    "manifest_sha256": "0675f556d19c75c2136b63567e1f8ce9ad4eb52418e2b20177b7f44364cad05d",
+    "checked_files": 29,
+    "checked_bytes": 168439
+  },
+  {
+    "directory": "q_d4_gap_author",
+    "manifest": "AUTHOR_MANIFEST.json",
+    "manifest_sha256": "8d61d94d95df49893b13f0101fb0b85064e7b9a456b98b5839e52ac1631be86f",
+    "checked_files": 24,
+    "checked_bytes": 82929
+  },
+  {
+    "directory": "q_d4_terminal_author",
+    "manifest": "AUTHOR_MANIFEST.json",
+    "manifest_sha256": "539ad51de78a0af6f5de1eafc15df89ca6919a09021cdcaf89ae31edc803b751",
+    "checked_files": 22,
+    "checked_bytes": 201073
+  },
+  {
+    "directory": "q_d4_odd_gap_author",
+    "manifest": "AUTHOR_MANIFEST.json",
+    "manifest_sha256": "91ed688c4c0e79af6b650e15492a0e1996807a8f5e6a417396f2416a3a233d36",
+    "checked_files": 17,
+    "checked_bytes": 75171
+  },
+  {
+    "directory": "q_m45_author",
+    "manifest": "EXPLORATION_MANIFEST.json",
+    "manifest_sha256": "ec5b546cd302879cf55ee70ac078a3cf7760651c29641ad47c5643c8e764ade7",
+    "checked_files": 7,
+    "checked_bytes": 41837
+  },
+  {
+    "directory": "q_continue_audit",
+    "manifest": "AUDIT_MANIFEST.json",
+    "manifest_sha256": "6818f781f566b9c602352c460a5d1cbbdb4c13f0f265704358ad3c102d402941",
+    "checked_files": 5,
+    "checked_bytes": 34576
+  }
+]
+
+MAIN_JSON {'type': "<class 'list'>", 'length': 2}
+MAIN_OUT_PREFIX H (1,1,1,0,1,1,d,1,1) raw 17 distinct 16 P 6
+D1 (1,1,0,1,1,d,1,1) 12 N
+D2 (1,0,1,0,1,1,d,1,1) 8 N
+D3 (1,1,0,0,1,1,d,1,1) 8 N
+D5 (1,1,1,0,0,1,d,1,1) 8 N
+D6 (1,1,1,0,1,0,d,1,1) 8 N
+D7 (1,1,1,0,1,1,d-1,1,1) 2 P
+D8 (1,1,1,0,1,1,d,0,1) 8 N
+D9 (1,1,1,0,1,1,d,1,0) 2 P
+M12 (2,1,0,1,1,d,1,1) 8 N
+M23 (1,2,0,1,1,d,1,1) 14 P
+M34/M45 (1,1,1,1,1,d,1,1) 14 P
+M56 (1,1,1,0,2,d,1,1) 8 N
+M67 (1,1,1,0,1,d+1,1,1) 2 P
+M78 (1,1,1,0,1,1,d+1,1) 8 N
+M89 (1,1,1,0,1,1,d,2) 2 P
+drop (1,1,1,0,1,1,d,1) 5 N
+A (1,1,0,1,1,d,1) r

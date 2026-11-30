@@ -1,0 +1,5 @@
+[
+  "python",
+  "-c",
+  "import json;from pathlib import Path;b=Path(\"/workspace/scratch/ed9e1de5dec9/open-math-research/audit/crim4_q_d4_reduction\");d=json.loads(Path(\"publication_core_manifest.json\").read_text());print(json.dumps(d[\"preservation\"],indent=2));print(json.dumps(json.loads((b/\"publication_body_binding.json\").read_text()),indent=2));g=json.loads((b/\"accepted_reports.json\").read_text());print(json.dumps(g,indent=2))"
+]

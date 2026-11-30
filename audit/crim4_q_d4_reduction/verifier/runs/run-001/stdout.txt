@@ -1,0 +1,1769 @@
+FIXED_HEAD b7084d4cd0c3bdc12126109f3278a7b51a7d896c
+INPUT_SHA256 terminal 77f95920555b5e28e3b6d96ff79df5062a8610664595d820c680720df5aca7df EXPECTED 77f95920555b5e28e3b6d96ff79df5062a8610664595d820c680720df5aca7df MATCH True
+
+MANUSCRIPT terminal 
+# Q: two terminal replies and their shorter supports for original D4
+
+**Status:** author proof, pending independent mathematical review.
+
+**Fixed accepted input:** `b7084d4cd0c3bdc12126109f3278a7b51a7d896c`.
+All parameters in this note are arbitrary odd integers d>=3. Define
+
+$$V_d=(1,0,2,d,1,0),\quad F_d=(3,0,2,d,1,0),$$
+$$T^{(2)}_d=(1,0,1,0,1,1,d,1,0),\quad
+T^{(56)}_d=(1,1,1,0,2,d,1,0).$$
+
+We prove that each of these four exact families has SG 1. The names
+V2,F2,T2,T56 in the tables denote these four families in the same order.
+Only T2 and T56 are principal replies: they are reached by decrementing
+the final 1 of the local D2 and M56 children of
+H_d=(1,1,1,0,1,1,d,1,1), respectively. V2 and F2 are shorter supports.
+No value of H_d, its candidate short endpoint, the original parent
+X_d(6,2), general Q, or a staircase is assumed or concluded.
+
+## 1. Exact accepted inputs and inference rule
+
+[Game](CRIM4_COMPOSITION_GAME.md), Sections 1-2, supplies positive
+coordinate decrement, leading-zero trimming only, adjacent merge and
+final-coordinate deletion. Internal and terminal zeros remain.
+Operation labels in replies are local to the displayed child.
+
+The only accepted positive theorem used is
+[Old Theorem 3](CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md#33-the-sg-1-lifting-theorem),
+with the exact suffix Y_d(1)=(d,1,0) and OAE prefix S2=(1,1)
+or S4=(1,1,1,1). These yield
+
+$$G(1,1,d,1,0)=G(1,1,1,1,d,1,0)=1\qquad(d\ge3\text{ odd}).$$
+
+Their words are ENEN and ENEN|ENEN; their top-to-bottom rows and
+left-to-right column heights are (2,1) and (4,3,2,1), respectively.
+Odd-indexed entries are even. This verifies exactly the OAE condition;
+no arbitrary positive-value prefix lift is used.
+
+The fixed DFA has transition columns (E,N), initial state 0 and
+accepting states {0,1,2,4,10,14,16}. It is used only to establish P
+(value zero). A rejecting state gives no positive nimber. A child
+with a displayed SG-1 option cannot have value 1. Thus a complete
+table containing a P child and no SG-1 child has mex 1.
+
+## 2. Complete domains, profiles, and collision proof
+
+Each variable tuple has word u E^(d+b) v, with u and v fixed by
+that tuple. Its table records q=delta(0,u), r=delta(q,E^(3+b)),
+delta(r,EE)=r and the final state delta(r,v). Writing d=3+2k,
+for arbitrary integer k>=0, the EE identity proves the state for
+the full domain; this is not a parameter sample. The smallest
+exponent is 2 at a d-1 coordinate.
+
+The listed operations consist of every positive decrement, every
+adjacent merge and final deletion. Grouped labels are identical
+affine tuples. For different rows the complete affine equality
+equations (a_i-a'_i)d+(b_i-b'_i)=0 have no common odd solution
+d>=3. This was solved for all 188 distinct-row pairs: 28 for
+V2, 28 for F2, 66 for T2 and 66 for T56. In T56 the potential
+same-prefix coincidence M56=M67 would require d=0, outside the domain.
+No additional collision occurs at d=3.
+
+The dependency order is OldS2/OldS4, then V2 and F2, then T2 and
+T56. No induction is needed. Each row's actual one-move reply is
+checked below, before any larger family uses its value.
+
+## 3. V2: `(1,0,2,d,1,0)`
+
+10 raw operations, 8 distinct children: 7 P and 1 N.
+
+| Operation(s) | Exact child | State | Exact SG-1 reply / value |
+|---|---|---:|---|
+| D1 | `(2,d,1,0)` | 2 | P, hence value 0 |
+| D3 | `(1,0,1,d,1,0)` | 2 | P, hence value 0 |
+| D4 | `(1,0,2,d-1,1,0)` | 2 | P, hence value 0 |
+| D5 | `(1,0,2,d,0,0)` | 2 | P, hence value 0 |
+| M12, M23 | `(1,2,d,1,0)` | 9 | D2 to OldS2 |
+| M34 | `(1,0,d+2,1,0)` | 2 | P, hence value 0 |
+| M45 | `(1,0,2,d+1,0)` | 2 | P, hence value 0 |
+| M56, drop | `(1,0,2,d,1)` | 2 | P, hence value 0 |
+
+The complete table contains a zero option and excludes value one from every option. Its mex is one.
+
+| Operation(s) | Fixed prefix u | q | 3+b | r and delta(r,EE) | Tail v | Final state |
+|---|---|---:|---:|---:|---|---:|
+| D1 | `EEN` | 5 | 3 | 8 | `NENN` | 2 |
+| D3 | `ENNEN` | 5 | 3 | 8 | `NENN` | 2 |
+| D4 | `ENNEEN` | 2 | 2 | 2 | `NENN` | 2 |
+| D5 | `ENNEEN` | 2 | 3 | 4 | `NNN` | 2 |
+| M12, M23 | `ENEEN` | 12 | 3 | 15 | `NENN` | 9 |
+| M34 | `ENN` | 7 | 5 | 8 | `NENN` | 2 |
+| M45 | `ENNEEN` | 2 | 4 | 2 | `NN` | 2 |
+| M56, drop | `ENNEEN` | 2 | 3 | 4 | `NEN` | 2 |
+
+## 4. F2: `(3,0,2,d,1,0)`
+
+10 raw operations, 8 distinct children: 8 P and 0 N.
+
+| Operation(s) | Exact child | State | Exact SG-1 reply / value |
+|---|---|---:|---|
+| D1 | `(2,0,2,d,1,0)` | 2 | P, hence value 0 |
+| D3 | `(3,0,1,d,1,0)` | 2 | P, hence value 0 |
+| D4 | `(3,0,2,d-1,1,0)` | 2 | P, hence value 0 |
+| D5 | `(3,0,2,d,0,0)` | 2 | P, hence value 0 |
+| M12, M23 | `(3,2,d,1,0)` | 2 | P, hence value 0 |
+| M34 | `(3,0,d+2,1,0)` | 2 | P, hence value 0 |
+| M45 | `(3,0,2,d+1,0)` | 2 | P, hence value 0 |
+| M56, drop | `(3,0,2,d,1)` | 2 | P, hence value 0 |
+
+The complete table contains a zero option and excludes value one from every option. Its mex is one.
+
+| Operation(s) | Fixed prefix u | q | 3+b | r and delta(r,EE) | Tail v | Final state |
+|---|---|---:|---:|---:|---|---:|
+| D1 | `EENNEEN` | 5 | 3 | 8 | `NENN` | 2 |
+| D3 | `EEENNEN` | 5 | 3 | 8 | `NENN` | 2 |
+| D4 | `EEENNEEN` | 2 | 2 | 2 | `NENN` | 2 |
+| D5 | `EEENNEEN` | 2 | 3 | 4 | `NNN` | 2 |
+| M12, M23 | `EEENEEN` | 5 | 3 | 8 | `NENN` | 2 |
+| M34 | `EEENN` | 5 | 5 | 8 | `NENN` | 2 |
+| M45 | `EEENNEEN` | 2 | 4 | 2 | `NN` | 2 |
+| M56, drop | `EEENNEEN` | 2 | 3 | 4 | `NEN` | 2 |
+
+## 5. T2: `(1,0,1,0,1,1,d,1,0)`
+
+15 raw operations, 12 distinct children: 11 P and 1 N.
+
+| Operation(s) | Exact child | State | Exact SG-1 reply / value |
+|---|---|---:|---|
+| D1 | `(1,0,1,1,d,1,0)` | 2 | P, hence value 0 |
+| D3 | `(1,0,0,0,1,1,d,1,0)` | 2 | P, hence value 0 |
+| D5 | `(1,0,1,0,0,1,d,1,0)` | 2 | P, hence value 0 |
+| D6 | `(1,0,1,0,1,0,d,1,0)` | 2 | P, hence value 0 |
+| D7 | `(1,0,1,0,1,1,d-1,1,0)` | 2 | P, hence value 0 |
+| D8 | `(1,0,1,0,1,1,d,0,0)` | 2 | P, hence value 0 |
+| M12, M23 | `(1,1,0,1,1,d,1,0)` | 9 | M23 to OldS4 |
+| M34, M45 | `(1,0,1,1,1,d,1,0)` | 2 | P, hence value 0 |
+| M56 | `(1,0,1,0,2,d,1,0)` | 2 | P, hence value 0 |
+| M67 | `(1,0,1,0,1,d+1,1,0)` | 2 | P, hence value 0 |
+| M78 | `(1,0,1,0,1,1,d+1,0)` | 2 | P, hence value 0 |
+| M89, drop | `(1,0,1,0,1,1,d,1)` | 2 | P, hence value 0 |
+
+The complete table contains a zero option and excludes value one from every option. Its mex is one.
+
+| Operation(s) | Fixed prefix u | q | 3+b | r and delta(r,EE) | Tail v | Final state |
+|---|---|---:|---:|---:|---|---:|
+| D1 | `ENNENEN` | 5 | 3 | 8 | `NENN` | 2 |
+| D3 | `ENNNNENEN` | 5 | 3 | 8 | `NENN` | 2 |
+| D5 | `ENNENNNEN` | 5 | 3 | 8 | `NENN` | 2 |
+| D6 | `ENNENNENN` | 5 | 3 | 8 | `NENN` | 2 |
+| D7 | `ENNENNENEN` | 2 | 2 | 2 | `NENN` | 2 |
+| D8 | `ENNENNENEN` | 2 | 3 | 4 | `NNN` | 2 |
+| M12, M23 | `ENENNENEN` | 12 | 3 | 15 | `NENN` | 9 |
+| M34, M45 | `ENNENENEN` | 5 | 3 | 8 | `NENN` | 2 |
+| M56 | `ENNENNEEN` | 5 | 3 | 8 | `NENN` | 2 |
+| M67 | `ENNENNEN` | 8 | 4 | 8 | `NENN` | 2 |
+| M78 | `ENNENNENEN` | 2 | 4 | 2 | `NN` | 2 |
+| M89, drop | `ENNENNENEN` | 2 | 3 | 4 | `NEN` | 2 |
+
+## 6. T56: `(1,1,1,0,2,d,1,0)`
+
+14 raw operations, 12 distinct children: 9 P and 3 N.
+
+| Operation(s) | Exact child | State | Exact SG-1 reply / value |
+|---|---|---:|---|
+| D1 | `(1,1,0,2,d,1,0)` | 12 | D1 to V2 |
+| D2 | `(1,0,1,0,2,d,1,0)` | 2 | P, hence value 0 |
+| D3 | `(1,1,0,0,2,d,1,0)` | 2 | P, hence value 0 |
+| D5 | `(1,1,1,0,1,d,1,0)` | 2 | P, hence value 0 |
+| D6 | `(1,1,1,0,2,d-1,1,0)` | 2 | P, hence value 0 |
+| D7 | `(1,1,1,0,2,d,0,0)` | 2 | P, hence value 0 |
+| M12 | `(2,1,0,2,d,1,0)` | 2 | P, hence value 0 |
+| M23 | `(1,2,0,2,d,1,0)` | 9 | M12 to F2 |
+| M34, M45 | `(1,1,1,2,d,1,0)` | 9 | D4 to OldS4 |
+| M56 | `(1,1,1,0,d+2,1,0)` | 2 | P, hence value 0 |
+| M67 | `(1,1,1,0,2,d+1,0)` | 2 | P, hence value 0 |
+| M78, drop | `(1,1,1,0,2,d,1)` | 2 | P, hence value 0 |
+
+The complete table contains a zero option and excludes value one from every option. Its mex is one.
+
+| Operation(s) | Fixed prefix u | q | 3+b | r and delta(r,EE) | Tail v | Final state |
+|---|---|---:|---:|---:|---|---:|
+| D1 | `ENENNEEN` | 9 | 3 | 11 | `NENN` | 12 |
+| D2 | `ENNENNEEN` | 5 | 3 | 8 | `NENN` | 2 |
+| D3 | `ENENNNEEN` | 5 | 3 | 8 | `NENN` | 2 |
+| D5 | `ENENENNEN` | 5 | 3 | 8 | `NENN` | 2 |
+| D6 | `ENENENNEEN` | 2 | 2 | 2 | `NENN` | 2 |
+| D7 | `ENENENNEEN` | 2 | 3 | 4 | `NNN` | 2 |
+| M12 | `EENENNEEN` | 5 | 3 | 8 | `NENN` | 2 |
+| M23 | `ENEENNEEN` | 12 | 3 | 15 | `NENN` | 9 |
+| M34, M45 | `ENENENEEN` | 12 | 3 | 15 | `NENN` | 9 |
+| M56 | `ENENENN` | 7 | 5 | 8 | `NENN` | 2 |
+| M67 | `ENENENNEEN` | 2 | 4 | 2 | `NN` | 2 |
+| M78, drop | `ENENENNEEN` | 2 | 3 | 4 | `NEN` | 2 |
+
+## 7. Legal reply details and boundary
+
+For V2 the sole N child is (1,2,d,1,0); decrementing its 2 reaches
+OldS2. All eight F2 children are P, including the common last merge
+and drop child (3,0,2,d,1); the final-N exceptions are therefore
+explicitly covered.
+
+For T2 its sole N child is (1,1,0,1,1,d,1,0). M23 merges its
+second 1 and the following zero, giving exactly OldS4. In its D1
+row both newly leading zeros are trimmed, leaving (1,0,1,1,d,1,0).
+
+T56 has exactly three N children. Its D1 child
+(1,1,0,2,d,1,0) decrements its first 1 and trims the leading zero,
+reaching V2. Its M23 child (1,2,0,2,d,1,0) merges the initial
+1+2 to F2. Its common M34/M45 child (1,1,1,2,d,1,0)
+decrements the 2 to reach OldS4. Every reply is one legal operation.
+
+All Old calls use the same odd d>=3, including d=3. No old
+c>=4 theorem is invoked at c=2. The central d-1 children are
+proved P by their own full-domain DFA identities. No positive value
+for an even family is needed in this proof.
+
+The four tables contain 49 raw operations and 40 distinct successors,
+with 35 P rows and exactly five specified SG-1 reply rows. This proves
+the four stated SG-1 equalities and only the corresponding two H-row
+exclusions of value one. It does not close original D4's exclusion of
+value two; that would require a separate complete proof about H.
+
+## 8. Scope of author evidence and unpromoted exploration
+
+The author first inspected T2, T5=(1,1,1,0,0,1,d,1,0), and T56.
+T5's table has four N rows and was not proved. A subsequent named
+one-step inspection considered V0=(1,0,0,1,d,1,0),
+F0=(2,0,0,0,1,d,1,0), F1=(3,0,0,1,d,1,0), and
+E=(2,1,0,0,d+1,1,0), as well as the used V2 and F2.
+No positive value is asserted for V0,F0,F1,E or T5. They are not
+dependencies of any theorem in this manuscript. The initial idea
+that these candidate short supports might all be all-P was rejected
+by their actual non-P terminal or merge rows.
+
+The recorded scripts enumerate only explicitly named one-step tables,
+solve affine collisions, and verify literal finite-state identities.
+The final author assembly reuses those archived inventories and
+checks only the five specified replies and the two OAE prefixes.
+It is not an independent grade. There is no SG evaluation, SG
+recursion, game-tree expansion, parameter sweep, old program/test
+execution or CI run. Every actual execution, including any failure,
+is retained. Independent mathematical review is required before
+publication promotes any of the four equalities.
+
+### Accepted source hashes
+
+| Path | SHA-256 |
+|---|---|
+
+| `research/CRIM4_COMPOSITION_GAME.md` | `4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67` |
+| `research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md` | `9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415` |
+| `research/crim4_family_automaton_check.py` | `74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66` |
+
+INPUT_SHA256 gap d07d2a06fa4c053b164677d5bb51c3ca5d9579a18d6ac504b446891f5f8b063c EXPECTED d07d2a06fa4c053b164677d5bb51c3ca5d9579a18d6ac504b446891f5f8b063c MATCH True
+
+MANUSCRIPT gap 
+# Q: an even short support and the exact remaining D4 short-gap test
+
+**Status:** author proof awaiting independent review; no B or A value is claimed.
+**Fixed accepted input:** `b7084d4cd0c3bdc12126109f3278a7b51a7d896c`.
+All operation labels are local to the displayed tuple. In this note c is even and d is odd.
+
+Define
+
+$$S_c=(1,0,0,2,c),\qquad
+B_d=(1,0,0,1,1,d,1),\qquad Z_d=(1,0,0,2,d,1).$$
+
+We prove
+
+$$\boxed{G(S_c)=1\quad(c\ge0\text{ even}),\qquad
+G(Z_d)\ne1\quad(d\ge3\text{ odd}).}\tag{1}$$
+
+The last exclusion is the actual M56 reply from Z_d to S_(d+1).
+It rules out using Z_d itself as an SG-1 reply for B_d. It does not
+assign B_d a value. Section 4 gives B_d's complete ten-child ledger
+and an exact five-condition residual test.
+
+## 1. Accepted sources and domains
+
+All source statements are read at the fixed input, including their actual positive values.
+
+| Name | Exact accepted result and source |
+|---|---|
+| Game | [Composition](CRIM4_COMPOSITION_GAME.md), Sections 1-2: positive decrement, leading-zero trimming only, adjacent merge, final deletion; internal and final zeros remain. |
+| DFA | Literal `TRANSITIONS` and `ACCEPTING` in `crim4_family_automaton_check.py`, parsed by AST only; the accepted R07 P/N theorem is used only for zero versus nonzero. |
+| S0 | [Four-left base closure](CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md), Section 1 item 6: G(1,0,0,2,0)=1; it cites the independently accepted Four Part III Sections 1-2. |
+| H | [Four](CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md), Part II Section 2 equation (2.2): G(1,0,0,1,t)=1 for positive odd t and 2 for positive even t. |
+| Y | Four Part III Section 3 equation (3.1): G(1,2,c)=1 for even c>=0. Only c>=2 is used here. |
+| Hook | Four Part III's stated published hook input: G(1,0^k,t)=3 when k+t is even, for k>=0 and t>=1. Here k=2 and t=c+2 or t=2. |
+| K | [S2](CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md), Section 2.1 equation (2.1): G(1,d,1)=1 for positive odd d. Here d>=3. |
+
+S0 is the actual final-zero position, not a drop position and not a numerical SG lookup.
+No unproved B, A, original D4, or parent X_d(6,2) value is a premise.
+
+## 2. Complete mex proof of the even S support
+
+The actual base is S0=(1,0,0,2,0)=1 by the accepted source above.
+For c>=2 even, the positive coordinates are 1,4,5. There are three
+decrements, four merges, and final deletion: eight raw operations.
+Only M12=M23=M34 coincide, leaving six distinct children.
+
+| S operation(s) | Exact child | Why its value is not one |
+|---|---|---|
+| D1 with leading trimming | (2,c) | P; final DFA state 2 |
+| D4 | (1,0,0,1,c) | H_c has value 2, since c is positive even |
+| D5 | (1,0,0,2,c-1) | D5 replies to S_(c-2)=1 by induction |
+| M12,M23,M34 | (1,0,2,c) | M12 replies to Y_c=(1,2,c)=1 |
+| M45 | (1,0,0,c+2) | Hook with k=2 and positive even t=c+2 has value 3 |
+| drop | (1,0,0,2) | Hook with k=2,t=2 has value 3 |
+
+Induct on the nonnegative integer c/2. The only induction call is
+S_(c-2), whose rank is smaller by one. The child coordinate c-1 is
+positive, so its D5 reply is legal. At c=2 this reply is literally
+(1,0,0,2,1) -> (1,0,0,2,0)=S0; the final zero is retained.
+All other inputs have their stated parameter domains. There is a
+zero option and no one in this complete option set, so its mex is 1.
+This proves the first part of (1), including the true c=0 base.
+
+For distinctness, the D1 child has length two. The two length-five
+children differ at their fourth coordinate (1 versus 2). Of the
+three length-four children, the zero-merge child has third entry 2,
+whereas the other two have third entry 0 and distinct final values
+c+2>=4 versus 2. No least-parameter collision is omitted.
+
+## 3. The actual exclusion for Z
+
+For every odd d>=3,
+
+$$(1,0,0,2,d,1)\xrightarrow{M56}(1,0,0,2,d+1)=S_{d+1}.$$
+
+The target parameter is even and at least 4, within Section 2.
+Therefore Z_d has an SG-1 option and cannot have SG 1. This is a
+one-edge exclusion, not an exact value for Z_d. There is no claim
+that a longer tuple can be reached by a reversed move.
+
+## 4. Complete B table and its five exact residual conditions
+
+B_d has five positive coordinates 1,4,5,6,7. Its five decrements,
+six merges and final deletion give twelve operations. The sole
+collision group is M12=M23=M34, giving ten different successors.
+
+Define the unresolved rows
+
+$$\begin{aligned}
+U_1(d)&=(1,0,0,1,0,d,1),\\
+U_2(d)&=(1,0,0,1,1,d-1,1),\\
+U_3(d)&=(1,0,0,1,1,d,0),\\
+U_4(d)&=(1,0,1,1,d,1),\\
+U_5(d)&=(1,0,0,1,d+1,1).
+\end{aligned}$$
+
+| B operation(s) | Exact child | DFA state | Information about exclusion of one |
+|---|---|---:|---|
+| D1, trimming the two following leading zeros | (1,1,d,1) | 2 | P, hence value 0 |
+| D4 | (1,0,0,0,1,d,1) | 5 | D1 with all leading zeros trimmed replies to K_d=(1,d,1)=1 |
+| D5 | U1=(1,0,0,1,0,d,1) | 12 | OPEN: G(U1)!=1 |
+| D6 | U2=(1,0,0,1,1,d-1,1) | 12 | OPEN: G(U2)!=1 |
+| D7 | U3=(1,0,0,1,1,d,0) | 12 | OPEN: G(U3)!=1 |
+| M12,M23,M34 | U4=(1,0,1,1,d,1) | 5 | OPEN: G(U4)!=1 |
+| M45 | Z=(1,0,0,2,d,1) | 12 | M56 replies to S_(d+1)=1, Section 3 |
+| M56 | U5=(1,0,0,1,d+1,1) | 5 | OPEN: G(U5)!=1 |
+| M67 | (1,0,0,1,1,d+1) | 12 | M56 replies to H_(d+2)=(1,0,0,1,d+2)=1 |
+| drop | (1,0,0,1,1,d) | 14 | P, hence value 0 |
+
+For the last positive reply, d+2 is odd and at least 5, within H's
+positive-odd domain. The two zero rows are proved uniformly by
+Section 5, not inferred by parameter sampling.
+
+The exact residual theorem is therefore
+
+$$\boxed{G(B_d)=1\quad\Longleftrightarrow\quad
+G(U_i(d))\ne1\text{ for every }1\le i\le5.}\tag{2}$$
+
+Equivalently, B_d avoids 1 exactly when at least one of these five
+literal children has value 1. The table already contains a zero;
+all five other rows are excluded from 1. Thus the equivalence
+follows directly from mex. No side of this alternative is proved.
+No exact value, lower bound beyond nonzero, or parent exclusion is
+silently assigned to B_d.
+
+The candidate short interface A_d=(1,1,0,1,1,d,1) has D2 child
+exactly B_d. Consequently this note neither supplies the wanted
+exclusion B_d!=1 nor refutes A_d=1. It does rigorously invalidate
+the proposed Z_d=1 reply route and reduce B's test to (2).
+
+## 5. Uniform finite-state identities and affine collisions
+
+For a variable tuple use its literal word u E^(p+b) v, with p=c in
+the S table and p=d in the B table. The rows below give
+q=delta(0,u), r=delta(q,E^(m+b)), delta(r,EE)=r, and the final state
+s=delta(r,v), where m=2 for S and m=3 for B. Since all allowed
+parameters equal m+2h, h>=0, these identities prove the states on
+the full domain. A rejecting state never supplies a positive value.
+
+### S_even profiles
+
+| Operations | Prefix u | q | Initial E exponent | r=delta(r,EE) | Tail v | Final state |
+|---|---|---:|---:|---:|---|---:|
+| D1 | `EEN` | 5 | 2 | 5 | `N` | 2 |
+| D4 | `ENNNEN` | 10 | 2 | 2 | `N` | 5 |
+| D5 | `ENNNEEN` | 12 | 1 | 15 | `N` | 12 |
+| M12,M23,M34 | `ENNEEN` | 2 | 2 | 2 | `N` | 5 |
+| M45 | `ENNN` | 3 | 4 | 9 | `N` | 12 |
+| drop | fixed word `ENNNEEN` | — | — | — | — | 12 |
+
+### B_odd profiles
+
+| Operations | Prefix u | q | Initial E exponent | r=delta(r,EE) | Tail v | Final state |
+|---|---|---:|---:|---:|---|---:|
+| D1 | `ENEN` | 10 | 3 | 4 | `NEN` | 2 |
+| D4 | `ENNNNEN` | 5 | 3 | 8 | `NEN` | 5 |
+| D5 | `ENNNENN` | 13 | 3 | 15 | `NEN` | 12 |
+| D6 | `ENNNENEN` | 3 | 2 | 9 | `NEN` | 12 |
+| D7 | `ENNNENEN` | 3 | 3 | 11 | `NN` | 12 |
+| M12,M23,M34 | `ENNENEN` | 5 | 3 | 8 | `NEN` | 5 |
+| M45 | `ENNNEEN` | 12 | 3 | 15 | `NEN` | 12 |
+| M56 | `ENNNEN` | 10 | 4 | 2 | `NEN` | 5 |
+| M67 | `ENNNENEN` | 3 | 4 | 9 | `N` | 12 |
+| drop | `ENNNENEN` | 3 | 3 | 11 | `N` | 14 |
+
+For two displayed affine tuples, equality requires equal lengths and
+all coordinate equations (a-a')p+(b-b')=0. Solving these equations
+exactly and intersecting with the parameter's parity and lower bound
+shows no additional collision. There are 15 such different-row
+comparisons for S and 45 for B. These count all pairs, including
+those excluded immediately by unequal lengths or constants.
+
+The only new mathematical induction is S at even c, anchored in
+accepted S0. Accepted source values feed S, then S feeds the Z
+exclusion and the B residual. B or A is never used in this chain.
+
+## 6. Author execution and scope boundary
+
+This proof uses newly written symbolic one-step tables, exact affine
+collision solving, finite DFA seeds with EE fixed points, and the
+six literal reply identities. No SG evaluation, recursion, game-tree
+expansion, parameter sampling/sweep, old-program/test/certificate
+execution, or CI run occurred. The old DFA file is parsed as literal
+AST data only. Source bytes were matched to the fixed commit.
+
+The author is not an independent reviewer. This frozen text needs
+separate mathematical review before its conclusions are promoted.
+Exploratory inventories for T=(1,0,0,1,1,d,0) and Y=(1,0,1,1,d,0)
+are retained in author evidence but add no positive-value theorem.
+An attempted even-B profile check was stopped by a genuine failed
+EE-fixed-point assertion at the c=2 boundary; it is retained and is
+not a premise of any result here. There is no repaired or accepted
+even-B claim. The initial tentative thought that B might already be
+proved 1 was corrected immediately upon reading B's full table.
+No such tentative value was included in this proof or promoted.
+
+## Appendix. Fixed source hashes
+
+| Accepted source | SHA-256 |
+|---|---|
+| `research/CRIM4_COMPOSITION_GAME.md` | `4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67` |
+| `research/crim4_family_automaton_check.py` | `74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66` |
+| `research/CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md` | `ba5afa2100691d0b2dfd81afb7ab5f86425759957eac5b03fceb0bb3872d06e9` |
+| `research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md` | `2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e` |
+| `research/CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md` | `8b8edb6232abf95dd0000267d123f4fda0032efaf223530adc88b1369ea16fb1` |
+
+ACCEPTED_TRACKED_FILES
+.github/workflows/crim4-staircase-check.yml
+.github/workflows/gupta-d10-s5.yml
+.github/workflows/lean.yml
+AI_DISCLOSURE.md
+Audit.lean
+FORMALIZATION.md
+HANDOFF.md
+LEAN_CI_TRIGGER.md
+LEAN_FORMALIZATION_SCOPE.md
+Main.lean
+README.md
+RESEARCH_CHECKPOINT_2026-11-29.md
+RESEARCH_PROTOCOL_24H.md
+STATUS.md
+VERIFICATION_SUMMARY_ZH.md
+audit/CRIM4_Q_BASE_CLOSURE_REVIEW.md
+audit/CRIM4_Q_BOUNDARY_REPLIES_REVIEW.md
+audit/CRIM4_Q_CONTINUATION_REVIEW_2026-11-30.md
+audit/CRIM4_Q_D6_REVIEW.md
+audit/CRIM4_Q_D8_REVIEW.md
+audit/CRIM4_Q_FIRST_ZERO_LAST_REPLY_REVIEW.md
+audit/CRIM4_Q_FIVE_LEFT_EVEN_REVIEW.md
+audit/CRIM4_Q_FOUR_LEFT_BASE_REVIEW.md
+audit/CRIM4_Q_FOUR_LEFT_BASE_SCOPE_REVIEW.md
+audit/CRIM4_Q_GENERAL_STRIP_REVIEW.md
+audit/CRIM4_Q_LEFT_CHILDREN_REVIEW.md
+audit/CRIM4_Q_LEFT_ZERO_C_REVIEW.md
+audit/CRIM4_Q_M12_REVIEW.md
+audit/CRIM4_Q_M34_REVIEW.md
+audit/CRIM4_Q_M67_DIRECT_MERGE_REVIEW.md
+audit/CRIM4_Q_M67_DIRECT_MERGE_REVIEWER.md
+audit/CRIM4_Q_M67_DIRECT_MERGE_VERIFIER.md
+audit/CRIM4_Q_REVIEW_2026-11-30.md
+audit/CRIM4_Q_SIX_LEFT_BOUNDARY_REVIEW.md
+audit/CRIM4_Q_SIX_LEFT_EVEN_ROW_REVIEW.md
+audit/CRIM4_Q_SIX_LEFT_ODD_BOUNDARY_REVIEW.md
+audit/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REVIEW.md
+audit/CRIM4_Q_V4_CLOSURE_REVIEW.md
+audit/CRIM4_Q_V4_DC_FRESH_VERIFIER.md
+audit/CRIM4_Q_V4_DC_REDUCTION_REVIEWER.md
+audit/CRIM4_Q_V4_DOCUMENT_SCOPE_REVIEW.md
+audit/CRIM4_Q_V4_ENDPOINT_REVIEWER.md
+audit/CRIM4_Q_V4_PROGRESS_REVIEW.md
+audit/CRIM4_Q_V4_REDUCTION_FRESH_VERIFIER.md
+audit/CRIM4_Q_V4_TWO_GAP_REVIEWER.md
+audit/CRIM4_Q_V4_Z_ENDPOINT_FRESH_VERIFIER.md
+audit/crim4_q_base_closure_moves_check.py
+audit/crim4_q_boundary_replies_symbolic_check.py
+audit/crim4_q_d6/accepted_reports.json
+audit/crim4_q_d6/author/main/AUTHOR_DEVELOPMENT.md
+audit/crim4_q_d6/author/main/CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md
+audit/crim4_q_d6/author/main/FROZEN_D6_MANIFEST.json
+audit/crim4_q_d6/author/main/accepted_sources.json
+audit/crim4_q_d6/author/main/check_d6_symbolic.py
+audit/crim4_q_d6/author/main/check_d6_symbolic_run1.log
+audit/crim4_q_d6/author/main/d6_symbolic_tables.json
+audit/crim4_q_d6/author/main/frozen/AUTHOR_DEVELOPMENT.md
+audit/crim4_q_d6/author/main/frozen/CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md
+audit/crim4_q_d6/author/main/frozen/CRIM4_Q_SIX_LEFT_D6_TERMINAL_SUPPORTS.md
+audit/crim4_q_d6/author/main/frozen/accepted_sources.json
+audit/crim4_q_d6/author/main/frozen/check_d6_symbolic.py
+audit/crim4_q_d6/author/main/frozen/check_d6_symbolic_run1.log
+audit/crim4_q_d6/author/main/frozen/d6_symbolic_tables.json
+audit/crim4_q_d6/author/main/frozen/inspect_named_d6.py
+audit/crim4_q_d6/author/main/frozen/write_d6_manuscript.py
+audit/crim4_q_d6/author/main/inspect_named_d6.py
+audit/crim4_q_d6/author/main/write_d6_manuscript.py
+audit/crim4_q_d6/author/root_named_candidates/PROVENANCE.md
+audit/crim4_q_d6/author/root_named_candidates/named_candidates.py
+audit/crim4_q_d6/author/stopped_terminal_route/named_resume_v1.json
+audit/crim4_q_d6/author/stopped_terminal_route/named_resume_v1.log
+audit/crim4_q_d6/author/stopped_terminal_route/named_resume_v1.py
+audit/crim4_q_d6/author/terminal/CRIM4_Q_SIX_LEFT_D6_TERMINAL_SUPPORTS.md
+audit/crim4_q_d6/author/terminal/DRAFTING_PROVENANCE.md
+audit/crim4_q_d6/author/terminal/FROZEN_SUPPORT_MANIFEST.json
+audit/crim4_q_d6/author/terminal/check_d6_terminal_supports.log
+audit/crim4_q_d6/author/terminal/check_d6_terminal_supports.py
+audit/crim4_q_d6/author/terminal/check_d6_terminal_supports_r0.log
+audit/crim4_q_d6/author/terminal/check_d6_terminal_supports_r0.py
+audit/crim4_q_d6/author/terminal/d6_terminal_supports_ledger.json
+audit/crim4_q_d6/author/terminal/d6_terminal_supports_ledger_r0.json
+audit/crim4_q_d6/author/terminal/render_support_note.py
+audit/crim4_q_d6/author/terminal/support_tables_v1.json
+audit/crim4_q_d6/author/terminal/support_tables_v1.log
+audit/crim4_q_d6/author/terminal/support_tables_v1.py
+audit/crim4_q_d6/author/terminal/support_tables_v2.json
+audit/crim4_q_d6/author/terminal/support_tables_v2.log
+audit/crim4_q_d6/author/terminal/support_tables_v2.py
+audit/crim4_q_d6/external_refresh.json
+audit/crim4_q_d6/external_status.json
+audit/crim4_q_d6/frozen/CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md
+audit/crim4_q_d6/frozen/CRIM4_Q_SIX_LEFT_D6_TERMINAL_SUPPORTS.md
+audit/crim4_q_d6/integration/make_payload.py
+audit/crim4_q_d6/integration/prepare_publication.py
+audit/crim4_q_d6/integration/revisions/audit_exposure_revision.diff
+audit/crim4_q_d6/integration/revisions/publication_core_r0.json
+audit/crim4_q_d6/proof_bindings.json
+audit/crim4_q_d6/proof_publication.diff
+audit/crim4_q_d6/publication_acceptance.json
+audit/crim4_q_d6/publication_core_manifest.json
+audit/crim4_q_d6/reviewer/AUXILIARY_REVIEW.md
+audit/crim4_q_d6/reviewer/AUXILIARY_REVIEW.seal.json
+audit/crim4_q_d6/reviewer/COMBINED_ACCEPTANCE.md
+audit/crim4_q_d6/reviewer/INHERITED_SCOPE.initial.md
+audit/crim4_q_d6/reviewer/INHERITED_SCOPE.md
+audit/crim4_q_d6/reviewer/MAIN_REVIEW.md
+audit/crim4_q_d6/reviewer/MATHEMATICAL_REVIEW_MANIFEST.json
+audit/crim4_q_d6/reviewer/MATHEMATICAL_REVIEW_SEAL.json
+audit/crim4_q_d6/reviewer/accepted/HANDOFF.md
+audit/crim4_q_d6/reviewer/accepted/MAIN_ADDITIONAL_SOURCE_MANIFEST.json
+audit/crim4_q_d6/reviewer/accepted/SOURCE_MANIFEST.json
+audit/crim4_q_d6/reviewer/accepted/research/CRIM4_COMPOSITION_GAME.md
+audit/crim4_q_d6/reviewer/accepted/research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md
+audit/crim4_q_d6/reviewer/accepted/research/CRIM4_Q_FIVE_LEFT_EVEN_INTERFACE.md
+audit/crim4_q_d6/reviewer/accepted/research/CRIM4_Q_FIVE_LEFT_ODD_TERMINAL_ZERO.md
+audit/crim4_q_d6/reviewer/accepted/research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md
+audit/crim4_q_d6/reviewer/accepted/research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md
+audit/crim4_q_d6/reviewer/accepted/research/CRIM4_Q_SIX_LEFT_D8_ODD_SUPPORT.md
+audit/crim4_q_d6/reviewer/accepted/research/CRIM4_Q_SIX_LEFT_EVEN_ROW.md
+audit/crim4_q_d6/reviewer/accepted/research/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md
+audit/crim4_q_d6/reviewer/accepted/research/CRIM4_Q_SIX_LEFT_V2_CENTRAL_REDUCTION_R2.md
+audit/crim4_q_d6/reviewer/accepted/research/CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md
+audit/crim4_q_d6/reviewer/auxiliary.observations.json
+audit/crim4_q_d6/reviewer/frozen/AUXILIARY_HANDOFF.json
+audit/crim4_q_d6/reviewer/frozen/CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md
+audit/crim4_q_d6/reviewer/frozen/CRIM4_Q_SIX_LEFT_D6_TERMINAL_SUPPORTS.md
+audit/crim4_q_d6/reviewer/frozen/MAIN_HANDOFF.json
+audit/crim4_q_d6/reviewer/main.observations.json
+audit/crim4_q_d6/reviewer/publication/CORE_R1_HASH_CHECK.json
+audit/crim4_q_d6/reviewer/publication/HANDOFF_HASH_CHECK.json
+audit/crim4_q_d6/reviewer/publication/PUBLICATION_MANIFEST.json
+audit/crim4_q_d6/reviewer/publication/PUBLICATION_REVIEW.md
+audit/crim4_q_d6/reviewer/publication/PUBLICATION_SEAL.json
+audit/crim4_q_d6/reviewer/publication/check_publication.py
+audit/crim4_q_d6/reviewer/publication/checker_revision.diff
+audit/crim4_q_d6/reviewer/publication/frozen_core_manifest.json
+audit/crim4_q_d6/reviewer/publication/frozen_core_manifest.r0.json
+audit/crim4_q_d6/reviewer/publication/proof_publication.independent.diff
+audit/crim4_q_d6/reviewer/publication/publication.observations.json
+audit/crim4_q_d6/reviewer/publication/runs/publication_v1/check_publication.py
+audit/crim4_q_d6/reviewer/publication/runs/publication_v1/execution.json
+audit/crim4_q_d6/reviewer/publication/runs/publication_v1/stderr.txt
+audit/crim4_q_d6/reviewer/publication/runs/publication_v1/stdout.txt
+audit/crim4_q_d6/reviewer/publication/runs/publication_v2/check_publication.py
+audit/crim4_q_d6/reviewer/publication/runs/publication_v2/execution.json
+audit/crim4_q_d6/reviewer/publication/runs/publication_v2/observations.json
+audit/crim4_q_d6/reviewer/publication/runs/publication_v2/stderr.txt
+audit/crim4_q_d6/reviewer/publication/runs/publication_v2/stdout.txt
+audit/crim4_q_d6/reviewer/review_auxiliary.py
+audit/crim4_q_d6/reviewer/review_main.py
+audit/crim4_q_d6/reviewer/review_symbolic_core.py
+audit/crim4_q_d6/reviewer/runs/auxiliary_v1/execution.json
+audit/crim4_q_d6/reviewer/runs/auxiliary_v1/observations.json
+audit/crim4_q_d6/reviewer/runs/auxiliary_v1/source/review_auxiliary.py
+audit/crim4_q_d6/reviewer/runs/auxiliary_v1/source/review_symbolic_core.py
+audit/crim4_q_d6/reviewer/runs/auxiliary_v1/stderr.txt
+audit/crim4_q_d6/reviewer/runs/auxiliary_v1/stdout.txt
+audit/crim4_q_d6/reviewer/runs/main_v1/execution.json
+audit/crim4_q_d6/reviewer/runs/main_v1/observations.json
+audit/crim4_q_d6/reviewer/runs/main_v1/source/review_main.py
+audit/crim4_q_d6/reviewer/runs/main_v1/source/review_symbolic_core.py
+audit/crim4_q_d6/reviewer/runs/main_v1/stderr.txt
+audit/crim4_q_d6/reviewer/runs/main_v1/stdout.txt
+audit/crim4_q_d6/verifier/AUXILIARY_INDEPENDENT_JUDGMENT.md
+audit/crim4_q_d6/verifier/AUXILIARY_JUDGMENT_SEAL.json
+audit/crim4_q_d6/verifier/INDEPENDENT_VERIFICATION_REPORT.md
+audit/crim4_q_d6/verifier/INPUT_HASH_MANIFEST.json
+audit/crim4_q_d6/verifier/MAIN_INDEPENDENT_JUDGMENT.md
+audit/crim4_q_d6/verifier/MAIN_INPUT_HASH_MANIFEST.json
+audit/crim4_q_d6/verifier/MATHEMATICAL_EVIDENCE_SEAL.json
+audit/crim4_q_d6/verifier/SHA256SUMS.txt
+audit/crim4_q_d6/verifier/acquire_fixed_inputs.py
+audit/crim4_q_d6/verifier/acquire_main_inputs.py
+audit/crim4_q_d6/verifier/auxiliary_observations.json
+audit/crim4_q_d6/verifier/execute_new_checker.py
+audit/crim4_q_d6/verifier/frozen_inputs/CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md
+audit/crim4_q_d6/verifier/frozen_inputs/CRIM4_Q_SIX_LEFT_D6_TERMINAL_SUPPORTS.md
+audit/crim4_q_d6/verifier/frozen_inputs/accepted/research/CRIM4_COMPOSITION_GAME.md
+audit/crim4_q_d6/verifier/frozen_inputs/accepted/research/CRIM4_Q_FIVE_LEFT_EVEN_INTERFACE.md
+audit/crim4_q_d6/verifier/frozen_inputs/accepted/research/CRIM4_Q_FIVE_LEFT_ODD_TERMINAL_ZERO.md
+audit/crim4_q_d6/verifier/frozen_inputs/accepted/research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md
+audit/crim4_q_d6/verifier/frozen_inputs/accepted/research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md
+audit/crim4_q_d6/verifier/frozen_inputs/accepted/research/CRIM4_Q_SIX_LEFT_D8_ODD_SUPPORT.md
+audit/crim4_q_d6/verifier/frozen_inputs/accepted/research/CRIM4_Q_SIX_LEFT_EVEN_ROW.md
+audit/crim4_q_d6/verifier/frozen_inputs/accepted/research/CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md
+audit/crim4_q_d6/verifier/frozen_inputs/accepted/research/crim4_family_automaton_check.py
+audit/crim4_q_d6/verifier/main_observations.json
+audit/crim4_q_d6/verifier/publication/INTAKE_HASH_RESULTS.json
+audit/crim4_q_d6/verifier/publication/INTAKE_HASH_RESULTS_R2.json
+audit/crim4_q_d6/verifier/publication/PUBLICATION_FILES_SHA256SUMS.txt
+audit/crim4_q_d6/verifier/publication/PUBLICATION_VERIFICATION_MANIFEST.json
+audit/crim4_q_d6/verifier/publication/PUBLICATION_VERIFICATION_REPORT.md
+audit/crim4_q_d6/verifier/publication/PUBLICATION_VERIFICATION_SEAL.json
+audit/crim4_q_d6/verifier/publication/SCOPE_CONTRIBUTION_R0.md
+audit/crim4_q_d6/verifier/publication/baseline/HANDOFF.md
+audit/crim4_q_d6/verifier/publication/baseline/research/CRIM4_POSITIVE_NIMBER_PROOF_PLAN.md
+audit/crim4_q_d6/verifier/publication/baseline/research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md
+audit/crim4_q_d6/verifier/publication/baseline/research/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md
+audit/crim4_q_d6/verifier/publication/execute_publication.py
+audit/crim4_q_d6/verifier/publication/independent_diffs/CRIM4_POSITIVE_NIMBER_PROOF_PLAN.md.diff
+audit/crim4_q_d6/verifier/publication/independent_diffs/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md.diff
+audit/crim4_q_d6/verifier/publication/independent_diffs/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md.diff
+audit/crim4_q_d6/verifier/publication/independent_diffs/HANDOFF.md.diff
+audit/crim4_q_d6/verifier/publication/independent_diffs/audit_exposure_revision.independent.diff
+audit/crim4_q_d6/verifier/publication/independent_diffs/proof_publication.independent.diff
+audit/crim4_q_d6/verifier/publication/publication_observations.json
+audit/crim4_q_d6/verifier/publication/runs/PUB_01/execution.json
+audit/crim4_q_d6/verifier/publication/runs/PUB_01/exit_code.txt
+audit/crim4_q_d6/verifier/publication/runs/PUB_01/stderr.txt
+audit/crim4_q_d6/verifier/publication/runs/PUB_01/stdout.txt
+audit/crim4_q_d6/verifier/publication/runs/PUB_01/verify_publication.py
+audit/crim4_q_d6/verifier/publication/snapshot/HANDOFF.md
+audit/crim4_q_d6/verifier/publication/snapshot/audit/CRIM4_Q_D6_REVIEW.md
+audit/crim4_q_d6/verifier/publication/snapshot/audit/crim4_q_d6/accepted_reports.json
+audit/crim4_q_d6/verifier/publication/snapshot/audit/crim4_q_d6/proof_bindings.json
+audit/crim4_q_d6/verifier/publication/snapshot/audit/crim4_q_d6/proof_publication.diff
+audit/crim4_q_d6/verifier/publication/snapshot/audit/crim4_q_d6/publication_core_manifest.json
+audit/crim4_q_d6/verifier/publication/snapshot/audit/crim4_q_d6/reviewer/AUXILIARY_REVIEW.seal.json
+audit/crim4_q_d6/verifier/publication/snapshot/audit/crim4_q_d6/reviewer/MATHEMATICAL_REVIEW_MANIFEST.json
+audit/crim4_q_d6/verifier/publication/snapshot/audit/crim4_q_d6/reviewer/MATHEMATICAL_REVIEW_SEAL.json
+audit/crim4_q_d6/verifier/publication/snapshot/research/CRIM4_POSITIVE_NIMBER_PROOF_PLAN.md
+audit/crim4_q_d6/verifier/publication/snapshot/research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md
+audit/crim4_q_d6/verifier/publication/snapshot/research/CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md
+audit/crim4_q_d6/verifier/publication/snapshot/research/CRIM4_Q_SIX_LEFT_D6_TERMINAL_SUPPORTS.md
+audit/crim4_q_d6/verifier/publication/snapshot/research/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md
+audit/crim4_q_d6/verifier/publication/snapshot_r2/HANDOFF.md
+audit/crim4_q_d6/verifier/publication/snapshot_r2/audit/CRIM4_Q_D6_REVIEW.md
+audit/crim4_q_d6/verifier/publication/snapshot_r2/audit/crim4_q_d6/accepted_reports.json
+audit/crim4_q_d6/verifier/publication/snapshot_r2/audit/crim4_q_d6/integration/revisions/audit_exposure_revision.diff
+audit/crim4_q_d6/verifier/publication/snapshot_r2/audit/crim4_q_d6/integration/revisions/publication_core_r0.json
+audit/crim4_q_d6/verifier/publication/snapshot_r2/audit/crim4_q_d6/proof_bindings.json
+audit/crim4_q_d6/verifier/publication/snapshot_r2/audit/crim4_q_d6/proof_publication.diff
+audit/crim4_q_d6/verifier/publication/snapshot_r2/audit/crim4_q_d6/publication_core_manifest.json
+audit/crim4_q_d6/verifier/publication/snapshot_r2/audit/crim4_q_d6/reviewer/AUXILIARY_REVIEW.seal.json
+audit/crim4_q_d6/verifier/publication/snapshot_r2/audit/crim4_q_d6/reviewer/MATHEMATICAL_REVIEW_MANIFEST.json
+audit/crim4_q_d6/verifier/publication/snapshot_r2/audit/crim4_q_d6/reviewer/MATHEMATICAL_REVIEW_SEAL.json
+audit/crim4_q_d6/verifier/publication/snapshot_r2/research/CRIM4_POSITIVE_NIMBER_PROOF_PLAN.md
+audit/crim4_q_d6/verifier/publication/snapshot_r2/research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md
+audit/crim4_q_d6/verifier/publication/snapshot_r2/research/CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md
+audit/crim4_q_d6/verifier/publication/snapshot_r2/research/CRIM4_Q_SIX_LEFT_D6_TERMINAL_SUPPORTS.md
+audit/crim4_q_d6/verifier/publication/snapshot_r2/research/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md
+audit/crim4_q_d6/verifier/publication/verify_publication.py
+audit/crim4_q_d6/verifier/runs/AUX_01/execution.json
+audit/crim4_q_d6/verifier/runs/AUX_01/exit_code.txt
+audit/crim4_q_d6/verifier/runs/AUX_01/stderr.txt
+audit/crim4_q_d6/verifier/runs/AUX_01/stdout.txt
+audit/crim4_q_d6/verifier/runs/AUX_01/verify_auxiliary.py
+audit/crim4_q_d6/verifier/runs/MAIN_01/execution.json
+audit/crim4_q_d6/verifier/runs/MAIN_01/exit_code.txt
+audit/crim4_q_d6/verifier/runs/MAIN_01/stderr.txt
+audit/crim4_q_d6/verifier/runs/MAIN_01/stdout.txt
+audit/crim4_q_d6/verifier/runs/MAIN_01/verify_main.py
+audit/crim4_q_d6/verifier/verify_auxiliary.py
+audit/crim4_q_d6/verifier/verify_main.py
+audit/crim4_q_d8/accepted_reports.json
+audit/crim4_q_d8/author/endpoint/EXECUTION_EVIDENCE_MANIFEST.json
+audit/crim4_q_d8/author/endpoint/FROZEN_MANIFEST.json
+audit/crim4_q_d8/author/endpoint/d8_d3_endpoint_execution_transcript.json
+audit/crim4_q_d8/author/endpoint/d8_d3_endpoint_static_check.py
+audit/crim4_q_d8/author/main/FROZEN_D8_ODD_DRAFT.json
+audit/crim4_q_d8/author/main/check_crim4_q_d8_odd_terminal_zero.exitcode.txt
+audit/crim4_q_d8/author/main/check_crim4_q_d8_odd_terminal_zero.json
+audit/crim4_q_d8/author/main/check_crim4_q_d8_odd_terminal_zero.py
+audit/crim4_q_d8/author/main/check_crim4_q_d8_odd_terminal_zero.stderr.txt
+audit/crim4_q_d8/author/main/check_crim4_q_d8_odd_terminal_zero.stdout.txt
+audit/crim4_q_d8/external_status.json
+audit/crim4_q_d8/frozen/CRIM4_Q_SIX_LEFT_D8_D3_ENDPOINT.md
+audit/crim4_q_d8/frozen/CRIM4_Q_SIX_LEFT_D8_ODD_SUPPORT.md
+audit/crim4_q_d8/proof_bindings.json
+audit/crim4_q_d8/proof_publication.diff
+audit/crim4_q_d8/publication_acceptance.json
+audit/crim4_q_d8/publication_core_manifest.json
+audit/crim4_q_d8/reviewer/INDEPENDENT_MATHEMATICAL_REVIEW.md
+audit/crim4_q_d8/reviewer/INHERITED_SCOPE_REVIEW.md
+audit/crim4_q_d8/reviewer/baseline_sources.json
+audit/crim4_q_d8/reviewer/endpoint_frozen.execution.json
+audit/crim4_q_d8/reviewer/endpoint_frozen.stderr.txt
+audit/crim4_q_d8/reviewer/endpoint_frozen.stdout.txt
+audit/crim4_q_d8/reviewer/endpoint_frozen_observations.json
+audit/crim4_q_d8/reviewer/endpoint_handoff.json
+audit/crim4_q_d8/reviewer/frozen/CRIM4_Q_SIX_LEFT_D8_D3_ENDPOINT.md
+audit/crim4_q_d8/reviewer/frozen/CRIM4_Q_SIX_LEFT_D8_ODD_SUPPORT.md
+audit/crim4_q_d8/reviewer/k_ledger.execution.json
+audit/crim4_q_d8/reviewer/k_ledger.stderr.txt
+audit/crim4_q_d8/reviewer/k_ledger.stdout.txt
+audit/crim4_q_d8/reviewer/k_ledger_observations.json
+audit/crim4_q_d8/reviewer/odd_frozen.execution.json
+audit/crim4_q_d8/reviewer/odd_frozen.stderr.txt
+audit/crim4_q_d8/reviewer/odd_frozen.stdout.txt
+audit/crim4_q_d8/reviewer/odd_frozen_observations.json
+audit/crim4_q_d8/reviewer/odd_handoff.json
+audit/crim4_q_d8/reviewer/publication/PUBLICATION_REVIEW.md
+audit/crim4_q_d8/reviewer/publication/PUBLICATION_SEAL.json
+audit/crim4_q_d8/reviewer/publication/RUN_01.execution.json
+audit/crim4_q_d8/reviewer/publication/RUN_01.stderr.txt
+audit/crim4_q_d8/reviewer/publication/RUN_01.stdout.txt
+audit/crim4_q_d8/reviewer/publication/RUN_02.execution.json
+audit/crim4_q_d8/reviewer/publication/RUN_02.stderr.txt
+audit/crim4_q_d8/reviewer/publication/RUN_02.stdout.txt
+audit/crim4_q_d8/reviewer/publication/RUN_03.execution.json
+audit/crim4_q_d8/reviewer/publication/RUN_03.stderr.txt
+audit/crim4_q_d8/reviewer/publication/RUN_03.stdout.txt
+audit/crim4_q_d8/reviewer/publication/check_publication.py
+audit/crim4_q_d8/reviewer/publication/check_publication_v1.py
+audit/crim4_q_d8/reviewer/publication/check_publication_v2.py
+audit/crim4_q_d8/reviewer/publication/frozen_publication_core_manifest.json
+audit/crim4_q_d8/reviewer/publication/handoff.json
+audit/crim4_q_d8/reviewer/publication/observations.json
+audit/crim4_q_d8/reviewer/review_endpoint_frozen.py
+audit/crim4_q_d8/reviewer/review_k_ledger.py
+audit/crim4_q_d8/reviewer/review_odd_frozen.py
+audit/crim4_q_d8/reviewer/sealed_manifest.json
+audit/crim4_q_d8/verifier/INDEPENDENT_VERIFICATION_REPORT.md
+audit/crim4_q_d8/verifier/MATH_VERDICT_SEAL.json
+audit/crim4_q_d8/verifier/RUN_01.exit_code.txt
+audit/crim4_q_d8/verifier/RUN_01.receipt.json
+audit/crim4_q_d8/verifier/RUN_01.stderr.txt
+audit/crim4_q_d8/verifier/RUN_01.stdout.txt
+audit/crim4_q_d8/verifier/SHA256SUMS.txt
+audit/crim4_q_d8/verifier/combined_input_binding.json
+audit/crim4_q_d8/verifier/frozen_accepted/research/CRIM4_COMPOSITION_GAME.md
+audit/crim4_q_d8/verifier/frozen_accepted/research/CRIM4_Q_FIVE_LEFT_ODD_TERMINAL_ZERO.md
+audit/crim4_q_d8/verifier/frozen_accepted/research/CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md
+audit/crim4_q_d8/verifier/frozen_accepted/research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md
+audit/crim4_q_d8/verifier/frozen_accepted/research/CRIM4_Q_SIX_LEFT_V2_CENTRAL_REDUCTION_R2.md
+audit/crim4_q_d8/verifier/frozen_accepted/research/CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md
+audit/crim4_q_d8/verifier/frozen_accepted/research/CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md
+audit/crim4_q_d8/verifier/frozen_accepted/research/crim4_family_automaton_check.py
+audit/crim4_q_d8/verifier/frozen_endpoint.md
+audit/crim4_q_d8/verifier/frozen_main.md
+audit/crim4_q_d8/verifier/independent_d8_verifier_v1.py
+audit/crim4_q_d8/verifier/independent_evidence_v1.json
+audit/crim4_q_d8/verifier/initial_input_binding.json
+audit/crim4_q_d8/verifier/publication/PUBLICATION_VERDICT_SEAL.json
+audit/crim4_q_d8/verifier/publication/PUBLICATION_VERIFICATION_REPORT.md
+audit/crim4_q_d8/verifier/publication/RUN_01.exit_code.txt
+audit/crim4_q_d8/verifier/publication/RUN_01.receipt.json
+audit/crim4_q_d8/verifier/publication/RUN_01.stderr.txt
+audit/crim4_q_d8/verifier/publication/RUN_01.stdout.txt
+audit/crim4_q_d8/verifier/publication/SHA256SUMS.txt
+audit/crim4_q_d8/verifier/publication/check_publication_v1.py
+audit/crim4_q_d8/verifier/publication/frozen_core_manifest.json
+audit/crim4_q_d8/verifier/publication/independent_proof_publication.diff
+audit/crim4_q_d8/verifier/publication/pre_read_hash_check.json
+audit/crim4_q_d8/verifier/publication/publication_observations_v1.json
+audit/crim4_q_first_zero_reviewer_check.py
+audit/crim4_q_first_zero_symbolic_check.py
+audit/crim4_q_first_zero_symbolic_observations.json
+audit/crim4_q_five_left_even/HANDOFF.template.md
+audit/crim4_q_five_left_even/archive_manifest.json
+audit/crim4_q_five_left_even/author/central_application/pre_handoff_coordinate_fix.diff
+audit/crim4_q_five_left_even/author/central_application/pre_handoff_coordinate_typo.md
+audit/crim4_q_five_left_even/author/central_application/revision_note.json
+audit/crim4_q_five_left_even/author/even_interface/check_literal_replies.json
+audit/crim4_q_five_left_even/author/even_interface/check_literal_replies.py
+audit/crim4_q_five_left_even/author/even_interface/inspect_even_interface.json
+audit/crim4_q_five_left_even/author/even_interface/inspect_even_interface.py
+audit/crim4_q_five_left_even/author/even_interface/inspect_named_helpers.json
+audit/crim4_q_five_left_even/author/even_interface/inspect_named_helpers.py
+audit/crim4_q_five_left_even/author/even_interface/inspect_terminal_supports.json
+audit/crim4_q_five_left_even/author/even_interface/inspect_terminal_supports.py
+audit/crim4_q_five_left_even/author/odd_zero/AUTHOR_MATERIALS.md
+audit/crim4_q_five_left_even/author/odd_zero/CRIM4_Q_FIVE_LEFT_ODD_TERMINAL_ZERO.md
+audit/crim4_q_five_left_even/author/odd_zero/SHA256SUMS
+audit/crim4_q_five_left_even/author/odd_zero/author_static_identities.log
+audit/crim4_q_five_left_even/author/odd_zero/author_static_identities.py
+audit/crim4_q_five_left_even/author/odd_zero/terminal_support/CRIM4_Q_FIVE_LEFT_ZERO_M45_SUPPORT.md
+audit/crim4_q_five_left_even/author_evidence_manifest.json
+audit/crim4_q_five_left_even/external_status.json
+audit/crim4_q_five_left_even/frozen/central_application_author.md
+audit/crim4_q_five_left_even/frozen/even_interface_author.md
+audit/crim4_q_five_left_even/frozen/m45_support_author.md
+audit/crim4_q_five_left_even/frozen/odd_zero_author.md
+audit/crim4_q_five_left_even/proof_bindings.json
+audit/crim4_q_five_left_even/proof_publication.diff
+audit/crim4_q_five_left_even/publication_inputs.json
+audit/crim4_q_five_left_even/publication_roles.json
+audit/crim4_q_five_left_even/reviewer/ASSEMBLY_HANDOFF_HASH_CHECK.txt
+audit/crim4_q_five_left_even/reviewer/ASSEMBLY_OLD_HASH_CHECK.txt
+audit/crim4_q_five_left_even/reviewer/HANDOFF_HASH_CHECK.txt
+audit/crim4_q_five_left_even/reviewer/INDEPENDENT_REPORT.md
+audit/crim4_q_five_left_even/reviewer/OLD_SOURCE_HASH_CHECK.txt
+audit/crim4_q_five_left_even/reviewer/SHA256SUMS.txt
+audit/crim4_q_five_left_even/reviewer/details_v1.exitcode.txt
+audit/crim4_q_five_left_even/reviewer/details_v1.raw.jsonl
+audit/crim4_q_five_left_even/reviewer/details_v1.stderr.txt
+audit/crim4_q_five_left_even/reviewer/frozen_inputs/CRIM4_Q_FIVE_LEFT_EVEN_INTERFACE.md
+audit/crim4_q_five_left_even/reviewer/frozen_inputs/CRIM4_Q_FIVE_LEFT_ODD_TERMINAL_ZERO.md
+audit/crim4_q_five_left_even/reviewer/frozen_inputs/CRIM4_Q_FIVE_LEFT_ZERO_M45_SUPPORT.md
+audit/crim4_q_five_left_even/reviewer/frozen_inputs/CRIM4_Q_SIX_LEFT_EVEN_CENTRAL_CLOSURE.md
+audit/crim4_q_five_left_even/reviewer/independent_static_check_v1.py
+audit/crim4_q_five_left_even/reviewer/independent_v1.exitcode.txt
+audit/crim4_q_five_left_even/reviewer/independent_v1.raw.jsonl
+audit/crim4_q_five_left_even/reviewer/independent_v1.stderr.txt
+audit/crim4_q_five_left_even/reviewer/publication/INPUT_HASH_CHECK.txt
+audit/crim4_q_five_left_even/reviewer/publication/PRE_READ_HASH_BINDINGS.jsonl
+audit/crim4_q_five_left_even/reviewer/publication/SHA256SUMS.txt
+audit/crim4_q_five_left_even/reviewer/publication/publication_binding.md
+audit/crim4_q_five_left_even/reviewer/publication/publication_check_v1.py
+audit/crim4_q_five_left_even/reviewer/publication/publication_v1.exitcode.txt
+audit/crim4_q_five_left_even/reviewer/publication/publication_v1.raw.jsonl
+audit/crim4_q_five_left_even/reviewer/publication/publication_v1.stderr.txt
+audit/crim4_q_five_left_even/reviewer/review_textual_details_v1.py
+audit/crim4_q_five_left_even/role_packages.json
+audit/crim4_q_five_left_even/summary_author_manifest.json
+audit/crim4_q_five_left_even/summary_publication.diff
+audit/crim4_q_five_left_even/verifier/INDEPENDENT_REPORT.md
+audit/crim4_q_five_left_even/verifier/INPUT_SHA256SUMS.txt
+audit/crim4_q_five_left_even/verifier/REPORT_01_TERMINAL_SUPPORT.md
+audit/crim4_q_five_left_even/verifier/REPORT_02_ODD_TERMINAL_ZERO.md
+audit/crim4_q_five_left_even/verifier/REPORT_03_EVEN_INTERFACE.md
+audit/crim4_q_five_left_even/verifier/REPORT_04_CENTRAL_APPLICATION.md
+audit/crim4_q_five_left_even/verifier/SHA256SUMS.txt
+audit/crim4_q_five_left_even/verifier/check_01_terminal_support.py
+audit/crim4_q_five_left_even/verifier/check_02_odd_terminal_zero.py
+audit/crim4_q_five_left_even/verifier/check_03_even_interface.py
+audit/crim4_q_five_left_even/verifier/check_04_central_application.py
+audit/crim4_q_five_left_even/verifier/publication/SHA256SUMS.txt
+audit/crim4_q_five_left_even/verifier/publication/check_publication_v1.py
+audit/crim4_q_five_left_even/verifier/publication/publication_binding.md
+audit/crim4_q_five_left_even/verifier/publication/publication_v1.execution.txt
+audit/crim4_q_five_left_even/verifier/publication/publication_v1.exit.txt
+audit/crim4_q_five_left_even/verifier/publication/publication_v1.rawlog.txt
+audit/crim4_q_five_left_even/verifier/run_01_terminal_support.execution.txt
+audit/crim4_q_five_left_even/verifier/run_01_terminal_support.exit.txt
+audit/crim4_q_five_left_even/verifier/run_01_terminal_support.rawlog.txt
+audit/crim4_q_five_left_even/verifier/run_02_odd_terminal_zero.execution.txt
+audit/crim4_q_five_left_even/verifier/run_02_odd_terminal_zero.exit.txt
+audit/crim4_q_five_left_even/verifier/run_02_odd_terminal_zero.rawlog.txt
+audit/crim4_q_five_left_even/verifier/run_03_even_interface.execution.txt
+audit/crim4_q_five_left_even/verifier/run_03_even_interface.exit.txt
+audit/crim4_q_five_left_even/verifier/run_03_even_interface.rawlog.txt
+audit/crim4_q_five_left_even/verifier/run_04_central_application.execution.txt
+audit/crim4_q_five_left_even/verifier/run_04_central_application.exit.txt
+audit/crim4_q_five_left_even/verifier/run_04_central_application.rawlog.txt
+audit/crim4_q_five_left_even/verifier/symbolic_core.py
+audit/crim4_q_four_left_base_reviewer_check.py
+audit/crim4_q_four_left_base_reviewer_observations.json
+audit/crim4_q_four_left_base_symbolic_check.py
+audit/crim4_q_four_left_base_symbolic_observations.json
+audit/crim4_q_general_strip/frozen/a_author.md
+audit/crim4_q_general_strip/frozen/c3_author.md
+audit/crim4_q_general_strip/frozen/l_author.md
+audit/crim4_q_general_strip/frozen/r_author.md
+audit/crim4_q_general_strip/proof_bindings.json
+audit/crim4_q_general_strip/proof_status_link_changes.diff
+audit/crim4_q_general_strip/reviewer/observations.json
+audit/crim4_q_general_strip/reviewer/publication_binding.md
+audit/crim4_q_general_strip/reviewer/review.md
+audit/crim4_q_general_strip/reviewer/review_v6.py
+audit/crim4_q_general_strip/verifier/check_v6.py
+audit/crim4_q_general_strip/verifier/publication_binding.md
+audit/crim4_q_general_strip/verifier/report.md
+audit/crim4_q_general_strip/verifier/result.json
+audit/crim4_q_left_children_symbolic_check.py
+audit/crim4_q_left_zero_c_symbolic_check.py
+audit/crim4_q_left_zero_c_symbolic_observations.json
+audit/crim4_q_m12/accepted_reports.json
+audit/crim4_q_m12/archive_manifest.json
+audit/crim4_q_m12/author/auxiliary/author_static_check.py
+audit/crim4_q_m12/author/auxiliary/author_static_observations.json
+audit/crim4_q_m12/author/main/AUTHOR_MANIFEST.json
+audit/crim4_q_m12/author/main/check_named_tables.execution.txt
+audit/crim4_q_m12/author/main/check_named_tables.py
+audit/crim4_q_m12/author/main/check_named_tables.raw.jsonl
+audit/crim4_q_m12/external_status.json
+audit/crim4_q_m12/frozen/CRIM4_Q_M12_EVEN_TERMINAL_SUPPORT.md
+audit/crim4_q_m12/frozen/CRIM4_Q_SIX_LEFT_M12_ODD_SUPPORT.md
+audit/crim4_q_m12/handoff_correction_frozen.md
+audit/crim4_q_m12/proof_bindings.json
+audit/crim4_q_m12/proof_publication.diff
+audit/crim4_q_m12/publication_core_manifest.json
+audit/crim4_q_m12/publication_roles.json
+audit/crim4_q_m12/reviewer/HANDOFF_CORRECTION_REVIEW.md
+audit/crim4_q_m12/reviewer/INDEPENDENT_MATHEMATICAL_REVIEW.md
+audit/crim4_q_m12/reviewer/INHERITED_AUDIT_REPORT.md
+audit/crim4_q_m12/reviewer/MATHEMATICAL_REVIEW_SHA256SUMS.txt
+audit/crim4_q_m12/reviewer/check_inherited_documents.py
+audit/crim4_q_m12/reviewer/check_inherited_documents_v1.py
+audit/crim4_q_m12/reviewer/check_inherited_documents_v2.py
+audit/crim4_q_m12/reviewer/inherited_documents_observations.json
+audit/crim4_q_m12/reviewer/inherited_documents_observations_v1.json
+audit/crim4_q_m12/reviewer/inherited_documents_observations_v2.jsonl
+audit/crim4_q_m12/reviewer/inherited_documents_observations_v3.jsonl
+audit/crim4_q_m12/reviewer/inherited_documents_v2.stderr.txt
+audit/crim4_q_m12/reviewer/inherited_documents_v3.stderr.txt
+audit/crim4_q_m12/reviewer/mathematical_review_v1.execution.json
+audit/crim4_q_m12/reviewer/mathematical_review_v1.exit.txt
+audit/crim4_q_m12/reviewer/mathematical_review_v1.jsonl
+audit/crim4_q_m12/reviewer/mathematical_review_v1.stderr.txt
+audit/crim4_q_m12/reviewer/publication/PUBLICATION_BINDING_REPORT.md
+audit/crim4_q_m12/reviewer/publication/SHA256SUMS.txt
+audit/crim4_q_m12/reviewer/publication/check_publication.py
+audit/crim4_q_m12/reviewer/publication/check_publication_v1.py
+audit/crim4_q_m12/reviewer/publication/publication_v1.execution.json
+audit/crim4_q_m12/reviewer/publication/publication_v1.exit.txt
+audit/crim4_q_m12/reviewer/publication/publication_v1.jsonl
+audit/crim4_q_m12/reviewer/publication/publication_v1.stderr.txt
+audit/crim4_q_m12/reviewer/publication/publication_v2.execution.json
+audit/crim4_q_m12/reviewer/publication/publication_v2.exit.txt
+audit/crim4_q_m12/reviewer/publication/publication_v2.jsonl
+audit/crim4_q_m12/reviewer/publication/publication_v2.stderr.txt
+audit/crim4_q_m12/reviewer/review_m12_symbolic.py
+audit/crim4_q_m12/summary_publication.diff
+audit/crim4_q_m12/verifier/INDEPENDENT_VERIFICATION_REPORT.md
+audit/crim4_q_m12/verifier/SHA256SUMS.txt
+audit/crim4_q_m12/verifier/publication/PUBLICATION_BINDING_REPORT.md
+audit/crim4_q_m12/verifier/publication/SHA256SUMS.txt
+audit/crim4_q_m12/verifier/publication/check_publication.py
+audit/crim4_q_m12/verifier/publication/publication_evidence.json
+audit/crim4_q_m12/verifier/publication/run_01.command.json
+audit/crim4_q_m12/verifier/publication/run_01.exit_code.txt
+audit/crim4_q_m12/verifier/publication/run_01.receipt.json
+audit/crim4_q_m12/verifier/publication/run_01.stderr.txt
+audit/crim4_q_m12/verifier/publication/run_01.stdout.txt
+audit/crim4_q_m12/verifier/run_01.command.json
+audit/crim4_q_m12/verifier/run_01.exit_code.txt
+audit/crim4_q_m12/verifier/run_01.receipt.json
+audit/crim4_q_m12/verifier/run_01.stderr.txt
+audit/crim4_q_m12/verifier/run_01.stdout.txt
+audit/crim4_q_m12/verifier/source_manifest.json
+audit/crim4_q_m12/verifier/symbolic_evidence.json
+audit/crim4_q_m12/verifier/verify_m12.py
+audit/crim4_q_m34/accepted_reports.json
+audit/crim4_q_m34/author/main/AUTHOR_ARTIFACT_MANIFEST.json
+audit/crim4_q_m34/author/main/AUTHOR_PROVENANCE.md
+audit/crim4_q_m34/author/main/AUTHOR_SEAL.json
+audit/crim4_q_m34/author/main/CRIM4_Q_SIX_LEFT_M34_ODD_SUPPORT.md
+audit/crim4_q_m34/author/main/M23_EVEN_REPLY_FRAGMENT.md
+audit/crim4_q_m34/author/main/MAIN_HANDOFF.json
+audit/crim4_q_m34/author/main/READ_PATH_LOOKUP_FAILURE.json
+audit/crim4_q_m34/author/main/a_common_supports.json
+audit/crim4_q_m34/author/main/a_common_supports_run.json
+audit/crim4_q_m34/author/main/a_m23_even_route.json
+audit/crim4_q_m34/author/main/a_m23_even_route_run.json
+audit/crim4_q_m34/author/main/a_m23_zero_route.json
+audit/crim4_q_m34/author/main/a_m23_zero_route_run.json
+audit/crim4_q_m34/author/main/a_merge_supports.json
+audit/crim4_q_m34/author/main/a_merge_supports_run.json
+audit/crim4_q_m34/author/main/accepted_source_hashes.json
+audit/crim4_q_m34/author/main/check_final_literal_tables.py
+audit/crim4_q_m34/author/main/final_literal_tables.json
+audit/crim4_q_m34/author/main/final_literal_tables_run.json
+audit/crim4_q_m34/author/main/frozen/CRIM4_Q_SIX_LEFT_M34_ODD_SUPPORT.md
+audit/crim4_q_m34/author/main/inspect_a_common_supports.py
+audit/crim4_q_m34/author/main/inspect_a_m23_even_route.py
+audit/crim4_q_m34/author/main/inspect_a_m23_zero_route.py
+audit/crim4_q_m34/author/main/inspect_a_merge_supports.py
+audit/crim4_q_m34/author/main/inspect_named_m34.py
+audit/crim4_q_m34/author/main/named_m34_initial.json
+audit/crim4_q_m34/author/main/named_m34_initial_run.json
+audit/crim4_q_m34/author/root_short_supports/AUTHOR_PROVENANCE.md
+audit/crim4_q_m34/author/root_short_supports/FROZEN_ROOT_SUPPORT.json
+audit/crim4_q_m34/author/root_short_supports/ODD_MERGE_REPLY.md
+audit/crim4_q_m34/author/root_short_supports/PROOF.md
+audit/crim4_q_m34/author/root_short_supports/check_even_short.py
+audit/crim4_q_m34/author/root_short_supports/check_odd_merge_reply.py
+audit/crim4_q_m34/author/root_short_supports/even_short_observations.json
+audit/crim4_q_m34/author/root_short_supports/frozen/ODD_MERGE_REPLY.md
+audit/crim4_q_m34/author/root_short_supports/frozen/PROOF.md
+audit/crim4_q_m34/author/root_short_supports/odd_merge_observations.json
+audit/crim4_q_m34/author/root_short_supports/run_01/check_even_short.py
+audit/crim4_q_m34/author/root_short_supports/run_01/execution.json
+audit/crim4_q_m34/author/root_short_supports/run_01/exit_code.txt
+audit/crim4_q_m34/author/root_short_supports/run_01/stderr.txt
+audit/crim4_q_m34/author/root_short_supports/run_01/stdout.txt
+audit/crim4_q_m34/author/root_short_supports/run_02_odd_merge/check_odd_merge_reply.py
+audit/crim4_q_m34/author/root_short_supports/run_02_odd_merge/execution.json
+audit/crim4_q_m34/author/root_short_supports/run_02_odd_merge/exit_code.txt
+audit/crim4_q_m34/author/root_short_supports/run_02_odd_merge/stderr.txt
+audit/crim4_q_m34/author/root_short_supports/run_02_odd_merge/stdout.txt
+audit/crim4_q_m34/author/root_short_supports/run_03_odd_merge/check_odd_merge_reply.py
+audit/crim4_q_m34/author/root_short_supports/run_03_odd_merge/execution.json
+audit/crim4_q_m34/author/root_short_supports/run_03_odd_merge/exit_code.txt
+audit/crim4_q_m34/author/root_short_supports/run_03_odd_merge/stderr.txt
+audit/crim4_q_m34/author/root_short_supports/run_03_odd_merge/stdout.txt
+audit/crim4_q_m34/author/root_short_supports/run_04_odd_merge/check_odd_merge_reply.py
+audit/crim4_q_m34/author/root_short_supports/run_04_odd_merge/execution.json
+audit/crim4_q_m34/author/root_short_supports/run_04_odd_merge/exit_code.txt
+audit/crim4_q_m34/author/root_short_supports/run_04_odd_merge/stderr.txt
+audit/crim4_q_m34/author/root_short_supports/run_04_odd_merge/stdout.txt
+audit/crim4_q_m34/author/terminal/AUTHOR_PROVENANCE.md
+audit/crim4_q_m34/author/terminal/CRIM4_Q_M34_TERMINAL_SUPPORTS.md
+audit/crim4_q_m34/author/terminal/FROZEN_M34_SUPPORT_MANIFEST.json
+audit/crim4_q_m34/author/terminal/check_m34_supports.py
+audit/crim4_q_m34/author/terminal/frozen/CRIM4_Q_M34_TERMINAL_SUPPORTS.md
+audit/crim4_q_m34/author/terminal/m34_supports_ledger.json
+audit/crim4_q_m34/author/terminal/named_tables_v1.json
+audit/crim4_q_m34/author/terminal/named_tables_v1.log
+audit/crim4_q_m34/author/terminal/named_tables_v1.py
+audit/crim4_q_m34/author/terminal/runs/AUTHOR_01/check_m34_supports.py
+audit/crim4_q_m34/author/terminal/runs/AUTHOR_01/execution.json
+audit/crim4_q_m34/author/terminal/runs/AUTHOR_01/exit_code.txt
+audit/crim4_q_m34/author/terminal/runs/AUTHOR_01/stderr.txt
+audit/crim4_q_m34/author/terminal/runs/AUTHOR_01/stdout.txt
+audit/crim4_q_m34/author/terminal/write_support_manuscript.py
+audit/crim4_q_m34/author_seal_readback.json
+audit/crim4_q_m34/external_refresh.json
+audit/crim4_q_m34/external_status.json
+audit/crim4_q_m34/frozen/CRIM4_Q_M34_TERMINAL_SUPPORTS.md
+audit/crim4_q_m34/frozen/CRIM4_Q_SIX_LEFT_M34_ODD_SUPPORT.md
+audit/crim4_q_m34/integration/make_payload.py
+audit/crim4_q_m34/integration/prepare_publication.py
+audit/crim4_q_m34/proof_bindings.json
+audit/crim4_q_m34/proof_publication.diff
+audit/crim4_q_m34/publication/finalize_publication.py
+audit/crim4_q_m34/publication/reviewer/INTAKE.json
+audit/crim4_q_m34/publication/reviewer/PUBLICATION_MANIFEST.json
+audit/crim4_q_m34/publication/reviewer/PUBLICATION_REVIEW.md
+audit/crim4_q_m34/publication/reviewer/check_publication.py
+audit/crim4_q_m34/publication/reviewer/observations.json
+audit/crim4_q_m34/publication/reviewer/publication_core_manifest.json
+audit/crim4_q_m34/publication/reviewer/runs/v1/check_publication.py
+audit/crim4_q_m34/publication/reviewer/runs/v1/execution.json
+audit/crim4_q_m34/publication/reviewer/runs/v1/observations.json
+audit/crim4_q_m34/publication/reviewer/runs/v1/stderr.txt
+audit/crim4_q_m34/publication/reviewer/runs/v1/stdout.txt
+audit/crim4_q_m34/publication/verifier/PUBLICATION_MANIFEST.sha256
+audit/crim4_q_m34/publication/verifier/PUBLICATION_SHA256SUMS
+audit/crim4_q_m34/publication/verifier/PUBLICATION_VERIFIER_REPORT.md
+audit/crim4_q_m34/publication/verifier/core_integrity_observations_v1.json
+audit/crim4_q_m34/publication/verifier/core_manifest_snapshot.json
+audit/crim4_q_m34/publication/verifier/frozen/check_core_integrity_v1.py
+audit/crim4_q_m34/publication/verifier/frozen/check_scope_links_provenance_v1.py
+audit/crim4_q_m34/publication/verifier/frozen/record_run_v1.py
+audit/crim4_q_m34/publication/verifier/runs/publication_001_core.meta.json
+audit/crim4_q_m34/publication/verifier/runs/publication_001_core.stderr.txt
+audit/crim4_q_m34/publication/verifier/runs/publication_001_core.stdout.txt
+audit/crim4_q_m34/publication/verifier/runs/publication_002_scope.meta.json
+audit/crim4_q_m34/publication/verifier/runs/publication_002_scope.stderr.txt
+audit/crim4_q_m34/publication/verifier/runs/publication_002_scope.stdout.txt
+audit/crim4_q_m34/publication/verifier/scope_links_provenance_observations_v1.json
+audit/crim4_q_m34/publication/verifier/tracked_publication.diff
+audit/crim4_q_m34/publication_acceptance.json
+audit/crim4_q_m34/publication_core_manifest.json
+audit/crim4_q_m34/reviewer/ACCEPTED_SOURCE_MANIFEST.json
+audit/crim4_q_m34/reviewer/AUXILIARY_ADDITIONAL_INPUT.json
+audit/crim4_q_m34/reviewer/AUXILIARY_REVIEW.md
+audit/crim4_q_m34/reviewer/AUXILIARY_REVIEW_SEAL.json
+audit/crim4_q_m34/reviewer/INHERITED_SCOPE.md
+audit/crim4_q_m34/reviewer/MAIN_ADDITIONAL_INPUT.json
+audit/crim4_q_m34/reviewer/MAIN_CHECKER_REVISION_LOG.md
+audit/crim4_q_m34/reviewer/MAIN_REVIEW.md
+audit/crim4_q_m34/reviewer/MAIN_REVIEW_SEAL.json
+audit/crim4_q_m34/reviewer/accepted/HANDOFF.md
+audit/crim4_q_m34/reviewer/accepted/research/CRIM4_COMPOSITION_GAME.md
+audit/crim4_q_m34/reviewer/accepted/research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md
+audit/crim4_q_m34/reviewer/accepted/research/CRIM4_Q_FIRST_LEFT_MERGE.md
+audit/crim4_q_m34/reviewer/accepted/research/CRIM4_Q_FIVE_LEFT_EVEN_INTERFACE.md
+audit/crim4_q_m34/reviewer/accepted/research/CRIM4_Q_FIVE_LEFT_ZERO_M45_SUPPORT.md
+audit/crim4_q_m34/reviewer/accepted/research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md
+audit/crim4_q_m34/reviewer/accepted/research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md
+audit/crim4_q_m34/reviewer/accepted/research/CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md
+audit/crim4_q_m34/reviewer/accepted/research/CRIM4_Q_SIX_LEFT_D6_TERMINAL_SUPPORTS.md
+audit/crim4_q_m34/reviewer/accepted/research/CRIM4_Q_SIX_LEFT_D8_ODD_SUPPORT.md
+audit/crim4_q_m34/reviewer/accepted/research/CRIM4_Q_SIX_LEFT_M34_Z_RESPONSE.md
+audit/crim4_q_m34/reviewer/accepted/research/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md
+audit/crim4_q_m34/reviewer/accepted/research/CRIM4_Q_SIX_LEFT_V2_CENTRAL_REDUCTION_R2.md
+audit/crim4_q_m34/reviewer/accepted/research/CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md
+audit/crim4_q_m34/reviewer/accepted/research/CRIM4_Q_SIX_LEFT_V2_INTERFACE_REDUCTION.md
+audit/crim4_q_m34/reviewer/accepted/research/CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md
+audit/crim4_q_m34/reviewer/accepted/research/CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md
+audit/crim4_q_m34/reviewer/accepted/research/crim4_family_automaton_check.py
+audit/crim4_q_m34/reviewer/auxiliary.observations.json
+audit/crim4_q_m34/reviewer/frozen/AUXILIARY_INTAKE.json
+audit/crim4_q_m34/reviewer/frozen/CRIM4_Q_M34_TERMINAL_SUPPORTS.md
+audit/crim4_q_m34/reviewer/frozen/CRIM4_Q_SIX_LEFT_M34_ODD_SUPPORT.md
+audit/crim4_q_m34/reviewer/frozen/MAIN_INTAKE.json
+audit/crim4_q_m34/reviewer/main.observations.json
+audit/crim4_q_m34/reviewer/review_auxiliary.py
+audit/crim4_q_m34/reviewer/review_main.py
+audit/crim4_q_m34/reviewer/review_main_core.py
+audit/crim4_q_m34/reviewer/review_symbolic_core.py
+audit/crim4_q_m34/reviewer/runs/auxiliary_v1/execution.json
+audit/crim4_q_m34/reviewer/runs/auxiliary_v1/observations.json
+audit/crim4_q_m34/reviewer/runs/auxiliary_v1/source/review_auxiliary.py
+audit/crim4_q_m34/reviewer/runs/auxiliary_v1/source/review_symbolic_core.py
+audit/crim4_q_m34/reviewer/runs/auxiliary_v1/stderr.txt
+audit/crim4_q_m34/reviewer/runs/auxiliary_v1/stdout.txt
+audit/crim4_q_m34/reviewer/runs/main_v1/execution.json
+audit/crim4_q_m34/reviewer/runs/main_v1/source/review_main.py
+audit/crim4_q_m34/reviewer/runs/main_v1/source/review_main_core.py
+audit/crim4_q_m34/reviewer/runs/main_v1/stderr.txt
+audit/crim4_q_m34/reviewer/runs/main_v1/stdout.txt
+audit/crim4_q_m34/reviewer/runs/main_v2/execution.json
+audit/crim4_q_m34/reviewer/runs/main_v2/observations.json
+audit/crim4_q_m34/reviewer/runs/main_v2/source/review_main.py
+audit/crim4_q_m34/reviewer/runs/main_v2/source/review_main_core.py
+audit/crim4_q_m34/reviewer/runs/main_v2/stderr.txt
+audit/crim4_q_m34/reviewer/runs/main_v2/stdout.txt
+audit/crim4_q_m34/verifier/SUPPORT_EXPOSURE.md
+audit/crim4_q_m34/verifier/SUPPORT_MANIFEST.sha256
+audit/crim4_q_m34/verifier/SUPPORT_SHA256SUMS
+audit/crim4_q_m34/verifier/SUPPORT_VERIFIER_REPORT.md
+audit/crim4_q_m34/verifier/accepted/CRIM4_COMPOSITION_GAME.md
+audit/crim4_q_m34/verifier/accepted/CRIM4_Q_FIRST_LEFT_MERGE.md
+audit/crim4_q_m34/verifier/accepted/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md
+audit/crim4_q_m34/verifier/accepted/CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md
+audit/crim4_q_m34/verifier/accepted/crim4_family_automaton_check.py
+audit/crim4_q_m34/verifier/accepted/dfa_constants.json
+audit/crim4_q_m34/verifier/accepted/source_hashes.json
+audit/crim4_q_m34/verifier/frozen/extract_constants_v1.py
+audit/crim4_q_m34/verifier/frozen/extract_constants_v2.py
+audit/crim4_q_m34/verifier/frozen/record_run_v1.py
+audit/crim4_q_m34/verifier/frozen/support_manuscript.md
+audit/crim4_q_m34/verifier/frozen/verify_support_v1.py
+audit/crim4_q_m34/verifier/main/MAIN_EXPOSURE.md
+audit/crim4_q_m34/verifier/main/MAIN_MANIFEST.sha256
+audit/crim4_q_m34/verifier/main/MAIN_SHA256SUMS
+audit/crim4_q_m34/verifier/main/MAIN_VERIFIER_REPORT.md
+audit/crim4_q_m34/verifier/main/accepted/CRIM4_COMPOSITION_GAME.md
+audit/crim4_q_m34/verifier/main/accepted/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md
+audit/crim4_q_m34/verifier/main/accepted/CRIM4_Q_FIRST_LEFT_MERGE.md
+audit/crim4_q_m34/verifier/main/accepted/CRIM4_Q_FIVE_LEFT_EVEN_INTERFACE.md
+audit/crim4_q_m34/verifier/main/accepted/CRIM4_Q_FIVE_LEFT_ZERO_M45_SUPPORT.md
+audit/crim4_q_m34/verifier/main/accepted/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md
+audit/crim4_q_m34/verifier/main/accepted/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md
+audit/crim4_q_m34/verifier/main/accepted/CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md
+audit/crim4_q_m34/verifier/main/accepted/CRIM4_Q_SIX_LEFT_D6_TERMINAL_SUPPORTS.md
+audit/crim4_q_m34/verifier/main/accepted/CRIM4_Q_SIX_LEFT_D8_ODD_SUPPORT.md
+audit/crim4_q_m34/verifier/main/accepted/CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md
+audit/crim4_q_m34/verifier/main/accepted/CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md
+audit/crim4_q_m34/verifier/main/accepted/CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md
+audit/crim4_q_m34/verifier/main/accepted/crim4_family_automaton_check.py
+audit/crim4_q_m34/verifier/main/accepted/parent_ledger.sha256
+audit/crim4_q_m34/verifier/main/accepted/source_hashes.json
+audit/crim4_q_m34/verifier/main/frozen/main_manuscript.md
+audit/crim4_q_m34/verifier/main/frozen/record_run_v1.py
+audit/crim4_q_m34/verifier/main/frozen/verify_main_v1.py
+audit/crim4_q_m34/verifier/main/main_ledger_v1.json
+audit/crim4_q_m34/verifier/main/runs/run_001_main.meta.json
+audit/crim4_q_m34/verifier/main/runs/run_001_main.stderr.txt
+audit/crim4_q_m34/verifier/main/runs/run_001_main.stdout.txt
+audit/crim4_q_m34/verifier/runs/run_001_constants.meta.json
+audit/crim4_q_m34/verifier/runs/run_001_constants.stderr.txt
+audit/crim4_q_m34/verifier/runs/run_001_constants.stdout.txt
+audit/crim4_q_m34/verifier/runs/run_002_constants.meta.json
+audit/crim4_q_m34/verifier/runs/run_002_constants.stderr.txt
+audit/crim4_q_m34/verifier/runs/run_002_constants.stdout.txt
+audit/crim4_q_m34/verifier/runs/run_003_support.meta.json
+audit/crim4_q_m34/verifier/runs/run_003_support.stderr.txt
+audit/crim4_q_m34/verifier/runs/run_003_support.stdout.txt
+audit/crim4_q_m34/verifier/support_ledger_v1.json
+audit/crim4_q_six_left_boundary/HANDOFF.template.md
+audit/crim4_q_six_left_boundary/archive_manifest.json
+audit/crim4_q_six_left_boundary/frozen/b6_author.md
+audit/crim4_q_six_left_boundary/frozen/boundary_author.md
+audit/crim4_q_six_left_boundary/frozen/central_author.md
+audit/crim4_q_six_left_boundary/frozen/d3_author.md
+audit/crim4_q_six_left_boundary/frozen/endpoint_author.md
+audit/crim4_q_six_left_boundary/proof_bindings.json
+audit/crim4_q_six_left_boundary/proof_status_link_changes.diff
+audit/crim4_q_six_left_boundary/publication_input_hashes.json
+audit/crim4_q_six_left_boundary/reviewer/ARCHIVE_FILES.txt
+audit/crim4_q_six_left_boundary/reviewer/COMBINED_REVIEW.md
+audit/crim4_q_six_left_boundary/reviewer/COMBINED_SHA256SUMS.txt
+audit/crim4_q_six_left_boundary/reviewer/EXECUTION_COMMANDS.md
+audit/crim4_q_six_left_boundary/reviewer/PUBLICATION_ARCHIVE_FILES.txt
+audit/crim4_q_six_left_boundary/reviewer/PUBLICATION_SHA256SUMS.txt
+audit/crim4_q_six_left_boundary/reviewer/REVIEW.md
+audit/crim4_q_six_left_boundary/reviewer/SHA256SUMS.txt
+audit/crim4_q_six_left_boundary/reviewer/b6_review/REVIEW.md
+audit/crim4_q_six_left_boundary/reviewer/b6_review/SHA256SUMS.txt
+audit/crim4_q_six_left_boundary/reviewer/b6_review/check_b6.py
+audit/crim4_q_six_left_boundary/reviewer/b6_review/execution.txt
+audit/crim4_q_six_left_boundary/reviewer/b6_review/frozen_b6_note.md
+audit/crim4_q_six_left_boundary/reviewer/b6_review/observations.json
+audit/crim4_q_six_left_boundary/reviewer/central_review/REVIEW.md
+audit/crim4_q_six_left_boundary/reviewer/central_review/SHA256SUMS.txt
+audit/crim4_q_six_left_boundary/reviewer/central_review/check_central.py
+audit/crim4_q_six_left_boundary/reviewer/central_review/execution.txt
+audit/crim4_q_six_left_boundary/reviewer/central_review/frozen_central_note.md
+audit/crim4_q_six_left_boundary/reviewer/central_review/observations.json
+audit/crim4_q_six_left_boundary/reviewer/check_boundary.py
+audit/crim4_q_six_left_boundary/reviewer/d3_review/REVIEW.md
+audit/crim4_q_six_left_boundary/reviewer/d3_review/SHA256SUMS.txt
+audit/crim4_q_six_left_boundary/reviewer/d3_review/check_d3.py
+audit/crim4_q_six_left_boundary/reviewer/d3_review/execution.txt
+audit/crim4_q_six_left_boundary/reviewer/d3_review/frozen_d3_note.md
+audit/crim4_q_six_left_boundary/reviewer/d3_review/observations.json
+audit/crim4_q_six_left_boundary/reviewer/endpoint_review/REVIEW.md
+audit/crim4_q_six_left_boundary/reviewer/endpoint_review/SHA256SUMS.txt
+audit/crim4_q_six_left_boundary/reviewer/endpoint_review/check_endpoint.py
+audit/crim4_q_six_left_boundary/reviewer/endpoint_review/execution.txt
+audit/crim4_q_six_left_boundary/reviewer/endpoint_review/frozen_endpoint_note.md
+audit/crim4_q_six_left_boundary/reviewer/endpoint_review/observations.json
+audit/crim4_q_six_left_boundary/reviewer/execution.txt
+audit/crim4_q_six_left_boundary/reviewer/frozen_boundary_note.md
+audit/crim4_q_six_left_boundary/reviewer/observations.json
+audit/crim4_q_six_left_boundary/reviewer/publication_binding.md
+audit/crim4_q_six_left_boundary/reviewer/publication_review/check_publication.py
+audit/crim4_q_six_left_boundary/reviewer/publication_review/execution.txt
+audit/crim4_q_six_left_boundary/reviewer/publication_review/frozen_inputs/HANDOFF.template.md
+audit/crim4_q_six_left_boundary/reviewer/publication_review/frozen_inputs/audit/CRIM4_Q_SIX_LEFT_BOUNDARY_REVIEW.md
+audit/crim4_q_six_left_boundary/reviewer/publication_review/frozen_inputs/audit/crim4_q_six_left_boundary/frozen/b6_author.md
+audit/crim4_q_six_left_boundary/reviewer/publication_review/frozen_inputs/audit/crim4_q_six_left_boundary/frozen/boundary_author.md
+audit/crim4_q_six_left_boundary/reviewer/publication_review/frozen_inputs/audit/crim4_q_six_left_boundary/frozen/central_author.md
+audit/crim4_q_six_left_boundary/reviewer/publication_review/frozen_inputs/audit/crim4_q_six_left_boundary/frozen/d3_author.md
+audit/crim4_q_six_left_boundary/reviewer/publication_review/frozen_inputs/audit/crim4_q_six_left_boundary/frozen/endpoint_author.md
+audit/crim4_q_six_left_boundary/reviewer/publication_review/frozen_inputs/audit/crim4_q_six_left_boundary/proof_bindings.json
+audit/crim4_q_six_left_boundary/reviewer/publication_review/frozen_inputs/audit/crim4_q_six_left_boundary/proof_status_link_changes.diff
+audit/crim4_q_six_left_boundary/reviewer/publication_review/frozen_inputs/publication_input_hashes.json
+audit/crim4_q_six_left_boundary/reviewer/publication_review/frozen_inputs/research/CRIM4_POSITIVE_NIMBER_PROOF_PLAN.md
+audit/crim4_q_six_left_boundary/reviewer/publication_review/frozen_inputs/research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md
+audit/crim4_q_six_left_boundary/reviewer/publication_review/frozen_inputs/research/CRIM4_Q_SIX_LEFT_B6_REDUCTION.md
+audit/crim4_q_six_left_boundary/reviewer/publication_review/frozen_inputs/research/CRIM4_Q_SIX_LEFT_BOUNDARY.md
+audit/crim4_q_six_left_boundary/reviewer/publication_review/frozen_inputs/research/CRIM4_Q_SIX_LEFT_CENTRAL_OBSTRUCTION.md
+audit/crim4_q_six_left_boundary/reviewer/publication_review/frozen_inputs/research/CRIM4_Q_SIX_LEFT_D3_WITNESS_REDUCTION.md
+audit/crim4_q_six_left_boundary/reviewer/publication_review/frozen_inputs/research/CRIM4_Q_SIX_LEFT_TERMINAL_OBSTRUCTION.md
+audit/crim4_q_six_left_boundary/reviewer/publication_review/observations.json
+audit/crim4_q_six_left_boundary/reviewer/publication_review/regenerated_proof_status_link_changes.diff
+audit/crim4_q_six_left_boundary/reviewer/publication_review/reviewed_summary_changes.diff
+audit/crim4_q_six_left_boundary/reviewer/source_manifest.json
+audit/crim4_q_six_left_boundary/verifier/INDEPENDENT_VERIFICATION_REPORT.md
+audit/crim4_q_six_left_boundary/verifier/PUBLICATION_SHA256SUMS.txt
+audit/crim4_q_six_left_boundary/verifier/SHA256SUMS.txt
+audit/crim4_q_six_left_boundary/verifier/execution.txt
+audit/crim4_q_six_left_boundary/verifier/observations.json
+audit/crim4_q_six_left_boundary/verifier/publication_binding.json
+audit/crim4_q_six_left_boundary/verifier/publication_binding.md
+audit/crim4_q_six_left_boundary/verifier/publication_execution.txt
+audit/crim4_q_six_left_boundary/verifier/publication_r1/PUBLICATION_SHA256SUMS.txt
+audit/crim4_q_six_left_boundary/verifier/publication_r1/publication_binding.json
+audit/crim4_q_six_left_boundary/verifier/publication_r1/publication_binding.md
+audit/crim4_q_six_left_boundary/verifier/publication_r1/publication_execution.txt
+audit/crim4_q_six_left_boundary/verifier/publication_r1/publication_regenerated.diff
+audit/crim4_q_six_left_boundary/verifier/publication_r1/publication_summary_changes.diff
+audit/crim4_q_six_left_boundary/verifier/publication_r1/verify_publication_binding.py
+audit/crim4_q_six_left_boundary/verifier/publication_r2_delta.diff
+audit/crim4_q_six_left_boundary/verifier/publication_regenerated.diff
+audit/crim4_q_six_left_boundary/verifier/publication_summary_changes.diff
+audit/crim4_q_six_left_boundary/verifier/source_manifest.json
+audit/crim4_q_six_left_boundary/verifier/verify_publication_binding.py
+audit/crim4_q_six_left_boundary/verifier/verify_six_boundary.py
+audit/crim4_q_six_left_even_row/HANDOFF.template.md
+audit/crim4_q_six_left_even_row/archive_manifest.json
+audit/crim4_q_six_left_even_row/external_status.json
+audit/crim4_q_six_left_even_row/frozen/base_author.md
+audit/crim4_q_six_left_even_row/frozen/row_author.md
+audit/crim4_q_six_left_even_row/proof_bindings.json
+audit/crim4_q_six_left_even_row/proof_publication.diff
+audit/crim4_q_six_left_even_row/publication_inputs.json
+audit/crim4_q_six_left_even_row/reviewer/REVIEW.md
+audit/crim4_q_six_left_even_row/reviewer/SHA256SUMS.txt
+audit/crim4_q_six_left_even_row/reviewer/check_even6.py
+audit/crim4_q_six_left_even_row/reviewer/execution.txt
+audit/crim4_q_six_left_even_row/reviewer/observations.json
+audit/crim4_q_six_left_even_row/reviewer/publication_binding.md
+audit/crim4_q_six_left_even_row/reviewer/publication_record.json
+audit/crim4_q_six_left_even_row/reviewer/source_manifest.json
+audit/crim4_q_six_left_even_row/summary_bindings.json
+audit/crim4_q_six_left_even_row/summary_publication.diff
+audit/crim4_q_six_left_even_row/verifier/INDEPENDENT_VERIFICATION_REPORT.md
+audit/crim4_q_six_left_even_row/verifier/SHA256SUMS.txt
+audit/crim4_q_six_left_even_row/verifier/bind_publication.py
+audit/crim4_q_six_left_even_row/verifier/execution.txt
+audit/crim4_q_six_left_even_row/verifier/publication_SHA256SUMS.txt
+audit/crim4_q_six_left_even_row/verifier/publication_binding.json
+audit/crim4_q_six_left_even_row/verifier/publication_binding.md
+audit/crim4_q_six_left_even_row/verifier/publication_execution.txt
+audit/crim4_q_six_left_even_row/verifier/result.json
+audit/crim4_q_six_left_even_row/verifier/source_manifest.json
+audit/crim4_q_six_left_even_row/verifier/verify_even6.py
+audit/crim4_q_six_left_odd_boundary/HANDOFF.template.md
+audit/crim4_q_six_left_odd_boundary/archive_manifest.json
+audit/crim4_q_six_left_odd_boundary/external_status.json
+audit/crim4_q_six_left_odd_boundary/frozen/b_author.md
+audit/crim4_q_six_left_odd_boundary/frozen/g_author.md
+audit/crim4_q_six_left_odd_boundary/frozen/h_star_author.md
+audit/crim4_q_six_left_odd_boundary/frozen/k_r1_rejected_author.md
+audit/crim4_q_six_left_odd_boundary/frozen/k_r2_author.md
+audit/crim4_q_six_left_odd_boundary/frozen/l_author.md
+audit/crim4_q_six_left_odd_boundary/frozen/parent_author.md
+audit/crim4_q_six_left_odd_boundary/frozen/u_author.md
+audit/crim4_q_six_left_odd_boundary/frozen/w_author.md
+audit/crim4_q_six_left_odd_boundary/frozen/y_author.md
+audit/crim4_q_six_left_odd_boundary/frozen/z_author.md
+audit/crim4_q_six_left_odd_boundary/k_r1_to_r2.diff
+audit/crim4_q_six_left_odd_boundary/proof_bindings.json
+audit/crim4_q_six_left_odd_boundary/proof_publication.diff
+audit/crim4_q_six_left_odd_boundary/publication_inputs.json
+audit/crim4_q_six_left_odd_boundary/reviewer/b/REVIEW.md
+audit/crim4_q_six_left_odd_boundary/reviewer/b/SHA256SUMS.txt
+audit/crim4_q_six_left_odd_boundary/reviewer/b/check_odd_b.py
+audit/crim4_q_six_left_odd_boundary/reviewer/b/execution.txt
+audit/crim4_q_six_left_odd_boundary/reviewer/b/observations.json
+audit/crim4_q_six_left_odd_boundary/reviewer/b/source_manifest.json
+audit/crim4_q_six_left_odd_boundary/reviewer/continuation/REVIEW.md
+audit/crim4_q_six_left_odd_boundary/reviewer/continuation/SHA256SUMS.txt
+audit/crim4_q_six_left_odd_boundary/reviewer/continuation/check_continuation.py
+audit/crim4_q_six_left_odd_boundary/reviewer/continuation/execution.txt
+audit/crim4_q_six_left_odd_boundary/reviewer/continuation/result.json
+audit/crim4_q_six_left_odd_boundary/reviewer/continuation/source_manifest.json
+audit/crim4_q_six_left_odd_boundary/reviewer/k/REVIEW.md
+audit/crim4_q_six_left_odd_boundary/reviewer/k/SHA256SUMS.txt
+audit/crim4_q_six_left_odd_boundary/reviewer/k/check_k.py
+audit/crim4_q_six_left_odd_boundary/reviewer/k/execution.txt
+audit/crim4_q_six_left_odd_boundary/reviewer/k/finding_r1.json
+audit/crim4_q_six_left_odd_boundary/reviewer/k/r1_checker.py
+audit/crim4_q_six_left_odd_boundary/reviewer/k/r1_execution.txt
+audit/crim4_q_six_left_odd_boundary/reviewer/k/result.json
+audit/crim4_q_six_left_odd_boundary/reviewer/k/source_manifest.json
+audit/crim4_q_six_left_odd_boundary/reviewer/publication_SHA256SUMS.txt
+audit/crim4_q_six_left_odd_boundary/reviewer/publication_binding.md
+audit/crim4_q_six_left_odd_boundary/reviewer/publication_check.py
+audit/crim4_q_six_left_odd_boundary/reviewer/publication_execution.txt
+audit/crim4_q_six_left_odd_boundary/reviewer/publication_result.json
+audit/crim4_q_six_left_odd_boundary/reviewer/y_h/REVIEW.md
+audit/crim4_q_six_left_odd_boundary/reviewer/y_h/SHA256SUMS.txt
+audit/crim4_q_six_left_odd_boundary/reviewer/y_h/check_support.py
+audit/crim4_q_six_left_odd_boundary/reviewer/y_h/execution.txt
+audit/crim4_q_six_left_odd_boundary/reviewer/y_h/result.json
+audit/crim4_q_six_left_odd_boundary/reviewer/y_h/source_manifest.json
+audit/crim4_q_six_left_odd_boundary/reviewer/z_parent/REVIEW.md
+audit/crim4_q_six_left_odd_boundary/reviewer/z_parent/SHA256SUMS.txt
+audit/crim4_q_six_left_odd_boundary/reviewer/z_parent/checker.py
+audit/crim4_q_six_left_odd_boundary/reviewer/z_parent/execution.txt
+audit/crim4_q_six_left_odd_boundary/reviewer/z_parent/result.json
+audit/crim4_q_six_left_odd_boundary/reviewer/z_parent/source_manifest.json
+audit/crim4_q_six_left_odd_boundary/role_packages.json
+audit/crim4_q_six_left_odd_boundary/summary_author_manifest.json
+audit/crim4_q_six_left_odd_boundary/summary_publication.diff
+audit/crim4_q_six_left_odd_boundary/verifier/b/INDEPENDENT_REPORT.md
+audit/crim4_q_six_left_odd_boundary/verifier/b/SHA256SUMS
+audit/crim4_q_six_left_odd_boundary/verifier/b/execution.log
+audit/crim4_q_six_left_odd_boundary/verifier/b/execution_record.json
+audit/crim4_q_six_left_odd_boundary/verifier/b/source_hashes.json
+audit/crim4_q_six_left_odd_boundary/verifier/b/verification_results.json
+audit/crim4_q_six_left_odd_boundary/verifier/b/verify_odd_b.py
+audit/crim4_q_six_left_odd_boundary/verifier/final/INDEPENDENT_REPORT.md
+audit/crim4_q_six_left_odd_boundary/verifier/final/SHA256SUMS
+audit/crim4_q_six_left_odd_boundary/verifier/final/checker_accounting_r1.py
+audit/crim4_q_six_left_odd_boundary/verifier/final/execution.log
+audit/crim4_q_six_left_odd_boundary/verifier/final/execution_accounting_r1.log
+audit/crim4_q_six_left_odd_boundary/verifier/final/execution_record.json
+audit/crim4_q_six_left_odd_boundary/verifier/final/source_hashes.json
+audit/crim4_q_six_left_odd_boundary/verifier/final/verification_results.json
+audit/crim4_q_six_left_odd_boundary/verifier/final/verify_final.py
+audit/crim4_q_six_left_odd_boundary/verifier/gw/INDEPENDENT_REPORT.md
+audit/crim4_q_six_left_odd_boundary/verifier/gw/SHA256SUMS
+audit/crim4_q_six_left_odd_boundary/verifier/gw/execution.log
+audit/crim4_q_six_left_odd_boundary/verifier/gw/execution_record.json
+audit/crim4_q_six_left_odd_boundary/verifier/gw/source_hashes.json
+audit/crim4_q_six_left_odd_boundary/verifier/gw/verification_results.json
+audit/crim4_q_six_left_odd_boundary/verifier/gw/verify_gw.py
+audit/crim4_q_six_left_odd_boundary/verifier/k/INDEPENDENT_REPORT.md
+audit/crim4_q_six_left_odd_boundary/verifier/k/SHA256SUMS
+audit/crim4_q_six_left_odd_boundary/verifier/k/r1/defect_witness.json
+audit/crim4_q_six_left_odd_boundary/verifier/k/r1/defect_witness.py
+audit/crim4_q_six_left_odd_boundary/verifier/k/r1/execution.log
+audit/crim4_q_six_left_odd_boundary/verifier/k/r1/execution_record.json
+audit/crim4_q_six_left_odd_boundary/verifier/k/r1/source_hashes.json
+audit/crim4_q_six_left_odd_boundary/verifier/k/r1/verification_results.json
+audit/crim4_q_six_left_odd_boundary/verifier/k/r1/verify_k_r1.py
+audit/crim4_q_six_left_odd_boundary/verifier/k/r2/execution.log
+audit/crim4_q_six_left_odd_boundary/verifier/k/r2/execution_record.json
+audit/crim4_q_six_left_odd_boundary/verifier/k/r2/source_hashes.json
+audit/crim4_q_six_left_odd_boundary/verifier/k/r2/verification_results.json
+audit/crim4_q_six_left_odd_boundary/verifier/k/r2/verify_k_r2.py
+audit/crim4_q_six_left_odd_boundary/verifier/lu/INDEPENDENT_REPORT.md
+audit/crim4_q_six_left_odd_boundary/verifier/lu/SHA256SUMS
+audit/crim4_q_six_left_odd_boundary/verifier/lu/execution.log
+audit/crim4_q_six_left_odd_boundary/verifier/lu/execution_record.json
+audit/crim4_q_six_left_odd_boundary/verifier/lu/source_hashes.json
+audit/crim4_q_six_left_odd_boundary/verifier/lu/verification_results.json
+audit/crim4_q_six_left_odd_boundary/verifier/lu/verify_lu.py
+audit/crim4_q_six_left_odd_boundary/verifier/publication_SHA256SUMS
+audit/crim4_q_six_left_odd_boundary/verifier/publication_binding.md
+audit/crim4_q_six_left_odd_boundary/verifier/publication_binding_execution.json
+audit/crim4_q_six_left_odd_boundary/verifier/publication_binding_execution.log
+audit/crim4_q_six_left_odd_boundary/verifier/publication_binding_results.json
+audit/crim4_q_six_left_odd_boundary/verifier/verify_publication_binding.py
+audit/crim4_q_six_left_two_right/HANDOFF.template.md
+audit/crim4_q_six_left_two_right/archive_manifest.json
+audit/crim4_q_six_left_two_right/author/central/author_manifest.json
+audit/crim4_q_six_left_two_right/author/central/central_symbolic_ledger.json
+audit/crim4_q_six_left_two_right/author/central/check_central_symbolic.py
+audit/crim4_q_six_left_two_right/author/central/exploration_scope_note.md
+audit/crim4_q_six_left_two_right/author/delta/inspect_delta_symbolic.json
+audit/crim4_q_six_left_two_right/author/delta/inspect_delta_symbolic.py
+audit/crim4_q_six_left_two_right/author/interface/check_interface_reduction.json
+audit/crim4_q_six_left_two_right/author/interface/check_interface_reduction.py
+audit/crim4_q_six_left_two_right/author/interface/r1_check_interface_reduction.json
+audit/crim4_q_six_left_two_right/author/interface/revision_note.md
+audit/crim4_q_six_left_two_right/author/parent/FROZEN_HASHES.json
+audit/crim4_q_six_left_two_right/author/parent/check_parent_symbolic.py
+audit/crim4_q_six_left_two_right/author/parent/source_hashes.json
+audit/crim4_q_six_left_two_right/author_evidence_manifest.json
+audit/crim4_q_six_left_two_right/central_r1_to_r2.diff
+audit/crim4_q_six_left_two_right/central_revision_note.json
+audit/crim4_q_six_left_two_right/external_status.json
+audit/crim4_q_six_left_two_right/frozen/central_r1_author.md
+audit/crim4_q_six_left_two_right/frozen/central_r2_author.md
+audit/crim4_q_six_left_two_right/frozen/delta_author.md
+audit/crim4_q_six_left_two_right/frozen/first_merge_author.md
+audit/crim4_q_six_left_two_right/frozen/interface_r1_author.md
+audit/crim4_q_six_left_two_right/frozen/interface_r2_author.md
+audit/crim4_q_six_left_two_right/frozen/parent_author.md
+audit/crim4_q_six_left_two_right/proof_bindings.json
+audit/crim4_q_six_left_two_right/proof_publication.diff
+audit/crim4_q_six_left_two_right/publication_inputs.json
+audit/crim4_q_six_left_two_right/publication_packages.json
+audit/crim4_q_six_left_two_right/reviewer/CENTRAL_INDEPENDENT_REVIEW.md
+audit/crim4_q_six_left_two_right/reviewer/DELTA_INDEPENDENT_REVIEW.md
+audit/crim4_q_six_left_two_right/reviewer/FINAL_INPUT_MANIFEST.json
+audit/crim4_q_six_left_two_right/reviewer/FINAL_MATHEMATICAL_REVIEW.md
+audit/crim4_q_six_left_two_right/reviewer/PARENT_INTERFACE_INDEPENDENT_REVIEW.md
+audit/crim4_q_six_left_two_right/reviewer/PREFIX_INDEPENDENT_REVIEW.md
+audit/crim4_q_six_left_two_right/reviewer/SHA256SUMS.txt
+audit/crim4_q_six_left_two_right/reviewer/central_R1_to_R2.diff
+audit/crim4_q_six_left_two_right/reviewer/central_R2_draft_binding.json
+audit/crim4_q_six_left_two_right/reviewer/central_R2_source_manifest.json
+audit/crim4_q_six_left_two_right/reviewer/central_draft_binding.json
+audit/crim4_q_six_left_two_right/reviewer/central_execution_receipt.json
+audit/crim4_q_six_left_two_right/reviewer/central_exit_code.txt
+audit/crim4_q_six_left_two_right/reviewer/central_observations.json
+audit/crim4_q_six_left_two_right/reviewer/central_raw.log
+audit/crim4_q_six_left_two_right/reviewer/central_source_manifest.json
+audit/crim4_q_six_left_two_right/reviewer/check_central.py
+audit/crim4_q_six_left_two_right/reviewer/check_delta.py
+audit/crim4_q_six_left_two_right/reviewer/check_parent_interface.py
+audit/crim4_q_six_left_two_right/reviewer/check_prefix.py
+audit/crim4_q_six_left_two_right/reviewer/delta_draft_binding.json
+audit/crim4_q_six_left_two_right/reviewer/delta_execution_receipt.json
+audit/crim4_q_six_left_two_right/reviewer/delta_exit_code.txt
+audit/crim4_q_six_left_two_right/reviewer/delta_observations.json
+audit/crim4_q_six_left_two_right/reviewer/delta_raw.log
+audit/crim4_q_six_left_two_right/reviewer/delta_source_manifest.json
+audit/crim4_q_six_left_two_right/reviewer/failed_runs/prefix_parser_v1/FAILURE_NOTE.md
+audit/crim4_q_six_left_two_right/reviewer/failed_runs/prefix_parser_v1/check_prefix.py
+audit/crim4_q_six_left_two_right/reviewer/failed_runs/prefix_parser_v1/prefix_execution_receipt.json
+audit/crim4_q_six_left_two_right/reviewer/failed_runs/prefix_parser_v1/prefix_exit_code.txt
+audit/crim4_q_six_left_two_right/reviewer/failed_runs/prefix_parser_v1/prefix_raw.log
+audit/crim4_q_six_left_two_right/reviewer/failed_runs/prefix_parser_v1/reviewer_parser_fix.diff
+audit/crim4_q_six_left_two_right/reviewer/frozen_inputs/accepted/research/CRIM4_COMPOSITION_GAME.md
+audit/crim4_q_six_left_two_right/reviewer/frozen_inputs/accepted/research/CRIM4_Q_FOUR_LEFT_BASE_D3.md
+audit/crim4_q_six_left_two_right/reviewer/frozen_inputs/accepted/research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md
+audit/crim4_q_six_left_two_right/reviewer/frozen_inputs/accepted/research/CRIM4_Q_FOUR_LEFT_ONES_TERMINAL_TWO.md
+audit/crim4_q_six_left_two_right/reviewer/frozen_inputs/accepted/research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md
+audit/crim4_q_six_left_two_right/reviewer/frozen_inputs/accepted/research/CRIM4_Q_SIX_LEFT_EVEN_BASE.md
+audit/crim4_q_six_left_two_right/reviewer/frozen_inputs/accepted/research/CRIM4_Q_SIX_LEFT_EVEN_ROW.md
+audit/crim4_q_six_left_two_right/reviewer/frozen_inputs/accepted/research/CRIM4_Q_SIX_LEFT_ODD_BOUNDARY_CLOSURE.md
+audit/crim4_q_six_left_two_right/reviewer/frozen_inputs/accepted/research/CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md
+audit/crim4_q_six_left_two_right/reviewer/frozen_inputs/accepted/research/CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md
+audit/crim4_q_six_left_two_right/reviewer/frozen_inputs/accepted/research/crim4_family_automaton_check.py
+audit/crim4_q_six_left_two_right/reviewer/frozen_inputs/accepted/research/crim4_q_child_automaton_check.py
+audit/crim4_q_six_left_two_right/reviewer/frozen_inputs/drafts/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md
+audit/crim4_q_six_left_two_right/reviewer/frozen_inputs/drafts/CRIM4_Q_SIX_LEFT_V2_CENTRAL_REDUCTION.md
+audit/crim4_q_six_left_two_right/reviewer/frozen_inputs/drafts/CRIM4_Q_SIX_LEFT_V2_CENTRAL_REDUCTION_R2.md
+audit/crim4_q_six_left_two_right/reviewer/frozen_inputs/drafts/CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md
+audit/crim4_q_six_left_two_right/reviewer/frozen_inputs/drafts/CRIM4_Q_SIX_LEFT_V2_INTERFACE_REDUCTION.md
+audit/crim4_q_six_left_two_right/reviewer/frozen_inputs/drafts/CRIM4_Q_SIX_LEFT_V2_ZERO_REPLY_OBSTRUCTION.md
+audit/crim4_q_six_left_two_right/reviewer/input_sha256.txt
+audit/crim4_q_six_left_two_right/reviewer/parent_interface_execution_receipt.json
+audit/crim4_q_six_left_two_right/reviewer/parent_interface_exit_code.txt
+audit/crim4_q_six_left_two_right/reviewer/parent_interface_observations.json
+audit/crim4_q_six_left_two_right/reviewer/parent_interface_raw.log
+audit/crim4_q_six_left_two_right/reviewer/prefix_draft_binding.json
+audit/crim4_q_six_left_two_right/reviewer/prefix_execution_receipt.json
+audit/crim4_q_six_left_two_right/reviewer/prefix_exit_code.txt
+audit/crim4_q_six_left_two_right/reviewer/prefix_observations.json
+audit/crim4_q_six_left_two_right/reviewer/prefix_raw.log
+audit/crim4_q_six_left_two_right/reviewer/prefix_source_manifest.json
+audit/crim4_q_six_left_two_right/reviewer/publication/FILES_SHA256SUMS.txt
+audit/crim4_q_six_left_two_right/reviewer/publication/Q_current_frontmatter.diff
+audit/crim4_q_six_left_two_right/reviewer/publication/check_publication_bytes.py
+audit/crim4_q_six_left_two_right/reviewer/publication/failed_runs/q_frontmatter_boundary_v1/FAILURE_NOTE.md
+audit/crim4_q_six_left_two_right/reviewer/publication/failed_runs/q_frontmatter_boundary_v1/boundary_fix.diff
+audit/crim4_q_six_left_two_right/reviewer/publication/failed_runs/q_frontmatter_boundary_v1/check_publication_bytes.py
+audit/crim4_q_six_left_two_right/reviewer/publication/failed_runs/q_frontmatter_boundary_v1/publication_execution_receipt.json
+audit/crim4_q_six_left_two_right/reviewer/publication/failed_runs/q_frontmatter_boundary_v1/publication_exit_code.txt
+audit/crim4_q_six_left_two_right/reviewer/publication/failed_runs/q_frontmatter_boundary_v1/publication_raw.log
+audit/crim4_q_six_left_two_right/reviewer/publication/independent_proof_publication.diff
+audit/crim4_q_six_left_two_right/reviewer/publication/publication_binding.md
+audit/crim4_q_six_left_two_right/reviewer/publication/publication_execution_receipt.json
+audit/crim4_q_six_left_two_right/reviewer/publication/publication_exit_code.txt
+audit/crim4_q_six_left_two_right/reviewer/publication/publication_manifest.frozen.json
+audit/crim4_q_six_left_two_right/reviewer/publication/publication_observations.json
+audit/crim4_q_six_left_two_right/reviewer/publication/publication_raw.log
+audit/crim4_q_six_left_two_right/reviewer/source_manifest.json
+audit/crim4_q_six_left_two_right/reviewer/static_core.py
+audit/crim4_q_six_left_two_right/role_packages.json
+audit/crim4_q_six_left_two_right/summary_author_manifest.json
+audit/crim4_q_six_left_two_right/summary_publication.diff
+audit/crim4_q_six_left_two_right/verifier/INDEPENDENT_REPORT.md
+audit/crim4_q_six_left_two_right/verifier/INPUT_HASH_MANIFEST.json
+audit/crim4_q_six_left_two_right/verifier/PRELIMINARY_AST_LITERAL_FAILURE.txt
+audit/crim4_q_six_left_two_right/verifier/RUN_01.command.txt
+audit/crim4_q_six_left_two_right/verifier/RUN_01.exit_code.txt
+audit/crim4_q_six_left_two_right/verifier/RUN_01.stderr.txt
+audit/crim4_q_six_left_two_right/verifier/RUN_01.stdout.txt
+audit/crim4_q_six_left_two_right/verifier/SHA256SUMS.txt
+audit/crim4_q_six_left_two_right/verifier/independent_evidence.json
+audit/crim4_q_six_left_two_right/verifier/independent_symbolic_verifier.py
+audit/crim4_q_six_left_two_right/verifier/publication/SHA256SUMS.txt
+audit/crim4_q_six_left_two_right/verifier/publication/bound_publication_manifest.json
+audit/crim4_q_six_left_two_right/verifier/publication/bytes_run_01.command.json
+audit/crim4_q_six_left_two_right/verifier/publication/bytes_run_01.exit_code.txt
+audit/crim4_q_six_left_two_right/verifier/publication/bytes_run_01.stderr.txt
+audit/crim4_q_six_left_two_right/verifier/publication/bytes_run_01.stdout.txt
+audit/crim4_q_six_left_two_right/verifier/publication/check_publication_bytes.py
+audit/crim4_q_six_left_two_right/verifier/publication/publication_binding.md
+audit/crim4_q_six_left_two_right/verifier/publication/publication_bytes_evidence.json
+audit/crim4_q_v4_closure_fresh/INDEPENDENT_VERIFICATION_REPORT.md
+audit/crim4_q_v4_closure_fresh/SHA256SUMS.txt
+audit/crim4_q_v4_closure_fresh/a_publication.diff
+audit/crim4_q_v4_closure_fresh/draft_run/observed_output.txt
+audit/crim4_q_v4_closure_fresh/draft_run/verification_report.json
+audit/crim4_q_v4_closure_fresh/hk_publication.diff
+audit/crim4_q_v4_closure_fresh/publication_binding.json
+audit/crim4_q_v4_closure_fresh/r_publication.diff
+audit/crim4_q_v4_closure_fresh/verify_q_v4.py
+audit/crim4_q_v4_closure_fresh/verify_q_v4_published.py
+audit/crim4_q_v4_closure_integration/Q_V4_CLOSURE_INTEGRATION_ACCEPTANCE.md
+audit/crim4_q_v4_closure_integration/archived_records.json
+audit/crim4_q_v4_closure_integration/handoff_reviewed_prefix.md
+audit/crim4_q_v4_closure_integration/note_bindings.json
+audit/crim4_q_v4_closure_integration/q_v4_integration_acceptance_evidence.json
+audit/crim4_q_v4_closure_integration/q_v4_integration_check.py
+audit/crim4_q_v4_closure_integration/q_v4_integration_copy_evidence.json
+audit/crim4_q_v4_closure_integration/status_bindings.json
+audit/crim4_q_v4_closure_integration/status_diffs/CRIM4_POSITIVE_NIMBER_PROOF_PLAN.md.status.diff
+audit/crim4_q_v4_closure_integration/status_diffs/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md.status.diff
+audit/crim4_q_v4_closure_integration/status_diffs/CRIM4_Q_FOUR_LEFT_V4_REDUCTION.md.status.diff
+audit/crim4_q_v4_closure_integration/status_diffs/CRIM4_Q_LEFT_ZERO_BOUNDARY.md.status.diff
+audit/crim4_q_v4_closure_integration/status_diffs/CRIM4_Q_M67_DIRECT_MERGE_REVIEW.md.status.diff
+audit/crim4_q_v4_closure_integration/status_diffs/CRIM4_Q_V4_PROGRESS_REVIEW.md.status.diff
+audit/crim4_q_v4_closure_reviewer/PUBLICATION_BINDING_REVIEW.md
+audit/crim4_q_v4_closure_reviewer/RA_CHAIN_REVIEW.md
+audit/crim4_q_v4_closure_reviewer/REPLACEMENT_REVIEW.md
+audit/crim4_q_v4_closure_reviewer/check_publication_binding.py
+audit/crim4_q_v4_closure_reviewer/check_ra_chain.py
+audit/crim4_q_v4_closure_reviewer/check_replacement.py
+audit/crim4_q_v4_closure_reviewer/frozen_replacement_draft.md
+audit/crim4_q_v4_closure_reviewer/publication/CRIM4_Q_FOUR_LEFT_V4_CLOSURE.md.independent.diff
+audit/crim4_q_v4_closure_reviewer/publication/CRIM4_Q_FOUR_LEFT_V4_CLOSURE.md.normalized.diff
+audit/crim4_q_v4_closure_reviewer/publication/CRIM4_Q_R_FOUR_RIGHT_ONES.md.independent.diff
+audit/crim4_q_v4_closure_reviewer/publication/CRIM4_Q_R_FOUR_RIGHT_ONES.md.normalized.diff
+audit/crim4_q_v4_closure_reviewer/publication/CRIM4_Q_R_SHORT_REPLACEMENTS.md.independent.diff
+audit/crim4_q_v4_closure_reviewer/publication/CRIM4_Q_R_SHORT_REPLACEMENTS.md.normalized.diff
+audit/crim4_q_v4_closure_reviewer/publication/publication_binding_observations.json
+audit/crim4_q_v4_closure_reviewer/ra/frozen_A_draft.md
+audit/crim4_q_v4_closure_reviewer/ra/frozen_R_draft.md
+audit/crim4_q_v4_closure_reviewer/ra/ra_observations.json
+audit/crim4_q_v4_closure_reviewer/replacement_observations.json
+audit/crim4_q_v4_closure_scope/Q_V4_CLOSURE_DOCUMENT_SCOPE_REVIEW.md
+audit/crim4_q_v4_closure_scope/q_v4_scope_check.py
+audit/crim4_q_v4_closure_scope/q_v4_scope_check_results.json
+audit/crim4_q_v4_closure_scope/q_v4_scope_extra_evidence.json
+audit/crim4_q_v4_closure_scope/q_v4_scope_extra_evidence_v2.json
+audit/crim4_q_v4_closure_scope/q_v4_scope_frozen_manifest.json
+audit/crim4_q_v4_closure_scope/q_v4_scope_hash_evidence.json
+audit/crim4_q_v4_dc_fresh_verifier_check.py
+audit/crim4_q_v4_dc_fresh_verifier_inputs.json
+audit/crim4_q_v4_dc_fresh_verifier_observations.json
+audit/crim4_q_v4_dc_fresh_verifier_status_delta.json
+audit/crim4_q_v4_dc_strip_reviewer_check.py
+audit/crim4_q_v4_dc_strip_reviewer_observations.json
+audit/crim4_q_v4_endpoint_reviewer_check.py
+audit/crim4_q_v4_endpoint_reviewer_observations.json
+audit/crim4_q_v4_fresh_verifier_check.py
+audit/crim4_q_v4_fresh_verifier_inputs.json
+audit/crim4_q_v4_fresh_verifier_observations.json
+audit/crim4_q_v4_reduction_fresh_verifier_check.py
+audit/crim4_q_v4_reduction_fresh_verifier_observations.json
+audit/crim4_q_v4_reduction_fresh_verifier_status_deltas.json
+audit/crim4_q_v4_reduction_reviewer_check.py
+audit/crim4_q_v4_reduction_reviewer_observations.json
+audit/crim4_q_v4_two_gap_reviewer_check.py
+audit/crim4_q_v4_two_gap_reviewer_observations.json
+audit/full_statement/README.md
+audit/full_statement/REVIEW.md
+audit/full_statement/axiom_gate_probe_results.json
+audit/full_statement/ci_run_46169670974_job_141055000712.log
+audit/full_statement/ci_run_46169670974_jobs.json
+audit/full_statement/ci_run_46170045554_job_141056173718.log
+audit/full_statement/ci_run_46170045554_jobs.json
+audit/full_statement/ci_run_46170355328_job_141057133228.log
+audit/full_statement/ci_run_46170355328_jobs.json
+audit/full_statement/enumerated_solutions.json
+audit/full_statement/exact_check_results.json
+audit/full_statement/fresh_statement_review_v3.md
+audit/full_statement/independent_exact_checks.py
+audit/full_statement/probe_axiom_gates.py
+audit/full_statement/remote_frozen/.github/workflows/lean.yml
+audit/full_statement/remote_frozen/Audit.lean
+audit/full_statement/remote_frozen/FORMALIZATION.md
+audit/full_statement/remote_frozen/Main.lean
+audit/full_statement/remote_frozen/STATUS.md
+audit/full_statement/remote_frozen/lake-manifest.json
+audit/full_statement/remote_frozen/lakefile.lean
+audit/full_statement/remote_frozen/lean-toolchain
+audit/full_statement/remote_manifest.json
+audit/full_statement/review_evidence_sha256.json
+audit/full_statement/review_initial_ca10d8.md
+audit/full_statement/review_revision2_a2dae8.md
+audit/full_statement/review_revision3_97c41d8.md
+audit/full_statement/revision2_frozen/.github/workflows/lean.yml
+audit/full_statement/revision2_frozen/Audit.lean
+audit/full_statement/revision2_frozen/Main.lean
+audit/full_statement/revision2_manifest.json
+audit/full_statement/revision3_ci_verification.json
+audit/full_statement/revision3_frozen/.github/workflows/lean.yml
+audit/full_statement/revision3_frozen/Audit.lean
+audit/full_statement/revision3_frozen/Main.lean
+audit/full_statement/revision3_frozen/lake-manifest.json
+audit/full_statement/revision3_frozen/lakefile.lean
+audit/full_statement/revision3_frozen/lean-toolchain
+audit/full_statement/revision3_manifest.json
+audit/full_statement/verify_successful_ci_evidence.py
+audit/lean/CI_RUN_14.md
+audit/lean/CI_RUN_17.md
+audit/lean/CI_RUN_47_EXCERPT.log
+audit/lean/SHA256SUMS.txt
+audit/priority/CRIM4_STAIRCASE_SG_PRIOR_ART.md
+audit/priority/GITHUB_PUBLIC_REPO_SWEEP.md
+audit/priority/GUPTA_5_18_PRIOR_ART.md
+audit/priority/OEIS_A343368_PRIOR_ART.md
+audit/priority/OEIS_A397434_PRIOR_ART.md
+audit/priority/PRIORITY_REFRESH.md
+lake-manifest.json
+lakefile.lean
+lean-toolchain
+papers/miller_4_2/AUDIT.md
+papers/miller_4_2/NOVELTY.md
+papers/miller_4_2/PROOF.md
+papers/miller_4_2/REFERENCES.md
+research/CANDIDATE_TRIAGE_2026-11-29.md
+research/CRIM4_COMPOSITION_GAME.md
+research/CRIM4_ONE_DOMINO_OPTIONS.md
+research/CRIM4_POSITIVE_NIMBER_PROOF_PLAN.md
+research/CRIM4_Q_A_ZERO_THREE_REPLACEMENT.md
+research/CRIM4_Q_DC_PREFIX_X_STRIPS.md
+research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md
+research/CRIM4_Q_FIRST_LEFT_MERGE.md
+research/CRIM4_Q_FIRST_ZERO_LAST_REPLY.md
+research/CRIM4_Q_FIVE_LEFT_EVEN_INTERFACE.md
+research/CRIM4_Q_FIVE_LEFT_ODD_TERMINAL_ZERO.md
+research/CRIM4_Q_FIVE_LEFT_ZERO_M45_SUPPORT.md
+research/CRIM4_Q_FOUR_LEFT_BASE_D3.md
+research/CRIM4_Q_FOUR_LEFT_GENERAL_STRIP.md
+research/CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md
+research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md
+research/CRIM4_Q_FOUR_LEFT_ONES_TERMINAL_TWO.md
+research/CRIM4_Q_FOUR_LEFT_TWO_GAPS.md
+research/CRIM4_Q_FOUR_LEFT_V4_CLOSURE.md
+research/CRIM4_Q_FOUR_LEFT_V4_REDUCTION.md
+research/CRIM4_Q_LAST_LEFT_MERGE_AND_BASE.md
+research/CRIM4_Q_LEFT_ZERO_BOUNDARY.md
+research/CRIM4_Q_LEFT_ZERO_C_REPLY.md
+research/CRIM4_Q_M12_EVEN_TERMINAL_SUPPORT.md
+research/CRIM4_Q_M34_TERMINAL_SUPPORTS.md
+research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md
+research/CRIM4_Q_R_FOUR_RIGHT_ONES.md
+research/CRIM4_Q_R_GENERAL_STRIP.md
+research/CRIM4_Q_R_SHORT_REPLACEMENTS.md
+research/CRIM4_Q_R_ZERO_THREE_REPLACEMENT.md
+research/CRIM4_Q_SECOND_ZERO_LAST_REPLY.md
+research/CRIM4_Q_SIX_LEFT_B6_REDUCTION.md
+research/CRIM4_Q_SIX_LEFT_BOUNDARY.md
+research/CRIM4_Q_SIX_LEFT_CENTRAL_OBSTRUCTION.md
+research/CRIM4_Q_SIX_LEFT_D3_WITNESS_REDUCTION.md
+research/CRIM4_Q_SIX_LEFT_D4_ODD_B.md
+research/CRIM4_Q_SIX_LEFT_D5_M23_REPLY.md
+research/CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md
+research/CRIM4_Q_SIX_LEFT_D6_TERMINAL_SUPPORTS.md
+research/CRIM4_Q_SIX_LEFT_D8_D3_ENDPOINT.md
+research/CRIM4_Q_SIX_LEFT_D8_ODD_SUPPORT.md
+research/CRIM4_Q_SIX_LEFT_EVEN_BASE.md
+research/CRIM4_Q_SIX_LEFT_EVEN_CENTRAL_CLOSURE.md
+research/CRIM4_Q_SIX_LEFT_EVEN_ROW.md
+research/CRIM4_Q_SIX_LEFT_G_RESPONSE.md
+research/CRIM4_Q_SIX_LEFT_H_STAR_SUPPORT.md
+research/CRIM4_Q_SIX_LEFT_K_SUPPORT_R2.md
+research/CRIM4_Q_SIX_LEFT_M12_ODD_SUPPORT.md
+research/CRIM4_Q_SIX_LEFT_M34_ODD_SUPPORT.md
+research/CRIM4_Q_SIX_LEFT_M34_Z_RESPONSE.md
+research/CRIM4_Q_SIX_LEFT_MIDDLE_ONE_SUPPORT.md
+research/CRIM4_Q_SIX_LEFT_ODD_BOUNDARY_CLOSURE.md
+research/CRIM4_Q_SIX_LEFT_ODD_U_SUPPORT.md
+research/CRIM4_Q_SIX_LEFT_TERMINAL_OBSTRUCTION.md
+research/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md
+research/CRIM4_Q_SIX_LEFT_V2_CENTRAL_REDUCTION_R2.md
+research/CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md
+research/CRIM4_Q_SIX_LEFT_V2_INTERFACE_REDUCTION.md
+research/CRIM4_Q_SIX_LEFT_V2_ZERO_REPLY_OBSTRUCTION.md
+research/CRIM4_Q_TERMINAL_TWO_SUPPORT.md
+research/CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md
+research/CRIM4_Q_THREE_TWO_ZERO_ROW.md
+research/CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md
+research/CRIM4_Q_V4_CENTRAL_MERGE_REPLY.md
+research/CRIM4_STAIRCASE_SG_PROOF_PLAN.md
+research/CRIM4_T_FAMILY_OPTION_AUDIT.md
+research/GUPTA_D10_S5_RESULT.md
+research/crim4_family_automaton_check.py
+research/crim4_one_domino_odd_base_check.py
+research/crim4_q_base_case_check.py
+research/crim4_q_child_automaton_check.py
+research/crim4_staircase_check.c
+research/crim4_staircase_check.py
+research/gupta_boundary_case_d10_s5.py
+research/verify_p10_formula.py
+

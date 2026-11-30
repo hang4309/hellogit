@@ -1,0 +1,5 @@
+[
+  "python",
+  "-c",
+  "import json;from pathlib import Path;b=Path(\"/workspace/scratch/ed9e1de5dec9/open-math-research/audit/crim4_q_d4_reduction\");ps=[\"author/even_gap/run03/run.json\",\"author/terminal/run_01/execution.json\",\"author/odd_gap/run_01/execution.json\",\"author/m45_exploration/run01/execution.json\",\"reviewer/MATH_EXECUTION_INVENTORY.json\",\"author_seal_readback.json\"];[(print(p),print((b/p).read_text())) for p in ps];j=json.loads((b/\"author/main/inventory_v1.json\").read_text());print(\"MAIN_JSON\",list(j) if isinstance(j,dict) else {\"type\":str(type(j)),\"length\":len(j)});print(\"MAIN_OUT_PREFIX\",(b/\"author/main/inventory_v1.out\").read_text()[:500])"
+]

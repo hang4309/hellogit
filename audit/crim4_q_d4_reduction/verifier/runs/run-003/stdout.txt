@@ -1,0 +1,233 @@
+SOURCE_SHA256 crim4_family_automaton_check.py 74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66
+DFA_SOURCE_HEADER
+ #!/usr/bin/env python3
+"""Finite transcription check for the public 17-state CRIM P/N automaton.
+
+This checks the family-transition calculations recorded in
+CRIM4_AUTOMATON_FAMILY_REDUCTION.md. The infinite proof is the symbolic
+transition argument plus the cited automaton theorem; this script is only a
+reproducibility/typo guard over a finite parameter box.
+"""
+from __future__ import annotations
+
+import argparse
+
+# State order: 0,...,16. Each row gives (transition on E, transition on N).
+TRANSITIONS = (
+    (1, 0), (2, 3), (4, 5), (6, 7), (2, 8), (8, 2), (9, 10),
+    (8, 3), (5, 5), (11, 12), (1, 13), (9, 14), (15, 9),
+    (15, 10), (16, 12), (12, 12), (14, 9),
+)
+ACCEPTING = frozenset({0, 1, 2, 4, 10, 14, 16})
+
+
+def run(word: str) -> int:
+    state = 0
+    for letter in word:
+        state = TRANSITIONS[state][0 if letter == "E" else 1]
+    return state
+
+
+def is_p(word: str) -> bool:
+    return run(word) in ACCEPTING
+
+
+def en(n: int) -> str:
+    return "EN" * n
+
+
+def check(max_total: int) -> tuple[int, int, int, int, int]:
+    checked = {"ZL": 0, "ZR": 0, "D": 0, "T": 0, "P": 0}
+
+    # Z_L: P iff the outer lengths u,w have opposite parity (all totals).
+    for total in range(max_total + 1):
+        for u in range(1, total + 1):
+LITERAL_AST_DATA TRANSITIONS ((1, 0), (2, 3), (4, 5), (6, 7), (2, 8), (8, 2), (9, 10), (8, 3), (5, 5), (11, 12), (1, 13), (9, 14), (15, 9), (15, 10), (16, 12), (12, 12), (14, 9))
+LITERAL_AST_DATA ACCEPTING {0, 1, 2, 4, 10, 14, 16}
+SOURCE_SHA256 CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md 9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415
+## 1. A P/N lemma for words with doubled ends
+
+**Lemma 1.** If a canonical boundary word begins with EE and ends with
+NN, it is P if and only if its length is even.
+
+**Proof.** Reading EE from the start state gives state 2. The following
+four-state set is closed under both letters:
+
+| State | E | N |
+|---|---:|---:|
+| 2 | 4 | 5 |
+| 4 | 2 | 8 |
+| 5 | 8 | 2 |
+| 8 | 5 | 5 |
+
+At even prefix lengths the state lies in $\{2,8\}$; at odd prefix
+lengths it lies in $\{4,5\}$. The final NN sends either 2 or 8 to
+accepting state 2, and either 4 or 5 to rejecting state 5.
+This proves the assertion for every middle word. $\square$
+
+**Corollary 1.1.** An odd-length canonical word beginning with EEE
+and ending with NNN has SG 1.
+
+Every one-letter deletion preserves at least EE at the start and NN
+at the end, involves no canonical trimming, and produces an even
+length. Lemma 1 makes every option P. The option-value set is therefore
+$\{0\}$, whose mex is 1.
+
+
+## 2. A terminal-zero SG-1 lemma
+
+For odd $d\ge3$ and odd $n\ge1$, define
+$$
+Y_d(n)=(d,1^n,0).
+$$
+
+**Lemma 2.**
+$$
+G(Y_d(n))=1,
+$$
+and in fact every option of $Y_d(n)$ is P. Every such option still
+has a boundary word beginning with EE.
+
+**Proof.** The word
+$$
+E^dN(EN)^nN
+$$
+has odd length, starts with at least EEE, and ends with exactly NN.
+A deletion other than one of the last two N's leaves EE and NN at
+the ends and changes the length to even, hence gives P by Lemma 1.
+Deleting either of the last two N's gives the same position
+$X_d(0,n)$, which is P by the established odd-spike, odd-total lemma.
+There is no leading-zero or trailing-E trimming in any of these
+moves. The first E-run retains length at least $d-1\ge2$.
+All options have value zero, so the mex is 1. $\square$
+
+
+SOURCE_SHA256 CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md 2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e
+PART_II_SECTION_2
+  The positive SG-1 witness for every even c
+
+We prove
+$$
+\boxed{G(Z_c)=1\quad(c\ge2\text{ even}),\qquad
+Z_c=(1,1,0,1,c).}\tag{2.1}
+$$
+This is the child obtained by decrementing the third left 1 of A_c.
+
+First define P_c=(1,0,1,c) and H_c=(1,0,0,1,c). Their complete
+options are respectively
+$$
+I_c,\ (1,0,0,c),\ P_{c-1},\ R^*_c,\ (1,0,c+1),\ (1,0,1),
+$$
+and
+$$
+I_c,\ (1,0,0,0,c),\ H_{c-1},\ P_c,\ (1,0,0,c+1),\ (1,0,0,1).
+$$
+At zero, P_0=(1,0,1,0) is P by the fixed DFA; H_0=(1,0,0,1,0)
+is conjugate to (2,3), whose value is 3 by the published S2 formulas.
+Using the hook and S2 values gives the complete inductions
+$$
+G(P_c)=2\ (c\text{ odd}),\quad G(P_c)=0\ (c\text{ even}),
+$$
+$$
+G(H_c)=1\ (c\text{ odd}),\quad G(H_c)=2\ (c\text{ even}).\tag{2.2}
+$$
+For P the odd option set is {0,1,3} and the even set is {2,3};
+for H it is {0,2,3} at odd c and {0,1,3} at even c.
+The actual zero-parameter positions above supply the c=1 starts.
+
+The complete options of Z_c are
+$$
+P_c,\ H_c,\ C_c,\ Z_{c-1},\ J_c=(2,0,1,c),\
+X_c(3,0),\ N_{c+1},\ B_*=(1,1,0,1).
+$$
+There is no assumption about a value denoted Z_0: the last option
+B_* is obtained by deleting c, not by decrementing it to zero.
+We have G(B_*)=2. Indeed its complete option-value set is {0,1,3}:
+its children are (1,0,1) of value 3, the even-by-even hook
+(1,0,0,1) of value 0, (1,1,0,0) of value 0, B=(2,0,1) of
+value 1, S3 of value 1, and (1,1,0)=L_1 of value 3.
+
+For positive even c:
+
+- P_c=0, H_c=2 and C_c=2 by (2.2),(0.1).
+- Z_(c-1) has a move decrementing its isolated 1 after the zero
+  to C_(c-1), of SG 1 because c-1 is positive odd. Thus it is not 1.
+- J_c merges its last two increments to D_(c+1), of value 1 by
+  (0.1); hence it is not 1.
+- X_c(3,0) drops c to S3 of value 1; hence it is not 1.
+- N_(c+1)=2 by (0.1), and B_*=2 as just proved.
+
+Thus there is an SG-0 option and no SG-1 option, proving (2.1).
+Every claim remains valid at c=2; no nonexistent preceding 1 or
+zero-parameter positive family is invoked.
+
+
+PART_III_INPUTS
+  Why the old odd-rectangle reply fails
+
+This part gives a symbolic refutation of one proposed helper,
+within the Q-only investigation at parent 23ad8b3. No recursive SG computation or finite parameter sweep is used.
+All formulas below are proved by complete option recurrences or explicit
+mex witnesses for arbitrary parameters.
+
+### Result
+
+For every odd d>=3,
+$$
+\boxed{G(1,2,1,d,0)=2.}
+$$
+Consequently
+$$
+\boxed{G(1,1,1,1,d,0)\ne2\quad(d\ge3\text{ odd}),}
+$$
+because merging the second and third left 1s reaches the first family.
+Thus the old proposed q=0 reply
+$$
+(1^4,d,0,1)\longrightarrow(1^4,d,0)
+$$
+does not provide an SG-2 certificate. This does **not** refute
+$G(1^4,4,1^q,0,1)=2$; it refutes only this proposed helper/reply.
+
+One tempting repair is also false: for V_c=(1,3,c,0), its exact values are
+$$
+\boxed{G(V_c)=3\ (c\ge1\text{ odd}),\qquad
+G(V_c)=2\ (c\ge2\text{ even}).}
+$$
+In particular the odd V value is not 2. The P/N shortcut that would
+assert V_even is P uses a wrong DFA state: EN E^3 N ends at state 14,
+not 12, and then E^(even)NN ends at rejecting state 9.
+
+### Inputs already proved in the repository
+
+We use conjugation invariance, the exact row and rectangle values, the
+protected-ends P/N lemma, the odd-spike odd-total P lemma, and the S2
+note's formulas
+$$
+\begin{array}{c|cc}
+ & c\text{ odd}&c\text{ even}\\\hline
+(1,c),(c,1)&0&3\\
+(1,c,0)&3&1\\
+(1,c,1)&1&2\\
+(1,0,c),(2,c)&3&0\\
+(1,1,c)&1&2\\
+(1,1,c,0)&2&0.
+\end{array}
+$$
+The final row in the published note has odd c>=3. Its c=1 case follows
+from the elementary base below. The remaining rows hold for c>=1.
+
+Hooks (1,0^k,c), k>=0,c>=1, have value 3 when k+c is even and 0 when
+k+c is odd. This is exactly the already-public hook theorem: the
+partition has width c+1 and height k+2, both at least 2, and SG is
+3 when these dimensions have different parity and 0 otherwise.
+A zero last increment is a column and is treated separately below.
+
+We also use the following direct two-increment facts (or derive them
+immediately by the four legal move types): (3,c) is P for odd c and
+SG 2 for positive even c; (4,c) is P for even c and SG 3 for odd c.
+For (3,c_even), the two decrement children are P and the two row
+children are odd rows of value 1. For (4,c_odd), the two decrement
+children are P and its row children have values 1 and 2.
+
+
+SOURCE_CONTRACT_READ_COMPLETE
