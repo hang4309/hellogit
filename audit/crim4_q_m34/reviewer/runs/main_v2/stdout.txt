@@ -1,0 +1,15 @@
+H: operations=7, distinct=6, P=6, other=0, reply_rows=0, exact_old_value_rows=0, collision_pairs=15
+J0: operations=9, distinct=8, P=4, other=4, reply_rows=2, exact_old_value_rows=2, collision_pairs=28
+J: operations=10, distinct=10, P=5, other=5, reply_rows=5, exact_old_value_rows=0, collision_pairs=45
+Eshort: operations=8, distinct=8, P=6, other=2, reply_rows=2, exact_old_value_rows=0, collision_pairs=28
+B: operations=6, distinct=6, P=1, other=5, reply_rows=2, exact_old_value_rows=3, collision_pairs=15
+F: operations=5, distinct=4, P=2, other=2, reply_rows=0, exact_old_value_rows=2, collision_pairs=6
+P: operations=8, distinct=8, P=4, other=4, reply_rows=4, exact_old_value_rows=0, collision_pairs=28
+A: operations=12, distinct=12, P=4, other=8, reply_rows=8, exact_old_value_rows=0, collision_pairs=66
+L: operations=16, distinct=16, P=6, other=10, reply_rows=10, exact_old_value_rows=0, collision_pairs=120
+{"P_successors": 38, "affine_pairs": 351, "distinct_successors": 78, "exact_old_value_rows": 7, "other_successors": 40, "raw_operations": 81, "reply_rows": 33, "tables": 9}
+Actual P1 base: eight literal rows, four P and four prescribed value-one replies, including the zero-containing D3 child.
+Inductions: J has c -> c-2 >=0 with actual J0; P has d -> d-2 >=1 with actual P1. Each rank drops by one.
+Stated DFA certificates matched: 76; all remaining Eshort rows have prescribed replies.
+Auxiliary package: sealed bytes and contracts reused, no mathematical rerun.
+Execution scope: nine named one-step tables; literal replies and required induction base; exact equations and finite transition identities only.

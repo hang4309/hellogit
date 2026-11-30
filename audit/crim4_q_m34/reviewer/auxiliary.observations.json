@@ -1,0 +1,5029 @@
+{
+  "draft_sha256": "4d3af4d27a7f18ecbb632c6c2f7a086b8b71aaf1418ff1814d097e94d971bd25",
+  "fixed_source_commit": "9b1535a18da79a7b65d1c0bd6d3033e035957f87",
+  "contracts": {
+    "source_hashes": [
+      {
+        "path": "research/CRIM4_COMPOSITION_GAME.md",
+        "sha256": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67"
+      },
+      {
+        "path": "research/crim4_family_automaton_check.py",
+        "sha256": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66"
+      },
+      {
+        "path": "research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md",
+        "sha256": "9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415"
+      },
+      {
+        "path": "research/CRIM4_Q_FIRST_LEFT_MERGE.md",
+        "sha256": "8b5e83a54f9a343a70f56cdedcabc22eb7d27a097023e1c886658c52ea764617"
+      },
+      {
+        "path": "research/CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md",
+        "sha256": "94e6abc2f8eb45f484538650b0eaca199c52bd30a403733b144112be6e479a8d"
+      }
+    ],
+    "OldB2": {
+      "tuple": "(2,2,d,1,0)",
+      "domain": "odd d>=3",
+      "location": "FirstLeftMerge 2 (3)"
+    },
+    "OldH": {
+      "tuple": "(3,1,1,d,0)",
+      "domain": "odd d>=3",
+      "location": "SixLeftFirstMerge 7.2"
+    },
+    "OldS4": {
+      "tuple": "(1,1,1,1,d,1,0)",
+      "prefix_word": "ENENENEN",
+      "rows": [
+        4,
+        3,
+        2,
+        1
+      ],
+      "columns": [
+        4,
+        3,
+        2,
+        1
+      ],
+      "domain": "Old Theorem 3; n=1; unchanged odd d>=3"
+    },
+    "OldCor": {
+      "tuple": "(4,1,1,d,0,0)",
+      "word_length": "d+12",
+      "domain": "odd d>=3",
+      "initial_E_count": 4,
+      "final_N_count": 3
+    }
+  },
+  "families": [
+    {
+      "name": "R",
+      "parent": "(4,2,d,1,0)",
+      "raw_operations": 9,
+      "distinct_children": 8,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "child": "(3,2,d,1,0)",
+          "affine_child": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "prefix": "EEENEEN",
+            "offset": 0,
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "ee": 8,
+            "tail": "NENN",
+            "final": 2
+          },
+          "stated_profile": "p1",
+          "classification": "P"
+        },
+        {
+          "operations": [
+            "D2"
+          ],
+          "child": "(4,1,d,1,0)",
+          "affine_child": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "prefix": "EEEENEN",
+            "offset": 0,
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "ee": 8,
+            "tail": "NENN",
+            "final": 2
+          },
+          "stated_profile": "p1",
+          "classification": "P"
+        },
+        {
+          "operations": [
+            "D3"
+          ],
+          "child": "(4,2,d-1,1,0)",
+          "affine_child": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "prefix": "EEEENEEN",
+            "offset": -1,
+            "q": 2,
+            "seed_exponent": 2,
+            "r": 2,
+            "ee": 2,
+            "tail": "NENN",
+            "final": 2
+          },
+          "stated_profile": "p2",
+          "classification": "P"
+        },
+        {
+          "operations": [
+            "D4"
+          ],
+          "child": "(4,2,d,0,0)",
+          "affine_child": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "prefix": "EEEENEEN",
+            "offset": 0,
+            "q": 2,
+            "seed_exponent": 3,
+            "r": 4,
+            "ee": 4,
+            "tail": "NNN",
+            "final": 2
+          },
+          "stated_profile": "p3",
+          "classification": "P"
+        },
+        {
+          "operations": [
+            "M12"
+          ],
+          "child": "(6,d,1,0)",
+          "affine_child": [
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "prefix": "EEEEEEN",
+            "offset": 0,
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "ee": 8,
+            "tail": "NENN",
+            "final": 2
+          },
+          "stated_profile": "p1",
+          "classification": "P"
+        },
+        {
+          "operations": [
+            "M23"
+          ],
+          "child": "(4,d+2,1,0)",
+          "affine_child": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "prefix": "EEEEN",
+            "offset": 2,
+            "q": 5,
+            "seed_exponent": 5,
+            "r": 8,
+            "ee": 8,
+            "tail": "NENN",
+            "final": 2
+          },
+          "stated_profile": "p4",
+          "classification": "P"
+        },
+        {
+          "operations": [
+            "M34"
+          ],
+          "child": "(4,2,d+1,0)",
+          "affine_child": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "prefix": "EEEENEEN",
+            "offset": 1,
+            "q": 2,
+            "seed_exponent": 4,
+            "r": 2,
+            "ee": 2,
+            "tail": "NN",
+            "final": 2
+          },
+          "stated_profile": "p5",
+          "classification": "P"
+        },
+        {
+          "operations": [
+            "M45",
+            "drop"
+          ],
+          "child": "(4,2,d,1)",
+          "affine_child": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "prefix": "EEEENEEN",
+            "offset": 0,
+            "q": 2,
+            "seed_exponent": 3,
+            "r": 4,
+            "ee": 4,
+            "tail": "NEN",
+            "final": 2
+          },
+          "stated_profile": "p6",
+          "classification": "P"
+        }
+      ],
+      "P_children": 8,
+      "literal_N_replies": 0
+    },
+    {
+      "name": "Z",
+      "parent": "(1,1,2,2,d,1,0)",
+      "raw_operations": 13,
+      "distinct_children": 12,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "child": "(1,2,2,d,1,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "prefix": "ENEENEEN",
+            "offset": 0,
+            "q": 9,
+            "seed_exponent": 3,
+            "r": 11,
+            "ee": 11,
+            "tail": "NENN",
+            "final": 12
+          },
+          "stated_profile": "p7",
+          "classification": "N",
+          "reply": "D1",
+          "target": "(2,2,d,1,0)",
+          "source": "OldB2"
+        },
+        {
+          "operations": [
+            "D2"
+          ],
+          "child": "(1,0,2,2,d,1,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "prefix": "ENNEENEEN",
+            "offset": 0,
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "ee": 8,
+            "tail": "NENN",
+            "final": 2
+          },
+          "stated_profile": "p1",
+          "classification": "P"
+        },
+        {
+          "operations": [
+            "D3"
+          ],
+          "child": "(1,1,1,2,d,1,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "prefix": "ENENENEEN",
+            "offset": 0,
+            "q": 12,
+            "seed_exponent": 3,
+            "r": 15,
+            "ee": 15,
+            "tail": "NENN",
+            "final": 9
+          },
+          "stated_profile": "p8",
+          "classification": "N",
+          "reply": "D4",
+          "target": "(1,1,1,1,d,1,0)",
+          "source": "OldS4"
+        },
+        {
+          "operations": [
+            "D4"
+          ],
+          "child": "(1,1,2,1,d,1,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "prefix": "ENENEENEN",
+            "offset": 0,
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "ee": 8,
+            "tail": "NENN",
+            "final": 2
+          },
+          "stated_profile": "p1",
+          "classification": "P"
+        },
+        {
+          "operations": [
+            "D5"
+          ],
+          "child": "(1,1,2,2,d-1,1,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "prefix": "ENENEENEEN",
+            "offset": -1,
+            "q": 2,
+            "seed_exponent": 2,
+            "r": 2,
+            "ee": 2,
+            "tail": "NENN",
+            "final": 2
+          },
+          "stated_profile": "p2",
+          "classification": "P"
+        },
+        {
+          "operations": [
+            "D6"
+          ],
+          "child": "(1,1,2,2,d,0,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "prefix": "ENENEENEEN",
+            "offset": 0,
+            "q": 2,
+            "seed_exponent": 3,
+            "r": 4,
+            "ee": 4,
+            "tail": "NNN",
+            "final": 2
+          },
+          "stated_profile": "p3",
+          "classification": "P"
+        },
+        {
+          "operations": [
+            "M12"
+          ],
+          "child": "(2,2,2,d,1,0)",
+          "affine_child": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "prefix": "EENEENEEN",
+            "offset": 0,
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "ee": 8,
+            "tail": "NENN",
+            "final": 2
+          },
+          "stated_profile": "p1",
+          "classification": "P"
+        },
+        {
+          "operations": [
+            "M23"
+          ],
+          "child": "(1,3,2,d,1,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "prefix": "ENEEENEEN",
+            "offset": 0,
+            "q": 12,
+            "seed_exponent": 3,
+            "r": 15,
+            "ee": 15,
+            "tail": "NENN",
+            "final": 9
+          },
+          "stated_profile": "p8",
+          "classification": "N",
+          "reply": "M12",
+          "target": "(4,2,d,1,0)",
+          "source": "R"
+        },
+        {
+          "operations": [
+            "M34"
+          ],
+          "child": "(1,1,4,d,1,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "prefix": "ENENEEEEN",
+            "offset": 0,
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "ee": 8,
+            "tail": "NENN",
+            "final": 2
+          },
+          "stated_profile": "p1",
+          "classification": "P"
+        },
+        {
+          "operations": [
+            "M45"
+          ],
+          "child": "(1,1,2,d+2,1,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "prefix": "ENENEEN",
+            "offset": 2,
+            "q": 5,
+            "seed_exponent": 5,
+            "r": 8,
+            "ee": 8,
+            "tail": "NENN",
+            "final": 2
+          },
+          "stated_profile": "p4",
+          "classification": "P"
+        },
+        {
+          "operations": [
+            "M56"
+          ],
+          "child": "(1,1,2,2,d+1,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "prefix": "ENENEENEEN",
+            "offset": 1,
+            "q": 2,
+            "seed_exponent": 4,
+            "r": 2,
+            "ee": 2,
+            "tail": "NN",
+            "final": 2
+          },
+          "stated_profile": "p5",
+          "classification": "P"
+        },
+        {
+          "operations": [
+            "M67",
+            "drop"
+          ],
+          "child": "(1,1,2,2,d,1)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "prefix": "ENENEENEEN",
+            "offset": 0,
+            "q": 2,
+            "seed_exponent": 3,
+            "r": 4,
+            "ee": 4,
+            "tail": "NEN",
+            "final": 2
+          },
+          "stated_profile": "p6",
+          "classification": "P"
+        }
+      ],
+      "P_children": 9,
+      "literal_N_replies": 3
+    },
+    {
+      "name": "U",
+      "parent": "(1,3,1,1,d,0,1)",
+      "raw_operations": 13,
+      "distinct_children": 12,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "child": "(3,1,1,d,0,1)",
+          "affine_child": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "prefix": "EEENENEN",
+            "offset": 0,
+            "q": 8,
+            "seed_exponent": 3,
+            "r": 5,
+            "ee": 5,
+            "tail": "NNEN",
+            "final": 5
+          },
+          "stated_profile": "p9",
+          "classification": "N",
+          "reply": "drop",
+          "target": "(3,1,1,d,0)",
+          "source": "OldH"
+        },
+        {
+          "operations": [
+            "D2"
+          ],
+          "child": "(1,2,1,1,d,0,1)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "prefix": "ENEENENEN",
+            "offset": 0,
+            "q": 12,
+            "seed_exponent": 3,
+            "r": 15,
+            "ee": 15,
+            "tail": "NNEN",
+            "final": 14
+          },
+          "stated_profile": "p10",
+          "classification": "P"
+        },
+        {
+          "operations": [
+            "D3"
+          ],
+          "child": "(1,3,0,1,d,0,1)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "prefix": "ENEEENNEN",
+            "offset": 0,
+            "q": 12,
+            "seed_exponent": 3,
+            "r": 15,
+            "ee": 15,
+            "tail": "NNEN",
+            "final": 14
+          },
+          "stated_profile": "p10",
+          "classification": "P"
+        },
+        {
+          "operations": [
+            "D4"
+          ],
+          "child": "(1,3,1,0,d,0,1)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "prefix": "ENEEENENN",
+            "offset": 0,
+            "q": 12,
+            "seed_exponent": 3,
+            "r": 15,
+            "ee": 15,
+            "tail": "NNEN",
+            "final": 14
+          },
+          "stated_profile": "p10",
+          "classification": "P"
+        },
+        {
+          "operations": [
+            "D5"
+          ],
+          "child": "(1,3,1,1,d-1,0,1)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "prefix": "ENEEENENEN",
+            "offset": -1,
+            "q": 14,
+            "seed_exponent": 2,
+            "r": 14,
+            "ee": 14,
+            "tail": "NNEN",
+            "final": 14
+          },
+          "stated_profile": "p11",
+          "classification": "P"
+        },
+        {
+          "operations": [
+            "D7"
+          ],
+          "child": "(1,3,1,1,d,0,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "prefix": "ENEEENENEN",
+            "offset": 0,
+            "q": 14,
+            "seed_exponent": 3,
+            "r": 16,
+            "ee": 16,
+            "tail": "NNN",
+            "final": 9
+          },
+          "stated_profile": "p12",
+          "classification": "N",
+          "reply": "M12",
+          "target": "(4,1,1,d,0,0)",
+          "source": "OldCor"
+        },
+        {
+          "operations": [
+            "M12"
+          ],
+          "child": "(4,1,1,d,0,1)",
+          "affine_child": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "prefix": "EEEENENEN",
+            "offset": 0,
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "ee": 8,
+            "tail": "NNEN",
+            "final": 8
+          },
+          "stated_profile": "p13",
+          "classification": "N",
+          "reply": "D6",
+          "target": "(4,1,1,d,0,0)",
+          "source": "OldCor"
+        },
+        {
+          "operations": [
+            "M23"
+          ],
+          "child": "(1,4,1,d,0,1)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "prefix": "ENEEEENEN",
+            "offset": 0,
+            "q": 12,
+            "seed_exponent": 3,
+            "r": 15,
+            "ee": 15,
+            "tail": "NNEN",
+            "final": 14
+          },
+          "stated_profile": "p10",
+          "classification": "P"
+        },
+        {
+          "operations": [
+            "M34"
+          ],
+          "child": "(1,3,2,d,0,1)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "prefix": "ENEEENEEN",
+            "offset": 0,
+            "q": 12,
+            "seed_exponent": 3,
+            "r": 15,
+            "ee": 15,
+            "tail": "NNEN",
+            "final": 14
+          },
+          "stated_profile": "p10",
+          "classification": "P"
+        },
+        {
+          "operations": [
+            "M45"
+          ],
+          "child": "(1,3,1,d+1,0,1)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "prefix": "ENEEENEN",
+            "offset": 1,
+            "q": 9,
+            "seed_exponent": 4,
+            "r": 9,
+            "ee": 9,
+            "tail": "NNEN",
+            "final": 14
+          },
+          "stated_profile": "p14",
+          "classification": "P"
+        },
+        {
+          "operations": [
+            "M56",
+            "M67"
+          ],
+          "child": "(1,3,1,1,d,1)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "prefix": "ENEEENENEN",
+            "offset": 0,
+            "q": 14,
+            "seed_exponent": 3,
+            "r": 16,
+            "ee": 16,
+            "tail": "NEN",
+            "final": 14
+          },
+          "stated_profile": "p15",
+          "classification": "P"
+        },
+        {
+          "operations": [
+            "drop"
+          ],
+          "child": "(1,3,1,1,d,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "prefix": "ENEEENENEN",
+            "offset": 0,
+            "q": 14,
+            "seed_exponent": 3,
+            "r": 16,
+            "ee": 16,
+            "tail": "NN",
+            "final": 12
+          },
+          "stated_profile": "p16",
+          "classification": "N",
+          "reply": "D1",
+          "target": "(3,1,1,d,0)",
+          "source": "OldH"
+        }
+      ],
+      "P_children": 8,
+      "literal_N_replies": 4
+    },
+    {
+      "name": "V",
+      "parent": "(1,0,2,1,1,d,1,0)",
+      "raw_operations": 14,
+      "distinct_children": 12,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "child": "(2,1,1,d,1,0)",
+          "affine_child": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "prefix": "EENENEN",
+            "offset": 0,
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "ee": 8,
+            "tail": "NENN",
+            "final": 2
+          },
+          "stated_profile": "p1",
+          "classification": "P"
+        },
+        {
+          "operations": [
+            "D3"
+          ],
+          "child": "(1,0,1,1,1,d,1,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "prefix": "ENNENENEN",
+            "offset": 0,
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "ee": 8,
+            "tail": "NENN",
+            "final": 2
+          },
+          "stated_profile": "p1",
+          "classification": "P"
+        },
+        {
+          "operations": [
+            "D4"
+          ],
+          "child": "(1,0,2,0,1,d,1,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "prefix": "ENNEENNEN",
+            "offset": 0,
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "ee": 8,
+            "tail": "NENN",
+            "final": 2
+          },
+          "stated_profile": "p1",
+          "classification": "P"
+        },
+        {
+          "operations": [
+            "D5"
+          ],
+          "child": "(1,0,2,1,0,d,1,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "prefix": "ENNEENENN",
+            "offset": 0,
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "ee": 8,
+            "tail": "NENN",
+            "final": 2
+          },
+          "stated_profile": "p1",
+          "classification": "P"
+        },
+        {
+          "operations": [
+            "D6"
+          ],
+          "child": "(1,0,2,1,1,d-1,1,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "prefix": "ENNEENENEN",
+            "offset": -1,
+            "q": 2,
+            "seed_exponent": 2,
+            "r": 2,
+            "ee": 2,
+            "tail": "NENN",
+            "final": 2
+          },
+          "stated_profile": "p2",
+          "classification": "P"
+        },
+        {
+          "operations": [
+            "D7"
+          ],
+          "child": "(1,0,2,1,1,d,0,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "prefix": "ENNEENENEN",
+            "offset": 0,
+            "q": 2,
+            "seed_exponent": 3,
+            "r": 4,
+            "ee": 4,
+            "tail": "NNN",
+            "final": 2
+          },
+          "stated_profile": "p3",
+          "classification": "P"
+        },
+        {
+          "operations": [
+            "M12",
+            "M23"
+          ],
+          "child": "(1,2,1,1,d,1,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "prefix": "ENEENENEN",
+            "offset": 0,
+            "q": 12,
+            "seed_exponent": 3,
+            "r": 15,
+            "ee": 15,
+            "tail": "NENN",
+            "final": 9
+          },
+          "stated_profile": "p8",
+          "classification": "N",
+          "reply": "D2",
+          "target": "(1,1,1,1,d,1,0)",
+          "source": "OldS4"
+        },
+        {
+          "operations": [
+            "M34"
+          ],
+          "child": "(1,0,3,1,d,1,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "prefix": "ENNEEENEN",
+            "offset": 0,
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "ee": 8,
+            "tail": "NENN",
+            "final": 2
+          },
+          "stated_profile": "p1",
+          "classification": "P"
+        },
+        {
+          "operations": [
+            "M45"
+          ],
+          "child": "(1,0,2,2,d,1,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "prefix": "ENNEENEEN",
+            "offset": 0,
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "ee": 8,
+            "tail": "NENN",
+            "final": 2
+          },
+          "stated_profile": "p1",
+          "classification": "P"
+        },
+        {
+          "operations": [
+            "M56"
+          ],
+          "child": "(1,0,2,1,d+1,1,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "prefix": "ENNEENEN",
+            "offset": 1,
+            "q": 8,
+            "seed_exponent": 4,
+            "r": 8,
+            "ee": 8,
+            "tail": "NENN",
+            "final": 2
+          },
+          "stated_profile": "p17",
+          "classification": "P"
+        },
+        {
+          "operations": [
+            "M67"
+          ],
+          "child": "(1,0,2,1,1,d+1,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "prefix": "ENNEENENEN",
+            "offset": 1,
+            "q": 2,
+            "seed_exponent": 4,
+            "r": 2,
+            "ee": 2,
+            "tail": "NN",
+            "final": 2
+          },
+          "stated_profile": "p5",
+          "classification": "P"
+        },
+        {
+          "operations": [
+            "M78",
+            "drop"
+          ],
+          "child": "(1,0,2,1,1,d,1)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "prefix": "ENNEENENEN",
+            "offset": 0,
+            "q": 2,
+            "seed_exponent": 3,
+            "r": 4,
+            "ee": 4,
+            "tail": "NEN",
+            "final": 2
+          },
+          "stated_profile": "p6",
+          "classification": "P"
+        }
+      ],
+      "P_children": 11,
+      "literal_N_replies": 1
+    }
+  ],
+  "collision_pairs": [
+    {
+      "family": "R",
+      "left": "(3,2,d,1,0)",
+      "right": "(4,1,d,1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "R",
+      "left": "(3,2,d,1,0)",
+      "right": "(4,2,d-1,1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "R",
+      "left": "(3,2,d,1,0)",
+      "right": "(4,2,d,0,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "R",
+      "left": "(3,2,d,1,0)",
+      "right": "(6,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "R",
+      "left": "(3,2,d,1,0)",
+      "right": "(4,d+2,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "R",
+      "left": "(3,2,d,1,0)",
+      "right": "(4,2,d+1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "R",
+      "left": "(3,2,d,1,0)",
+      "right": "(4,2,d,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "R",
+      "left": "(4,1,d,1,0)",
+      "right": "(4,2,d-1,1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "R",
+      "left": "(4,1,d,1,0)",
+      "right": "(4,2,d,0,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "R",
+      "left": "(4,1,d,1,0)",
+      "right": "(6,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "R",
+      "left": "(4,1,d,1,0)",
+      "right": "(4,d+2,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "R",
+      "left": "(4,1,d,1,0)",
+      "right": "(4,2,d+1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "R",
+      "left": "(4,1,d,1,0)",
+      "right": "(4,2,d,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "R",
+      "left": "(4,2,d-1,1,0)",
+      "right": "(4,2,d,0,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "R",
+      "left": "(4,2,d-1,1,0)",
+      "right": "(6,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "R",
+      "left": "(4,2,d-1,1,0)",
+      "right": "(4,d+2,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "R",
+      "left": "(4,2,d-1,1,0)",
+      "right": "(4,2,d+1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "R",
+      "left": "(4,2,d-1,1,0)",
+      "right": "(4,2,d,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "R",
+      "left": "(4,2,d,0,0)",
+      "right": "(6,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "R",
+      "left": "(4,2,d,0,0)",
+      "right": "(4,d+2,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "R",
+      "left": "(4,2,d,0,0)",
+      "right": "(4,2,d+1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "R",
+      "left": "(4,2,d,0,0)",
+      "right": "(4,2,d,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "R",
+      "left": "(6,d,1,0)",
+      "right": "(4,d+2,1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "family": "R",
+      "left": "(6,d,1,0)",
+      "right": "(4,2,d+1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "family": "R",
+      "left": "(6,d,1,0)",
+      "right": "(4,2,d,1)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "family": "R",
+      "left": "(4,d+2,1,0)",
+      "right": "(4,2,d+1,0)",
+      "possible": false,
+      "candidate": "0",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "reason": "root outside odd d>=3"
+    },
+    {
+      "family": "R",
+      "left": "(4,d+2,1,0)",
+      "right": "(4,2,d,1)",
+      "possible": false,
+      "reason": "inconsistent affine roots",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          1
+        ]
+      ]
+    },
+    {
+      "family": "R",
+      "left": "(4,2,d+1,0)",
+      "right": "(4,2,d,1)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "family": "Z",
+      "left": "(1,2,2,d,1,0)",
+      "right": "(1,0,2,2,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,2,2,d,1,0)",
+      "right": "(1,1,1,2,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,2,2,d,1,0)",
+      "right": "(1,1,2,1,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,2,2,d,1,0)",
+      "right": "(1,1,2,2,d-1,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,2,2,d,1,0)",
+      "right": "(1,1,2,2,d,0,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,2,2,d,1,0)",
+      "right": "(2,2,2,d,1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "Z",
+      "left": "(1,2,2,d,1,0)",
+      "right": "(1,3,2,d,1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "Z",
+      "left": "(1,2,2,d,1,0)",
+      "right": "(1,1,4,d,1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "family": "Z",
+      "left": "(1,2,2,d,1,0)",
+      "right": "(1,1,2,d+2,1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "family": "Z",
+      "left": "(1,2,2,d,1,0)",
+      "right": "(1,1,2,2,d+1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "family": "Z",
+      "left": "(1,2,2,d,1,0)",
+      "right": "(1,1,2,2,d,1)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "family": "Z",
+      "left": "(1,0,2,2,d,1,0)",
+      "right": "(1,1,1,2,d,1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "Z",
+      "left": "(1,0,2,2,d,1,0)",
+      "right": "(1,1,2,1,d,1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "Z",
+      "left": "(1,0,2,2,d,1,0)",
+      "right": "(1,1,2,2,d-1,1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "Z",
+      "left": "(1,0,2,2,d,1,0)",
+      "right": "(1,1,2,2,d,0,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "Z",
+      "left": "(1,0,2,2,d,1,0)",
+      "right": "(2,2,2,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,0,2,2,d,1,0)",
+      "right": "(1,3,2,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,0,2,2,d,1,0)",
+      "right": "(1,1,4,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,0,2,2,d,1,0)",
+      "right": "(1,1,2,d+2,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,0,2,2,d,1,0)",
+      "right": "(1,1,2,2,d+1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,0,2,2,d,1,0)",
+      "right": "(1,1,2,2,d,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,1,2,d,1,0)",
+      "right": "(1,1,2,1,d,1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,1,2,d,1,0)",
+      "right": "(1,1,2,2,d-1,1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,1,2,d,1,0)",
+      "right": "(1,1,2,2,d,0,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,1,2,d,1,0)",
+      "right": "(2,2,2,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,1,2,d,1,0)",
+      "right": "(1,3,2,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,1,2,d,1,0)",
+      "right": "(1,1,4,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,1,2,d,1,0)",
+      "right": "(1,1,2,d+2,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,1,2,d,1,0)",
+      "right": "(1,1,2,2,d+1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,1,2,d,1,0)",
+      "right": "(1,1,2,2,d,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,2,1,d,1,0)",
+      "right": "(1,1,2,2,d-1,1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,2,1,d,1,0)",
+      "right": "(1,1,2,2,d,0,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,2,1,d,1,0)",
+      "right": "(2,2,2,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,2,1,d,1,0)",
+      "right": "(1,3,2,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,2,1,d,1,0)",
+      "right": "(1,1,4,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,2,1,d,1,0)",
+      "right": "(1,1,2,d+2,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,2,1,d,1,0)",
+      "right": "(1,1,2,2,d+1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,2,1,d,1,0)",
+      "right": "(1,1,2,2,d,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,2,2,d-1,1,0)",
+      "right": "(1,1,2,2,d,0,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,2,2,d-1,1,0)",
+      "right": "(2,2,2,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,2,2,d-1,1,0)",
+      "right": "(1,3,2,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,2,2,d-1,1,0)",
+      "right": "(1,1,4,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,2,2,d-1,1,0)",
+      "right": "(1,1,2,d+2,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,2,2,d-1,1,0)",
+      "right": "(1,1,2,2,d+1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,2,2,d-1,1,0)",
+      "right": "(1,1,2,2,d,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,2,2,d,0,0)",
+      "right": "(2,2,2,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,2,2,d,0,0)",
+      "right": "(1,3,2,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,2,2,d,0,0)",
+      "right": "(1,1,4,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,2,2,d,0,0)",
+      "right": "(1,1,2,d+2,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,2,2,d,0,0)",
+      "right": "(1,1,2,2,d+1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,2,2,d,0,0)",
+      "right": "(1,1,2,2,d,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "Z",
+      "left": "(2,2,2,d,1,0)",
+      "right": "(1,3,2,d,1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "family": "Z",
+      "left": "(2,2,2,d,1,0)",
+      "right": "(1,1,4,d,1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "family": "Z",
+      "left": "(2,2,2,d,1,0)",
+      "right": "(1,1,2,d+2,1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "family": "Z",
+      "left": "(2,2,2,d,1,0)",
+      "right": "(1,1,2,2,d+1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "family": "Z",
+      "left": "(2,2,2,d,1,0)",
+      "right": "(1,1,2,2,d,1)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "family": "Z",
+      "left": "(1,3,2,d,1,0)",
+      "right": "(1,1,4,d,1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "family": "Z",
+      "left": "(1,3,2,d,1,0)",
+      "right": "(1,1,2,d+2,1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "family": "Z",
+      "left": "(1,3,2,d,1,0)",
+      "right": "(1,1,2,2,d+1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "family": "Z",
+      "left": "(1,3,2,d,1,0)",
+      "right": "(1,1,2,2,d,1)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,4,d,1,0)",
+      "right": "(1,1,2,d+2,1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,4,d,1,0)",
+      "right": "(1,1,2,2,d+1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,4,d,1,0)",
+      "right": "(1,1,2,2,d,1)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,2,d+2,1,0)",
+      "right": "(1,1,2,2,d+1,0)",
+      "possible": false,
+      "candidate": "0",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "reason": "root outside odd d>=3"
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,2,d+2,1,0)",
+      "right": "(1,1,2,2,d,1)",
+      "possible": false,
+      "reason": "inconsistent affine roots",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          1
+        ]
+      ]
+    },
+    {
+      "family": "Z",
+      "left": "(1,1,2,2,d+1,0)",
+      "right": "(1,1,2,2,d,1)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "family": "U",
+      "left": "(3,1,1,d,0,1)",
+      "right": "(1,2,1,1,d,0,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(3,1,1,d,0,1)",
+      "right": "(1,3,0,1,d,0,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(3,1,1,d,0,1)",
+      "right": "(1,3,1,0,d,0,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(3,1,1,d,0,1)",
+      "right": "(1,3,1,1,d-1,0,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(3,1,1,d,0,1)",
+      "right": "(1,3,1,1,d,0,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(3,1,1,d,0,1)",
+      "right": "(4,1,1,d,0,1)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "U",
+      "left": "(3,1,1,d,0,1)",
+      "right": "(1,4,1,d,0,1)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "family": "U",
+      "left": "(3,1,1,d,0,1)",
+      "right": "(1,3,2,d,0,1)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "family": "U",
+      "left": "(3,1,1,d,0,1)",
+      "right": "(1,3,1,d+1,0,1)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "family": "U",
+      "left": "(3,1,1,d,0,1)",
+      "right": "(1,3,1,1,d,1)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "family": "U",
+      "left": "(3,1,1,d,0,1)",
+      "right": "(1,3,1,1,d,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "family": "U",
+      "left": "(1,2,1,1,d,0,1)",
+      "right": "(1,3,0,1,d,0,1)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "U",
+      "left": "(1,2,1,1,d,0,1)",
+      "right": "(1,3,1,0,d,0,1)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "U",
+      "left": "(1,2,1,1,d,0,1)",
+      "right": "(1,3,1,1,d-1,0,1)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "U",
+      "left": "(1,2,1,1,d,0,1)",
+      "right": "(1,3,1,1,d,0,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "U",
+      "left": "(1,2,1,1,d,0,1)",
+      "right": "(4,1,1,d,0,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(1,2,1,1,d,0,1)",
+      "right": "(1,4,1,d,0,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(1,2,1,1,d,0,1)",
+      "right": "(1,3,2,d,0,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(1,2,1,1,d,0,1)",
+      "right": "(1,3,1,d+1,0,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(1,2,1,1,d,0,1)",
+      "right": "(1,3,1,1,d,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(1,2,1,1,d,0,1)",
+      "right": "(1,3,1,1,d,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(1,3,0,1,d,0,1)",
+      "right": "(1,3,1,0,d,0,1)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "U",
+      "left": "(1,3,0,1,d,0,1)",
+      "right": "(1,3,1,1,d-1,0,1)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "U",
+      "left": "(1,3,0,1,d,0,1)",
+      "right": "(1,3,1,1,d,0,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "U",
+      "left": "(1,3,0,1,d,0,1)",
+      "right": "(4,1,1,d,0,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(1,3,0,1,d,0,1)",
+      "right": "(1,4,1,d,0,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(1,3,0,1,d,0,1)",
+      "right": "(1,3,2,d,0,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(1,3,0,1,d,0,1)",
+      "right": "(1,3,1,d+1,0,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(1,3,0,1,d,0,1)",
+      "right": "(1,3,1,1,d,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(1,3,0,1,d,0,1)",
+      "right": "(1,3,1,1,d,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(1,3,1,0,d,0,1)",
+      "right": "(1,3,1,1,d-1,0,1)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "U",
+      "left": "(1,3,1,0,d,0,1)",
+      "right": "(1,3,1,1,d,0,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "U",
+      "left": "(1,3,1,0,d,0,1)",
+      "right": "(4,1,1,d,0,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(1,3,1,0,d,0,1)",
+      "right": "(1,4,1,d,0,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(1,3,1,0,d,0,1)",
+      "right": "(1,3,2,d,0,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(1,3,1,0,d,0,1)",
+      "right": "(1,3,1,d+1,0,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(1,3,1,0,d,0,1)",
+      "right": "(1,3,1,1,d,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(1,3,1,0,d,0,1)",
+      "right": "(1,3,1,1,d,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(1,3,1,1,d-1,0,1)",
+      "right": "(1,3,1,1,d,0,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "U",
+      "left": "(1,3,1,1,d-1,0,1)",
+      "right": "(4,1,1,d,0,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(1,3,1,1,d-1,0,1)",
+      "right": "(1,4,1,d,0,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(1,3,1,1,d-1,0,1)",
+      "right": "(1,3,2,d,0,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(1,3,1,1,d-1,0,1)",
+      "right": "(1,3,1,d+1,0,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(1,3,1,1,d-1,0,1)",
+      "right": "(1,3,1,1,d,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(1,3,1,1,d-1,0,1)",
+      "right": "(1,3,1,1,d,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(1,3,1,1,d,0,0)",
+      "right": "(4,1,1,d,0,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(1,3,1,1,d,0,0)",
+      "right": "(1,4,1,d,0,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(1,3,1,1,d,0,0)",
+      "right": "(1,3,2,d,0,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(1,3,1,1,d,0,0)",
+      "right": "(1,3,1,d+1,0,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(1,3,1,1,d,0,0)",
+      "right": "(1,3,1,1,d,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(1,3,1,1,d,0,0)",
+      "right": "(1,3,1,1,d,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "U",
+      "left": "(4,1,1,d,0,1)",
+      "right": "(1,4,1,d,0,1)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "family": "U",
+      "left": "(4,1,1,d,0,1)",
+      "right": "(1,3,2,d,0,1)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "family": "U",
+      "left": "(4,1,1,d,0,1)",
+      "right": "(1,3,1,d+1,0,1)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "family": "U",
+      "left": "(4,1,1,d,0,1)",
+      "right": "(1,3,1,1,d,1)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "family": "U",
+      "left": "(4,1,1,d,0,1)",
+      "right": "(1,3,1,1,d,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "family": "U",
+      "left": "(1,4,1,d,0,1)",
+      "right": "(1,3,2,d,0,1)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "family": "U",
+      "left": "(1,4,1,d,0,1)",
+      "right": "(1,3,1,d+1,0,1)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "family": "U",
+      "left": "(1,4,1,d,0,1)",
+      "right": "(1,3,1,1,d,1)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "family": "U",
+      "left": "(1,4,1,d,0,1)",
+      "right": "(1,3,1,1,d,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "family": "U",
+      "left": "(1,3,2,d,0,1)",
+      "right": "(1,3,1,d+1,0,1)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "family": "U",
+      "left": "(1,3,2,d,0,1)",
+      "right": "(1,3,1,1,d,1)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "family": "U",
+      "left": "(1,3,2,d,0,1)",
+      "right": "(1,3,1,1,d,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "family": "U",
+      "left": "(1,3,1,d+1,0,1)",
+      "right": "(1,3,1,1,d,1)",
+      "possible": false,
+      "candidate": "0",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "reason": "root outside odd d>=3"
+    },
+    {
+      "family": "U",
+      "left": "(1,3,1,d+1,0,1)",
+      "right": "(1,3,1,1,d,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "family": "U",
+      "left": "(1,3,1,1,d,1)",
+      "right": "(1,3,1,1,d,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "family": "V",
+      "left": "(2,1,1,d,1,0)",
+      "right": "(1,0,1,1,1,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(2,1,1,d,1,0)",
+      "right": "(1,0,2,0,1,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(2,1,1,d,1,0)",
+      "right": "(1,0,2,1,0,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(2,1,1,d,1,0)",
+      "right": "(1,0,2,1,1,d-1,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(2,1,1,d,1,0)",
+      "right": "(1,0,2,1,1,d,0,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(2,1,1,d,1,0)",
+      "right": "(1,2,1,1,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(2,1,1,d,1,0)",
+      "right": "(1,0,3,1,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(2,1,1,d,1,0)",
+      "right": "(1,0,2,2,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(2,1,1,d,1,0)",
+      "right": "(1,0,2,1,d+1,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(2,1,1,d,1,0)",
+      "right": "(1,0,2,1,1,d+1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(2,1,1,d,1,0)",
+      "right": "(1,0,2,1,1,d,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(1,0,1,1,1,d,1,0)",
+      "right": "(1,0,2,0,1,d,1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "V",
+      "left": "(1,0,1,1,1,d,1,0)",
+      "right": "(1,0,2,1,0,d,1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "V",
+      "left": "(1,0,1,1,1,d,1,0)",
+      "right": "(1,0,2,1,1,d-1,1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "V",
+      "left": "(1,0,1,1,1,d,1,0)",
+      "right": "(1,0,2,1,1,d,0,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "V",
+      "left": "(1,0,1,1,1,d,1,0)",
+      "right": "(1,2,1,1,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(1,0,1,1,1,d,1,0)",
+      "right": "(1,0,3,1,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(1,0,1,1,1,d,1,0)",
+      "right": "(1,0,2,2,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(1,0,1,1,1,d,1,0)",
+      "right": "(1,0,2,1,d+1,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(1,0,1,1,1,d,1,0)",
+      "right": "(1,0,2,1,1,d+1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(1,0,1,1,1,d,1,0)",
+      "right": "(1,0,2,1,1,d,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,0,1,d,1,0)",
+      "right": "(1,0,2,1,0,d,1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,0,1,d,1,0)",
+      "right": "(1,0,2,1,1,d-1,1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,0,1,d,1,0)",
+      "right": "(1,0,2,1,1,d,0,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,0,1,d,1,0)",
+      "right": "(1,2,1,1,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,0,1,d,1,0)",
+      "right": "(1,0,3,1,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,0,1,d,1,0)",
+      "right": "(1,0,2,2,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,0,1,d,1,0)",
+      "right": "(1,0,2,1,d+1,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,0,1,d,1,0)",
+      "right": "(1,0,2,1,1,d+1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,0,1,d,1,0)",
+      "right": "(1,0,2,1,1,d,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,1,0,d,1,0)",
+      "right": "(1,0,2,1,1,d-1,1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,1,0,d,1,0)",
+      "right": "(1,0,2,1,1,d,0,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,1,0,d,1,0)",
+      "right": "(1,2,1,1,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,1,0,d,1,0)",
+      "right": "(1,0,3,1,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,1,0,d,1,0)",
+      "right": "(1,0,2,2,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,1,0,d,1,0)",
+      "right": "(1,0,2,1,d+1,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,1,0,d,1,0)",
+      "right": "(1,0,2,1,1,d+1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,1,0,d,1,0)",
+      "right": "(1,0,2,1,1,d,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,1,1,d-1,1,0)",
+      "right": "(1,0,2,1,1,d,0,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,1,1,d-1,1,0)",
+      "right": "(1,2,1,1,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,1,1,d-1,1,0)",
+      "right": "(1,0,3,1,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,1,1,d-1,1,0)",
+      "right": "(1,0,2,2,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,1,1,d-1,1,0)",
+      "right": "(1,0,2,1,d+1,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,1,1,d-1,1,0)",
+      "right": "(1,0,2,1,1,d+1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,1,1,d-1,1,0)",
+      "right": "(1,0,2,1,1,d,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,1,1,d,0,0)",
+      "right": "(1,2,1,1,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,1,1,d,0,0)",
+      "right": "(1,0,3,1,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,1,1,d,0,0)",
+      "right": "(1,0,2,2,d,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,1,1,d,0,0)",
+      "right": "(1,0,2,1,d+1,1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,1,1,d,0,0)",
+      "right": "(1,0,2,1,1,d+1,0)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,1,1,d,0,0)",
+      "right": "(1,0,2,1,1,d,1)",
+      "possible": false,
+      "reason": "different lengths"
+    },
+    {
+      "family": "V",
+      "left": "(1,2,1,1,d,1,0)",
+      "right": "(1,0,3,1,d,1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "family": "V",
+      "left": "(1,2,1,1,d,1,0)",
+      "right": "(1,0,2,2,d,1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "family": "V",
+      "left": "(1,2,1,1,d,1,0)",
+      "right": "(1,0,2,1,d+1,1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "family": "V",
+      "left": "(1,2,1,1,d,1,0)",
+      "right": "(1,0,2,1,1,d+1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "family": "V",
+      "left": "(1,2,1,1,d,1,0)",
+      "right": "(1,0,2,1,1,d,1)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "family": "V",
+      "left": "(1,0,3,1,d,1,0)",
+      "right": "(1,0,2,2,d,1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "family": "V",
+      "left": "(1,0,3,1,d,1,0)",
+      "right": "(1,0,2,1,d+1,1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "family": "V",
+      "left": "(1,0,3,1,d,1,0)",
+      "right": "(1,0,2,1,1,d+1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "family": "V",
+      "left": "(1,0,3,1,d,1,0)",
+      "right": "(1,0,2,1,1,d,1)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,2,d,1,0)",
+      "right": "(1,0,2,1,d+1,1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,2,d,1,0)",
+      "right": "(1,0,2,1,1,d+1,0)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,2,d,1,0)",
+      "right": "(1,0,2,1,1,d,1)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,1,d+1,1,0)",
+      "right": "(1,0,2,1,1,d+1,0)",
+      "possible": false,
+      "candidate": "0",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "reason": "root outside odd d>=3"
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,1,d+1,1,0)",
+      "right": "(1,0,2,1,1,d,1)",
+      "possible": false,
+      "reason": "inconsistent affine roots",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          1
+        ]
+      ]
+    },
+    {
+      "family": "V",
+      "left": "(1,0,2,1,1,d+1,0)",
+      "right": "(1,0,2,1,1,d,1)",
+      "possible": false,
+      "reason": "inconsistent constant coordinate",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  ],
+  "totals": {
+    "families": 4,
+    "raw_operations": 49,
+    "distinct_children": 44,
+    "P_children": 36,
+    "literal_N_replies": 8,
+    "affine_pair_checks": 226
+  },
+  "T_exclusion": {
+    "source": "(1,2,2,d,1,0)",
+    "move": "D1",
+    "target": "(2,2,d,1,0)",
+    "scope": "target value one excludes source value one; no exact source value asserted"
+  },
+  "applications": [
+    {
+      "L_operation": "D2",
+      "child": "(1,0,2,1,1,d,1,1)",
+      "reply": "D8",
+      "target": "(1,0,2,1,1,d,1,0)"
+    },
+    {
+      "L_operation": "M23",
+      "child": "(1,3,1,1,d,1,1)",
+      "reply": "D6",
+      "target": "(1,3,1,1,d,0,1)"
+    },
+    {
+      "L_operation": "M45",
+      "child": "(1,1,2,2,d,1,1)",
+      "reply": "D7",
+      "target": "(1,1,2,2,d,1,0)"
+    }
+  ]
+}

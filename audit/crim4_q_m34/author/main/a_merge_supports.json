@@ -1,0 +1,1028 @@
+{
+  "P41": {
+    "parent": [
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "raw": 8,
+    "rows": [
+      {
+        "ops": [
+          "D1"
+        ],
+        "child": "(3,1,d,1)",
+        "affine": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "profile": {
+          "u": "EEENEN",
+          "q": 2,
+          "b": 0,
+          "seed_exponent": 3,
+          "r": 4,
+          "EE": 4,
+          "v": "NEN",
+          "state": 2,
+          "P": true
+        }
+      },
+      {
+        "ops": [
+          "D2"
+        ],
+        "child": "(4,0,d,1)",
+        "affine": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "profile": {
+          "u": "EEEENN",
+          "q": 2,
+          "b": 0,
+          "seed_exponent": 3,
+          "r": 4,
+          "EE": 4,
+          "v": "NEN",
+          "state": 2,
+          "P": true
+        }
+      },
+      {
+        "ops": [
+          "D3"
+        ],
+        "child": "(4,1,d-1,1)",
+        "affine": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "profile": {
+          "u": "EEEENEN",
+          "q": 5,
+          "b": -1,
+          "seed_exponent": 2,
+          "r": 5,
+          "EE": 5,
+          "v": "NEN",
+          "state": 8,
+          "P": false
+        }
+      },
+      {
+        "ops": [
+          "D4"
+        ],
+        "child": "(4,1,d,0)",
+        "affine": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "profile": {
+          "u": "EEEENEN",
+          "q": 5,
+          "b": 0,
+          "seed_exponent": 3,
+          "r": 8,
+          "EE": 8,
+          "v": "NN",
+          "state": 2,
+          "P": true
+        }
+      },
+      {
+        "ops": [
+          "M12"
+        ],
+        "child": "(5,d,1)",
+        "affine": [
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "profile": {
+          "u": "EEEEEN",
+          "q": 8,
+          "b": 0,
+          "seed_exponent": 3,
+          "r": 5,
+          "EE": 5,
+          "v": "NEN",
+          "state": 8,
+          "P": false
+        }
+      },
+      {
+        "ops": [
+          "M23"
+        ],
+        "child": "(4,d+1,1)",
+        "affine": [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "profile": {
+          "u": "EEEEN",
+          "q": 5,
+          "b": 1,
+          "seed_exponent": 4,
+          "r": 5,
+          "EE": 5,
+          "v": "NEN",
+          "state": 8,
+          "P": false
+        }
+      },
+      {
+        "ops": [
+          "M34"
+        ],
+        "child": "(4,1,d+1)",
+        "affine": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "profile": {
+          "u": "EEEENEN",
+          "q": 5,
+          "b": 1,
+          "seed_exponent": 4,
+          "r": 5,
+          "EE": 5,
+          "v": "N",
+          "state": 2,
+          "P": true
+        }
+      },
+      {
+        "ops": [
+          "drop"
+        ],
+        "child": "(4,1,d)",
+        "affine": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "profile": {
+          "u": "EEEENEN",
+          "q": 5,
+          "b": 0,
+          "seed_exponent": 3,
+          "r": 8,
+          "EE": 8,
+          "v": "N",
+          "state": 5,
+          "P": false
+        }
+      }
+    ],
+    "pairchecks": [
+      {
+        "left": "(3,1,d,1)",
+        "right": "(4,0,d,1)",
+        "solution": {
+          "possible": false,
+          "reason": "constant"
+        }
+      },
+      {
+        "left": "(3,1,d,1)",
+        "right": "(4,1,d-1,1)",
+        "solution": {
+          "possible": false,
+          "reason": "constant"
+        }
+      },
+      {
+        "left": "(3,1,d,1)",
+        "right": "(4,1,d,0)",
+        "solution": {
+          "possible": false,
+          "reason": "constant"
+        }
+      },
+      {
+        "left": "(3,1,d,1)",
+        "right": "(5,d,1)",
+        "solution": {
+          "possible": false,
+          "reason": "length"
+        }
+      },
+      {
+        "left": "(3,1,d,1)",
+        "right": "(4,d+1,1)",
+        "solution": {
+          "possible": false,
+          "reason": "length"
+        }
+      },
+      {
+        "left": "(3,1,d,1)",
+        "right": "(4,1,d+1)",
+        "solution": {
+          "possible": false,
+          "reason": "length"
+        }
+      },
+      {
+        "left": "(3,1,d,1)",
+        "right": "(4,1,d)",
+        "solution": {
+          "possible": false,
+          "reason": "length"
+        }
+      },
+      {
+        "left": "(4,0,d,1)",
+        "right": "(4,1,d-1,1)",
+        "solution": {
+          "possible": false,
+          "reason": "constant"
+        }
+      },
+      {
+        "left": "(4,0,d,1)",
+        "right": "(4,1,d,0)",
+        "solution": {
+          "possible": false,
+          "reason": "constant"
+        }
+      },
+      {
+        "left": "(4,0,d,1)",
+        "right": "(5,d,1)",
+        "solution": {
+          "possible": false,
+          "reason": "length"
+        }
+      },
+      {
+        "left": "(4,0,d,1)",
+        "right": "(4,d+1,1)",
+        "solution": {
+          "possible": false,
+          "reason": "length"
+        }
+      },
+      {
+        "left": "(4,0,d,1)",
+        "right": "(4,1,d+1)",
+        "solution": {
+          "possible": false,
+          "reason": "length"
+        }
+      },
+      {
+        "left": "(4,0,d,1)",
+        "right": "(4,1,d)",
+        "solution": {
+          "possible": false,
+          "reason": "length"
+        }
+      },
+      {
+        "left": "(4,1,d-1,1)",
+        "right": "(4,1,d,0)",
+        "solution": {
+          "possible": false,
+          "reason": "constant"
+        }
+      },
+      {
+        "left": "(4,1,d-1,1)",
+        "right": "(5,d,1)",
+        "solution": {
+          "possible": false,
+          "reason": "length"
+        }
+      },
+      {
+        "left": "(4,1,d-1,1)",
+        "right": "(4,d+1,1)",
+        "solution": {
+          "possible": false,
+          "reason": "length"
+        }
+      },
+      {
+        "left": "(4,1,d-1,1)",
+        "right": "(4,1,d+1)",
+        "solution": {
+          "possible": false,
+          "reason": "length"
+        }
+      },
+      {
+        "left": "(4,1,d-1,1)",
+        "right": "(4,1,d)",
+        "solution": {
+          "possible": false,
+          "reason": "length"
+        }
+      },
+      {
+        "left": "(4,1,d,0)",
+        "right": "(5,d,1)",
+        "solution": {
+          "possible": false,
+          "reason": "length"
+        }
+      },
+      {
+        "left": "(4,1,d,0)",
+        "right": "(4,d+1,1)",
+        "solution": {
+          "possible": false,
+          "reason": "length"
+        }
+      },
+      {
+        "left": "(4,1,d,0)",
+        "right": "(4,1,d+1)",
+        "solution": {
+          "possible": false,
+          "reason": "length"
+        }
+      },
+      {
+        "left": "(4,1,d,0)",
+        "right": "(4,1,d)",
+        "solution": {
+          "possible": false,
+          "reason": "length"
+        }
+      },
+      {
+        "left": "(5,d,1)",
+        "right": "(4,d+1,1)",
+        "solution": {
+          "possible": false,
+          "reason": "constant"
+        }
+      },
+      {
+        "left": "(5,d,1)",
+        "right": "(4,1,d+1)",
+        "solution": {
+          "possible": false,
+          "reason": "constant"
+        }
+      },
+      {
+        "left": "(5,d,1)",
+        "right": "(4,1,d)",
+        "solution": {
+          "possible": false,
+          "reason": "constant"
+        }
+      },
+      {
+        "left": "(4,d+1,1)",
+        "right": "(4,1,d+1)",
+        "solution": {
+          "possible": false,
+          "parameter": "0"
+        }
+      },
+      {
+        "left": "(4,d+1,1)",
+        "right": "(4,1,d)",
+        "solution": {
+          "possible": false,
+          "reason": "incompatible"
+        }
+      },
+      {
+        "left": "(4,1,d+1)",
+        "right": "(4,1,d)",
+        "solution": {
+          "possible": false,
+          "reason": "constant"
+        }
+      }
+    ]
+  },
+  "P32": {
+    "parent": [
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "raw": 8,
+    "rows": [
+      {
+        "ops": [
+          "D1"
+        ],
+        "child": "(2,2,d,1)",
+        "affine": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "profile": {
+          "u": "EENEEN",
+          "q": 2,
+          "b": 0,
+          "seed_exponent": 3,
+          "r": 4,
+          "EE": 4,
+          "v": "NEN",
+          "state": 2,
+          "P": true
+        }
+      },
+      {
+        "ops": [
+          "D2"
+        ],
+        "child": "(3,1,d,1)",
+        "affine": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "profile": {
+          "u": "EEENEN",
+          "q": 2,
+          "b": 0,
+          "seed_exponent": 3,
+          "r": 4,
+          "EE": 4,
+          "v": "NEN",
+          "state": 2,
+          "P": true
+        }
+      },
+      {
+        "ops": [
+          "D3"
+        ],
+        "child": "(3,2,d-1,1)",
+        "affine": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "profile": {
+          "u": "EEENEEN",
+          "q": 5,
+          "b": -1,
+          "seed_exponent": 2,
+          "r": 5,
+          "EE": 5,
+          "v": "NEN",
+          "state": 8,
+          "P": false
+        }
+      },
+      {
+        "ops": [
+          "D4"
+        ],
+        "child": "(3,2,d,0)",
+        "affine": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "profile": {
+          "u": "EEENEEN",
+          "q": 5,
+          "b": 0,
+          "seed_exponent": 3,
+          "r": 8,
+          "EE": 8,
+          "v": "NN",
+          "state": 2,
+          "P": true
+        }
+      },
+      {
+        "ops": [
+          "M12"
+        ],
+        "child": "(5,d,1)",
+        "affine": [
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "profile": {
+          "u": "EEEEEN",
+          "q": 8,
+          "b": 0,
+          "seed_exponent": 3,
+          "r": 5,
+          "EE": 5,
+          "v": "NEN",
+          "state": 8,
+          "P": false
+        }
+      },
+      {
+        "ops": [
+          "M23"
+        ],
+        "child": "(3,d+2,1)",
+        "affine": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "profile": {
+          "u": "EEEN",
+          "q": 8,
+          "b": 2,
+          "seed_exponent": 5,
+          "r": 5,
+          "EE": 5,
+          "v": "NEN",
+          "state": 8,
+          "P": false
+        }
+      },
+      {
+        "ops": [
+          "M34"
+        ],
+        "child": "(3,2,d+1)",
+        "affine": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "profile": {
+          "u": "EEENEEN",
+          "q": 5,
+          "b": 1,
+          "seed_exponent": 4,
+          "r": 5,
+          "EE": 5,
+          "v": "N",
+          "state": 2,
+          "P": true
+        }
+      },
+      {
+        "ops": [
+          "drop"
+        ],
+        "child": "(3,2,d)",
+        "affine": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "profile": {
+          "u": "EEENEEN",
+          "q": 5,
+          "b": 0,
+          "seed_exponent": 3,
+          "r": 8,
+          "EE": 8,
+          "v": "N",
+          "state": 5,
+          "P": false
+        }
+      }
+    ],
+    "pairchecks": [
+      {
+        "left": "(2,2,d,1)",
+        "right": "(3,1,d,1)",
+        "solution": {
+          "possible": false,
+          "reason": "constant"
+        }
+      },
+      {
+        "left": "(2,2,d,1)",
+        "right": "(3,2,d-1,1)",
+        "solution": {
+          "possible": false,
+          "reason": "constant"
+        }
+      },
+      {
+        "left": "(2,2,d,1)",
+        "right": "(3,2,d,0)",
+        "solution": {
+          "possible": false,
+          "reason": "constant"
+        }
+      },
+      {
+        "left": "(2,2,d,1)",
+        "right": "(5,d,1)",
+        "solution": {
+          "possible": false,
+          "reason": "length"
+        }
+      },
+      {
+        "left": "(2,2,d,1)",
+        "right": "(3,d+2,1)",
+        "solution": {
+          "possible": false,
+          "reason": "length"
+        }
+      },
+      {
+        "left": "(2,2,d,1)",
+        "right": "(3,2,d+1)",
+        "solution": {
+          "possible": false,
+          "reason": "length"
+        }
+      },
+      {
+        "left": "(2,2,d,1)",
+        "right": "(3,2,d)",
+        "solution": {
+          "possible": false,
+          "reason": "length"
+        }
+      },
+      {
+        "left": "(3,1,d,1)",
+        "right": "(3,2,d-1,1)",
+        "solution": {
+          "possible": false,
+          "reason": "constant"
+        }
+      },
+      {
+        "left": "(3,1,d,1)",
+        "right": "(3,2,d,0)",
+        "solution": {
+          "possible": false,
+          "reason": "constant"
+        }
+      },
+      {
+        "left": "(3,1,d,1)",
+        "right": "(5,d,1)",
+        "solution": {
+          "possible": false,
+          "reason": "length"
+        }
+      },
+      {
+        "left": "(3,1,d,1)",
+        "right": "(3,d+2,1)",
+        "solution": {
+          "possible": false,
+          "reason": "length"
+        }
+      },
+      {
+        "left": "(3,1,d,1)",
+        "right": "(3,2,d+1)",
+        "solution": {
+          "possible": false,
+          "reason": "length"
+        }
+      },
+      {
+        "left": "(3,1,d,1)",
+        "right": "(3,2,d)",
+        "solution": {
+          "possible": false,
+          "reason": "length"
+        }
+      },
+      {
+        "left": "(3,2,d-1,1)",
+        "right": "(3,2,d,0)",
+        "solution": {
+          "possible": false,
+          "reason": "constant"
+        }
+      },
+      {
+        "left": "(3,2,d-1,1)",
+        "right": "(5,d,1)",
+        "solution": {
+          "possible": false,
+          "reason": "length"
+        }
+      },
+      {
+        "left": "(3,2,d-1,1)",
+        "right": "(3,d+2,1)",
+        "solution": {
+          "possible": false,
+          "reason": "length"
+        }
+      },
+      {
+        "left": "(3,2,d-1,1)",
+        "right": "(3,2,d+1)",
+        "solution": {
+          "possible": false,
+          "reason": "length"
+        }
+      },
+      {
+        "left": "(3,2,d-1,1)",
+        "right": "(3,2,d)",
+        "solution": {
+          "possible": false,
+          "reason": "length"
+        }
+      },
+      {
+        "left": "(3,2,d,0)",
+        "right": "(5,d,1)",
+        "solution": {
+          "possible": false,
+          "reason": "length"
+        }
+      },
+      {
+        "left": "(3,2,d,0)",
+        "right": "(3,d+2,1)",
+        "solution": {
+          "possible": false,
+          "reason": "length"
+        }
+      },
+      {
+        "left": "(3,2,d,0)",
+        "right": "(3,2,d+1)",
+        "solution": {
+          "possible": false,
+          "reason": "length"
+        }
+      },
+      {
+        "left": "(3,2,d,0)",
+        "right": "(3,2,d)",
+        "solution": {
+          "possible": false,
+          "reason": "length"
+        }
+      },
+      {
+        "left": "(5,d,1)",
+        "right": "(3,d+2,1)",
+        "solution": {
+          "possible": false,
+          "reason": "constant"
+        }
+      },
+      {
+        "left": "(5,d,1)",
+        "right": "(3,2,d+1)",
+        "solution": {
+          "possible": false,
+          "reason": "constant"
+        }
+      },
+      {
+        "left": "(5,d,1)",
+        "right": "(3,2,d)",
+        "solution": {
+          "possible": false,
+          "reason": "constant"
+        }
+      },
+      {
+        "left": "(3,d+2,1)",
+        "right": "(3,2,d+1)",
+        "solution": {
+          "possible": false,
+          "parameter": "0"
+        }
+      },
+      {
+        "left": "(3,d+2,1)",
+        "right": "(3,2,d)",
+        "solution": {
+          "possible": false,
+          "reason": "incompatible"
+        }
+      },
+      {
+        "left": "(3,2,d+1)",
+        "right": "(3,2,d)",
+        "solution": {
+          "possible": false,
+          "reason": "constant"
+        }
+      }
+    ]
+  }
+}

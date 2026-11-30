@@ -1,12 +1,12 @@
 # Q: the exact eighteen-child reduction for X_d(6,2)
 
 **Current update:** this is the preserved original-parent ledger.
-[Q Section 26](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#26-complete-zero-gap-replies-close-original-d6-30-november-2026)
-adds D6 for every odd d>=3, following the accepted D8 and M12
-closures and D7 for odd d>=5. At d=5 there are twelve closed
-exclusions and six open: D3,D4,D5,M23,M34,M45. At d=3
-original D7 additionally remains open. The original proof body
-below is preserved.
+[Q Section 27](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#27-a-proved-short-interface-closes-original-m34-30-november-2026)
+adds original M34 for every odd d>=3, following the accepted
+D6, D8 and M12 closures and D7 for odd d>=5. At d=5 there
+are thirteen closed exclusions and five open: D3,D4,D5,M23,M45.
+At d=3 original D7 additionally remains open, giving twelve
+closed and six open. The original proof body below is preserved.
 
 **Status:** independently reviewed for the stated auxiliary lemmas,
 conditional reductions and certificate obstructions. The target

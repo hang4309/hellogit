@@ -1,19 +1,20 @@
 # CRIM Q-family: symbolic response reduction
 
-**Current checkpoint:** Section 26 proves original D6=(1^5,0,d,1,1)
-has SG 1 for every odd d>=3, with its A4 support proved first.
-The new protected even supports include c=2; old c>=4 theorems
-are not extended. For the selected X5(6,2), twelve exclusions
-of 2 are closed and six remain. The parent equality and general
-Q are still unproved. Original D7 still requires odd d>=5.
+**Current checkpoint:** Section 27 first proves the short interface
+A_d=(1,2,1,1,d,1)=1 and then original M34=(1,1,2,1,1,d,1,1)
+has SG 1 for every odd d>=3. Actual J_0 and P_1 bases cover
+the endpoint without extending old c>=4 contracts. For the
+selected X5(6,2), thirteen exclusions of 2 are closed and five
+remain. The parent equality and general Q are still unproved.
+Original D7 still requires odd d>=5.
 
 **Target:** prove `G(Q(a,b))=3` for `a,b>=0`, `a+b` odd, `a+b>=5`, where `Q(a,b)=(1^a,4,1^b)`.
 
-**Status:** continue only Q at Section 26's remaining six parent
-obligations for d=5. Sections 7–25 retain historical checkpoints;
-their D6/D8/M12 residuals and proposed I_d=1 detour are superseded.
+**Status:** continue only Q at Section 27's remaining five parent
+obligations for d=5. Sections 7–26 retain historical checkpoints;
+their M34/D6/D8/M12 residuals and proposed I_d=1 detour are superseded.
 The accepted four-left strip, six-left zero-right boundary, D7
-in its stated domain, M12, D8 and D6 are not tasks to redo.
+in its stated domain, M12, D8, D6 and original M34 are not tasks to redo.
 
 ## 1. Single-spike notation and partition form
 
@@ -2397,7 +2398,153 @@ zero-right boundary and four-left strip. Keep PR #5 Draft; do not
 merge, synchronize its base or modify main.
 
 
-## 27. Research hygiene
+## 27. A proved short interface closes original M34 (30 November 2026)
+
+The new [complete M34 proof](CRIM4_Q_SIX_LEFT_M34_ODD_SUPPORT.md)
+establishes, for every odd d>=3,
+
+$$\boxed{G(A_d)=1,\quad A_d=(1,2,1,1,d,1),}$$
+
+and then
+
+$$\boxed{G(L_d)=1,\quad L_d=(1,1,2,1,1,d,1,1).}$$
+
+L_d is original M34 of X_d(6,2)=(1^6,d,1,1). Thus original M34
+excludes value 2 on the whole odd d>=3 domain. This L_d has two
+right ones and is distinct from the old zero-right-boundary M34.
+The [separate terminal supports](CRIM4_Q_M34_TERMINAL_SUPPORTS.md)
+are proved independently before the long mex uses them.
+
+### 27.1 Prove the short interface before using either endpoint reply
+
+A_d has twelve legal operations and twelve different children.
+Four are P: D2,D3,D5,M45. The other eight have literal SG-1
+replies. The three new short routes are:
+
+| A child | Actual reply | Separately proved support |
+|---|---|---|
+| M23: (1,3,1,d,1) | D4 | J_(d-1)=(1,3,1,d-1,1)=1 |
+| M34: (1,2,2,d,1) | M12 | P_d=(3,2,d,1)=1 |
+| M56: (1,2,1,1,d+1) | M12 | Eshort_(d+1)=(3,1,1,d+1)=1 |
+
+The J theorem covers every even c>=0 by its actual c=0 base and
+two-step induction, using the new all-P support (4,1,c,0) for
+even c>=2. P_d is proved for every positive odd d by an actual
+P_1 base and two-step induction; its new direct supports are
+(2,2,d)=1 for positive odd d and the fixed (5,0,1)=1.
+Eshort_c is proved directly for every even c>=2.
+All remaining A replies use exact accepted tuples and domains.
+Its complete option set contains zero and omits one, hence mex one.
+
+Only after this proof are the two endpoint gaps in L closed:
+
+$$
+(1,2,1,1,d,1,1)\xrightarrow{\mathrm{drop}}A_d,\qquad
+(1,1,2,1,1,d,1)\xrightarrow{D1,\ \mathrm{leading\ trim}}A_d.
+$$
+
+No value of the rejected old I_d=(1^5,d,1) candidate is used.
+
+### 27.2 Complete long mex and the ten actual replies
+
+L_d has sixteen legal operations and sixteen different successors,
+without an exceptional collision at d=3. Its six P rows are
+
+$$D3,D4,D6,D8,M56,M78.$$
+
+The ten remaining rows have the following one-move SG-1 replies.
+Every operation index is local to the displayed child of L.
+
+| L child | Actual reply | Exact SG-1 target |
+|---|---|---|
+| D1 | drop | A_d=(1,2,1,1,d,1), proved first |
+| D2 | D8 | V_d=(1,0,2,1,1,d,1,0), new terminal support |
+| D5 | D8 | (1,1,2,1,0,d,1,0), accepted D6 T4 |
+| D7 | D8 | (1,1,2,1,1,d,0,0), accepted D8 support |
+| M12 | D7 | (2,2,1,1,d,1,0), accepted specified FirstMerge prefix |
+| M23 | D6, decrement the penultimate 1 | U_d=(1,3,1,1,d,0,1), new terminal support |
+| M34 | D7 | (1,1,3,1,d,1,0), exact old OAE lift |
+| M45 | D7 | Z_d=(1,1,2,2,d,1,0), new terminal support |
+| M67 | D3, decrement the 2 | (1^5,d+1,1), accepted five-left even interface at c=d+1>=4 |
+| drop | D1 with leading-zero trimming | A_d, proved first |
+
+The OAE prefix in the M34 row is exactly (1,1,3,1); its word
+is ENEN|EE|ENEN and its odd-indexed row and column lengths are
+even. The suffix is exactly the permitted Y_d(1)=(d,1,0).
+This is an application of the restricted old lifting theorem,
+not preservation of arbitrary positive SG values.
+
+For the Z support, T_d=(1,2,2,d,1,0) is first excluded from
+value one by D1 with leading trimming to the old specific target
+(2,2,d,1,0)=1. It is not moved in reverse to the longer Z.
+The new all-P support (4,2,d,1,0)=1 then completes Z's proof.
+U and V also have their own complete mex arguments.
+
+Six rows supply zero; every other row has an SG-1 option and
+therefore cannot itself have value one. The entire successor set
+thus has mex one. The ten non-P children need no individual
+exact positive values.
+
+### 27.3 Endpoint and dependency discipline
+
+Every theorem used at d=3 has its actual endpoint proof. The
+J_(d-1)=J_2 call descends to the explicitly established J_0;
+P_3 descends to the explicitly established P_1. The new H and
+Eshort even supports prove their own c=2 cases. The old five-left
+even interface is called only at d+1>=4, and no older c>=4
+contract is extended to c=2.
+
+The proof order is accepted sources, independent short and terminal
+supports, the complete A mex, and only then the complete L mex.
+The two inductions have strictly decreasing nonnegative indices.
+All leading-zero trimming, retained internal/final zeros and
+parameter-dependent child collisions are accounted for exactly.
+DFA seeds and EE fixed-point identities certify P/N over the
+entire stated domains; they do not supply positive SG values.
+
+### 27.4 Exact remaining original-parent obligations
+
+For every odd d>=5, including d=5, thirteen original exclusions
+of value 2 are now closed:
+
+$$D1,D2,D6,D7,D8,D9,M12,M34,M56,M67,M78,M89,\text{final deletion}.$$
+
+The five still open are exactly
+
+$$\boxed{D3,D4,D5,M23,M45.}$$
+
+At d=3, twelve exclusions are closed and six remain: add original
+D7=(1^6,2,1,1) to those five. The parent equality X_d(6,2)=2,
+general Q exclusion of 2, exact Q=3 and the staircase conclusion
+remain unproved. This continuation closes only original M34;
+none of the other open original-parent rows is promoted.
+
+### 27.5 Review and continuation
+
+The [M34 audit](../audit/CRIM4_Q_M34_REVIEW.md) binds both frozen
+mathematical manuscripts to separate Reviewer and fresh-context
+Verifier judgments. Their new checkers were independently written;
+author scripts, output and claims were not used to judge the proofs.
+Actual failed development attempts and corrected state labels remain
+visible in the role archives. Publication binding checks only bytes,
+links, provenance and scope after the mathematical decisions are sealed.
+This is model-reviewed symbolic mathematics, not a CRIM Lean formalization.
+
+The fixed accepted input is 9b1535a. Actual root HANDOFF, latest PR
+HEAD and relevant public audit issues were checked first. Existing
+scoped fixes for issues #9, #12 and #15 remain; no new P0/P1
+inherited defect was found. The root handoff is updated in this
+same publication and its historical tail is preserved byte for byte.
+No SG evaluator/recursion, game-tree expansion, parameter sweep,
+old mathematical program/test/certificate or CI was executed.
+
+Continue only Q from the five remaining original-parent obligations
+at d=5. Reuse the accepted M34 short and terminal supports, D6,
+D8, M12, D7 in its domain, zero-right boundary and four-left strip.
+Keep PR #5 Draft; do not merge, synchronize its base or modify main.
+
+
+## 28. Research hygiene
 
 - The P/N statement for odd-spike `X_d` is an application of Theorem 1 (OAE) and Theorem 2 (EAO, requiring more than one row and column and even Dyson rank), not a new result. Source: Bašić–Gottlieb–Krnc, [CRIM: A Natural Game on Integer Partitions](https://arxiv.org/abs/2606.16828v1), Sections 2.2 and 3.2.
 - The 40-parent / 840-child T audit remains finite evidence only.

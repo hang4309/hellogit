@@ -1,0 +1,101 @@
+{
+  "counts": {
+    "R": {
+      "raw_operations": 9,
+      "distinct_children": 8,
+      "P": 8,
+      "N": 0,
+      "distinct_pair_equations": 28
+    },
+    "Z": {
+      "raw_operations": 13,
+      "distinct_children": 12,
+      "P": 9,
+      "N": 3,
+      "distinct_pair_equations": 66
+    },
+    "U": {
+      "raw_operations": 13,
+      "distinct_children": 12,
+      "P": 8,
+      "N": 4,
+      "distinct_pair_equations": 66
+    },
+    "V": {
+      "raw_operations": 14,
+      "distinct_children": 12,
+      "P": 11,
+      "N": 1,
+      "distinct_pair_equations": 66
+    }
+  },
+  "collision_obligations": 226,
+  "specified_N_replies": 8,
+  "claimed_profiles_checked": 17,
+  "distinct_child_profiles_checked": 44,
+  "endpoint": "T D1 -> OldB2, hence T != 1",
+  "dependency_order": [
+    "accepted contracts",
+    "R",
+    "Z/U/V"
+  ],
+  "scope": "Four supports and T exclusion only; original L not closed here"
+}
+
+R (4,2,d,1,0)
+D1 (3,2,d,1,0) q=5 E^3 -> 8 EE -> 8 tail=NENN state=2 DFA accepts, hence SG 0 under accepted P/N theorem
+D2 (4,1,d,1,0) q=5 E^3 -> 8 EE -> 8 tail=NENN state=2 DFA accepts, hence SG 0 under accepted P/N theorem
+D3 (4,2,d-1,1,0) q=2 E^2 -> 2 EE -> 2 tail=NENN state=2 DFA accepts, hence SG 0 under accepted P/N theorem
+D4 (4,2,d,0,0) q=2 E^3 -> 4 EE -> 4 tail=NNN state=2 DFA accepts, hence SG 0 under accepted P/N theorem
+M12 (6,d,1,0) q=5 E^3 -> 8 EE -> 8 tail=NENN state=2 DFA accepts, hence SG 0 under accepted P/N theorem
+M23 (4,d+2,1,0) q=5 E^5 -> 8 EE -> 8 tail=NENN state=2 DFA accepts, hence SG 0 under accepted P/N theorem
+M34 (4,2,d+1,0) q=2 E^4 -> 2 EE -> 2 tail=NN state=2 DFA accepts, hence SG 0 under accepted P/N theorem
+M45,drop (4,2,d,1) q=2 E^3 -> 4 EE -> 4 tail=NEN state=2 DFA accepts, hence SG 0 under accepted P/N theorem
+0 occurs and 1 is absent from the complete option set; SG=1
+
+Z (1,1,2,2,d,1,0)
+D1 (1,2,2,d,1,0) q=9 E^3 -> 11 EE -> 11 tail=NENN state=12 has a specified legal SG-1 option, so cannot have SG 1
+D2 (1,0,2,2,d,1,0) q=5 E^3 -> 8 EE -> 8 tail=NENN state=2 DFA accepts, hence SG 0 under accepted P/N theorem
+D3 (1,1,1,2,d,1,0) q=12 E^3 -> 15 EE -> 15 tail=NENN state=9 has a specified legal SG-1 option, so cannot have SG 1
+D4 (1,1,2,1,d,1,0) q=5 E^3 -> 8 EE -> 8 tail=NENN state=2 DFA accepts, hence SG 0 under accepted P/N theorem
+D5 (1,1,2,2,d-1,1,0) q=2 E^2 -> 2 EE -> 2 tail=NENN state=2 DFA accepts, hence SG 0 under accepted P/N theorem
+D6 (1,1,2,2,d,0,0) q=2 E^3 -> 4 EE -> 4 tail=NNN state=2 DFA accepts, hence SG 0 under accepted P/N theorem
+M12 (2,2,2,d,1,0) q=5 E^3 -> 8 EE -> 8 tail=NENN state=2 DFA accepts, hence SG 0 under accepted P/N theorem
+M23 (1,3,2,d,1,0) q=12 E^3 -> 15 EE -> 15 tail=NENN state=9 has a specified legal SG-1 option, so cannot have SG 1
+M34 (1,1,4,d,1,0) q=5 E^3 -> 8 EE -> 8 tail=NENN state=2 DFA accepts, hence SG 0 under accepted P/N theorem
+M45 (1,1,2,d+2,1,0) q=5 E^5 -> 8 EE -> 8 tail=NENN state=2 DFA accepts, hence SG 0 under accepted P/N theorem
+M56 (1,1,2,2,d+1,0) q=2 E^4 -> 2 EE -> 2 tail=NN state=2 DFA accepts, hence SG 0 under accepted P/N theorem
+M67,drop (1,1,2,2,d,1) q=2 E^3 -> 4 EE -> 4 tail=NEN state=2 DFA accepts, hence SG 0 under accepted P/N theorem
+0 occurs and 1 is absent from the complete option set; SG=1
+
+U (1,3,1,1,d,0,1)
+D1 (3,1,1,d,0,1) q=8 E^3 -> 5 EE -> 5 tail=NNEN state=5 has a specified legal SG-1 option, so cannot have SG 1
+D2 (1,2,1,1,d,0,1) q=12 E^3 -> 15 EE -> 15 tail=NNEN state=14 DFA accepts, hence SG 0 under accepted P/N theorem
+D3 (1,3,0,1,d,0,1) q=12 E^3 -> 15 EE -> 15 tail=NNEN state=14 DFA accepts, hence SG 0 under accepted P/N theorem
+D4 (1,3,1,0,d,0,1) q=12 E^3 -> 15 EE -> 15 tail=NNEN state=14 DFA accepts, hence SG 0 under accepted P/N theorem
+D5 (1,3,1,1,d-1,0,1) q=14 E^2 -> 14 EE -> 14 tail=NNEN state=14 DFA accepts, hence SG 0 under accepted P/N theorem
+D7 (1,3,1,1,d,0,0) q=14 E^3 -> 16 EE -> 16 tail=NNN state=9 has a specified legal SG-1 option, so cannot have SG 1
+M12 (4,1,1,d,0,1) q=5 E^3 -> 8 EE -> 8 tail=NNEN state=8 has a specified legal SG-1 option, so cannot have SG 1
+M23 (1,4,1,d,0,1) q=12 E^3 -> 15 EE -> 15 tail=NNEN state=14 DFA accepts, hence SG 0 under accepted P/N theorem
+M34 (1,3,2,d,0,1) q=12 E^3 -> 15 EE -> 15 tail=NNEN state=14 DFA accepts, hence SG 0 under accepted P/N theorem
+M45 (1,3,1,d+1,0,1) q=9 E^4 -> 9 EE -> 9 tail=NNEN state=14 DFA accepts, hence SG 0 under accepted P/N theorem
+M56,M67 (1,3,1,1,d,1) q=14 E^3 -> 16 EE -> 16 tail=NEN state=14 DFA accepts, hence SG 0 under accepted P/N theorem
+drop (1,3,1,1,d,0) q=14 E^3 -> 16 EE -> 16 tail=NN state=12 has a specified legal SG-1 option, so cannot have SG 1
+0 occurs and 1 is absent from the complete option set; SG=1
+
+V (1,0,2,1,1,d,1,0)
+D1 (2,1,1,d,1,0) q=5 E^3 -> 8 EE -> 8 tail=NENN state=2 DFA accepts, hence SG 0 under accepted P/N theorem
+D3 (1,0,1,1,1,d,1,0) q=5 E^3 -> 8 EE -> 8 tail=NENN state=2 DFA accepts, hence SG 0 under accepted P/N theorem
+D4 (1,0,2,0,1,d,1,0) q=5 E^3 -> 8 EE -> 8 tail=NENN state=2 DFA accepts, hence SG 0 under accepted P/N theorem
+D5 (1,0,2,1,0,d,1,0) q=5 E^3 -> 8 EE -> 8 tail=NENN state=2 DFA accepts, hence SG 0 under accepted P/N theorem
+D6 (1,0,2,1,1,d-1,1,0) q=2 E^2 -> 2 EE -> 2 tail=NENN state=2 DFA accepts, hence SG 0 under accepted P/N theorem
+D7 (1,0,2,1,1,d,0,0) q=2 E^3 -> 4 EE -> 4 tail=NNN state=2 DFA accepts, hence SG 0 under accepted P/N theorem
+M12,M23 (1,2,1,1,d,1,0) q=12 E^3 -> 15 EE -> 15 tail=NENN state=9 has a specified legal SG-1 option, so cannot have SG 1
+M34 (1,0,3,1,d,1,0) q=5 E^3 -> 8 EE -> 8 tail=NENN state=2 DFA accepts, hence SG 0 under accepted P/N theorem
+M45 (1,0,2,2,d,1,0) q=5 E^3 -> 8 EE -> 8 tail=NENN state=2 DFA accepts, hence SG 0 under accepted P/N theorem
+M56 (1,0,2,1,d+1,1,0) q=8 E^4 -> 8 EE -> 8 tail=NENN state=2 DFA accepts, hence SG 0 under accepted P/N theorem
+M67 (1,0,2,1,1,d+1,0) q=2 E^4 -> 2 EE -> 2 tail=NN state=2 DFA accepts, hence SG 0 under accepted P/N theorem
+M78,drop (1,0,2,1,1,d,1) q=2 E^3 -> 4 EE -> 4 tail=NEN state=2 DFA accepts, hence SG 0 under accepted P/N theorem
+0 occurs and 1 is absent from the complete option set; SG=1
+
+All 226 affine collision obligations and every specified literal reply are recorded in support_ledger_v1.json.

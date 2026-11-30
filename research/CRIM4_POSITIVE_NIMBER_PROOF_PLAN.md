@@ -118,37 +118,47 @@ A reply to an SG-1 position proves only that the parent child is not SG 1. It do
 
 **Status:** Q remains open. The module has an exact finite N=5 base case and a complete symbolic first-level child closure, but the positive-Grundy lemmas above are still open. Do not switch to T/U/V/D until the Q module is either proved or its obstruction is explicitly isolated. PR #5 remains Draft.
 
-### Current Q checkpoint: complete zero-gap replies close original D6
+### Current Q checkpoint: a proved short interface closes original M34
 
-[Q Section 26](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#26-complete-zero-gap-replies-close-original-d6-30-november-2026)
-is the current entry. The new [D6 proof](CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md)
-establishes G(1^5,0,d,1,1)=1 for every odd d>=3. Its complete
-ledger has seventeen operations and sixteen different children:
-seven P and nine with actual SG-1 replies. The sole duplicate
-is the pair of zero-removing merges M56=M67, yielding X_d(5,2).
+[Q Section 27](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#27-a-proved-short-interface-closes-original-m34-30-november-2026)
+is the current entry. The new [M34 proof](CRIM4_Q_SIX_LEFT_M34_ODD_SUPPORT.md)
+first establishes A_d=(1,2,1,1,d,1)=1 and then proves
+L_d=(1,1,2,1,1,d,1,1)=1 for every odd d>=3. This is the original
+M34 child of X_d(6,2); it is distinct from the old zero-right M34.
 
-The [separate terminal supports](CRIM4_Q_SIX_LEFT_D6_TERMINAL_SUPPORTS.md)
-prove eight required SG-1 families without using the main D6
-claim. The main proof independently establishes A4_d=(1^4,0,d,1)
-for its first-decrement and final-deletion replies. Its new
-short supports use three specifically proved even all-P families
-on c>=2, including the actual c=d-1=2 boundary at d=3.
-The accepted five-left even interface is called only at c=d+1>=4.
-D8's C=(1^5,0,d,0,0) and exact OAE suffix instances are reused.
-No exact value is assumed for the common unresolved D5/D6 child.
+A has twelve different children: four P and eight with actual
+SG-1 replies. Its new J_c=(1,3,1,c,1) support includes the actual
+even c=0 base; P_d=(3,2,d,1) includes the actual odd d=1 base.
+Their two-step inductions handle the d=3 boundary. Eshort_c=(3,1,1,c)
+and H_c=(4,1,c,0) have complete new proofs on even c>=2.
 
-For X_d(6,2), odd d>=5, twelve exclusions of 2 are now closed:
-D1,D2,D6,D7,D8,D9,M12,M56,M67,M78,M89 and final deletion.
-The six still open are D3,D4,D5,M23,M34,M45. At d=3, original
-D7 additionally remains open, giving eleven closed and seven
-open. The parent equality, general Q!=2, exact Q=3 and the
-staircase conclusion remain open.
+The [terminal support note](CRIM4_Q_M34_TERMINAL_SUPPORTS.md)
+proves R=(4,2,d,1,0), Z=(1,1,2,2,d,1,0),
+U=(1,3,1,1,d,0,1), and V=(1,0,2,1,1,d,1,0) have SG 1.
+T=(1,2,2,d,1,0) is first excluded from one by its actual D1
+reply to the accepted fixed-prefix tuple (2,2,d,1,0)=1.
+There is no reverse edge to Z or circular assumption.
 
-This continuation investigates only D6 and supports needed for
-its proof. The [current audit](../audit/CRIM4_Q_D6_REVIEW.md)
+L's sixteen different children comprise six P and ten with actual
+SG-1 replies. The first-decrement and final-deletion gaps both use
+the independently proved A. The U reply decreases the penultimate
+1, not the final coordinate. D6 and D8 supports, the exact OAE
+prefix (1,1,3,1) with suffix (d,1,0), and the old five-left even
+interface at c=d+1>=4 cover the remaining rows.
+
+For X_d(6,2), odd d>=5, thirteen exclusions of 2 are closed:
+D1,D2,D6,D7,D8,D9,M12,M34,M56,M67,M78,M89 and final deletion.
+The five still open are D3,D4,D5,M23,M45. At d=3, original D7
+additionally remains open, giving twelve closed and six open.
+The parent equality, general Q!=2, exact Q=3 and the staircase
+conclusion remain open.
+
+This continuation investigates only M34 and supports needed for
+its proof. The [current audit](../audit/CRIM4_Q_M34_REVIEW.md)
 records separate mathematical and publication checks at fixed
-input 6eacee8. Use complete named symbolic tables, actual legal
-replies, exact DFA identities and source/domain checks. No SG
-solver/recursion, game-tree expansion, parameter sweeps, old
-mathematical test/certificate or CI execution. PR #5 stays Draft;
-do not merge, synchronize its base or modify main.
+input 9b1535a. Use complete named symbolic tables, actual legal
+replies, exact affine collisions, DFA seed/EE identities and source
+domain checks. No SG evaluator/recursion, game-tree expansion,
+parameter sweep, old mathematical program/test/certificate or CI
+execution. PR #5 stays Draft; do not merge, synchronize its base
+or modify main.
