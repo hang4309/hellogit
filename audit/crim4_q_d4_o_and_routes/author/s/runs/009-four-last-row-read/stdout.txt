@@ -1,0 +1,86 @@
+$$
+so mex is 3. At positive even c, they are
+$$
+0,\quad3,\quad3,\quad1,\quad3,\quad3,
+$$
+so mex is 2. Here (4,c_even,0)=1 follows because all its children
+are P: all nonfinal deletions retain protected ends at even length,
+and the two last-N deletions give (4,c_even), a P position.
+This proves the claimed odd-3/even-2 formula for V by induction on c.
+
+### 4. Three no-two witnesses used by the final family
+
+For odd d>=3, let
+$$
+L_d=(1,1,1,d,0),\quad W_d=(1,2,0,d,0),\quad T_d=(1,2,1,d).
+$$
+Each has options of values 0,1,2, and therefore SG at least 3:
+
+| Family | SG-0 option | SG-1 option | SG-2 option |
+|---|---|---|---|
+| L_d | drop zero to X_d(3,0), P | decrement the last left 1 to N_d | decrement first left 1 to (1,1,d,0) |
+| W_d | merge first 1 and 2 to (3,0,d,0), protected-ends P | decrement 2 to N_d | decrement first 1 to D^0_d |
+| T_d | decrement 2 to X_d(3,0), P | merge 1+d to Y_(d+1) | drop d to (1,2,1), whose value is 2 |
+
+All are legitimate single moves, and every parameter belongs to the
+proved domains above.
+
+We need one more pair of facts for R=(3,1). For even c>=2,
+$$
+G(3,1,c)=1.
+$$
+All nonrecursive options of (3,1,c_even) are P, directly by the
+fixed P/N transition or the two-row even-top-width case. Its central
+predecessor (3,1,c-1_odd) avoids 1. This is proved simultaneously:
+the odd-parameter base is (3,1,1)=X_3(0,2), which has SG-0 and SG-1 options and
+an SG-2 option (3,2), so is at least 3; every later odd case has the
+preceding even SG-1 position as an option. Induction closes the
+assertion for every even c, and proves the odd values are not 1.
+
+Consequently
+$$
+G(3,1,d,0)=1\quad(d\text{ odd}),\qquad
+G(3,1,c,0)=0\quad(c\text{ even}).\tag{4.1}
+$$
+The even case is protected-ends P. In the odd case every deletion
+except one of the last two Ns gives a protected-ends P position;
+either exceptional deletion gives (3,1,d), whose value is not 1.
+Thus the odd rectangle has 0 options and no 1 option.
+
+Finally (2,1,c_even,0) has value 1: all its distinct children
+(1,1,c,0), (2,0,c,0), (2,1,c-1,0), (3,c,0), (2,c+1,0), and
+(2,1,c) are P. The first is S2 P preservation, the next four are
+protected-ends even-length words, and the last ends in DFA state 2.
+
+### 5. The exact middouble child and the failed S4 rectangle helper
+
+Set H_c=(1,2,1,c,0). For positive even c, it has:
+
+- an SG-0 option (3,1,c,0), by (4.1);
+- an SG-1 option (2,1,c,0), by Section 4;
+- an SG-2 option V_c, by Section 3.
+
+Therefore G(H_c)>=3 for positive even c.
+
+For odd d>=3 the complete H_d option list is
+$$
+(2,1,d,0),\quad L_d,\quad W_d,\quad H_{d-1},\quad
+(3,1,d,0),\quad V_d,\quad U_{d+1},\quad T_d.
+$$
+Their values are respectively
+$$
+0,\quad\ge3,\quad\ge3,\quad\ge3,\quad1,\quad3,\quad3,\quad\ge3.
+$$
+The first is protected-ends P. The central predecessor d-1 is a
+positive even number, so its >=3 result applies; no H_0/H_1 base
+is assumed. This complete list supplies 0 and 1 and excludes 2,
+proving
+$$
+\boxed{G(H_d)=G(1,2,1,d,0)=2\quad(d\ge3\text{ odd}).}
+$$
+The S4-prefixed odd rectangle (1,1,1,1,d,0) has the single legal
+move merging the second and third left 1s to H_d. Therefore it is
+not of value 2 for any odd d>=3. In particular the helper at d=3,
+needed by the proposed c=4,q=0 F base, fails.
+
+This audit does not claim that the target F value is false. An

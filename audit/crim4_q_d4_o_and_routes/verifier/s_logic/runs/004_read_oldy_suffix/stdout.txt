@@ -1,0 +1,27 @@
+## 2. A terminal-zero SG-1 lemma
+
+For odd $d\ge3$ and odd $n\ge1$, define
+$$
+Y_d(n)=(d,1^n,0).
+$$
+
+**Lemma 2.**
+$$
+G(Y_d(n))=1,
+$$
+and in fact every option of $Y_d(n)$ is P. Every such option still
+has a boundary word beginning with EE.
+
+**Proof.** The word
+$$
+E^dN(EN)^nN
+$$
+has odd length, starts with at least EEE, and ends with exactly NN.
+A deletion other than one of the last two N's leaves EE and NN at
+the ends and changes the length to even, hence gives P by Lemma 1.
+Deleting either of the last two N's gives the same position
+$X_d(0,n)$, which is P by the established odd-spike, odd-total lemma.
+There is no leading-zero or trailing-E trimming in any of these
+moves. The first E-run retains length at least $d-1\ge2$.
+All options have value zero, so the mex is 1. $\square$
+

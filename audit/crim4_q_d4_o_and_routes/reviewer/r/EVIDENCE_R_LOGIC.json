@@ -1,0 +1,263 @@
+{
+  "accepted_checkpoint": "629f24039300527772a9952a8ee9517f85623701",
+  "pinned_inputs": {
+    "inputs/frozen/CRIM4_Q_D4_R_ONE_WITNESS_REDUCTION.md": "31fc70bcdf3715d59ae6064bca540094f108018d278af239318b38541548ef48",
+    "inputs/accepted/CRIM4_COMPOSITION_GAME.md": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67",
+    "inputs/accepted/CRIM4_Q_ORIGINAL_D4_REDUCTION.md": "e4b3f8b5a7e516e3fc0c746f97b63fd6b13ce7455e0e6d63de127651a02cc6f2",
+    "inputs/accepted/CRIM4_Q_FIVE_LEFT_EVEN_INTERFACE.md": "89f0e441bba2935dd9918ee396d9f893554895f968af07050fcbb0e32f3acc58",
+    "inputs/accepted/CRIM4_Q_FIVE_LEFT_ODD_TERMINAL_ZERO.md": "6c67668167c390e86075a00db03baf96cb8e2870e65e71e51b4d558eaa7f70b3",
+    "inputs/accepted/CRIM4_Q_D4_U2_OBSTRUCTION.md": "20bdb1929bc5549322daddb0b50dd635f9146ad43932dc1d16a172a887979975",
+    "inputs/new_companion/CRIM4_Q_D4_O_TERMINAL_REPLY.md": "50760575ade89e4663358b1143f1291f8bf274f3b5c8b96e344b9ab88f41e206",
+    "inputs/new_companion/REPORT_O.md": "da85adc64576f0d0fc7117e2ea9582cab39bd7dcce7155e655e4784ccdfb5c50"
+  },
+  "literal_edges": [
+    {
+      "source": "E^R=(1,1,1,0,1,d+1,1)",
+      "operation": "D7",
+      "target": "B_(d+1)=(1,1,1,0,1,d+1,0)",
+      "source_target_equal": true,
+      "parameter_form_on_d=3+2k": [
+        2,
+        4
+      ],
+      "accepted_target_domain": "even c>=4",
+      "conclusion": "E^R!=1 for every odd d>=3",
+      "d3_target": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        4,
+        0
+      ]
+    },
+    {
+      "source": "C^R=(1,1,1,0,1,1,d-1,1)",
+      "operation": "M34",
+      "target": "I_even(d-1)=(1,1,1,1,1,d-1,1)",
+      "source_target_equal": true,
+      "parameter_form_on_d=3+2k": [
+        2,
+        2
+      ],
+      "parameter_form_on_d=5+2k": [
+        2,
+        4
+      ],
+      "accepted_target_domain": "even c>=4",
+      "conclusion": "C^R!=1 for every odd d>=5",
+      "d3_target": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "target_theorem_applies_at_d3": false,
+      "d3_target_value_assigned": false
+    }
+  ],
+  "logical_premises": {
+    "accepted_zero_witness": "R D2 child (1,0,1,0,1,1,d,1)=0 for odd d>=3",
+    "accepted_full_R_table_reused_not_rebuilt": true,
+    "zero_rows": 8,
+    "remaining_six_rows": [
+      "A",
+      "C^R",
+      "E^R",
+      "I",
+      "M^R",
+      "T^R"
+    ],
+    "old_A_lower_bound": ">=3, so A!=1 and A!=2",
+    "old_I_fact": "I!=1; not I!=2",
+    "old_T_fact": "T^R!=2; not T^R!=1",
+    "mex_one_rule": "given zero present: R=1 iff no option equals 1; negate to obtain R!=1 iff an option equals 1",
+    "no_two_conjunction_preserved": [
+      "C^R",
+      "E^R",
+      "I",
+      "M^R"
+    ]
+  },
+  "derived_logic": {
+    "odd_d>=5": {
+      "R_not_one_iff": {
+        "or": [
+          {
+            "G_equals": 1,
+            "family": "M^R"
+          },
+          {
+            "G_equals": 1,
+            "family": "T^R"
+          }
+        ]
+      },
+      "R_one_iff": {
+        "not": {
+          "or": [
+            {
+              "G_equals": 1,
+              "family": "M^R"
+            },
+            {
+              "G_equals": 1,
+              "family": "T^R"
+            }
+          ]
+        }
+      },
+      "R_two_iff": {
+        "and": [
+          {
+            "all_G_not_equal": 2,
+            "families": [
+              "C^R",
+              "E^R",
+              "I",
+              "M^R"
+            ]
+          },
+          {
+            "or": [
+              {
+                "G_equals": 1,
+                "family": "M^R"
+              },
+              {
+                "G_equals": 1,
+                "family": "T^R"
+              }
+            ]
+          }
+        ]
+      },
+      "H_one_iff_conditional_on_independent_O_acceptance": {
+        "and": [
+          {
+            "G_not_equal": 1,
+            "family": "S_end"
+          },
+          {
+            "or": [
+              {
+                "G_equals": 1,
+                "family": "M^R"
+              },
+              {
+                "G_equals": 1,
+                "family": "T^R"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "d=3": {
+      "R_not_one_iff": {
+        "or": [
+          {
+            "G_equals": 1,
+            "family": "C^R"
+          },
+          {
+            "G_equals": 1,
+            "family": "M^R"
+          },
+          {
+            "G_equals": 1,
+            "family": "T^R"
+          }
+        ]
+      },
+      "R_one_iff": {
+        "not": {
+          "or": [
+            {
+              "G_equals": 1,
+              "family": "C^R"
+            },
+            {
+              "G_equals": 1,
+              "family": "M^R"
+            },
+            {
+              "G_equals": 1,
+              "family": "T^R"
+            }
+          ]
+        }
+      },
+      "R_two_iff": {
+        "and": [
+          {
+            "all_G_not_equal": 2,
+            "families": [
+              "C^R",
+              "E^R",
+              "I",
+              "M^R"
+            ]
+          },
+          {
+            "or": [
+              {
+                "G_equals": 1,
+                "family": "C^R"
+              },
+              {
+                "G_equals": 1,
+                "family": "M^R"
+              },
+              {
+                "G_equals": 1,
+                "family": "T^R"
+              }
+            ]
+          }
+        ]
+      },
+      "H_one_iff_conditional_on_independent_O_acceptance": {
+        "and": [
+          {
+            "G_not_equal": 1,
+            "family": "S_end"
+          },
+          {
+            "or": [
+              {
+                "G_equals": 1,
+                "family": "C^R"
+              },
+              {
+                "G_equals": 1,
+                "family": "M^R"
+              },
+              {
+                "G_equals": 1,
+                "family": "T^R"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "separate_O_verdict_sealed_before_R_read": true,
+  "scope": {
+    "no_exact_R_or_H_or_remaining_candidate_value": true,
+    "H_one_equivalences_are_not_H_not_two_equivalences": true,
+    "original_D4_not_closed": true,
+    "author_program_or_output_read": false,
+    "new_Verifier_verdict_read": false,
+    "old_mathematical_program_run": false,
+    "full_R_table_recomputed": false,
+    "DFA_run": false,
+    "SG_evaluation": false,
+    "parameter_sweep": false
+  }
+}

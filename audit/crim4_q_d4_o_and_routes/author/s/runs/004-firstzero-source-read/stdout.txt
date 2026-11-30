@@ -1,0 +1,517 @@
+SOURCE CRIM4_Q_FIRST_ZERO_LAST_REPLY.md 329b955f3fbc90dc2f33ce94eb7247c523e19b9e7773f30ce3d5d3a8715ac68a
+# Q module: the first internal-left-zero child has a terminal reply
+
+**Status:** proved by complete symbolic mex arguments on the stated domains.
+**Input checkpoint:** [a388675](https://github.com/hang4309/open-math-research/commit/a38867595284c3eb0d2bc1a6f8de761e0f88ddef).
+
+For every odd d>=3 define, locally in this note,
+$$
+A_d=(1,0,1,1,d,1,1),\qquad K_d=(1,0,1,1,d,1).
+$$
+This K_d is the terminal-deletion reply for the first internal left zero.
+It is different from the K_d=(1,1,1,0,d,1) used in the earlier
+left-zero boundary note. Complete tuples, rather than matching names,
+determine every reference below.
+
+We prove
+$$
+\boxed{G(K_d)=2\quad(d\ge3\text{ odd}).}
+\tag{1}
+$$
+Deleting the final 1 of A_d is a legal move to K_d, so
+$$
+\boxed{G(A_d)\ne2\quad(d\ge3\text{ odd}).}
+\tag{2}
+$$
+No exact value of A_d is required or asserted. At d=5 this closes the
+first of the three remaining child exclusions for X5(4,2).
+
+The superficially analogous penultimate-1 decrement does not supply
+an SG-2 reply here. Its target
+$$
+A_d^*=(1,0,1,1,d,0,1)
+$$
+can merge away its last internal zero to K_d. Hence (1) also proves
+$$
+\boxed{G(A_d^*)\ne2\quad(d\ge3\text{ odd}).}
+\tag{3}
+$$
+Thus the successful reply is terminal deletion. The older proved
+internal-zero reply C_d=(1,1,1,0,d,0,1) remains valid for its own
+different parent; it is neither redone nor generalized by a zero shift.
+
+## 1. Previously established inputs
+
+Only the following positive values are needed:
+
+1. From the [three-left-one interface proof](CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md),
+   for E_c=(1,1,1,c,1),
+   $$
+   G(E_c)=1\quad(c\ge1\text{ odd}),\qquad
+   G(E_c)=2\quad(c\ge2\text{ even}).
+   \tag{4}
+   $$
+2. From [S2 Section 2.1](CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md),
+   $$
+   G(1,c,1)=2\quad(c\ge2\text{ even}).
+   \tag{5}
+   $$
+3. From S2 Section 2.2, G(1,1,c)=2 for positive even c.
+   Conjugation of the fixed prefix
+   $$
+   \Pi=(1,0,1,1)
+   $$
+   is (1,1,2), so
+   $$
+   \boxed{G(\Pi)=2.}
+   \tag{6}
+   $$
+   Explicitly, its boundary word ENNENEN becomes ENENEEN under
+   reverse-and-exchange E/N, which is the word of (1,1,2).
+
+All zero assertions below use the already-adopted complete P/N DFA.
+The accepting states are {0,1,2,4,10,14,16}. The original DFA theorem
+and the older positive-value proofs are inputs, not results reproved
+by this note. Neither an arbitrary OAE positive-value preservation
+claim nor any unresolved X5/Q statement is used.
+
+## 2. Complete ten-child mex proof for K_d
+
+The legal increment moves are positive decrement with leading-zero
+trimming, adjacent merge, and final-increment deletion. The complete
+distinct option list of K_d is:
+
+| Move class | Child | Information excluding SG 2 |
+|---|---|---|
+| Decrement first 1 and trim both leading zeros | (1,1,d,1) | P |
+| Decrement the 1 immediately after the zero | (1,0,0,1,d,1) | P |
+| Decrement the next left 1 | (1,0,1,0,d,1) | P |
+| Decrement d | (1,0,1,1,d-1,1) | Merge either edge of its zero to E_(d-1), of value 2 by (4) |
+| Decrement final 1 | (1,0,1,1,d,0) | P |
+| Merge either edge of the zero | (1,1,1,d,1)=E_d | SG 1 by (4) |
+| Merge the two adjacent left 1s | (1,0,2,d,1) | P |
+| Merge the left 1 adjacent to d with d | (1,0,1,d+1,1) | Decrement first 1 and trim both leading zeros to (1,d+1,1), of value 2 by (5) |
+| Merge d with final 1 | (1,0,1,1,d+1) | P |
+| Delete final increment | (1,0,1,1,d) | Delete d to reach Pi=(1,0,1,1), of value 2 by (6) |
+
+There are five positive-coordinate decrements, five adjacent merges,
+and one final deletion. The first two adjacent merges, at the two
+edges of the single zero, coincide. All other displayed targets are
+different throughout d>=3. Thus eleven formal move types give exactly
+ten distinct children. These are move types in increment notation;
+multiple columns can induce the same positive-coordinate decrement.
+
+In row four, d-1>=2 is even, so the interface theorem applies also
+when d=3: the reply is exactly E_2=(1,1,1,2,1), already of value 2.
+In row eight, d+1>=4 is even, so (5) applies without a boundary
+exception. All three displayed replies are one legal move from their
+respective child. No induction on K_d is involved.
+
+The six P assertions are verified uniformly in Section 3. Therefore
+the option set contains 0, contains 1 through E_d, and contains no 2.
+Consequently
+$$
+G(K_d)=\operatorname{mex}\{G(Y):K_d\longrightarrow Y\}=2.
+$$
+This proves (1) on the entire stated odd-parameter domain.
+
+## 3. Uniform DFA identities for the six zero children
+
+Let word(p) be the boundary word of the increment prefix p.
+The following fixed prefix states are read from the existing DFA:
+
+| Prefix p | Boundary word | State |
+|---|---|---:|
+| (1,1) | ENEN | 10 |
+| (1,0,0,1) | ENNNEN | 10 |
+| (1,0,1,0) | ENNENN | 2 |
+| (1,0,1,1) | ENNENEN | 5 |
+| (1,0,2) | ENNEEN | 2 |
+
+For every odd d>=3 the needed E-run identities are:
+
+- From state 10, EEE reaches 4 and EE fixes 4; hence E^d reaches 4.
+- From state 2, E reaches 4 and EE fixes 4; hence E^d reaches 4.
+- From state 5, E reaches 8 and EE fixes 8; hence E^d reaches 8.
+- From state 5, EE returns to 5; hence E^(d+1) reaches 5.
+
+The first identity explicitly needs an odd run of length at least
+three. None of these assertions is extrapolated from a bounded list
+of parameter values. The suffix transitions are
+$$
+4\xrightarrow{NEN}2,\qquad
+8\xrightarrow{NN}2,\qquad
+5\xrightarrow{N}2.
+$$
+They give:
+
+| Child from Section 2 | Prefix state | State after E-run | Remaining suffix | Final state |
+|---|---:|---:|---|---:|
+| (1,1,d,1) | 10 | 4 | NEN | 2 |
+| (1,0,0,1,d,1) | 10 | 4 | NEN | 2 |
+| (1,0,1,0,d,1) | 2 | 4 | NEN | 2 |
+| (1,0,1,1,d,0) | 5 | 8 | NN | 2 |
+| (1,0,2,d,1) | 2 | 4 | NEN | 2 |
+| (1,0,1,1,d+1) | 5 | 5 | N | 2 |
+
+Every row ends in accepting state 2 and is therefore P. This completes
+the zero claims used in the mex proof without an SG evaluator or
+parameter scan.
+
+## 4. Consequences and remaining scope
+
+The original target A_d has a terminal-deletion option of value 2,
+so (2) follows directly. The attempted internal-zero reply A_d^*
+also has K_d as an option (merge the zero with d or with the final 1),
+so its value is not 2, proving (3). No exact positive value of A_d
+or A_d^* is inferred from these exclusions.
+
+At the input checkpoint, X5(4,2) had fourteen distinct children,
+eleven already known not to have value 2. This note closes one more,
+namely A_5=(1,0,1,1,5,1,1). Combining it with that checkpoint leaves
+exactly these two exclusions:
+$$
+G(1,1,0,1,5,1,1)\ne2,\qquad
+G(1,1,2,5,1,1)\ne2.
+$$
+Since the parent already has zero and one witnesses, G(X5(4,2))=2
+is equivalent to those two exclusions together. This note proves
+neither of them. It does not establish the entire u=4 strip, the
+general even-even X5 theorem, general Q!=2, or exact Q=3.
+
+The argument contains no SG recursion, finite-parameter sweep, rerun
+of an old certificate, or new automaton theorem.
+
+SOURCE CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md 9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415
+## 3. Lifting this SG-1 suffix across an OAE prefix
+
+The next result is restricted to a specified suffix. It is not a
+claim that OAE melds preserve arbitrary Grundy values.
+
+### 3.1 OAE words and their three possible automaton states
+
+**Lemma 3.1.** An OAE canonical word is a concatenation of the tiles
+$$
+EE,\qquad NN,\qquad ENEN.
+$$
+Consequently, the automaton state after an OAE prefix belongs to
+$\{0,2,10\}$, where state 0 includes the empty prefix.
+
+**Proof.** An OAE partition has even row count $r$ and even width $c$,
+by applying its defining conditions at index 1. At a prefix with $e$
+letters E and $n$ letters N:
+
+- The next N represents the row with top-to-bottom index $r-n$.
+  When $n$ is odd, that row index is odd and $e$ must be even.
+  Thus an N step is forbidden when both $e,n$ are odd.
+- The next E represents column $e+1$, whose height is $r-n$.
+  When $e$ is even, this is an odd column, requiring $n$ even.
+  Thus an E step is forbidden when $e$ is even and $n$ is odd.
+
+Starting at parity $(0,0)$, the first-return paths allowed by these
+rules are exactly EE, NN, and ENEN. The entire word ends at $(0,0)$,
+because $r,c$ are even, proving the tile decomposition.
+
+The automaton acts on these tiles as follows:
+
+| Tile | From 0 | From 2 | From 10 |
+|---|---:|---:|---:|
+| EE | 2 | 2 | 2 |
+| NN | 0 | 2 | 10 |
+| ENEN | 10 | 2 | 10 |
+
+This proves the state claim. $\square$
+
+All three states agree after reading EE:
+$$
+\delta^*(0,EE)=\delta^*(2,EE)=\delta^*(10,EE)=2.
+$$
+Thus an OAE prefix preserves the P/N status of every canonical suffix
+beginning with EE.
+
+### 3.2 Paired deletions in the whole OAE prefix
+
+**Lemma 3.2.** Pair the rows of a nonempty OAE partition $\mu$ by
+top-to-bottom indices $(1,2),(3,4),\ldots$. Removing either member and
+then its partner leaves an OAE partition $\mu'$ after local
+canonicalization. Before that canonicalization the local word is
+$$
+w(\mu')E^t,\qquad
+t=\operatorname{width}(\mu)-\operatorname{width}(\mu'),
+$$
+with $t\ge0$ even.
+
+Dually, pair columns by left-to-right indices
+$(1,2),(3,4),\ldots$. Their paired deletion leaves a raw local word
+$$
+N^t w(\mu'),\qquad
+t=\operatorname{height}(\mu)-\operatorname{height}(\mu'),
+$$
+where $\mu'$ is OAE and $t$ is even.
+
+**Proof.** Row pairing is possible because the row count is even.
+After a pair is removed, remaining row indices shift by zero or two;
+odd-indexed rows retain their even lengths. An odd-indexed column
+had even height $h$. It cannot contain exactly one of the paired
+rows $(2j-1,2j)$, because that would require $h=2j-1$.
+Its height therefore decreases by zero or two and remains even.
+Discarding empty trailing columns does not reindex any retained
+column. Thus $\mu'$ is OAE.
+
+Deleting N's cannot create leading N's. The only local
+canonicalization removes trailing E's, and the number removed is the
+drop in width. Old and new widths are even, with empty width zero,
+so $t$ is even. The column statement follows by conjugation, which
+reverses the word and swaps E and N. $\square$
+
+### 3.3 The SG-1 lifting theorem
+
+**Theorem 3.** If $\mu$ is OAE, including the empty partition, then
+$$
+\boxed{
+G\bigl(\mu\diamond Y_d(n)\bigr)=1
+\quad(d\ge3\text{ odd},\ n\ge1\text{ odd}).
+}
+$$
+
+**Proof.** Use strong induction on the total canonical-word length,
+simultaneously over $\mu,d,n$.
+
+If a move is made in the suffix $Y_d(n)$, Lemma 2 makes its resulting
+suffix P with initial EE. Lemma 3.1 then makes the complete position
+with prefix $\mu$ P as well. Such a move always exists, supplying a
+zero option.
+
+If a move is made in the prefix $\mu$, answer with its row or column
+partner from Lemma 3.2.
+
+- After a row pair, the raw prefix is $w(\mu')E^t$ with $t$ even.
+  The extra E's join the first E-run of the suffix, producing
+  $\mu'\diamond Y_{d+t}(n)$.
+- After a column pair, the raw prefix is $N^t w(\mu')$.
+  Since $\mu$ is the whole leftmost prefix, those N's are global
+  leading N's and are trimmed. The result is
+  $\mu'\diamond Y_d(n)$.
+
+Both resulting positions belong to the theorem's class and are
+strictly shorter. The row reply cannot have its partner N removed by
+the first move's canonicalization. The column reply's partner E
+also survives: the suffix still supplies an N to its right, so it
+cannot be discarded as a trailing E. Leading-N trimming does not
+remove E's. Thus these replies are legal in the whole position,
+including when the prefix becomes empty.
+
+By induction the reply has SG 1. Hence every prefix-move child has
+an SG-1 option and cannot itself have SG 1. Suffix-move children have
+SG 0. There is a zero option and no option of value 1, proving the
+mex is 1. $\square$
+
+**Corollary 3.1: the X5 one-witness for every positive even right side.**
+An even staircase $S_u$ is OAE, and meld is concatenation. Therefore
+$$
+\boxed{
+G(1^u,5,1^{v-1},0)=1
+\quad(u\ge0\text{ even},\ v\ge2\text{ even}).
+}
+$$
+Decrementing the last 1 of $X_5(u,v)$ reaches this position. Together
+with its already proved zero endpoint option,
+$$
+G(X_5(u,v))\ge2
+\quad(u\ge0\text{ even},\ v\ge2\text{ even}).
+$$
+This closes the one-witness condition without assuming $X_4=1$ or
+any exact X3 value. It does not apply when $v=0$.
+
+
+SOURCE CRIM4_Q_SECOND_ZERO_LAST_REPLY.md ddf2afbdeaa7e46d7b9857f3cd4090049257addda81679b63dd938c957a3b2bd
+# Q module: the second left-zero child has a value-two last deletion
+
+**Status:** proved by complete symbolic mex arguments on the stated domains.
+**Input checkpoint:** [a388675](https://github.com/hang4309/open-math-research/commit/a38867595284c3eb0d2bc1a6f8de761e0f88ddef).
+
+All names in this note are local. For odd d>=3 define
+$$
+ B_d=(1,1,0,1,d,1,1),\qquad
+ K_d=(1,1,0,1,d,1).
+$$
+We prove
+$$
+ \boxed{G(K_d)=2,\qquad G(B_d)\ne2\quad(d\ge3\text{ odd}).}
+\tag{1}
+$$
+The second conclusion follows by deleting B_d's final 1. It assigns no
+exact value to B_d. At d=5 it closes the second internal-left-zero child
+of X5(4,2); the complete X5 mex requires the other child exclusions too.
+
+The alternative penultimate-1 decrement is rigorously rejected in
+Section 5: its target is P, not SG 2. No SG recursion or parameter sweep
+is used.
+
+## 1. Established inputs
+
+We use only existing results at the input checkpoint:
+
+- **Old:** [positive auxiliary lemmas](CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md).
+- **S2:** [two-left-one lemmas](CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md).
+- **Four:** [four-left-one reduction](CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md).
+- **Interface:** [three-left-one interface](CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md).
+- **Support:** [terminal-two support](CRIM4_Q_TERMINAL_TWO_SUPPORT.md).
+
+The exact imported positive values are:
+
+| Position | Stated input used |
+|---|---|
+| (1,0,0,c,1) | Support Section 2: value 1 for positive odd c; value 2 for positive even c |
+| (2,0,0,c) | Four I.6 / II input table: value 3 for positive odd c; value 0 for positive even c |
+| (1,d,1) | S2 Section 2.1: value 1 for positive odd d |
+| (1,0,1,d) | Four II.2: value 2 for positive odd d |
+| (1,1,0,0,d,0) | Four I.6: value 2 for odd d>=3 |
+| (1,1,1,d,1) | Interface: value 1 for positive odd d |
+| (1,1,0,1,c) | Four II.2: value 1 for positive even c |
+| (1,1,0,1) | Four II.2: fixed base value 2 |
+
+Every parameter substitution below lies in these domains. P assertions
+use the already-adopted complete DFA and Old's protected-ends consequence.
+Only the automaton's zero/nonzero classification is used, never a
+positive nimber inferred from a rejecting state.
+
+## 2. A short two-zero helper
+
+For odd d>=3 set
+$$
+ D_d=(2,0,0,d,1).
+$$
+We prove
+$$
+ \boxed{G(D_d)=2.}
+\tag{2}
+$$
+Its complete distinct option set is:
+
+| Child | Information excluding SG 2 |
+|---|---|
+| (1,0,0,d,1) | SG 1 by Support Section 2 |
+| (2,0,0,d-1,1) | Decrement first 2 to reach (1,0,0,d-1,1), SG 2 by Support Section 2 |
+| (2,0,0,d,0) | P by even-length protected ends |
+| (2,0,d,1) | P |
+| (2,0,0,d+1) | P by the existing positive-even row formula |
+| (2,0,0,d) | SG 3 by the existing positive-odd row formula |
+
+There are three positive-increment decrements. The three adjacent
+merges involving the two initial zeros all give the fourth row; the last
+merge gives the fifth row; final deletion gives the sixth. Thus eight
+formal move types give exactly six distinct children.
+
+For the second row, d-1>=2 is positive even, including d=3.
+No exact value for that child is required. The protected child in row
+three has word length d+7, which is even, with initial EE and final NN.
+For row four, the prefix (2,0) takes the DFA to state 2; an odd E-run
+takes 2 to 4, and NEN takes 4 to accepting state 2.
+
+Rows three through five supply value 0; row one supplies value 1.
+Every row avoids 2, so mex is 2. This proves (2) without introducing
+an unnecessary parity formula for D at even parameters.
+
+## 3. A short lower-bound witness
+
+For odd d>=3 put
+$$
+ U_d=(1,0,1,d,1).
+$$
+Three legal options establish
+$$
+ \boxed{G(U_d)\ge3.}
+\tag{3}
+$$
+
+| Move | Child | Value |
+|---|---|---:|
+| Decrement final 1 | (1,0,1,d,0) | 0 |
+| Decrement first 1 and trim | (1,d,1) | 1 by S2 Section 2.1 |
+| Delete final 1 | (1,0,1,d) | 2 by Four II.2 |
+
+For the zero assertion, prefix (1,0,1) takes the DFA to state 5.
+An odd E-run takes 5 to 8, and the final NN takes 8 to accepting
+state 2. This is also the already-used P identity in the preceding
+internal-zero reply note. No exact value for U_d is asserted.
+
+## 4. Complete ten-child mex for K_d
+
+For odd d>=3, K_d=(1,1,0,1,d,1) has exactly the following ten
+distinct options:
+
+| Move class | Child | Information excluding SG 2 |
+|---|---|---|
+| Decrement first 1 and trim | (1,0,1,d,1)=U_d | At least 3 by (3) |
+| Decrement second 1 | (1,0,0,1,d,1) | P |
+| Decrement isolated 1 after zero | (1,1,0,0,d,1) | P |
+| Decrement d | (1,1,0,1,d-1,1) | P |
+| Decrement final 1 | (1,1,0,1,d,0) | Decrement the isolated 1 to (1,1,0,0,d,0), SG 2 by Four I.6 |
+| Merge first two 1s | (2,0,1,d,1) | Decrement its isolated 1 to D_d, SG 2 by (2) |
+| Merge at either edge of zero | (1,1,1,d,1) | SG 1 by Interface |
+| Merge isolated 1 with d | (1,1,0,d+1,1) | P |
+| Merge d with final 1 | (1,1,0,1,d+1) | SG 1 by Four II.2 |
+| Delete final increment | (1,1,0,1,d) | Delete d to (1,1,0,1), the SG-2 base in Four II.2 |
+
+The five positive increments produce the first five rows. Five adjacent
+merges produce four distinct rows because the two edges incident to the
+zero coincide. Final deletion supplies the last row. Thus eleven formal
+move types give ten distinct children for every odd d>=3.
+
+The four P claims follow from these uniform DFA identities:
+
+| Child | Prefix before the variable run | Prefix state | E-run output | Suffix | Final state |
+|---|---|---:|---:|---|---:|
+| (1,0,0,1,d,1) | (1,0,0,1) | 10 | 4 | NEN | 2 |
+| (1,1,0,0,d,1) | (1,1,0,0) | 10 | 4 | NEN | 2 |
+| (1,1,0,1,d-1,1) | (1,1,0,1) | 12 | 12 | NEN | 14 |
+| (1,1,0,d+1,1) | (1,1,0) | 13 | 12 | NEN | 14 |
+
+For odd d>=3, EEE sends state 10 to 4 and EE fixes 4.
+For d-1>=2 even, EE fixes state 12.
+For d+1>=4 even, the first EE sends state 13 to 12 and every later
+EE fixes 12. Finally NEN sends 4 to 2 and sends 12 to 14.
+Both 2 and 14 are accepting states.
+
+The second SG-1 row uses c=d+1, which is positive even. All imported
+values cover the smallest d=3 without a new boundary exception.
+There are zero options and one options, while all ten options avoid
+2. Hence G(K_d)=2.
+
+Deleting the last 1 of B_d reaches K_d. Therefore G(B_d)!=2,
+proving (1).
+
+## 5. The penultimate-decrement candidate is P
+
+The initially suggested alternative move gives
+$$
+ B_d\longrightarrow V_d=(1,1,0,1,d,0,1).
+$$
+Its prefix (1,1,0,1) has DFA state 12. A single E sends 12 to 15,
+and EE fixes 15, so any odd E-run sends 12 to 15. The suffix satisfies
+$$
+15\xrightarrow{N}12\xrightarrow{N}9
+  \xrightarrow{E}11\xrightarrow{N}14.
+$$
+State 14 is accepting. Consequently
+$$
+ \boxed{G(1,1,0,1,d,0,1)=0\quad(d\ge3\text{ odd}).}
+\tag{4}
+$$
+It cannot supply an SG-2 reply. The successful last-increment deletion
+proved above uses the different target K_d.
+
+## 6. Scope
+
+The new positive-value facts needed here are the complete six-child
+mex (2), the explicit three-option lower bound (3), and the complete
+ten-child mex for K_d. Their dependencies are established inputs
+followed by D_d and U_d, followed by K_d, followed by the B_d exclusion.
+No step assumes the desired B_d exclusion or any unresolved X5 value.
+
+At d=5 this removes the second internal-left-zero obstruction from
+the fixed checkpoint's X5(4,2) list. This note alone does not settle
+the other checkpoint obligations, a full u=4 strip, the general
+even-even X5 theorem, or an exact Q formula.
+

@@ -1,11 +1,7 @@
 # Q: the last internal merge and the unresolved preceding merge at six left ones
 
-**Status:** independently reviewed for the stated auxiliary lemmas,
-conditional reductions and certificate obstructions. The target
-X5(6,2)=2 remains unproved. See the
-[separate review record](../audit/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REVIEW.md).
-Review requirements in the preserved author body have been met for
-this stated scope; frozen originals and revisions remain archived.
+**Status:** the accepted auxiliary results and complete conditional table remain unchanged below. The local L_d means L^{M45}_d=(1,1,1,2,1,d,1), not either proved M12/M34 family. External [#16](https://github.com/hang4309/open-math-research/issues/16) reports G(L_d)=5 at d=3,5,7,9; these finite SG values were not independently recomputed here. The universal L_d=2 terminal-reply goal is retired, and its old unresolved no-two conditions are not a current work plan. Original M45 remains open. See [Q Section 30](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#30-o-has-a-proved-one-valued-reply-the-reported-false-routes-are-retired-1-december-2026) and the [original review](../audit/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REVIEW.md). The frozen mathematical body is preserved.
+
 **Fixed repository input:** `5275716774783ba7434176e07e4f6d64d6062fac`.
 **Domain:** odd d>=3. All operation indices below are local to the displayed parent.
 

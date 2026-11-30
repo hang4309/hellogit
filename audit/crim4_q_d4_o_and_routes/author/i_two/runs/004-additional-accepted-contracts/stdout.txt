@@ -1,0 +1,233 @@
+SOURCE CRIM4_Q_SIX_LEFT_M34_ODD_SUPPORT.md 8f7bb04eebcf51448a11649c41a383479cd86728712e491ef99f0a8726316e28
+# Q: the original M34 child at two right ones has value one
+
+**Status:** independently reviewed for the stated scope. See the
+[M34 review record](../audit/CRIM4_Q_M34_REVIEW.md) for separate
+Reviewer and fresh-context Verifier judgments. Frozen author-review
+and authorship statements below are preserved as historical provenance;
+the current result and remaining obligations are in
+[Q Section 27](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#27-a-proved-short-interface-closes-original-m34-30-november-2026).
+
+**Fixed accepted input:**
+`9b1535a18da79a7b65d1c0bd6d3033e035957f87`.
+All accepted source contracts below refer to their bytes at this commit.
+
+For every odd integer d>=3 define
+
+\[
+ A_d=(1,2,1,1,d,1),\qquad
+ L_d=(1,1,2,1,1,d,1,1).
+\]
+
+The original M34 move in X_d(6,2)=(1^6,d,1,1) reaches exactly L_d.
+This note proves the two scoped assertions
+
+\[
+\boxed{G(A_d)=1,\qquad G(L_d)=1\quad(d\ge3\text{ odd}).} \tag{1}
+\]
+
+Consequently this original M34 child is excluded from value two.
+No value of the original parent X_d(6,2), no other unresolved
+original-parent row, and no full Q or staircase conclusion is a
+premise or conclusion here.
+
+The A proof precedes the L proof. It supplies both endpoint replies
+in L: the D1 child drops its final 1 to A, and the final-deletion
+one-step exclusion. None points back to the A-interface or original M34.
+
+## 6. Complete proof of the shorter interface A
+
+For odd d>=3, A=(1,2,1,1,d,1) has six decrements, five merges
+and final deletion: twelve raw operations and twelve distinct
+children. The complete table is:
+
+| Operation | Exact child | DFA state | Exclusion of value one |
+|---|---|---:|---|
+| D1 | (2,1,1,d,1) | 5 | D1 reaches (1,1,1,d,1)=1 by the accepted three-left interface |
+| D2 | (1,1,1,1,d,1) | 2 | P |
+| D3 | (1,2,0,1,d,1) | 14 | P |
+| D4 | (1,2,1,0,d,1) | 9 | M12 reaches accepted D6 Wp=(3,1,0,d,1)=1 |
+| D5 | (1,2,1,1,d-1,1) | 14 | P |
+| D6 | (1,2,1,1,d,0) | 9 | M12 reaches old (3,1,1,d,0)=1 |
+| M12 | (3,1,1,d,1) | 8 | D5, decrement its final 1, reaches old (3,1,1,d,0)=1 |
+| M23 | (1,3,1,d,1) | 9 | D4 reaches J_(d-1)=1 by Section 3, with even d-1>=2 |
+| M34 | (1,2,2,d,1) | 9 | M12 reaches P_d=(3,2,d,1)=1 by Section 5 |
+| M45 | (1,2,1,d+1,1) | 14 | P |
+| M56 | (1,2,1,1,d+1) | 9 | M12 reaches E_(d+1)^short=1 by Section 4 |
+| drop | (1,2,1,1,d) | 12 | D2 reaches old (1^4,d)=1 |
+
+The five length-six children D2-D6 have their changed coordinate
+in different places. Among the seven length-five children, first
+SOURCE CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md 1e2e68e2d488a1183a94ac1542b317fb9a781aef5f7704d45fbe1549af036973
+# Q: the original D6 child has value one for every odd d >= 3
+
+**Status:** independently reviewed for the stated scope. See the
+[D6 review record](../audit/CRIM4_Q_D6_REVIEW.md) for separate
+Reviewer and fresh-context Verifier judgments. Frozen author
+statements below are retained as historical provenance; the
+current result and remaining obligations are in
+[Q Section 26](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#26-complete-zero-gap-replies-close-original-d6-30-november-2026).
+
+**Fixed accepted input:**
+`6eacee8f915d56d170e84354bb65e81f395f6e90`, research branch
+`crim4-staircase-sg-20261129`, PR #5 Open and Draft.
+
+For an arbitrary odd integer d>=3, let
+
+\[
+H_d=(1,1,1,1,1,0,d,1,1).
+\]
+
+This is the original D6 child of X_d(6,2)=(1^6,d,1,1). We prove
+
+\[
+\boxed{G(H_d)=1\qquad(d\ge3\text{ odd}).}                 \tag{1}
+\]
+
+Its complete ledger has 17 raw composition operations and 16 distinct
+children. Seven children are P. Each of the other nine has one actual
+legal reply of value one. The new short interface
+
+\[
+A_d=(1,1,1,1,0,d,1),\qquad G(A_d)=1
+\]
+
+supplies the two endpoint replies. Its proof is included in full and
+does not assume the value of the literal common D5/D6 child defined in Section 6. The other
+seven replies use four separately proved terminal-zero supports, one
+exact old OAE suffix lift, the accepted D8 support C_d, and the even
+five-left interface at c=d+1>=4. No old theorem is extended to c=2.
+
+Only the original D6 exclusion of value two is concluded. This proof
+does not assign the parent X_d(6,2) a value or close another original
+parent row, general Q, or a staircase conjecture.
+
+## 1. Exact accepted inputs and the separate support manuscript
+
+The table supplies a zero option and excludes value one from every option. Its complete mex is one.
+
+## 5. The new four-left isolated-zero interface
+
+Let A_d=(1,1,1,1,0,d,1). We prove
+
+\[
+\boxed{G(A_d)=1\qquad(d\ge3\text{ odd}).}                \tag{5}
+\]
+
+Five of its twelve children are P. The D3, D4 and M23 children
+each merge their first two coordinates and reach respectively
+Wv_d, Wj_d, Wp_d. This is the purpose of the short supports (4).
+The other four non-P rows reply to exact accepted values: the odd
+three-left interface, Ustar_d, EvenU_(d+1), and the odd four-left row.
+All seven replies are in the next complete table.
+
+### 5.1 Complete A table: `(1,1,1,1,0,d,1)`
+
+Domain: odd d>=3. 13 raw operations, 12 distinct children: 5 P and 7 N.
+
+| Operation(s) | Exact child | State / profile | Exclusion of SG 1 |
+|---|---|---|---|
+| D1 | `(1,1,1,0,d,1)` | 5 / p15 | M34 to `(1,1,1,d,1)` = 1 (ThreeOddInterface) |
+| D2 | `(1,0,1,1,0,d,1)` | 2 / p9 | P, hence SG 0 |
+| D3 | `(1,1,0,1,0,d,1)` | 9 / p16 | M12 to `(2,0,1,0,d,1)` = 1 (Wv_d, equation (4)) |
+| D4 | `(1,1,1,0,0,d,1)` | 9 / p17 | M12 to `(2,1,0,0,d,1)` = 1 (Wj_d, equation (4)) |
+| D6 | `(1,1,1,1,0,d-1,1)` | 14 / p18 | P, hence SG 0 |
+| D7 | `(1,1,1,1,0,d,0)` | 9 / p19 | M12 to `(2,1,1,0,d,0)` = 1 (Ustar, FiveLeftZero (3)) |
+| M12 | `(2,1,1,0,d,1)` | 2 / p9 | P, hence SG 0 |
+| M23 | `(1,2,1,0,d,1)` | 9 / p16 | M12 to `(3,1,0,d,1)` = 1 (Wp_d, equation (4)) |
+| M34 | `(1,1,2,0,d,1)` | 2 / p9 | P, hence SG 0 |
+| M45, M56 | `(1,1,1,1,d,1)` | 2 / p14 | P, hence SG 0 |
+| M67 | `(1,1,1,1,0,d+1)` | 9 / p20 | M12 to `(2,1,1,0,d+1)` = 1 (EvenU at c=d+1>=4) |
+| drop | `(1,1,1,1,0,d)` | 12 / p21 | M45 to `(1,1,1,1,d)` = 1 (FourOddRow at t=d) |
+
+The table supplies a zero option and excludes value one from every option. Its complete mex is one.
+
+For D1, M34 merges the third 1 with its following zero, producing
+exactly (1,1,1,d,1), not a four-left interface. For drop, M45 removes
+the isolated zero and produces exactly (1^4,d). The M67 row calls
+EvenU only at the even parameter d+1>=4. The Ustar call uses the same
+odd d>=3 and keeps its final zero. These are all within the accepted
+domains listed in Section 1.
+SOURCE CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md 94e6abc2f8eb45f484538650b0eaca199c52bd30a403733b144112be6e479a8d
+| M78 | 5 | 3 | 8 | N EEN | 2 |
+| P_i meld(d,1), i=1..4 | 2 | 3 | 4 | N EN | 2 |
+| The two drops in (7) | 5 | 2 | 5 | N | 2 |
+
+D8 and the additional protected-end zeros in Sections 2-3 have
+their complete protected-end proofs above. These identities prove
+unbounded P assertions; they are not parameter samples. No rejecting
+state determines any exact positive value.
+
+## 6. The proposed five-left, one-right interface has eight residual rows
+
+The family I_d=(1^5,d,1), odd d>=3, has seven decrements, six
+merges and final deletion. All fourteen children are distinct:
+
+| Operation | Complete child | Current justified status for excluding 1 |
+|---|---|---|
+| D1 | (1,1,1,1,d,1) | P, state 2 |
+| D2 | (1,0,1,1,1,d,1) | Decrement its first 1 and trim two leading zeros to old (1^3,d,1)=1 |
+| D3 | (1,1,0,1,1,d,1) | Unresolved; DFA state 12 |
+| D4 | (1,1,1,0,1,d,1) | Unresolved; DFA state 5 |
+| D5 | (1,1,1,1,0,d,1) | Unresolved; DFA state 12 |
+| D6 | (1,1,1,1,1,d-1,1)=I_(d-1) | Unresolved; DFA state 12 |
+| D7 | (1,1,1,1,1,d,0) | Unresolved; DFA state 12 |
+| M12 | (2,1,1,1,d,1) | Unresolved; DFA state 5 |
+| M23 | (1,2,1,1,d,1) | Unresolved; DFA state 12 |
+| M34 | (1,1,2,1,d,1) | Unresolved; DFA state 5 |
+| M45 | (1,1,1,2,d,1) | Merge 2+d to old (1^3,d+2,1)=1 |
+| M56 | (1,1,1,1,d+1,1) | Merge its last two increments to old (1^4,d+2)=1 |
+| M67 | (1,1,1,1,1,d+1) | Delete d+1 to old S5=1 |
+| Drop final 1 | (1,1,1,1,1,d) | P, state 14 |
+
+The seven decrement children have distinct changed coordinates,
+including the central value d-1>=2 and terminal zero. The shorter
+merge/drop rows are distinguished by their 2 location, their final
+increment d+1, or their central d versus d+1. This includes d=3.
+
+Thus the exact reduction is
+SOURCE CRIM4_Q_SIX_LEFT_V2_INTERFACE_REDUCTION.md fbb380983e60ead34892c1a9712b3c301a2e91d5367ed4b56b7f75aa0ecd53fa
+The preceding parent merge is
+
+$$U_d=(1,1,1,2,1,d,1,1).$$
+
+Its final deletion reaches the newly named candidate
+
+$$L_d=(1,1,1,2,1,d,1).$$
+
+If G(L_d)=2 were proved, U_d would avoid 2. The following is a complete
+one-step reduction of that candidate; it does not claim the required value.
+
+Every coordinate of L_d is positive. There are seven decrements, six
+adjacent merges, and one final deletion, producing fourteen different
+children for every odd d>=3.
+
+| Operation | Child | Fixed DFA final state | Established information |
+|---|---|---:|---|
+| D1 and trim | (1,1,2,1,d,1) | 5 | N; exact value and exclusion of 2 remain open |
+| D2 | (1,0,1,2,1,d,1) | 8 | N; exclusion of 2 remains open |
+| D3 | (1,1,0,2,1,d,1) | 14 | P, hence 0 |
+| D4 | (1,1,1,1,1,d,1)=X_d(5,1) | 9 | N; exclusion of 2 remains open |
+| D5 | (1,1,1,2,0,d,1) | 9 | N; exclusion of 2 remains open |
+| D6 | (1,1,1,2,1,d-1,1) | 14 | P, hence 0, including d=3 |
+| D7 | (1,1,1,2,1,d,0) | 9 | N; exclusion of 2 remains open |
+| M12 | (2,1,2,1,d,1) | 8 | N; exclusion of 2 remains open |
+| M23 | (1,2,2,1,d,1) | 14 | P, hence 0 |
+| M34 | (1,1,3,1,d,1) | 2 | P, hence 0 |
+| M45 | (1,1,1,3,d,1) | 14 | P, hence 0 |
+| M56 | (1,1,1,2,d+1,1) | 14 | P, hence 0 |
+| M67 | (1,1,1,2,1,d+1) | 9 | At least 3 by the three replies below |
+| Drop final 1 | (1,1,1,2,1,d) | 12 | Drop d to E_2=(1,1,1,2,1), SG 2 by Interface |
+
+For M67 put c=d+1, a positive even parameter at least 4. Its three
+single-move witnesses are:
+
+| Operation on (1,1,1,2,1,c) | Result | Value and source |
+|---|---|---|
+| Decrement first 1 and trim | (1,1,2,1,c) | 0, Evenrow Section 3's fixed DFA row |
+| Merge coordinates 3 and 4 | (1,1,3,1,c) | 1, Evenrow Section 3, all even c>=0 |
+| Delete c | (1,1,1,2,1)=E_2 | 2, Interface theorem at c=2 |
+
+Consequently M67 is neither 1 nor 2. The last row of the main table
+also avoids 2, but its exact value is not assigned.
+

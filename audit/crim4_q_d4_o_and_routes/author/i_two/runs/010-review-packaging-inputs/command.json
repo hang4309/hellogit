@@ -1,0 +1,5 @@
+[
+  "python",
+  "-c",
+  "from pathlib import Path; import json; p=Path(\"/workspace/scratch/e844b1884790/q30_iodd_two_author\"); print(\"RUNS\"); [(print(x.parent.name, x.read_text().strip())) for x in sorted((p/\"runs\").glob(\"*/status.json\"))]; print(\"INVENTORY_OUTPUT\"); print((p/\"runs/003-one-complete-i-table/stdout.txt\").read_text()); print(\"WRAPPER_SOURCE\"); print((p/\"record_run.py\").read_text()); print(\"SOURCE_NAMES\"); print(\"\\n\".join(x.name for x in sorted((p/\"sources\").iterdir()) if not x.name.endswith((\".stderr\", \".status.json\"))))"
+]

@@ -1,0 +1,54 @@
+EDGE_DOMAIN {"edge": "(1,1,1,0,1,d+1,1) --D7--> (1,1,1,0,1,d+1,0)", "parameter": "c=d+1", "d_domain": "d=3+2k, k>=0", "c_domain": "c=4+2k, k>=0", "d3_target_c": 4, "deduction": "E^R_d != 1 for every odd d>=3"}
+EDGE_DOMAIN {"edge": "(1,1,1,0,1,1,d-1,1) --M34--> (1,1,1,1,1,d-1,1)", "parameter": "c=d-1", "d_domain": "d=5+2k, k>=0", "c_domain": "c=4+2k, k>=0", "d3_target_c": 2, "d3_source_contract_applies": false, "deduction": "C^R_d != 1 for every odd d>=5; no conclusion at d=3"}
+LOGIC {
+  "zero_witness": "accepted R D2=(1,0,1,0,1,1,d,1), value 0",
+  "accepted_nonzero_named_rows": [
+    "A",
+    "C",
+    "M",
+    "I",
+    "E",
+    "T"
+  ],
+  "accepted_R2_one_witness_set": [
+    "A",
+    "C",
+    "E",
+    "M",
+    "T"
+  ],
+  "already_not_one": [
+    "A from accepted A>=3",
+    "I from accepted odd terminal-zero theorem"
+  ],
+  "new_not_one_all_odd_ge3": [
+    "E"
+  ],
+  "new_not_one_odd_ge5": [
+    "C"
+  ],
+  "R_not_one_odd_ge5_iff_any_one": [
+    "M",
+    "T"
+  ],
+  "R3_not_one_iff_any_one": [
+    "C",
+    "M",
+    "T"
+  ],
+  "R2_no_two_conjunction_unchanged": [
+    "C",
+    "E",
+    "I",
+    "M"
+  ],
+  "R2_general": "C!=2 and M!=2 and I!=2 and E!=2 and (M=1 or T=1)",
+  "R2_d3": "C!=2 and M!=2 and I!=2 and E!=2 and (C=1 or M=1 or T=1)",
+  "T_remains_one_candidate_because": "its accepted value-two reply excludes two, not one",
+  "mex_logic": "with a known zero option: R=1 iff no option is one; R!=1 iff some option is one; R=2 iff some option is one and no option is two",
+  "section5_only_dependency": "separately sealed O!=1 theorem; no dependence of Sections1-4 on O",
+  "H_general": "S_end!=1 and (M=1 or T=1)",
+  "H_d3": "S_end!=1 and (C=1 or M=1 or T=1)",
+  "H_scope": "these are equivalences for H=1; they do not characterize H!=2 and do not prove a witness exists"
+}
+EVIDENCE_SHA256 21630a6b5fb7055aa34143b864a50d0d799007403956fed84ea537237a4000f7

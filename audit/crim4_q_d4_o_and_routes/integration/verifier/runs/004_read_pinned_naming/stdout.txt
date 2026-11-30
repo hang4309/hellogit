@@ -1,0 +1,162 @@
+
+SOURCE CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md SHA256 94e6abc2f8eb45f484538650b0eaca199c52bd30a403733b144112be6e479a8d
+1: # Q: the first left merge at two right ones has one exact residual condition
+2: 
+3: **Current update:** the [odd terminal support](CRIM4_Q_SIX_LEFT_M12_ODD_SUPPORT.md)
+4: now proves G(2,1^4,d)=1 for odd d>=3. Deleting the last 1 of T_d
+5: therefore excludes 1, and this note's accepted equivalence yields
+6: G(L_d)=1. The residual and I_d=1 discussion below is the preserved
+7: historical checkpoint; I_d=1 has independently been refuted.
+8: 
+9: **Status:** independently reviewed for the stated auxiliary lemmas,
+10: conditional reductions and certificate obstructions. The target
+11: X5(6,2)=2 remains unproved. See the
+12: [separate review record](../audit/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REVIEW.md).
+13: Review requirements in the preserved author body have been met for
+14: this stated scope; frozen originals and revisions remain archived.
+15: **Fixed accepted-source checkpoint:**
+16: `5275716774783ba7434176e07e4f6d64d6062fac`.
+17: 
+18: For odd d>=3 define
+19: 
+20: $$L_d=(2,1,1,1,1,d,1,1),\qquad
+21: T_d=(2,1,1,1,1,d,1),\qquad I_d=(1,1,1,1,1,d,1).$$
+22: 
+23: L_d is the M12 child of the current parent X_d(6,2). The new result is
+24: 
+25: $$\boxed{G(L_d)=1\quad\Longleftrightarrow\quad G(T_d)\ne1.}\tag{1}$$
+26: 
+27: The complete L table has sixteen distinct children: eight are P,
+28: seven have actual zero and one options and therefore value at least 2,
+29: and only the final-deletion child T_d is unresolved for exclusion of 1.
+30: In particular
+31: 
+32: $$G(I_d)=1\ \Longrightarrow\ G(T_d)\ne1\ \Longrightarrow\ G(L_d)=1,\tag{2}$$
+33: 
+34: because decrementing T_d's initial 2 reaches I_d. No exact value
+35: of I_d or T_d is assumed or established in (1).
+36: 
+37: Section 6 records the complete fourteen-child reduction for the
+38: candidate I_d=1: six rows are closed and eight remain. It does not
+39: declare that candidate true. Section 7 gives two failed reply
+40: certificates and records three rejected P guesses.
+41: 
+42: ## 1. Exact accepted inputs
+43: 
+44: Write **Old** for `CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md`,
+45: **Four** for `CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md`, and
+46: **Interface** for `CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md`, read
+47: at the fixed commit above. Meld means literal canonical-word
+48: concatenation. Indices in every table refer to the displayed tuple.
+
+SOURCE CRIM4_Q_SIX_LEFT_M34_ODD_SUPPORT.md SHA256 8f7bb04eebcf51448a11649c41a383479cd86728712e491ef99f0a8726316e28
+1: # Q: the original M34 child at two right ones has value one
+2: 
+3: **Status:** independently reviewed for the stated scope. See the
+4: [M34 review record](../audit/CRIM4_Q_M34_REVIEW.md) for separate
+5: Reviewer and fresh-context Verifier judgments. Frozen author-review
+6: and authorship statements below are preserved as historical provenance;
+7: the current result and remaining obligations are in
+8: [Q Section 27](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#27-a-proved-short-interface-closes-original-m34-30-november-2026).
+9: 
+10: **Fixed accepted input:**
+11: `9b1535a18da79a7b65d1c0bd6d3033e035957f87`.
+12: All accepted source contracts below refer to their bytes at this commit.
+13: 
+14: For every odd integer d>=3 define
+15: 
+16: \[
+17:  A_d=(1,2,1,1,d,1),\qquad
+18:  L_d=(1,1,2,1,1,d,1,1).
+19: \]
+20: 
+21: The original M34 move in X_d(6,2)=(1^6,d,1,1) reaches exactly L_d.
+22: This note proves the two scoped assertions
+23: 
+24: \[
+25: \boxed{G(A_d)=1,\qquad G(L_d)=1\quad(d\ge3\text{ odd}).} \tag{1}
+26: \]
+27: 
+28: Consequently this original M34 child is excluded from value two.
+29: No value of the original parent X_d(6,2), no other unresolved
+30: original-parent row, and no full Q or staircase conclusion is a
+31: premise or conclusion here.
+32: 
+33: The A proof precedes the L proof. It supplies both endpoint replies
+34: in L: the D1 child drops its final 1 to A, and the final-deletion
+35: child decrements its first 1 and trims to A. Their supports are
+36: proved from complete legal tables and mex, without assuming that
+37: two differently named candidates share a positive value.
+38: 
+
+SOURCE CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md SHA256 1e2e68e2d488a1183a94ac1542b317fb9a781aef5f7704d45fbe1549af036973
+1: # Q: the original D6 child has value one for every odd d >= 3
+2: 
+3: **Status:** independently reviewed for the stated scope. See the
+4: [D6 review record](../audit/CRIM4_Q_D6_REVIEW.md) for separate
+5: Reviewer and fresh-context Verifier judgments. Frozen author
+6: statements below are retained as historical provenance; the
+7: current result and remaining obligations are in
+8: [Q Section 26](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#26-complete-zero-gap-replies-close-original-d6-30-november-2026).
+9: 
+10: **Fixed accepted input:**
+11: `6eacee8f915d56d170e84354bb65e81f395f6e90`, research branch
+12: `crim4-staircase-sg-20261129`, PR #5 Open and Draft.
+13: 
+14: For an arbitrary odd integer d>=3, let
+15: 
+16: \[
+17: H_d=(1,1,1,1,1,0,d,1,1).
+18: \]
+19: 
+20: This is the original D6 child of X_d(6,2)=(1^6,d,1,1). We prove
+21: 
+22: \[
+23: \boxed{G(H_d)=1\qquad(d\ge3\text{ odd}).}                 \tag{1}
+24: \]
+25: 
+26: Its complete ledger has 17 raw composition operations and 16 distinct
+27: children. Seven children are P. Each of the other nine has one actual
+28: legal reply of value one. The new short interface
+29: 
+30: \[
+31: A_d=(1,1,1,1,0,d,1),\qquad G(A_d)=1
+32: \]
+33: 
+34: supplies the two endpoint replies. Its proof is included in full and
+35: does not assume the value of the literal common D5/D6 child defined in Section 6. The other
+36: seven replies use four separately proved terminal-zero supports, one
+37: exact old OAE suffix lift, the accepted D8 support C_d, and the even
+38: five-left interface at c=d+1>=4. No old theorem is extended to c=2.
+39: 
+40: Only the original D6 exclusion of value two is concluded. This proof
+41: does not assign the parent X_d(6,2) a value or close another original
+42: parent row, general Q, or a staircase conjecture.
+
+SOURCE CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md SHA256 7ac305ab6e66b861e57751deb6058c0df5ac33e05a6d9e069082fbe5bc098e0e
+1: # Q: the exact eighteen-child reduction for X_d(6,2)
+2: 
+3: **Current update:** this is the preserved original-parent ledger.
+4: [Q Section 29](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#29-both-short-gaps-equal-one-the-a1-shortcut-is-refuted-30-november-2026)
+5: now proves Bgap=Cgap=1 and A>=3 for every odd d>=3, refuting the
+6: short A=1 route without closing original D4. The complete D4
+7: conditional reductions remain valid; its R witness set now excludes A.
+8: Accepted M34, D6, D8 and M12 cover every odd d>=3, and D7 covers
+9: odd d>=5. There remain thirteen closed exclusions and five open
+10: for odd d>=5: D3,D4,D5,M23,M45. At d=3 original D7 additionally
+11: remains open, giving twelve closed and six open. No original-parent
+12: obligation was removed. The original proof body below is preserved.
+13: 
+14: **Status:** independently reviewed for the stated auxiliary lemmas,
+15: conditional reductions and certificate obstructions. The target
+16: X5(6,2)=2 remains unproved. See the
+17: [separate review record](../audit/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REVIEW.md).
+18: Review requirements in the preserved author body have been met for
+19: this stated scope; frozen originals and revisions remain archived.
+20: **Fixed accepted-input checkpoint:**
+21: `5275716774783ba7434176e07e4f6d64d6062fac`.
+22: 
+23: Write
+24: 
+25: $$P_d=X_d(6,2)=(1,1,1,1,1,1,d,1,1),\qquad d\ge3\text{ odd}.$$
+26: 

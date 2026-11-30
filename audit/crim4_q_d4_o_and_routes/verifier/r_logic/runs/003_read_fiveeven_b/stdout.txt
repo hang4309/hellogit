@@ -1,0 +1,76 @@
+## 4. Three terminal-zero replies for the even interface
+
+Define
+
+\[
+\begin{aligned}
+ A_c&=(1,0,1,1,1,c,0),\\
+ B_c&=(1,1,1,0,1,c,0),\\
+ C_c&=(1,1,2,1,c,0).
+\end{aligned}
+\]
+
+We prove each has value one. The tables are complete; all positive
+coordinates, all adjacent merges, and the terminal deletion appear.
+
+### 4.1 The first-zero helper A
+
+| Moves | Distinct child | DFA state | Exclusion of SG 1 |
+|---|---|---:|---|
+| D1 | (1,1,1,c,0) | 9 | M12 reaches fixed (2,1,c,0)=1 |
+| D3 | (1,0,0,1,1,c,0) | 9 | M12 reaches Theta_c=1 by (3) |
+| D4 | (1,0,1,0,1,c,0) | 2 | P |
+| D5 | (1,0,1,1,0,c,0) | 2 | P |
+| D6 | (1,0,1,1,1,c-1,0) | 2 | P |
+| M12, M23 | (1,1,1,1,c,0) | 2 | P |
+| M34 | (1,0,2,1,c,0) | 2 | P |
+| M45 | (1,0,1,2,c,0) | 2 | P |
+| M56 | (1,0,1,1,c+1,0) | 2 | P |
+| M67, drop | (1,0,1,1,1,c) | 2 | P |
+
+There are twelve raw operations and ten distinct children. Both
+non-P children have the displayed legal value-one reply, and drop
+is an actual zero option. Thus G(A_c)=1.
+
+### 4.2 The later-zero helper B
+
+| Moves | Distinct child | DFA state | Exclusion of SG 1 |
+|---|---|---:|---|
+| D1 | (1,1,0,1,c,0) | 12 | Drop its final zero to fixed (1,1,0,1,c)=1, Four II.2 |
+| D2 | (1,0,1,0,1,c,0) | 2 | P |
+| D3 | (1,1,0,0,1,c,0) | 9 | M12 reaches H1(c)=1 |
+| D5 | (1,1,1,0,0,c,0) | 9 | M12 reaches H2(c)=1 |
+| D6 | (1,1,1,0,1,c-1,0) | 2 | P |
+| M12 | (2,1,0,1,c,0) | 2 | P |
+| M23 | (1,2,0,1,c,0) | 9 | M12 reaches H3(c)=1 |
+| M34, M45 | (1,1,1,1,c,0) | 2 | P |
+| M56 | (1,1,1,0,c+1,0) | 2 | P |
+| M67, drop | (1,1,1,0,1,c) | 2 | P |
+
+There are twelve operations and ten distinct children. The four
+non-P children have value-one replies from fixed Four or from (2).
+Drop is a zero option. Hence G(B_c)=1.
+
+### 4.3 The middle-two helper C
+
+| Moves | Distinct child | DFA state | Exclusion of SG 1 |
+|---|---|---:|---|
+| D1 | (1,2,1,c,0) | 12 | D1 trims to fixed (2,1,c,0)=1, Four III.4 |
+| D2 | (1,0,2,1,c,0) | 2 | P |
+| D3 | (1,1,1,1,c,0) | 2 | P |
+| D4 | (1,1,2,0,c,0) | 2 | P |
+| D5 | (1,1,2,1,c-1,0) | 2 | P |
+| M12 | (2,2,1,c,0) | 2 | P |
+| M23 | (1,3,1,c,0) | 9 | M12 reaches H4(c)=1 |
+| M34 | (1,1,3,c,0) | 2 | P |
+| M45 | (1,1,2,c+1,0) | 2 | P |
+| M56, drop | (1,1,2,1,c) | 2 | P |
+
+There are eleven operations and ten different children. The only
+two non-P children have value-one replies. Drop is a zero option,
+and thus G(C_c)=1. Combining these three complete mex arguments,
+
+\[
+ \boxed{G(A_c)=G(B_c)=G(C_c)=1.}                         \tag{4}
+\]
+

@@ -1,0 +1,92 @@
+## 9. The original H table after the available terminal supports
+
+The independent companion author manuscript `CRIM4_Q_D4_TERMINAL_SUPPORTS.md` was received at frozen SHA-256
+
+`77f95920555b5e28e3b6d96ff79df5062a8610664595d820c680720df5aca7df`.
+
+Its hash was verified before reading. It proves T2=(1,0,1,0,1,1,d,1,0)=1 and T56=(1,1,1,0,2,d,1,0)=1 for every odd d>=3, together with two shorter supports. It depends only on exact Old OAE suffix calls with S2/S4, not on H, A, R or any new value from this manuscript. Those companion results require independent review together with this note before these H-row exclusions are promoted.
+
+Three other exact old inputs are used:
+
+- `CRIM4_Q_SIX_LEFT_D6_TERMINAL_SUPPORTS.md`, Section 8: T2old=(1,1,1,0,1,0,d,1,0)=1, odd d>=3.
+- `CRIM4_Q_SIX_LEFT_D8_ODD_SUPPORT.md`, Section 5, family B: (1,1,1,0,1,1,d,0,0)=1 on odd d>=3. This support includes d=3 independently of that note's initially narrower main D8 theorem.
+- `CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md`, Section 2 equation (3), exact fixed prefix P1=(2,1,0,1,1): G(2,1,0,1,1,d,1,0)=1, odd d>=3. This is a proved specific prefix, not a generic positive-value lift.
+
+For the H D3 row the terminal target is
+
+\[
+(1,1,0,0,1,1,d,1,0).
+\]
+
+Its exact prefix mu=(1,1,0,0,1,1) has word ENEN|NN|ENEN, top-to-bottom rows (4,3,2,2,2,1) and column heights (6,5,2,1). Every odd-indexed entry in each list is even. Therefore mu is OAE, and `CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md`, Theorem 3, applied only to the precise suffix (d,1,0), gives this target value one.
+
+Finally, `CRIM4_Q_FIVE_LEFT_EVEN_INTERFACE.md`, equation (1), proves G(1^5,c,1)=1 for even c>=4. It is used only at c=d+1>=4.
+
+H has eight positive decrements, eight merges and drop: seventeen raw operations and sixteen distinct children. Only M34=M45 coincide. The complete table has six P rows and ten non-P rows.
+
+| Operation(s) | Complete child | State | Value or exact reason |
+|---|---|---:|---|
+| D1 | `(1,1,0,1,1,d,1,1)` | 12 | S_d=(1,1,0,1,1,d,1,1): OPEN exclusion of 1; drop reaches A, whose value is conditional |
+| D2 | `(1,0,1,0,1,1,d,1,1)` | 8 | D9 reaches companion T2=1 |
+| D3 | `(1,1,0,0,1,1,d,1,1)` | 8 | D9 reaches the exact OAE-prefix terminal target above, value 1 |
+| D5 | `(1,1,1,0,0,1,d,1,1)` | 8 | O_d=(1,1,1,0,0,1,d,1,1): OPEN exclusion of 1 |
+| D6 | `(1,1,1,0,1,0,d,1,1)` | 8 | D9 reaches accepted D6 T2old=1 |
+| D7 | `(1,1,1,0,1,1,d-1,1,1)` | 2 | P, value 0 |
+| D8 | `(1,1,1,0,1,1,d,0,1)` | 8 | D9 reaches accepted D8 family B=1 |
+| D9 | `(1,1,1,0,1,1,d,1,0)` | 2 | P, value 0 |
+| M12 | `(2,1,0,1,1,d,1,1)` | 8 | D8 reaches the accepted exact P1-prefix terminal target, value 1 |
+| M23 | `(1,2,0,1,1,d,1,1)` | 14 | P, value 0 |
+| M34,M45 | `(1,1,1,1,1,d,1,1)` | 14 | P, value 0 |
+| M56 | `(1,1,1,0,2,d,1,1)` | 8 | D8 reaches companion T56=1 |
+| M67 | `(1,1,1,0,1,d+1,1,1)` | 2 | P, value 0 |
+| M78 | `(1,1,1,0,1,1,d+1,1)` | 8 | M34 removes the internal zero, reaching (1^5,d+1,1)=1 by FiveEven |
+| M89 | `(1,1,1,0,1,1,d,2)` | 2 | P, value 0 |
+| drop | `(1,1,1,0,1,1,d,1)` | 5 | R_d: OPEN exclusion of 1; D1 reaches A, whose value is conditional |
+
+There are seven completed non-P exclusions in this table, and exactly three remaining ones. Therefore, relative to the companion's independent support proof, the exact mex equivalence is
+
+\[
+G(H_d)=1\quad\Longleftrightarrow\quad
+G(S_d)\ne1,\quad G(O_d)\ne1,\quad G(R_d)\ne1.
+\tag{3}
+\]
+
+Both endpoint children have an actual move to A: S drops its final 1, and R decrements its first 1 and trims. If A were one, those two endpoints would avoid one. Equation (2) records precisely why A cannot simply be assumed one.
+
+The candidate final-decrement reply from O is (1,1,1,0,0,1,d,1,0). It is not proved to have value one in either frozen manuscript. Consequently O's inequality remains explicit; no terminal-zero suffix generalization is used to fill it.
+
+Equation (3) does not assert H=1. Equation (1) is a different sufficient route toward H!=2, via H's actual drop to an SG-2 R if that separate mex were closed. Neither route is discharged here. In particular original D4 remains one of D3,D4,D5,M23,M45 in the original parent's open set for odd d>=5, and original D7 also remains open at d=3.
+
+| Row | u | q | Seed exponent | EE-fixed r | v | Final state |
+|---|---|---:|---:|---:|---|---:|
+| D1 | `ENENNENEN` | 12 | 3 | 15 | `NENEN` | 12 |
+| D2 | `ENNENNENEN` | 2 | 3 | 4 | `NENEN` | 8 |
+| D3 | `ENENNNENEN` | 10 | 3 | 4 | `NENEN` | 8 |
+| D5 | `ENENENNNEN` | 10 | 3 | 4 | `NENEN` | 8 |
+| D6 | `ENENENNENN` | 2 | 3 | 4 | `NENEN` | 8 |
+| D7 | `ENENENNENEN` | 5 | 2 | 5 | `NENEN` | 2 |
+| D8 | `ENENENNENEN` | 5 | 3 | 8 | `NNEN` | 8 |
+| D9 | `ENENENNENEN` | 5 | 3 | 8 | `NENN` | 2 |
+| M12 | `EENENNENEN` | 2 | 3 | 4 | `NENEN` | 8 |
+| M23 | `ENEENNENEN` | 9 | 3 | 11 | `NENEN` | 14 |
+| M34,M45 | `ENENENENEN` | 3 | 3 | 11 | `NENEN` | 14 |
+| M56 | `ENENENNEEN` | 2 | 3 | 4 | `NENEN` | 8 |
+| M67 | `ENENENNEN` | 5 | 4 | 5 | `NENEN` | 2 |
+| M78 | `ENENENNENEN` | 5 | 4 | 5 | `NEN` | 8 |
+| M89 | `ENENENNENEN` | 5 | 3 | 8 | `NEEN` | 2 |
+| drop | `ENENENNENEN` | 5 | 3 | 8 | `NEN` | 5 |
+
+## 10. Exact completeness, dependencies, and author boundary
+
+The six tables promoted as mathematical objects in this manuscript are R, E, Y, L, A and H. Together they have 70 raw operations and 62 distinct successors. Their distinct-row affine equality obligations are respectively 91,15,28,15,66,120, totaling 335. All are solved over the complete domain; grouped labels exhaust the actual coincidences. Endpoint values d=3 and even c=2 or c=4 are covered by their exact table domains, not by sampling.
+
+For E,Y,A,H and R, the finite seed and EE fixed-point identities use the least parameter in their stated domain. L's displayed c=4 profile is the same state reached from the author's c=2 classification after one more EE; its **positive-value proof is restricted to c>=4** because of the independent odd predecessor source.
+
+The only new exact positive facts in this main manuscript are E_c=1, Y_d=1 and L_c=1, with their explicitly stated bounds. The positive dependency order is accepted sources -> E -> Y, and separately accepted sources -> L. L then excludes X from one. Y supplies one row in A's conditional reduction; no A value is assumed. Accepted sources and the independent companion supports supply seven rows of H; no H value is assumed. The R reduction uses only accepted old inputs. All conditional equivalences are complete mex statements with their unresolved assumptions retained.
+
+The author retained each executed source, output, exit status and prefreeze correction. In particular an early informal description incorrectly removed the A and drop rows from R's possible one-witness set merely because they had value-two replies. That logical error was caught and corrected before this manuscript was frozen. Section 3 explicitly preserves the correct witness set. An informal proposal to call the L central child P was also rejected by its exact state 5; the final proof uses its accepted exact value two and keeps c>=4.
+
+Other inspected candidates, including EX=(2,0,0,1,c,0), the K=(2,c,1) table, Z=(1,0,0,2,d,1), and the full X option inventory, are preserved only as author exploration. Their positive values are not promoted or assumed unless explicitly proved above (only the single X!=1 exclusion is used). The complete Bgap one-step inventory is likewise exploratory here; a separate author may later prove it, but this frozen main manuscript assumes no such result.
+
+All allowed computation was new symbolic one-step bookkeeping, exact affine equalities, literal reply checks and finite-state identities. No SG evaluator/recursion, game-tree expansion, numerical parameter sweep, old checker/test/certificate execution, or CI run occurred. This author's checks are not independent grades. Independent Reviewer and fresh-context Verifier acceptance must bind this mathematical object and the companion object before publication.
+

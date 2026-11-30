@@ -1,0 +1,4830 @@
+{
+  "domain": "d=3+2k, every integer k>=0",
+  "dfa": {
+    "transitions": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        1,
+        13
+      ],
+      [
+        9,
+        14
+      ],
+      [
+        15,
+        9
+      ],
+      [
+        15,
+        10
+      ],
+      [
+        16,
+        12
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        14,
+        9
+      ]
+    ],
+    "accepting": [
+      0,
+      1,
+      2,
+      4,
+      10,
+      14,
+      16
+    ],
+    "initial": 0
+  },
+  "tables": {
+    "Z0": {
+      "parent": "(2,0,0,0,1,d,0)",
+      "parent_profile": {
+        "u": "EENNNNEN",
+        "q": 8,
+        "seed_exponent": 3,
+        "r": 5,
+        "EE_r": 5,
+        "v": "NN",
+        "s": 5,
+        "P": false
+      },
+      "counts": {
+        "raw": 10,
+        "distinct": 6,
+        "P": 6,
+        "nonP": 0,
+        "pairs": 15
+      },
+      "rows": [
+        {
+          "ops": [
+            "D1"
+          ],
+          "child": "(1,0,0,0,1,d,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "ENNNNEN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE_r": 8,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "D5"
+          ],
+          "child": "(2,0,0,0,0,d,0)",
+          "affine_child": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENNNNN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE_r": 8,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "D6"
+          ],
+          "child": "(2,0,0,0,1,d-1,0)",
+          "affine_child": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENNNNEN",
+            "q": 8,
+            "seed_exponent": 2,
+            "r": 8,
+            "EE_r": 8,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "M12",
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "child": "(2,0,0,1,d,0)",
+          "affine_child": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENNNEN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE_r": 8,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "M56"
+          ],
+          "child": "(2,0,0,0,d+1,0)",
+          "affine_child": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENNNN",
+            "q": 2,
+            "seed_exponent": 4,
+            "r": 2,
+            "EE_r": 2,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "M67",
+            "drop"
+          ],
+          "child": "(2,0,0,0,1,d)",
+          "affine_child": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENNNNEN",
+            "q": 8,
+            "seed_exponent": 3,
+            "r": 5,
+            "EE_r": 5,
+            "v": "N",
+            "s": 2,
+            "P": true
+          }
+        }
+      ],
+      "distinct_pair_equations": [
+        {
+          "left": "(1,0,0,0,1,d,0)",
+          "right": "(2,0,0,0,0,d,0)",
+          "equations": [
+            "-1=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "1=0",
+            "0=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(1,0,0,0,1,d,0)",
+          "right": "(2,0,0,0,1,d-1,0)",
+          "equations": [
+            "-1=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "1=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(1,0,0,0,1,d,0)",
+          "right": "(2,0,0,1,d,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(1,0,0,0,1,d,0)",
+          "right": "(2,0,0,0,d+1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(1,0,0,0,1,d,0)",
+          "right": "(2,0,0,0,1,d)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(2,0,0,0,0,d,0)",
+          "right": "(2,0,0,0,1,d-1,0)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "-1=0",
+            "1=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(2,0,0,0,0,d,0)",
+          "right": "(2,0,0,1,d,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(2,0,0,0,0,d,0)",
+          "right": "(2,0,0,0,d+1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(2,0,0,0,0,d,0)",
+          "right": "(2,0,0,0,1,d)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(2,0,0,0,1,d-1,0)",
+          "right": "(2,0,0,1,d,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(2,0,0,0,1,d-1,0)",
+          "right": "(2,0,0,0,d+1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(2,0,0,0,1,d-1,0)",
+          "right": "(2,0,0,0,1,d)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(2,0,0,1,d,0)",
+          "right": "(2,0,0,0,d+1,0)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "1=0",
+            "-1=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(2,0,0,1,d,0)",
+          "right": "(2,0,0,0,1,d)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "1=0",
+            "d-1=0",
+            "-1d=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(2,0,0,0,d+1,0)",
+          "right": "(2,0,0,0,1,d)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "d=0",
+            "-1d=0"
+          ],
+          "solution": "none",
+          "reason": "domain intersection",
+          "rational_root": "0",
+          "in_odd_d_ge3": false
+        }
+      ],
+      "manuscript_table_and_profile_exact_match": true
+    },
+    "Z1": {
+      "parent": "(3,0,0,1,d,0)",
+      "parent_profile": {
+        "u": "EEENNNEN",
+        "q": 8,
+        "seed_exponent": 3,
+        "r": 5,
+        "EE_r": 5,
+        "v": "NN",
+        "s": 5,
+        "P": false
+      },
+      "counts": {
+        "raw": 9,
+        "distinct": 6,
+        "P": 6,
+        "nonP": 0,
+        "pairs": 15
+      },
+      "rows": [
+        {
+          "ops": [
+            "D1"
+          ],
+          "child": "(2,0,0,1,d,0)",
+          "affine_child": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENNNEN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE_r": 8,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "D4"
+          ],
+          "child": "(3,0,0,0,d,0)",
+          "affine_child": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EEENNNN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE_r": 8,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "D5"
+          ],
+          "child": "(3,0,0,1,d-1,0)",
+          "affine_child": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EEENNNEN",
+            "q": 8,
+            "seed_exponent": 2,
+            "r": 8,
+            "EE_r": 8,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "M12",
+            "M23",
+            "M34"
+          ],
+          "child": "(3,0,1,d,0)",
+          "affine_child": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EEENNEN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE_r": 8,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "M45"
+          ],
+          "child": "(3,0,0,d+1,0)",
+          "affine_child": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EEENNN",
+            "q": 2,
+            "seed_exponent": 4,
+            "r": 2,
+            "EE_r": 2,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "M56",
+            "drop"
+          ],
+          "child": "(3,0,0,1,d)",
+          "affine_child": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EEENNNEN",
+            "q": 8,
+            "seed_exponent": 3,
+            "r": 5,
+            "EE_r": 5,
+            "v": "N",
+            "s": 2,
+            "P": true
+          }
+        }
+      ],
+      "distinct_pair_equations": [
+        {
+          "left": "(2,0,0,1,d,0)",
+          "right": "(3,0,0,0,d,0)",
+          "equations": [
+            "-1=0",
+            "0=0",
+            "0=0",
+            "1=0",
+            "0=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(2,0,0,1,d,0)",
+          "right": "(3,0,0,1,d-1,0)",
+          "equations": [
+            "-1=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "1=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(2,0,0,1,d,0)",
+          "right": "(3,0,1,d,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            6,
+            5
+          ]
+        },
+        {
+          "left": "(2,0,0,1,d,0)",
+          "right": "(3,0,0,d+1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            6,
+            5
+          ]
+        },
+        {
+          "left": "(2,0,0,1,d,0)",
+          "right": "(3,0,0,1,d)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            6,
+            5
+          ]
+        },
+        {
+          "left": "(3,0,0,0,d,0)",
+          "right": "(3,0,0,1,d-1,0)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "-1=0",
+            "1=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(3,0,0,0,d,0)",
+          "right": "(3,0,1,d,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            6,
+            5
+          ]
+        },
+        {
+          "left": "(3,0,0,0,d,0)",
+          "right": "(3,0,0,d+1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            6,
+            5
+          ]
+        },
+        {
+          "left": "(3,0,0,0,d,0)",
+          "right": "(3,0,0,1,d)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            6,
+            5
+          ]
+        },
+        {
+          "left": "(3,0,0,1,d-1,0)",
+          "right": "(3,0,1,d,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            6,
+            5
+          ]
+        },
+        {
+          "left": "(3,0,0,1,d-1,0)",
+          "right": "(3,0,0,d+1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            6,
+            5
+          ]
+        },
+        {
+          "left": "(3,0,0,1,d-1,0)",
+          "right": "(3,0,0,1,d)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            6,
+            5
+          ]
+        },
+        {
+          "left": "(3,0,1,d,0)",
+          "right": "(3,0,0,d+1,0)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "1=0",
+            "-1=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(3,0,1,d,0)",
+          "right": "(3,0,0,1,d)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "1=0",
+            "d-1=0",
+            "-1d=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(3,0,0,d+1,0)",
+          "right": "(3,0,0,1,d)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "d=0",
+            "-1d=0"
+          ],
+          "solution": "none",
+          "reason": "domain intersection",
+          "rational_root": "0",
+          "in_odd_d_ge3": false
+        }
+      ],
+      "manuscript_table_and_profile_exact_match": true
+    },
+    "F0": {
+      "parent": "(2,0,0,0,1,d,1,0)",
+      "parent_profile": {
+        "u": "EENNNNEN",
+        "q": 8,
+        "seed_exponent": 3,
+        "r": 5,
+        "EE_r": 5,
+        "v": "NENN",
+        "s": 5,
+        "P": false
+      },
+      "counts": {
+        "raw": 12,
+        "distinct": 8,
+        "P": 7,
+        "nonP": 1,
+        "pairs": 28
+      },
+      "rows": [
+        {
+          "ops": [
+            "D1"
+          ],
+          "child": "(1,0,0,0,1,d,1,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "ENNNNEN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE_r": 8,
+            "v": "NENN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "D5"
+          ],
+          "child": "(2,0,0,0,0,d,1,0)",
+          "affine_child": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENNNNN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE_r": 8,
+            "v": "NENN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "D6"
+          ],
+          "child": "(2,0,0,0,1,d-1,1,0)",
+          "affine_child": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENNNNEN",
+            "q": 8,
+            "seed_exponent": 2,
+            "r": 8,
+            "EE_r": 8,
+            "v": "NENN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "D7"
+          ],
+          "child": "(2,0,0,0,1,d,0,0)",
+          "affine_child": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENNNNEN",
+            "q": 8,
+            "seed_exponent": 3,
+            "r": 5,
+            "EE_r": 5,
+            "v": "NNN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "M12",
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "child": "(2,0,0,1,d,1,0)",
+          "affine_child": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENNNEN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE_r": 8,
+            "v": "NENN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "M56"
+          ],
+          "child": "(2,0,0,0,d+1,1,0)",
+          "affine_child": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENNNN",
+            "q": 2,
+            "seed_exponent": 4,
+            "r": 2,
+            "EE_r": 2,
+            "v": "NENN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "M67"
+          ],
+          "child": "(2,0,0,0,1,d+1,0)",
+          "affine_child": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENNNNEN",
+            "q": 8,
+            "seed_exponent": 4,
+            "r": 8,
+            "EE_r": 8,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "M78",
+            "drop"
+          ],
+          "child": "(2,0,0,0,1,d,1)",
+          "affine_child": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "EENNNNEN",
+            "q": 8,
+            "seed_exponent": 3,
+            "r": 5,
+            "EE_r": 5,
+            "v": "NEN",
+            "s": 8,
+            "P": false
+          }
+        }
+      ],
+      "distinct_pair_equations": [
+        {
+          "left": "(1,0,0,0,1,d,1,0)",
+          "right": "(2,0,0,0,0,d,1,0)",
+          "equations": [
+            "-1=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "1=0",
+            "0=0",
+            "0=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(1,0,0,0,1,d,1,0)",
+          "right": "(2,0,0,0,1,d-1,1,0)",
+          "equations": [
+            "-1=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "1=0",
+            "0=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(1,0,0,0,1,d,1,0)",
+          "right": "(2,0,0,0,1,d,0,0)",
+          "equations": [
+            "-1=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "1=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(1,0,0,0,1,d,1,0)",
+          "right": "(2,0,0,1,d,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            8,
+            7
+          ]
+        },
+        {
+          "left": "(1,0,0,0,1,d,1,0)",
+          "right": "(2,0,0,0,d+1,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            8,
+            7
+          ]
+        },
+        {
+          "left": "(1,0,0,0,1,d,1,0)",
+          "right": "(2,0,0,0,1,d+1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            8,
+            7
+          ]
+        },
+        {
+          "left": "(1,0,0,0,1,d,1,0)",
+          "right": "(2,0,0,0,1,d,1)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            8,
+            7
+          ]
+        },
+        {
+          "left": "(2,0,0,0,0,d,1,0)",
+          "right": "(2,0,0,0,1,d-1,1,0)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "-1=0",
+            "1=0",
+            "0=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(2,0,0,0,0,d,1,0)",
+          "right": "(2,0,0,0,1,d,0,0)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "-1=0",
+            "0=0",
+            "1=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(2,0,0,0,0,d,1,0)",
+          "right": "(2,0,0,1,d,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            8,
+            7
+          ]
+        },
+        {
+          "left": "(2,0,0,0,0,d,1,0)",
+          "right": "(2,0,0,0,d+1,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            8,
+            7
+          ]
+        },
+        {
+          "left": "(2,0,0,0,0,d,1,0)",
+          "right": "(2,0,0,0,1,d+1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            8,
+            7
+          ]
+        },
+        {
+          "left": "(2,0,0,0,0,d,1,0)",
+          "right": "(2,0,0,0,1,d,1)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            8,
+            7
+          ]
+        },
+        {
+          "left": "(2,0,0,0,1,d-1,1,0)",
+          "right": "(2,0,0,0,1,d,0,0)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "-1=0",
+            "1=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(2,0,0,0,1,d-1,1,0)",
+          "right": "(2,0,0,1,d,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            8,
+            7
+          ]
+        },
+        {
+          "left": "(2,0,0,0,1,d-1,1,0)",
+          "right": "(2,0,0,0,d+1,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            8,
+            7
+          ]
+        },
+        {
+          "left": "(2,0,0,0,1,d-1,1,0)",
+          "right": "(2,0,0,0,1,d+1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            8,
+            7
+          ]
+        },
+        {
+          "left": "(2,0,0,0,1,d-1,1,0)",
+          "right": "(2,0,0,0,1,d,1)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            8,
+            7
+          ]
+        },
+        {
+          "left": "(2,0,0,0,1,d,0,0)",
+          "right": "(2,0,0,1,d,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            8,
+            7
+          ]
+        },
+        {
+          "left": "(2,0,0,0,1,d,0,0)",
+          "right": "(2,0,0,0,d+1,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            8,
+            7
+          ]
+        },
+        {
+          "left": "(2,0,0,0,1,d,0,0)",
+          "right": "(2,0,0,0,1,d+1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            8,
+            7
+          ]
+        },
+        {
+          "left": "(2,0,0,0,1,d,0,0)",
+          "right": "(2,0,0,0,1,d,1)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            8,
+            7
+          ]
+        },
+        {
+          "left": "(2,0,0,1,d,1,0)",
+          "right": "(2,0,0,0,d+1,1,0)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "1=0",
+            "-1=0",
+            "0=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(2,0,0,1,d,1,0)",
+          "right": "(2,0,0,0,1,d+1,0)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "1=0",
+            "d-1=0",
+            "-1d=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(2,0,0,1,d,1,0)",
+          "right": "(2,0,0,0,1,d,1)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "1=0",
+            "d-1=0",
+            "-1d+1=0",
+            "-1=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(2,0,0,0,d+1,1,0)",
+          "right": "(2,0,0,0,1,d+1,0)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "d=0",
+            "-1d=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "domain intersection",
+          "rational_root": "0",
+          "in_odd_d_ge3": false
+        },
+        {
+          "left": "(2,0,0,0,d+1,1,0)",
+          "right": "(2,0,0,0,1,d,1)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "d=0",
+            "-1d+1=0",
+            "-1=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(2,0,0,0,1,d+1,0)",
+          "right": "(2,0,0,0,1,d,1)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "1=0",
+            "-1=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        }
+      ],
+      "manuscript_table_and_profile_exact_match": true
+    },
+    "F1": {
+      "parent": "(3,0,0,1,d,1,0)",
+      "parent_profile": {
+        "u": "EEENNNEN",
+        "q": 8,
+        "seed_exponent": 3,
+        "r": 5,
+        "EE_r": 5,
+        "v": "NENN",
+        "s": 5,
+        "P": false
+      },
+      "counts": {
+        "raw": 11,
+        "distinct": 8,
+        "P": 7,
+        "nonP": 1,
+        "pairs": 28
+      },
+      "rows": [
+        {
+          "ops": [
+            "D1"
+          ],
+          "child": "(2,0,0,1,d,1,0)",
+          "affine_child": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENNNEN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE_r": 8,
+            "v": "NENN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "D4"
+          ],
+          "child": "(3,0,0,0,d,1,0)",
+          "affine_child": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EEENNNN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE_r": 8,
+            "v": "NENN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "D5"
+          ],
+          "child": "(3,0,0,1,d-1,1,0)",
+          "affine_child": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EEENNNEN",
+            "q": 8,
+            "seed_exponent": 2,
+            "r": 8,
+            "EE_r": 8,
+            "v": "NENN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "D6"
+          ],
+          "child": "(3,0,0,1,d,0,0)",
+          "affine_child": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EEENNNEN",
+            "q": 8,
+            "seed_exponent": 3,
+            "r": 5,
+            "EE_r": 5,
+            "v": "NNN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "M12",
+            "M23",
+            "M34"
+          ],
+          "child": "(3,0,1,d,1,0)",
+          "affine_child": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EEENNEN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE_r": 8,
+            "v": "NENN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "M45"
+          ],
+          "child": "(3,0,0,d+1,1,0)",
+          "affine_child": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EEENNN",
+            "q": 2,
+            "seed_exponent": 4,
+            "r": 2,
+            "EE_r": 2,
+            "v": "NENN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "M56"
+          ],
+          "child": "(3,0,0,1,d+1,0)",
+          "affine_child": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EEENNNEN",
+            "q": 8,
+            "seed_exponent": 4,
+            "r": 8,
+            "EE_r": 8,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "M67",
+            "drop"
+          ],
+          "child": "(3,0,0,1,d,1)",
+          "affine_child": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "EEENNNEN",
+            "q": 8,
+            "seed_exponent": 3,
+            "r": 5,
+            "EE_r": 5,
+            "v": "NEN",
+            "s": 8,
+            "P": false
+          }
+        }
+      ],
+      "distinct_pair_equations": [
+        {
+          "left": "(2,0,0,1,d,1,0)",
+          "right": "(3,0,0,0,d,1,0)",
+          "equations": [
+            "-1=0",
+            "0=0",
+            "0=0",
+            "1=0",
+            "0=0",
+            "0=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(2,0,0,1,d,1,0)",
+          "right": "(3,0,0,1,d-1,1,0)",
+          "equations": [
+            "-1=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "1=0",
+            "0=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(2,0,0,1,d,1,0)",
+          "right": "(3,0,0,1,d,0,0)",
+          "equations": [
+            "-1=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "1=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(2,0,0,1,d,1,0)",
+          "right": "(3,0,1,d,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(2,0,0,1,d,1,0)",
+          "right": "(3,0,0,d+1,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(2,0,0,1,d,1,0)",
+          "right": "(3,0,0,1,d+1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(2,0,0,1,d,1,0)",
+          "right": "(3,0,0,1,d,1)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(3,0,0,0,d,1,0)",
+          "right": "(3,0,0,1,d-1,1,0)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "-1=0",
+            "1=0",
+            "0=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(3,0,0,0,d,1,0)",
+          "right": "(3,0,0,1,d,0,0)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "-1=0",
+            "0=0",
+            "1=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(3,0,0,0,d,1,0)",
+          "right": "(3,0,1,d,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(3,0,0,0,d,1,0)",
+          "right": "(3,0,0,d+1,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(3,0,0,0,d,1,0)",
+          "right": "(3,0,0,1,d+1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(3,0,0,0,d,1,0)",
+          "right": "(3,0,0,1,d,1)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(3,0,0,1,d-1,1,0)",
+          "right": "(3,0,0,1,d,0,0)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "-1=0",
+            "1=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(3,0,0,1,d-1,1,0)",
+          "right": "(3,0,1,d,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(3,0,0,1,d-1,1,0)",
+          "right": "(3,0,0,d+1,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(3,0,0,1,d-1,1,0)",
+          "right": "(3,0,0,1,d+1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(3,0,0,1,d-1,1,0)",
+          "right": "(3,0,0,1,d,1)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(3,0,0,1,d,0,0)",
+          "right": "(3,0,1,d,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(3,0,0,1,d,0,0)",
+          "right": "(3,0,0,d+1,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(3,0,0,1,d,0,0)",
+          "right": "(3,0,0,1,d+1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(3,0,0,1,d,0,0)",
+          "right": "(3,0,0,1,d,1)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(3,0,1,d,1,0)",
+          "right": "(3,0,0,d+1,1,0)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "1=0",
+            "-1=0",
+            "0=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(3,0,1,d,1,0)",
+          "right": "(3,0,0,1,d+1,0)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "1=0",
+            "d-1=0",
+            "-1d=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(3,0,1,d,1,0)",
+          "right": "(3,0,0,1,d,1)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "1=0",
+            "d-1=0",
+            "-1d+1=0",
+            "-1=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(3,0,0,d+1,1,0)",
+          "right": "(3,0,0,1,d+1,0)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "d=0",
+            "-1d=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "domain intersection",
+          "rational_root": "0",
+          "in_odd_d_ge3": false
+        },
+        {
+          "left": "(3,0,0,d+1,1,0)",
+          "right": "(3,0,0,1,d,1)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "d=0",
+            "-1d+1=0",
+            "-1=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(3,0,0,1,d+1,0)",
+          "right": "(3,0,0,1,d,1)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "1=0",
+            "-1=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        }
+      ],
+      "manuscript_table_and_profile_exact_match": true
+    },
+    "E": {
+      "parent": "(2,1,0,0,d+1,1,0)",
+      "parent_profile": {
+        "u": "EENENNN",
+        "q": 5,
+        "seed_exponent": 4,
+        "r": 5,
+        "EE_r": 5,
+        "v": "NENN",
+        "s": 5,
+        "P": false
+      },
+      "counts": {
+        "raw": 11,
+        "distinct": 8,
+        "P": 7,
+        "nonP": 1,
+        "pairs": 28
+      },
+      "rows": [
+        {
+          "ops": [
+            "D1"
+          ],
+          "child": "(1,1,0,0,d+1,1,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "ENENNN",
+            "q": 10,
+            "seed_exponent": 4,
+            "r": 2,
+            "EE_r": 2,
+            "v": "NENN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "D2"
+          ],
+          "child": "(2,0,0,0,d+1,1,0)",
+          "affine_child": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENNNN",
+            "q": 2,
+            "seed_exponent": 4,
+            "r": 2,
+            "EE_r": 2,
+            "v": "NENN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "D5"
+          ],
+          "child": "(2,1,0,0,d,1,0)",
+          "affine_child": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENENNN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE_r": 8,
+            "v": "NENN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "D6"
+          ],
+          "child": "(2,1,0,0,d+1,0,0)",
+          "affine_child": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENENNN",
+            "q": 5,
+            "seed_exponent": 4,
+            "r": 5,
+            "EE_r": 5,
+            "v": "NNN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "M12"
+          ],
+          "child": "(3,0,0,d+1,1,0)",
+          "affine_child": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EEENNN",
+            "q": 2,
+            "seed_exponent": 4,
+            "r": 2,
+            "EE_r": 2,
+            "v": "NENN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "child": "(2,1,0,d+1,1,0)",
+          "affine_child": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENENN",
+            "q": 2,
+            "seed_exponent": 4,
+            "r": 2,
+            "EE_r": 2,
+            "v": "NENN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "M56"
+          ],
+          "child": "(2,1,0,0,d+2,0)",
+          "affine_child": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENENNN",
+            "q": 5,
+            "seed_exponent": 5,
+            "r": 8,
+            "EE_r": 8,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "M67",
+            "drop"
+          ],
+          "child": "(2,1,0,0,d+1,1)",
+          "affine_child": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "EENENNN",
+            "q": 5,
+            "seed_exponent": 4,
+            "r": 5,
+            "EE_r": 5,
+            "v": "NEN",
+            "s": 8,
+            "P": false
+          }
+        }
+      ],
+      "distinct_pair_equations": [
+        {
+          "left": "(1,1,0,0,d+1,1,0)",
+          "right": "(2,0,0,0,d+1,1,0)",
+          "equations": [
+            "-1=0",
+            "1=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(1,1,0,0,d+1,1,0)",
+          "right": "(2,1,0,0,d,1,0)",
+          "equations": [
+            "-1=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "1=0",
+            "0=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(1,1,0,0,d+1,1,0)",
+          "right": "(2,1,0,0,d+1,0,0)",
+          "equations": [
+            "-1=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "1=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(1,1,0,0,d+1,1,0)",
+          "right": "(3,0,0,d+1,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(1,1,0,0,d+1,1,0)",
+          "right": "(2,1,0,d+1,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(1,1,0,0,d+1,1,0)",
+          "right": "(2,1,0,0,d+2,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(1,1,0,0,d+1,1,0)",
+          "right": "(2,1,0,0,d+1,1)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(2,0,0,0,d+1,1,0)",
+          "right": "(2,1,0,0,d,1,0)",
+          "equations": [
+            "0=0",
+            "-1=0",
+            "0=0",
+            "0=0",
+            "1=0",
+            "0=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(2,0,0,0,d+1,1,0)",
+          "right": "(2,1,0,0,d+1,0,0)",
+          "equations": [
+            "0=0",
+            "-1=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "1=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(2,0,0,0,d+1,1,0)",
+          "right": "(3,0,0,d+1,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(2,0,0,0,d+1,1,0)",
+          "right": "(2,1,0,d+1,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(2,0,0,0,d+1,1,0)",
+          "right": "(2,1,0,0,d+2,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(2,0,0,0,d+1,1,0)",
+          "right": "(2,1,0,0,d+1,1)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(2,1,0,0,d,1,0)",
+          "right": "(2,1,0,0,d+1,0,0)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "-1=0",
+            "1=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(2,1,0,0,d,1,0)",
+          "right": "(3,0,0,d+1,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(2,1,0,0,d,1,0)",
+          "right": "(2,1,0,d+1,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(2,1,0,0,d,1,0)",
+          "right": "(2,1,0,0,d+2,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(2,1,0,0,d,1,0)",
+          "right": "(2,1,0,0,d+1,1)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(2,1,0,0,d+1,0,0)",
+          "right": "(3,0,0,d+1,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(2,1,0,0,d+1,0,0)",
+          "right": "(2,1,0,d+1,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(2,1,0,0,d+1,0,0)",
+          "right": "(2,1,0,0,d+2,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(2,1,0,0,d+1,0,0)",
+          "right": "(2,1,0,0,d+1,1)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(3,0,0,d+1,1,0)",
+          "right": "(2,1,0,d+1,1,0)",
+          "equations": [
+            "1=0",
+            "-1=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(3,0,0,d+1,1,0)",
+          "right": "(2,1,0,0,d+2,0)",
+          "equations": [
+            "1=0",
+            "-1=0",
+            "0=0",
+            "d+1=0",
+            "-1d-1=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(3,0,0,d+1,1,0)",
+          "right": "(2,1,0,0,d+1,1)",
+          "equations": [
+            "1=0",
+            "-1=0",
+            "0=0",
+            "d+1=0",
+            "-1d=0",
+            "-1=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(2,1,0,d+1,1,0)",
+          "right": "(2,1,0,0,d+2,0)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "d+1=0",
+            "-1d-1=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "domain intersection",
+          "rational_root": "-1",
+          "in_odd_d_ge3": false
+        },
+        {
+          "left": "(2,1,0,d+1,1,0)",
+          "right": "(2,1,0,0,d+1,1)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "d+1=0",
+            "-1d=0",
+            "-1=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(2,1,0,0,d+2,0)",
+          "right": "(2,1,0,0,d+1,1)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "1=0",
+            "-1=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        }
+      ],
+      "manuscript_table_and_profile_exact_match": true
+    },
+    "T": {
+      "parent": "(1,1,1,0,0,1,d,1,0)",
+      "parent_profile": {
+        "u": "ENENENNNEN",
+        "q": 10,
+        "seed_exponent": 3,
+        "r": 4,
+        "EE_r": 4,
+        "v": "NENN",
+        "s": 5,
+        "P": false
+      },
+      "counts": {
+        "raw": 15,
+        "distinct": 12,
+        "P": 8,
+        "nonP": 4,
+        "pairs": 66
+      },
+      "rows": [
+        {
+          "ops": [
+            "D1"
+          ],
+          "child": "(1,1,0,0,1,d,1,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "ENENNNEN",
+            "q": 3,
+            "seed_exponent": 3,
+            "r": 11,
+            "EE_r": 11,
+            "v": "NENN",
+            "s": 12,
+            "P": false
+          }
+        },
+        {
+          "ops": [
+            "D2"
+          ],
+          "child": "(1,0,1,0,0,1,d,1,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "ENNENNNEN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE_r": 8,
+            "v": "NENN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "D3"
+          ],
+          "child": "(1,1,0,0,0,1,d,1,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "ENENNNNEN",
+            "q": 12,
+            "seed_exponent": 3,
+            "r": 15,
+            "EE_r": 15,
+            "v": "NENN",
+            "s": 9,
+            "P": false
+          }
+        },
+        {
+          "ops": [
+            "D6"
+          ],
+          "child": "(1,1,1,0,0,0,d,1,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "ENENENNNN",
+            "q": 7,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE_r": 8,
+            "v": "NENN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "D7"
+          ],
+          "child": "(1,1,1,0,0,1,d-1,1,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "ENENENNNEN",
+            "q": 10,
+            "seed_exponent": 2,
+            "r": 2,
+            "EE_r": 2,
+            "v": "NENN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "D8"
+          ],
+          "child": "(1,1,1,0,0,1,d,0,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "ENENENNNEN",
+            "q": 10,
+            "seed_exponent": 3,
+            "r": 4,
+            "EE_r": 4,
+            "v": "NNN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "M12"
+          ],
+          "child": "(2,1,0,0,1,d,1,0)",
+          "affine_child": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENENNNEN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE_r": 8,
+            "v": "NENN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "M23"
+          ],
+          "child": "(1,2,0,0,1,d,1,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "ENEENNNEN",
+            "q": 12,
+            "seed_exponent": 3,
+            "r": 15,
+            "EE_r": 15,
+            "v": "NENN",
+            "s": 9,
+            "P": false
+          }
+        },
+        {
+          "ops": [
+            "M34",
+            "M45",
+            "M56"
+          ],
+          "child": "(1,1,1,0,1,d,1,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "ENENENNEN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE_r": 8,
+            "v": "NENN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "M67"
+          ],
+          "child": "(1,1,1,0,0,d+1,1,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "ENENENNN",
+            "q": 3,
+            "seed_exponent": 4,
+            "r": 9,
+            "EE_r": 9,
+            "v": "NENN",
+            "s": 9,
+            "P": false
+          }
+        },
+        {
+          "ops": [
+            "M78"
+          ],
+          "child": "(1,1,1,0,0,1,d+1,0)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "ENENENNNEN",
+            "q": 10,
+            "seed_exponent": 4,
+            "r": 2,
+            "EE_r": 2,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "ops": [
+            "M89",
+            "drop"
+          ],
+          "child": "(1,1,1,0,0,1,d,1)",
+          "affine_child": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "ENENENNNEN",
+            "q": 10,
+            "seed_exponent": 3,
+            "r": 4,
+            "EE_r": 4,
+            "v": "NEN",
+            "s": 2,
+            "P": true
+          }
+        }
+      ],
+      "distinct_pair_equations": [
+        {
+          "left": "(1,1,0,0,1,d,1,0)",
+          "right": "(1,0,1,0,0,1,d,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            8,
+            9
+          ]
+        },
+        {
+          "left": "(1,1,0,0,1,d,1,0)",
+          "right": "(1,1,0,0,0,1,d,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            8,
+            9
+          ]
+        },
+        {
+          "left": "(1,1,0,0,1,d,1,0)",
+          "right": "(1,1,1,0,0,0,d,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            8,
+            9
+          ]
+        },
+        {
+          "left": "(1,1,0,0,1,d,1,0)",
+          "right": "(1,1,1,0,0,1,d-1,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            8,
+            9
+          ]
+        },
+        {
+          "left": "(1,1,0,0,1,d,1,0)",
+          "right": "(1,1,1,0,0,1,d,0,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            8,
+            9
+          ]
+        },
+        {
+          "left": "(1,1,0,0,1,d,1,0)",
+          "right": "(2,1,0,0,1,d,1,0)",
+          "equations": [
+            "-1=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(1,1,0,0,1,d,1,0)",
+          "right": "(1,2,0,0,1,d,1,0)",
+          "equations": [
+            "0=0",
+            "-1=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(1,1,0,0,1,d,1,0)",
+          "right": "(1,1,1,0,1,d,1,0)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "-1=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(1,1,0,0,1,d,1,0)",
+          "right": "(1,1,1,0,0,d+1,1,0)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "-1=0",
+            "0=0",
+            "1=0",
+            "-1=0",
+            "0=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(1,1,0,0,1,d,1,0)",
+          "right": "(1,1,1,0,0,1,d+1,0)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "-1=0",
+            "0=0",
+            "1=0",
+            "d-1=0",
+            "-1d=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(1,1,0,0,1,d,1,0)",
+          "right": "(1,1,1,0,0,1,d,1)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "-1=0",
+            "0=0",
+            "1=0",
+            "d-1=0",
+            "-1d+1=0",
+            "-1=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(1,0,1,0,0,1,d,1,0)",
+          "right": "(1,1,0,0,0,1,d,1,0)",
+          "equations": [
+            "0=0",
+            "-1=0",
+            "1=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(1,0,1,0,0,1,d,1,0)",
+          "right": "(1,1,1,0,0,0,d,1,0)",
+          "equations": [
+            "0=0",
+            "-1=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "1=0",
+            "0=0",
+            "0=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(1,0,1,0,0,1,d,1,0)",
+          "right": "(1,1,1,0,0,1,d-1,1,0)",
+          "equations": [
+            "0=0",
+            "-1=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "1=0",
+            "0=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(1,0,1,0,0,1,d,1,0)",
+          "right": "(1,1,1,0,0,1,d,0,0)",
+          "equations": [
+            "0=0",
+            "-1=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "1=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(1,0,1,0,0,1,d,1,0)",
+          "right": "(2,1,0,0,1,d,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            9,
+            8
+          ]
+        },
+        {
+          "left": "(1,0,1,0,0,1,d,1,0)",
+          "right": "(1,2,0,0,1,d,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            9,
+            8
+          ]
+        },
+        {
+          "left": "(1,0,1,0,0,1,d,1,0)",
+          "right": "(1,1,1,0,1,d,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            9,
+            8
+          ]
+        },
+        {
+          "left": "(1,0,1,0,0,1,d,1,0)",
+          "right": "(1,1,1,0,0,d+1,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            9,
+            8
+          ]
+        },
+        {
+          "left": "(1,0,1,0,0,1,d,1,0)",
+          "right": "(1,1,1,0,0,1,d+1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            9,
+            8
+          ]
+        },
+        {
+          "left": "(1,0,1,0,0,1,d,1,0)",
+          "right": "(1,1,1,0,0,1,d,1)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            9,
+            8
+          ]
+        },
+        {
+          "left": "(1,1,0,0,0,1,d,1,0)",
+          "right": "(1,1,1,0,0,0,d,1,0)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "-1=0",
+            "0=0",
+            "0=0",
+            "1=0",
+            "0=0",
+            "0=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(1,1,0,0,0,1,d,1,0)",
+          "right": "(1,1,1,0,0,1,d-1,1,0)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "-1=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "1=0",
+            "0=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(1,1,0,0,0,1,d,1,0)",
+          "right": "(1,1,1,0,0,1,d,0,0)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "-1=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "1=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(1,1,0,0,0,1,d,1,0)",
+          "right": "(2,1,0,0,1,d,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            9,
+            8
+          ]
+        },
+        {
+          "left": "(1,1,0,0,0,1,d,1,0)",
+          "right": "(1,2,0,0,1,d,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            9,
+            8
+          ]
+        },
+        {
+          "left": "(1,1,0,0,0,1,d,1,0)",
+          "right": "(1,1,1,0,1,d,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            9,
+            8
+          ]
+        },
+        {
+          "left": "(1,1,0,0,0,1,d,1,0)",
+          "right": "(1,1,1,0,0,d+1,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            9,
+            8
+          ]
+        },
+        {
+          "left": "(1,1,0,0,0,1,d,1,0)",
+          "right": "(1,1,1,0,0,1,d+1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            9,
+            8
+          ]
+        },
+        {
+          "left": "(1,1,0,0,0,1,d,1,0)",
+          "right": "(1,1,1,0,0,1,d,1)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            9,
+            8
+          ]
+        },
+        {
+          "left": "(1,1,1,0,0,0,d,1,0)",
+          "right": "(1,1,1,0,0,1,d-1,1,0)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "-1=0",
+            "1=0",
+            "0=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(1,1,1,0,0,0,d,1,0)",
+          "right": "(1,1,1,0,0,1,d,0,0)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "-1=0",
+            "0=0",
+            "1=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(1,1,1,0,0,0,d,1,0)",
+          "right": "(2,1,0,0,1,d,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            9,
+            8
+          ]
+        },
+        {
+          "left": "(1,1,1,0,0,0,d,1,0)",
+          "right": "(1,2,0,0,1,d,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            9,
+            8
+          ]
+        },
+        {
+          "left": "(1,1,1,0,0,0,d,1,0)",
+          "right": "(1,1,1,0,1,d,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            9,
+            8
+          ]
+        },
+        {
+          "left": "(1,1,1,0,0,0,d,1,0)",
+          "right": "(1,1,1,0,0,d+1,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            9,
+            8
+          ]
+        },
+        {
+          "left": "(1,1,1,0,0,0,d,1,0)",
+          "right": "(1,1,1,0,0,1,d+1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            9,
+            8
+          ]
+        },
+        {
+          "left": "(1,1,1,0,0,0,d,1,0)",
+          "right": "(1,1,1,0,0,1,d,1)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            9,
+            8
+          ]
+        },
+        {
+          "left": "(1,1,1,0,0,1,d-1,1,0)",
+          "right": "(1,1,1,0,0,1,d,0,0)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "-1=0",
+            "1=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(1,1,1,0,0,1,d-1,1,0)",
+          "right": "(2,1,0,0,1,d,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            9,
+            8
+          ]
+        },
+        {
+          "left": "(1,1,1,0,0,1,d-1,1,0)",
+          "right": "(1,2,0,0,1,d,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            9,
+            8
+          ]
+        },
+        {
+          "left": "(1,1,1,0,0,1,d-1,1,0)",
+          "right": "(1,1,1,0,1,d,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            9,
+            8
+          ]
+        },
+        {
+          "left": "(1,1,1,0,0,1,d-1,1,0)",
+          "right": "(1,1,1,0,0,d+1,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            9,
+            8
+          ]
+        },
+        {
+          "left": "(1,1,1,0,0,1,d-1,1,0)",
+          "right": "(1,1,1,0,0,1,d+1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            9,
+            8
+          ]
+        },
+        {
+          "left": "(1,1,1,0,0,1,d-1,1,0)",
+          "right": "(1,1,1,0,0,1,d,1)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            9,
+            8
+          ]
+        },
+        {
+          "left": "(1,1,1,0,0,1,d,0,0)",
+          "right": "(2,1,0,0,1,d,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            9,
+            8
+          ]
+        },
+        {
+          "left": "(1,1,1,0,0,1,d,0,0)",
+          "right": "(1,2,0,0,1,d,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            9,
+            8
+          ]
+        },
+        {
+          "left": "(1,1,1,0,0,1,d,0,0)",
+          "right": "(1,1,1,0,1,d,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            9,
+            8
+          ]
+        },
+        {
+          "left": "(1,1,1,0,0,1,d,0,0)",
+          "right": "(1,1,1,0,0,d+1,1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            9,
+            8
+          ]
+        },
+        {
+          "left": "(1,1,1,0,0,1,d,0,0)",
+          "right": "(1,1,1,0,0,1,d+1,0)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            9,
+            8
+          ]
+        },
+        {
+          "left": "(1,1,1,0,0,1,d,0,0)",
+          "right": "(1,1,1,0,0,1,d,1)",
+          "solution": "none",
+          "reason": "different tuple lengths",
+          "lengths": [
+            9,
+            8
+          ]
+        },
+        {
+          "left": "(2,1,0,0,1,d,1,0)",
+          "right": "(1,2,0,0,1,d,1,0)",
+          "equations": [
+            "1=0",
+            "-1=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(2,1,0,0,1,d,1,0)",
+          "right": "(1,1,1,0,1,d,1,0)",
+          "equations": [
+            "1=0",
+            "0=0",
+            "-1=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(2,1,0,0,1,d,1,0)",
+          "right": "(1,1,1,0,0,d+1,1,0)",
+          "equations": [
+            "1=0",
+            "0=0",
+            "-1=0",
+            "0=0",
+            "1=0",
+            "-1=0",
+            "0=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(2,1,0,0,1,d,1,0)",
+          "right": "(1,1,1,0,0,1,d+1,0)",
+          "equations": [
+            "1=0",
+            "0=0",
+            "-1=0",
+            "0=0",
+            "1=0",
+            "d-1=0",
+            "-1d=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(2,1,0,0,1,d,1,0)",
+          "right": "(1,1,1,0,0,1,d,1)",
+          "equations": [
+            "1=0",
+            "0=0",
+            "-1=0",
+            "0=0",
+            "1=0",
+            "d-1=0",
+            "-1d+1=0",
+            "-1=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(1,2,0,0,1,d,1,0)",
+          "right": "(1,1,1,0,1,d,1,0)",
+          "equations": [
+            "0=0",
+            "1=0",
+            "-1=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(1,2,0,0,1,d,1,0)",
+          "right": "(1,1,1,0,0,d+1,1,0)",
+          "equations": [
+            "0=0",
+            "1=0",
+            "-1=0",
+            "0=0",
+            "1=0",
+            "-1=0",
+            "0=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(1,2,0,0,1,d,1,0)",
+          "right": "(1,1,1,0,0,1,d+1,0)",
+          "equations": [
+            "0=0",
+            "1=0",
+            "-1=0",
+            "0=0",
+            "1=0",
+            "d-1=0",
+            "-1d=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(1,2,0,0,1,d,1,0)",
+          "right": "(1,1,1,0,0,1,d,1)",
+          "equations": [
+            "0=0",
+            "1=0",
+            "-1=0",
+            "0=0",
+            "1=0",
+            "d-1=0",
+            "-1d+1=0",
+            "-1=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(1,1,1,0,1,d,1,0)",
+          "right": "(1,1,1,0,0,d+1,1,0)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "1=0",
+            "-1=0",
+            "0=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(1,1,1,0,1,d,1,0)",
+          "right": "(1,1,1,0,0,1,d+1,0)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "1=0",
+            "d-1=0",
+            "-1d=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(1,1,1,0,1,d,1,0)",
+          "right": "(1,1,1,0,0,1,d,1)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "1=0",
+            "d-1=0",
+            "-1d+1=0",
+            "-1=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(1,1,1,0,0,d+1,1,0)",
+          "right": "(1,1,1,0,0,1,d+1,0)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "d=0",
+            "-1d=0",
+            "0=0"
+          ],
+          "solution": "none",
+          "reason": "domain intersection",
+          "rational_root": "0",
+          "in_odd_d_ge3": false
+        },
+        {
+          "left": "(1,1,1,0,0,d+1,1,0)",
+          "right": "(1,1,1,0,0,1,d,1)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "d=0",
+            "-1d+1=0",
+            "-1=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        },
+        {
+          "left": "(1,1,1,0,0,1,d+1,0)",
+          "right": "(1,1,1,0,0,1,d,1)",
+          "equations": [
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "0=0",
+            "1=0",
+            "-1=0"
+          ],
+          "solution": "none",
+          "reason": "nonzero constant equation"
+        }
+      ],
+      "manuscript_table_and_profile_exact_match": true
+    }
+  },
+  "totals": {
+    "raw": 68,
+    "distinct": 48,
+    "P": 41,
+    "nonP": 7,
+    "pairs": 180
+  },
+  "reply_edges": [
+    {
+      "owner": "F0",
+      "origin_operations": [
+        "M78",
+        "drop"
+      ],
+      "child": "(2,0,0,0,1,d,1)",
+      "reply": "D7",
+      "target_name": "Z0",
+      "target": "(2,0,0,0,1,d,0)",
+      "area_decrease": "1",
+      "parameter_call": "same d, odd d>=3"
+    },
+    {
+      "owner": "F1",
+      "origin_operations": [
+        "M67",
+        "drop"
+      ],
+      "child": "(3,0,0,1,d,1)",
+      "reply": "D6",
+      "target_name": "Z1",
+      "target": "(3,0,0,1,d,0)",
+      "area_decrease": "1",
+      "parameter_call": "same d, odd d>=3"
+    },
+    {
+      "owner": "E",
+      "origin_operations": [
+        "M67",
+        "drop"
+      ],
+      "child": "(2,1,0,0,d+1,1)",
+      "reply": "D5",
+      "target_name": "Wj",
+      "target": "(2,1,0,0,d,1)",
+      "area_decrease": "2",
+      "parameter_call": "same d, odd d>=3"
+    },
+    {
+      "owner": "T",
+      "origin_operations": [
+        "D1"
+      ],
+      "child": "(1,1,0,0,1,d,1,0)",
+      "reply": "drop",
+      "target_name": "Cgap",
+      "target": "(1,1,0,0,1,d,1)",
+      "area_decrease": "d+4",
+      "parameter_call": "same d, odd d>=3"
+    },
+    {
+      "owner": "T",
+      "origin_operations": [
+        "D3"
+      ],
+      "child": "(1,1,0,0,0,1,d,1,0)",
+      "reply": "M12",
+      "target_name": "F0",
+      "target": "(2,0,0,0,1,d,1,0)",
+      "area_decrease": "1",
+      "parameter_call": "same d, odd d>=3"
+    },
+    {
+      "owner": "T",
+      "origin_operations": [
+        "M23"
+      ],
+      "child": "(1,2,0,0,1,d,1,0)",
+      "reply": "M12",
+      "target_name": "F1",
+      "target": "(3,0,0,1,d,1,0)",
+      "area_decrease": "1",
+      "parameter_call": "same d, odd d>=3"
+    },
+    {
+      "owner": "T",
+      "origin_operations": [
+        "M67"
+      ],
+      "child": "(1,1,1,0,0,d+1,1,0)",
+      "reply": "M12",
+      "target_name": "E",
+      "target": "(2,1,0,0,d+1,1,0)",
+      "area_decrease": "1",
+      "parameter_call": "same d, odd d>=3"
+    }
+  ],
+  "positive_topological_order": [
+    "Z0",
+    "Z1",
+    "F0",
+    "F1",
+    "E",
+    "T"
+  ],
+  "source_calls": {
+    "Cgap": {
+      "tuple": "(1,1,0,0,1,d,1)",
+      "value": 1,
+      "domain": "odd d>=3",
+      "call": "unchanged d"
+    },
+    "Wj": {
+      "tuple": "(2,1,0,0,d,1)",
+      "value": 1,
+      "domain": "odd d>=3",
+      "call": "unchanged d"
+    }
+  },
+  "O_edge": {
+    "from": "(1,1,1,0,0,1,d,1,1)",
+    "operation": "D9",
+    "to": "(1,1,1,0,0,1,d,1,0)",
+    "deduction": "G(O_d)!=1 from G(T_d)=1; no exact G(O_d)"
+  },
+  "H_edges": {
+    "D1": "(1,1,0,1,1,d,1,1)",
+    "D5": "(1,1,1,0,0,1,d,1,1)",
+    "drop": "(1,1,1,0,1,1,d,1)"
+  },
+  "residual_substitution": "[H=1 iff S!=1 and O!=1 and R!=1] plus O!=1 gives [H=1 iff S!=1 and R!=1]",
+  "scope": "no H value, R value, S value, original-D4 closure, wider Q claim, or parent SG value is assigned"
+}

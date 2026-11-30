@@ -1,0 +1,161 @@
+[
+  {
+    "source": "/workspace/scratch/e844b1884790/q30_o_author/frozen/CRIM4_Q_D4_O_TERMINAL_REPLY.md",
+    "local": "/workspace/scratch/e844b1884790/q30_o_fresh_verify/inputs/CRIM4_Q_D4_O_TERMINAL_REPLY.md",
+    "sha256": "50760575ade89e4663358b1143f1291f8bf274f3b5c8b96e344b9ab88f41e206",
+    "match": true
+  },
+  {
+    "source": "629f24039300527772a9952a8ee9517f85623701:research/CRIM4_Q_ORIGINAL_D4_REDUCTION.md",
+    "local": "/workspace/scratch/e844b1884790/q30_o_fresh_verify/inputs/CRIM4_Q_ORIGINAL_D4_REDUCTION.md",
+    "sha256": "e4b3f8b5a7e516e3fc0c746f97b63fd6b13ce7455e0e6d63de127651a02cc6f2",
+    "match": true
+  },
+  {
+    "source": "629f24039300527772a9952a8ee9517f85623701:research/CRIM4_Q_D4_CGAP_OBSTRUCTION.md",
+    "local": "/workspace/scratch/e844b1884790/q30_o_fresh_verify/inputs/CRIM4_Q_D4_CGAP_OBSTRUCTION.md",
+    "sha256": "b3edd323d86948e6348c0514bfbca93602bf8f3079595b08ceb1e8dbd8af1fb1",
+    "match": true
+  },
+  {
+    "source": "629f24039300527772a9952a8ee9517f85623701:research/CRIM4_COMPOSITION_GAME.md",
+    "local": "/workspace/scratch/e844b1884790/q30_o_fresh_verify/inputs/CRIM4_COMPOSITION_GAME.md",
+    "sha256": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67",
+    "match": true
+  },
+  {
+    "source": "629f24039300527772a9952a8ee9517f85623701:research/crim4_family_automaton_check.py",
+    "local": "/workspace/scratch/e844b1884790/q30_o_fresh_verify/inputs/crim4_family_automaton_check.py",
+    "sha256": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66",
+    "match": true
+  },
+  {
+    "source": "629f24039300527772a9952a8ee9517f85623701:research/CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md",
+    "local": "/workspace/scratch/e844b1884790/q30_o_fresh_verify/inputs/CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md",
+    "sha256": "1e2e68e2d488a1183a94ac1542b317fb9a781aef5f7704d45fbe1549af036973",
+    "match": true
+  }
+]
+
+SOURCE CRIM4_COMPOSITION_GAME.md BYTES 4677
+1: # CRIM as a merge-and-decrement game on compositions
+6: ## 1. Increment encoding
+22: ## 2. Exact translation of legal moves
+24: ### Column deletion
+34: ### Row deletion
+49: ## 3. Staircases and one-hole followers
+64: ## 4. Stronger empirical pattern
+81: ## 5. Proof target and response obligations
+
+SOURCE CRIM4_Q_D4_CGAP_OBSTRUCTION.md BYTES 17016
+1: # Q: Cgap is one, and its proposed terminal reply is not one
+24: The result is the opposite of the proposed Cgap exclusion:
+28: Thus the final-coordinate decrement from Cgap cannot provide a value-one
+29: reply. In fact Cgap itself is a value-one option of
+37: ## 1. Exact contracts and dependency boundary
+86: The accepted DFA has initial state 0, columns E,N and accepting states
+89: The DFA proves only value zero versus nonzero. Every positive value in
+93: ## 2. A short row J has value one
+120: ## 3. A second short row L has value two
+148: ## 4. A two-valued terminal support K
+161: The first three zero values follow from their own full-domain DFA
+169: ## 5. The one-valued terminal support N
+200: ## 6. Complete Cgap proof, with the actual d=1 induction base
+244: ## 7. Finite-state identities and exact collisions
+254: Repeated references identify identical literal children in different
+299: ## 8. Consequence for A and precise scope
+316: This does not settle original D4 by a different route. The present
+320: ## 9. Author evidence and unpromoted exploration
+337: values from DFA rejection. The initially intended C0=1 route was
+355: ## Appendix. Source byte bindings
+
+SOURCE CRIM4_Q_ORIGINAL_D4_REDUCTION.md BYTES 29537
+1: # Q: exact original-D4 reductions and narrow short supports
+10: H_d=(1,1,1,0,1,1,d,1,1),\qquad R_d=(1,1,1,0,1,1,d,1).
+13: H is precisely the original D4 child of X_d(6,2)=(1^6,d,1,1). Its actual final deletion is H_d -> R_d. Consequently proving G(R_d)=2 would exclude value two from original D4. This note gives the complete conditional mex reduction for R; it does not prove G(R_d)=2 or close original D4.
+15: ## 1. Accepted inputs and their precise use
+22: | DFA | Literal `TRANSITIONS` and `ACCEPTING` in `crim4_family_automaton_check.py`, used only for P/N. The old program is not run. Accepting states are {0,1,2,4,10,14,16}. |
+25: | Original ledger | `CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md`, Section 2, identifies original D4 as H_d. This note's local operation indices always refer to R or the displayed child. |
+27: A legal option with value two prevents its parent from having value two; it does not exclude value one. No positive value is inferred from a rejecting DFA state.
+29: ## 2. The full legal option table of R
+33: | Local move in R | Complete child | Final DFA state | Accepted information or remaining obligation |
+50: The exact two established exclusions use different local operations:
+57: Both use the same accepted odd d>=3 theorem. The terminal zero in R's D8 child is retained; that child is P by its own DFA identity.
+59: ## 3. Exact logical reduction
+78: ## 4. All-parameter identities and the d=3 endpoint
+110: ## 5. Verification and boundary
+112: The author's new executions reconstruct only expressly named one-step tables, solve affine collision equations, and verify finite DFA seeds and exact EE fixed points. The only additional positive reply identities needed by the R reduction in Sections 1-5 are the two displayed edges to B. No SG evaluator, SG recursion, game-tree expansion, parameter sample or sweep, old mathematical program/test/certificate execution, or CI run is used.
+116: ## 6. A short value-one reply for A's middle merge
+118: These short positive assertions use, in addition to Game/DFA, the following precise accepted inputs:
+123: ### 6.1 E_c=(2,0,2,c,0) has value one for even c>=2
+147: ### 6.2 Y_d=(2,0,2,d,1) has value one for odd d>=3
+183: ## 7. A different proposed reply is rigorously excluded from value one
+225: Here the DFA profiles are written with the actual c=4 seed and EE increment. The author had also established the same P/N identities at c=2, but a P/N identity does not extend the positive-value theorem's domain. At X's least d=3 the target parameter is c=d+1=4, exactly inside the proved domain.
+229: ## 8. Complete short A table and its exact two remaining conditions
+239: No positive value for Bgap or Cgap is assumed in this manuscript. A has six positive decrements, six adjacent merges and drop: thirteen raw operations and twelve distinct children, with M23=M34 the sole duplicate. Four children are P.
+255: | D4 | `(1,1,0,0,1,d,1)` | 9 | Cgap: OPEN exclusion of value 1 |
+266: All six completed non-P exclusions are independent of A, Bgap and Cgap. Thus its complete mex gives the exact equivalence
+276: Two natural proposed replies from Cgap must be kept separate:
+281: Neither can supply the missing SG-1 reply. The second edge does give Cgap!=2, but that is different from the inequality needed in (2).
+298: ## 9. The original H table after the available terminal supports
+346: G(H_d)=1\quad\Longleftrightarrow\quad
+355: Equation (3) does not assert H=1. Equation (1) is a different sufficient route toward H!=2, via H's actual drop to an SG-2 R if that separate mex were closed. Neither route is discharged here. In particular original D4 remains one of D3,D4,D5,M23,M45 in the original parent's open set for odd d>=5, and original D7 also remains open at d=3.
+376: ## 10. Exact completeness, dependencies, and author boundary
+390: ## 11. The nested Bgap residual reduces to exactly three conditions
+428: Equivalently, Bgap avoids one if and only if at least one of U1,U2,U3 has value one. Combining (4) with (2), the original short A candidate has value one if and only if Cgap avoids one and at least one of U1,U2,U3 has value one. No side of these alternatives is established here. In particular Bgap=1 is not asserted, so A=1 is neither proved nor refuted by the completed results.
+432: ## Appendix. Fixed accepted-source byte bindings
+
+SOURCE CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md BYTES 25609
+1: # Q: the original D6 child has value one for every odd d >= 3
+17: H_d=(1,1,1,1,1,0,d,1,1).
+23: \boxed{G(H_d)=1\qquad(d\ge3\text{ odd}).}                 \tag{1}
+44: ## 1. Exact accepted inputs and the separate support manuscript
+52: | DFA | Literal transitions in `crim4_family_automaton_check.py`; accepting states {0,1,2,4,10,14,16} | P/N only; the old program is never run |
+78: accepted Game/DFA and Old Theorem 3 with the exact prefixes (2,0) and
+79: S4. It has no dependency on A_d, H_d, or any new family in this note.
+87: ### Move labels and the mex rule
+98: parent value one. A rejecting DFA state alone never supplies a positive
+101: ## 2. Complete-domain DFA identities and collision accounting
+121: give identical affine tuples. For two different rows, equality requires
+132: distinguish the new 2's, while the remaining shapes differ by the
+136: ## 3. Four elementary all-P supports
+166: ### 3.1 B: `(2,0,1,d,0)`
+181: ### 3.2 Ev: `(2,0,1,0,d-1,0)`
+196: ### 3.3 Ej: `(2,1,0,0,d-1,0)`
+211: ### 3.4 Ep: `(3,1,0,d-1,0)`
+226: ## 4. Three short replies before the isolated zero
+233: Wj_d&=(2,1,0,0,d,1),\\
+241: \boxed{G(Wv_d)=G(Wj_d)=G(Wp_d)=1\quad(d\ge3\text{ odd}).} \tag{4}
+251: ### 4.1 Wv: `(2,0,1,0,d,1)`
+268: ### 4.2 Wj: `(2,1,0,0,d,1)`
+285: ### 4.3 Wp: `(3,1,0,d,1)`
+302: ## 5. The new four-left isolated-zero interface
+312: Wv_d, Wj_d, Wp_d. This is the purpose of the short supports (4).
+317: ### 5.1 Complete A table: `(1,1,1,1,0,d,1)`
+326: | D4 | `(1,1,1,0,0,d,1)` | 9 / p17 | M12 to `(2,1,0,0,d,1)` = 1 (Wj_d, equation (4)) |
+345: ## 6. The exact OAE reply and the literal common child
+377: asserted. It can decrement its final 1 to T5_d, so its value is different from
+382: ## 7. Complete original-D6 mex and conclusion
+384: The tuple H_d has eight positive coordinates: there is no local D6
+404: ### 7.1 Complete H table: `(1,1,1,1,1,0,d,1,1)`
+429: Consequently G(H_d)=1 for every odd d>=3, proving (1). In particular
+434: ## 8. Endpoint and dependency audit
+439: the displayed DFA profiles cover those tuples without a discarded
+447: The central H child at d-1=2 is itself P by its exact DFA profile;
+454: \longrightarrow Wv,Wj,Wp\longrightarrow A\longrightarrow H.
+464: ## Appendix A. Exact DFA profiles for the nine tables in this note
+468: be shared by different prefixes with the same reached state q.
+504: ## Appendix B. Exact accepted-source and author evidence binding
+533: DFA's literal transition tuple via `ast.parse`/`ast.literal_eval`.
+
+SOURCE crim4_family_automaton_check.py BYTES 3490
+1: #!/usr/bin/env python3
+13: # State order: 0,...,16. Each row gives (transition on E, transition on N).
+14: TRANSITIONS = (
+19: ACCEPTING = frozenset({0, 1, 2, 4, 10, 14, 16})
+25:         state = TRANSITIONS[state][0 if letter == "E" else 1]
+30:     return run(word) in ACCEPTING
+40:     # Z_L: P iff the outer lengths u,w have opposite parity (all totals).
+49:     # Z_R: P iff the outer lengths u,w have the same parity (all totals).
+58:     # D: P iff the outer lengths a,c have the same parity (all totals).
+67:     # T: P iff a,b have opposite parity (equivalently a+b is odd).

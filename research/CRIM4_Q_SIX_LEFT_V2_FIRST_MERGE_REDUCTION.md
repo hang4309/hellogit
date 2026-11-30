@@ -1,17 +1,7 @@
 # Q: the first left merge at two right ones has one exact residual condition
 
-**Current update:** the [odd terminal support](CRIM4_Q_SIX_LEFT_M12_ODD_SUPPORT.md)
-now proves G(2,1^4,d)=1 for odd d>=3. Deleting the last 1 of T_d
-therefore excludes 1, and this note's accepted equivalence yields
-G(L_d)=1. The residual and I_d=1 discussion below is the preserved
-historical checkpoint; I_d=1 has independently been refuted.
+**Current status:** this note's local L_d is L^{M12}_d=(2,1^4,d,1,1), distinct from L^{M45} and L^{M34}. The accepted [odd support](CRIM4_Q_SIX_LEFT_M12_ODD_SUPPORT.md) proves G(2,1^4,d)=1 for odd d>=3; its actual terminal reply and the frozen equivalence below give G(L^{M12}_d)=1. The older I_d=1 proposal was refuted. The [original review](../audit/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REVIEW.md) remains valid in its stated scope; the parent X_d(6,2)=2 is unproved. Frozen mathematical body preserved; current navigation is [Q Section 30](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#30-o-has-a-proved-one-valued-reply-the-reported-false-routes-are-retired-1-december-2026).
 
-**Status:** independently reviewed for the stated auxiliary lemmas,
-conditional reductions and certificate obstructions. The target
-X5(6,2)=2 remains unproved. See the
-[separate review record](../audit/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REVIEW.md).
-Review requirements in the preserved author body have been met for
-this stated scope; frozen originals and revisions remain archived.
 **Fixed accepted-source checkpoint:**
 `5275716774783ba7434176e07e4f6d64d6062fac`.
 

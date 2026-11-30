@@ -1,0 +1,66 @@
+Z0 (2,0,0,0,1,d,0) {"P": 6, "distinct": 6, "nonP": 0, "pairs": 15, "raw": 10}
+  D1 -> (1,0,0,0,1,d,0) ; state 2 ; P
+  D5 -> (2,0,0,0,0,d,0) ; state 2 ; P
+  D6 -> (2,0,0,0,1,d-1,0) ; state 2 ; P
+  M12,M23,M34,M45 -> (2,0,0,1,d,0) ; state 2 ; P
+  M56 -> (2,0,0,0,d+1,0) ; state 2 ; P
+  M67,drop -> (2,0,0,0,1,d) ; state 2 ; P
+Z1 (3,0,0,1,d,0) {"P": 6, "distinct": 6, "nonP": 0, "pairs": 15, "raw": 9}
+  D1 -> (2,0,0,1,d,0) ; state 2 ; P
+  D4 -> (3,0,0,0,d,0) ; state 2 ; P
+  D5 -> (3,0,0,1,d-1,0) ; state 2 ; P
+  M12,M23,M34 -> (3,0,1,d,0) ; state 2 ; P
+  M45 -> (3,0,0,d+1,0) ; state 2 ; P
+  M56,drop -> (3,0,0,1,d) ; state 2 ; P
+F0 (2,0,0,0,1,d,1,0) {"P": 7, "distinct": 8, "nonP": 1, "pairs": 28, "raw": 12}
+  D1 -> (1,0,0,0,1,d,1,0) ; state 2 ; P
+  D5 -> (2,0,0,0,0,d,1,0) ; state 2 ; P
+  D6 -> (2,0,0,0,1,d-1,1,0) ; state 2 ; P
+  D7 -> (2,0,0,0,1,d,0,0) ; state 2 ; P
+  M12,M23,M34,M45 -> (2,0,0,1,d,1,0) ; state 2 ; P
+  M56 -> (2,0,0,0,d+1,1,0) ; state 2 ; P
+  M67 -> (2,0,0,0,1,d+1,0) ; state 2 ; P
+  M78,drop -> (2,0,0,0,1,d,1) ; state 8 ; non-P
+F1 (3,0,0,1,d,1,0) {"P": 7, "distinct": 8, "nonP": 1, "pairs": 28, "raw": 11}
+  D1 -> (2,0,0,1,d,1,0) ; state 2 ; P
+  D4 -> (3,0,0,0,d,1,0) ; state 2 ; P
+  D5 -> (3,0,0,1,d-1,1,0) ; state 2 ; P
+  D6 -> (3,0,0,1,d,0,0) ; state 2 ; P
+  M12,M23,M34 -> (3,0,1,d,1,0) ; state 2 ; P
+  M45 -> (3,0,0,d+1,1,0) ; state 2 ; P
+  M56 -> (3,0,0,1,d+1,0) ; state 2 ; P
+  M67,drop -> (3,0,0,1,d,1) ; state 8 ; non-P
+E (2,1,0,0,d+1,1,0) {"P": 7, "distinct": 8, "nonP": 1, "pairs": 28, "raw": 11}
+  D1 -> (1,1,0,0,d+1,1,0) ; state 2 ; P
+  D2 -> (2,0,0,0,d+1,1,0) ; state 2 ; P
+  D5 -> (2,1,0,0,d,1,0) ; state 2 ; P
+  D6 -> (2,1,0,0,d+1,0,0) ; state 2 ; P
+  M12 -> (3,0,0,d+1,1,0) ; state 2 ; P
+  M23,M34,M45 -> (2,1,0,d+1,1,0) ; state 2 ; P
+  M56 -> (2,1,0,0,d+2,0) ; state 2 ; P
+  M67,drop -> (2,1,0,0,d+1,1) ; state 8 ; non-P
+T (1,1,1,0,0,1,d,1,0) {"P": 8, "distinct": 12, "nonP": 4, "pairs": 66, "raw": 15}
+  D1 -> (1,1,0,0,1,d,1,0) ; state 12 ; non-P
+  D2 -> (1,0,1,0,0,1,d,1,0) ; state 2 ; P
+  D3 -> (1,1,0,0,0,1,d,1,0) ; state 9 ; non-P
+  D6 -> (1,1,1,0,0,0,d,1,0) ; state 2 ; P
+  D7 -> (1,1,1,0,0,1,d-1,1,0) ; state 2 ; P
+  D8 -> (1,1,1,0,0,1,d,0,0) ; state 2 ; P
+  M12 -> (2,1,0,0,1,d,1,0) ; state 2 ; P
+  M23 -> (1,2,0,0,1,d,1,0) ; state 9 ; non-P
+  M34,M45,M56 -> (1,1,1,0,1,d,1,0) ; state 2 ; P
+  M67 -> (1,1,1,0,0,d+1,1,0) ; state 9 ; non-P
+  M78 -> (1,1,1,0,0,1,d+1,0) ; state 2 ; P
+  M89,drop -> (1,1,1,0,0,1,d,1) ; state 2 ; P
+REPLY {"owner": "F0", "origin_operations": ["M78", "drop"], "child": "(2,0,0,0,1,d,1)", "reply": "D7", "target_name": "Z0", "target": "(2,0,0,0,1,d,0)", "area_decrease": "1", "parameter_call": "same d, odd d>=3"}
+REPLY {"owner": "F1", "origin_operations": ["M67", "drop"], "child": "(3,0,0,1,d,1)", "reply": "D6", "target_name": "Z1", "target": "(3,0,0,1,d,0)", "area_decrease": "1", "parameter_call": "same d, odd d>=3"}
+REPLY {"owner": "E", "origin_operations": ["M67", "drop"], "child": "(2,1,0,0,d+1,1)", "reply": "D5", "target_name": "Wj", "target": "(2,1,0,0,d,1)", "area_decrease": "2", "parameter_call": "same d, odd d>=3"}
+REPLY {"owner": "T", "origin_operations": ["D1"], "child": "(1,1,0,0,1,d,1,0)", "reply": "drop", "target_name": "Cgap", "target": "(1,1,0,0,1,d,1)", "area_decrease": "d+4", "parameter_call": "same d, odd d>=3"}
+REPLY {"owner": "T", "origin_operations": ["D3"], "child": "(1,1,0,0,0,1,d,1,0)", "reply": "M12", "target_name": "F0", "target": "(2,0,0,0,1,d,1,0)", "area_decrease": "1", "parameter_call": "same d, odd d>=3"}
+REPLY {"owner": "T", "origin_operations": ["M23"], "child": "(1,2,0,0,1,d,1,0)", "reply": "M12", "target_name": "F1", "target": "(3,0,0,1,d,1,0)", "area_decrease": "1", "parameter_call": "same d, odd d>=3"}
+REPLY {"owner": "T", "origin_operations": ["M67"], "child": "(1,1,1,0,0,d+1,1,0)", "reply": "M12", "target_name": "E", "target": "(2,1,0,0,d+1,1,0)", "area_decrease": "1", "parameter_call": "same d, odd d>=3"}
+TOTALS {"P": 41, "distinct": 48, "nonP": 7, "pairs": 180, "raw": 68}
+COMPLETE DOMAIN: all symbolic one-step inventories, 180 affine pair systems, 48 prefix/seed/EE/tail identities, seven listed replies, and O/H literal edges agree.
+IMPORTED POSITIVE DOMAINS: Cgap and Wj both called at unchanged odd d>=3; E central entry d+1 is even >=4.
+DEDUCTIONS: six local mex-one conclusions in stated order; O!=1; H equivalence reduces to the S/R conditions only.
+EVIDENCE_SHA256 f15f96e6a214514dc0c57ddc76538761fcc12af70e5a2e3262220675e4af0cd3

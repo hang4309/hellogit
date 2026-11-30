@@ -1,0 +1,62 @@
+RUNS
+001-fixed-source-read {"exit_code": 0}
+002-exact-target-search {"exit_code": 0}
+003-one-complete-i-table {"exit_code": 0}
+004-additional-accepted-contracts {"exit_code": 0}
+005-possible-old-two-replies-search {"exit_code": 0}
+006-d3-boundary-source-search {"exit_code": 0}
+007-exact-two-reply-contracts {"exit_code": 0}
+008-seven-literal-edges {"exit_code": 0}
+009-inspect-freeze-input {"exit_code": 0}
+INVENTORY_OUTPUT
+I_TABLE (1,1,1,1,1,d,1) RAW 14 DISTINCT 14
+D1 (1,1,1,1,d,1) {"EE_r": 4, "P": true, "q": 10, "r": 4, "seed_exponent": 3, "state": 2, "u": "ENENENEN", "v": "NEN"}
+D2 (1,0,1,1,1,d,1) {"EE_r": 8, "P": false, "q": 5, "r": 8, "seed_exponent": 3, "state": 5, "u": "ENNENENEN", "v": "NEN"}
+D3 (1,1,0,1,1,d,1) {"EE_r": 15, "P": false, "q": 12, "r": 15, "seed_exponent": 3, "state": 12, "u": "ENENNENEN", "v": "NEN"}
+D4 (1,1,1,0,1,d,1) {"EE_r": 8, "P": false, "q": 5, "r": 8, "seed_exponent": 3, "state": 5, "u": "ENENENNEN", "v": "NEN"}
+D5 (1,1,1,1,0,d,1) {"EE_r": 15, "P": false, "q": 13, "r": 15, "seed_exponent": 3, "state": 12, "u": "ENENENENN", "v": "NEN"}
+D6 (1,1,1,1,1,d-1,1) {"EE_r": 9, "P": false, "q": 3, "r": 9, "seed_exponent": 2, "state": 12, "u": "ENENENENEN", "v": "NEN"}
+D7 (1,1,1,1,1,d,0) {"EE_r": 11, "P": false, "q": 3, "r": 11, "seed_exponent": 3, "state": 12, "u": "ENENENENEN", "v": "NN"}
+M12 (2,1,1,1,d,1) {"EE_r": 8, "P": false, "q": 5, "r": 8, "seed_exponent": 3, "state": 5, "u": "EENENENEN", "v": "NEN"}
+M23 (1,2,1,1,d,1) {"EE_r": 15, "P": false, "q": 12, "r": 15, "seed_exponent": 3, "state": 12, "u": "ENEENENEN", "v": "NEN"}
+M34 (1,1,2,1,d,1) {"EE_r": 8, "P": false, "q": 5, "r": 8, "seed_exponent": 3, "state": 5, "u": "ENENEENEN", "v": "NEN"}
+M45 (1,1,1,2,d,1) {"EE_r": 15, "P": false, "q": 12, "r": 15, "seed_exponent": 3, "state": 12, "u": "ENENENEEN", "v": "NEN"}
+M56 (1,1,1,1,d+1,1) {"EE_r": 2, "P": false, "q": 10, "r": 2, "seed_exponent": 4, "state": 5, "u": "ENENENEN", "v": "NEN"}
+M67 (1,1,1,1,1,d+1) {"EE_r": 9, "P": false, "q": 3, "r": 9, "seed_exponent": 4, "state": 12, "u": "ENENENENEN", "v": "N"}
+drop (1,1,1,1,1,d) {"EE_r": 11, "P": true, "q": 3, "r": 11, "seed_exponent": 3, "state": 14, "u": "ENENENENEN", "v": "N"}
+AFFINE_DISTINCT_PAIRS 91 ADDITIONAL_COLLISIONS 0
+One complete named I table only. No SG computation or parameter sampling.
+
+WRAPPER_SOURCE
+#!/usr/bin/env python3
+import argparse,hashlib,json,subprocess
+from pathlib import Path
+p=argparse.ArgumentParser(); p.add_argument('name'); p.add_argument('command',nargs=argparse.REMAINDER)
+a=p.parse_args(); command=a.command[1:] if a.command[:1]==['--'] else a.command
+base=Path(__file__).resolve().parent; run=base/'runs'/a.name
+run.mkdir(parents=True,exist_ok=False)
+(run/'command.json').write_text(json.dumps(command,ensure_ascii=False,indent=2)+'\n')
+if len(command)>1 and command[0].startswith('python') and Path(command[1]).is_file():
+    src=Path(command[1]).read_bytes(); (run/'executed_source.py').write_bytes(src)
+    (run/'source.sha256').write_text(hashlib.sha256(src).hexdigest()+'\n')
+r=subprocess.run(command,capture_output=True)
+(run/'stdout.txt').write_bytes(r.stdout); (run/'stderr.txt').write_bytes(r.stderr)
+(run/'status.json').write_text(json.dumps({'exit_code':r.returncode})+'\n')
+print(r.stdout.decode(errors='replace')); print('ACTUAL_STDERR:',r.stderr.decode(errors='replace')); print('ACTUAL_EXIT:',r.returncode)
+
+SOURCE_NAMES
+CRIM4_COMPOSITION_GAME.md
+CRIM4_Q_D4_U2_OBSTRUCTION.md
+CRIM4_Q_FIVE_LEFT_EVEN_INTERFACE.md
+CRIM4_Q_FIVE_LEFT_ODD_TERMINAL_ZERO.md
+CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md
+CRIM4_Q_LAST_LEFT_MERGE_AND_BASE.md
+CRIM4_Q_SECOND_ZERO_LAST_REPLY.md
+CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md
+CRIM4_Q_SIX_LEFT_EVEN_BASE.md
+CRIM4_Q_SIX_LEFT_M34_ODD_SUPPORT.md
+CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md
+CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md
+CRIM4_Q_SIX_LEFT_V2_INTERFACE_REDUCTION.md
+CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md
+crim4_family_automaton_check.py

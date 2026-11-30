@@ -1,15 +1,16 @@
 # Q: the exact eighteen-child reduction for X_d(6,2)
 
 **Current update:** this is the preserved original-parent ledger.
-[Q Section 29](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#29-both-short-gaps-equal-one-the-a1-shortcut-is-refuted-30-november-2026)
-now proves Bgap=Cgap=1 and A>=3 for every odd d>=3, refuting the
-short A=1 route without closing original D4. The complete D4
-conditional reductions remain valid; its R witness set now excludes A.
-Accepted M34, D6, D8 and M12 cover every odd d>=3, and D7 covers
-odd d>=5. There remain thirteen closed exclusions and five open
-for odd d>=5: D3,D4,D5,M23,M45. At d=3 original D7 additionally
-remains open, giving twelve closed and six open. No original-parent
-obligation was removed. The original proof body below is preserved.
+[Q Section 30](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#30-o-has-a-proved-one-valued-reply-the-reported-false-routes-are-retired-1-december-2026) proves the O-terminal value one and O!=1,
+and records conditional R/S reductions and external route corrections.
+Original D4 remains open. The universal H=1/R=2/M45-L=2 goals are
+retired following explicitly external finite reports; accepted conditional
+identities remain intact. Accepted M34, D6, D8 and M12 cover every
+odd d>=3, and D7 covers odd d>=5. There remain thirteen closed
+exclusions and five open for odd d>=5: D3,D4,D5,M23,M45.
+At d=3 original D7 additionally remains open, giving twelve closed
+and six open. No original-parent obligation was removed. The original
+proof body below is preserved.
 
 **Status:** independently reviewed for the stated auxiliary lemmas,
 conditional reductions and certificate obstructions. The target

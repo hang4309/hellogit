@@ -1,0 +1,276 @@
+SOURCE CRIM4_Q_SIX_LEFT_D6_TERMINAL_SUPPORTS.md 0b17e2660d89c2273a60a7b4dcda1410dc9707442ef96568c3658e851c992583
+# Q: eight terminal-zero supports for the original D6 child
+
+**Status:** independently reviewed for the stated scope. See the
+[D6 review record](../audit/CRIM4_Q_D6_REVIEW.md) for separate
+Reviewer and fresh-context Verifier judgments. Frozen author
+statements below are retained as historical provenance; the
+current result and remaining obligations are in
+[Q Section 26](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#26-complete-zero-gap-replies-close-original-d6-30-november-2026).
+The fixed accepted repository source is
+`6eacee8f915d56d170e84354bb65e81f395f6e90`.
+
+Every parameter below is an arbitrary odd integer d>=3. Define
+
+\[
+\begin{aligned}
+V_d&=(1,0,1,0,d,1,0),&J_d&=(2,1,0,d,1,0),\\
+P3_d&=(3,0,1,0,d,1,0),&P4_d&=(4,1,0,d,1,0),\\
+T1_d&=(1,0,1,1,1,0,d,1,0),\\
+T2_d&=(1,1,1,0,1,0,d,1,0),\\
+T3_d&=(2,1,1,1,0,d,1,0),\\
+T4_d&=(1,1,2,1,0,d,1,0).
+\end{aligned}
+\]
+
+This note proves the eight unconditional statements
+
+\[
+\boxed{G(V_d)=G(J_d)=G(P3_d)=G(P4_d)
+=G(T1_d)=G(T2_d)=G(T3_d)=G(T4_d)=1
+\quad(d\ge3\text{ odd}).}
+\tag{1}
+\]
+
+The labels P3 and P4 are local support names. They are not claims
+about original-parent move numbers or about any older family bearing
+a similar name. T1,T2,T3,T4 supply respectively the final-decrement
+replies for the local D2,D4,M12,M34 rows of
+H_d=(1^5,0,d,1,1). The complete H theorem is outside this auxiliary
+note; no value of H, of X_d(6,2), of general Q, or of a staircase is
+assumed here.
+
+## 1. Accepted inputs and exact positive-value calls
+
+The accepted [composition rules](CRIM4_COMPOSITION_GAME.md), Sections
+1-2, give all moves: decrement any positive increment, trimming only
+leading zeros; merge adjacent increments; delete the final increment.
+Internal and trailing zeros remain. Every move label in a reply is
+local to the displayed child.
+
+The accepted 17-state P/N DFA is read from the literal `TRANSITIONS`
+and the literal set inside `ACCEPTING` in
+`crim4_family_automaton_check.py`, through Python AST parsing only.
+Its accepting states are {0,1,2,4,10,14,16}. Accepting means SG 0;
+a rejecting state alone supplies no exact positive value.
+
+The sole accepted positive-value theorem invoked is
+[Old Theorem 3](CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md#33-the-sg-1-lifting-theorem):
+
+\[
+G\bigl(\mu\diamond(d,1^n,0)\bigr)=1
+\quad(\mu\text{ OAE},\ d\ge3\text{ odd},\ n\ge1\text{ odd}).
+\]
+
+Only n=1 and the following two fixed OAE prefixes are used:
+
+| Name | Exact target | Prefix word | Prefix top-to-bottom rows | Prefix left-to-right column heights |
+|---|---|---|---|---|
+| OldRect | `(2,0,d,1,0)` | `EE NN` | `(2,2)` | `(2,2)` |
+| OldS4 | `(1,1,1,1,d,1,0)` | `ENEN ENEN` | `(4,3,2,1)` | `(4,3,2,1)` |
+
+Spaces separate OAE tiles and are not letters. In each prefix every
+odd-indexed row length and odd-indexed column height is even, directly
+verifying the OAE definition. The suffix in both calls is exactly
+Y_d(1)=(d,1,0), with its original odd d>=3. Therefore both targets
+have value one, including at d=3. No assertion that an OAE prefix
+preserves arbitrary positive values is used.
+
+## 2. Uniform classification and complete-table proof rule
+
+For any child tuple x, write its canonical word as
+u E^(d+b) v, where u is the fixed word before its unique variable
+increment and v includes the N immediately after that increment.
+The profile attached to its row records
+
+\[
+q=\delta(0,u),\qquad r=\delta(q,E^{3+b}),\qquad
+\delta(r,EE)=r,\qquad s=\delta(r,v).
+\]
+
+Since every allowed d is 3+2k with k>=0, the displayed EE fixed point
+proves the final state s on the whole domain. Seed exponents are
+2,3,4; all are nonnegative. This is an exact finite transition
+identity, not parameter sampling.
+
+Each table below lists every positive decrement, every adjacent
+merge, and the final deletion. Several operation labels in one row
+mean identical affine child tuples. For different rows, equality
+would require matching lengths and all coordinate equations
+(a_i-a'_i)d+(b_i-b'_i)=0. The new checker solves these equations
+exactly: every pair is unequal throughout odd d>=3. Thus the listed
+collisions are exhaustive, including at d=3.
+
+The complete mex rule used for each family is the following. A P row
+is an option of value zero. Every N row has the displayed single
+legal move to a position already known to have value one, so that N
+child cannot itself have value one. A zero option exists and no option
+has value one; hence the parent has value one.
+
+The dependency order is
+
+\[
+\text{OldRect,OldS4};\quad V,J,P3,P4;\quad T1,T2,T3,T4.
+\]
+
+There is no induction in d and no dependency on any additional
+same-task draft.
+
+## 3. V: `(1,0,1,0,d,1,0)`
+
+Domain: odd d>=3. There are 11 raw operations and 8 distinct children: 7 P and 1 N.
+
+| Operation(s) | Exact child | State / profile | Exclusion of SG 1 |
+|---|---|---|---|
+| D1 | `(1,0,d,1,0)` | 2 / p1 | P, hence SG 0 |
+| D3 | `(1,0,0,0,d,1,0)` | 2 / p1 | P, hence SG 0 |
+| D5 | `(1,0,1,0,d-1,1,0)` | 2 / p2 | P, hence SG 0 |
+| D6 | `(1,0,1,0,d,0,0)` | 2 / p3 | P, hence SG 0 |
+| M12, M23 | `(1,1,0,d,1,0)` | 9 / p4 | M12 to `(2,0,d,1,0)` = 1 (OldRect) |
+| M34, M45 | `(1,0,1,d,1,0)` | 2 / p5 | P, hence SG 0 |
+| M56 | `(1,0,1,0,d+1,0)` | 2 / p6 | P, hence SG 0 |
+| M67, drop | `(1,0,1,0,d,1)` | 2 / p7 | P, hence SG 0 |
+
+The table contains a P option, and every N option has the stated value-one reply. Thus G(V_d)=1 for every odd d>=3.
+
+## 4. J: `(2,1,0,d,1,0)`
+
+Domain: odd d>=3. There are 10 raw operations and 8 distinct children: 7 P and 1 N.
+
+| Operation(s) | Exact child | State / profile | Exclusion of SG 1 |
+|---|---|---|---|
+| D1 | `(1,1,0,d,1,0)` | 9 / p4 | M12 to `(2,0,d,1,0)` = 1 (OldRect) |
+| D2 | `(2,0,0,d,1,0)` | 2 / p5 | P, hence SG 0 |
+| D4 | `(2,1,0,d-1,1,0)` | 2 / p2 | P, hence SG 0 |
+| D5 | `(2,1,0,d,0,0)` | 2 / p3 | P, hence SG 0 |
+| M12 | `(3,0,d,1,0)` | 2 / p5 | P, hence SG 0 |
+| M23, M34 | `(2,1,d,1,0)` | 2 / p5 | P, hence SG 0 |
+| M45 | `(2,1,0,d+1,0)` | 2 / p6 | P, hence SG 0 |
+| M56, drop | `(2,1,0,d,1)` | 2 / p7 | P, hence SG 0 |
+
+SOURCE CRIM4_Q_D4_TERMINAL_SUPPORTS.md 4e6ac4192d119a944fd372c759c36623fffd211910c5625dd5b23393c5890031
+# Q: two terminal replies and their shorter supports for original D4
+
+**Status:** independently reviewed for the exact support and conditional scopes. See the [D4 review record](../audit/CRIM4_Q_D4_REDUCTION_REVIEW.md) and [current Q Section 28](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#28-original-d4-complete-reductions-and-two-short-gap-conditions-30-november-2026). Original D4 remains open. The frozen mathematical body below is preserved. Earlier five- and three-condition Bgap statements are valid intermediate stages; the [odd-gap supplement](CRIM4_Q_D4_ODD_GAP_REPLIES.md) gives the current two-condition test.
+
+**Fixed accepted input:** `b7084d4cd0c3bdc12126109f3278a7b51a7d896c`.
+All parameters in this note are arbitrary odd integers d>=3. Define
+
+$$V_d=(1,0,2,d,1,0),\quad F_d=(3,0,2,d,1,0),$$
+$$T^{(2)}_d=(1,0,1,0,1,1,d,1,0),\quad
+T^{(56)}_d=(1,1,1,0,2,d,1,0).$$
+
+We prove that each of these four exact families has SG 1. The names
+V2,F2,T2,T56 in the tables denote these four families in the same order.
+Only T2 and T56 are principal replies: they are reached by decrementing
+the final 1 of the local D2 and M56 children of
+H_d=(1,1,1,0,1,1,d,1,1), respectively. V2 and F2 are shorter supports.
+No value of H_d, its candidate short endpoint, the original parent
+X_d(6,2), general Q, or a staircase is assumed or concluded.
+
+## 1. Exact accepted inputs and inference rule
+
+[Game](CRIM4_COMPOSITION_GAME.md), Sections 1-2, supplies positive
+coordinate decrement, leading-zero trimming only, adjacent merge and
+final-coordinate deletion. Internal and terminal zeros remain.
+Operation labels in replies are local to the displayed child.
+
+The only accepted positive theorem used is
+[Old Theorem 3](CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md#33-the-sg-1-lifting-theorem),
+with the exact suffix Y_d(1)=(d,1,0) and OAE prefix S2=(1,1)
+or S4=(1,1,1,1). These yield
+
+$$G(1,1,d,1,0)=G(1,1,1,1,d,1,0)=1\qquad(d\ge3\text{ odd}).$$
+
+Their words are ENEN and ENEN|ENEN; their top-to-bottom rows and
+left-to-right column heights are (2,1) and (4,3,2,1), respectively.
+Odd-indexed entries are even. This verifies exactly the OAE condition;
+no arbitrary positive-value prefix lift is used.
+
+The fixed DFA has transition columns (E,N), initial state 0 and
+accepting states {0,1,2,4,10,14,16}. It is used only to establish P
+(value zero). A rejecting state gives no positive nimber. A child
+with a displayed SG-1 option cannot have value 1. Thus a complete
+table containing a P child and no SG-1 child has mex 1.
+
+## 2. Complete domains, profiles, and collision proof
+
+Each variable tuple has word u E^(d+b) v, with u and v fixed by
+that tuple. Its table records q=delta(0,u), r=delta(q,E^(3+b)),
+delta(r,EE)=r and the final state delta(r,v). Writing d=3+2k,
+for arbitrary integer k>=0, the EE identity proves the state for
+the full domain; this is not a parameter sample. The smallest
+exponent is 2 at a d-1 coordinate.
+
+The listed operations consist of every positive decrement, every
+adjacent merge and final deletion. Grouped labels are identical
+affine tuples. For different rows the complete affine equality
+equations (a_i-a'_i)d+(b_i-b'_i)=0 have no common odd solution
+d>=3. This was solved for all 188 distinct-row pairs: 28 for
+V2, 28 for F2, 66 for T2 and 66 for T56. In T56 the potential
+same-prefix coincidence M56=M67 would require d=0, outside the domain.
+No additional collision occurs at d=3.
+
+The dependency order is OldS2/OldS4, then V2 and F2, then T2 and
+T56. No induction is needed. Each row's actual one-move reply is
+checked below, before any larger family uses its value.
+
+## 3. V2: `(1,0,2,d,1,0)`
+
+10 raw operations, 8 distinct children: 7 P and 1 N.
+
+| Operation(s) | Exact child | State | Exact SG-1 reply / value |
+|---|---|---:|---|
+| D1 | `(2,d,1,0)` | 2 | P, hence value 0 |
+| D3 | `(1,0,1,d,1,0)` | 2 | P, hence value 0 |
+| D4 | `(1,0,2,d-1,1,0)` | 2 | P, hence value 0 |
+| D5 | `(1,0,2,d,0,0)` | 2 | P, hence value 0 |
+| M12, M23 | `(1,2,d,1,0)` | 9 | D2 to OldS2 |
+| M34 | `(1,0,d+2,1,0)` | 2 | P, hence value 0 |
+| M45 | `(1,0,2,d+1,0)` | 2 | P, hence value 0 |
+| M56, drop | `(1,0,2,d,1)` | 2 | P, hence value 0 |
+
+The complete table contains a zero option and excludes value one from every option. Its mex is one.
+
+| Operation(s) | Fixed prefix u | q | 3+b | r and delta(r,EE) | Tail v | Final state |
+|---|---|---:|---:|---:|---|---:|
+| D1 | `EEN` | 5 | 3 | 8 | `NENN` | 2 |
+| D3 | `ENNEN` | 5 | 3 | 8 | `NENN` | 2 |
+| D4 | `ENNEEN` | 2 | 2 | 2 | `NENN` | 2 |
+| D5 | `ENNEEN` | 2 | 3 | 4 | `NNN` | 2 |
+| M12, M23 | `ENEEN` | 12 | 3 | 15 | `NENN` | 9 |
+| M34 | `ENN` | 7 | 5 | 8 | `NENN` | 2 |
+| M45 | `ENNEEN` | 2 | 4 | 2 | `NN` | 2 |
+| M56, drop | `ENNEEN` | 2 | 3 | 4 | `NEN` | 2 |
+
+## 4. F2: `(3,0,2,d,1,0)`
+
+For odd $d\ge3$ and odd $n\ge1$, define
+$$
+Y_d(n)=(d,1^n,0).
+$$
+
+**Lemma 2.**
+$$
+G(Y_d(n))=1,
+$$
+and in fact every option of $Y_d(n)$ is P. Every such option still
+has a boundary word beginning with EE.
+
+**Proof.** The word
+$$
+E^dN(EN)^nN
+$$
+has odd length, starts with at least EEE, and ends with exactly NN.
+A deletion other than one of the last two N's leaves EE and NN at
+the ends and changes the length to even, hence gives P by Lemma 1.
+Deleting either of the last two N's gives the same position
+$X_d(0,n)$, which is P by the established odd-spike, odd-total lemma.
+There is no leading-zero or trailing-E trimming in any of these
+moves. The first E-run retains length at least $d-1\ge2$.
+All options have value zero, so the mex is 1. $\square$
+
+## 3. Lifting this SG-1 suffix across an OAE prefix
+
+The next result is restricted to a specified suffix. It is not a
+claim that OAE melds preserve arbitrary Grundy values.

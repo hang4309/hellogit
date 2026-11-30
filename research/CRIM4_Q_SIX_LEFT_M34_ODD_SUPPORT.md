@@ -1,11 +1,6 @@
 # Q: the original M34 child at two right ones has value one
 
-**Status:** independently reviewed for the stated scope. See the
-[M34 review record](../audit/CRIM4_Q_M34_REVIEW.md) for separate
-Reviewer and fresh-context Verifier judgments. Frozen author-review
-and authorship statements below are preserved as historical provenance;
-the current result and remaining obligations are in
-[Q Section 27](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#27-a-proved-short-interface-closes-original-m34-30-november-2026).
+**Status:** independently reviewed and verified for the stated scope; see the [M34 review](../audit/CRIM4_Q_M34_REVIEW.md). This note's local L_d is L^{M34}_d=(1,1,2,1,1,d,1,1), distinct from L^{M12} and L^{M45}; its proved value remains one for every odd d>=3. Only this navigation header changes. The frozen mathematical body and its historical authorship wording remain preserved. Current work is [Q Section 30](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#30-o-has-a-proved-one-valued-reply-the-reported-false-routes-are-retired-1-december-2026).
 
 **Fixed accepted input:**
 `9b1535a18da79a7b65d1c0bd6d3033e035957f87`.
