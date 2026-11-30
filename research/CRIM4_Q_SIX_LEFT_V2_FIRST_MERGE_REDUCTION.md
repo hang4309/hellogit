@@ -1,5 +1,11 @@
 # Q: the first left merge at two right ones has one exact residual condition
 
+**Current update:** the [odd terminal support](CRIM4_Q_SIX_LEFT_M12_ODD_SUPPORT.md)
+now proves G(2,1^4,d)=1 for odd d>=3. Deleting the last 1 of T_d
+therefore excludes 1, and this note's accepted equivalence yields
+G(L_d)=1. The residual and I_d=1 discussion below is the preserved
+historical checkpoint; I_d=1 has independently been refuted.
+
 **Status:** independently reviewed for the stated auxiliary lemmas,
 conditional reductions and certificate obstructions. The target
 X5(6,2)=2 remains unproved. See the

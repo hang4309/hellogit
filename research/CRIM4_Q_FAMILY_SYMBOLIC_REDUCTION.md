@@ -1,18 +1,18 @@
 # CRIM Q-family: symbolic response reduction
 
-**Current checkpoint:** Section 23 proves the even five-left interface
-G(X_c(5,1))=1 for even c>=4 and applies the accepted R2 reduction
-to obtain G(X_c(5,2))>=3 and G(X_c(6,2))=1. The selected parent
-X5(6,2) now has nine closed exclusions of 2 and nine still open.
-Its exact value and general Q remain unproved. The odd candidate
-I_d=1 is refuted for all odd d>=3 by the new terminal-zero theorem.
+**Current checkpoint:** Section 24 proves G(2,1^4,d)=1 and original
+M12=(2,1^4,d,1,1) has SG 1 for every odd d>=3. Together with
+the previously accepted D7 result, the selected X5(6,2) now has
+ten closed exclusions of 2 and eight still open. Its exact value
+and general Q remain unproved. D7 still requires odd d>=5.
 
 **Target:** prove `G(Q(a,b))=3` for `a,b>=0`, `a+b` odd, `a+b>=5`, where `Q(a,b)=(1^a,4,1^b)`.
 
-**Status:** continue only Q at Section 23's remaining nine parent
-obligations. Sections 7–22 retain earlier checkpoint descriptions;
-their proposed I_d=1 detour is superseded. The accepted four-left
-strip and completed six-left zero-right boundary are not tasks to redo.
+**Status:** continue only Q at Section 24's remaining eight parent
+obligations. Sections 7–23 retain earlier checkpoint descriptions;
+their M12 residual and proposed I_d=1 detour are superseded.
+The accepted four-left strip, six-left zero-right boundary, D7
+route and new M12 proof are not tasks to redo.
 
 ## 1. Single-spike notation and partition form
 
@@ -2086,7 +2086,98 @@ test/certificate or CI rerun was used. General Q!=2, exact Q=3
 and the staircase conclusion remain open. PR #5 remains Draft.
 
 
-## 24. Research hygiene
+## 24. Odd terminal support closes original M12 (30 November 2026)
+
+The new [odd terminal support](CRIM4_Q_SIX_LEFT_M12_ODD_SUPPORT.md)
+proves, for every odd d>=3,
+
+$$\boxed{G(2,1^4,d)=1.}$$
+
+Write W_d=(2,1^4,d), T_d=(2,1^4,d,1), and
+L_d=(2,1^4,d,1,1). The actual final-deletion move
+T_d -> W_d gives G(T_d)!=1. The accepted
+[first-merge equivalence](CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md)
+then yields
+
+$$\boxed{G(L_d)=1\qquad(d\ge3\text{ odd}).}$$
+
+L_d is exactly original M12 of X_d(6,2), so its exclusion of
+2 is now complete. No exact value of T_d is needed or claimed.
+
+### 24.1 Three even supports and the complete odd mex
+
+The new proof uses three narrowly specified even families:
+
+$$
+A_c=(2,1,0,1,1,c),\quad M_c=(2,1,2,c),\quad
+C_c=(2,1,1,2,c),\qquad G(A_c)=G(M_c)=G(C_c)=1
+\quad(c\ge0\text{ even}).
+$$
+
+The [separate M/C support](CRIM4_Q_M12_EVEN_TERMINAL_SUPPORT.md)
+first proves M_0 by its full six-child all-P table, then M_even,
+then C_even. C_0 and A_0 are fixed values from the previously
+accepted short-base proof. Each induction reduces c by two.
+At c=2, the predecessor's final 1 decrements to the actual
+retained-zero c=0 base. A_even is independent of the M/C proof.
+
+W_d has twelve distinct children for every odd d>=3. The six
+P rows are D1,D2,D4,D6,M34,M56. The five rows
+D3,D5,M12,M23,M45 have actual SG-1 replies: respectively
+A_(d-1), the accepted even Gcal_(d-1), accepted R_(d-1),
+accepted Ycal_d, and C_(d-1). Its final-deletion child
+(2,1,1,1,1) has the old three-witness bound at least 3.
+Thus every child avoids 1 and zero occurs, giving mex 1.
+This is a direct all-odd-d argument; it assumes no odd W value.
+
+The proof records all operations, duplicate counts, literal reply
+indices, exact DFA seeds and EE fixed points, source domains,
+and the acyclic dependency order. Rejecting DFA states alone are
+never assigned positive nimbers. The refuted I_d=1 candidate
+plays no role in this route.
+
+### 24.2 Exact remaining parent obligations
+
+For every odd d>=5, the ten closed original-parent exclusions
+are D1,D2,D7,D9,M12,M56,M67,M78,M89 and final deletion.
+The eight still open are exactly
+
+$$\boxed{D3,D4,D5,D6,D8,M23,M34,M45.}$$
+
+This includes the selected d=5. Its old zero/one witnesses
+remain valid, but X5(6,2)=2 is still unproved until these eight
+exclusions are closed. General Q!=2, exact Q=3 and the staircase
+conclusion also remain open.
+
+At d=3 the new M12 closure still applies. The earlier D7 theorem
+does not: it requires even c=d-1>=4. Hence d=3 has nine closed
+and nine open rows, with D7 added to the displayed eight-row list.
+No central c=2 extension is claimed.
+
+### 24.3 Review, publication and next breakpoint
+
+The [new review record](../audit/CRIM4_Q_M12_REVIEW.md) binds
+the two frozen author manuscripts to separate independent
+Reviewer and fresh-context Verifier checks. Their symbolic
+programs and actual execution evidence are preserved separately.
+These are model-based mathematical checks, not a Lean formalization.
+No SG solver, recursion, game-tree expansion, parameter sweep,
+old test/certificate or CI rerun is part of this continuation.
+
+The inherited root HANDOFF gap was corrected first in
+[bbcba53](https://github.com/hang4309/open-math-research/commit/bbcba53eadbdbf393d2c3e1cd2e00e1507aeb28d).
+The root handoff now includes this M12 result as part of the same
+publication as these notes. The older checkpoints remain historical.
+
+Continue only Q. A concrete next obligation is original
+D8=(1^6,5,0,1); reuse its existing seventeen-operation/sixteen-child
+ledger in the central R2 note and seek a valid exclusion of 2.
+The four-left F theorem cannot automatically be used with six
+left ones. The other seven obligations remain independent.
+Keep PR #5 Draft; do not merge, synchronize its base or modify main.
+
+
+## 25. Research hygiene
 
 - The P/N statement for odd-spike `X_d` is an application of Theorem 1 (OAE) and Theorem 2 (EAO, requiring more than one row and column and even Dyson rank), not a new result. Source: Bašić–Gottlieb–Krnc, [CRIM: A Natural Game on Integer Partitions](https://arxiv.org/abs/2606.16828v1), Sections 2.2 and 3.2.
 - The 40-parent / 840-child T audit remains finite evidence only.

@@ -118,44 +118,45 @@ A reply to an SG-1 position proves only that the parent child is not SG 1. It do
 
 **Status:** Q remains open. The module has an exact finite N=5 base case and a complete symbolic first-level child closure, but the positive-Grundy lemmas above are still open. Do not switch to T/U/V/D until the Q module is either proved or its obstruction is explicitly isolated. PR #5 remains Draft.
 
-### Current Q checkpoint: the even interface closes original D7
+### Current Q checkpoint: odd terminal support closes original M12
 
-[Q Section 23](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#23-the-even-five-left-interface-closes-the-central-child-30-november-2026)
-is the current entry. The new [terminal-zero theorem](CRIM4_Q_FIVE_LEFT_ODD_TERMINAL_ZERO.md)
-proves G(1^5,d,0)=1 for all odd d>=3, from the accepted conjugate
-d=1 base and one induction in steps of two. It refutes the old
-candidate I_d=(1^5,d,1)=1: the final decrement is an SG-1 option.
-No exact value of I_d follows.
+[Q Section 24](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#24-odd-terminal-support-closes-original-m12-30-november-2026)
+is the current entry. The new
+[odd support](CRIM4_Q_SIX_LEFT_M12_ODD_SUPPORT.md) proves
+G(W_d)=1 for W_d=(2,1^4,d), every odd d>=3. Its twelve
+children consist of six P rows, five with actual SG-1 replies,
+and the fixed final-deletion child of value at least 3.
 
-The [even-interface theorem](CRIM4_Q_FIVE_LEFT_EVEN_INTERFACE.md)
-proves G(X_c(5,1))=1 for even c>=4 by a complete fourteen-child
-mex with explicit terminal-zero supports. Deleting the final 1
-of X_c(5,2) reaches it. Together with the old zero and two
-options this gives G(X_c(5,2))>=3. The
-[central application](CRIM4_Q_SIX_LEFT_EVEN_CENTRAL_CLOSURE.md)
-then uses the accepted R2 equivalence to obtain G(X_c(6,2))=1.
-Thus original D7 is closed for odd d>=5; c=2/d=3 is not extended.
+The new even helpers A_c=(2,1,0,1,1,c), M_c=(2,1,2,c), and
+C_c=(2,1,1,2,c) have value 1 for all even c>=0. Each has
+its own complete mex and c->c-2 induction from an actual zero
+endpoint. The [M/C proof](CRIM4_Q_M12_EVEN_TERMINAL_SUPPORT.md)
+is separate; neither it nor A_even assumes an odd W value.
 
-For the selected X5(6,2), the nine closed exclusions are
-D1,D2,D7,D9,M56,M67,M78,M89 and final deletion. The nine open
-exclusions are D3,D4,D5,D6,D8,M12,M23,M34,M45. Old zero and
-one witnesses do not complete the parent mex while these remain.
+Deleting the last 1 of T_d=(2,1^4,d,1) reaches W_d=1,
+so G(T_d)!=1. The accepted first-merge equivalence then proves
+G(2,1^4,d,1,1)=1. Original M12 is therefore excluded from
+SG 2 for every odd d>=3, without assuming I_d=1.
 
-**Next selected breakpoint:** original D8=(1^6,5,0,1). Reuse
-its existing sixteen-child ledger and seek a valid exclusion of
-2; do not silently promote the four-left F theorem to six left.
-The other eight original obligations remain independent. In
-particular the accepted first-merge conditional reduction is
-unchanged, but its residual (2,1^4,5,1)!=1 remains unproved.
-I5=1 can no longer be proposed as its supporting certificate.
+For the selected X5(6,2), and all odd d>=5, the ten closed
+exclusions are D1,D2,D7,D9,M12,M56,M67,M78,M89 and final
+deletion. The eight open exclusions are
+D3,D4,D5,D6,D8,M23,M34,M45. At d=3 retain D7 as an
+additional open row: the accepted central theorem still needs
+even c>=4. The old even-interface/D7 route and the rejection
+of I_d=1 remain accepted and need not be reproved.
 
-Reuse all accepted supports, the completed X_d(6,0)=2 theorem
-for odd d>=3, the even zero-right row for c>=2, and the u=4
-strip. General Q!=2, exact Q=3 and the staircase conclusion
-remain open. Use new named one-step symbolic tables, actual
-replies, conjugation, exact finite DFA identities and source/domain
-checks only. No SG evaluator, recursion, exploratory game tree,
-parameter sweeps, old programs or CI. The
-[current audit](../audit/CRIM4_Q_FIVE_LEFT_EVEN_REVIEW.md)
-binds separate mathematical and publication checks. PR #5 stays
-Draft; do not merge, synchronize the base or modify main.
+**Next selected breakpoint:** original D8=(1^6,5,0,1).
+Reuse its existing sixteen-child ledger and seek a valid
+exclusion of 2. Do not promote the four-left F theorem to six
+left ones. The other seven obligations remain independent.
+
+The parent equality, general Q!=2, exact Q=3 and the staircase
+conclusion remain open. Reuse the completed zero-right and
+four-left strips. Use new named symbolic one-step tables,
+actual replies, exact DFA identities and source/domain checks.
+No SG solver/recursion, game-tree expansion, parameter sweeps,
+old test/certificate or CI execution. The
+[current audit](../audit/CRIM4_Q_M12_REVIEW.md) binds separate
+mathematical and publication checks. PR #5 stays Draft;
+do not merge, synchronize its base or modify main.

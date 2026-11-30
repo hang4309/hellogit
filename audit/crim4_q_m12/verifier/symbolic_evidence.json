@@ -1,0 +1,980 @@
+{
+  "bindings": {
+    "accepted_commit": "e3bf7bd655826ed87601ad3cf81e2b456bc33f2b",
+    "manuscripts": {
+      "odd": {
+        "path": "/workspace/scratch/ed9e1de5dec9/m12_author/CRIM4_Q_SIX_LEFT_M12_ODD_SUPPORT.md",
+        "sha256": "888f2966b824ba75629cf66b0891e5b708a7f8407c1066cfff0d95af8ab8c6d7"
+      },
+      "even": {
+        "path": "/workspace/scratch/ed9e1de5dec9/m12_c_author/CRIM4_Q_M12_EVEN_TERMINAL_SUPPORT.md",
+        "sha256": "6047b19b2715336034040bc99fff6516266c0dcef9e43e03f6d9119320d025c3"
+      }
+    },
+    "sources": {
+      "CRIM4_COMPOSITION_GAME.md": {
+        "sha256": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67",
+        "bytes": 4677
+      },
+      "crim4_family_automaton_check.py": {
+        "sha256": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66",
+        "bytes": 3490
+      },
+      "CRIM4_Q_SIX_LEFT_EVEN_BASE.md": {
+        "sha256": "ca28a7450f505eb3c8a013ab9dde8aee1384f908b1cfe5c778a541712fed6a26",
+        "bytes": 7955
+      },
+      "CRIM4_Q_SIX_LEFT_EVEN_ROW.md": {
+        "sha256": "6308267004d537603b81069b3118a760d622118e11293bfaf4f9217935ca401e",
+        "bytes": 13065
+      },
+      "CRIM4_Q_SIX_LEFT_G_RESPONSE.md": {
+        "sha256": "682f2cbb7454956a2b92b4fff56297f7535d0f51586f5c87ba4fa8797e54d6de",
+        "bytes": 9190
+      },
+      "CRIM4_Q_SIX_LEFT_MIDDLE_ONE_SUPPORT.md": {
+        "sha256": "78b71ee220b1d25ed030a037b73f5781382ca632e3ece026574ea12bacbfc37c",
+        "bytes": 12530
+      },
+      "CRIM4_Q_SIX_LEFT_TERMINAL_OBSTRUCTION.md": {
+        "sha256": "73b8e3158a5dfcacd59f4ade77dc8bb23c1bde4949eb394d04b05107eab13f74",
+        "bytes": 8775
+      },
+      "CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md": {
+        "sha256": "42ed578d2b84417d0ffb36d6b1b3a4d4f5037d38973ba4b66735e11798e6bcec",
+        "bytes": 18082
+      },
+      "CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md": {
+        "sha256": "2912c29f671820f02df65211a4445c10a92996a7e451b64e590ac26c0d0a797f",
+        "bytes": 6293
+      },
+      "CRIM4_Q_SIX_LEFT_EVEN_CENTRAL_CLOSURE.md": {
+        "sha256": "d7c151e4c3b4609c8bd061206fbf10c6faf2cc4c450c0b754f3f1babcdbc44a4",
+        "bytes": 7011
+      }
+    }
+  },
+  "tables": [
+    {
+      "name": "M0",
+      "parent": "(2,1,2,0)",
+      "domain": "integer h >= 0",
+      "raw_operations": 7,
+      "distinct_children": 6,
+      "pair_equations_checked": 21,
+      "coincidences": [
+        [
+          "M34",
+          "drop",
+          "all"
+        ]
+      ],
+      "P_children": 6,
+      "rows": [
+        {
+          "operation": "D1",
+          "child": "(1,1,2,0)",
+          "mode": "P",
+          "variable_block": null,
+          "final_state": 2,
+          "is_P": true
+        },
+        {
+          "operation": "D2",
+          "child": "(2,0,2,0)",
+          "mode": "P",
+          "variable_block": null,
+          "final_state": 2,
+          "is_P": true
+        },
+        {
+          "operation": "D3",
+          "child": "(2,1,1,0)",
+          "mode": "P",
+          "variable_block": null,
+          "final_state": 2,
+          "is_P": true
+        },
+        {
+          "operation": "M12",
+          "child": "(3,2,0)",
+          "mode": "P",
+          "variable_block": null,
+          "final_state": 2,
+          "is_P": true
+        },
+        {
+          "operation": "M23",
+          "child": "(2,3,0)",
+          "mode": "P",
+          "variable_block": null,
+          "final_state": 2,
+          "is_P": true
+        },
+        {
+          "operation": "M34",
+          "child": "(2,1,2)",
+          "mode": "P",
+          "variable_block": null,
+          "final_state": 2,
+          "is_P": true
+        },
+        {
+          "operation": "drop",
+          "child": "(2,1,2)",
+          "mode": "P",
+          "variable_block": null,
+          "final_state": 2,
+          "is_P": true
+        }
+      ]
+    },
+    {
+      "name": "M_even",
+      "parent": "(2,1,2,2h+2)",
+      "domain": "integer h >= 0",
+      "raw_operations": 8,
+      "distinct_children": 8,
+      "pair_equations_checked": 28,
+      "coincidences": [],
+      "P_children": 7,
+      "rows": [
+        {
+          "operation": "D1",
+          "child": "(1,1,2,2h+2)",
+          "mode": "P",
+          "variable_block": {
+            "prefix_state": 5,
+            "minimum_exponent": 2,
+            "after_minimum": 5,
+            "after_EE": 5
+          },
+          "final_state": 2,
+          "is_P": true
+        },
+        {
+          "operation": "D2",
+          "child": "(2,0,2,2h+2)",
+          "mode": "P",
+          "variable_block": {
+            "prefix_state": 5,
+            "minimum_exponent": 2,
+            "after_minimum": 5,
+            "after_EE": 5
+          },
+          "final_state": 2,
+          "is_P": true
+        },
+        {
+          "operation": "D3",
+          "child": "(2,1,1,2h+2)",
+          "mode": "P",
+          "variable_block": {
+            "prefix_state": 5,
+            "minimum_exponent": 2,
+            "after_minimum": 5,
+            "after_EE": 5
+          },
+          "final_state": 2,
+          "is_P": true
+        },
+        {
+          "operation": "D4",
+          "child": "(2,1,2,2h+1)",
+          "mode": "reply",
+          "variable_block": {
+            "prefix_state": 2,
+            "minimum_exponent": 1,
+            "after_minimum": 4,
+            "after_EE": 4
+          },
+          "final_state": 8,
+          "is_P": false
+        },
+        {
+          "operation": "M12",
+          "child": "(3,2,2h+2)",
+          "mode": "P",
+          "variable_block": {
+            "prefix_state": 5,
+            "minimum_exponent": 2,
+            "after_minimum": 5,
+            "after_EE": 5
+          },
+          "final_state": 2,
+          "is_P": true
+        },
+        {
+          "operation": "M23",
+          "child": "(2,3,2h+2)",
+          "mode": "P",
+          "variable_block": {
+            "prefix_state": 5,
+            "minimum_exponent": 2,
+            "after_minimum": 5,
+            "after_EE": 5
+          },
+          "final_state": 2,
+          "is_P": true
+        },
+        {
+          "operation": "M34",
+          "child": "(2,1,2h+4)",
+          "mode": "P",
+          "variable_block": {
+            "prefix_state": 5,
+            "minimum_exponent": 4,
+            "after_minimum": 5,
+            "after_EE": 5
+          },
+          "final_state": 2,
+          "is_P": true
+        },
+        {
+          "operation": "drop",
+          "child": "(2,1,2)",
+          "mode": "P",
+          "variable_block": null,
+          "final_state": 2,
+          "is_P": true
+        }
+      ]
+    },
+    {
+      "name": "C_even",
+      "parent": "(2,1,1,2,2h+2)",
+      "domain": "integer h >= 0",
+      "raw_operations": 10,
+      "distinct_children": 10,
+      "pair_equations_checked": 45,
+      "coincidences": [],
+      "P_children": 8,
+      "rows": [
+        {
+          "operation": "D1",
+          "child": "(1,1,1,2,2h+2)",
+          "mode": "reply",
+          "variable_block": {
+            "prefix_state": 12,
+            "minimum_exponent": 2,
+            "after_minimum": 12,
+            "after_EE": 12
+          },
+          "final_state": 9,
+          "is_P": false
+        },
+        {
+          "operation": "D2",
+          "child": "(2,0,1,2,2h+2)",
+          "mode": "P",
+          "variable_block": {
+            "prefix_state": 5,
+            "minimum_exponent": 2,
+            "after_minimum": 5,
+            "after_EE": 5
+          },
+          "final_state": 2,
+          "is_P": true
+        },
+        {
+          "operation": "D3",
+          "child": "(2,1,0,2,2h+2)",
+          "mode": "P",
+          "variable_block": {
+            "prefix_state": 5,
+            "minimum_exponent": 2,
+            "after_minimum": 5,
+            "after_EE": 5
+          },
+          "final_state": 2,
+          "is_P": true
+        },
+        {
+          "operation": "D4",
+          "child": "(2,1,1,1,2h+2)",
+          "mode": "P",
+          "variable_block": {
+            "prefix_state": 5,
+            "minimum_exponent": 2,
+            "after_minimum": 5,
+            "after_EE": 5
+          },
+          "final_state": 2,
+          "is_P": true
+        },
+        {
+          "operation": "D5",
+          "child": "(2,1,1,2,2h+1)",
+          "mode": "reply",
+          "variable_block": {
+            "prefix_state": 2,
+            "minimum_exponent": 1,
+            "after_minimum": 4,
+            "after_EE": 4
+          },
+          "final_state": 8,
+          "is_P": false
+        },
+        {
+          "operation": "M12",
+          "child": "(3,1,2,2h+2)",
+          "mode": "P",
+          "variable_block": {
+            "prefix_state": 5,
+            "minimum_exponent": 2,
+            "after_minimum": 5,
+            "after_EE": 5
+          },
+          "final_state": 2,
+          "is_P": true
+        },
+        {
+          "operation": "M23",
+          "child": "(2,2,2,2h+2)",
+          "mode": "P",
+          "variable_block": {
+            "prefix_state": 5,
+            "minimum_exponent": 2,
+            "after_minimum": 5,
+            "after_EE": 5
+          },
+          "final_state": 2,
+          "is_P": true
+        },
+        {
+          "operation": "M34",
+          "child": "(2,1,3,2h+2)",
+          "mode": "P",
+          "variable_block": {
+            "prefix_state": 5,
+            "minimum_exponent": 2,
+            "after_minimum": 5,
+            "after_EE": 5
+          },
+          "final_state": 2,
+          "is_P": true
+        },
+        {
+          "operation": "M45",
+          "child": "(2,1,1,2h+4)",
+          "mode": "P",
+          "variable_block": {
+            "prefix_state": 5,
+            "minimum_exponent": 4,
+            "after_minimum": 5,
+            "after_EE": 5
+          },
+          "final_state": 2,
+          "is_P": true
+        },
+        {
+          "operation": "drop",
+          "child": "(2,1,1,2)",
+          "mode": "P",
+          "variable_block": null,
+          "final_state": 2,
+          "is_P": true
+        }
+      ]
+    },
+    {
+      "name": "A_even",
+      "parent": "(2,1,0,1,1,2h+2)",
+      "domain": "integer h >= 0",
+      "raw_operations": 11,
+      "distinct_children": 10,
+      "pair_equations_checked": 55,
+      "coincidences": [
+        [
+          "M23",
+          "M34",
+          "all"
+        ]
+      ],
+      "P_children": 8,
+      "rows": [
+        {
+          "operation": "D1",
+          "child": "(1,1,0,1,1,2h+2)",
+          "mode": "reply",
+          "variable_block": {
+            "prefix_state": 12,
+            "minimum_exponent": 2,
+            "after_minimum": 12,
+            "after_EE": 12
+          },
+          "final_state": 9,
+          "is_P": false
+        },
+        {
+          "operation": "D2",
+          "child": "(2,0,0,1,1,2h+2)",
+          "mode": "P",
+          "variable_block": {
+            "prefix_state": 5,
+            "minimum_exponent": 2,
+            "after_minimum": 5,
+            "after_EE": 5
+          },
+          "final_state": 2,
+          "is_P": true
+        },
+        {
+          "operation": "D4",
+          "child": "(2,1,0,0,1,2h+2)",
+          "mode": "P",
+          "variable_block": {
+            "prefix_state": 5,
+            "minimum_exponent": 2,
+            "after_minimum": 5,
+            "after_EE": 5
+          },
+          "final_state": 2,
+          "is_P": true
+        },
+        {
+          "operation": "D5",
+          "child": "(2,1,0,1,0,2h+2)",
+          "mode": "P",
+          "variable_block": {
+            "prefix_state": 5,
+            "minimum_exponent": 2,
+            "after_minimum": 5,
+            "after_EE": 5
+          },
+          "final_state": 2,
+          "is_P": true
+        },
+        {
+          "operation": "D6",
+          "child": "(2,1,0,1,1,2h+1)",
+          "mode": "reply",
+          "variable_block": {
+            "prefix_state": 2,
+            "minimum_exponent": 1,
+            "after_minimum": 4,
+            "after_EE": 4
+          },
+          "final_state": 8,
+          "is_P": false
+        },
+        {
+          "operation": "M12",
+          "child": "(3,0,1,1,2h+2)",
+          "mode": "P",
+          "variable_block": {
+            "prefix_state": 5,
+            "minimum_exponent": 2,
+            "after_minimum": 5,
+            "after_EE": 5
+          },
+          "final_state": 2,
+          "is_P": true
+        },
+        {
+          "operation": "M23",
+          "child": "(2,1,1,1,2h+2)",
+          "mode": "P",
+          "variable_block": {
+            "prefix_state": 5,
+            "minimum_exponent": 2,
+            "after_minimum": 5,
+            "after_EE": 5
+          },
+          "final_state": 2,
+          "is_P": true
+        },
+        {
+          "operation": "M34",
+          "child": "(2,1,1,1,2h+2)",
+          "mode": "P",
+          "variable_block": {
+            "prefix_state": 5,
+            "minimum_exponent": 2,
+            "after_minimum": 5,
+            "after_EE": 5
+          },
+          "final_state": 2,
+          "is_P": true
+        },
+        {
+          "operation": "M45",
+          "child": "(2,1,0,2,2h+2)",
+          "mode": "P",
+          "variable_block": {
+            "prefix_state": 5,
+            "minimum_exponent": 2,
+            "after_minimum": 5,
+            "after_EE": 5
+          },
+          "final_state": 2,
+          "is_P": true
+        },
+        {
+          "operation": "M56",
+          "child": "(2,1,0,1,2h+3)",
+          "mode": "P",
+          "variable_block": {
+            "prefix_state": 8,
+            "minimum_exponent": 3,
+            "after_minimum": 5,
+            "after_EE": 5
+          },
+          "final_state": 2,
+          "is_P": true
+        },
+        {
+          "operation": "drop",
+          "child": "(2,1,0,1,1)",
+          "mode": "P",
+          "variable_block": null,
+          "final_state": 2,
+          "is_P": true
+        }
+      ]
+    },
+    {
+      "name": "W_odd",
+      "parent": "(2,1,1,1,1,2h+3)",
+      "domain": "integer h >= 0",
+      "raw_operations": 12,
+      "distinct_children": 12,
+      "pair_equations_checked": 66,
+      "coincidences": [],
+      "P_children": 6,
+      "rows": [
+        {
+          "operation": "D1",
+          "child": "(1,1,1,1,1,2h+3)",
+          "mode": "P",
+          "variable_block": {
+            "prefix_state": 3,
+            "minimum_exponent": 3,
+            "after_minimum": 11,
+            "after_EE": 11
+          },
+          "final_state": 14,
+          "is_P": true
+        },
+        {
+          "operation": "D2",
+          "child": "(2,0,1,1,1,2h+3)",
+          "mode": "P",
+          "variable_block": {
+            "prefix_state": 8,
+            "minimum_exponent": 3,
+            "after_minimum": 5,
+            "after_EE": 5
+          },
+          "final_state": 2,
+          "is_P": true
+        },
+        {
+          "operation": "D3",
+          "child": "(2,1,0,1,1,2h+3)",
+          "mode": "reply",
+          "variable_block": {
+            "prefix_state": 2,
+            "minimum_exponent": 3,
+            "after_minimum": 4,
+            "after_EE": 4
+          },
+          "final_state": 8,
+          "is_P": false
+        },
+        {
+          "operation": "D4",
+          "child": "(2,1,1,0,1,2h+3)",
+          "mode": "P",
+          "variable_block": {
+            "prefix_state": 8,
+            "minimum_exponent": 3,
+            "after_minimum": 5,
+            "after_EE": 5
+          },
+          "final_state": 2,
+          "is_P": true
+        },
+        {
+          "operation": "D5",
+          "child": "(2,1,1,1,0,2h+3)",
+          "mode": "reply",
+          "variable_block": {
+            "prefix_state": 2,
+            "minimum_exponent": 3,
+            "after_minimum": 4,
+            "after_EE": 4
+          },
+          "final_state": 8,
+          "is_P": false
+        },
+        {
+          "operation": "D6",
+          "child": "(2,1,1,1,1,2h+2)",
+          "mode": "P",
+          "variable_block": {
+            "prefix_state": 5,
+            "minimum_exponent": 2,
+            "after_minimum": 5,
+            "after_EE": 5
+          },
+          "final_state": 2,
+          "is_P": true
+        },
+        {
+          "operation": "M12",
+          "child": "(3,1,1,1,2h+3)",
+          "mode": "reply",
+          "variable_block": {
+            "prefix_state": 2,
+            "minimum_exponent": 3,
+            "after_minimum": 4,
+            "after_EE": 4
+          },
+          "final_state": 8,
+          "is_P": false
+        },
+        {
+          "operation": "M23",
+          "child": "(2,2,1,1,2h+3)",
+          "mode": "reply",
+          "variable_block": {
+            "prefix_state": 2,
+            "minimum_exponent": 3,
+            "after_minimum": 4,
+            "after_EE": 4
+          },
+          "final_state": 8,
+          "is_P": false
+        },
+        {
+          "operation": "M34",
+          "child": "(2,1,2,1,2h+3)",
+          "mode": "P",
+          "variable_block": {
+            "prefix_state": 8,
+            "minimum_exponent": 3,
+            "after_minimum": 5,
+            "after_EE": 5
+          },
+          "final_state": 2,
+          "is_P": true
+        },
+        {
+          "operation": "M45",
+          "child": "(2,1,1,2,2h+3)",
+          "mode": "reply",
+          "variable_block": {
+            "prefix_state": 2,
+            "minimum_exponent": 3,
+            "after_minimum": 4,
+            "after_EE": 4
+          },
+          "final_state": 8,
+          "is_P": false
+        },
+        {
+          "operation": "M56",
+          "child": "(2,1,1,1,2h+4)",
+          "mode": "P",
+          "variable_block": {
+            "prefix_state": 5,
+            "minimum_exponent": 4,
+            "after_minimum": 5,
+            "after_EE": 5
+          },
+          "final_state": 2,
+          "is_P": true
+        },
+        {
+          "operation": "drop",
+          "child": "(2,1,1,1,1)",
+          "mode": "bound",
+          "variable_block": null,
+          "final_state": 5,
+          "is_P": false
+        }
+      ]
+    }
+  ],
+  "literal_replies": [
+    {
+      "table": "M_even",
+      "child_operation": "D4",
+      "reply_operation": "D4",
+      "from": "(2,1,2,2h+1)",
+      "to": "(2,1,2,2h+0)",
+      "value_one_source": "M_even induction",
+      "source_domain": {
+        "parameter": "2h+0",
+        "minimum": 0,
+        "parity": 0
+      }
+    },
+    {
+      "table": "C_even",
+      "child_operation": "D1",
+      "reply_operation": "M12",
+      "from": "(1,1,1,2,2h+2)",
+      "to": "(2,1,2,2h+2)",
+      "value_one_source": "completed M_even",
+      "source_domain": {
+        "parameter": "2h+2",
+        "minimum": 0,
+        "parity": 0
+      }
+    },
+    {
+      "table": "C_even",
+      "child_operation": "D5",
+      "reply_operation": "D5",
+      "from": "(2,1,1,2,2h+1)",
+      "to": "(2,1,1,2,2h+0)",
+      "value_one_source": "C_even induction",
+      "source_domain": {
+        "parameter": "2h+0",
+        "minimum": 0,
+        "parity": 0
+      }
+    },
+    {
+      "table": "A_even",
+      "child_operation": "D1",
+      "reply_operation": "M12",
+      "from": "(1,1,0,1,1,2h+2)",
+      "to": "(2,0,1,1,2h+2)",
+      "value_one_source": "accepted V_even",
+      "source_domain": {
+        "parameter": "2h+2",
+        "minimum": 0,
+        "parity": 0
+      }
+    },
+    {
+      "table": "A_even",
+      "child_operation": "D6",
+      "reply_operation": "D6",
+      "from": "(2,1,0,1,1,2h+1)",
+      "to": "(2,1,0,1,1,2h+0)",
+      "value_one_source": "A_even induction",
+      "source_domain": {
+        "parameter": "2h+0",
+        "minimum": 0,
+        "parity": 0
+      }
+    },
+    {
+      "table": "W_odd",
+      "child_operation": "D3",
+      "reply_operation": "D6",
+      "from": "(2,1,0,1,1,2h+3)",
+      "to": "(2,1,0,1,1,2h+2)",
+      "value_one_source": "completed A_even",
+      "source_domain": {
+        "parameter": "2h+2",
+        "minimum": 0,
+        "parity": 0
+      }
+    },
+    {
+      "table": "W_odd",
+      "child_operation": "D5",
+      "reply_operation": "D6",
+      "from": "(2,1,1,1,0,2h+3)",
+      "to": "(2,1,1,1,0,2h+2)",
+      "value_one_source": "accepted G_even",
+      "source_domain": {
+        "parameter": "2h+2",
+        "minimum": 0,
+        "parity": 0
+      }
+    },
+    {
+      "table": "W_odd",
+      "child_operation": "M12",
+      "reply_operation": "D5",
+      "from": "(3,1,1,1,2h+3)",
+      "to": "(3,1,1,1,2h+2)",
+      "value_one_source": "accepted R_even",
+      "source_domain": {
+        "parameter": "2h+2",
+        "minimum": 0,
+        "parity": 0
+      }
+    },
+    {
+      "table": "W_odd",
+      "child_operation": "M23",
+      "reply_operation": "D4",
+      "from": "(2,2,1,1,2h+3)",
+      "to": "(2,2,1,0,2h+3)",
+      "value_one_source": "accepted Y_odd",
+      "source_domain": {
+        "parameter": "2h+3",
+        "minimum": 3,
+        "parity": 1
+      }
+    },
+    {
+      "table": "W_odd",
+      "child_operation": "M45",
+      "reply_operation": "D5",
+      "from": "(2,1,1,2,2h+3)",
+      "to": "(2,1,1,2,2h+2)",
+      "value_one_source": "completed C_even",
+      "source_domain": {
+        "parameter": "2h+2",
+        "minimum": 0,
+        "parity": 0
+      }
+    }
+  ],
+  "induction_boundaries": [
+    {
+      "family": "M_even",
+      "rank": "c/2",
+      "rank_decrease": 1,
+      "target_parameter": "2h+0",
+      "minimum_target": 0,
+      "base": "(2,1,2,0)",
+      "trailing_zero_retained": true
+    },
+    {
+      "family": "C_even",
+      "rank": "c/2",
+      "rank_decrease": 1,
+      "target_parameter": "2h+0",
+      "minimum_target": 0,
+      "base": "(2,1,1,2,0)",
+      "trailing_zero_retained": true
+    },
+    {
+      "family": "A_even",
+      "rank": "c/2",
+      "rank_decrease": 1,
+      "target_parameter": "2h+0",
+      "minimum_target": 0,
+      "base": "(2,1,0,1,1,0)",
+      "trailing_zero_retained": true
+    }
+  ],
+  "final_links": {
+    "odd_J": [
+      "(2,1,1,2,2h+3)",
+      "D5",
+      "(2,1,1,2,2h+2)"
+    ],
+    "T_reply": [
+      "(2,1,1,1,1,2h+3,1)",
+      "drop",
+      "(2,1,1,1,1,2h+3)"
+    ],
+    "original_M12": [
+      "(1,1,1,1,1,1,2h+3,1,1)",
+      "M12",
+      "(2,1,1,1,1,2h+3,1,1)"
+    ],
+    "accepted_iff_domain": "odd d >= 3",
+    "new_M12_domain": "odd d >= 3"
+  },
+  "dependencies": {
+    "M0": [],
+    "C0_fixed": [],
+    "A0_fixed": [],
+    "V_even_fixed": [],
+    "R_even_fixed": [],
+    "G_even_fixed": [],
+    "Y_odd_fixed": [],
+    "P0_bound_fixed": [],
+    "L_iff_fixed": [],
+    "M_even": [
+      "M0"
+    ],
+    "C_even": [
+      "C0_fixed",
+      "M_even"
+    ],
+    "A_even": [
+      "A0_fixed",
+      "V_even_fixed"
+    ],
+    "W_odd": [
+      "C_even",
+      "A_even",
+      "R_even_fixed",
+      "G_even_fixed",
+      "Y_odd_fixed",
+      "P0_bound_fixed"
+    ],
+    "T_not_one": [
+      "W_odd"
+    ],
+    "L_one": [
+      "T_not_one",
+      "L_iff_fixed"
+    ],
+    "M12_not_two": [
+      "L_one"
+    ]
+  },
+  "dependency_order": [
+    "M0",
+    "C0_fixed",
+    "A0_fixed",
+    "V_even_fixed",
+    "R_even_fixed",
+    "G_even_fixed",
+    "Y_odd_fixed",
+    "P0_bound_fixed",
+    "L_iff_fixed",
+    "M_even",
+    "A_even",
+    "C_even",
+    "W_odd",
+    "T_not_one",
+    "L_one",
+    "M12_not_two"
+  ],
+  "parent_ledger": {
+    "old_closed_count": 8,
+    "newly_closed": "M12",
+    "odd_d_ge5": {
+      "closed": 10,
+      "open": [
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D8",
+        "M23",
+        "M34",
+        "M45"
+      ]
+    },
+    "d3": {
+      "closed": 9,
+      "open": [
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "D8",
+        "M23",
+        "M34",
+        "M45"
+      ],
+      "D7": "outside accepted domain"
+    }
+  },
+  "accepted_scope": [
+    "M_even = C_even = A_even = 1 for all even c >= 0",
+    "W_odd = 1 for all odd d >= 3",
+    "T_odd != 1 and original M12 L_odd = 1 for all odd d >= 3"
+  ],
+  "limitations": [
+    "Relative to accepted P/N and positive source theorems at the fixed commit",
+    "No Lean kernel check or human certification",
+    "No SG evaluation or parameter sampling"
+  ]
+}

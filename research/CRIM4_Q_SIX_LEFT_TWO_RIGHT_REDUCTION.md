@@ -1,5 +1,11 @@
 # Q: the exact eighteen-child reduction for X_d(6,2)
 
+**Current update:** this is the historical eight-closed-row ledger.
+[Q Section 24](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#24-odd-terminal-support-closes-original-m12-30-november-2026)
+adds D7 for odd d>=5 and M12 for odd d>=3. The selected X5(6,2)
+therefore has ten closed exclusions and eight open; at d=3 D7
+additionally remains open. The original table below is preserved.
+
 **Status:** independently reviewed for the stated auxiliary lemmas,
 conditional reductions and certificate obstructions. The target
 X5(6,2)=2 remains unproved. See the
