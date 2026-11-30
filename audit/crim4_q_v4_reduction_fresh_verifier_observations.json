@@ -1,0 +1,2327 @@
+{
+  "verdict": "PASS as an exact symbolic reduction, conditional on the new C theorem as a separately verified input",
+  "fixed_checkpoint": "ab45922aec042178ac06f29c9feb0e1c6838ca04",
+  "fixed_source_hashes": [
+    {
+      "path": "research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md",
+      "git_blob": "429cf4fd7d0cd1e26ed14d0b456dd130a4bbac8b",
+      "sha256": "9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415"
+    },
+    {
+      "path": "research/CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md",
+      "git_blob": "5752ab299adbf5df0d0ac3e43bbe7eb8c089386b",
+      "sha256": "8b8edb6232abf95dd0000267d123f4fda0032efaf223530adc88b1369ea16fb1"
+    },
+    {
+      "path": "research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md",
+      "git_blob": "c0c4c4636483c49ecedff9ce76bb04a72527450f",
+      "sha256": "2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e"
+    },
+    {
+      "path": "research/CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md",
+      "git_blob": "1580ff60b006fdb79986e6ea25216db50dd090a1",
+      "sha256": "ba5afa2100691d0b2dfd81afb7ab5f86425759957eac5b03fceb0bb3872d06e9"
+    },
+    {
+      "path": "research/CRIM4_Q_LAST_LEFT_MERGE_AND_BASE.md",
+      "git_blob": "0919c362055986df334ae5027b2307da689b18e0",
+      "sha256": "4d5c87a883f4c8adb4708cb36489ce093af4ed2e83cbce2b89857a63be6db3d1"
+    },
+    {
+      "path": "research/CRIM4_Q_FIRST_LEFT_MERGE.md",
+      "git_blob": "a2b304bc3994134540f1046c5e6cbcb23bf9933d",
+      "sha256": "8b5e83a54f9a343a70f56cdedcabc22eb7d27a097023e1c886658c52ea764617"
+    },
+    {
+      "path": "research/crim4_family_automaton_check.py",
+      "git_blob": "9459698413a1b79342040f4b42795613d9b00e45",
+      "sha256": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66"
+    }
+  ],
+  "new_inputs": [
+    {
+      "path_at_execution": "/workspace/scratch/261f044369bd/q_v4_reduction_final.md",
+      "sha256": "813a86f610cd37b8ef7ecb968beb4ba39832e982ebba06f8c17486bf4453d6fd",
+      "draft_sha256": "474d8003a19084a4c085280eeb2a7c15a882de5525234118b949fdca4be00ace",
+      "delta": "none or exact one Status line"
+    },
+    {
+      "path_at_execution": "/workspace/scratch/261f044369bd/q_v4_dc_strip_final.md",
+      "sha256": "e9971dfa4d6a519c3337f92ab5ca858f82d3c5a66ef0d40566271a808ce27ccf",
+      "draft_sha256": "182a26140078df35ba7648e0c8328ac866fd55532a2ba1ae1cfa61c715c54753",
+      "delta": "none or exact one Status line"
+    },
+    {
+      "path_at_execution": "/workspace/scratch/261f044369bd/q_v4_suffix_final.md",
+      "sha256": "123ec6148083ada4af4b1b15d160027b31175b3b7eeca7fcdd7c4456d9e55a96"
+    }
+  ],
+  "universal_parameters": {
+    "d": "5+2h, h an arbitrary nonnegative integer",
+    "n_in_prefix_table": "4+2k, k an arbitrary nonnegative integer",
+    "n_in_eighteen_child_table": 4
+  },
+  "prefix_rows": [
+    {
+      "row": 1,
+      "first_letter": "E1",
+      "child_head": [
+        "1",
+        "1",
+        "1",
+        "5+2h"
+      ],
+      "second_operation": "dec",
+      "second_coordinate": 1,
+      "target_head": [
+        "1",
+        "1",
+        "5+2h"
+      ],
+      "tail": "1^(4+2k), k>=0, unchanged on both moves",
+      "classification": "old S2 strip, SG2",
+      "target_central_domain": "odd >=5"
+    },
+    {
+      "row": 2,
+      "first_letter": "E2",
+      "child_head": [
+        "1",
+        "0",
+        "1",
+        "1",
+        "5+2h"
+      ],
+      "second_operation": "dec",
+      "second_coordinate": 1,
+      "target_head": [
+        "1",
+        "1",
+        "5+2h"
+      ],
+      "tail": "1^(4+2k), k>=0, unchanged on both moves",
+      "classification": "old S2 strip, SG2",
+      "target_central_domain": "odd >=5"
+    },
+    {
+      "row": 3,
+      "first_letter": "E3",
+      "child_head": [
+        "1",
+        "1",
+        "0",
+        "1",
+        "5+2h"
+      ],
+      "second_operation": "dec",
+      "second_coordinate": 4,
+      "target_head": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "5+2h"
+      ],
+      "tail": "1^(4+2k), k>=0, unchanged on both moves",
+      "classification": "new C strip, SG2",
+      "target_central_domain": "odd >=5"
+    },
+    {
+      "row": 4,
+      "first_letter": "E4",
+      "child_head": [
+        "1",
+        "1",
+        "1",
+        "0",
+        "5+2h"
+      ],
+      "second_operation": "dec",
+      "second_coordinate": 3,
+      "target_head": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "5+2h"
+      ],
+      "tail": "1^(4+2k), k>=0, unchanged on both moves",
+      "classification": "new C strip, SG2",
+      "target_central_domain": "odd >=5"
+    },
+    {
+      "row": 5,
+      "first_letter": "N1",
+      "child_head": [
+        "2",
+        "1",
+        "1",
+        "5+2h"
+      ],
+      "second_operation": "merge",
+      "second_coordinate": 1,
+      "target_head": [
+        "3",
+        "1",
+        "5+2h"
+      ],
+      "tail": "1^(4+2k), k>=0, unchanged on both moves",
+      "classification": "candidate R strip, UNPROVED",
+      "target_central_domain": "odd >=5"
+    },
+    {
+      "row": 6,
+      "first_letter": "N2",
+      "child_head": [
+        "1",
+        "2",
+        "1",
+        "5+2h"
+      ],
+      "second_operation": "merge",
+      "second_coordinate": 1,
+      "target_head": [
+        "3",
+        "1",
+        "5+2h"
+      ],
+      "tail": "1^(4+2k), k>=0, unchanged on both moves",
+      "classification": "candidate R strip, UNPROVED",
+      "target_central_domain": "odd >=5"
+    },
+    {
+      "row": 7,
+      "first_letter": "N3",
+      "child_head": [
+        "1",
+        "1",
+        "2",
+        "5+2h"
+      ],
+      "second_operation": "merge",
+      "second_coordinate": 3,
+      "target_head": [
+        "1",
+        "1",
+        "7+2h"
+      ],
+      "tail": "1^(4+2k), k>=0, unchanged on both moves",
+      "classification": "old S2 strip, SG2",
+      "target_central_domain": "odd >=5"
+    },
+    {
+      "row": 8,
+      "first_letter": "N4",
+      "child_head": [
+        "1",
+        "1",
+        "1",
+        "6+2h"
+      ],
+      "second_operation": "merge",
+      "second_coordinate": 3,
+      "target_head": [
+        "1",
+        "1",
+        "7+2h"
+      ],
+      "tail": "1^(4+2k), k>=0, unchanged on both moves",
+      "classification": "old S2 strip, SG2",
+      "target_central_domain": "odd >=5"
+    }
+  ],
+  "eighteen_rows": [
+    {
+      "row": 1,
+      "move": "D1",
+      "child": [
+        "1",
+        "1",
+        "1",
+        "5+2h",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "classification": "SG0",
+      "origin": "old",
+      "contract": "odd d>=5; outer total 7 odd",
+      "DFA_states": [
+        14
+      ],
+      "EE_closure_edges": [
+        [
+          [
+            11,
+            11
+          ]
+        ]
+      ]
+    },
+    {
+      "row": 2,
+      "move": "D2",
+      "child": [
+        "1",
+        "0",
+        "1",
+        "1",
+        "5+2h",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "classification": "SG!=2",
+      "origin": "old",
+      "reply": "dec",
+      "reply_coordinate": 1,
+      "target": [
+        "1",
+        "1",
+        "5+2h",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "contract": "old S2 X_d(2,4)=2",
+      "single_reply_legal": true
+    },
+    {
+      "row": 3,
+      "move": "D3",
+      "child": [
+        "1",
+        "1",
+        "0",
+        "1",
+        "5+2h",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "classification": "SG!=2",
+      "origin": "C",
+      "reply": "dec",
+      "reply_coordinate": 4,
+      "target": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "5+2h",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "contract": "new C X strip, odd d>=5,n=4",
+      "single_reply_legal": true
+    },
+    {
+      "row": 4,
+      "move": "D4",
+      "child": [
+        "1",
+        "1",
+        "1",
+        "0",
+        "5+2h",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "classification": "SG!=2",
+      "origin": "C",
+      "reply": "dec",
+      "reply_coordinate": 3,
+      "target": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "5+2h",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "contract": "new C X strip, odd d>=5,n=4",
+      "single_reply_legal": true
+    },
+    {
+      "row": 5,
+      "move": "D5",
+      "child": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "4+2h",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "classification": "SG!=2",
+      "origin": "old",
+      "contract": "Closure X_c(4,b)!=2, c=4+2h even>=4,b=4>=1"
+    },
+    {
+      "row": 6,
+      "move": "D6",
+      "child": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "5+2h",
+        "0",
+        "1",
+        "1",
+        "1"
+      ],
+      "classification": "SG!=2",
+      "origin": "Z",
+      "reply": "dec",
+      "reply_coordinate": 8,
+      "target": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "5+2h",
+        "0",
+        "1",
+        "0",
+        "1"
+      ],
+      "contract": "new A Z_d(0,1)=2",
+      "single_reply_legal": true
+    },
+    {
+      "row": 7,
+      "move": "D7",
+      "child": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "5+2h",
+        "1",
+        "0",
+        "1",
+        "1"
+      ],
+      "classification": "SG!=2",
+      "origin": "old",
+      "reply": "dec",
+      "reply_coordinate": 8,
+      "target": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "5+2h",
+        "1",
+        "0",
+        "0",
+        "1"
+      ],
+      "contract": "old A F_(d,2)(1)=2",
+      "single_reply_legal": true
+    },
+    {
+      "row": 8,
+      "move": "D8",
+      "child": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "5+2h",
+        "1",
+        "1",
+        "0",
+        "1"
+      ],
+      "classification": "SG!=2",
+      "origin": "old",
+      "reply": "dec",
+      "reply_coordinate": 5,
+      "target": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "4+2h",
+        "1",
+        "1",
+        "0",
+        "1"
+      ],
+      "contract": "old A F_(d-1,1)(2)=2",
+      "single_reply_legal": true
+    },
+    {
+      "row": 9,
+      "move": "D9",
+      "child": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "5+2h",
+        "1",
+        "1",
+        "1",
+        "0"
+      ],
+      "classification": "SG1",
+      "origin": "old",
+      "contract": "Old OAE-prefix terminal-zero lift, d odd>=3, n=3 odd>=1"
+    },
+    {
+      "row": 10,
+      "move": "M1,2",
+      "child": [
+        "2",
+        "1",
+        "1",
+        "5+2h",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "classification": "UNRESOLVED",
+      "origin": "unresolved",
+      "reply": "merge",
+      "reply_coordinate": 1,
+      "target": [
+        "3",
+        "1",
+        "5+2h",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "contract": "candidate R X strip; value 2 unproved",
+      "single_reply_legal": true
+    },
+    {
+      "row": 11,
+      "move": "M2,3",
+      "child": [
+        "1",
+        "2",
+        "1",
+        "5+2h",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "classification": "UNRESOLVED",
+      "origin": "unresolved",
+      "reply": "merge",
+      "reply_coordinate": 1,
+      "target": [
+        "3",
+        "1",
+        "5+2h",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "contract": "candidate R X strip; value 2 unproved",
+      "single_reply_legal": true
+    },
+    {
+      "row": 12,
+      "move": "M3,4",
+      "child": [
+        "1",
+        "1",
+        "2",
+        "5+2h",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "classification": "SG!=2",
+      "origin": "old",
+      "reply": "merge",
+      "reply_coordinate": 3,
+      "target": [
+        "1",
+        "1",
+        "7+2h",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "contract": "old S2 X_(d+2)(2,4)=2",
+      "single_reply_legal": true
+    },
+    {
+      "row": 13,
+      "move": "M4,5",
+      "child": [
+        "1",
+        "1",
+        "1",
+        "6+2h",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "classification": "SG!=2",
+      "origin": "old",
+      "reply": "merge",
+      "reply_coordinate": 3,
+      "target": [
+        "1",
+        "1",
+        "7+2h",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "contract": "old S2 X_(d+2)(2,4)=2",
+      "single_reply_legal": true
+    },
+    {
+      "row": 14,
+      "move": "M5,6",
+      "child": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "6+2h",
+        "1",
+        "1",
+        "1"
+      ],
+      "classification": "SG!=2",
+      "origin": "old",
+      "contract": "Closure X_c(4,b)!=2, c=6+2h even>=4,b=3>=1"
+    },
+    {
+      "row": 15,
+      "move": "M6,7",
+      "child": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "5+2h",
+        "2",
+        "1",
+        "1"
+      ],
+      "classification": "UNRESOLVED",
+      "origin": "unresolved",
+      "reply": "dec",
+      "reply_coordinate": 7,
+      "target": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "5+2h",
+        "2",
+        "0",
+        "1"
+      ],
+      "contract": "candidate A J_d(0,0); value 2 unproved",
+      "single_reply_legal": true
+    },
+    {
+      "row": 16,
+      "move": "M7,8",
+      "child": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "5+2h",
+        "1",
+        "2",
+        "1"
+      ],
+      "classification": "UNRESOLVED",
+      "origin": "unresolved",
+      "reply": "dec",
+      "reply_coordinate": 5,
+      "target": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "4+2h",
+        "1",
+        "2",
+        "1"
+      ],
+      "contract": "candidate A E_(d-1)(1); value 2 unproved",
+      "single_reply_legal": true
+    },
+    {
+      "row": 17,
+      "move": "M8,9",
+      "child": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "5+2h",
+        "1",
+        "1",
+        "2"
+      ],
+      "classification": "SG!=2",
+      "origin": "old",
+      "reply": "delete final 2",
+      "target": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "5+2h",
+        "1",
+        "1"
+      ],
+      "contract": "old X_d(4,2)=2, odd d>=5"
+    },
+    {
+      "row": 18,
+      "move": "Delete final 1",
+      "child": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "5+2h",
+        "1",
+        "1",
+        "1"
+      ],
+      "classification": "SG0",
+      "origin": "old",
+      "contract": "odd d>=5; outer total 7 odd",
+      "DFA_states": [
+        2
+      ],
+      "EE_closure_edges": [
+        [
+          [
+            4,
+            4
+          ]
+        ]
+      ]
+    }
+  ],
+  "pairwise_distinctness": [
+    {
+      "rows": [
+        1,
+        2
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        8,
+        9
+      ]
+    },
+    {
+      "rows": [
+        1,
+        3
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        8,
+        9
+      ]
+    },
+    {
+      "rows": [
+        1,
+        4
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        8,
+        9
+      ]
+    },
+    {
+      "rows": [
+        1,
+        5
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        8,
+        9
+      ]
+    },
+    {
+      "rows": [
+        1,
+        6
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        8,
+        9
+      ]
+    },
+    {
+      "rows": [
+        1,
+        7
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        8,
+        9
+      ]
+    },
+    {
+      "rows": [
+        1,
+        8
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        8,
+        9
+      ]
+    },
+    {
+      "rows": [
+        1,
+        9
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        8,
+        9
+      ]
+    },
+    {
+      "rows": [
+        1,
+        10
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 1,
+      "difference": "-1"
+    },
+    {
+      "rows": [
+        1,
+        11
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 2,
+      "difference": "-1"
+    },
+    {
+      "rows": [
+        1,
+        12
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 3,
+      "difference": "-1"
+    },
+    {
+      "rows": [
+        1,
+        13
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 4,
+      "difference": "-1"
+    },
+    {
+      "rows": [
+        1,
+        14
+      ],
+      "distinct_reason": "coordinate equality forces h outside N0",
+      "coordinate": 4,
+      "forced_h": "-2"
+    },
+    {
+      "rows": [
+        1,
+        15
+      ],
+      "distinct_reason": "coordinate equality forces h outside N0",
+      "coordinate": 4,
+      "forced_h": "-2"
+    },
+    {
+      "rows": [
+        1,
+        16
+      ],
+      "distinct_reason": "coordinate equality forces h outside N0",
+      "coordinate": 4,
+      "forced_h": "-2"
+    },
+    {
+      "rows": [
+        1,
+        17
+      ],
+      "distinct_reason": "coordinate equality forces h outside N0",
+      "coordinate": 4,
+      "forced_h": "-2"
+    },
+    {
+      "rows": [
+        1,
+        18
+      ],
+      "distinct_reason": "coordinate equality forces h outside N0",
+      "coordinate": 4,
+      "forced_h": "-2"
+    },
+    {
+      "rows": [
+        2,
+        3
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 2,
+      "difference": "-1"
+    },
+    {
+      "rows": [
+        2,
+        4
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 2,
+      "difference": "-1"
+    },
+    {
+      "rows": [
+        2,
+        5
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 2,
+      "difference": "-1"
+    },
+    {
+      "rows": [
+        2,
+        6
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 2,
+      "difference": "-1"
+    },
+    {
+      "rows": [
+        2,
+        7
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 2,
+      "difference": "-1"
+    },
+    {
+      "rows": [
+        2,
+        8
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 2,
+      "difference": "-1"
+    },
+    {
+      "rows": [
+        2,
+        9
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 2,
+      "difference": "-1"
+    },
+    {
+      "rows": [
+        2,
+        10
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        2,
+        11
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        2,
+        12
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        2,
+        13
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        2,
+        14
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        2,
+        15
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        2,
+        16
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        2,
+        17
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        2,
+        18
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        3,
+        4
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 3,
+      "difference": "-1"
+    },
+    {
+      "rows": [
+        3,
+        5
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 3,
+      "difference": "-1"
+    },
+    {
+      "rows": [
+        3,
+        6
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 3,
+      "difference": "-1"
+    },
+    {
+      "rows": [
+        3,
+        7
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 3,
+      "difference": "-1"
+    },
+    {
+      "rows": [
+        3,
+        8
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 3,
+      "difference": "-1"
+    },
+    {
+      "rows": [
+        3,
+        9
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 3,
+      "difference": "-1"
+    },
+    {
+      "rows": [
+        3,
+        10
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        3,
+        11
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        3,
+        12
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        3,
+        13
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        3,
+        14
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        3,
+        15
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        3,
+        16
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        3,
+        17
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        3,
+        18
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        4,
+        5
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 4,
+      "difference": "-1"
+    },
+    {
+      "rows": [
+        4,
+        6
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 4,
+      "difference": "-1"
+    },
+    {
+      "rows": [
+        4,
+        7
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 4,
+      "difference": "-1"
+    },
+    {
+      "rows": [
+        4,
+        8
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 4,
+      "difference": "-1"
+    },
+    {
+      "rows": [
+        4,
+        9
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 4,
+      "difference": "-1"
+    },
+    {
+      "rows": [
+        4,
+        10
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        4,
+        11
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        4,
+        12
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        4,
+        13
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        4,
+        14
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        4,
+        15
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        4,
+        16
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        4,
+        17
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        4,
+        18
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        5,
+        6
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 5,
+      "difference": "-1"
+    },
+    {
+      "rows": [
+        5,
+        7
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 5,
+      "difference": "-1"
+    },
+    {
+      "rows": [
+        5,
+        8
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 5,
+      "difference": "-1"
+    },
+    {
+      "rows": [
+        5,
+        9
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 5,
+      "difference": "-1"
+    },
+    {
+      "rows": [
+        5,
+        10
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        5,
+        11
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        5,
+        12
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        5,
+        13
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        5,
+        14
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        5,
+        15
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        5,
+        16
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        5,
+        17
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        5,
+        18
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        6,
+        7
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 6,
+      "difference": "-1"
+    },
+    {
+      "rows": [
+        6,
+        8
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 6,
+      "difference": "-1"
+    },
+    {
+      "rows": [
+        6,
+        9
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 6,
+      "difference": "-1"
+    },
+    {
+      "rows": [
+        6,
+        10
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        6,
+        11
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        6,
+        12
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        6,
+        13
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        6,
+        14
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        6,
+        15
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        6,
+        16
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        6,
+        17
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        6,
+        18
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        7,
+        8
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 7,
+      "difference": "-1"
+    },
+    {
+      "rows": [
+        7,
+        9
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 7,
+      "difference": "-1"
+    },
+    {
+      "rows": [
+        7,
+        10
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        7,
+        11
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        7,
+        12
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        7,
+        13
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        7,
+        14
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        7,
+        15
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        7,
+        16
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        7,
+        17
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        7,
+        18
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        8,
+        9
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 8,
+      "difference": "-1"
+    },
+    {
+      "rows": [
+        8,
+        10
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        8,
+        11
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        8,
+        12
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        8,
+        13
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        8,
+        14
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        8,
+        15
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        8,
+        16
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        8,
+        17
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        8,
+        18
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        9,
+        10
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        9,
+        11
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        9,
+        12
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        9,
+        13
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        9,
+        14
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        9,
+        15
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        9,
+        16
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        9,
+        17
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        9,
+        18
+      ],
+      "distinct_reason": "different lengths",
+      "lengths": [
+        9,
+        8
+      ]
+    },
+    {
+      "rows": [
+        10,
+        11
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 1,
+      "difference": "1"
+    },
+    {
+      "rows": [
+        10,
+        12
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 1,
+      "difference": "1"
+    },
+    {
+      "rows": [
+        10,
+        13
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 1,
+      "difference": "1"
+    },
+    {
+      "rows": [
+        10,
+        14
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 1,
+      "difference": "1"
+    },
+    {
+      "rows": [
+        10,
+        15
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 1,
+      "difference": "1"
+    },
+    {
+      "rows": [
+        10,
+        16
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 1,
+      "difference": "1"
+    },
+    {
+      "rows": [
+        10,
+        17
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 1,
+      "difference": "1"
+    },
+    {
+      "rows": [
+        10,
+        18
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 1,
+      "difference": "1"
+    },
+    {
+      "rows": [
+        11,
+        12
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 2,
+      "difference": "1"
+    },
+    {
+      "rows": [
+        11,
+        13
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 2,
+      "difference": "1"
+    },
+    {
+      "rows": [
+        11,
+        14
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 2,
+      "difference": "1"
+    },
+    {
+      "rows": [
+        11,
+        15
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 2,
+      "difference": "1"
+    },
+    {
+      "rows": [
+        11,
+        16
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 2,
+      "difference": "1"
+    },
+    {
+      "rows": [
+        11,
+        17
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 2,
+      "difference": "1"
+    },
+    {
+      "rows": [
+        11,
+        18
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 2,
+      "difference": "1"
+    },
+    {
+      "rows": [
+        12,
+        13
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 3,
+      "difference": "1"
+    },
+    {
+      "rows": [
+        12,
+        14
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 3,
+      "difference": "1"
+    },
+    {
+      "rows": [
+        12,
+        15
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 3,
+      "difference": "1"
+    },
+    {
+      "rows": [
+        12,
+        16
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 3,
+      "difference": "1"
+    },
+    {
+      "rows": [
+        12,
+        17
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 3,
+      "difference": "1"
+    },
+    {
+      "rows": [
+        12,
+        18
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 3,
+      "difference": "1"
+    },
+    {
+      "rows": [
+        13,
+        14
+      ],
+      "distinct_reason": "coordinate equality forces h outside N0",
+      "coordinate": 4,
+      "forced_h": "-5/2"
+    },
+    {
+      "rows": [
+        13,
+        15
+      ],
+      "distinct_reason": "coordinate equality forces h outside N0",
+      "coordinate": 4,
+      "forced_h": "-5/2"
+    },
+    {
+      "rows": [
+        13,
+        16
+      ],
+      "distinct_reason": "coordinate equality forces h outside N0",
+      "coordinate": 4,
+      "forced_h": "-5/2"
+    },
+    {
+      "rows": [
+        13,
+        17
+      ],
+      "distinct_reason": "coordinate equality forces h outside N0",
+      "coordinate": 4,
+      "forced_h": "-5/2"
+    },
+    {
+      "rows": [
+        13,
+        18
+      ],
+      "distinct_reason": "coordinate equality forces h outside N0",
+      "coordinate": 4,
+      "forced_h": "-5/2"
+    },
+    {
+      "rows": [
+        14,
+        15
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 5,
+      "difference": "1"
+    },
+    {
+      "rows": [
+        14,
+        16
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 5,
+      "difference": "1"
+    },
+    {
+      "rows": [
+        14,
+        17
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 5,
+      "difference": "1"
+    },
+    {
+      "rows": [
+        14,
+        18
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 5,
+      "difference": "1"
+    },
+    {
+      "rows": [
+        15,
+        16
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 6,
+      "difference": "1"
+    },
+    {
+      "rows": [
+        15,
+        17
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 6,
+      "difference": "1"
+    },
+    {
+      "rows": [
+        15,
+        18
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 6,
+      "difference": "1"
+    },
+    {
+      "rows": [
+        16,
+        17
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 7,
+      "difference": "1"
+    },
+    {
+      "rows": [
+        16,
+        18
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 7,
+      "difference": "1"
+    },
+    {
+      "rows": [
+        17,
+        18
+      ],
+      "distinct_reason": "unequal constants at one coordinate",
+      "coordinate": 8,
+      "difference": "1"
+    }
+  ],
+  "progress_counts": {
+    "old": 11,
+    "Z": 1,
+    "C": 2,
+    "unresolved": 4
+  },
+  "closed_children": 14,
+  "unresolved_children": [
+    "M1,2",
+    "M2,3",
+    "M6,7",
+    "M7,8"
+  ],
+  "mex_equivalence": "for every odd d>=5, X_d(4,4)=2 iff these exact four children all have SG different from 2",
+  "candidate_target_values": "R X, A J, A E are not assigned; their value-two assertions are merely sufficient routes",
+  "old_n2_boundary": "C meld(d,1,1)!=2 imported from First-left-merge Section 5, not contradicted by new C n>=4 theorem",
+  "dependency_graph": [
+    [
+      "old inputs",
+      "old eleven exclusions"
+    ],
+    [
+      "fixed old inputs + new Z",
+      "new D/C strip"
+    ],
+    [
+      "new Z independent theorem",
+      "D6"
+    ],
+    [
+      "new C independent strip",
+      "D3,D4"
+    ],
+    [
+      "fourteen exclusions + four unresolved",
+      "exact conditional mex reduction"
+    ]
+  ],
+  "methods": {
+    "SG_recursion": false,
+    "parameter_sampling": false,
+    "old_test_execution": false,
+    "author_or_reviewer_checker": false,
+    "affine_identity_checks": true,
+    "finite_DFA_closure": true
+  },
+  "findings": {
+    "P0": [],
+    "P1": [],
+    "P2": []
+  }
+}

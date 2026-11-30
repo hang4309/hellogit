@@ -1,0 +1,4304 @@
+{
+  "method": {
+    "parameters": "k,a,b,p,q,h are arbitrary nonnegative integers",
+    "symbolic_algebra": "Exact affine coordinate values and exact affine multiplicities; identities compared after canonical normalization.",
+    "DFA": "Reachability closure in the finite product of the pinned 17-state DFA and an exact one-letter-deletion budget.",
+    "not_used": [
+      "SG recursion",
+      "game-tree search",
+      "parameter scan",
+      "old-test import",
+      "old-test execution",
+      "Reviewer reports",
+      "author checker"
+    ]
+  },
+  "hashes": [
+    {
+      "path": "/workspace/scratch/261f044369bd/q_v4_dc_strip_final.md",
+      "sha256": "e9971dfa4d6a519c3337f92ab5ca858f82d3c5a66ef0d40566271a808ce27ccf",
+      "baseline_sha256": "182a26140078df35ba7648e0c8328ac866fd55532a2ba1ae1cfa61c715c54753",
+      "status_only_delta": true,
+      "non_status_body_sha256": "f5a69478e6d90dc42463b59c808b8b187a6ccf21f2f706de9b3a507de53772ab"
+    },
+    {
+      "path": "/workspace/scratch/261f044369bd/q_v4_suffix_final.md",
+      "sha256": "123ec6148083ada4af4b1b15d160027b31175b3b7eeca7fcdd7c4456d9e55a96",
+      "role": "separately verified input, not retested here"
+    },
+    {
+      "path": "research/CRIM4_COMPOSITION_GAME.md",
+      "commit": "ab45922aec042178ac06f29c9feb0e1c6838ca04",
+      "sha256": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67"
+    },
+    {
+      "path": "research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md",
+      "commit": "ab45922aec042178ac06f29c9feb0e1c6838ca04",
+      "sha256": "9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415"
+    },
+    {
+      "path": "research/CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md",
+      "commit": "ab45922aec042178ac06f29c9feb0e1c6838ca04",
+      "sha256": "8b8edb6232abf95dd0000267d123f4fda0032efaf223530adc88b1369ea16fb1"
+    },
+    {
+      "path": "research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md",
+      "commit": "ab45922aec042178ac06f29c9feb0e1c6838ca04",
+      "sha256": "2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e"
+    },
+    {
+      "path": "research/CRIM4_Q_TERMINAL_TWO_SUPPORT.md",
+      "commit": "ab45922aec042178ac06f29c9feb0e1c6838ca04",
+      "sha256": "63231e2d79b2bf7d7cdca530aeb1258da2cb1a70dbe9171a16013dc53af98b2f"
+    },
+    {
+      "path": "research/CRIM4_Q_FIRST_LEFT_MERGE.md",
+      "commit": "ab45922aec042178ac06f29c9feb0e1c6838ca04",
+      "sha256": "8b5e83a54f9a343a70f56cdedcabc22eb7d27a097023e1c886658c52ea764617"
+    },
+    {
+      "path": "research/crim4_family_automaton_check.py",
+      "commit": "ab45922aec042178ac06f29c9feb0e1c6838ca04",
+      "sha256": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66"
+    }
+  ],
+  "prefix_pairs": [
+    {
+      "prefix": "D",
+      "first": "E1",
+      "reply": "E2",
+      "survives_first_normalization": true,
+      "target_raw_prefix": "",
+      "target": "empty"
+    },
+    {
+      "prefix": "D",
+      "first": "E2",
+      "reply": "E1",
+      "survives_first_normalization": true,
+      "target_raw_prefix": "",
+      "target": "empty"
+    },
+    {
+      "prefix": "D",
+      "first": "N1",
+      "reply": "N2",
+      "survives_first_normalization": true,
+      "target_raw_prefix": "EE",
+      "target": "empty with central +2"
+    },
+    {
+      "prefix": "D",
+      "first": "N2",
+      "reply": "N1",
+      "survives_first_normalization": true,
+      "target_raw_prefix": "EE",
+      "target": "empty with central +2"
+    },
+    {
+      "prefix": "C",
+      "first": "E1",
+      "reply": "E2",
+      "survives_first_normalization": true,
+      "target_raw_prefix": "",
+      "target": "empty"
+    },
+    {
+      "prefix": "C",
+      "first": "N1",
+      "reply": "N2",
+      "survives_first_normalization": true,
+      "target_raw_prefix": "EENN",
+      "target": "D"
+    },
+    {
+      "prefix": "C",
+      "first": "E2",
+      "reply": "E1",
+      "survives_first_normalization": true,
+      "target_raw_prefix": "",
+      "target": "empty"
+    },
+    {
+      "prefix": "C",
+      "first": "N2",
+      "reply": "N1",
+      "survives_first_normalization": true,
+      "target_raw_prefix": "EENN",
+      "target": "D"
+    },
+    {
+      "prefix": "C",
+      "first": "N3",
+      "reply": "N4",
+      "survives_first_normalization": true,
+      "target_raw_prefix": "ENEN",
+      "target": "S"
+    },
+    {
+      "prefix": "C",
+      "first": "N4",
+      "reply": "N3",
+      "survives_first_normalization": true,
+      "target_raw_prefix": "ENEN",
+      "target": "S"
+    }
+  ],
+  "symbolic_cases": [
+    {
+      "name": "even X b=1",
+      "family": "EvenX",
+      "category": "F:r",
+      "branch": "all",
+      "source": "[4+2*k, 1]",
+      "steps": [
+        {
+          "move": [
+            "drop",
+            "v"
+          ],
+          "result": "[4+2*k]"
+        }
+      ],
+      "target": "[4+2*k]",
+      "certificate": "old positive even row after D/C",
+      "rank": null
+    },
+    {
+      "name": "even X b>=2",
+      "family": "EvenX",
+      "category": "D:r",
+      "branch": "all",
+      "source": "[4+2*k, (1)^(2+a)]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "v"
+          ],
+          "result": "[4+2*k, (1)^(a), 0, 1]"
+        }
+      ],
+      "target": "[4+2*k, (1)^(a), 0, 1]",
+      "certificate": "old D/C F_even_one_zero",
+      "rank": null
+    },
+    {
+      "name": "B central",
+      "family": "B",
+      "category": "D:c",
+      "branch": "all",
+      "source": "[4+2*k, (1)^(q), 0, 2]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "c"
+          ],
+          "result": "[3+2*k, (1)^(q), 0, 2]"
+        }
+      ],
+      "target": "[3+2*k, (1)^(q), 0, 2]",
+      "certificate": "old B bare P classification; initial c-1>=3",
+      "rank": null
+    },
+    {
+      "name": "B final decrement",
+      "family": "B",
+      "category": "D:t",
+      "branch": "all",
+      "source": "[4+2*k, (1)^(q), 0, 2]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "t"
+          ],
+          "result": "[4+2*k, (1)^(q), 0, 1]"
+        }
+      ],
+      "target": "[4+2*k, (1)^(q), 0, 1]",
+      "certificate": "old D/C F=2",
+      "rank": null
+    },
+    {
+      "name": "B final deletion",
+      "family": "B",
+      "category": "F:t",
+      "branch": "all",
+      "source": "[4+2*k, (1)^(q), 0, 2]",
+      "steps": [
+        {
+          "move": [
+            "drop",
+            "t"
+          ],
+          "result": "[4+2*k, (1)^(q), 0]"
+        }
+      ],
+      "target": "[4+2*k, (1)^(q), 0]",
+      "certificate": "old B bare P classification; zero witness",
+      "rank": null
+    },
+    {
+      "name": "B run decrement",
+      "family": "B",
+      "category": "D:r",
+      "branch": "all",
+      "source": "[4+2*k, (1)^(1+a+b), 0, 2]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "v"
+          ],
+          "result": "[4+2*k, (1)^(a), 0, (1)^(b), 0, 2]"
+        }
+      ],
+      "target": "[4+2*k, (1)^(a), 0, (1)^(b), 0, 2]",
+      "certificate": "old B bare P classification",
+      "rank": null
+    },
+    {
+      "name": "B initial interface",
+      "family": "B",
+      "category": "M:c|r",
+      "branch": "all",
+      "source": "[4+2*k, (1)^(1+a), 0, 2]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "c",
+            "v"
+          ],
+          "result": "[5+2*k, (1)^(a), 0, 2]"
+        }
+      ],
+      "target": "[5+2*k, (1)^(a), 0, 2]",
+      "certificate": "old B bare P classification",
+      "rank": null
+    },
+    {
+      "name": "B run merge",
+      "family": "B",
+      "category": "M:r|r",
+      "branch": "all",
+      "source": "[4+2*k, (1)^(2+a+b), 0, 2]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "u",
+            "v"
+          ],
+          "result": "[4+2*k, (1)^(a), 2, (1)^(b), 0, 2]"
+        }
+      ],
+      "target": "[4+2*k, (1)^(a), 2, (1)^(b), 0, 2]",
+      "certificate": "old B bare P classification",
+      "rank": null
+    },
+    {
+      "name": "B left zero edge",
+      "family": "B",
+      "category": "M:r|z",
+      "branch": "all",
+      "source": "[4+2*k, (1)^(1+a), 0, 2]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "v",
+            "z"
+          ],
+          "result": "[4+2*k, (1)^(1+a), 2]"
+        }
+      ],
+      "target": "[4+2*k, (1)^(1+a), 2]",
+      "certificate": "old B bare P classification",
+      "rank": null
+    },
+    {
+      "name": "B q=0 left zero edge",
+      "family": "B",
+      "category": "M:c|z",
+      "branch": "all",
+      "source": "[4+2*k, 0, 2]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "c",
+            "z"
+          ],
+          "result": "[4+2*k, 2]"
+        }
+      ],
+      "target": "[4+2*k, 2]",
+      "certificate": "old B bare P classification",
+      "rank": null
+    },
+    {
+      "name": "B right zero edge",
+      "family": "B",
+      "category": "M:z|t",
+      "branch": "all",
+      "source": "[4+2*k, (1)^(q), 0, 2]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "z",
+            "t"
+          ],
+          "result": "[4+2*k, (1)^(q), 2]"
+        }
+      ],
+      "target": "[4+2*k, (1)^(q), 2]",
+      "certificate": "old B bare P classification",
+      "rank": null
+    },
+    {
+      "name": "M one witness",
+      "family": "M",
+      "category": "D:t",
+      "branch": "all",
+      "source": "[4+2*k, (1)^(q), 0, 3]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "t"
+          ],
+          "result": "[4+2*k, (1)^(q), 0, 2]"
+        }
+      ],
+      "target": "[4+2*k, (1)^(q), 0, 2]",
+      "certificate": "new B=1",
+      "rank": null
+    },
+    {
+      "name": "M zero witness",
+      "family": "M",
+      "category": "F:t",
+      "branch": "all",
+      "source": "[4+2*k, (1)^(q), 0, 3]",
+      "steps": [
+        {
+          "move": [
+            "drop",
+            "t"
+          ],
+          "result": "[4+2*k, (1)^(q), 0]"
+        }
+      ],
+      "target": "[4+2*k, (1)^(q), 0]",
+      "certificate": "EE/NN even-length P after OAE",
+      "rank": null
+    },
+    {
+      "name": "M central q=0",
+      "family": "M",
+      "category": "D:c",
+      "branch": "q=0",
+      "source": "[4+2*k, 0, 3]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "c"
+          ],
+          "result": "[3+2*k, 0, 3]"
+        },
+        {
+          "move": [
+            "drop",
+            "t"
+          ],
+          "result": "[3+2*k, 0]"
+        }
+      ],
+      "target": "[3+2*k, 0]",
+      "certificate": "old D/C odd rectangle=2; c-1>=3",
+      "rank": null
+    },
+    {
+      "name": "M left zero q=0",
+      "family": "M",
+      "category": "M:c|z",
+      "branch": "all",
+      "source": "[4+2*k, 0, 3]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "c",
+            "z"
+          ],
+          "result": "[4+2*k, 3]"
+        },
+        {
+          "move": [
+            "drop",
+            "t"
+          ],
+          "result": "[4+2*k]"
+        }
+      ],
+      "target": "[4+2*k]",
+      "certificate": "old D/C even row=2",
+      "rank": null
+    },
+    {
+      "name": "M right zero q=0",
+      "family": "M",
+      "category": "M:z|t",
+      "branch": "q=0",
+      "source": "[4+2*k, 0, 3]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "z",
+            "t"
+          ],
+          "result": "[4+2*k, 3]"
+        },
+        {
+          "move": [
+            "drop",
+            "m"
+          ],
+          "result": "[4+2*k]"
+        }
+      ],
+      "target": "[4+2*k]",
+      "certificate": "old D/C even row=2",
+      "rank": null
+    },
+    {
+      "name": "M central q>0",
+      "family": "M",
+      "category": "D:c",
+      "branch": "q>0",
+      "source": "[4+2*k, (1)^(1+a), 0, 3]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "c"
+          ],
+          "result": "[3+2*k, (1)^(1+a), 0, 3]"
+        },
+        {
+          "move": [
+            "merge",
+            "c",
+            "v"
+          ],
+          "result": "[4+2*k, (1)^(a), 0, 3]"
+        }
+      ],
+      "target": "[4+2*k, (1)^(a), 0, 3]",
+      "certificate": "M induction",
+      "rank": {
+        "before": "1+a",
+        "after": "a",
+        "strict_drop": 1
+      }
+    },
+    {
+      "name": "M initial interface",
+      "family": "M",
+      "category": "M:c|r",
+      "branch": "all",
+      "source": "[4+2*k, (1)^(1+a), 0, 3]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "c",
+            "v"
+          ],
+          "result": "[5+2*k, (1)^(a), 0, 3]"
+        },
+        {
+          "move": [
+            "dec",
+            "m"
+          ],
+          "result": "[4+2*k, (1)^(a), 0, 3]"
+        }
+      ],
+      "target": "[4+2*k, (1)^(a), 0, 3]",
+      "certificate": "M induction",
+      "rank": {
+        "before": "1+a",
+        "after": "a",
+        "strict_drop": 1
+      }
+    },
+    {
+      "name": "M last run decrement",
+      "family": "M",
+      "category": "D:r",
+      "branch": "last run 1",
+      "source": "[4+2*k, (1)^(1+a), 0, 3]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "v"
+          ],
+          "result": "[4+2*k, (1)^(a), (0)^(2), 3]"
+        },
+        {
+          "move": [
+            "merge",
+            "v",
+            "z"
+          ],
+          "result": "[4+2*k, (1)^(a), 0, 3]"
+        }
+      ],
+      "target": "[4+2*k, (1)^(a), 0, 3]",
+      "certificate": "M induction",
+      "rank": {
+        "before": "1+a",
+        "after": "a",
+        "strict_drop": 1
+      }
+    },
+    {
+      "name": "M left zero q>0",
+      "family": "M",
+      "category": "M:r|z",
+      "branch": "all",
+      "source": "[4+2*k, (1)^(1+a), 0, 3]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "v",
+            "z"
+          ],
+          "result": "[4+2*k, (1)^(1+a), 3]"
+        },
+        {
+          "move": [
+            "dec",
+            "m"
+          ],
+          "result": "[4+2*k, (1)^(a), 0, 3]"
+        }
+      ],
+      "target": "[4+2*k, (1)^(a), 0, 3]",
+      "certificate": "M induction",
+      "rank": {
+        "before": "1+a",
+        "after": "a",
+        "strict_drop": 1
+      }
+    },
+    {
+      "name": "M right zero q>0",
+      "family": "M",
+      "category": "M:z|t",
+      "branch": "q>0",
+      "source": "[4+2*k, (1)^(1+a), 0, 3]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "z",
+            "t"
+          ],
+          "result": "[4+2*k, (1)^(1+a), 3]"
+        },
+        {
+          "move": [
+            "dec",
+            "v"
+          ],
+          "result": "[4+2*k, (1)^(a), 0, 3]"
+        }
+      ],
+      "target": "[4+2*k, (1)^(a), 0, 3]",
+      "certificate": "M induction",
+      "rank": {
+        "before": "1+a",
+        "after": "a",
+        "strict_drop": 1
+      }
+    },
+    {
+      "name": "M nonlast run decrement",
+      "family": "M",
+      "category": "D:r",
+      "branch": "nonlast run 1",
+      "source": "[4+2*k, (1)^(2+a+b), 0, 3]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "u"
+          ],
+          "result": "[4+2*k, (1)^(a), 0, (1)^(1+b), 0, 3]"
+        },
+        {
+          "move": [
+            "merge",
+            "u",
+            "v"
+          ],
+          "result": "[4+2*k, (1)^(1+a+b), 0, 3]"
+        }
+      ],
+      "target": "[4+2*k, (1)^(1+a+b), 0, 3]",
+      "certificate": "M induction",
+      "rank": {
+        "before": "2+a+b",
+        "after": "1+a+b",
+        "strict_drop": 1
+      }
+    },
+    {
+      "name": "M run merge",
+      "family": "M",
+      "category": "M:r|r",
+      "branch": "all",
+      "source": "[4+2*k, (1)^(2+a+b), 0, 3]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "u",
+            "v"
+          ],
+          "result": "[4+2*k, (1)^(a), 2, (1)^(b), 0, 3]"
+        },
+        {
+          "move": [
+            "dec",
+            "m"
+          ],
+          "result": "[4+2*k, (1)^(1+a+b), 0, 3]"
+        }
+      ],
+      "target": "[4+2*k, (1)^(1+a+b), 0, 3]",
+      "certificate": "M induction",
+      "rank": {
+        "before": "2+a+b",
+        "after": "1+a+b",
+        "strict_drop": 1
+      }
+    },
+    {
+      "name": "M consequence p=0",
+      "family": "NoTwo3",
+      "category": "F:t",
+      "branch": "all",
+      "source": "[4+2*k, 3]",
+      "steps": [
+        {
+          "move": [
+            "drop",
+            "t"
+          ],
+          "result": "[4+2*k]"
+        }
+      ],
+      "target": "[4+2*k]",
+      "certificate": "old even row=2",
+      "rank": null
+    },
+    {
+      "name": "M consequence p>0",
+      "family": "NoTwo3",
+      "category": "D:r",
+      "branch": "all",
+      "source": "[4+2*k, (1)^(1+a), 3]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "v"
+          ],
+          "result": "[4+2*k, (1)^(a), 0, 3]"
+        }
+      ],
+      "target": "[4+2*k, (1)^(a), 0, 3]",
+      "certificate": "new M=2",
+      "rank": null
+    },
+    {
+      "name": "E one witness",
+      "family": "E",
+      "category": "D:f",
+      "branch": "all",
+      "source": "[4+2*k, (1)^(p), 2, 1]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "f"
+          ],
+          "result": "[4+2*k, (1)^(p), 2, 0]"
+        }
+      ],
+      "target": "[4+2*k, (1)^(p), 2, 0]",
+      "certificate": "new restricted NN W=1",
+      "rank": null
+    },
+    {
+      "name": "E zero witness",
+      "family": "E",
+      "category": "F:f",
+      "branch": "all",
+      "source": "[4+2*k, (1)^(p), 2, 1]",
+      "steps": [
+        {
+          "move": [
+            "drop",
+            "f"
+          ],
+          "result": "[4+2*k, (1)^(p), 2]"
+        }
+      ],
+      "target": "[4+2*k, (1)^(p), 2]",
+      "certificate": "DFA (c,1^p,2) P; OAE EE preservation",
+      "rank": null
+    },
+    {
+      "name": "E distinguished decrement",
+      "family": "E",
+      "category": "D:t",
+      "branch": "all",
+      "source": "[4+2*k, (1)^(p), 2, 1]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "t"
+          ],
+          "result": "[4+2*k, (1)^(2+p)]"
+        }
+      ],
+      "target": "[4+2*k, (1)^(2+p)]",
+      "certificate": "even-spike exclusion",
+      "rank": null
+    },
+    {
+      "name": "E right merge",
+      "family": "E",
+      "category": "M:t|f",
+      "branch": "all",
+      "source": "[4+2*k, (1)^(p), 2, 1]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "t",
+            "f"
+          ],
+          "result": "[4+2*k, (1)^(p), 3]"
+        }
+      ],
+      "target": "[4+2*k, (1)^(p), 3]",
+      "certificate": "M no-two consequence",
+      "rank": null
+    },
+    {
+      "name": "E p=0 central",
+      "family": "E",
+      "category": "D:c",
+      "branch": "p=0",
+      "source": "[4+2*k, 2, 1]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "c"
+          ],
+          "result": "[3+2*k, 2, 1]"
+        },
+        {
+          "move": [
+            "drop",
+            "f"
+          ],
+          "result": "[3+2*k, 2]"
+        }
+      ],
+      "target": "[3+2*k, 2]",
+      "certificate": "old D/C terminal-two=2; odd c-1>=3",
+      "rank": null
+    },
+    {
+      "name": "E p=0 central merge",
+      "family": "E",
+      "category": "M:c|t",
+      "branch": "all",
+      "source": "[4+2*k, 2, 1]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "c",
+            "t"
+          ],
+          "result": "[6+2*k, 1]"
+        }
+      ],
+      "target": "[6+2*k, 1]",
+      "certificate": "even-spike exclusion",
+      "rank": null
+    },
+    {
+      "name": "E p>0 central",
+      "family": "E",
+      "category": "D:c",
+      "branch": "p>0",
+      "source": "[4+2*k, (1)^(1+a), 2, 1]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "c"
+          ],
+          "result": "[3+2*k, (1)^(1+a), 2, 1]"
+        },
+        {
+          "move": [
+            "merge",
+            "c",
+            "v"
+          ],
+          "result": "[4+2*k, (1)^(a), 2, 1]"
+        }
+      ],
+      "target": "[4+2*k, (1)^(a), 2, 1]",
+      "certificate": "E induction",
+      "rank": {
+        "before": "1+a",
+        "after": "a",
+        "strict_drop": 1
+      }
+    },
+    {
+      "name": "E initial interface",
+      "family": "E",
+      "category": "M:c|r",
+      "branch": "all",
+      "source": "[4+2*k, (1)^(1+a), 2, 1]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "c",
+            "v"
+          ],
+          "result": "[5+2*k, (1)^(a), 2, 1]"
+        },
+        {
+          "move": [
+            "dec",
+            "m"
+          ],
+          "result": "[4+2*k, (1)^(a), 2, 1]"
+        }
+      ],
+      "target": "[4+2*k, (1)^(a), 2, 1]",
+      "certificate": "E induction",
+      "rank": {
+        "before": "1+a",
+        "after": "a",
+        "strict_drop": 1
+      }
+    },
+    {
+      "name": "E last run decrement",
+      "family": "E",
+      "category": "D:r",
+      "branch": "last run 1",
+      "source": "[4+2*k, (1)^(1+a), 2, 1]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "v"
+          ],
+          "result": "[4+2*k, (1)^(a), 0, 2, 1]"
+        },
+        {
+          "move": [
+            "merge",
+            "v",
+            "t"
+          ],
+          "result": "[4+2*k, (1)^(a), 2, 1]"
+        }
+      ],
+      "target": "[4+2*k, (1)^(a), 2, 1]",
+      "certificate": "E induction",
+      "rank": {
+        "before": "1+a",
+        "after": "a",
+        "strict_drop": 1
+      }
+    },
+    {
+      "name": "E run/2 merge",
+      "family": "E",
+      "category": "M:r|t",
+      "branch": "all",
+      "source": "[4+2*k, (1)^(1+a), 2, 1]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "v",
+            "t"
+          ],
+          "result": "[4+2*k, (1)^(a), 3, 1]"
+        },
+        {
+          "move": [
+            "dec",
+            "m"
+          ],
+          "result": "[4+2*k, (1)^(a), 2, 1]"
+        }
+      ],
+      "target": "[4+2*k, (1)^(a), 2, 1]",
+      "certificate": "E induction",
+      "rank": {
+        "before": "1+a",
+        "after": "a",
+        "strict_drop": 1
+      }
+    },
+    {
+      "name": "E nonlast run decrement",
+      "family": "E",
+      "category": "D:r",
+      "branch": "nonlast run 1",
+      "source": "[4+2*k, (1)^(2+a+b), 2, 1]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "u"
+          ],
+          "result": "[4+2*k, (1)^(a), 0, (1)^(1+b), 2, 1]"
+        },
+        {
+          "move": [
+            "merge",
+            "u",
+            "v"
+          ],
+          "result": "[4+2*k, (1)^(1+a+b), 2, 1]"
+        }
+      ],
+      "target": "[4+2*k, (1)^(1+a+b), 2, 1]",
+      "certificate": "E induction",
+      "rank": {
+        "before": "2+a+b",
+        "after": "1+a+b",
+        "strict_drop": 1
+      }
+    },
+    {
+      "name": "E run merge",
+      "family": "E",
+      "category": "M:r|r",
+      "branch": "all",
+      "source": "[4+2*k, (1)^(2+a+b), 2, 1]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "u",
+            "v"
+          ],
+          "result": "[4+2*k, (1)^(a), 2, (1)^(b), 2, 1]"
+        },
+        {
+          "move": [
+            "dec",
+            "m"
+          ],
+          "result": "[4+2*k, (1)^(1+a+b), 2, 1]"
+        }
+      ],
+      "target": "[4+2*k, (1)^(1+a+b), 2, 1]",
+      "certificate": "E induction",
+      "rank": {
+        "before": "2+a+b",
+        "after": "1+a+b",
+        "strict_drop": 1
+      }
+    },
+    {
+      "name": "J zero witness",
+      "family": "J",
+      "category": "F:f",
+      "branch": "all",
+      "source": "[5+2*k, (1)^(p), 2, (1)^(q), 0, 1]",
+      "steps": [
+        {
+          "move": [
+            "drop",
+            "f"
+          ],
+          "result": "[5+2*k, (1)^(p), 2, (1)^(q), 0]"
+        }
+      ],
+      "target": "[5+2*k, (1)^(p), 2, (1)^(q), 0]",
+      "certificate": "old protected-ends P plus OAE EE preservation",
+      "rank": null
+    },
+    {
+      "name": "J one witness",
+      "family": "J",
+      "category": "D:f",
+      "branch": "all",
+      "source": "[5+2*k, (1)^(p), 2, (1)^(q), 0, 1]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "f"
+          ],
+          "result": "[5+2*k, (1)^(p), 2, (1)^(q), (0)^(2)]"
+        }
+      ],
+      "target": "[5+2*k, (1)^(p), 2, (1)^(q), (0)^(2)]",
+      "certificate": "old restricted EEE/NNN prefix lift=1",
+      "rank": null
+    },
+    {
+      "name": "J central p=0",
+      "family": "J",
+      "category": "D:c",
+      "branch": "p=0",
+      "source": "[5+2*k, 2, (1)^(q), 0, 1]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "c"
+          ],
+          "result": "[4+2*k, 2, (1)^(q), 0, 1]"
+        },
+        {
+          "move": [
+            "merge",
+            "c",
+            "t"
+          ],
+          "result": "[6+2*k, (1)^(q), 0, 1]"
+        }
+      ],
+      "target": "[6+2*k, (1)^(q), 0, 1]",
+      "certificate": "old D/C F_even_one_zero=2",
+      "rank": null
+    },
+    {
+      "name": "J central/2 merge",
+      "family": "J",
+      "category": "M:c|t",
+      "branch": "all",
+      "source": "[5+2*k, 2, (1)^(q), 0, 1]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "c",
+            "t"
+          ],
+          "result": "[7+2*k, (1)^(q), 0, 1]"
+        },
+        {
+          "move": [
+            "dec",
+            "m"
+          ],
+          "result": "[6+2*k, (1)^(q), 0, 1]"
+        }
+      ],
+      "target": "[6+2*k, (1)^(q), 0, 1]",
+      "certificate": "old D/C F_even_one_zero=2",
+      "rank": null
+    },
+    {
+      "name": "J central p>0",
+      "family": "J",
+      "category": "D:c",
+      "branch": "p>0",
+      "source": "[5+2*k, (1)^(1+a), 2, (1)^(q), 0, 1]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "c"
+          ],
+          "result": "[4+2*k, (1)^(1+a), 2, (1)^(q), 0, 1]"
+        },
+        {
+          "move": [
+            "merge",
+            "c",
+            "v"
+          ],
+          "result": "[5+2*k, (1)^(a), 2, (1)^(q), 0, 1]"
+        }
+      ],
+      "target": "[5+2*k, (1)^(a), 2, (1)^(q), 0, 1]",
+      "certificate": "J induction",
+      "rank": {
+        "before": "1+a+q",
+        "after": "a+q",
+        "strict_drop": 1
+      }
+    },
+    {
+      "name": "J initial interface",
+      "family": "J",
+      "category": "M:c|l",
+      "branch": "all",
+      "source": "[5+2*k, (1)^(1+a), 2, (1)^(q), 0, 1]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "c",
+            "v"
+          ],
+          "result": "[6+2*k, (1)^(a), 2, (1)^(q), 0, 1]"
+        },
+        {
+          "move": [
+            "dec",
+            "m"
+          ],
+          "result": "[5+2*k, (1)^(a), 2, (1)^(q), 0, 1]"
+        }
+      ],
+      "target": "[5+2*k, (1)^(a), 2, (1)^(q), 0, 1]",
+      "certificate": "J induction",
+      "rank": {
+        "before": "1+a+q",
+        "after": "a+q",
+        "strict_drop": 1
+      }
+    },
+    {
+      "name": "J two decrement s=0",
+      "family": "J",
+      "category": "D:t",
+      "branch": "s=0",
+      "source": "[5+2*k, (1)^(p), 2, 0, 1]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "t"
+          ],
+          "result": "[5+2*k, (1)^(1+p), 0, 1]"
+        },
+        {
+          "move": [
+            "dec",
+            "t"
+          ],
+          "result": "[5+2*k, (1)^(p), (0)^(2), 1]"
+        }
+      ],
+      "target": "[5+2*k, (1)^(p), (0)^(2), 1]",
+      "certificate": "old D/C F_odd_two_zeros=2",
+      "rank": null
+    },
+    {
+      "name": "J two/zero merge",
+      "family": "J",
+      "category": "M:t|z",
+      "branch": "all",
+      "source": "[5+2*k, (1)^(p), 2, 0, 1]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "t",
+            "z"
+          ],
+          "result": "[5+2*k, (1)^(p), 2, 1]"
+        },
+        {
+          "move": [
+            "dec",
+            "c"
+          ],
+          "result": "[4+2*k, (1)^(p), 2, 1]"
+        }
+      ],
+      "target": "[4+2*k, (1)^(p), 2, 1]",
+      "certificate": "new E at even d-1>=4",
+      "rank": null
+    },
+    {
+      "name": "J zero/final merge s=0",
+      "family": "J",
+      "category": "M:z|f",
+      "branch": "s=0",
+      "source": "[5+2*k, (1)^(p), 2, 0, 1]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "z",
+            "f"
+          ],
+          "result": "[5+2*k, (1)^(p), 2, 1]"
+        },
+        {
+          "move": [
+            "dec",
+            "c"
+          ],
+          "result": "[4+2*k, (1)^(p), 2, 1]"
+        }
+      ],
+      "target": "[4+2*k, (1)^(p), 2, 1]",
+      "certificate": "new E at even d-1>=4",
+      "rank": null
+    },
+    {
+      "name": "J two decrement s>0",
+      "family": "J",
+      "category": "D:t",
+      "branch": "s>0",
+      "source": "[5+2*k, (1)^(p), 2, (1)^(1+a), 0, 1]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "t"
+          ],
+          "result": "[5+2*k, (1)^(2+a+p), 0, 1]"
+        },
+        {
+          "move": [
+            "dec",
+            "v"
+          ],
+          "result": "[5+2*k, (1)^(1+a+p), (0)^(2), 1]"
+        }
+      ],
+      "target": "[5+2*k, (1)^(1+a+p), (0)^(2), 1]",
+      "certificate": "old D/C F_odd_two_zeros=2",
+      "rank": null
+    },
+    {
+      "name": "J right last run decrement",
+      "family": "J",
+      "category": "D:r",
+      "branch": "last right-run 1",
+      "source": "[5+2*k, (1)^(p), 2, (1)^(1+a), 0, 1]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "v"
+          ],
+          "result": "[5+2*k, (1)^(p), 2, (1)^(a), (0)^(2), 1]"
+        },
+        {
+          "move": [
+            "merge",
+            "v",
+            "z"
+          ],
+          "result": "[5+2*k, (1)^(p), 2, (1)^(a), 0, 1]"
+        }
+      ],
+      "target": "[5+2*k, (1)^(p), 2, (1)^(a), 0, 1]",
+      "certificate": "J induction",
+      "rank": {
+        "before": "1+a+p",
+        "after": "a+p",
+        "strict_drop": 1
+      }
+    },
+    {
+      "name": "J right run/zero merge",
+      "family": "J",
+      "category": "M:r|z",
+      "branch": "all",
+      "source": "[5+2*k, (1)^(p), 2, (1)^(1+a), 0, 1]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "v",
+            "z"
+          ],
+          "result": "[5+2*k, (1)^(p), 2, (1)^(2+a)]"
+        },
+        {
+          "move": [
+            "dec",
+            "m"
+          ],
+          "result": "[5+2*k, (1)^(p), 2, (1)^(a), 0, 1]"
+        }
+      ],
+      "target": "[5+2*k, (1)^(p), 2, (1)^(a), 0, 1]",
+      "certificate": "J induction",
+      "rank": {
+        "before": "1+a+p",
+        "after": "a+p",
+        "strict_drop": 1
+      }
+    },
+    {
+      "name": "J zero/final merge s>0",
+      "family": "J",
+      "category": "M:z|f",
+      "branch": "s>0",
+      "source": "[5+2*k, (1)^(p), 2, (1)^(1+a), 0, 1]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "z",
+            "f"
+          ],
+          "result": "[5+2*k, (1)^(p), 2, (1)^(2+a)]"
+        },
+        {
+          "move": [
+            "dec",
+            "v"
+          ],
+          "result": "[5+2*k, (1)^(p), 2, (1)^(a), 0, 1]"
+        }
+      ],
+      "target": "[5+2*k, (1)^(p), 2, (1)^(a), 0, 1]",
+      "certificate": "J induction",
+      "rank": {
+        "before": "1+a+p",
+        "after": "a+p",
+        "strict_drop": 1
+      }
+    },
+    {
+      "name": "J left last run decrement",
+      "family": "J",
+      "category": "D:l",
+      "branch": "last left-run 1",
+      "source": "[5+2*k, (1)^(1+a), 2, (1)^(q), 0, 1]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "v"
+          ],
+          "result": "[5+2*k, (1)^(a), 0, 2, (1)^(q), 0, 1]"
+        },
+        {
+          "move": [
+            "merge",
+            "v",
+            "t"
+          ],
+          "result": "[5+2*k, (1)^(a), 2, (1)^(q), 0, 1]"
+        }
+      ],
+      "target": "[5+2*k, (1)^(a), 2, (1)^(q), 0, 1]",
+      "certificate": "J induction",
+      "rank": {
+        "before": "1+a+q",
+        "after": "a+q",
+        "strict_drop": 1
+      }
+    },
+    {
+      "name": "J left run/2 merge",
+      "family": "J",
+      "category": "M:l|t",
+      "branch": "all",
+      "source": "[5+2*k, (1)^(1+a), 2, (1)^(q), 0, 1]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "v",
+            "t"
+          ],
+          "result": "[5+2*k, (1)^(a), 3, (1)^(q), 0, 1]"
+        },
+        {
+          "move": [
+            "dec",
+            "m"
+          ],
+          "result": "[5+2*k, (1)^(a), 2, (1)^(q), 0, 1]"
+        }
+      ],
+      "target": "[5+2*k, (1)^(a), 2, (1)^(q), 0, 1]",
+      "certificate": "J induction",
+      "rank": {
+        "before": "1+a+q",
+        "after": "a+q",
+        "strict_drop": 1
+      }
+    },
+    {
+      "name": "J two/right run merge",
+      "family": "J",
+      "category": "M:t|r",
+      "branch": "all",
+      "source": "[5+2*k, (1)^(p), 2, (1)^(1+a), 0, 1]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "t",
+            "v"
+          ],
+          "result": "[5+2*k, (1)^(p), 3, (1)^(a), 0, 1]"
+        },
+        {
+          "move": [
+            "dec",
+            "m"
+          ],
+          "result": "[5+2*k, (1)^(p), 2, (1)^(a), 0, 1]"
+        }
+      ],
+      "target": "[5+2*k, (1)^(p), 2, (1)^(a), 0, 1]",
+      "certificate": "J induction",
+      "rank": {
+        "before": "1+a+p",
+        "after": "a+p",
+        "strict_drop": 1
+      }
+    },
+    {
+      "name": "J left nonlast decrement",
+      "family": "J",
+      "category": "D:l",
+      "branch": "nonlast left-run 1",
+      "source": "[5+2*k, (1)^(2+a+b), 2, (1)^(q), 0, 1]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "u"
+          ],
+          "result": "[5+2*k, (1)^(a), 0, (1)^(1+b), 2, (1)^(q), 0, 1]"
+        },
+        {
+          "move": [
+            "merge",
+            "u",
+            "v"
+          ],
+          "result": "[5+2*k, (1)^(1+a+b), 2, (1)^(q), 0, 1]"
+        }
+      ],
+      "target": "[5+2*k, (1)^(1+a+b), 2, (1)^(q), 0, 1]",
+      "certificate": "J induction",
+      "rank": {
+        "before": "2+a+b+q",
+        "after": "1+a+b+q",
+        "strict_drop": 1
+      }
+    },
+    {
+      "name": "J left internal merge",
+      "family": "J",
+      "category": "M:l|l",
+      "branch": "all",
+      "source": "[5+2*k, (1)^(2+a+b), 2, (1)^(q), 0, 1]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "u",
+            "v"
+          ],
+          "result": "[5+2*k, (1)^(a), 2, (1)^(b), 2, (1)^(q), 0, 1]"
+        },
+        {
+          "move": [
+            "dec",
+            "m"
+          ],
+          "result": "[5+2*k, (1)^(1+a+b), 2, (1)^(q), 0, 1]"
+        }
+      ],
+      "target": "[5+2*k, (1)^(1+a+b), 2, (1)^(q), 0, 1]",
+      "certificate": "J induction",
+      "rank": {
+        "before": "2+a+b+q",
+        "after": "1+a+b+q",
+        "strict_drop": 1
+      }
+    },
+    {
+      "name": "J right nonlast decrement",
+      "family": "J",
+      "category": "D:r",
+      "branch": "nonlast right-run 1",
+      "source": "[5+2*k, (1)^(p), 2, (1)^(2+a+b), 0, 1]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "u"
+          ],
+          "result": "[5+2*k, (1)^(p), 2, (1)^(a), 0, (1)^(1+b), 0, 1]"
+        },
+        {
+          "move": [
+            "merge",
+            "u",
+            "v"
+          ],
+          "result": "[5+2*k, (1)^(p), 2, (1)^(1+a+b), 0, 1]"
+        }
+      ],
+      "target": "[5+2*k, (1)^(p), 2, (1)^(1+a+b), 0, 1]",
+      "certificate": "J induction",
+      "rank": {
+        "before": "2+a+b+p",
+        "after": "1+a+b+p",
+        "strict_drop": 1
+      }
+    },
+    {
+      "name": "J right internal merge",
+      "family": "J",
+      "category": "M:r|r",
+      "branch": "all",
+      "source": "[5+2*k, (1)^(p), 2, (1)^(2+a+b), 0, 1]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "u",
+            "v"
+          ],
+          "result": "[5+2*k, (1)^(p), 2, (1)^(a), 2, (1)^(b), 0, 1]"
+        },
+        {
+          "move": [
+            "dec",
+            "m"
+          ],
+          "result": "[5+2*k, (1)^(p), 2, (1)^(1+a+b), 0, 1]"
+        }
+      ],
+      "target": "[5+2*k, (1)^(p), 2, (1)^(1+a+b), 0, 1]",
+      "certificate": "J induction",
+      "rank": {
+        "before": "2+a+b+p",
+        "after": "1+a+b+p",
+        "strict_drop": 1
+      }
+    },
+    {
+      "name": "T1 child 1",
+      "family": "T1",
+      "category": "D:c",
+      "branch": "all",
+      "source": "[5+2*k, 1, 2]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "c"
+          ],
+          "result": "[4+2*k, 1, 2]"
+        }
+      ],
+      "target": "[4+2*k, 1, 2]",
+      "certificate": "old Lemma 7 P with initial EE; OAE preservation",
+      "rank": null
+    },
+    {
+      "name": "T1 child 2",
+      "family": "T1",
+      "category": "D:r0",
+      "branch": "all",
+      "source": "[5+2*k, 1, 2]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "r0"
+          ],
+          "result": "[5+2*k, 0, 2]"
+        }
+      ],
+      "target": "[5+2*k, 0, 2]",
+      "certificate": "old Lemma 7 P with initial EE; OAE preservation",
+      "rank": null
+    },
+    {
+      "name": "T1 child 3",
+      "family": "T1",
+      "category": "D:t",
+      "branch": "all",
+      "source": "[5+2*k, 1, 2]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "t"
+          ],
+          "result": "[5+2*k, (1)^(2)]"
+        }
+      ],
+      "target": "[5+2*k, (1)^(2)]",
+      "certificate": "X(d,2)>=2 by independent 0/1 witnesses",
+      "rank": null
+    },
+    {
+      "name": "T1 child 4",
+      "family": "T1",
+      "category": "M:c|r0",
+      "branch": "all",
+      "source": "[5+2*k, 1, 2]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "c",
+            "r0"
+          ],
+          "result": "[6+2*k, 2]"
+        }
+      ],
+      "target": "[6+2*k, 2]",
+      "certificate": "old Lemma 7 P with initial EE; OAE preservation",
+      "rank": null
+    },
+    {
+      "name": "T1 child 5",
+      "family": "T1",
+      "category": "M:r0|t",
+      "branch": "all",
+      "source": "[5+2*k, 1, 2]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "r0",
+            "t"
+          ],
+          "result": "[5+2*k, 3]"
+        }
+      ],
+      "target": "[5+2*k, 3]",
+      "certificate": "old Lemma 7 P with initial EE; OAE preservation",
+      "rank": null
+    },
+    {
+      "name": "T1 child 6",
+      "family": "T1",
+      "category": "F:t",
+      "branch": "all",
+      "source": "[5+2*k, 1, 2]",
+      "steps": [
+        {
+          "move": [
+            "drop",
+            "t"
+          ],
+          "result": "[5+2*k, 1]"
+        }
+      ],
+      "target": "[5+2*k, 1]",
+      "certificate": "old Lemma 7 P with initial EE; OAE preservation",
+      "rank": null
+    },
+    {
+      "name": "T2 child 1",
+      "family": "T2",
+      "category": "D:c",
+      "branch": "all",
+      "source": "[5+2*k, (1)^(2), 2]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "c"
+          ],
+          "result": "[4+2*k, (1)^(2), 2]"
+        }
+      ],
+      "target": "[4+2*k, (1)^(2), 2]",
+      "certificate": "old Lemma 7 P with initial EE; OAE preservation",
+      "rank": null
+    },
+    {
+      "name": "T2 child 2",
+      "family": "T2",
+      "category": "D:r0",
+      "branch": "all",
+      "source": "[5+2*k, (1)^(2), 2]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "r0"
+          ],
+          "result": "[5+2*k, 0, 1, 2]"
+        }
+      ],
+      "target": "[5+2*k, 0, 1, 2]",
+      "certificate": "old Lemma 7 P with initial EE; OAE preservation",
+      "rank": null
+    },
+    {
+      "name": "T2 child 3",
+      "family": "T2",
+      "category": "D:r1",
+      "branch": "all",
+      "source": "[5+2*k, (1)^(2), 2]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "r1"
+          ],
+          "result": "[5+2*k, 1, 0, 2]"
+        }
+      ],
+      "target": "[5+2*k, 1, 0, 2]",
+      "certificate": "old Lemma 7 P with initial EE; OAE preservation",
+      "rank": null
+    },
+    {
+      "name": "T2 child 4",
+      "family": "T2",
+      "category": "D:t",
+      "branch": "all",
+      "source": "[5+2*k, (1)^(2), 2]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "t"
+          ],
+          "result": "[5+2*k, (1)^(3)]"
+        }
+      ],
+      "target": "[5+2*k, (1)^(3)]",
+      "certificate": "old Lemma 7 P with initial EE; OAE preservation",
+      "rank": null
+    },
+    {
+      "name": "T2 child 5",
+      "family": "T2",
+      "category": "M:c|r0",
+      "branch": "all",
+      "source": "[5+2*k, (1)^(2), 2]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "c",
+            "r0"
+          ],
+          "result": "[6+2*k, 1, 2]"
+        }
+      ],
+      "target": "[6+2*k, 1, 2]",
+      "certificate": "old Lemma 7 P with initial EE; OAE preservation",
+      "rank": null
+    },
+    {
+      "name": "T2 child 6",
+      "family": "T2",
+      "category": "M:r0|r1",
+      "branch": "all",
+      "source": "[5+2*k, (1)^(2), 2]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "r0",
+            "r1"
+          ],
+          "result": "[5+2*k, (2)^(2)]"
+        }
+      ],
+      "target": "[5+2*k, (2)^(2)]",
+      "certificate": "old Lemma 7 P with initial EE; OAE preservation",
+      "rank": null
+    },
+    {
+      "name": "T2 child 7",
+      "family": "T2",
+      "category": "M:r1|t",
+      "branch": "all",
+      "source": "[5+2*k, (1)^(2), 2]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "r1",
+            "t"
+          ],
+          "result": "[5+2*k, 1, 3]"
+        }
+      ],
+      "target": "[5+2*k, 1, 3]",
+      "certificate": "new T_d(1)=1 reply excludes 1",
+      "rank": null
+    },
+    {
+      "name": "T2 child 8",
+      "family": "T2",
+      "category": "F:t",
+      "branch": "all",
+      "source": "[5+2*k, (1)^(2), 2]",
+      "steps": [
+        {
+          "move": [
+            "drop",
+            "t"
+          ],
+          "result": "[5+2*k, (1)^(2)]"
+        }
+      ],
+      "target": "[5+2*k, (1)^(2)]",
+      "certificate": "X(d,2)>=2 by independent 0/1 witnesses",
+      "rank": null
+    },
+    {
+      "name": "T lower bound zero",
+      "family": "T_lower",
+      "category": "F:v",
+      "branch": "all",
+      "source": "[5+2*k, (1)^(2)]",
+      "steps": [
+        {
+          "move": [
+            "drop",
+            "v"
+          ],
+          "result": "[5+2*k, 1]"
+        }
+      ],
+      "target": "[5+2*k, 1]",
+      "certificate": "old odd-outer-total P",
+      "rank": null
+    },
+    {
+      "name": "T lower bound one",
+      "family": "T_lower",
+      "category": "D:v",
+      "branch": "all",
+      "source": "[5+2*k, (1)^(2)]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "v"
+          ],
+          "result": "[5+2*k, 1, 0]"
+        }
+      ],
+      "target": "[5+2*k, 1, 0]",
+      "certificate": "old OAE Y_d(1)=1; d>=5>=3",
+      "rank": null
+    },
+    {
+      "name": "T lower bound does not mean equality",
+      "family": "T_lower",
+      "category": "M:u|v",
+      "branch": "all",
+      "source": "[5+2*k, (1)^(2)]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "u",
+            "v"
+          ],
+          "result": "[5+2*k, 2]"
+        }
+      ],
+      "target": "[5+2*k, 2]",
+      "certificate": "old D/C terminal-two=2 excludes value 2 from X(d,2)",
+      "rank": null
+    },
+    {
+      "name": "T(1) response from terminal3",
+      "family": "T_lower",
+      "category": "D:t",
+      "branch": "all",
+      "source": "[5+2*k, 1, 3]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "t"
+          ],
+          "result": "[5+2*k, 1, 2]"
+        }
+      ],
+      "target": "[5+2*k, 1, 2]",
+      "certificate": "new T_d(1)=1",
+      "rank": null
+    },
+    {
+      "name": "X central decrement",
+      "family": "X",
+      "category": "D:c",
+      "branch": "all",
+      "source": "[5+2*k, (1)^(4+2*h)]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "c"
+          ],
+          "result": "[4+2*k, (1)^(4+2*h)]"
+        }
+      ],
+      "target": "[4+2*k, (1)^(4+2*h)]",
+      "certificate": "even exclusion at d-1>=4",
+      "rank": null
+    },
+    {
+      "name": "X initial interface",
+      "family": "X",
+      "category": "M:c|r",
+      "branch": "all",
+      "source": "[5+2*k, (1)^(4+2*h)]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "c",
+            "v"
+          ],
+          "result": "[6+2*k, (1)^(3+2*h)]"
+        }
+      ],
+      "target": "[6+2*k, (1)^(3+2*h)]",
+      "certificate": "even exclusion at d+1>=6, n-1>=3",
+      "rank": null
+    },
+    {
+      "name": "X final decrement",
+      "family": "X",
+      "category": "D:r",
+      "branch": "right remainder 0",
+      "source": "[5+2*k, (1)^(4+2*h)]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "v"
+          ],
+          "result": "[5+2*k, (1)^(3+2*h), 0]"
+        }
+      ],
+      "target": "[5+2*k, (1)^(3+2*h), 0]",
+      "certificate": "old Y_d(n-1)=1",
+      "rank": null
+    },
+    {
+      "name": "X final deletion",
+      "family": "X",
+      "category": "F:r",
+      "branch": "all",
+      "source": "[5+2*k, (1)^(4+2*h)]",
+      "steps": [
+        {
+          "move": [
+            "drop",
+            "v"
+          ],
+          "result": "[5+2*k, (1)^(3+2*h)]"
+        }
+      ],
+      "target": "[5+2*k, (1)^(3+2*h)]",
+      "certificate": "old odd-outer-total P",
+      "rank": null
+    },
+    {
+      "name": "X penultimate decrement",
+      "family": "X",
+      "category": "D:r",
+      "branch": "right remainder 1",
+      "source": "[5+2*k, (1)^(4+2*h)]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "v"
+          ],
+          "result": "[5+2*k, (1)^(2+2*h), 0, 1]"
+        },
+        {
+          "move": [
+            "dec",
+            "c"
+          ],
+          "result": "[4+2*k, (1)^(2+2*h), 0, 1]"
+        }
+      ],
+      "target": "[4+2*k, (1)^(2+2*h), 0, 1]",
+      "certificate": "old D/C even F=2",
+      "rank": null
+    },
+    {
+      "name": "X internal decrement parity 0",
+      "family": "X",
+      "category": "D:r",
+      "branch": "right remainder >=2; left parity 0",
+      "source": "[5+2*k, (1)^(4+2*a+2*b)]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "v"
+          ],
+          "result": "[5+2*k, (1)^(2*a), 0, (1)^(3+2*b)]"
+        },
+        {
+          "move": [
+            "dec",
+            "w"
+          ],
+          "result": "[5+2*k, (1)^(2*a), 0, (1)^(1+2*b), 0, 1]"
+        }
+      ],
+      "target": "[5+2*k, (1)^(2*a), 0, (1)^(1+2*b), 0, 1]",
+      "certificate": "separate hash-pinned new Z=2",
+      "rank": null
+    },
+    {
+      "name": "X internal merge parity 0",
+      "family": "X",
+      "category": "M:r|r",
+      "branch": "right remainder >=2; left parity 0",
+      "source": "[5+2*k, (1)^(4+2*a+2*b)]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "u",
+            "v"
+          ],
+          "result": "[5+2*k, (1)^(2*a), 2, (1)^(2+2*b)]"
+        },
+        {
+          "move": [
+            "dec",
+            "w"
+          ],
+          "result": "[5+2*k, (1)^(2*a), 2, (1)^(2*b), 0, 1]"
+        }
+      ],
+      "target": "[5+2*k, (1)^(2*a), 2, (1)^(2*b), 0, 1]",
+      "certificate": "new J=2",
+      "rank": null
+    },
+    {
+      "name": "X internal decrement parity 1",
+      "family": "X",
+      "category": "D:r",
+      "branch": "right remainder >=2; left parity 1",
+      "source": "[5+2*k, (1)^(4+2*a+2*b)]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "v"
+          ],
+          "result": "[5+2*k, (1)^(1+2*a), 0, (1)^(2+2*b)]"
+        },
+        {
+          "move": [
+            "dec",
+            "w"
+          ],
+          "result": "[5+2*k, (1)^(1+2*a), 0, (1)^(2*b), 0, 1]"
+        }
+      ],
+      "target": "[5+2*k, (1)^(1+2*a), 0, (1)^(2*b), 0, 1]",
+      "certificate": "separate hash-pinned new Z=2",
+      "rank": null
+    },
+    {
+      "name": "X internal merge parity 1",
+      "family": "X",
+      "category": "M:r|r",
+      "branch": "right remainder >=2; left parity 1",
+      "source": "[5+2*k, (1)^(6+2*a+2*b)]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "u",
+            "v"
+          ],
+          "result": "[5+2*k, (1)^(1+2*a), 2, (1)^(3+2*b)]"
+        },
+        {
+          "move": [
+            "dec",
+            "w"
+          ],
+          "result": "[5+2*k, (1)^(1+2*a), 2, (1)^(1+2*b), 0, 1]"
+        }
+      ],
+      "target": "[5+2*k, (1)^(1+2*a), 2, (1)^(1+2*b), 0, 1]",
+      "certificate": "new J=2",
+      "rank": null
+    },
+    {
+      "name": "X merge before final one",
+      "family": "X",
+      "category": "M:r|r",
+      "branch": "right remainder 1",
+      "source": "[5+2*k, (1)^(4+2*h)]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "u",
+            "v"
+          ],
+          "result": "[5+2*k, (1)^(1+2*h), 2, 1]"
+        },
+        {
+          "move": [
+            "dec",
+            "c"
+          ],
+          "result": "[4+2*k, (1)^(1+2*h), 2, 1]"
+        }
+      ],
+      "target": "[4+2*k, (1)^(1+2*h), 2, 1]",
+      "certificate": "new E at d-1>=4",
+      "rank": null
+    },
+    {
+      "name": "X final merge n=4",
+      "family": "X",
+      "category": "M:r|r",
+      "branch": "right remainder 0; n=4",
+      "source": "[5+2*k, (1)^(4)]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "u",
+            "v"
+          ],
+          "result": "[5+2*k, (1)^(2), 2]"
+        }
+      ],
+      "target": "[5+2*k, (1)^(2), 2]",
+      "certificate": "independently proved new T_d(2)=1",
+      "rank": null
+    },
+    {
+      "name": "X final merge n>=6",
+      "family": "X",
+      "category": "M:r|r",
+      "branch": "right remainder 0; n>=6",
+      "source": "[5+2*k, (1)^(6+2*h)]",
+      "steps": [
+        {
+          "move": [
+            "merge",
+            "u",
+            "v"
+          ],
+          "result": "[5+2*k, (1)^(4+2*h), 2]"
+        },
+        {
+          "move": [
+            "drop",
+            "m"
+          ],
+          "result": "[5+2*k, (1)^(4+2*h)]"
+        }
+      ],
+      "target": "[5+2*k, (1)^(4+2*h)]",
+      "certificate": "X induction at even n-2>=4",
+      "rank": {
+        "before": "6+2*h",
+        "after": "4+2*h",
+        "strict_drop": 2
+      }
+    },
+    {
+      "name": "first C-strip consequence",
+      "family": "C_consequences",
+      "category": "D:v",
+      "branch": "all",
+      "source": "[(1)^(2), 0, 1, 5+2*k, (1)^(4+2*h)]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "v"
+          ],
+          "result": "[(1)^(2), (0)^(2), 5+2*k, (1)^(4+2*h)]"
+        }
+      ],
+      "target": "[(1)^(2), (0)^(2), 5+2*k, (1)^(4+2*h)]",
+      "certificate": "new C strip=2",
+      "rank": null
+    },
+    {
+      "name": "second C-strip consequence",
+      "family": "C_consequences",
+      "category": "D:v",
+      "branch": "all",
+      "source": "[(1)^(3), 0, 5+2*k, (1)^(4+2*h)]",
+      "steps": [
+        {
+          "move": [
+            "dec",
+            "v"
+          ],
+          "result": "[(1)^(2), (0)^(2), 5+2*k, (1)^(4+2*h)]"
+        }
+      ],
+      "target": "[(1)^(2), (0)^(2), 5+2*k, (1)^(4+2*h)]",
+      "certificate": "new C strip=2",
+      "rank": null
+    }
+  ],
+  "DFA_closures": [
+    {
+      "language": "W_all_suffix_children",
+      "prefix": "bare",
+      "budget": 1,
+      "final_states": [
+        2
+      ],
+      "accepting": true,
+      "stages": [
+        {
+          "kind": "lit",
+          "letters": "EEEE",
+          "reachable_product_states": [
+            [
+              2,
+              0
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "star",
+          "letters": "EE",
+          "reachable_product_states": [
+            [
+              2,
+              0
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "lit",
+          "letters": "N",
+          "reachable_product_states": [
+            [
+              2,
+              1
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              8,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "star",
+          "letters": "EN",
+          "reachable_product_states": [
+            [
+              2,
+              1
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              8,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "lit",
+          "letters": "EENN",
+          "reachable_product_states": [
+            [
+              2,
+              1
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "language": "W_all_suffix_children",
+      "prefix": "S",
+      "budget": 1,
+      "final_states": [
+        2
+      ],
+      "accepting": true,
+      "stages": [
+        {
+          "kind": "lit",
+          "letters": "EEEE",
+          "reachable_product_states": [
+            [
+              2,
+              0
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "star",
+          "letters": "EE",
+          "reachable_product_states": [
+            [
+              2,
+              0
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "lit",
+          "letters": "N",
+          "reachable_product_states": [
+            [
+              2,
+              1
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              8,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "star",
+          "letters": "EN",
+          "reachable_product_states": [
+            [
+              2,
+              1
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              8,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "lit",
+          "letters": "EENN",
+          "reachable_product_states": [
+            [
+              2,
+              1
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "language": "W_all_suffix_children",
+      "prefix": "D",
+      "budget": 1,
+      "final_states": [
+        2
+      ],
+      "accepting": true,
+      "stages": [
+        {
+          "kind": "lit",
+          "letters": "EEEE",
+          "reachable_product_states": [
+            [
+              2,
+              0
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "star",
+          "letters": "EE",
+          "reachable_product_states": [
+            [
+              2,
+              0
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "lit",
+          "letters": "N",
+          "reachable_product_states": [
+            [
+              2,
+              1
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              8,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "star",
+          "letters": "EN",
+          "reachable_product_states": [
+            [
+              2,
+              1
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              8,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "lit",
+          "letters": "EENN",
+          "reachable_product_states": [
+            [
+              2,
+              1
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "language": "W_all_suffix_children",
+      "prefix": "C",
+      "budget": 1,
+      "final_states": [
+        2
+      ],
+      "accepting": true,
+      "stages": [
+        {
+          "kind": "lit",
+          "letters": "EEEE",
+          "reachable_product_states": [
+            [
+              2,
+              0
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "star",
+          "letters": "EE",
+          "reachable_product_states": [
+            [
+              2,
+              0
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "lit",
+          "letters": "N",
+          "reachable_product_states": [
+            [
+              2,
+              1
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              8,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "star",
+          "letters": "EN",
+          "reachable_product_states": [
+            [
+              2,
+              1
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              8,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "lit",
+          "letters": "EENN",
+          "reachable_product_states": [
+            [
+              2,
+              1
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "language": "W_plus2_all_suffix_children",
+      "prefix": "bare",
+      "budget": 1,
+      "final_states": [
+        2
+      ],
+      "accepting": true,
+      "stages": [
+        {
+          "kind": "lit",
+          "letters": "EEEEEE",
+          "reachable_product_states": [
+            [
+              2,
+              0
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "star",
+          "letters": "EE",
+          "reachable_product_states": [
+            [
+              2,
+              0
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "lit",
+          "letters": "N",
+          "reachable_product_states": [
+            [
+              2,
+              1
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              8,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "star",
+          "letters": "EN",
+          "reachable_product_states": [
+            [
+              2,
+              1
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              8,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "lit",
+          "letters": "EENN",
+          "reachable_product_states": [
+            [
+              2,
+              1
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "language": "W_plus2_all_suffix_children",
+      "prefix": "S",
+      "budget": 1,
+      "final_states": [
+        2
+      ],
+      "accepting": true,
+      "stages": [
+        {
+          "kind": "lit",
+          "letters": "EEEEEE",
+          "reachable_product_states": [
+            [
+              2,
+              0
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "star",
+          "letters": "EE",
+          "reachable_product_states": [
+            [
+              2,
+              0
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "lit",
+          "letters": "N",
+          "reachable_product_states": [
+            [
+              2,
+              1
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              8,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "star",
+          "letters": "EN",
+          "reachable_product_states": [
+            [
+              2,
+              1
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              8,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "lit",
+          "letters": "EENN",
+          "reachable_product_states": [
+            [
+              2,
+              1
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "language": "W_plus2_all_suffix_children",
+      "prefix": "D",
+      "budget": 1,
+      "final_states": [
+        2
+      ],
+      "accepting": true,
+      "stages": [
+        {
+          "kind": "lit",
+          "letters": "EEEEEE",
+          "reachable_product_states": [
+            [
+              2,
+              0
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "star",
+          "letters": "EE",
+          "reachable_product_states": [
+            [
+              2,
+              0
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "lit",
+          "letters": "N",
+          "reachable_product_states": [
+            [
+              2,
+              1
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              8,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "star",
+          "letters": "EN",
+          "reachable_product_states": [
+            [
+              2,
+              1
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              8,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "lit",
+          "letters": "EENN",
+          "reachable_product_states": [
+            [
+              2,
+              1
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "language": "W_plus2_all_suffix_children",
+      "prefix": "C",
+      "budget": 1,
+      "final_states": [
+        2
+      ],
+      "accepting": true,
+      "stages": [
+        {
+          "kind": "lit",
+          "letters": "EEEEEE",
+          "reachable_product_states": [
+            [
+              2,
+              0
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "star",
+          "letters": "EE",
+          "reachable_product_states": [
+            [
+              2,
+              0
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "lit",
+          "letters": "N",
+          "reachable_product_states": [
+            [
+              2,
+              1
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              8,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "star",
+          "letters": "EN",
+          "reachable_product_states": [
+            [
+              2,
+              1
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              8,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "lit",
+          "letters": "EENN",
+          "reachable_product_states": [
+            [
+              2,
+              1
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "language": "W_last_N_exception",
+      "prefix": "bare",
+      "budget": 0,
+      "final_states": [
+        2
+      ],
+      "accepting": true,
+      "stages": [
+        {
+          "kind": "lit",
+          "letters": "EEEE",
+          "reachable_product_states": [
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "kind": "star",
+          "letters": "EE",
+          "reachable_product_states": [
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "kind": "lit",
+          "letters": "N",
+          "reachable_product_states": [
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "kind": "star",
+          "letters": "EN",
+          "reachable_product_states": [
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "kind": "lit",
+          "letters": "EEN",
+          "reachable_product_states": [
+            [
+              2,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "language": "W_last_N_exception",
+      "prefix": "S",
+      "budget": 0,
+      "final_states": [
+        2
+      ],
+      "accepting": true,
+      "stages": [
+        {
+          "kind": "lit",
+          "letters": "EEEE",
+          "reachable_product_states": [
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "kind": "star",
+          "letters": "EE",
+          "reachable_product_states": [
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "kind": "lit",
+          "letters": "N",
+          "reachable_product_states": [
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "kind": "star",
+          "letters": "EN",
+          "reachable_product_states": [
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "kind": "lit",
+          "letters": "EEN",
+          "reachable_product_states": [
+            [
+              2,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "language": "W_last_N_exception",
+      "prefix": "D",
+      "budget": 0,
+      "final_states": [
+        2
+      ],
+      "accepting": true,
+      "stages": [
+        {
+          "kind": "lit",
+          "letters": "EEEE",
+          "reachable_product_states": [
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "kind": "star",
+          "letters": "EE",
+          "reachable_product_states": [
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "kind": "lit",
+          "letters": "N",
+          "reachable_product_states": [
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "kind": "star",
+          "letters": "EN",
+          "reachable_product_states": [
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "kind": "lit",
+          "letters": "EEN",
+          "reachable_product_states": [
+            [
+              2,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "language": "W_last_N_exception",
+      "prefix": "C",
+      "budget": 0,
+      "final_states": [
+        2
+      ],
+      "accepting": true,
+      "stages": [
+        {
+          "kind": "lit",
+          "letters": "EEEE",
+          "reachable_product_states": [
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "kind": "star",
+          "letters": "EE",
+          "reachable_product_states": [
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "kind": "lit",
+          "letters": "N",
+          "reachable_product_states": [
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "kind": "star",
+          "letters": "EN",
+          "reachable_product_states": [
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "kind": "lit",
+          "letters": "EEN",
+          "reachable_product_states": [
+            [
+              2,
+              0
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "domain_checks": [
+    {
+      "name": "X zero-gap parity class 0: n",
+      "expression": "4+2*a+2*b",
+      "observed_minimum": 4,
+      "required_minimum": 4,
+      "parity": 0
+    },
+    {
+      "name": "X merged-gap parity class 0: n",
+      "expression": "4+2*a+2*b",
+      "observed_minimum": 4,
+      "required_minimum": 4,
+      "parity": 0
+    },
+    {
+      "name": "X zero-gap parity class 1: n",
+      "expression": "4+2*a+2*b",
+      "observed_minimum": 4,
+      "required_minimum": 4,
+      "parity": 0
+    },
+    {
+      "name": "X merged-gap parity class 1: n",
+      "expression": "6+2*a+2*b",
+      "observed_minimum": 6,
+      "required_minimum": 4,
+      "parity": 0
+    },
+    {
+      "name": "even c baseline",
+      "expression": "4+2*k",
+      "observed_minimum": 4,
+      "required_minimum": 4,
+      "parity": 0
+    },
+    {
+      "name": "odd d baseline",
+      "expression": "5+2*k",
+      "observed_minimum": 5,
+      "required_minimum": 5,
+      "parity": 1
+    },
+    {
+      "name": "D central spill for c",
+      "expression": "6+2*k",
+      "observed_minimum": 6,
+      "required_minimum": 4,
+      "parity": 0
+    },
+    {
+      "name": "D central spill for d",
+      "expression": "7+2*k",
+      "observed_minimum": 7,
+      "required_minimum": 5,
+      "parity": 1
+    },
+    {
+      "name": "M q=0 rectangle / E p=0 terminal-two",
+      "expression": "3+2*k",
+      "observed_minimum": 3,
+      "required_minimum": 3,
+      "parity": 1
+    },
+    {
+      "name": "J even-F target",
+      "expression": "6+2*k",
+      "observed_minimum": 6,
+      "required_minimum": 4,
+      "parity": 0
+    },
+    {
+      "name": "J E / X even-F target",
+      "expression": "4+2*k",
+      "observed_minimum": 4,
+      "required_minimum": 4,
+      "parity": 0
+    },
+    {
+      "name": "X induction target n-2",
+      "expression": "4+2*h",
+      "observed_minimum": 4,
+      "required_minimum": 4,
+      "parity": 0
+    },
+    {
+      "name": "X Y tail",
+      "expression": "3+2*h",
+      "observed_minimum": 3,
+      "required_minimum": 1,
+      "parity": 1
+    },
+    {
+      "name": "X E run",
+      "expression": "1+2*h",
+      "observed_minimum": 1,
+      "required_minimum": 0,
+      "parity": null
+    },
+    {
+      "name": "X F run",
+      "expression": "2+2*h",
+      "observed_minimum": 2,
+      "required_minimum": 0,
+      "parity": null
+    },
+    {
+      "name": "B EE shortest initial block",
+      "expression": "3+2*k",
+      "observed_minimum": 3,
+      "required_minimum": 2,
+      "parity": null
+    },
+    {
+      "name": "T EE shortest initial block",
+      "expression": "4+2*k",
+      "observed_minimum": 4,
+      "required_minimum": 2,
+      "parity": null
+    },
+    {
+      "name": "W NN suffix",
+      "word_length": "9+2*k+2*p",
+      "parity": 1
+    },
+    {
+      "name": "J deletion witness",
+      "word_length": "10+2*k+2*p+2*q",
+      "parity": 0
+    },
+    {
+      "name": "J decrement witness",
+      "word_length": "11+2*k+2*p+2*q",
+      "parity": 1
+    }
+  ],
+  "coverage": {
+    "EvenX": {
+      "F:r": [
+        "all"
+      ],
+      "D:r": [
+        "all"
+      ]
+    },
+    "B": {
+      "D:c": [
+        "all"
+      ],
+      "D:t": [
+        "all"
+      ],
+      "F:t": [
+        "all"
+      ],
+      "D:r": [
+        "all"
+      ],
+      "M:c|r": [
+        "all"
+      ],
+      "M:r|r": [
+        "all"
+      ],
+      "M:r|z": [
+        "all"
+      ],
+      "M:c|z": [
+        "all"
+      ],
+      "M:z|t": [
+        "all"
+      ]
+    },
+    "M": {
+      "D:t": [
+        "all"
+      ],
+      "F:t": [
+        "all"
+      ],
+      "D:c": [
+        "q=0",
+        "q>0"
+      ],
+      "M:c|z": [
+        "all"
+      ],
+      "M:z|t": [
+        "q=0",
+        "q>0"
+      ],
+      "M:c|r": [
+        "all"
+      ],
+      "D:r": [
+        "last run 1",
+        "nonlast run 1"
+      ],
+      "M:r|z": [
+        "all"
+      ],
+      "M:r|r": [
+        "all"
+      ]
+    },
+    "NoTwo3": {
+      "F:t": [
+        "all"
+      ],
+      "D:r": [
+        "all"
+      ]
+    },
+    "E": {
+      "D:f": [
+        "all"
+      ],
+      "F:f": [
+        "all"
+      ],
+      "D:t": [
+        "all"
+      ],
+      "M:t|f": [
+        "all"
+      ],
+      "D:c": [
+        "p=0",
+        "p>0"
+      ],
+      "M:c|t": [
+        "all"
+      ],
+      "M:c|r": [
+        "all"
+      ],
+      "D:r": [
+        "last run 1",
+        "nonlast run 1"
+      ],
+      "M:r|t": [
+        "all"
+      ],
+      "M:r|r": [
+        "all"
+      ]
+    },
+    "J": {
+      "F:f": [
+        "all"
+      ],
+      "D:f": [
+        "all"
+      ],
+      "D:c": [
+        "p=0",
+        "p>0"
+      ],
+      "M:c|t": [
+        "all"
+      ],
+      "M:c|l": [
+        "all"
+      ],
+      "D:t": [
+        "s=0",
+        "s>0"
+      ],
+      "M:t|z": [
+        "all"
+      ],
+      "M:z|f": [
+        "s=0",
+        "s>0"
+      ],
+      "D:r": [
+        "last right-run 1",
+        "nonlast right-run 1"
+      ],
+      "M:r|z": [
+        "all"
+      ],
+      "D:l": [
+        "last left-run 1",
+        "nonlast left-run 1"
+      ],
+      "M:l|t": [
+        "all"
+      ],
+      "M:t|r": [
+        "all"
+      ],
+      "M:l|l": [
+        "all"
+      ],
+      "M:r|r": [
+        "all"
+      ]
+    },
+    "T1": {
+      "D:c": [
+        "all"
+      ],
+      "D:r0": [
+        "all"
+      ],
+      "D:t": [
+        "all"
+      ],
+      "M:c|r0": [
+        "all"
+      ],
+      "M:r0|t": [
+        "all"
+      ],
+      "F:t": [
+        "all"
+      ]
+    },
+    "T2": {
+      "D:c": [
+        "all"
+      ],
+      "D:r0": [
+        "all"
+      ],
+      "D:r1": [
+        "all"
+      ],
+      "D:t": [
+        "all"
+      ],
+      "M:c|r0": [
+        "all"
+      ],
+      "M:r0|r1": [
+        "all"
+      ],
+      "M:r1|t": [
+        "all"
+      ],
+      "F:t": [
+        "all"
+      ]
+    },
+    "T_lower": {
+      "F:v": [
+        "all"
+      ],
+      "D:v": [
+        "all"
+      ],
+      "M:u|v": [
+        "all"
+      ],
+      "D:t": [
+        "all"
+      ]
+    },
+    "X": {
+      "D:c": [
+        "all"
+      ],
+      "M:c|r": [
+        "all"
+      ],
+      "D:r": [
+        "right remainder 0",
+        "right remainder 1",
+        "right remainder >=2; left parity 0",
+        "right remainder >=2; left parity 1"
+      ],
+      "F:r": [
+        "all"
+      ],
+      "M:r|r": [
+        "right remainder >=2; left parity 0",
+        "right remainder >=2; left parity 1",
+        "right remainder 1",
+        "right remainder 0; n=4",
+        "right remainder 0; n>=6"
+      ]
+    },
+    "C_consequences": {
+      "D:v": [
+        "all",
+        "all"
+      ]
+    }
+  },
+  "findings": [],
+  "coverage_justification": {
+    "block_grammar": {
+      "B": [
+        "D:c",
+        "D:r",
+        "D:t",
+        "F:t",
+        "M:c|r",
+        "M:c|z",
+        "M:r|r",
+        "M:r|z",
+        "M:z|t"
+      ],
+      "M": [
+        "D:c",
+        "D:r",
+        "D:t",
+        "F:t",
+        "M:c|r",
+        "M:c|z",
+        "M:r|r",
+        "M:r|z",
+        "M:z|t"
+      ],
+      "E": [
+        "D:c",
+        "D:f",
+        "D:r",
+        "D:t",
+        "F:f",
+        "M:c|r",
+        "M:c|t",
+        "M:r|r",
+        "M:r|t",
+        "M:t|f"
+      ],
+      "J": [
+        "D:c",
+        "D:f",
+        "D:l",
+        "D:r",
+        "D:t",
+        "F:f",
+        "M:c|l",
+        "M:c|t",
+        "M:l|l",
+        "M:l|t",
+        "M:r|r",
+        "M:r|z",
+        "M:t|r",
+        "M:t|z",
+        "M:z|f"
+      ],
+      "X": [
+        "D:c",
+        "D:r",
+        "F:r",
+        "M:c|r",
+        "M:r|r"
+      ]
+    },
+    "partitions": "Zero/positive run; last/nonlast position; X tail remainder 0,1,>=2; even n=4 or >=6; two exhaustive parity classes.",
+    "W": "All suffix letter deletions covered by exact DFA deletion-budget language, including both terminal Ns.",
+    "T": "All positive coordinates, all adjacent coordinate pairs, and the final coordinate are enumerated symbolically for the explicitly finite t=1,2.",
+    "prefix": "Every prefix E and N is included, including the final prefix N/interface."
+  },
+  "DFA_explicit_identity": {
+    "E4N_from_0": 5,
+    "EN_from_5": 5,
+    "EEN_from_5": 2
+  },
+  "dependency_graph": {
+    "topological_order": [
+      [
+        "D",
+        "EvenX"
+      ],
+      [
+        "D",
+        "B"
+      ],
+      [
+        "D",
+        "M"
+      ],
+      [
+        "D",
+        "NoTwo3"
+      ],
+      [
+        "D",
+        "W"
+      ],
+      [
+        "D",
+        "E"
+      ],
+      [
+        "D",
+        "J"
+      ],
+      [
+        "D",
+        "T_lower"
+      ],
+      [
+        "D",
+        "T1"
+      ],
+      [
+        "D",
+        "T_noone3"
+      ],
+      [
+        "D",
+        "T2"
+      ],
+      [
+        "D",
+        "X"
+      ],
+      [
+        "C",
+        "EvenX"
+      ],
+      [
+        "C",
+        "B"
+      ],
+      [
+        "C",
+        "M"
+      ],
+      [
+        "C",
+        "NoTwo3"
+      ],
+      [
+        "C",
+        "W"
+      ],
+      [
+        "C",
+        "E"
+      ],
+      [
+        "C",
+        "J"
+      ],
+      [
+        "C",
+        "T_lower"
+      ],
+      [
+        "C",
+        "T1"
+      ],
+      [
+        "C",
+        "T_noone3"
+      ],
+      [
+        "C",
+        "T2"
+      ],
+      [
+        "C",
+        "X"
+      ]
+    ],
+    "edges_to_dependencies": [
+      [
+        [
+          "D",
+          "M"
+        ],
+        [
+          "D",
+          "B"
+        ]
+      ],
+      [
+        [
+          "D",
+          "NoTwo3"
+        ],
+        [
+          "D",
+          "M"
+        ]
+      ],
+      [
+        [
+          "D",
+          "E"
+        ],
+        [
+          "D",
+          "EvenX"
+        ]
+      ],
+      [
+        [
+          "D",
+          "E"
+        ],
+        [
+          "D",
+          "NoTwo3"
+        ]
+      ],
+      [
+        [
+          "D",
+          "E"
+        ],
+        [
+          "D",
+          "W"
+        ]
+      ],
+      [
+        [
+          "D",
+          "J"
+        ],
+        [
+          "D",
+          "E"
+        ]
+      ],
+      [
+        [
+          "D",
+          "T1"
+        ],
+        [
+          "D",
+          "T_lower"
+        ]
+      ],
+      [
+        [
+          "D",
+          "T_noone3"
+        ],
+        [
+          "D",
+          "T1"
+        ]
+      ],
+      [
+        [
+          "D",
+          "T2"
+        ],
+        [
+          "D",
+          "T_lower"
+        ]
+      ],
+      [
+        [
+          "D",
+          "T2"
+        ],
+        [
+          "D",
+          "T_noone3"
+        ]
+      ],
+      [
+        [
+          "D",
+          "X"
+        ],
+        [
+          "D",
+          "EvenX"
+        ]
+      ],
+      [
+        [
+          "D",
+          "X"
+        ],
+        [
+          "D",
+          "E"
+        ]
+      ],
+      [
+        [
+          "D",
+          "X"
+        ],
+        [
+          "D",
+          "J"
+        ]
+      ],
+      [
+        [
+          "D",
+          "X"
+        ],
+        [
+          "D",
+          "T2"
+        ]
+      ],
+      [
+        [
+          "C",
+          "B"
+        ],
+        [
+          "D",
+          "B"
+        ]
+      ],
+      [
+        [
+          "C",
+          "M"
+        ],
+        [
+          "C",
+          "B"
+        ]
+      ],
+      [
+        [
+          "C",
+          "M"
+        ],
+        [
+          "D",
+          "M"
+        ]
+      ],
+      [
+        [
+          "C",
+          "NoTwo3"
+        ],
+        [
+          "C",
+          "M"
+        ]
+      ],
+      [
+        [
+          "C",
+          "W"
+        ],
+        [
+          "D",
+          "W"
+        ]
+      ],
+      [
+        [
+          "C",
+          "E"
+        ],
+        [
+          "C",
+          "EvenX"
+        ]
+      ],
+      [
+        [
+          "C",
+          "E"
+        ],
+        [
+          "C",
+          "NoTwo3"
+        ]
+      ],
+      [
+        [
+          "C",
+          "E"
+        ],
+        [
+          "C",
+          "W"
+        ]
+      ],
+      [
+        [
+          "C",
+          "E"
+        ],
+        [
+          "D",
+          "E"
+        ]
+      ],
+      [
+        [
+          "C",
+          "J"
+        ],
+        [
+          "C",
+          "E"
+        ]
+      ],
+      [
+        [
+          "C",
+          "J"
+        ],
+        [
+          "D",
+          "J"
+        ]
+      ],
+      [
+        [
+          "C",
+          "T1"
+        ],
+        [
+          "C",
+          "T_lower"
+        ]
+      ],
+      [
+        [
+          "C",
+          "T1"
+        ],
+        [
+          "D",
+          "T1"
+        ]
+      ],
+      [
+        [
+          "C",
+          "T_noone3"
+        ],
+        [
+          "C",
+          "T1"
+        ]
+      ],
+      [
+        [
+          "C",
+          "T2"
+        ],
+        [
+          "C",
+          "T_lower"
+        ]
+      ],
+      [
+        [
+          "C",
+          "T2"
+        ],
+        [
+          "C",
+          "T_noone3"
+        ]
+      ],
+      [
+        [
+          "C",
+          "T2"
+        ],
+        [
+          "D",
+          "T2"
+        ]
+      ],
+      [
+        [
+          "C",
+          "X"
+        ],
+        [
+          "C",
+          "EvenX"
+        ]
+      ],
+      [
+        [
+          "C",
+          "X"
+        ],
+        [
+          "C",
+          "E"
+        ]
+      ],
+      [
+        [
+          "C",
+          "X"
+        ],
+        [
+          "C",
+          "J"
+        ]
+      ],
+      [
+        [
+          "C",
+          "X"
+        ],
+        [
+          "C",
+          "T2"
+        ]
+      ],
+      [
+        [
+          "C",
+          "X"
+        ],
+        [
+          "D",
+          "X"
+        ]
+      ]
+    ],
+    "external_inputs": [
+      "fixed old bare/S auxiliary facts",
+      "fixed old D/C row,rectangle,terminal-two,F values",
+      "separately verified new Z"
+    ],
+    "new_Z_dependency_edges": [
+      [
+        [
+          "D",
+          "X"
+        ],
+        [
+          "new_Z",
+          "D"
+        ]
+      ],
+      [
+        [
+          "C",
+          "X"
+        ],
+        [
+          "new_Z",
+          "C"
+        ]
+      ]
+    ],
+    "meaning_of_independence": "The new Z and D/C statements are independent of the target A-prefixed X(4,4); the D/C X proof DOES depend on the new Z theorem.",
+    "within_family_inductions": "M on q; E on p; J on p+s; X on even n; every recursive repair recorded with a strict affine drop.",
+    "not_assumed": "D/C X(d,2)=2; R-prefixed X=2; A-prefixed E/J=2; X_d(4,4)=2"
+  },
+  "input_domain_audit": [
+    {
+      "fact": "OAE prefix preserves P/N for canonical EE-initial suffix",
+      "source": "Old 3.1",
+      "used_for": [
+        "B zero children",
+        "M deletion",
+        "E deletion",
+        "J deletion",
+        "T P children",
+        "X zero endpoint"
+      ],
+      "check": "All suffix leading increments are at least 3 (or at least 4 for T); D,C,S are explicitly OAE in fixed Four I."
+    },
+    {
+      "fact": "OAE Y_d(n)=1",
+      "source": "Old Theorem 3",
+      "domain": "odd d>=3, odd n>=1",
+      "substitutions": [
+        "d>=5,n=1 for T lower bound",
+        "d>=5,n-1>=3 odd for X"
+      ]
+    },
+    {
+      "fact": "Protected EEE/NNN odd-length SG-1 lift",
+      "source": "Four I.1",
+      "domain": "finite prefixes D,R,C,A; canonical odd-length suffix beginning EEE and ending NNN",
+      "substitution": "J final-1 decrement, length d+2p+2s+6 odd; NOT used for W, which ends NN"
+    },
+    {
+      "fact": "bare/S B,M,E",
+      "source": "Old 6.1-6.2; S2 4",
+      "domain": "even c>=4, all run lengths>=0",
+      "shift": "c+2 remains in domain"
+    },
+    {
+      "fact": "bare/S J",
+      "source": "Old 6.4; S2 5.2",
+      "domain": "odd d>=5, p,s>=0",
+      "shift": "d+2 remains in domain"
+    },
+    {
+      "fact": "bare/S T(1),T(2)",
+      "source": "Old 7; S2 6",
+      "domain": "odd d>=5; t is exactly 1 or 2",
+      "shift": "d+2 remains in domain"
+    },
+    {
+      "fact": "bare/S X strip",
+      "source": "Old Theorem 8; S2 Theorem 7",
+      "domain": "odd d>=5, even n>=4",
+      "shift": "d+2 remains in domain"
+    },
+    {
+      "fact": "D/C positive even row=2",
+      "source": "Four I.2 / I.6",
+      "domain": "positive even c",
+      "substitution": "c>=4"
+    },
+    {
+      "fact": "D/C odd rectangle=2",
+      "source": "Four I.2 / I.6",
+      "domain": "odd d>=3",
+      "substitution": "c-1>=3 including c=4"
+    },
+    {
+      "fact": "D/C odd terminal-two=2",
+      "source": "Support 4 / First 5 item 1",
+      "domain": "odd d>=3",
+      "substitution": "c-1>=3 including c=4; also d>=5 in X(d,2) warning"
+    },
+    {
+      "fact": "D/C F even one zero=2",
+      "source": "Four I.2 / I.7",
+      "domain": "even c>=4,q>=0",
+      "substitutions": [
+        "c",
+        "d+1>=6",
+        "d-1>=4"
+      ]
+    },
+    {
+      "fact": "D/C F odd two zeros=2",
+      "source": "Four I.2 / I.7",
+      "domain": "odd d>=5,q>=0",
+      "substitution": "J distinguished-2 decrement with q=p+s>=0"
+    },
+    {
+      "fact": "D/C Z=2",
+      "source": "hash-pinned new two-gap theorem",
+      "domain": "odd d>=5,p,q>=0",
+      "substitution": "X zero-gap tail length r>=2 maps q=r-2>=0",
+      "treatment": "accepted independent input; not retested"
+    }
+  ],
+  "verdict": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0,
+    "status": "PASS within stated conditional input boundary",
+    "condition": "The hash-pinned Z theorem is accepted as a separately verified new input, as instructed.",
+    "scope": "D/C odd d>=5, even n>=4 strips and the two C-target exclusions only; reduction checked by parent verifier."
+  }
+}

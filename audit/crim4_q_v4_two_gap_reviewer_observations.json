@@ -1,0 +1,1573 @@
+{
+  "audit_kind": "symbolic one-step identities and finite opaque-suffix prefix contractions",
+  "scope": "two-gap draft only",
+  "head": "ab45922aec042178ac06f29c9feb0e1c6838ca04",
+  "draft_sha256": "a5c4c360e2573be0544bcc82fa0403466b859d9e97e53ef78ded2adda26f54a4",
+  "arbitrary_parameter_convention": "h,p,q,a,b,r range over all nonnegative integers; d=2h+5",
+  "not_used": [
+    "SG evaluation",
+    "recursive options",
+    "finite-parameter sweep",
+    "old test execution"
+  ],
+  "source_hashes": {
+    "research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md": "9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415",
+    "research/CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md": "8b8edb6232abf95dd0000267d123f4fda0032efaf223530adc88b1369ea16fb1",
+    "research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md": "2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e",
+    "research/CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md": "ba5afa2100691d0b2dfd81afb7ab5f86425759957eac5b03fceb0bb3872d06e9",
+    "research/CRIM4_Q_LAST_LEFT_MERGE_AND_BASE.md": "4d5c87a883f4c8adb4708cb36489ce093af4ed2e83cbce2b89857a63be6db3d1"
+  },
+  "prefix_first_deletions_checked": 24,
+  "prefix_rows": [
+    {
+      "prefix": "D",
+      "first": "E1",
+      "reply": "E2",
+      "target_prefix": "empty",
+      "spill": 0
+    },
+    {
+      "prefix": "D",
+      "first": "E2",
+      "reply": "E1",
+      "target_prefix": "empty",
+      "spill": 0
+    },
+    {
+      "prefix": "D",
+      "first": "N1",
+      "reply": "N2",
+      "target_prefix": "empty",
+      "spill": 2
+    },
+    {
+      "prefix": "D",
+      "first": "N2",
+      "reply": "N1",
+      "target_prefix": "empty",
+      "spill": 2
+    },
+    {
+      "prefix": "R",
+      "first": "E1",
+      "reply": "E2",
+      "target_prefix": "S",
+      "spill": 0
+    },
+    {
+      "prefix": "R",
+      "first": "E2",
+      "reply": "E1",
+      "target_prefix": "S",
+      "spill": 0
+    },
+    {
+      "prefix": "R",
+      "first": "E3",
+      "reply": "E4",
+      "target_prefix": "D",
+      "spill": 0
+    },
+    {
+      "prefix": "R",
+      "first": "E4",
+      "reply": "E3",
+      "target_prefix": "D",
+      "spill": 0
+    },
+    {
+      "prefix": "R",
+      "first": "N1",
+      "reply": "N2",
+      "target_prefix": "empty",
+      "spill": 4
+    },
+    {
+      "prefix": "R",
+      "first": "N2",
+      "reply": "N1",
+      "target_prefix": "empty",
+      "spill": 4
+    },
+    {
+      "prefix": "C",
+      "first": "E1",
+      "reply": "E2",
+      "target_prefix": "empty",
+      "spill": 0
+    },
+    {
+      "prefix": "C",
+      "first": "E2",
+      "reply": "E1",
+      "target_prefix": "empty",
+      "spill": 0
+    },
+    {
+      "prefix": "C",
+      "first": "N1",
+      "reply": "N2",
+      "target_prefix": "D",
+      "spill": 0
+    },
+    {
+      "prefix": "C",
+      "first": "N2",
+      "reply": "N1",
+      "target_prefix": "D",
+      "spill": 0
+    },
+    {
+      "prefix": "C",
+      "first": "N3",
+      "reply": "N4",
+      "target_prefix": "S",
+      "spill": 0
+    },
+    {
+      "prefix": "C",
+      "first": "N4",
+      "reply": "N3",
+      "target_prefix": "S",
+      "spill": 0
+    },
+    {
+      "prefix": "A",
+      "first": "E1",
+      "reply": "E2",
+      "target_prefix": "S",
+      "spill": 0
+    },
+    {
+      "prefix": "A",
+      "first": "E2",
+      "reply": "E1",
+      "target_prefix": "S",
+      "spill": 0
+    },
+    {
+      "prefix": "A",
+      "first": "E3",
+      "reply": "E4",
+      "target_prefix": "C",
+      "spill": 0
+    },
+    {
+      "prefix": "A",
+      "first": "E4",
+      "reply": "E3",
+      "target_prefix": "C",
+      "spill": 0
+    },
+    {
+      "prefix": "A",
+      "first": "N1",
+      "reply": "N2",
+      "target_prefix": "R",
+      "spill": 0
+    },
+    {
+      "prefix": "A",
+      "first": "N2",
+      "reply": "N1",
+      "target_prefix": "R",
+      "spill": 0
+    },
+    {
+      "prefix": "A",
+      "first": "N3",
+      "reply": "N4",
+      "target_prefix": "S",
+      "spill": 2
+    },
+    {
+      "prefix": "A",
+      "first": "N4",
+      "reply": "N3",
+      "target_prefix": "S",
+      "spill": 2
+    }
+  ],
+  "suffix_completeness": {
+    "positive_coordinate_classes": [
+      "d",
+      "p-run arbitrary member",
+      "q-run arbitrary member",
+      "final1"
+    ],
+    "adjacency_classes": [
+      "d/p",
+      "d/zero1",
+      "p/p",
+      "p/zero1",
+      "zero1/q",
+      "zero1/zero2",
+      "q/q",
+      "q/zero2",
+      "zero2/final1"
+    ],
+    "terminal_class": [
+      "delete final increment"
+    ],
+    "excluded_branch": "p=q=0 imported exact F base for each prefix",
+    "zero_decrements": "illegal; not in the move grammar"
+  },
+  "observation_count": 167,
+  "observations": [
+    {
+      "check": "fixed draft hash",
+      "observed": "a5c4c360e2573be0544bcc82fa0403466b859d9e97e53ef78ded2adda26f54a4"
+    },
+    {
+      "check": "fixed input commit",
+      "observed": "ab45922aec042178ac06f29c9feb0e1c6838ca04"
+    },
+    {
+      "check": "no repository modifications before audit",
+      "observed": "clean"
+    },
+    {
+      "check": "prefix D: E1 then E2 / survival",
+      "observed": {
+        "opaque_suffix": "U=arbitrary canonical E...N",
+        "after_first": "ENNU",
+        "partner": "E2"
+      }
+    },
+    {
+      "check": "prefix D: E1 then E2 / contraction",
+      "observed": {
+        "actual": "U",
+        "expected": "U",
+        "target_prefix": "empty",
+        "spill": 0
+      }
+    },
+    {
+      "check": "prefix D: E1 then E2 / DAG",
+      "observed": {
+        "source_rank": 1,
+        "target_rank": 0
+      }
+    },
+    {
+      "check": "prefix D: E1 then E2 / parameter domain",
+      "observed": {
+        "new_d": "2*h + 5",
+        "oddness": 1,
+        "p_unchanged": true,
+        "q_unchanged": true
+      }
+    },
+    {
+      "check": "prefix D: E2 then E1 / survival",
+      "observed": {
+        "opaque_suffix": "U=arbitrary canonical E...N",
+        "after_first": "ENNU",
+        "partner": "E1"
+      }
+    },
+    {
+      "check": "prefix D: E2 then E1 / contraction",
+      "observed": {
+        "actual": "U",
+        "expected": "U",
+        "target_prefix": "empty",
+        "spill": 0
+      }
+    },
+    {
+      "check": "prefix D: E2 then E1 / DAG",
+      "observed": {
+        "source_rank": 1,
+        "target_rank": 0
+      }
+    },
+    {
+      "check": "prefix D: E2 then E1 / parameter domain",
+      "observed": {
+        "new_d": "2*h + 5",
+        "oddness": 1,
+        "p_unchanged": true,
+        "q_unchanged": true
+      }
+    },
+    {
+      "check": "prefix D: N1 then N2 / survival",
+      "observed": {
+        "opaque_suffix": "U=arbitrary canonical E...N",
+        "after_first": "EENU",
+        "partner": "N2"
+      }
+    },
+    {
+      "check": "prefix D: N1 then N2 / contraction",
+      "observed": {
+        "actual": "EEU",
+        "expected": "EEU",
+        "target_prefix": "empty",
+        "spill": 2
+      }
+    },
+    {
+      "check": "prefix D: N1 then N2 / DAG",
+      "observed": {
+        "source_rank": 1,
+        "target_rank": 0
+      }
+    },
+    {
+      "check": "prefix D: N1 then N2 / parameter domain",
+      "observed": {
+        "new_d": "2*h + 7",
+        "oddness": 1,
+        "p_unchanged": true,
+        "q_unchanged": true
+      }
+    },
+    {
+      "check": "prefix D: N2 then N1 / survival",
+      "observed": {
+        "opaque_suffix": "U=arbitrary canonical E...N",
+        "after_first": "EENU",
+        "partner": "N1"
+      }
+    },
+    {
+      "check": "prefix D: N2 then N1 / contraction",
+      "observed": {
+        "actual": "EEU",
+        "expected": "EEU",
+        "target_prefix": "empty",
+        "spill": 2
+      }
+    },
+    {
+      "check": "prefix D: N2 then N1 / DAG",
+      "observed": {
+        "source_rank": 1,
+        "target_rank": 0
+      }
+    },
+    {
+      "check": "prefix D: N2 then N1 / parameter domain",
+      "observed": {
+        "new_d": "2*h + 7",
+        "oddness": 1,
+        "p_unchanged": true,
+        "q_unchanged": true
+      }
+    },
+    {
+      "check": "prefix R: E1 then E2 / survival",
+      "observed": {
+        "opaque_suffix": "U=arbitrary canonical E...N",
+        "after_first": "EENENU",
+        "partner": "E2"
+      }
+    },
+    {
+      "check": "prefix R: E1 then E2 / contraction",
+      "observed": {
+        "actual": "ENENU",
+        "expected": "ENENU",
+        "target_prefix": "S",
+        "spill": 0
+      }
+    },
+    {
+      "check": "prefix R: E1 then E2 / DAG",
+      "observed": {
+        "source_rank": 2,
+        "target_rank": 0
+      }
+    },
+    {
+      "check": "prefix R: E1 then E2 / parameter domain",
+      "observed": {
+        "new_d": "2*h + 5",
+        "oddness": 1,
+        "p_unchanged": true,
+        "q_unchanged": true
+      }
+    },
+    {
+      "check": "prefix R: E2 then E1 / survival",
+      "observed": {
+        "opaque_suffix": "U=arbitrary canonical E...N",
+        "after_first": "EENENU",
+        "partner": "E1"
+      }
+    },
+    {
+      "check": "prefix R: E2 then E1 / contraction",
+      "observed": {
+        "actual": "ENENU",
+        "expected": "ENENU",
+        "target_prefix": "S",
+        "spill": 0
+      }
+    },
+    {
+      "check": "prefix R: E2 then E1 / DAG",
+      "observed": {
+        "source_rank": 2,
+        "target_rank": 0
+      }
+    },
+    {
+      "check": "prefix R: E2 then E1 / parameter domain",
+      "observed": {
+        "new_d": "2*h + 5",
+        "oddness": 1,
+        "p_unchanged": true,
+        "q_unchanged": true
+      }
+    },
+    {
+      "check": "prefix R: E3 then E4 / survival",
+      "observed": {
+        "opaque_suffix": "U=arbitrary canonical E...N",
+        "after_first": "EENENU",
+        "partner": "E4"
+      }
+    },
+    {
+      "check": "prefix R: E3 then E4 / contraction",
+      "observed": {
+        "actual": "EENNU",
+        "expected": "EENNU",
+        "target_prefix": "D",
+        "spill": 0
+      }
+    },
+    {
+      "check": "prefix R: E3 then E4 / DAG",
+      "observed": {
+        "source_rank": 2,
+        "target_rank": 1
+      }
+    },
+    {
+      "check": "prefix R: E3 then E4 / parameter domain",
+      "observed": {
+        "new_d": "2*h + 5",
+        "oddness": 1,
+        "p_unchanged": true,
+        "q_unchanged": true
+      }
+    },
+    {
+      "check": "prefix R: E4 then E3 / survival",
+      "observed": {
+        "opaque_suffix": "U=arbitrary canonical E...N",
+        "after_first": "EEENNU",
+        "partner": "E3"
+      }
+    },
+    {
+      "check": "prefix R: E4 then E3 / contraction",
+      "observed": {
+        "actual": "EENNU",
+        "expected": "EENNU",
+        "target_prefix": "D",
+        "spill": 0
+      }
+    },
+    {
+      "check": "prefix R: E4 then E3 / DAG",
+      "observed": {
+        "source_rank": 2,
+        "target_rank": 1
+      }
+    },
+    {
+      "check": "prefix R: E4 then E3 / parameter domain",
+      "observed": {
+        "new_d": "2*h + 5",
+        "oddness": 1,
+        "p_unchanged": true,
+        "q_unchanged": true
+      }
+    },
+    {
+      "check": "prefix R: N1 then N2 / survival",
+      "observed": {
+        "opaque_suffix": "U=arbitrary canonical E...N",
+        "after_first": "EEEENU",
+        "partner": "N2"
+      }
+    },
+    {
+      "check": "prefix R: N1 then N2 / contraction",
+      "observed": {
+        "actual": "EEEEU",
+        "expected": "EEEEU",
+        "target_prefix": "empty",
+        "spill": 4
+      }
+    },
+    {
+      "check": "prefix R: N1 then N2 / DAG",
+      "observed": {
+        "source_rank": 2,
+        "target_rank": 0
+      }
+    },
+    {
+      "check": "prefix R: N1 then N2 / parameter domain",
+      "observed": {
+        "new_d": "2*h + 9",
+        "oddness": 1,
+        "p_unchanged": true,
+        "q_unchanged": true
+      }
+    },
+    {
+      "check": "prefix R: N2 then N1 / survival",
+      "observed": {
+        "opaque_suffix": "U=arbitrary canonical E...N",
+        "after_first": "EEENEU",
+        "partner": "N1"
+      }
+    },
+    {
+      "check": "prefix R: N2 then N1 / contraction",
+      "observed": {
+        "actual": "EEEEU",
+        "expected": "EEEEU",
+        "target_prefix": "empty",
+        "spill": 4
+      }
+    },
+    {
+      "check": "prefix R: N2 then N1 / DAG",
+      "observed": {
+        "source_rank": 2,
+        "target_rank": 0
+      }
+    },
+    {
+      "check": "prefix R: N2 then N1 / parameter domain",
+      "observed": {
+        "new_d": "2*h + 9",
+        "oddness": 1,
+        "p_unchanged": true,
+        "q_unchanged": true
+      }
+    },
+    {
+      "check": "prefix C: E1 then E2 / survival",
+      "observed": {
+        "opaque_suffix": "U=arbitrary canonical E...N",
+        "after_first": "ENNNU",
+        "partner": "E2"
+      }
+    },
+    {
+      "check": "prefix C: E1 then E2 / contraction",
+      "observed": {
+        "actual": "U",
+        "expected": "U",
+        "target_prefix": "empty",
+        "spill": 0
+      }
+    },
+    {
+      "check": "prefix C: E1 then E2 / DAG",
+      "observed": {
+        "source_rank": 2,
+        "target_rank": 0
+      }
+    },
+    {
+      "check": "prefix C: E1 then E2 / parameter domain",
+      "observed": {
+        "new_d": "2*h + 5",
+        "oddness": 1,
+        "p_unchanged": true,
+        "q_unchanged": true
+      }
+    },
+    {
+      "check": "prefix C: E2 then E1 / survival",
+      "observed": {
+        "opaque_suffix": "U=arbitrary canonical E...N",
+        "after_first": "ENNNNU",
+        "partner": "E1"
+      }
+    },
+    {
+      "check": "prefix C: E2 then E1 / contraction",
+      "observed": {
+        "actual": "U",
+        "expected": "U",
+        "target_prefix": "empty",
+        "spill": 0
+      }
+    },
+    {
+      "check": "prefix C: E2 then E1 / DAG",
+      "observed": {
+        "source_rank": 2,
+        "target_rank": 0
+      }
+    },
+    {
+      "check": "prefix C: E2 then E1 / parameter domain",
+      "observed": {
+        "new_d": "2*h + 5",
+        "oddness": 1,
+        "p_unchanged": true,
+        "q_unchanged": true
+      }
+    },
+    {
+      "check": "prefix C: N1 then N2 / survival",
+      "observed": {
+        "opaque_suffix": "U=arbitrary canonical E...N",
+        "after_first": "EENNNU",
+        "partner": "N2"
+      }
+    },
+    {
+      "check": "prefix C: N1 then N2 / contraction",
+      "observed": {
+        "actual": "EENNU",
+        "expected": "EENNU",
+        "target_prefix": "D",
+        "spill": 0
+      }
+    },
+    {
+      "check": "prefix C: N1 then N2 / DAG",
+      "observed": {
+        "source_rank": 2,
+        "target_rank": 1
+      }
+    },
+    {
+      "check": "prefix C: N1 then N2 / parameter domain",
+      "observed": {
+        "new_d": "2*h + 5",
+        "oddness": 1,
+        "p_unchanged": true,
+        "q_unchanged": true
+      }
+    },
+    {
+      "check": "prefix C: N2 then N1 / survival",
+      "observed": {
+        "opaque_suffix": "U=arbitrary canonical E...N",
+        "after_first": "ENENNU",
+        "partner": "N1"
+      }
+    },
+    {
+      "check": "prefix C: N2 then N1 / contraction",
+      "observed": {
+        "actual": "EENNU",
+        "expected": "EENNU",
+        "target_prefix": "D",
+        "spill": 0
+      }
+    },
+    {
+      "check": "prefix C: N2 then N1 / DAG",
+      "observed": {
+        "source_rank": 2,
+        "target_rank": 1
+      }
+    },
+    {
+      "check": "prefix C: N2 then N1 / parameter domain",
+      "observed": {
+        "new_d": "2*h + 5",
+        "oddness": 1,
+        "p_unchanged": true,
+        "q_unchanged": true
+      }
+    },
+    {
+      "check": "prefix C: N3 then N4 / survival",
+      "observed": {
+        "opaque_suffix": "U=arbitrary canonical E...N",
+        "after_first": "ENENNU",
+        "partner": "N4"
+      }
+    },
+    {
+      "check": "prefix C: N3 then N4 / contraction",
+      "observed": {
+        "actual": "ENENU",
+        "expected": "ENENU",
+        "target_prefix": "S",
+        "spill": 0
+      }
+    },
+    {
+      "check": "prefix C: N3 then N4 / DAG",
+      "observed": {
+        "source_rank": 2,
+        "target_rank": 0
+      }
+    },
+    {
+      "check": "prefix C: N3 then N4 / parameter domain",
+      "observed": {
+        "new_d": "2*h + 5",
+        "oddness": 1,
+        "p_unchanged": true,
+        "q_unchanged": true
+      }
+    },
+    {
+      "check": "prefix C: N4 then N3 / survival",
+      "observed": {
+        "opaque_suffix": "U=arbitrary canonical E...N",
+        "after_first": "ENENNU",
+        "partner": "N3"
+      }
+    },
+    {
+      "check": "prefix C: N4 then N3 / contraction",
+      "observed": {
+        "actual": "ENENU",
+        "expected": "ENENU",
+        "target_prefix": "S",
+        "spill": 0
+      }
+    },
+    {
+      "check": "prefix C: N4 then N3 / DAG",
+      "observed": {
+        "source_rank": 2,
+        "target_rank": 0
+      }
+    },
+    {
+      "check": "prefix C: N4 then N3 / parameter domain",
+      "observed": {
+        "new_d": "2*h + 5",
+        "oddness": 1,
+        "p_unchanged": true,
+        "q_unchanged": true
+      }
+    },
+    {
+      "check": "prefix A: E1 then E2 / survival",
+      "observed": {
+        "opaque_suffix": "U=arbitrary canonical E...N",
+        "after_first": "ENENENU",
+        "partner": "E2"
+      }
+    },
+    {
+      "check": "prefix A: E1 then E2 / contraction",
+      "observed": {
+        "actual": "ENENU",
+        "expected": "ENENU",
+        "target_prefix": "S",
+        "spill": 0
+      }
+    },
+    {
+      "check": "prefix A: E1 then E2 / DAG",
+      "observed": {
+        "source_rank": 3,
+        "target_rank": 0
+      }
+    },
+    {
+      "check": "prefix A: E1 then E2 / parameter domain",
+      "observed": {
+        "new_d": "2*h + 5",
+        "oddness": 1,
+        "p_unchanged": true,
+        "q_unchanged": true
+      }
+    },
+    {
+      "check": "prefix A: E2 then E1 / survival",
+      "observed": {
+        "opaque_suffix": "U=arbitrary canonical E...N",
+        "after_first": "ENNENENU",
+        "partner": "E1"
+      }
+    },
+    {
+      "check": "prefix A: E2 then E1 / contraction",
+      "observed": {
+        "actual": "ENENU",
+        "expected": "ENENU",
+        "target_prefix": "S",
+        "spill": 0
+      }
+    },
+    {
+      "check": "prefix A: E2 then E1 / DAG",
+      "observed": {
+        "source_rank": 3,
+        "target_rank": 0
+      }
+    },
+    {
+      "check": "prefix A: E2 then E1 / parameter domain",
+      "observed": {
+        "new_d": "2*h + 5",
+        "oddness": 1,
+        "p_unchanged": true,
+        "q_unchanged": true
+      }
+    },
+    {
+      "check": "prefix A: E3 then E4 / survival",
+      "observed": {
+        "opaque_suffix": "U=arbitrary canonical E...N",
+        "after_first": "ENENNENU",
+        "partner": "E4"
+      }
+    },
+    {
+      "check": "prefix A: E3 then E4 / contraction",
+      "observed": {
+        "actual": "ENENNNU",
+        "expected": "ENENNNU",
+        "target_prefix": "C",
+        "spill": 0
+      }
+    },
+    {
+      "check": "prefix A: E3 then E4 / DAG",
+      "observed": {
+        "source_rank": 3,
+        "target_rank": 2
+      }
+    },
+    {
+      "check": "prefix A: E3 then E4 / parameter domain",
+      "observed": {
+        "new_d": "2*h + 5",
+        "oddness": 1,
+        "p_unchanged": true,
+        "q_unchanged": true
+      }
+    },
+    {
+      "check": "prefix A: E4 then E3 / survival",
+      "observed": {
+        "opaque_suffix": "U=arbitrary canonical E...N",
+        "after_first": "ENENENNU",
+        "partner": "E3"
+      }
+    },
+    {
+      "check": "prefix A: E4 then E3 / contraction",
+      "observed": {
+        "actual": "ENENNNU",
+        "expected": "ENENNNU",
+        "target_prefix": "C",
+        "spill": 0
+      }
+    },
+    {
+      "check": "prefix A: E4 then E3 / DAG",
+      "observed": {
+        "source_rank": 3,
+        "target_rank": 2
+      }
+    },
+    {
+      "check": "prefix A: E4 then E3 / parameter domain",
+      "observed": {
+        "new_d": "2*h + 5",
+        "oddness": 1,
+        "p_unchanged": true,
+        "q_unchanged": true
+      }
+    },
+    {
+      "check": "prefix A: N1 then N2 / survival",
+      "observed": {
+        "opaque_suffix": "U=arbitrary canonical E...N",
+        "after_first": "EENENENU",
+        "partner": "N2"
+      }
+    },
+    {
+      "check": "prefix A: N1 then N2 / contraction",
+      "observed": {
+        "actual": "EEENENU",
+        "expected": "EEENENU",
+        "target_prefix": "R",
+        "spill": 0
+      }
+    },
+    {
+      "check": "prefix A: N1 then N2 / DAG",
+      "observed": {
+        "source_rank": 3,
+        "target_rank": 2
+      }
+    },
+    {
+      "check": "prefix A: N1 then N2 / parameter domain",
+      "observed": {
+        "new_d": "2*h + 5",
+        "oddness": 1,
+        "p_unchanged": true,
+        "q_unchanged": true
+      }
+    },
+    {
+      "check": "prefix A: N2 then N1 / survival",
+      "observed": {
+        "opaque_suffix": "U=arbitrary canonical E...N",
+        "after_first": "ENEENENU",
+        "partner": "N1"
+      }
+    },
+    {
+      "check": "prefix A: N2 then N1 / contraction",
+      "observed": {
+        "actual": "EEENENU",
+        "expected": "EEENENU",
+        "target_prefix": "R",
+        "spill": 0
+      }
+    },
+    {
+      "check": "prefix A: N2 then N1 / DAG",
+      "observed": {
+        "source_rank": 3,
+        "target_rank": 2
+      }
+    },
+    {
+      "check": "prefix A: N2 then N1 / parameter domain",
+      "observed": {
+        "new_d": "2*h + 5",
+        "oddness": 1,
+        "p_unchanged": true,
+        "q_unchanged": true
+      }
+    },
+    {
+      "check": "prefix A: N3 then N4 / survival",
+      "observed": {
+        "opaque_suffix": "U=arbitrary canonical E...N",
+        "after_first": "ENENEENU",
+        "partner": "N4"
+      }
+    },
+    {
+      "check": "prefix A: N3 then N4 / contraction",
+      "observed": {
+        "actual": "ENENEEU",
+        "expected": "ENENEEU",
+        "target_prefix": "S",
+        "spill": 2
+      }
+    },
+    {
+      "check": "prefix A: N3 then N4 / DAG",
+      "observed": {
+        "source_rank": 3,
+        "target_rank": 0
+      }
+    },
+    {
+      "check": "prefix A: N3 then N4 / parameter domain",
+      "observed": {
+        "new_d": "2*h + 7",
+        "oddness": 1,
+        "p_unchanged": true,
+        "q_unchanged": true
+      }
+    },
+    {
+      "check": "prefix A: N4 then N3 / survival",
+      "observed": {
+        "opaque_suffix": "U=arbitrary canonical E...N",
+        "after_first": "ENENENEU",
+        "partner": "N3"
+      }
+    },
+    {
+      "check": "prefix A: N4 then N3 / contraction",
+      "observed": {
+        "actual": "ENENEEU",
+        "expected": "ENENEEU",
+        "target_prefix": "S",
+        "spill": 2
+      }
+    },
+    {
+      "check": "prefix A: N4 then N3 / DAG",
+      "observed": {
+        "source_rank": 3,
+        "target_rank": 0
+      }
+    },
+    {
+      "check": "prefix A: N4 then N3 / parameter domain",
+      "observed": {
+        "new_d": "2*h + 7",
+        "oddness": 1,
+        "p_unchanged": true,
+        "q_unchanged": true
+      }
+    },
+    {
+      "check": "OAE tiles S",
+      "observed": [
+        "ENEN"
+      ]
+    },
+    {
+      "check": "OAE tiles D",
+      "observed": [
+        "EE",
+        "NN"
+      ]
+    },
+    {
+      "check": "OAE tiles R",
+      "observed": [
+        "EE",
+        "ENEN"
+      ]
+    },
+    {
+      "check": "OAE tiles C",
+      "observed": [
+        "ENEN",
+        "NN"
+      ]
+    },
+    {
+      "check": "OAE tiles A",
+      "observed": [
+        "ENEN",
+        "ENEN"
+      ]
+    },
+    {
+      "check": "decrement d, p positive / source",
+      "observed": {
+        "symbolic_source": "[2*h + 5, 1^(p + 1), 0, 1^(q), 0, 1^(1)]",
+        "p": "p + 1",
+        "q": "q",
+        "conditions": ""
+      }
+    },
+    {
+      "check": "decrement d, p positive / two legal single moves",
+      "observed": {
+        "child": "[2*h + 4, 1^(p + 1), 0, 1^(q), 0, 1^(1)]",
+        "reply": "[2*h + 5, 1^(p), 0, 1^(q), 0, 1^(1)]",
+        "target": "Z_d(p,q)",
+        "normal_forms_equal": true
+      }
+    },
+    {
+      "check": "decrement d, p positive / induction descent",
+      "observed": {
+        "source_L": "p + q + 1",
+        "reply_L": "p + q",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "decrement d, p zero / source",
+      "observed": {
+        "symbolic_source": "[2*h + 5, 0, 1^(q), 0, 1^(1)]",
+        "p": "0",
+        "q": "q",
+        "conditions": ""
+      }
+    },
+    {
+      "check": "decrement d, p zero / two legal single moves",
+      "observed": {
+        "child": "[2*h + 4, 0, 1^(q), 0, 1^(1)]",
+        "reply": "[2*h + 4, 1^(q), 0, 1^(1)]",
+        "target": "F_(d-1),1(q)",
+        "normal_forms_equal": true
+      }
+    },
+    {
+      "check": "external F domain",
+      "observed": {
+        "c": "2*h + 4",
+        "c_even": true,
+        "c_at_least_4": true,
+        "q": "q"
+      }
+    },
+    {
+      "check": "decrement arbitrary p-run member; successor 1 / source",
+      "observed": {
+        "symbolic_source": "[2*h + 5, 1^(a + b + 2), 0, 1^(q), 0, 1^(1)]",
+        "p": "a + b + 2",
+        "q": "q",
+        "conditions": ""
+      }
+    },
+    {
+      "check": "decrement arbitrary p-run member; successor 1 / two legal single moves",
+      "observed": {
+        "child": "[2*h + 5, 1^(a), 0, 1^(b + 1), 0, 1^(q), 0, 1^(1)]",
+        "reply": "[2*h + 5, 1^(a + b + 1), 0, 1^(q), 0, 1^(1)]",
+        "target": "Z with selected run shorter by one",
+        "normal_forms_equal": true
+      }
+    },
+    {
+      "check": "decrement arbitrary p-run member; successor 1 / induction descent",
+      "observed": {
+        "source_L": "a + b + q + 2",
+        "reply_L": "a + b + q + 1",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "decrement arbitrary p-run member; successor 0 / source",
+      "observed": {
+        "symbolic_source": "[2*h + 5, 1^(a + 1), 0, 1^(q), 0, 1^(1)]",
+        "p": "a + 1",
+        "q": "q",
+        "conditions": ""
+      }
+    },
+    {
+      "check": "decrement arbitrary p-run member; successor 0 / two legal single moves",
+      "observed": {
+        "child": "[2*h + 5, 1^(a), 0, 0, 1^(q), 0, 1^(1)]",
+        "reply": "[2*h + 5, 1^(a), 0, 1^(q), 0, 1^(1)]",
+        "target": "Z with selected run shorter by one",
+        "normal_forms_equal": true
+      }
+    },
+    {
+      "check": "decrement arbitrary p-run member; successor 0 / induction descent",
+      "observed": {
+        "source_L": "a + q + 1",
+        "reply_L": "a + q",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "decrement arbitrary q-run member; successor 1 / source",
+      "observed": {
+        "symbolic_source": "[2*h + 5, 1^(p), 0, 1^(a + b + 2), 0, 1^(1)]",
+        "p": "p",
+        "q": "a + b + 2",
+        "conditions": ""
+      }
+    },
+    {
+      "check": "decrement arbitrary q-run member; successor 1 / two legal single moves",
+      "observed": {
+        "child": "[2*h + 5, 1^(p), 0, 1^(a), 0, 1^(b + 1), 0, 1^(1)]",
+        "reply": "[2*h + 5, 1^(p), 0, 1^(a + b + 1), 0, 1^(1)]",
+        "target": "Z with selected run shorter by one",
+        "normal_forms_equal": true
+      }
+    },
+    {
+      "check": "decrement arbitrary q-run member; successor 1 / induction descent",
+      "observed": {
+        "source_L": "a + b + p + 2",
+        "reply_L": "a + b + p + 1",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "decrement arbitrary q-run member; successor 0 / source",
+      "observed": {
+        "symbolic_source": "[2*h + 5, 1^(p), 0, 1^(a + 1), 0, 1^(1)]",
+        "p": "p",
+        "q": "a + 1",
+        "conditions": ""
+      }
+    },
+    {
+      "check": "decrement arbitrary q-run member; successor 0 / two legal single moves",
+      "observed": {
+        "child": "[2*h + 5, 1^(p), 0, 1^(a), 0, 0, 1^(1)]",
+        "reply": "[2*h + 5, 1^(p), 0, 1^(a), 0, 1^(1)]",
+        "target": "Z with selected run shorter by one",
+        "normal_forms_equal": true
+      }
+    },
+    {
+      "check": "decrement arbitrary q-run member; successor 0 / induction descent",
+      "observed": {
+        "source_L": "a + p + 1",
+        "reply_L": "a + p",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "merge arbitrary adjacent pair inside p-run / source",
+      "observed": {
+        "symbolic_source": "[2*h + 5, 1^(a + b + 2), 0, 1^(q), 0, 1^(1)]",
+        "p": "a + b + 2",
+        "q": "q",
+        "conditions": ""
+      }
+    },
+    {
+      "check": "merge arbitrary adjacent pair inside p-run / two legal single moves",
+      "observed": {
+        "child": "[2*h + 5, 1^(a), 2, 1^(b), 0, 1^(q), 0, 1^(1)]",
+        "reply": "[2*h + 5, 1^(a + b + 1), 0, 1^(q), 0, 1^(1)]",
+        "target": "Z with selected run shorter by one",
+        "normal_forms_equal": true
+      }
+    },
+    {
+      "check": "merge arbitrary adjacent pair inside p-run / induction descent",
+      "observed": {
+        "source_L": "a + b + q + 2",
+        "reply_L": "a + b + q + 1",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "merge arbitrary adjacent pair inside q-run / source",
+      "observed": {
+        "symbolic_source": "[2*h + 5, 1^(p), 0, 1^(a + b + 2), 0, 1^(1)]",
+        "p": "p",
+        "q": "a + b + 2",
+        "conditions": ""
+      }
+    },
+    {
+      "check": "merge arbitrary adjacent pair inside q-run / two legal single moves",
+      "observed": {
+        "child": "[2*h + 5, 1^(p), 0, 1^(a), 2, 1^(b), 0, 1^(1)]",
+        "reply": "[2*h + 5, 1^(p), 0, 1^(a + b + 1), 0, 1^(1)]",
+        "target": "Z with selected run shorter by one",
+        "normal_forms_equal": true
+      }
+    },
+    {
+      "check": "merge arbitrary adjacent pair inside q-run / induction descent",
+      "observed": {
+        "source_L": "a + b + p + 2",
+        "reply_L": "a + b + p + 1",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "merge d with first p-run 1 / source",
+      "observed": {
+        "symbolic_source": "[2*h + 5, 1^(p + 1), 0, 1^(q), 0, 1^(1)]",
+        "p": "p + 1",
+        "q": "q",
+        "conditions": ""
+      }
+    },
+    {
+      "check": "merge d with first p-run 1 / two legal single moves",
+      "observed": {
+        "child": "[2*h + 6, 1^(p), 0, 1^(q), 0, 1^(1)]",
+        "reply": "[2*h + 5, 1^(p), 0, 1^(q), 0, 1^(1)]",
+        "target": "Z_d(p,q)",
+        "normal_forms_equal": true
+      }
+    },
+    {
+      "check": "merge d with first p-run 1 / induction descent",
+      "observed": {
+        "source_L": "p + q + 1",
+        "reply_L": "p + q",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "edge d/zero1, q positive / source",
+      "observed": {
+        "symbolic_source": "[2*h + 5, 0, 1^(q + 1), 0, 1^(1)]",
+        "p": "0",
+        "q": "q + 1",
+        "conditions": ""
+      }
+    },
+    {
+      "check": "edge d/zero1, q positive / two legal single moves",
+      "observed": {
+        "child": "[2*h + 5, 1^(q + 1), 0, 1^(1)]",
+        "reply": "[2*h + 5, 1^(q), 0, 0, 1^(1)]",
+        "target": "Z after old-zero removal repair",
+        "normal_forms_equal": true
+      }
+    },
+    {
+      "check": "edge d/zero1, q positive / induction descent",
+      "observed": {
+        "source_L": "q + 1",
+        "reply_L": "q",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "edge p/zero1, q positive / source",
+      "observed": {
+        "symbolic_source": "[2*h + 5, 1^(p + 1), 0, 1^(q + 1), 0, 1^(1)]",
+        "p": "p + 1",
+        "q": "q + 1",
+        "conditions": ""
+      }
+    },
+    {
+      "check": "edge p/zero1, q positive / two legal single moves",
+      "observed": {
+        "child": "[2*h + 5, 1^(p + q + 2), 0, 1^(1)]",
+        "reply": "[2*h + 5, 1^(p + q + 1), 0, 0, 1^(1)]",
+        "target": "Z after old-zero removal repair",
+        "normal_forms_equal": true
+      }
+    },
+    {
+      "check": "edge p/zero1, q positive / induction descent",
+      "observed": {
+        "source_L": "p + q + 2",
+        "reply_L": "p + q + 1",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "edge p/zero1, q zero / source",
+      "observed": {
+        "symbolic_source": "[2*h + 5, 1^(p + 1), 0, 0, 1^(1)]",
+        "p": "p + 1",
+        "q": "0",
+        "conditions": ""
+      }
+    },
+    {
+      "check": "edge p/zero1, q zero / two legal single moves",
+      "observed": {
+        "child": "[2*h + 5, 1^(p + 1), 0, 1^(1)]",
+        "reply": "[2*h + 5, 1^(p), 0, 0, 1^(1)]",
+        "target": "Z_d(p,0)",
+        "normal_forms_equal": true
+      }
+    },
+    {
+      "check": "edge p/zero1, q zero / induction descent",
+      "observed": {
+        "source_L": "p + 1",
+        "reply_L": "p",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "edge zero1/q, q one / source",
+      "observed": {
+        "symbolic_source": "[2*h + 5, 1^(p), 0, 1^(1), 0, 1^(1)]",
+        "p": "p",
+        "q": "1",
+        "conditions": ""
+      }
+    },
+    {
+      "check": "edge zero1/q, q one / two legal single moves",
+      "observed": {
+        "child": "[2*h + 5, 1^(p + 1), 0, 1^(1)]",
+        "reply": "[2*h + 5, 1^(p), 0, 0, 1^(1)]",
+        "target": "Z_d(p,0)",
+        "normal_forms_equal": true
+      }
+    },
+    {
+      "check": "edge zero1/q, q one / induction descent",
+      "observed": {
+        "source_L": "p + 1",
+        "reply_L": "p",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "edge zero1/q, q at least two / source",
+      "observed": {
+        "symbolic_source": "[2*h + 5, 1^(p), 0, 1^(q + 2), 0, 1^(1)]",
+        "p": "p",
+        "q": "q + 2",
+        "conditions": ""
+      }
+    },
+    {
+      "check": "edge zero1/q, q at least two / two legal single moves",
+      "observed": {
+        "child": "[2*h + 5, 1^(p + q + 2), 0, 1^(1)]",
+        "reply": "[2*h + 5, 1^(p + q + 1), 0, 0, 1^(1)]",
+        "target": "Z after old-zero removal repair",
+        "normal_forms_equal": true
+      }
+    },
+    {
+      "check": "edge zero1/q, q at least two / induction descent",
+      "observed": {
+        "source_L": "p + q + 2",
+        "reply_L": "p + q + 1",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "edge zero1/zero2, p positive / source",
+      "observed": {
+        "symbolic_source": "[2*h + 5, 1^(p + 1), 0, 0, 1^(1)]",
+        "p": "p + 1",
+        "q": "0",
+        "conditions": ""
+      }
+    },
+    {
+      "check": "edge zero1/zero2, p positive / two legal single moves",
+      "observed": {
+        "child": "[2*h + 5, 1^(p + 1), 0, 1^(1)]",
+        "reply": "[2*h + 5, 1^(p), 0, 0, 1^(1)]",
+        "target": "Z after old-zero removal repair",
+        "normal_forms_equal": true
+      }
+    },
+    {
+      "check": "edge zero1/zero2, p positive / induction descent",
+      "observed": {
+        "source_L": "p + 1",
+        "reply_L": "p",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "edge q/zero2, q positive / source",
+      "observed": {
+        "symbolic_source": "[2*h + 5, 1^(p), 0, 1^(q + 1), 0, 1^(1)]",
+        "p": "p",
+        "q": "q + 1",
+        "conditions": ""
+      }
+    },
+    {
+      "check": "edge q/zero2, q positive / two legal single moves",
+      "observed": {
+        "child": "[2*h + 5, 1^(p), 0, 1^(q + 2)]",
+        "reply": "[2*h + 5, 1^(p), 0, 1^(q), 0, 1^(1)]",
+        "target": "Z_d(p,q)",
+        "normal_forms_equal": true
+      }
+    },
+    {
+      "check": "edge q/zero2, q positive / induction descent",
+      "observed": {
+        "source_L": "p + q + 1",
+        "reply_L": "p + q",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "edge zero2/final1, q positive / source",
+      "observed": {
+        "symbolic_source": "[2*h + 5, 1^(p), 0, 1^(q + 1), 0, 1^(1)]",
+        "p": "p",
+        "q": "q + 1",
+        "conditions": ""
+      }
+    },
+    {
+      "check": "edge zero2/final1, q positive / two legal single moves",
+      "observed": {
+        "child": "[2*h + 5, 1^(p), 0, 1^(q + 2)]",
+        "reply": "[2*h + 5, 1^(p), 0, 1^(q), 0, 1^(1)]",
+        "target": "Z after old-zero removal repair",
+        "normal_forms_equal": true
+      }
+    },
+    {
+      "check": "edge zero2/final1, q positive / induction descent",
+      "observed": {
+        "source_L": "p + q + 1",
+        "reply_L": "p + q",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "edge zero2/final1, q zero and p positive / source",
+      "observed": {
+        "symbolic_source": "[2*h + 5, 1^(p + 1), 0, 0, 1^(1)]",
+        "p": "p + 1",
+        "q": "0",
+        "conditions": ""
+      }
+    },
+    {
+      "check": "edge zero2/final1, q zero and p positive / two legal single moves",
+      "observed": {
+        "child": "[2*h + 5, 1^(p + 1), 0, 1^(1)]",
+        "reply": "[2*h + 5, 1^(p), 0, 0, 1^(1)]",
+        "target": "Z after old-zero removal repair",
+        "normal_forms_equal": true
+      }
+    },
+    {
+      "check": "edge zero2/final1, q zero and p positive / induction descent",
+      "observed": {
+        "source_L": "p + 1",
+        "reply_L": "p",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "zero witness exact length",
+      "observed": "2*h + 2*p + 2*q + 8"
+    },
+    {
+      "check": "zero witness even parity",
+      "observed": "2*h + 2*p + 2*q + 8"
+    },
+    {
+      "check": "one witness exact length",
+      "observed": "2*h + 2*p + 2*q + 9"
+    },
+    {
+      "check": "one witness odd parity",
+      "observed": "2*h + 2*p + 2*q + 9"
+    },
+    {
+      "check": "witness protected starts",
+      "observed": {
+        "initial_E_run": "2*h + 5",
+        "at_least": 3
+      }
+    },
+    {
+      "check": "zero witness protected end",
+      "observed": "last zero contributes final N; its predecessor supplies another N at q=0 or after a one-run"
+    },
+    {
+      "check": "one witness protected end",
+      "observed": "last two zero coordinates plus previous coordinate supply at least NNN, including q=0"
+    },
+    {
+      "check": "internal right zero r=1 one-step reply",
+      "observed": {
+        "source": "[2*h + 5, 1^(p), 0, 1^(1)]",
+        "reply": "[2*h + 4, 1^(p), 0, 1^(1)]",
+        "target": "F_(d-1),1(p)"
+      }
+    },
+    {
+      "check": "internal right zero r>=2 one-step reply",
+      "observed": {
+        "tail_length": "r+2",
+        "source": "[2*h + 5, 1^(p), 0, 1^(r + 2)]",
+        "reply": "[2*h + 5, 1^(p), 0, 1^(r), 0, 1^(1)]",
+        "target": "Z_d(p,r)"
+      }
+    }
+  ]
+}

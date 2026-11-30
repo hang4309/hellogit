@@ -1,0 +1,1544 @@
+{
+  "head": "ab45922aec042178ac06f29c9feb0e1c6838ca04",
+  "draft_sha256": "182a26140078df35ba7648e0c8328ac866fd55532a2ba1ae1cfa61c715c54753",
+  "Z_input_sha256": "123ec6148083ada4af4b1b15d160027b31175b3b7eeca7fcdd7c4456d9e55a96",
+  "source_hashes": {
+    "research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md": "9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415",
+    "research/CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md": "8b8edb6232abf95dd0000267d123f4fda0032efaf223530adc88b1369ea16fb1",
+    "research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md": "2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e",
+    "research/CRIM4_Q_TERMINAL_TWO_SUPPORT.md": "63231e2d79b2bf7d7cdca530aeb1258da2cb1a70dbe9171a16013dc53af98b2f",
+    "research/CRIM4_Q_FIRST_LEFT_MERGE.md": "8b5e83a54f9a343a70f56cdedcabc22eb7d27a097023e1c886658c52ea764617",
+    "research/crim4_q_child_automaton_check.py": "e47d9dd2e1ea8b844c1c2bebb1f2f7e8cd7ff1b77d70fced4a0b3f2f37829431"
+  },
+  "kind": "symbolic affine-run identities, fixed-DFA seed/loop checks, prefix survival and dependency audit",
+  "parameter_convention": "h,p,q,a,b,t,k,r are arbitrary nonnegative integers; c=2h+4,d=2h+5",
+  "not_used": [
+    "SG computation",
+    "recursive game tree",
+    "numeric parameter sweep",
+    "old test execution"
+  ],
+  "source_code_read_only_note": "DFA constants read from the fixed source; its bounded-loop main was not executed",
+  "completeness": {
+    "M": "positive c/run/3; central and run merges; both old-zero edges; q=0 separately",
+    "E": "positive c/run/2/final1; central and run merges; run/2; 2/final1; p=0 separately",
+    "J": "positive d/both runs/2/final1; central/run/2 interfaces; both zero edges; p=s=0 separately",
+    "T": "complete fixed t=1 and t=2 immediate move lists symbolic in d",
+    "X": "central decrement/merge; all tail decrements via r=0,1,>=2; tail merges via r=0,1,>=2; final deletion",
+    "prefixes": "10 possible first letters, each with surviving paired reply on opaque E...N suffix"
+  },
+  "observation_count": 172,
+  "observations": [
+    {
+      "check": "draft hash before content use",
+      "observed": "182a26140078df35ba7648e0c8328ac866fd55532a2ba1ae1cfa61c715c54753"
+    },
+    {
+      "check": "independent approved Z input",
+      "observed": "123ec6148083ada4af4b1b15d160027b31175b3b7eeca7fcdd7c4456d9e55a96"
+    },
+    {
+      "check": "fixed repository HEAD",
+      "observed": "ab45922aec042178ac06f29c9feb0e1c6838ca04"
+    },
+    {
+      "check": "D E1 partner survival",
+      "observed": {
+        "partner": "E2",
+        "child": "ENNU",
+        "suffix": "arbitrary E...N"
+      }
+    },
+    {
+      "check": "D E1 contraction",
+      "observed": {
+        "actual": "U",
+        "target_prefix": "empty",
+        "spill": 0,
+        "rank_decreases": true
+      }
+    },
+    {
+      "check": "D E2 partner survival",
+      "observed": {
+        "partner": "E1",
+        "child": "ENNU",
+        "suffix": "arbitrary E...N"
+      }
+    },
+    {
+      "check": "D E2 contraction",
+      "observed": {
+        "actual": "U",
+        "target_prefix": "empty",
+        "spill": 0,
+        "rank_decreases": true
+      }
+    },
+    {
+      "check": "D N1 partner survival",
+      "observed": {
+        "partner": "N2",
+        "child": "EENU",
+        "suffix": "arbitrary E...N"
+      }
+    },
+    {
+      "check": "D N1 contraction",
+      "observed": {
+        "actual": "EEU",
+        "target_prefix": "empty",
+        "spill": 2,
+        "rank_decreases": true
+      }
+    },
+    {
+      "check": "D N2 partner survival",
+      "observed": {
+        "partner": "N1",
+        "child": "EENU",
+        "suffix": "arbitrary E...N"
+      }
+    },
+    {
+      "check": "D N2 contraction",
+      "observed": {
+        "actual": "EEU",
+        "target_prefix": "empty",
+        "spill": 2,
+        "rank_decreases": true
+      }
+    },
+    {
+      "check": "C E1 partner survival",
+      "observed": {
+        "partner": "E2",
+        "child": "ENNNU",
+        "suffix": "arbitrary E...N"
+      }
+    },
+    {
+      "check": "C E1 contraction",
+      "observed": {
+        "actual": "U",
+        "target_prefix": "empty",
+        "spill": 0,
+        "rank_decreases": true
+      }
+    },
+    {
+      "check": "C E2 partner survival",
+      "observed": {
+        "partner": "E1",
+        "child": "ENNNNU",
+        "suffix": "arbitrary E...N"
+      }
+    },
+    {
+      "check": "C E2 contraction",
+      "observed": {
+        "actual": "U",
+        "target_prefix": "empty",
+        "spill": 0,
+        "rank_decreases": true
+      }
+    },
+    {
+      "check": "C N1 partner survival",
+      "observed": {
+        "partner": "N2",
+        "child": "EENNNU",
+        "suffix": "arbitrary E...N"
+      }
+    },
+    {
+      "check": "C N1 contraction",
+      "observed": {
+        "actual": "EENNU",
+        "target_prefix": "D",
+        "spill": 0,
+        "rank_decreases": true
+      }
+    },
+    {
+      "check": "C N2 partner survival",
+      "observed": {
+        "partner": "N1",
+        "child": "ENENNU",
+        "suffix": "arbitrary E...N"
+      }
+    },
+    {
+      "check": "C N2 contraction",
+      "observed": {
+        "actual": "EENNU",
+        "target_prefix": "D",
+        "spill": 0,
+        "rank_decreases": true
+      }
+    },
+    {
+      "check": "C N3 partner survival",
+      "observed": {
+        "partner": "N4",
+        "child": "ENENNU",
+        "suffix": "arbitrary E...N"
+      }
+    },
+    {
+      "check": "C N3 contraction",
+      "observed": {
+        "actual": "ENENU",
+        "target_prefix": "S",
+        "spill": 0,
+        "rank_decreases": true
+      }
+    },
+    {
+      "check": "C N4 partner survival",
+      "observed": {
+        "partner": "N3",
+        "child": "ENENNU",
+        "suffix": "arbitrary E...N"
+      }
+    },
+    {
+      "check": "C N4 contraction",
+      "observed": {
+        "actual": "ENENU",
+        "target_prefix": "S",
+        "spill": 0,
+        "rank_decreases": true
+      }
+    },
+    {
+      "check": "all ordered first-prefix deletions covered",
+      "observed": 10
+    },
+    {
+      "check": "domain even c",
+      "observed": {
+        "parameter": "2*h + 4",
+        "minimum": 4
+      }
+    },
+    {
+      "check": "domain odd d",
+      "observed": {
+        "parameter": "2*h + 5",
+        "minimum": 5
+      }
+    },
+    {
+      "check": "domain odd c-1 short input",
+      "observed": {
+        "parameter": "2*h + 3",
+        "minimum": 3
+      }
+    },
+    {
+      "check": "domain even d-1 E input",
+      "observed": {
+        "parameter": "2*h + 4",
+        "minimum": 4
+      }
+    },
+    {
+      "check": "domain even d+1 F input",
+      "observed": {
+        "parameter": "2*h + 6",
+        "minimum": 4
+      }
+    },
+    {
+      "check": "B final decrement reaches old F",
+      "observed": {
+        "source": "[2*h + 4, 1^(q), 0, 2]",
+        "actual": "[2*h + 4, 1^(q), 0, 1^(1)]",
+        "target": "[2*h + 4, 1^(q), 0, 1^(1)]"
+      }
+    },
+    {
+      "check": "B final deletion is zero witness",
+      "observed": {
+        "source": "[2*h + 4, 1^(q), 0, 2]",
+        "actual": "[2*h + 4, 1^(q), 0]",
+        "target": "[2*h + 4, 1^(q), 0]"
+      }
+    },
+    {
+      "check": "B all imported P children remain EE-initial",
+      "observed": {
+        "least_initial_increment": "2*h + 3",
+        "bare_classification": "Old Lemma 6.1",
+        "P_lift": "OAE only"
+      }
+    },
+    {
+      "check": "even-X b=1 even-row reply",
+      "observed": {
+        "source": "[2*h + 4, 1^(1)]",
+        "actual": "[2*h + 4]",
+        "target": "[2*h + 4]"
+      }
+    },
+    {
+      "check": "even-X b>=2 F reply",
+      "observed": {
+        "source": "[2*h + 4, 1^(q + 2)]",
+        "actual": "[2*h + 4, 1^(q), 0, 1^(1)]",
+        "target": "[2*h + 4, 1^(q), 0, 1^(1)]"
+      }
+    },
+    {
+      "check": "M3 p=0 even-row reply",
+      "observed": {
+        "source": "[2*h + 4, 3]",
+        "actual": "[2*h + 4]",
+        "target": "[2*h + 4]"
+      }
+    },
+    {
+      "check": "M3 p>0 M reply",
+      "observed": {
+        "source": "[2*h + 4, 1^(q + 1), 3]",
+        "actual": "[2*h + 4, 1^(q), 0, 3]",
+        "target": "[2*h + 4, 1^(q), 0, 3]"
+      }
+    },
+    {
+      "check": "M final decrement B witness",
+      "observed": {
+        "source": "[2*h + 4, 1^(q), 0, 3]",
+        "actual": "[2*h + 4, 1^(q), 0, 2]",
+        "target": "[2*h + 4, 1^(q), 0, 2]"
+      }
+    },
+    {
+      "check": "M final deletion P witness",
+      "observed": {
+        "source": "[2*h + 4, 1^(q), 0, 3]",
+        "actual": "[2*h + 4, 1^(q), 0]",
+        "target": "[2*h + 4, 1^(q), 0]"
+      }
+    },
+    {
+      "check": "E final decrement W witness",
+      "observed": {
+        "source": "[2*h + 4, 1^(p), 2, 1^(1)]",
+        "actual": "[2*h + 4, 1^(p), 2, 0]",
+        "target": "[2*h + 4, 1^(p), 2, 0]"
+      }
+    },
+    {
+      "check": "E final deletion P witness",
+      "observed": {
+        "source": "[2*h + 4, 1^(p), 2, 1^(1)]",
+        "actual": "[2*h + 4, 1^(p), 2]",
+        "target": "[2*h + 4, 1^(p), 2]"
+      }
+    },
+    {
+      "check": "M central decrement source identity",
+      "observed": "[2*h + 4, 1^(q + 1), 0, 3]"
+    },
+    {
+      "check": "M central decrement legal single reply identity",
+      "observed": {
+        "child": "[2*h + 3, 1^(q + 1), 0, 3]",
+        "reply": "[2*h + 4, 1^(q), 0, 3]",
+        "target": "[2*h + 4, 1^(q), 0, 3]"
+      }
+    },
+    {
+      "check": "M central decrement strict parameter descent",
+      "observed": {
+        "source": "q + 1",
+        "target": "q",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "M central merge source identity",
+      "observed": "[2*h + 4, 1^(q + 1), 0, 3]"
+    },
+    {
+      "check": "M central merge legal single reply identity",
+      "observed": {
+        "child": "[2*h + 5, 1^(q), 0, 3]",
+        "reply": "[2*h + 4, 1^(q), 0, 3]",
+        "target": "[2*h + 4, 1^(q), 0, 3]"
+      }
+    },
+    {
+      "check": "M central merge strict parameter descent",
+      "observed": {
+        "source": "q + 1",
+        "target": "q",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "M arbitrary nonfinal run decrement source identity",
+      "observed": "[2*h + 4, 1^(a + b + 2), 0, 3]"
+    },
+    {
+      "check": "M arbitrary nonfinal run decrement legal single reply identity",
+      "observed": {
+        "child": "[2*h + 4, 1^(a), 0, 1^(b + 1), 0, 3]",
+        "reply": "[2*h + 4, 1^(a + b + 1), 0, 3]",
+        "target": "[2*h + 4, 1^(a + b + 1), 0, 3]"
+      }
+    },
+    {
+      "check": "M arbitrary nonfinal run decrement strict parameter descent",
+      "observed": {
+        "source": "a + b + 2",
+        "target": "a + b + 1",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "M arbitrary within-run merge source identity",
+      "observed": "[2*h + 4, 1^(a + b + 2), 0, 3]"
+    },
+    {
+      "check": "M arbitrary within-run merge legal single reply identity",
+      "observed": {
+        "child": "[2*h + 4, 1^(a), 2, 1^(b), 0, 3]",
+        "reply": "[2*h + 4, 1^(a + b + 1), 0, 3]",
+        "target": "[2*h + 4, 1^(a + b + 1), 0, 3]"
+      }
+    },
+    {
+      "check": "M arbitrary within-run merge strict parameter descent",
+      "observed": {
+        "source": "a + b + 2",
+        "target": "a + b + 1",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "M last run-1 decrement source identity",
+      "observed": "[2*h + 4, 1^(a + 1), 0, 3]"
+    },
+    {
+      "check": "M last run-1 decrement legal single reply identity",
+      "observed": {
+        "child": "[2*h + 4, 1^(a), 0, 0, 3]",
+        "reply": "[2*h + 4, 1^(a), 0, 3]",
+        "target": "[2*h + 4, 1^(a), 0, 3]"
+      }
+    },
+    {
+      "check": "M last run-1 decrement strict parameter descent",
+      "observed": {
+        "source": "a + 1",
+        "target": "a",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "E central decrement source identity",
+      "observed": "[2*h + 4, 1^(q + 1), 2, 1^(1)]"
+    },
+    {
+      "check": "E central decrement legal single reply identity",
+      "observed": {
+        "child": "[2*h + 3, 1^(q + 1), 2, 1^(1)]",
+        "reply": "[2*h + 4, 1^(q), 2, 1^(1)]",
+        "target": "[2*h + 4, 1^(q), 2, 1^(1)]"
+      }
+    },
+    {
+      "check": "E central decrement strict parameter descent",
+      "observed": {
+        "source": "q + 1",
+        "target": "q",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "E central merge source identity",
+      "observed": "[2*h + 4, 1^(q + 1), 2, 1^(1)]"
+    },
+    {
+      "check": "E central merge legal single reply identity",
+      "observed": {
+        "child": "[2*h + 5, 1^(q), 2, 1^(1)]",
+        "reply": "[2*h + 4, 1^(q), 2, 1^(1)]",
+        "target": "[2*h + 4, 1^(q), 2, 1^(1)]"
+      }
+    },
+    {
+      "check": "E central merge strict parameter descent",
+      "observed": {
+        "source": "q + 1",
+        "target": "q",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "E arbitrary nonfinal run decrement source identity",
+      "observed": "[2*h + 4, 1^(a + b + 2), 2, 1^(1)]"
+    },
+    {
+      "check": "E arbitrary nonfinal run decrement legal single reply identity",
+      "observed": {
+        "child": "[2*h + 4, 1^(a), 0, 1^(b + 1), 2, 1^(1)]",
+        "reply": "[2*h + 4, 1^(a + b + 1), 2, 1^(1)]",
+        "target": "[2*h + 4, 1^(a + b + 1), 2, 1^(1)]"
+      }
+    },
+    {
+      "check": "E arbitrary nonfinal run decrement strict parameter descent",
+      "observed": {
+        "source": "a + b + 2",
+        "target": "a + b + 1",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "E arbitrary within-run merge source identity",
+      "observed": "[2*h + 4, 1^(a + b + 2), 2, 1^(1)]"
+    },
+    {
+      "check": "E arbitrary within-run merge legal single reply identity",
+      "observed": {
+        "child": "[2*h + 4, 1^(a), 2, 1^(b), 2, 1^(1)]",
+        "reply": "[2*h + 4, 1^(a + b + 1), 2, 1^(1)]",
+        "target": "[2*h + 4, 1^(a + b + 1), 2, 1^(1)]"
+      }
+    },
+    {
+      "check": "E arbitrary within-run merge strict parameter descent",
+      "observed": {
+        "source": "a + b + 2",
+        "target": "a + b + 1",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "E last run-1 decrement source identity",
+      "observed": "[2*h + 4, 1^(a + 1), 2, 1^(1)]"
+    },
+    {
+      "check": "E last run-1 decrement legal single reply identity",
+      "observed": {
+        "child": "[2*h + 4, 1^(a), 0, 2, 1^(1)]",
+        "reply": "[2*h + 4, 1^(a), 2, 1^(1)]",
+        "target": "[2*h + 4, 1^(a), 2, 1^(1)]"
+      }
+    },
+    {
+      "check": "E last run-1 decrement strict parameter descent",
+      "observed": {
+        "source": "a + 1",
+        "target": "a",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "M old-zero left edge source identity",
+      "observed": "[2*h + 4, 1^(q + 1), 0, 3]"
+    },
+    {
+      "check": "M old-zero left edge legal single reply identity",
+      "observed": {
+        "child": "[2*h + 4, 1^(q + 1), 3]",
+        "reply": "[2*h + 4, 1^(q), 0, 3]",
+        "target": "[2*h + 4, 1^(q), 0, 3]"
+      }
+    },
+    {
+      "check": "M old-zero left edge strict parameter descent",
+      "observed": {
+        "source": "q + 1",
+        "target": "q",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "M old-zero right edge source identity",
+      "observed": "[2*h + 4, 1^(q + 1), 0, 3]"
+    },
+    {
+      "check": "M old-zero right edge legal single reply identity",
+      "observed": {
+        "child": "[2*h + 4, 1^(q + 1), 3]",
+        "reply": "[2*h + 4, 1^(q), 0, 3]",
+        "target": "[2*h + 4, 1^(q), 0, 3]"
+      }
+    },
+    {
+      "check": "M old-zero right edge strict parameter descent",
+      "observed": {
+        "source": "q + 1",
+        "target": "q",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "E last run-1 / distinguished-2 merge source identity",
+      "observed": "[2*h + 4, 1^(p + 1), 2, 1^(1)]"
+    },
+    {
+      "check": "E last run-1 / distinguished-2 merge legal single reply identity",
+      "observed": {
+        "child": "[2*h + 4, 1^(p), 3, 1^(1)]",
+        "reply": "[2*h + 4, 1^(p), 2, 1^(1)]",
+        "target": "[2*h + 4, 1^(p), 2, 1^(1)]"
+      }
+    },
+    {
+      "check": "E last run-1 / distinguished-2 merge strict parameter descent",
+      "observed": {
+        "source": "p + 1",
+        "target": "p",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "E distinguished-2 decrement has even-X target",
+      "observed": {
+        "source": "[2*h + 4, 1^(p), 2, 1^(1)]",
+        "actual": "[2*h + 4, 1^(p + 2)]",
+        "target": "[2*h + 4, 1^(p + 2)]"
+      }
+    },
+    {
+      "check": "E distinguished-2/final-1 merge has M consequence target",
+      "observed": {
+        "source": "[2*h + 4, 1^(p), 2, 1^(1)]",
+        "actual": "[2*h + 4, 1^(p), 3]",
+        "target": "[2*h + 4, 1^(p), 3]"
+      }
+    },
+    {
+      "check": "M q=0 complete affine immediate move table",
+      "observed": {
+        "parent": "(2*h + 4, 0, 3)",
+        "operations": [
+          {
+            "move": "D0",
+            "child": "(2*h + 3, 0, 3)"
+          },
+          {
+            "move": "D2",
+            "child": "(2*h + 4, 0, 2)"
+          },
+          {
+            "move": "M0",
+            "child": "(2*h + 4, 3)"
+          },
+          {
+            "move": "M1",
+            "child": "(2*h + 4, 3)"
+          },
+          {
+            "move": "last",
+            "child": "(2*h + 4, 0)"
+          }
+        ]
+      }
+    },
+    {
+      "check": "E p=0 complete affine immediate move table",
+      "observed": {
+        "parent": "(2*h + 4, 2, 1)",
+        "operations": [
+          {
+            "move": "D0",
+            "child": "(2*h + 3, 2, 1)"
+          },
+          {
+            "move": "D1",
+            "child": "(2*h + 4, 1, 1)"
+          },
+          {
+            "move": "D2",
+            "child": "(2*h + 4, 2, 0)"
+          },
+          {
+            "move": "M0",
+            "child": "(2*h + 6, 1)"
+          },
+          {
+            "move": "M1",
+            "child": "(2*h + 4, 3)"
+          },
+          {
+            "move": "last",
+            "child": "(2*h + 4, 2)"
+          }
+        ]
+      }
+    },
+    {
+      "check": "J p=s=0 complete affine immediate move table",
+      "observed": {
+        "parent": "(2*h + 5, 2, 0, 1)",
+        "operations": [
+          {
+            "move": "D0",
+            "child": "(2*h + 4, 2, 0, 1)"
+          },
+          {
+            "move": "D1",
+            "child": "(2*h + 5, 1, 0, 1)"
+          },
+          {
+            "move": "D3",
+            "child": "(2*h + 5, 2, 0, 0)"
+          },
+          {
+            "move": "M0",
+            "child": "(2*h + 7, 0, 1)"
+          },
+          {
+            "move": "M1",
+            "child": "(2*h + 5, 2, 1)"
+          },
+          {
+            "move": "M2",
+            "child": "(2*h + 5, 2, 1)"
+          },
+          {
+            "move": "last",
+            "child": "(2*h + 5, 2, 0)"
+          }
+        ]
+      }
+    },
+    {
+      "check": "T t=1 complete affine immediate move table",
+      "observed": {
+        "parent": "(2*h + 5, 1, 2)",
+        "operations": [
+          {
+            "move": "D0",
+            "child": "(2*h + 4, 1, 2)"
+          },
+          {
+            "move": "D1",
+            "child": "(2*h + 5, 0, 2)"
+          },
+          {
+            "move": "D2",
+            "child": "(2*h + 5, 1, 1)"
+          },
+          {
+            "move": "M0",
+            "child": "(2*h + 6, 2)"
+          },
+          {
+            "move": "M1",
+            "child": "(2*h + 5, 3)"
+          },
+          {
+            "move": "last",
+            "child": "(2*h + 5, 1)"
+          }
+        ]
+      }
+    },
+    {
+      "check": "T t=2 complete affine immediate move table",
+      "observed": {
+        "parent": "(2*h + 5, 1, 1, 2)",
+        "operations": [
+          {
+            "move": "D0",
+            "child": "(2*h + 4, 1, 1, 2)"
+          },
+          {
+            "move": "D1",
+            "child": "(2*h + 5, 0, 1, 2)"
+          },
+          {
+            "move": "D2",
+            "child": "(2*h + 5, 1, 0, 2)"
+          },
+          {
+            "move": "D3",
+            "child": "(2*h + 5, 1, 1, 1)"
+          },
+          {
+            "move": "M0",
+            "child": "(2*h + 6, 1, 2)"
+          },
+          {
+            "move": "M1",
+            "child": "(2*h + 5, 2, 2)"
+          },
+          {
+            "move": "M2",
+            "child": "(2*h + 5, 1, 3)"
+          },
+          {
+            "move": "last",
+            "child": "(2*h + 5, 1, 1)"
+          }
+        ]
+      }
+    },
+    {
+      "check": "M q=0 central child old odd-rectangle reply",
+      "observed": {
+        "target": "(2*h + 3, 0)",
+        "domain": "odd c-1>=3; includes c=4"
+      }
+    },
+    {
+      "check": "M q=0 old-zero child even-row reply",
+      "observed": {
+        "target": "(2*h + 4,)",
+        "domain": "positive even c; here >=4"
+      }
+    },
+    {
+      "check": "E p=0 central child old terminal-two reply",
+      "observed": {
+        "target": "(2*h + 3, 2)",
+        "domain": "odd c-1>=3; includes c=4",
+        "D_source": "Support Section 4",
+        "C_source": "First Section 5 item 1"
+      }
+    },
+    {
+      "check": "W odd affine boundary length",
+      "observed": "2*h + 2*p + 9"
+    },
+    {
+      "check": "W protected initial run, even after one deletion",
+      "observed": {
+        "initial": "2*h + 4",
+        "initial_after_E_deletion": "2*h + 3",
+        "terminal_N_run": "exactly NN"
+      }
+    },
+    {
+      "check": "W final-N deletion",
+      "observed": {
+        "source": "[2*h + 4, 1^(p), 2, 0]",
+        "actual": "[2*h + 4, 1^(p), 2]",
+        "target": "[2*h + 4, 1^(p), 2]"
+      }
+    },
+    {
+      "check": "W penultimate-N deletion",
+      "observed": {
+        "source": "[2*h + 4, 1^(p), 2, 0]",
+        "actual": "[2*h + 4, 1^(p), 2]",
+        "target": "[2*h + 4, 1^(p), 2]"
+      }
+    },
+    {
+      "check": "W exceptional P DFA even-c seed E^4",
+      "observed": {
+        "start": 0,
+        "word": "EEEE",
+        "end": 2
+      }
+    },
+    {
+      "check": "W exceptional P DFA initial even-run EE loop",
+      "observed": {
+        "start": 2,
+        "word": "EE",
+        "end": 2
+      }
+    },
+    {
+      "check": "W exceptional P DFA initial N",
+      "observed": {
+        "start": 2,
+        "word": "N",
+        "end": 5
+      }
+    },
+    {
+      "check": "W exceptional P DFA arbitrary p EN loop",
+      "observed": {
+        "start": 5,
+        "word": "EN",
+        "end": 5
+      }
+    },
+    {
+      "check": "W exceptional P DFA terminal EEN",
+      "observed": {
+        "start": 5,
+        "word": "EEN",
+        "end": 2
+      }
+    },
+    {
+      "check": "W exceptional child reaches accepting state",
+      "observed": {
+        "whole_word": "E^(4+2h) N (EN)^p EEN",
+        "state": 2,
+        "unbounded_proof": "fixed seed, EE loop, EN loop; no parameter instances"
+      }
+    },
+    {
+      "check": "J central decrement p>0 source identity",
+      "observed": "[2*h + 5, 1^(p + 1), 2, 1^(t), 0, 1^(1)]"
+    },
+    {
+      "check": "J central decrement p>0 legal single reply identity",
+      "observed": {
+        "child": "[2*h + 4, 1^(p + 1), 2, 1^(t), 0, 1^(1)]",
+        "reply": "[2*h + 5, 1^(p), 2, 1^(t), 0, 1^(1)]",
+        "target": "[2*h + 5, 1^(p), 2, 1^(t), 0, 1^(1)]"
+      }
+    },
+    {
+      "check": "J central decrement p>0 strict parameter descent",
+      "observed": {
+        "source": "p + t + 1",
+        "target": "p + t",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "J central merge p>0 source identity",
+      "observed": "[2*h + 5, 1^(p + 1), 2, 1^(t), 0, 1^(1)]"
+    },
+    {
+      "check": "J central merge p>0 legal single reply identity",
+      "observed": {
+        "child": "[2*h + 6, 1^(p), 2, 1^(t), 0, 1^(1)]",
+        "reply": "[2*h + 5, 1^(p), 2, 1^(t), 0, 1^(1)]",
+        "target": "[2*h + 5, 1^(p), 2, 1^(t), 0, 1^(1)]"
+      }
+    },
+    {
+      "check": "J central merge p>0 strict parameter descent",
+      "observed": {
+        "source": "p + t + 1",
+        "target": "p + t",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "J central decrement p=0 source identity",
+      "observed": "[2*h + 5, 2, 1^(t), 0, 1^(1)]"
+    },
+    {
+      "check": "J central decrement p=0 legal single reply identity",
+      "observed": {
+        "child": "[2*h + 4, 2, 1^(t), 0, 1^(1)]",
+        "reply": "[2*h + 6, 1^(t), 0, 1^(1)]",
+        "target": "[2*h + 6, 1^(t), 0, 1^(1)]"
+      }
+    },
+    {
+      "check": "J central merge p=0 source identity",
+      "observed": "[2*h + 5, 2, 1^(t), 0, 1^(1)]"
+    },
+    {
+      "check": "J central merge p=0 legal single reply identity",
+      "observed": {
+        "child": "[2*h + 7, 1^(t), 0, 1^(1)]",
+        "reply": "[2*h + 6, 1^(t), 0, 1^(1)]",
+        "target": "[2*h + 6, 1^(t), 0, 1^(1)]"
+      }
+    },
+    {
+      "check": "J distinguished-2 decrement s=0 source identity",
+      "observed": "[2*h + 5, 1^(p), 2, 0, 1^(1)]"
+    },
+    {
+      "check": "J distinguished-2 decrement s=0 legal single reply identity",
+      "observed": {
+        "child": "[2*h + 5, 1^(p + 1), 0, 1^(1)]",
+        "reply": "[2*h + 5, 1^(p), 0, 0, 1^(1)]",
+        "target": "[2*h + 5, 1^(p), 0, 0, 1^(1)]"
+      }
+    },
+    {
+      "check": "J distinguished-2 decrement s>0 source identity",
+      "observed": "[2*h + 5, 1^(p), 2, 1^(t + 1), 0, 1^(1)]"
+    },
+    {
+      "check": "J distinguished-2 decrement s>0 legal single reply identity",
+      "observed": {
+        "child": "[2*h + 5, 1^(p + t + 2), 0, 1^(1)]",
+        "reply": "[2*h + 5, 1^(p + t + 1), 0, 0, 1^(1)]",
+        "target": "[2*h + 5, 1^(p + t + 1), 0, 0, 1^(1)]"
+      }
+    },
+    {
+      "check": "J arbitrary p run decrement with 1 successor source identity",
+      "observed": "[2*h + 5, 1^(a + b + 2), 2, 1^(t), 0, 1^(1)]"
+    },
+    {
+      "check": "J arbitrary p run decrement with 1 successor legal single reply identity",
+      "observed": {
+        "child": "[2*h + 5, 1^(a), 0, 1^(b + 1), 2, 1^(t), 0, 1^(1)]",
+        "reply": "[2*h + 5, 1^(a + b + 1), 2, 1^(t), 0, 1^(1)]",
+        "target": "[2*h + 5, 1^(a + b + 1), 2, 1^(t), 0, 1^(1)]"
+      }
+    },
+    {
+      "check": "J arbitrary p run decrement with 1 successor strict parameter descent",
+      "observed": {
+        "source": "a + b + t + 2",
+        "target": "a + b + t + 1",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "J arbitrary p within-run merge source identity",
+      "observed": "[2*h + 5, 1^(a + b + 2), 2, 1^(t), 0, 1^(1)]"
+    },
+    {
+      "check": "J arbitrary p within-run merge legal single reply identity",
+      "observed": {
+        "child": "[2*h + 5, 1^(a), 2, 1^(b), 2, 1^(t), 0, 1^(1)]",
+        "reply": "[2*h + 5, 1^(a + b + 1), 2, 1^(t), 0, 1^(1)]",
+        "target": "[2*h + 5, 1^(a + b + 1), 2, 1^(t), 0, 1^(1)]"
+      }
+    },
+    {
+      "check": "J arbitrary p within-run merge strict parameter descent",
+      "observed": {
+        "source": "a + b + t + 2",
+        "target": "a + b + t + 1",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "J last p run decrement source identity",
+      "observed": "[2*h + 5, 1^(a + 1), 2, 1^(t), 0, 1^(1)]"
+    },
+    {
+      "check": "J last p run decrement legal single reply identity",
+      "observed": {
+        "child": "[2*h + 5, 1^(a), 0, 2, 1^(t), 0, 1^(1)]",
+        "reply": "[2*h + 5, 1^(a), 2, 1^(t), 0, 1^(1)]",
+        "target": "[2*h + 5, 1^(a), 2, 1^(t), 0, 1^(1)]"
+      }
+    },
+    {
+      "check": "J last p run decrement strict parameter descent",
+      "observed": {
+        "source": "a + t + 1",
+        "target": "a + t",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "J arbitrary s run decrement with 1 successor source identity",
+      "observed": "[2*h + 5, 1^(p), 2, 1^(a + b + 2), 0, 1^(1)]"
+    },
+    {
+      "check": "J arbitrary s run decrement with 1 successor legal single reply identity",
+      "observed": {
+        "child": "[2*h + 5, 1^(p), 2, 1^(a), 0, 1^(b + 1), 0, 1^(1)]",
+        "reply": "[2*h + 5, 1^(p), 2, 1^(a + b + 1), 0, 1^(1)]",
+        "target": "[2*h + 5, 1^(p), 2, 1^(a + b + 1), 0, 1^(1)]"
+      }
+    },
+    {
+      "check": "J arbitrary s run decrement with 1 successor strict parameter descent",
+      "observed": {
+        "source": "a + b + p + 2",
+        "target": "a + b + p + 1",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "J arbitrary s within-run merge source identity",
+      "observed": "[2*h + 5, 1^(p), 2, 1^(a + b + 2), 0, 1^(1)]"
+    },
+    {
+      "check": "J arbitrary s within-run merge legal single reply identity",
+      "observed": {
+        "child": "[2*h + 5, 1^(p), 2, 1^(a), 2, 1^(b), 0, 1^(1)]",
+        "reply": "[2*h + 5, 1^(p), 2, 1^(a + b + 1), 0, 1^(1)]",
+        "target": "[2*h + 5, 1^(p), 2, 1^(a + b + 1), 0, 1^(1)]"
+      }
+    },
+    {
+      "check": "J arbitrary s within-run merge strict parameter descent",
+      "observed": {
+        "source": "a + b + p + 2",
+        "target": "a + b + p + 1",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "J last s run decrement source identity",
+      "observed": "[2*h + 5, 1^(p), 2, 1^(a + 1), 0, 1^(1)]"
+    },
+    {
+      "check": "J last s run decrement legal single reply identity",
+      "observed": {
+        "child": "[2*h + 5, 1^(p), 2, 1^(a), 0, 0, 1^(1)]",
+        "reply": "[2*h + 5, 1^(p), 2, 1^(a), 0, 1^(1)]",
+        "target": "[2*h + 5, 1^(p), 2, 1^(a), 0, 1^(1)]"
+      }
+    },
+    {
+      "check": "J last s run decrement strict parameter descent",
+      "observed": {
+        "source": "a + p + 1",
+        "target": "a + p",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "J left 1/distinguished-2 merge source identity",
+      "observed": "[2*h + 5, 1^(p + 1), 2, 1^(t), 0, 1^(1)]"
+    },
+    {
+      "check": "J left 1/distinguished-2 merge legal single reply identity",
+      "observed": {
+        "child": "[2*h + 5, 1^(p), 3, 1^(t), 0, 1^(1)]",
+        "reply": "[2*h + 5, 1^(p), 2, 1^(t), 0, 1^(1)]",
+        "target": "[2*h + 5, 1^(p), 2, 1^(t), 0, 1^(1)]"
+      }
+    },
+    {
+      "check": "J left 1/distinguished-2 merge strict parameter descent",
+      "observed": {
+        "source": "p + t + 1",
+        "target": "p + t",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "J distinguished-2/right 1 merge source identity",
+      "observed": "[2*h + 5, 1^(p), 2, 1^(t + 1), 0, 1^(1)]"
+    },
+    {
+      "check": "J distinguished-2/right 1 merge legal single reply identity",
+      "observed": {
+        "child": "[2*h + 5, 1^(p), 3, 1^(t), 0, 1^(1)]",
+        "reply": "[2*h + 5, 1^(p), 2, 1^(t), 0, 1^(1)]",
+        "target": "[2*h + 5, 1^(p), 2, 1^(t), 0, 1^(1)]"
+      }
+    },
+    {
+      "check": "J distinguished-2/right 1 merge strict parameter descent",
+      "observed": {
+        "source": "p + t + 1",
+        "target": "p + t",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "J old-zero left edge s>0 source identity",
+      "observed": "[2*h + 5, 1^(p), 2, 1^(t + 1), 0, 1^(1)]"
+    },
+    {
+      "check": "J old-zero left edge s>0 legal single reply identity",
+      "observed": {
+        "child": "[2*h + 5, 1^(p), 2, 1^(t + 2)]",
+        "reply": "[2*h + 5, 1^(p), 2, 1^(t), 0, 1^(1)]",
+        "target": "[2*h + 5, 1^(p), 2, 1^(t), 0, 1^(1)]"
+      }
+    },
+    {
+      "check": "J old-zero left edge s>0 strict parameter descent",
+      "observed": {
+        "source": "p + t + 1",
+        "target": "p + t",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "J old-zero right edge s>0 source identity",
+      "observed": "[2*h + 5, 1^(p), 2, 1^(t + 1), 0, 1^(1)]"
+    },
+    {
+      "check": "J old-zero right edge s>0 legal single reply identity",
+      "observed": {
+        "child": "[2*h + 5, 1^(p), 2, 1^(t + 2)]",
+        "reply": "[2*h + 5, 1^(p), 2, 1^(t), 0, 1^(1)]",
+        "target": "[2*h + 5, 1^(p), 2, 1^(t), 0, 1^(1)]"
+      }
+    },
+    {
+      "check": "J old-zero right edge s>0 strict parameter descent",
+      "observed": {
+        "source": "p + t + 1",
+        "target": "p + t",
+        "difference": "1"
+      }
+    },
+    {
+      "check": "J old-zero left edge s=0 source identity",
+      "observed": "[2*h + 5, 1^(p), 2, 0, 1^(1)]"
+    },
+    {
+      "check": "J old-zero left edge s=0 legal single reply identity",
+      "observed": {
+        "child": "[2*h + 5, 1^(p), 2, 1^(1)]",
+        "reply": "[2*h + 4, 1^(p), 2, 1^(1)]",
+        "target": "[2*h + 4, 1^(p), 2, 1^(1)]"
+      }
+    },
+    {
+      "check": "J old-zero right edge s=0 source identity",
+      "observed": "[2*h + 5, 1^(p), 2, 0, 1^(1)]"
+    },
+    {
+      "check": "J old-zero right edge s=0 legal single reply identity",
+      "observed": {
+        "child": "[2*h + 5, 1^(p), 2, 1^(1)]",
+        "reply": "[2*h + 4, 1^(p), 2, 1^(1)]",
+        "target": "[2*h + 4, 1^(p), 2, 1^(1)]"
+      }
+    },
+    {
+      "check": "J zero witness affine even length",
+      "observed": "2*h + 2*p + 2*t + 10"
+    },
+    {
+      "check": "J one witness affine odd length",
+      "observed": "2*h + 2*p + 2*t + 11"
+    },
+    {
+      "check": "X(d,2) independent zero option",
+      "observed": {
+        "source": "[2*h + 5, 1^(2)]",
+        "actual": "[2*h + 5, 1^(1)]",
+        "target": "[2*h + 5, 1^(1)]"
+      }
+    },
+    {
+      "check": "X(d,2) independent one option",
+      "observed": {
+        "source": "[2*h + 5, 1^(2)]",
+        "actual": "[2*h + 5, 1^(1), 0]",
+        "target": "[2*h + 5, 1^(1), 0]"
+      }
+    },
+    {
+      "check": "X(d,2) old terminal-two option forbids assuming equality 2",
+      "observed": {
+        "source": "[2*h + 5, 1^(2)]",
+        "actual": "[2*h + 5, 2]",
+        "target": "[2*h + 5, 2]"
+      }
+    },
+    {
+      "check": "T2 exceptional (d,1,3) has T1 option",
+      "observed": {
+        "source": "[2*h + 5, 1^(1), 3]",
+        "actual": "[2*h + 5, 1^(1), 2]",
+        "target": "[2*h + 5, 1^(1), 2]"
+      }
+    },
+    {
+      "check": "T imported P children all EE-initial",
+      "observed": {
+        "least_initial_increment": "2*h + 4",
+        "source": "Old Lemma 7",
+        "new_value_use": "only P preservation"
+      }
+    },
+    {
+      "check": "X central decrement even-spike exclusion",
+      "observed": {
+        "source": "[2*h + 5, 1^(2*k + 4)]",
+        "actual": "[2*h + 4, 1^(2*k + 4)]",
+        "target": "[2*h + 4, 1^(2*k + 4)]"
+      }
+    },
+    {
+      "check": "X central merge even-spike exclusion",
+      "observed": {
+        "source": "[2*h + 5, 1^(2*k + 4)]",
+        "actual": "[2*h + 6, 1^(2*k + 3)]",
+        "target": "[2*h + 6, 1^(2*k + 3)]"
+      }
+    },
+    {
+      "check": "X internal right decrement with r=1 source identity",
+      "observed": "[2*h + 5, 1^(p + 2)]"
+    },
+    {
+      "check": "X internal right decrement with r=1 legal single reply identity",
+      "observed": {
+        "child": "[2*h + 5, 1^(p), 0, 1^(1)]",
+        "reply": "[2*h + 4, 1^(p), 0, 1^(1)]",
+        "target": "[2*h + 4, 1^(p), 0, 1^(1)]"
+      }
+    },
+    {
+      "check": "X internal right decrement with r>=2 source identity",
+      "observed": "[2*h + 5, 1^(p + r + 3)]"
+    },
+    {
+      "check": "X internal right decrement with r>=2 legal single reply identity",
+      "observed": {
+        "child": "[2*h + 5, 1^(p), 0, 1^(r + 2)]",
+        "reply": "[2*h + 5, 1^(p), 0, 1^(r), 0, 1^(1)]",
+        "target": "[2*h + 5, 1^(p), 0, 1^(r), 0, 1^(1)]"
+      }
+    },
+    {
+      "check": "X right merge with r=1 source identity",
+      "observed": "[2*h + 5, 1^(p + 3)]"
+    },
+    {
+      "check": "X right merge with r=1 legal single reply identity",
+      "observed": {
+        "child": "[2*h + 5, 1^(p), 2, 1^(1)]",
+        "reply": "[2*h + 4, 1^(p), 2, 1^(1)]",
+        "target": "[2*h + 4, 1^(p), 2, 1^(1)]"
+      }
+    },
+    {
+      "check": "X right merge with r>=2 source identity",
+      "observed": "[2*h + 5, 1^(p + r + 4)]"
+    },
+    {
+      "check": "X right merge with r>=2 legal single reply identity",
+      "observed": {
+        "child": "[2*h + 5, 1^(p), 2, 1^(r + 2)]",
+        "reply": "[2*h + 5, 1^(p), 2, 1^(r), 0, 1^(1)]",
+        "target": "[2*h + 5, 1^(p), 2, 1^(r), 0, 1^(1)]"
+      }
+    },
+    {
+      "check": "X n=4 terminal merge reaches independent T2",
+      "observed": {
+        "source": "[2*h + 5, 1^(4)]",
+        "actual": "[2*h + 5, 1^(2), 2]",
+        "target": "[2*h + 5, 1^(2), 2]"
+      }
+    },
+    {
+      "check": "X n>=6 terminal merge has earlier strip reply source identity",
+      "observed": "[2*h + 5, 1^(2*k + 6)]"
+    },
+    {
+      "check": "X n>=6 terminal merge has earlier strip reply legal single reply identity",
+      "observed": {
+        "child": "[2*h + 5, 1^(2*k + 4), 2]",
+        "reply": "[2*h + 5, 1^(2*k + 4)]",
+        "target": "[2*h + 5, 1^(2*k + 4)]"
+      }
+    },
+    {
+      "check": "X n>=6 terminal reply is in prior even-n>=4 domain",
+      "observed": {
+        "source_n": "2*k + 6",
+        "reply_n": "2*k + 4",
+        "strict_decrease": 2
+      }
+    },
+    {
+      "check": "X final deletion P witness",
+      "observed": {
+        "source": "[2*h + 5, 1^(2*k + 4)]",
+        "actual": "[2*h + 5, 1^(2*k + 3)]",
+        "target": "[2*h + 5, 1^(2*k + 3)]"
+      }
+    },
+    {
+      "check": "X final decrement uses exact Y suffix",
+      "observed": {
+        "source": "[2*h + 5, 1^(2*k + 4)]",
+        "actual": "[2*h + 5, 1^(2*k + 3), 0]",
+        "target": "[2*h + 5, 1^(2*k + 3), 0]"
+      }
+    },
+    {
+      "check": "X Y suffix has positive odd one-count",
+      "observed": {
+        "count": "2*k + 3",
+        "minimum": 3,
+        "Old_Theorem_3_domain": "positive odd n"
+      }
+    },
+    {
+      "check": "entire D-before-C dependency graph is acyclic",
+      "observed": {
+        "topological_order": [
+          "D:evenX",
+          "D:B",
+          "D:M",
+          "D:M3",
+          "D:W",
+          "D:E",
+          "D:J",
+          "D:X2lower",
+          "D:T1",
+          "D:T2",
+          "D:X",
+          "C:evenX",
+          "C:B",
+          "C:M",
+          "C:M3",
+          "C:W",
+          "C:E",
+          "C:J",
+          "C:X2lower",
+          "C:T1",
+          "C:T2",
+          "C:X"
+        ],
+        "edges": [
+          [
+            "D:B",
+            "D:M"
+          ],
+          [
+            "D:M",
+            "D:M3"
+          ],
+          [
+            "D:W",
+            "D:E"
+          ],
+          [
+            "D:evenX",
+            "D:E"
+          ],
+          [
+            "D:M3",
+            "D:E"
+          ],
+          [
+            "D:E",
+            "D:J"
+          ],
+          [
+            "D:X2lower",
+            "D:T1"
+          ],
+          [
+            "D:T1",
+            "D:T2"
+          ],
+          [
+            "D:X2lower",
+            "D:T2"
+          ],
+          [
+            "D:evenX",
+            "D:X"
+          ],
+          [
+            "D:E",
+            "D:X"
+          ],
+          [
+            "D:J",
+            "D:X"
+          ],
+          [
+            "D:T2",
+            "D:X"
+          ],
+          [
+            "D:B",
+            "C:B"
+          ],
+          [
+            "C:B",
+            "C:M"
+          ],
+          [
+            "D:M",
+            "C:M"
+          ],
+          [
+            "C:M",
+            "C:M3"
+          ],
+          [
+            "D:W",
+            "C:W"
+          ],
+          [
+            "C:W",
+            "C:E"
+          ],
+          [
+            "C:evenX",
+            "C:E"
+          ],
+          [
+            "C:M3",
+            "C:E"
+          ],
+          [
+            "D:E",
+            "C:E"
+          ],
+          [
+            "C:E",
+            "C:J"
+          ],
+          [
+            "D:J",
+            "C:J"
+          ],
+          [
+            "C:X2lower",
+            "C:T1"
+          ],
+          [
+            "D:T1",
+            "C:T1"
+          ],
+          [
+            "C:T1",
+            "C:T2"
+          ],
+          [
+            "C:X2lower",
+            "C:T2"
+          ],
+          [
+            "D:T2",
+            "C:T2"
+          ],
+          [
+            "C:evenX",
+            "C:X"
+          ],
+          [
+            "C:E",
+            "C:X"
+          ],
+          [
+            "C:J",
+            "C:X"
+          ],
+          [
+            "C:T2",
+            "C:X"
+          ],
+          [
+            "D:X",
+            "C:X"
+          ]
+        ],
+        "old_or_separate_inputs": [
+          "row",
+          "odd rectangle",
+          "odd terminal-two",
+          "F",
+          "Z",
+          "bare/S families",
+          "OAE P",
+          "Old Y"
+        ],
+        "allowed_self_inductions": [
+          "M: q-1",
+          "E: p-1",
+          "J: p+s-1",
+          "X: n-2 after n=4 T2 base"
+        ]
+      }
+    }
+  ]
+}

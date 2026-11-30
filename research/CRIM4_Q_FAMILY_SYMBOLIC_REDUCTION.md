@@ -1,12 +1,12 @@
 # CRIM Q-family: symbolic response reduction
 
-**Current checkpoint:** Section 14 closes all remaining children at
-X5(4,2), proving G(X_d(4,2))=2 for every odd d>=5. The next selected
-case is X5(4,4); the full X5 and exact Q=3 statements remain open.
+**Current checkpoint:** Section 15 proves new two-gap and D/C-prefix
+strips, leaving exactly four merge-child exclusions at X5(4,4).
+The v=2 base now includes odd d=3. The full X5 and exact Q=3 remain open.
 
 **Target:** prove `G(Q(a,b))=3` for `a,b>=0`, `a+b` odd, `a+b>=5`, where `Q(a,b)=(1^a,4,1^b)`.
 
-**Status:** three new terminal-deletion replies close the former three-child obstruction. Section 14 records the complete odd-d>=5 four-left-one, two-right-one base and the resulting G(X_c(5,2))!=2 for even c>=4. All earlier proved inputs remain valid; Sections 7–13 are earlier checkpoints.
+**Status:** Section 15 records all right-zero exclusions, the new D/C X strips, and the complete eighteen-child reduction with fourteen exclusions proved and four open. Earlier positive lemmas remain valid; Sections 7–14 are historical checkpoints.
 
 ## 1. Single-spike notation and partition form
 
@@ -1126,6 +1126,10 @@ parameter sweeps, a new CI certificate, or Lean formalization.
 
 ## 14. The four-left-one v=2 base is closed (30 November 2026)
 
+**Historical checkpoint at ab45922.** Section 15 adds the d=3 endpoint
+and advances the v=4 reduction; the proofs and domain statements below
+remain the record of this earlier argument.
+
 Three independent terminal-deletion reply proofs close the last
 three child exclusions from Section 13. For every odd d>=3,
 $$
@@ -1207,7 +1211,109 @@ The arguments are symbolic mex proofs and exact finite-state identities,
 not an SG parameter sweep or a new CI/Lean certificate.
 
 
-## 15. Research hygiene
+## 15. Four merge exclusions remain at X5(4,4) (30 November 2026)
+
+The current four-left-one frontier is an explicit four-child obstruction
+at X5(4,4). New uniform two-gap and D/C-prefix theorems close all left
+and internal-right zero children on the stated strip. The full parent
+value and the R/S4 merge-family values are still unproved.
+
+### 15.1 The v=2 base now includes d=3
+
+The separate [endpoint note](CRIM4_Q_FOUR_LEFT_BASE_D3.md) proves
+$$
+\boxed{G(X_d(4,2))=2\quad(d\ge3\text{ odd}).}
+$$
+At d=3, the two rows formerly using the general c=d-1>=4 Closure
+formula both have one-step replies to its already-proved fixed base
+C_*=(1^4,2,0,1)=2. The other twelve rows of the old complete table
+already have inputs covering d=3. This supplies the endpoint while
+preserving the older d>=5 proof as written.
+
+The resulting direct exclusions are
+$$
+G(X_c(5,2))\ne2\quad(c\ge2\text{ even}),\qquad
+G(1^4,d,2,1)\ne2\quad(d\ge3\text{ odd}).
+$$
+The second is obtained by decrementing its distinguished 2 to the
+newly completed v=2 base. It supplies only one child exclusion for
+an attempted even-central E lift, not that entire lift.
+
+### 15.2 A uniform two-gap family and all right-zero exclusions
+
+Put Z_d(p,q)=(d,1^p,0,1^q,0,1), and use the finite prefixes
+D=(2,0), R=(3,1), C=(1,1,0,0), A=(1^4).
+The [two-gap proof](CRIM4_Q_FOUR_LEFT_TWO_GAPS.md) gives
+$$
+\boxed{G(P\diamond Z_d(p,q))=2
+\quad(P\in\{D,R,C,A\},\ d\ge5\text{ odd},\ p,q\ge0).}
+$$
+The outer induction follows the exact contracted-prefix order
+empty/S2, then D, then R/C, then A. The inner induction decreases
+p+q, with the old restricted F families as bases and external replies.
+It does not assume arbitrary OAE positive-nimber preservation.
+
+Consequently
+$$
+\boxed{G(1^4,d,1^p,0,1^r)\ne2
+\quad(d\ge5\text{ odd},\ p\ge0,\ r\ge1).}
+$$
+For r=1, decrement d to the old even-central F family. For r>=2,
+decrement the penultimate tail 1 to the new two-gap family.
+The final-right-1 decrement is a separate already-proved SG-1 witness.
+The d=3 base extension above does not lower this two-gap theorem's d>=5
+threshold.
+
+### 15.3 Two further prefix strips and the remaining left zeros
+
+The independent [D/C strip proof](CRIM4_Q_DC_PREFIX_X_STRIPS.md) establishes
+$$
+\boxed{G(P\diamond(d,1^n))=2
+\quad(P\in\{D,C\},\ d\ge5\text{ odd},\ n\ge4\text{ even}).}
+$$
+For each prefix, it proves the needed B/M, restricted NN terminal-zero,
+E/J and terminal-two bases before the X induction. It completes the
+whole D sequence before C. The even-row, odd-rectangle and odd-terminal-two
+inputs are the actual D/C lemmas; the distinct R/S4 values are not substituted.
+
+Both (1,1,0,1,d,1^n) and (1,1,1,0,d,1^n) can decrement one left 1
+to C meld(d,1^n), of value 2. Together with the direct S2 replies,
+this closes every left-1 decrement of X_d(4,n) for odd d>=5 and
+even n>=4. The older failed C contraction at n=2 remains outside
+the new strip's domain.
+
+### 15.4 Exact current obstruction
+
+The [complete eighteen-child reduction](CRIM4_Q_FOUR_LEFT_V4_REDUCTION.md)
+has fourteen exclusions proved and exactly four remaining:
+
+| Child of X_d(4,4), odd d>=5 | A sufficient candidate reply of value 2, still unproved |
+|---|---|
+| (2,1,1,d,1,1,1,1) | (3,1,d,1,1,1,1) |
+| (1,2,1,d,1,1,1,1) | The same (3,1,d,1,1,1,1) |
+| (1,1,1,1,d,2,1,1) | (1,1,1,1,d,2,0,1) |
+| (1,1,1,1,d,1,2,1) | (1,1,1,1,d-1,1,2,1) |
+
+Each displayed move is legal, but the target SG-2 claims are candidates.
+Other replies may close the same exclusions. Since zero and one witnesses
+already exist, G(X_d(4,4))=2 is equivalent to all four child exclusions,
+not to the particular candidate target values.
+
+The old inputs already close eleven of the eighteen children. The
+adjacent-zero reply (1^4,d,1,0,0,1) is old F_{d,2}(1), not new progress.
+The new Z family closes one additional right-zero row, and the C strip
+closes two left-zero rows, giving fourteen.
+
+At d=5, the next selected route is to test the candidate
+G(3,1,5,1,1,1,1)=2, which would close the first two rows together.
+No value is presumed for it. The full u=4 strip, general even-even X5,
+general Q!=2, exact Q=3 and staircase conclusion remain open.
+For even u>=6,v=0, the SG-1 witness gap is unchanged.
+No SG parameter sweep, old finite-certificate rerun or new Lean/CI
+certification is part of these results.
+
+
+## 16. Research hygiene
 
 - The P/N statement for odd-spike `X_d` is an application of Theorem 1 (OAE) and Theorem 2 (EAO, requiring more than one row and column and even Dyson rank), not a new result. Source: Bašić–Gottlieb–Krnc, [CRIM: A Natural Game on Integer Partitions](https://arxiv.org/abs/2606.16828v1), Sections 2.2 and 3.2.
 - The 40-parent / 840-child T audit remains finite evidence only.

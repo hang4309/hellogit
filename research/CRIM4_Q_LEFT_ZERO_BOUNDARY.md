@@ -249,5 +249,6 @@ from Section 4, as fixed at input commit 515f55d; it does not use
 this later resolution as an input. The proof dependency is acyclic.
 At that checkpoint, three child exclusions remained at X5(4,2).
 They are now closed by the separate terminal-reply proofs: see
-[Q Section 14](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#14-the-four-left-one-v2-base-is-closed-30-november-2026)
-for G(X_d(4,2))=2 at odd d>=5 and the next open scope.
+[Q Section 15](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#15-four-merge-exclusions-remain-at-x544-30-november-2026)
+for the later d=3 endpoint extension and the current four merge-child
+obstruction at X5(4,4).

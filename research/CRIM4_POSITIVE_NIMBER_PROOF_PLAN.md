@@ -118,52 +118,50 @@ A reply to an SG-1 position proves only that the parent child is not SG 1. It do
 
 **Status:** Q remains open. The module has an exact finite N=5 base case and a complete symbolic first-level child closure, but the positive-Grundy lemmas above are still open. Do not switch to T/U/V/D until the Q module is either proved or its obstruction is explicitly isolated. PR #5 remains Draft.
 
-### Current Q checkpoint: the four-left-one base is closed
+### Current Q checkpoint: four merge exclusions remain at X5(4,4)
 
 The current summary is
-[Q Section 14](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#14-the-four-left-one-v2-base-is-closed-30-november-2026).
-The earlier three-child obstruction at X5(4,2) is fully resolved.
+[Q Section 15](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#15-four-merge-exclusions-remain-at-x544-30-november-2026).
+The v=2 base is complete and now includes its d=3 endpoint:
+G(X_d(4,2))=2 for every odd d>=3. Reuse that proof and its three
+terminal-reply lemmas; do not repeat them.
 
-For every odd d>=3, the three last-deletion replies have value 2:
-$$
-G(1,0,1,1,d,1)=
-G(1,1,0,1,d,1)=
-G(1,1,2,d,1)=2.
-$$
-See the [first-zero proof](CRIM4_Q_FIRST_ZERO_LAST_REPLY.md),
-[second-zero proof](CRIM4_Q_SECOND_ZERO_LAST_REPLY.md), and
-[last-merge proof](CRIM4_Q_LAST_LEFT_MERGE_AND_BASE.md).
-They exclude value 2 from all three formerly remaining parent children.
+The new [two-gap theorem](CRIM4_Q_FOUR_LEFT_TWO_GAPS.md) gives
+G(P meld(d,1^p,0,1^q,0,1))=2 for P=D,R,C,S4, odd d>=5 and p,q>=0.
+It closes every right-side internal-zero child after S4. The distinct
+final-zero child remains the old SG-1 witness.
 
-The complete fourteen-child mex gives
-$$
-\boxed{G(X_d(4,2))=2\quad(d\ge5\text{ odd}).}
-$$
-Hence X5(4,2)=2 is proved. Merging the fifth left 1 with an even c>=4
-also yields G(X_c(5,2))!=2, including G(Q(5,2))!=2.
-No exact Q value is inferred.
+The new [D/C strip theorem](CRIM4_Q_DC_PREFIX_X_STRIPS.md) gives
+G(P meld(d,1^n))=2 for P=(2,0) or (1,1,0,0), odd d>=5 and even n>=4.
+Together with the old S2 strip, this closes every left-1 decrement
+and the last left/interface merges of X_d(4,n) on that domain.
+It does not include R=(3,1) or S4 as an X prefix.
 
-The reply lemmas include d=3, but the combined base theorem uses
-c=d-1>=4 for the old central/right-zero exclusions and is stated
-only for odd d>=5.
+The [eighteen-child table](CRIM4_Q_FOUR_LEFT_V4_REDUCTION.md) at X_d(4,4)
+now has fourteen proved exclusions. At d=5, the remaining four are:
 
-**Next selected position: X5(4,4).**
-One may instead seek a uniform induction on positive even right-side
-length from the new v=2 base, but every internal child family must be
-covered. Reuse the old central/interface exclusions and zero/one witnesses.
-The terminal-two child at v=4 already has the SG-2 reply
-(1^4,5,1,1,2) -> X5(4,2), by deleting its final 2.
-Do not redo the v=2 proof or the earlier B/F and C-reply proofs.
+- G(2,1,1,5,1,1,1,1)!=2;
+- G(1,2,1,5,1,1,1,1)!=2;
+- G(1,1,1,1,5,2,1,1)!=2;
+- G(1,1,1,1,5,1,2,1)!=2.
 
-The first two left-zero exclusions use last deletion. Their analogous
-penultimate-1 decrements are failed routes:
-G(1,0,1,1,d,0,1)!=2 and G(1,1,0,1,d,0,1)=0 for odd d>=3.
-The different earlier position (1,1,1,0,d,0,1) remains SG 2.
-Do not shift zeros, exchange axes, or assume arbitrary OAE prefixes
-preserve positive nimbers.
+The parent has 0 and 1 witnesses, so its desired value 2 is equivalent
+to these four exclusions together. The next selected route is to
+test G(3,1,5,1,1,1,1)=2: both first left-merge children can reach it.
+This target is a candidate, not an established fact or a necessary route.
 
-The full u=4 strip and the remaining even-even X5 theorem are open.
-For even u>=6,v=0, an SG-1 witness is still missing. General Q!=2,
-exact Q=3 and the staircase conclusion are not completed by this base.
-Continue within Q, keep PR #5 Draft, do not merge or change main,
-and do not rerun old finite sweeps.
+The other two sufficient candidates are S4 meld J_5(0,0) and
+S4 meld E_4(1). Their S4-prefixed values remain unproved even though
+the D/C versions are now known. The E p=0 central-child obstruction
+has a new exclusion via X_(c-1)(4,2), but that single reply does not
+complete the whole S4 E mex or fix every other prefix child.
+
+Keep the domains separate: the v=2 base includes odd d>=3; the new
+Z and D/C strip theorems retain odd d>=5. C meld(d,1,1) is still
+not 2, so the n>=4 C strip cannot be extended to n=2 by analogy.
+Do not assume arbitrary OAE prefixes preserve positive SG values.
+
+The whole u=4 strip, the remaining even-even X5 theorem, general Q!=2,
+exact Q=3 and the staircase conclusion are open. For even u>=6,v=0,
+the SG-1 witness is still missing. Continue only Q, keep PR #5 Draft,
+do not merge or change main, and do not rerun old finite sweeps.
