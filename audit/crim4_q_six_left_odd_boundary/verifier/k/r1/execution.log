@@ -1,0 +1,56 @@
+FROZEN K: 8197 709b9a4a2b361413ee918c92fffc6199d3080127bf1721f5f3eda922557f088e
+FIXED SOURCE: research/CRIM4_COMPOSITION_GAME.md 4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67
+FIXED SOURCE: research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md 2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e
+FIXED SOURCE: research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md 9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415
+FIXED SOURCE: research/CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md ba5afa2100691d0b2dfd81afb7ab5f86425759957eac5b03fceb0bb3872d06e9
+FIXED SOURCE: research/crim4_family_automaton_check.py 74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66
+COMPLETE Pi_even: 5 operations / 4 children
+TABLE Pi_even D1 (3,0,2h+2)
+TABLE Pi_even D3 (4,0,2h+1)
+TABLE Pi_even M12=M23 (4,2h+2)
+TABLE Pi_even drop (4,0)
+COMPLETE Pi_odd: 5 operations / 4 children
+TABLE Pi_odd D1 (3,0,2h+3)
+TABLE Pi_odd D3 (4,0,2h+2)
+TABLE Pi_odd M12=M23 (4,2h+3)
+TABLE Pi_odd drop (4,0)
+COMPLETE K_even: 9 operations / 8 children
+TABLE K_even D1 (1,2,0,2h+2)
+TABLE K_even D2 (1,0,2,0,2h+2)
+TABLE K_even D3 (1,1,1,0,2h+2)
+TABLE K_even D5 (1,1,2,0,2h+1)
+TABLE K_even M12 (2,2,0,2h+2)
+TABLE K_even M23 (1,3,0,2h+2)
+TABLE K_even M34=M45 (1,1,2,2h+2)
+TABLE K_even drop (1,1,2,0)
+COMPLETE K_odd: 9 operations / 8 children
+TABLE K_odd D1 (1,2,0,2h+3)
+TABLE K_odd D2 (1,0,2,0,2h+3)
+TABLE K_odd D3 (1,1,1,0,2h+3)
+TABLE K_odd D5 (1,1,2,0,2h+2)
+TABLE K_odd M12 (2,2,0,2h+3)
+TABLE K_odd M23 (1,3,0,2h+3)
+TABLE K_odd M34=M45 (1,1,2,2h+3)
+TABLE K_odd drop (1,1,2,0)
+COLLISIONS: 46 systems over all integer parameters >=2; only Pi M12=M23 and K M34=M45
+ZERO ORBIT Pi_even D1 {'kind': 'all_parameter_fixed_EE', 'b': 2, 'prefix_state': 5, 'before_N': 5, 'after_EE': 5, 'state': 2}
+ZERO ORBIT Pi_even M12 {'kind': 'all_parameter_fixed_EE', 'b': 2, 'prefix_state': 5, 'before_N': 5, 'after_EE': 5, 'state': 2}
+ZERO ORBIT Pi_even drop {'kind': 'constant', 'state': 2}
+ZERO ORBIT Pi_odd drop {'kind': 'constant', 'state': 2}
+ZERO ORBIT K_even D2 {'kind': 'all_parameter_fixed_EE', 'b': 2, 'prefix_state': 5, 'before_N': 5, 'after_EE': 5, 'state': 2}
+ZERO ORBIT K_even D3 {'kind': 'all_parameter_fixed_EE', 'b': 2, 'prefix_state': 7, 'before_N': 5, 'after_EE': 5, 'state': 2}
+ZERO ORBIT K_even M12 {'kind': 'all_parameter_fixed_EE', 'b': 2, 'prefix_state': 5, 'before_N': 5, 'after_EE': 5, 'state': 2}
+ZERO ORBIT K_even M34 {'kind': 'all_parameter_fixed_EE', 'b': 2, 'prefix_state': 5, 'before_N': 5, 'after_EE': 5, 'state': 2}
+ZERO ORBIT K_even drop {'kind': 'constant', 'state': 2}
+ZERO ORBIT K_odd D1 {'kind': 'all_parameter_fixed_EE', 'b': 3, 'prefix_state': 9, 'before_N': 11, 'after_EE': 11, 'state': 14}
+Traceback (most recent call last):
+  File "/workspace/scratch/261f044369bd/odd_boundary_fresh/k/r1/verify_k_r1.py", line 230, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "/workspace/scratch/261f044369bd/odd_boundary_fresh/k/r1/verify_k_r1.py", line 167, in main
+    o=orbit(tr,ms[name][label]);need(o["state"] in accept,"Zero theorem "+name+" "+label)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/261f044369bd/odd_boundary_fresh/k/r1/verify_k_r1.py", line 24, in need
+    if not ok:raise AssertionError(message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Zero theorem K_odd M23

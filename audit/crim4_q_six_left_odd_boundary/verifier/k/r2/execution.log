@@ -1,0 +1,61 @@
+FROZEN K: 8844 f55a00b1796099e14fa909e9a14e240146f5648e5e3d71927ee5d4166be8041f
+FIXED SOURCE: research/CRIM4_COMPOSITION_GAME.md 4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67
+FIXED SOURCE: research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md 2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e
+FIXED SOURCE: research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md 9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415
+FIXED SOURCE: research/CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md ba5afa2100691d0b2dfd81afb7ab5f86425759957eac5b03fceb0bb3872d06e9
+FIXED SOURCE: research/crim4_family_automaton_check.py 74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66
+COMPLETE Pi_even: 5 operations / 4 children
+TABLE Pi_even D1 (3,0,2h+2)
+TABLE Pi_even D3 (4,0,2h+1)
+TABLE Pi_even M12=M23 (4,2h+2)
+TABLE Pi_even drop (4,0)
+COMPLETE Pi_odd: 5 operations / 4 children
+TABLE Pi_odd D1 (3,0,2h+3)
+TABLE Pi_odd D3 (4,0,2h+2)
+TABLE Pi_odd M12=M23 (4,2h+3)
+TABLE Pi_odd drop (4,0)
+COMPLETE K_even: 9 operations / 8 children
+TABLE K_even D1 (1,2,0,2h+2)
+TABLE K_even D2 (1,0,2,0,2h+2)
+TABLE K_even D3 (1,1,1,0,2h+2)
+TABLE K_even D5 (1,1,2,0,2h+1)
+TABLE K_even M12 (2,2,0,2h+2)
+TABLE K_even M23 (1,3,0,2h+2)
+TABLE K_even M34=M45 (1,1,2,2h+2)
+TABLE K_even drop (1,1,2,0)
+COMPLETE K_odd: 9 operations / 8 children
+TABLE K_odd D1 (1,2,0,2h+3)
+TABLE K_odd D2 (1,0,2,0,2h+3)
+TABLE K_odd D3 (1,1,1,0,2h+3)
+TABLE K_odd D5 (1,1,2,0,2h+2)
+TABLE K_odd M12 (2,2,0,2h+3)
+TABLE K_odd M23 (1,3,0,2h+3)
+TABLE K_odd M34=M45 (1,1,2,2h+3)
+TABLE K_odd drop (1,1,2,0)
+COLLISIONS: 46 systems over all integer parameters >=2; only Pi M12=M23 and K M34=M45
+ZERO ORBIT Pi_even D1 {'kind': 'all_parameter_fixed_EE', 'b': 2, 'prefix_state': 5, 'before_N': 5, 'after_EE': 5, 'state': 2}
+ZERO ORBIT Pi_even M12 {'kind': 'all_parameter_fixed_EE', 'b': 2, 'prefix_state': 5, 'before_N': 5, 'after_EE': 5, 'state': 2}
+ZERO ORBIT Pi_even drop {'kind': 'constant', 'state': 2}
+ZERO ORBIT Pi_odd drop {'kind': 'constant', 'state': 2}
+ZERO ORBIT K_even D2 {'kind': 'all_parameter_fixed_EE', 'b': 2, 'prefix_state': 5, 'before_N': 5, 'after_EE': 5, 'state': 2}
+ZERO ORBIT K_even D3 {'kind': 'all_parameter_fixed_EE', 'b': 2, 'prefix_state': 7, 'before_N': 5, 'after_EE': 5, 'state': 2}
+ZERO ORBIT K_even M12 {'kind': 'all_parameter_fixed_EE', 'b': 2, 'prefix_state': 5, 'before_N': 5, 'after_EE': 5, 'state': 2}
+ZERO ORBIT K_even M34 {'kind': 'all_parameter_fixed_EE', 'b': 2, 'prefix_state': 5, 'before_N': 5, 'after_EE': 5, 'state': 2}
+ZERO ORBIT K_even drop {'kind': 'constant', 'state': 2}
+ZERO ORBIT K_odd D1 {'kind': 'all_parameter_fixed_EE', 'b': 3, 'prefix_state': 9, 'before_N': 11, 'after_EE': 11, 'state': 14}
+ZERO ORBIT K_odd drop {'kind': 'constant', 'state': 2}
+CORRECTED M23 REJECTION ORBIT: {'kind': 'all_parameter_fixed_EE', 'b': 3, 'prefix_state': 12, 'before_N': 15, 'after_EE': 15, 'state': 12}
+BASES: {'Pi1': {'F_parameters': [4, 1, 0], 'tuple': '(4,0,1)', 'D3_actual': '(4,0,0)', 'source': 'Old Theorem 4'}, 'K0': {'tuple': '(1,1,2,0,0)', 'word': 'ENENEENNN', 'reverse_swap': 'EEENNENEN', 'conjugate': '(3,0,1,1)', 'source': 'Closure 2.1 (2.1)'}}
+LITERAL REPLY: {'family': 'K_even', 'child': 'D1', 'from': '(1,2,0,2h+2)', 'operation': 'drop', 'target': '(1,2,0)', 'value': 1, 'source': 'Four II L_2, positive even parameter 2'}
+LITERAL REPLY: {'family': 'K_even', 'child': 'D5', 'from': '(1,1,2,0,2h+1)', 'operation': 'D5', 'target': '(1,1,2,0,2h+0)', 'value': 1, 'source': 'smaller even K / Closure K0'}
+LITERAL REPLY: {'family': 'K_even', 'child': 'M23', 'from': '(1,3,0,2h+2)', 'operation': 'M12', 'target': '(4,0,2h+2)', 'value': 1, 'source': 'new Pi_even, c>=2'}
+LITERAL REPLY: {'family': 'K_odd', 'child': 'D2', 'from': '(1,0,2,0,2h+3)', 'operation': 'drop', 'target': '(1,0,2,0)', 'value': 2, 'source': 'Four III.2 A_2, positive even parameter 2'}
+LITERAL REPLY: {'family': 'K_odd', 'child': 'D3', 'from': '(1,1,1,0,2h+3)', 'operation': 'drop', 'target': '(1,1,1,0)', 'value': 2, 'source': 'Four III.1 short conjugate'}
+LITERAL REPLY: {'family': 'K_odd', 'child': 'M12', 'from': '(2,2,0,2h+3)', 'operation': 'drop', 'target': '(2,2,0)', 'value': 2, 'source': 'Four II.1 fixed short D'}
+LITERAL REPLY: {'family': 'K_odd', 'child': 'M23', 'from': '(1,3,0,2h+3)', 'operation': 'M12', 'target': '(4,0,2h+3)', 'value': 2, 'source': 'new Pi_odd, positive odd d>=3'}
+LITERAL REPLY: {'family': 'K_odd', 'child': 'M34', 'from': '(1,1,2,2h+3)', 'operation': 'drop', 'target': '(1,1,2)', 'value': 2, 'source': 'Four II R-star_2, positive even parameter 2'}
+INDUCTIVE BOUNDARIES: {'Pi1_base': 1, 'Pi_c2_predecessor': 1, 'Pi_c3_predecessor': 2, 'K0_base': 0, 'K_c2_second_decrement': 0, 'K_d3_even_call': 2, 'odd_K_no_K1_call': True}
+NARROW SUPPORT EDGE: {'from': '(1,1,1,1,0,2h+3)', 'operation': 'M34', 'to': '(1,1,2,0,2h+3)', 'conclusion': 'source != 2 only, no M34 parent exclusion'}
+DEPENDENCY: fixed old sources -> Pi parity -> even K -> odd K; no current L/U/G/W input
+SCOPE: K support proved; M34 exclusion and parent SG=2 remain unproved
+RESULT: all new symbolic checks passed; no prior checker or old mathematical code executed

@@ -118,32 +118,37 @@ A reply to an SG-1 position proves only that the parent child is not SG 1. It do
 
 **Status:** Q remains open. The module has an exact finite N=5 base case and a complete symbolic first-level child closure, but the positive-Grundy lemmas above are still open. Do not switch to T/U/V/D until the Q module is either proved or its obstruction is explicitly isolated. PR #5 remains Draft.
 
-### Current Q checkpoint: the six-left even row is proved
+### Current Q checkpoint: the six-left odd boundary is closed
 
-[Q Section 20](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#20-the-six-left-even-row-supplies-the-one-witness-30-november-2026)
-is the current entry. The [even-row theorem](CRIM4_Q_SIX_LEFT_EVEN_ROW.md)
-proves G(X_c(6,0))=1 for all even c>=2. The induction decreases c
-by two. At c=2, the central-decrement child S7 merges its first two
-ones to the separately proved [K=(2,1^5)=1](CRIM4_Q_SIX_LEFT_EVEN_BASE.md).
-The other non-P children have the explicit SG-1 replies in the proof;
-no odd-row equality or direct-D3 closure is assumed.
+[Q Section 21](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#21-the-six-left-odd-boundary-is-closed-30-november-2026)
+is the current entry. The [complete odd-boundary proof](CRIM4_Q_SIX_LEFT_ODD_BOUNDARY_CLOSURE.md)
+establishes G(X_d(6,0))=2 for every odd d>=3, including X5(6,0).
+Its complete fourteen-child table reuses the fixed even-row one-witness
+and closes the former six no-two rows by four new SG-2 targets:
+D4 reaches B_d; D5 and M23 reach W_d; D6 and M12 reach G_d;
+M34 reaches Z_d. Each target has its own complete proof, with all
+source domains and the d=3 endpoint checked before parent assembly.
 
-For every odd d>=3, zero and one options now give G(X_d(6,0))>=2.
-At X5(6,0), D7=X4(6,0)=1 supplies the actual one-witness and avoids 2.
-Six no-two obligations remain: D4,D5,D6,M12,M23,M34. Continue only
-these Q-route obligations, first D4=(1,1,1,0,1,1,5), seeking an actual
-SG-2 reply or another valid exclusion. Their final-deletion targets
-still cannot serve as SG-2 replies. X5(6,0)=2 is not proved.
+The actual adjacent merges to X5(6,0)=2 give Q(7,0)!=2 and
+Q(6,1)!=2. These two exclusions do not give exact Q=3 or the full
+even-even X5 theorem. The old direct-D3 search at X5(6,0) is no
+longer required. All accepted u=4 strip and even-row proofs are
+reused unchanged.
 
-The necessary helper G(2,0,1,1,c)=1 for even c>=0 also settles the
-former V=(2,0,1,1,6) test. B6>=3 follows from its fixed conditional
-reduction. The other five direct-D3 conditions remain open, but this
-route is no longer needed to obtain the parent's one-witness.
+**Next selected task: the complete no-two condition for X5(6,2).**
+Its zero witness is already final deletion to X5(6,1)=0. Its one
+witness is already decrementing the last 1 to (1^6,5,1,0)=1,
+by Old Corollary 3.1 with u=6 and positive even right length v=2.
+These establish only the two lower mex witnesses. List every child
+and give each a valid exclusion of 2 before asserting X5(6,2)=2.
+Do not repeat the finished witnesses or reopen the earlier D3 route.
 
-The full u=4 positive-even-right strip and all earlier accepted proofs
-are reused unchanged. General Q!=2, exact Q=3 and the staircase
-conclusion remain open. Use new symbolic one-step and source/domain
-checks, not SG recursion, game-tree search, parameter sweeps or old
-program reruns. The [current audit](../audit/CRIM4_Q_SIX_LEFT_EVEN_ROW_REVIEW.md)
-preserves separate Reviewer and fresh-context Verifier evidence.
+General Q!=2, exact Q=3 and the staircase conclusion remain open.
+Use new symbolic one-step, finite-state and source/domain checks;
+do not run SG recursion, game-tree search, parameter sweeps or old
+programs. The [current audit](../audit/CRIM4_Q_SIX_LEFT_ODD_BOUNDARY_REVIEW.md)
+binds the separate Reviewer and fresh-context Verifier evidence,
+including the repaired [K R2 proof](CRIM4_Q_SIX_LEFT_K_SUPPORT_R2.md)
+and the retained failed first draft. Publish only after both review
+roles accept the final mathematical and publication objects.
 PR #5 stays Draft; do not merge, synchronize the base or modify main.

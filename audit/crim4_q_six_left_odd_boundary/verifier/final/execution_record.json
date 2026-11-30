@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python3",
+    "/workspace/scratch/261f044369bd/odd_boundary_fresh/final/verify_final.py",
+    "--repo",
+    "/workspace/scratch/261f044369bd/open-math-research",
+    "--notes-root",
+    "/workspace/scratch/261f044369bd",
+    "--out",
+    "/workspace/scratch/261f044369bd/odd_boundary_fresh/final"
+  ],
+  "working_directory": "/workspace/scratch/261f044369bd",
+  "attempts": [
+    {
+      "attempt": 1,
+      "observed_exit_code": 1,
+      "archived_program": "checker_accounting_r1.py",
+      "program_sha256": "b72f243501dcc0944722d80a301afe1810a6b0f3fdcc129bb59194440acf4824",
+      "raw_log": "execution_accounting_r1.log",
+      "classification": "verifier accounting typo; draft mathematics not graded by this incomplete run"
+    },
+    {
+      "attempt": 2,
+      "observed_exit_code": 0,
+      "program": "verify_final.py",
+      "program_sha256": "847a2f05cac6b61a8357d3f6795bdc9ddfc0c9121bba246ec34e70d1e206e460",
+      "raw_log": "execution.log",
+      "classification": "completed independent mathematical verification"
+    }
+  ],
+  "checker_correction": {
+    "from": 445,
+    "to": 345,
+    "explanation": "21+21+15+28+21+21+36+36+55+91=345; also print per-family pair counts. No author artifact or mathematical predicate was changed."
+  },
+  "earlier_sealed_B_LU_GW_K_math_rerun": false
+}

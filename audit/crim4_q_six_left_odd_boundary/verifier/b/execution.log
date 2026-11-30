@@ -1,0 +1,32 @@
+FROZEN DRAFT: 9810 bytes; SHA256 754350906ad96d9d38f176ac2b0eaaabe920c1acf3d8937c4abfee8508ef43f8; matches handoff
+SOURCE HASH: research/CRIM4_COMPOSITION_GAME.md 4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67
+SOURCE HASH: research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md 2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e
+SOURCE HASH: research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md 262aca0b10dd9f98d0c13ede41ebd13c4a9ae2ba1e50c91d48007b6afb754fbb
+SOURCE HASH: research/crim4_family_automaton_check.py 74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66
+ONE-STEP COVERAGE: Lambda 7 legal operations / 6 distinct children; B 11 / 10
+AFFINE COLLISIONS: 76 exact pair systems; only Lambda M12=M23 and B M23=M34; no extra endpoint
+DFA Lambda D1: {'tuple': '(1,0,1,2h+2)', 'kind': 'all_parameter_EE_fixed', 'b': 2, 'prefix_state': 5, 'after_base_E': 5, 'after_EE': 5, 'final': 2}
+DFA Lambda D3: {'tuple': '(2,0,0,2h+2)', 'kind': 'all_parameter_EE_fixed', 'b': 2, 'prefix_state': 5, 'after_base_E': 5, 'after_EE': 5, 'final': 2}
+DFA Lambda D4: {'tuple': '(2,0,1,2h+1)', 'kind': 'all_parameter_EE_fixed', 'b': 1, 'prefix_state': 8, 'after_base_E': 5, 'after_EE': 5, 'final': 2}
+DFA Lambda M12=M23: {'tuple': '(2,1,2h+2)', 'kind': 'all_parameter_EE_fixed', 'b': 2, 'prefix_state': 5, 'after_base_E': 5, 'after_EE': 5, 'final': 2}
+DFA Lambda M34: {'tuple': '(2,0,2h+3)', 'kind': 'all_parameter_EE_fixed', 'b': 3, 'prefix_state': 2, 'after_base_E': 4, 'after_EE': 4, 'final': 8}
+DFA Lambda Drop: {'tuple': '(2,0,1)', 'kind': 'constant', 'final': 8}
+DFA B D1: {'tuple': '(1,0,1,1,2h+3)', 'kind': 'all_parameter_EE_fixed', 'b': 3, 'prefix_state': 5, 'after_base_E': 8, 'after_EE': 8, 'final': 5}
+DFA B D2: {'tuple': '(1,0,0,1,1,2h+3)', 'kind': 'all_parameter_EE_fixed', 'b': 3, 'prefix_state': 3, 'after_base_E': 11, 'after_EE': 11, 'final': 14}
+DFA B D4: {'tuple': '(1,1,0,0,1,2h+3)', 'kind': 'all_parameter_EE_fixed', 'b': 3, 'prefix_state': 3, 'after_base_E': 11, 'after_EE': 11, 'final': 14}
+DFA B D5: {'tuple': '(1,1,0,1,0,2h+3)', 'kind': 'all_parameter_EE_fixed', 'b': 3, 'prefix_state': 9, 'after_base_E': 11, 'after_EE': 11, 'final': 14}
+DFA B D6: {'tuple': '(1,1,0,1,1,2h+2)', 'kind': 'all_parameter_EE_fixed', 'b': 2, 'prefix_state': 12, 'after_base_E': 12, 'after_EE': 12, 'final': 9}
+DFA B M12: {'tuple': '(2,0,1,1,2h+3)', 'kind': 'all_parameter_EE_fixed', 'b': 3, 'prefix_state': 2, 'after_base_E': 4, 'after_EE': 4, 'final': 8}
+DFA B M23=M34: {'tuple': '(1,1,1,1,2h+3)', 'kind': 'all_parameter_EE_fixed', 'b': 3, 'prefix_state': 10, 'after_base_E': 4, 'after_EE': 4, 'final': 8}
+DFA B M45: {'tuple': '(1,1,0,2,2h+3)', 'kind': 'all_parameter_EE_fixed', 'b': 3, 'prefix_state': 9, 'after_base_E': 11, 'after_EE': 11, 'final': 14}
+DFA B M56: {'tuple': '(1,1,0,1,2h+4)', 'kind': 'all_parameter_EE_fixed', 'b': 4, 'prefix_state': 12, 'after_base_E': 12, 'after_EE': 12, 'final': 9}
+DFA B Drop: {'tuple': '(1,1,0,1,1)', 'kind': 'constant', 'final': 12}
+LEGAL REPLY: {'B_child': 'M12', 'from': '(2,0,1,1,2h+3)', 'reply_operation_local': 'M45', 'target': '(2,0,1,2h+4)', 'exact_two_source': 'new Lambda, c=d+1'}
+LEGAL REPLY: {'B_child': 'Drop', 'from': '(1,1,0,1,1)', 'reply_operation_local': 'Drop', 'target': '(1,1,0,1)', 'exact_two_source': 'fixed B_star'}
+LEGAL REPLY: {'B_child': 'D6', 'from': '(1,1,0,1,1,2h+2)', 'reply_operation_local': 'M23', 'target': '(1,1,1,1,2h+2)', 'exact_two_source': 'fixed A_even, c=d-1'}
+LEGAL REPLY: {'B_child': 'D1', 'from': '(1,0,1,1,2h+3)', 'reply_operation_local': 'Drop', 'target': '(1,0,1,1)', 'exact_two_source': 'fixed P_1'}
+BOUNDARIES: c=2 Lambda predecessor is (2,0,1,1); d=3 replies use c=2 and c=4; no parameter zero
+SOURCE DOMAINS: D, P, B_star, A and Z exact statements located; old J_c source only states not-1
+DEPENDENCIES: fixed inputs -> new Lambda_even=2 -> B_odd=2 -> D4!=2; acyclic
+SCOPE: D4 closed only; remaining D5,D6,M12,M23,M34; no parent SG equality or global theorem claimed
+RESULT: all independent symbolic checks passed; no SG evaluator was used

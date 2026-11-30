@@ -1,0 +1,747 @@
+{
+  "verdict": "VERIFIED relative to pinned old inputs",
+  "prohibited_computations_performed": [],
+  "source_anchors": [
+    {
+      "file": "research/CRIM4_COMPOSITION_GAME.md",
+      "line": 43,
+      "anchor": "1. Decrease any positive increment by one, trimming leading zeros if the first increment becomes zero."
+    },
+    {
+      "file": "research/CRIM4_COMPOSITION_GAME.md",
+      "line": 44,
+      "anchor": "2. Merge any adjacent pair of increments by replacing them with their sum."
+    },
+    {
+      "file": "research/CRIM4_COMPOSITION_GAME.md",
+      "line": 45,
+      "anchor": "3. Delete the last increment."
+    },
+    {
+      "file": "research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md",
+      "line": 348,
+      "anchor": "M_c=(2,0,0,c)&3&0"
+    },
+    {
+      "file": "research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md",
+      "line": 353,
+      "anchor": "All four hold for positive c."
+    },
+    {
+      "file": "research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md",
+      "line": 509,
+      "anchor": "For odd d>=3, both\n$$\nG(3,0,d)=3,"
+    },
+    {
+      "file": "research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md",
+      "line": 31,
+      "anchor": "**Lemma 1.** If a canonical boundary word begins with EE and ends with\nNN, it is P if and only if its length is even."
+    },
+    {
+      "file": "research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md",
+      "line": 228,
+      "anchor": "F_{d,k}(q)=(d,1^q,0^k,1)."
+    },
+    {
+      "file": "research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md",
+      "line": 234,
+      "anchor": "G(F_{d,k}(q))=2\n\\quad(d\\ge3,\\ k\\ge1,\\ q\\ge0,\\ d+k\\text{ odd})."
+    },
+    {
+      "file": "research/CRIM4_Q_SIX_LEFT_EVEN_ROW.md",
+      "line": 54,
+      "anchor": "U_c&=(2,1,1,0,c),"
+    },
+    {
+      "file": "research/CRIM4_Q_SIX_LEFT_EVEN_ROW.md",
+      "line": 62,
+      "anchor": "$$\\boxed{G(V_c)=G(U_c)=G(R_c)=G(W_c)=1\n\\qquad(c\\ge0\\text{ even}).}\\tag{2}"
+    },
+    {
+      "file": "research/CRIM4_Q_SIX_LEFT_EVEN_ROW.md",
+      "line": 98,
+      "anchor": "This proves (2) without assigning a value to\nthe odd-parameter central child."
+    },
+    {
+      "file": "research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md",
+      "line": 653,
+      "anchor": "Since (1,1,1,0) is conjugate to C, it also has value 2."
+    },
+    {
+      "file": "research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md",
+      "line": 682,
+      "anchor": "Let D^0_c=(2,0,c,0). Then\n$$\nG(D^0_c)=2\\ (c\\text{ odd}),"
+    },
+    {
+      "file": "research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md",
+      "line": 687,
+      "anchor": "for positive c. Even c is protected-ends P."
+    },
+    {
+      "file": "research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md",
+      "line": 369,
+      "anchor": "with values 1,1,0,0,0,3, so G(C)=2."
+    },
+    {
+      "file": "research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md",
+      "line": 377,
+      "anchor": "with values 1,0,0,0, hence G(D)=2."
+    }
+  ],
+  "tables": {
+    "L": [
+      {
+        "operations": [
+          "D1"
+        ],
+        "tuple": "(2,0,0,1h+1)"
+      },
+      {
+        "operations": [
+          "D4"
+        ],
+        "tuple": "(3,0,0,1h+0)"
+      },
+      {
+        "operations": [
+          "M12",
+          "M23",
+          "M34"
+        ],
+        "tuple": "(3,0,1h+1)"
+      },
+      {
+        "operations": [
+          "drop"
+        ],
+        "tuple": "(3,0,0)"
+      }
+    ],
+    "U": [
+      {
+        "operations": [
+          "D1"
+        ],
+        "tuple": "(1,1,1,0,2h+3)"
+      },
+      {
+        "operations": [
+          "D2"
+        ],
+        "tuple": "(2,0,1,0,2h+3)"
+      },
+      {
+        "operations": [
+          "D3"
+        ],
+        "tuple": "(2,1,0,0,2h+3)"
+      },
+      {
+        "operations": [
+          "D5"
+        ],
+        "tuple": "(2,1,1,0,2h+2)"
+      },
+      {
+        "operations": [
+          "M12"
+        ],
+        "tuple": "(3,1,0,2h+3)"
+      },
+      {
+        "operations": [
+          "M23"
+        ],
+        "tuple": "(2,2,0,2h+3)"
+      },
+      {
+        "operations": [
+          "M34",
+          "M45"
+        ],
+        "tuple": "(2,1,1,2h+3)"
+      },
+      {
+        "operations": [
+          "drop"
+        ],
+        "tuple": "(2,1,1,0)"
+      }
+    ]
+  },
+  "affine_collision_systems": {
+    "L": [
+      {
+        "pair": [
+          "D1",
+          "D4"
+        ],
+        "kind": "none",
+        "reason": "coordinate 1: constant difference -1"
+      },
+      {
+        "pair": [
+          "D1",
+          "M12"
+        ],
+        "kind": "none",
+        "reason": "different lengths"
+      },
+      {
+        "pair": [
+          "D1",
+          "M23"
+        ],
+        "kind": "none",
+        "reason": "different lengths"
+      },
+      {
+        "pair": [
+          "D1",
+          "M34"
+        ],
+        "kind": "none",
+        "reason": "different lengths"
+      },
+      {
+        "pair": [
+          "D1",
+          "drop"
+        ],
+        "kind": "none",
+        "reason": "different lengths"
+      },
+      {
+        "pair": [
+          "D4",
+          "M12"
+        ],
+        "kind": "none",
+        "reason": "different lengths"
+      },
+      {
+        "pair": [
+          "D4",
+          "M23"
+        ],
+        "kind": "none",
+        "reason": "different lengths"
+      },
+      {
+        "pair": [
+          "D4",
+          "M34"
+        ],
+        "kind": "none",
+        "reason": "different lengths"
+      },
+      {
+        "pair": [
+          "D4",
+          "drop"
+        ],
+        "kind": "none",
+        "reason": "different lengths"
+      },
+      {
+        "pair": [
+          "M12",
+          "M23"
+        ],
+        "kind": "identical"
+      },
+      {
+        "pair": [
+          "M12",
+          "M34"
+        ],
+        "kind": "identical"
+      },
+      {
+        "pair": [
+          "M12",
+          "drop"
+        ],
+        "kind": "none",
+        "reason": "algebraic root -1 is not a nonnegative integer"
+      },
+      {
+        "pair": [
+          "M23",
+          "M34"
+        ],
+        "kind": "identical"
+      },
+      {
+        "pair": [
+          "M23",
+          "drop"
+        ],
+        "kind": "none",
+        "reason": "algebraic root -1 is not a nonnegative integer"
+      },
+      {
+        "pair": [
+          "M34",
+          "drop"
+        ],
+        "kind": "none",
+        "reason": "algebraic root -1 is not a nonnegative integer"
+      }
+    ],
+    "U": [
+      {
+        "pair": [
+          "D1",
+          "D2"
+        ],
+        "kind": "none",
+        "reason": "coordinate 1: constant difference -1"
+      },
+      {
+        "pair": [
+          "D1",
+          "D3"
+        ],
+        "kind": "none",
+        "reason": "coordinate 1: constant difference -1"
+      },
+      {
+        "pair": [
+          "D1",
+          "D5"
+        ],
+        "kind": "none",
+        "reason": "coordinate 1: constant difference -1"
+      },
+      {
+        "pair": [
+          "D1",
+          "M12"
+        ],
+        "kind": "none",
+        "reason": "different lengths"
+      },
+      {
+        "pair": [
+          "D1",
+          "M23"
+        ],
+        "kind": "none",
+        "reason": "different lengths"
+      },
+      {
+        "pair": [
+          "D1",
+          "M34"
+        ],
+        "kind": "none",
+        "reason": "different lengths"
+      },
+      {
+        "pair": [
+          "D1",
+          "M45"
+        ],
+        "kind": "none",
+        "reason": "different lengths"
+      },
+      {
+        "pair": [
+          "D1",
+          "drop"
+        ],
+        "kind": "none",
+        "reason": "different lengths"
+      },
+      {
+        "pair": [
+          "D2",
+          "D3"
+        ],
+        "kind": "none",
+        "reason": "coordinate 2: constant difference -1"
+      },
+      {
+        "pair": [
+          "D2",
+          "D5"
+        ],
+        "kind": "none",
+        "reason": "coordinate 2: constant difference -1"
+      },
+      {
+        "pair": [
+          "D2",
+          "M12"
+        ],
+        "kind": "none",
+        "reason": "different lengths"
+      },
+      {
+        "pair": [
+          "D2",
+          "M23"
+        ],
+        "kind": "none",
+        "reason": "different lengths"
+      },
+      {
+        "pair": [
+          "D2",
+          "M34"
+        ],
+        "kind": "none",
+        "reason": "different lengths"
+      },
+      {
+        "pair": [
+          "D2",
+          "M45"
+        ],
+        "kind": "none",
+        "reason": "different lengths"
+      },
+      {
+        "pair": [
+          "D2",
+          "drop"
+        ],
+        "kind": "none",
+        "reason": "different lengths"
+      },
+      {
+        "pair": [
+          "D3",
+          "D5"
+        ],
+        "kind": "none",
+        "reason": "coordinate 3: constant difference -1"
+      },
+      {
+        "pair": [
+          "D3",
+          "M12"
+        ],
+        "kind": "none",
+        "reason": "different lengths"
+      },
+      {
+        "pair": [
+          "D3",
+          "M23"
+        ],
+        "kind": "none",
+        "reason": "different lengths"
+      },
+      {
+        "pair": [
+          "D3",
+          "M34"
+        ],
+        "kind": "none",
+        "reason": "different lengths"
+      },
+      {
+        "pair": [
+          "D3",
+          "M45"
+        ],
+        "kind": "none",
+        "reason": "different lengths"
+      },
+      {
+        "pair": [
+          "D3",
+          "drop"
+        ],
+        "kind": "none",
+        "reason": "different lengths"
+      },
+      {
+        "pair": [
+          "D5",
+          "M12"
+        ],
+        "kind": "none",
+        "reason": "different lengths"
+      },
+      {
+        "pair": [
+          "D5",
+          "M23"
+        ],
+        "kind": "none",
+        "reason": "different lengths"
+      },
+      {
+        "pair": [
+          "D5",
+          "M34"
+        ],
+        "kind": "none",
+        "reason": "different lengths"
+      },
+      {
+        "pair": [
+          "D5",
+          "M45"
+        ],
+        "kind": "none",
+        "reason": "different lengths"
+      },
+      {
+        "pair": [
+          "D5",
+          "drop"
+        ],
+        "kind": "none",
+        "reason": "different lengths"
+      },
+      {
+        "pair": [
+          "M12",
+          "M23"
+        ],
+        "kind": "none",
+        "reason": "coordinate 1: constant difference 1"
+      },
+      {
+        "pair": [
+          "M12",
+          "M34"
+        ],
+        "kind": "none",
+        "reason": "coordinate 1: constant difference 1"
+      },
+      {
+        "pair": [
+          "M12",
+          "M45"
+        ],
+        "kind": "none",
+        "reason": "coordinate 1: constant difference 1"
+      },
+      {
+        "pair": [
+          "M12",
+          "drop"
+        ],
+        "kind": "none",
+        "reason": "coordinate 1: constant difference 1"
+      },
+      {
+        "pair": [
+          "M23",
+          "M34"
+        ],
+        "kind": "none",
+        "reason": "coordinate 2: constant difference 1"
+      },
+      {
+        "pair": [
+          "M23",
+          "M45"
+        ],
+        "kind": "none",
+        "reason": "coordinate 2: constant difference 1"
+      },
+      {
+        "pair": [
+          "M23",
+          "drop"
+        ],
+        "kind": "none",
+        "reason": "coordinate 2: constant difference 1"
+      },
+      {
+        "pair": [
+          "M34",
+          "M45"
+        ],
+        "kind": "identical"
+      },
+      {
+        "pair": [
+          "M34",
+          "drop"
+        ],
+        "kind": "none",
+        "reason": "algebraic root -3/2 is not a nonnegative integer"
+      },
+      {
+        "pair": [
+          "M45",
+          "drop"
+        ],
+        "kind": "none",
+        "reason": "algebraic root -3/2 is not a nonnegative integer"
+      }
+    ]
+  },
+  "finite_DFA_orbit": {
+    "family": "(3,0,2+2h)",
+    "constant_prefix": "EEENN",
+    "prefix_state": 5,
+    "after_EE": 5,
+    "after_another_EE": 5,
+    "final_N": 2
+  },
+  "protected_end_zeros": [
+    {
+      "tuple": "(3,0,0)",
+      "word": "EEENNN",
+      "length": 6,
+      "old_theorem": "Old Lemma 1"
+    },
+    {
+      "tuple": "(2,1,1,0)",
+      "word": "EENENENN",
+      "length": 8,
+      "old_theorem": "Old Lemma 1"
+    }
+  ],
+  "L_base": {
+    "F_parameters": [
+      3,
+      2,
+      0
+    ],
+    "tuple": "(3,0,0,1)",
+    "D4_literal": "(3,0,0,0)"
+  },
+  "L_inductive_domains": [
+    {
+      "case": "even",
+      "current": "2h+2",
+      "predecessor": "2h+1",
+      "base_lower_bound": 1,
+      "strict_decrease": 1
+    },
+    {
+      "case": "odd_ge3",
+      "current": "2h+3",
+      "predecessor": "2h+2",
+      "base_lower_bound": 2,
+      "strict_decrease": 1
+    }
+  ],
+  "L_certificate_inventory": {
+    "even": {
+      "D1": 0,
+      "D4_IH": 2,
+      "M12": 0,
+      "drop": 0
+    },
+    "odd_ge3": {
+      "D1": 3,
+      "D4_IH": 1,
+      "M12": 3,
+      "drop": 0
+    }
+  },
+  "short_conjugacy": {
+    "source": "(1,1,1,0)",
+    "word": "ENENENN",
+    "reverse_swap": "EENENEN",
+    "target": "(2,1,1)"
+  },
+  "U_replies": [
+    {
+      "child_operation": "D1",
+      "child": "(1,1,1,0,2h+3)",
+      "reply_operation": "drop",
+      "target": "(1,1,1,0)",
+      "SG_2_binding": "Four III.1 / literal conjugate of fixed C"
+    },
+    {
+      "child_operation": "D2",
+      "child": "(2,0,1,0,2h+3)",
+      "reply_operation": "drop",
+      "target": "(2,0,1,0)",
+      "SG_2_binding": "Four III.2 (2.2), positive odd c=1"
+    },
+    {
+      "child_operation": "D3",
+      "child": "(2,1,0,0,2h+3)",
+      "reply_operation": "M12",
+      "target": "(3,0,0,2h+3)",
+      "SG_2_binding": "new L at d>=3 odd"
+    },
+    {
+      "child_operation": "M12",
+      "child": "(3,1,0,2h+3)",
+      "reply_operation": "D2",
+      "target": "(3,0,0,2h+3)",
+      "SG_2_binding": "new L at d>=3 odd"
+    },
+    {
+      "child_operation": "M23",
+      "child": "(2,2,0,2h+3)",
+      "reply_operation": "drop",
+      "target": "(2,2,0)",
+      "SG_2_binding": "Four II.1 fixed D"
+    },
+    {
+      "child_operation": "M34",
+      "child": "(2,1,1,2h+3)",
+      "reply_operation": "drop",
+      "target": "(2,1,1)",
+      "SG_2_binding": "Four II.1 fixed C"
+    }
+  ],
+  "U_certificate_inventory": {
+    "D1": "reply_to_2",
+    "D2": "reply_to_2",
+    "D3": "reply_to_2",
+    "M12": "reply_to_2",
+    "M23": "reply_to_2",
+    "M34": "reply_to_2",
+    "D5": "fixed_even_U_1",
+    "drop": "protected_0"
+  },
+  "U_endpoint": {
+    "d": 3,
+    "even_U_parameter": 2,
+    "new_L_parameter": 3
+  },
+  "failed_candidate_certificates": [
+    {
+      "parent_child": "D6",
+      "child": "(1,1,1,1,1,0,2h+3)",
+      "candidate_operation": "D1",
+      "candidate": "(1,1,1,1,0,2h+3)",
+      "candidate_reply": "M12",
+      "target": "(2,1,1,0,2h+3)",
+      "conclusion": "H != 2; no conclusion about D6"
+    },
+    {
+      "parent_child": "M23",
+      "child": "(1,2,1,1,1,2h+3)",
+      "candidate_operation": "D1",
+      "candidate": "(2,1,1,1,2h+3)",
+      "candidate_reply": "D4",
+      "target": "(2,1,1,0,2h+3)",
+      "conclusion": "A != 2; no conclusion about M23"
+    }
+  ],
+  "dependencies": {
+    "L_positive_parity": [
+      "fixed_F_(3,2)(0)",
+      "fixed_M_parity",
+      "fixed_(3,0,odd>=3)",
+      "fixed_DFA_and_protected_ends",
+      "strictly_smaller_L_parameter"
+    ],
+    "U_odd_2": [
+      "fixed_U_even_1",
+      "L_positive_parity",
+      "fixed_short_values",
+      "fixed_protected_ends"
+    ],
+    "H_and_A_not_2": [
+      "U_odd_2"
+    ]
+  },
+  "scope": "L parity, U_odd=2, H!=2 and A!=2 only; no D5/D6/M23 exclusion and no parent equality"
+}

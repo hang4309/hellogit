@@ -1,0 +1,37 @@
+FROZEN L: 3180 bytes; 7f23122e5a63bbf1912bac215626574de2936a380dbaa0f7e4533b6a5c53f7c4
+FROZEN U: 6295 bytes; 9df81e1ade317b1b4428f3e91189b14a7f9f887243619ee793cf7937a7734f83
+FIXED SOURCE: research/CRIM4_COMPOSITION_GAME.md 4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67
+FIXED SOURCE: research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md 2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e
+FIXED SOURCE: research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md 9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415
+FIXED SOURCE: research/CRIM4_Q_SIX_LEFT_EVEN_ROW.md 6308267004d537603b81069b3118a760d622118e11293bfaf4f9217935ca401e
+FIXED SOURCE: research/crim4_family_automaton_check.py 74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66
+COMPLETE TABLES: L 6 operations / 4 children; U 9 operations / 8 children
+EXACT COLLISIONS: 15 L pairs + 36 U pairs; only L's triple merge and U M34=M45
+L ONE-STEP D1: (2,0,0,1h+1)
+L ONE-STEP D4: (3,0,0,1h+0)
+L ONE-STEP M12=M23=M34: (3,0,1h+1)
+L ONE-STEP drop: (3,0,0)
+U ONE-STEP D1: (1,1,1,0,2h+3)
+U ONE-STEP D2: (2,0,1,0,2h+3)
+U ONE-STEP D3: (2,1,0,0,2h+3)
+U ONE-STEP D5: (2,1,1,0,2h+2)
+U ONE-STEP M12: (3,1,0,2h+3)
+U ONE-STEP M23: (2,2,0,2h+3)
+U ONE-STEP M34=M45: (2,1,1,2h+3)
+U ONE-STEP drop: (2,1,1,0)
+FINITE DFA ORBIT: {'family': '(3,0,2+2h)', 'constant_prefix': 'EEENN', 'prefix_state': 5, 'after_EE': 5, 'after_another_EE': 5, 'final_N': 2}
+PROTECTED ZERO: {'tuple': '(3,0,0)', 'word': 'EEENNN', 'length': 6, 'old_theorem': 'Old Lemma 1'}
+PROTECTED ZERO: {'tuple': '(2,1,1,0)', 'word': 'EENENENN', 'length': 8, 'old_theorem': 'Old Lemma 1'}
+L BASE: old F_(3,2)(0)=(3,0,0,1)=2; its D4 is (3,0,0,0), no L0 premise
+L INDUCTION: c=2+2h uses predecessor 1+2h; c=3+2h uses predecessor 2+2h; both descend by one
+U LEGAL REPLY: {'child_operation': 'D1', 'child': '(1,1,1,0,2h+3)', 'reply_operation': 'drop', 'target': '(1,1,1,0)', 'SG_2_binding': 'Four III.1 / literal conjugate of fixed C'}
+U LEGAL REPLY: {'child_operation': 'D2', 'child': '(2,0,1,0,2h+3)', 'reply_operation': 'drop', 'target': '(2,0,1,0)', 'SG_2_binding': 'Four III.2 (2.2), positive odd c=1'}
+U LEGAL REPLY: {'child_operation': 'D3', 'child': '(2,1,0,0,2h+3)', 'reply_operation': 'M12', 'target': '(3,0,0,2h+3)', 'SG_2_binding': 'new L at d>=3 odd'}
+U LEGAL REPLY: {'child_operation': 'M12', 'child': '(3,1,0,2h+3)', 'reply_operation': 'D2', 'target': '(3,0,0,2h+3)', 'SG_2_binding': 'new L at d>=3 odd'}
+U LEGAL REPLY: {'child_operation': 'M23', 'child': '(2,2,0,2h+3)', 'reply_operation': 'drop', 'target': '(2,2,0)', 'SG_2_binding': 'Four II.1 fixed D'}
+U LEGAL REPLY: {'child_operation': 'M34', 'child': '(2,1,1,2h+3)', 'reply_operation': 'drop', 'target': '(2,1,1)', 'SG_2_binding': 'Four II.1 fixed C'}
+FAILED CANDIDATE CERTIFICATE: {'parent_child': 'D6', 'child': '(1,1,1,1,1,0,2h+3)', 'candidate_operation': 'D1', 'candidate': '(1,1,1,1,0,2h+3)', 'candidate_reply': 'M12', 'target': '(2,1,1,0,2h+3)', 'conclusion': 'H != 2; no conclusion about D6'}
+FAILED CANDIDATE CERTIFICATE: {'parent_child': 'M23', 'child': '(1,2,1,1,1,2h+3)', 'candidate_operation': 'D1', 'candidate': '(2,1,1,1,2h+3)', 'candidate_reply': 'D4', 'target': '(2,1,1,0,2h+3)', 'conclusion': 'A != 2; no conclusion about M23'}
+DEPENDENCIES: fixed inputs -> well-founded L parity induction -> U_odd=2 -> failed H/A candidates; old even U uses no odd-U equality
+SCOPE: no parent obligation closed by these two notes; no parent SG equality, general Q or staircase claim
+RESULT: all independent symbolic checks passed; no SG/mex evaluator, old program or B check executed
