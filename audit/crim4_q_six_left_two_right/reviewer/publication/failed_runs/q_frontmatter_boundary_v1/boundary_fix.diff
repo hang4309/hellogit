@@ -1,0 +1,21 @@
+--- initial-bytes-check
++++ corrected-section-boundary
+@@ -120,11 +120,16 @@
+ oldq=old_file(qrel);newq=(CANDIDATE/qrel).read_bytes()
+ oldmark=b'## 22. Research hygiene';newmark=b'## 22. Six-left, two-right:'
+ old_index=oldq.index(oldmark);new_index=newq.index(newmark)
+-assert oldq[:old_index]==newq[:new_index]
++section_one=b'## 1. Single-spike notation and partition form'
++old_one=oldq.index(section_one);new_one=newq.index(section_one)
++assert oldq[old_one:old_index]==newq[new_one:new_index]
++frontmatter_diff=''.join(difflib.unified_diff(oldq[:old_one].decode().splitlines(keepends=True),newq[:new_one].decode().splitlines(keepends=True),fromfile='old_Q_current_frontmatter',tofile='new_Q_current_frontmatter'))
++(OUT/'Q_current_frontmatter.diff').write_text(frontmatter_diff)
++assert b'X5(6,2)=2\nand general Q remain unproved.' in newq[:new_one]
+ newhyg=newq.index(b'## 23. Research hygiene')
+ assert oldq[old_index:].replace(oldmark,b'## 23. Research hygiene',1)==newq[newhyg:]
+ q_addition=newq[new_index:newhyg].decode()
+-OBS['Q_history']={'sections_1_to_21_identical':True,'unchanged_prefix_bytes':old_index,'prefix_sha256':digest(oldq[:old_index]),'only_old_hygiene_edit':'heading 22 -> 23'}
++OBS['Q_history']={'sections_1_to_21_identical':True,'unchanged_section_bytes':old_index-old_one,'section_sha256':digest(oldq[old_one:old_index]),'current_frontmatter_updated_separately':True,'frontmatter_diff_sha256':digest(frontmatter_diff.encode()),'only_old_hygiene_edit':'heading 22 -> 23'}
+ 
+ planrel='research/CRIM4_POSITIVE_NIMBER_PROOF_PLAN.md'
+ oldplan=old_file(planrel);newplan=(CANDIDATE/planrel).read_bytes()

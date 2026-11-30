@@ -1,0 +1,14 @@
+--- R1
++++ R2
+@@ -85,8 +85,9 @@
+ number to c. By Old Lemma 3.1 every suffix child after mu is P.
+ For a prefix move, reply with its partner from Old Lemma 3.2: the result
+ has a shorter OAE prefix and c unchanged or increased by an even spill.
+-The total word is shorter by two letters, so strong induction on that
+-length gives a value-one reply. The partner remains legal by the exact
++The total word is shorter by at least two letters; trimming can remove
++additional leading Ns. Strong induction on the total word length therefore
++gives a value-one reply. The partner remains legal by the exact
+ survival/trim statement of that fixed lemma. Thus the complete move
+ classification supplies a zero and excludes one, proving (3). This is
+ a restricted extension of the existing paired-prefix argument, not a

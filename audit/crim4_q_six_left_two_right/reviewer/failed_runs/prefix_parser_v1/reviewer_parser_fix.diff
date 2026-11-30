@@ -1,0 +1,14 @@
+--- failed-parser-v1
++++ corrected-parser
+@@ -159,9 +159,9 @@
+ edge("Sufficient I condition",T,"D1",I,D,"Only if G(I)=1; premise remains unproved")
+ OBS["logic"]["FirstMerge.L"]={"P_rows":sorted(set(lops)-nonP),"seven_ge2_rows":bound_rows,"sole_unresolved":"Drop=T_d","iff":"G(L_d)=1 iff G(T_d)!=1","sufficient_only":"G(I_d)=1 implies T_d!=1 and L_d=1","alternative":"If T_d=1, only G(L_d)>=2 follows."}
+ 
+-# Match the finite-state identity table's six parent-row groups.
++# Match the finite-state identity table's five parent-row groups.
+ zero_identity_rows=markdown_table(TEXT,"| Zero assertion | Prefix state |")
+-for row in zero_identity_rows[:6]:
++for row in zero_identity_rows[:5]:
+     for key in row[0].split(","):
+         cert=OBS["tables"]["FirstMerge.L"]["dfa"][key]
+         assert [cert["prefix_state"],cert["seed_exponent"],cert["seed_state"],cert["suffix"],cert["final_states"][0]]==[int(row[1]),int(row[2]),int(row[3]),row[4].replace(" ",""),int(row[5])]

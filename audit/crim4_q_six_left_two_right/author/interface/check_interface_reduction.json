@@ -1,0 +1,156 @@
+{
+  "note_sha256": "8696f01d11c7a778e0d9bb2ee601af0cd52fd7c401a14a5fe3bf57d30c7adf4b",
+  "input_commit": "5275716774783ba7434176e07e4f6d64d6062fac",
+  "source_bindings": {
+    "research/CRIM4_COMPOSITION_GAME.md": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67",
+    "research/crim4_q_child_automaton_check.py": "e47d9dd2e1ea8b844c1c2bebb1f2f7e8cd7ff1b77d70fced4a0b3f2f37829431",
+    "research/CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md": "39894967d3afb38ec7c3937ba17ff3bd679df31a2bf8f6e6b3edef63e9b88126",
+    "research/CRIM4_Q_FOUR_LEFT_BASE_D3.md": "d022cb39249eaa4eabd3fe6b9f61cad00b40f9397a0bc2be5121738e9cfcfefd",
+    "research/CRIM4_Q_SIX_LEFT_EVEN_ROW.md": "6308267004d537603b81069b3118a760d622118e11293bfaf4f9217935ca401e",
+    "research/CRIM4_Q_FOUR_LEFT_ONES_TERMINAL_TWO.md": "2da770257b61926ac3518d2f1a475204778395ef75dd502443b0885d4c69e33f",
+    "research/CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md": "8b8edb6232abf95dd0000267d123f4fda0032efaf223530adc88b1369ea16fb1"
+  },
+  "checks": {
+    "raw_operations": 14,
+    "distinct_children": 14,
+    "affine_pairs_disjoint": 91,
+    "P_children": 6,
+    "additional_no_two_rows": [
+      "M67",
+      "Drop"
+    ],
+    "open_no_two_rows": [
+      "D1",
+      "D2",
+      "D4",
+      "D5",
+      "D7",
+      "M12"
+    ],
+    "one_witness": "unproved",
+    "parent_M56": "direct old SG-2 reply",
+    "parent_M45": "unproved",
+    "failed_S2_lift": "raised-first-increment suffix is P"
+  },
+  "static_DFA_certificates": {
+    "D1": {
+      "final_state": 5,
+      "is_P": false,
+      "prefix_state": 5,
+      "offset": 0,
+      "seed_state": 8,
+      "seed_E_count": 3
+    },
+    "D2": {
+      "final_state": 8,
+      "is_P": false,
+      "prefix_state": 8,
+      "offset": 0,
+      "seed_state": 5,
+      "seed_E_count": 3
+    },
+    "D3": {
+      "final_state": 14,
+      "is_P": true,
+      "prefix_state": 14,
+      "offset": 0,
+      "seed_state": 16,
+      "seed_E_count": 3
+    },
+    "D4": {
+      "final_state": 9,
+      "is_P": false,
+      "prefix_state": 3,
+      "offset": 0,
+      "seed_state": 11,
+      "seed_E_count": 3
+    },
+    "D5": {
+      "final_state": 9,
+      "is_P": false,
+      "prefix_state": 9,
+      "offset": 0,
+      "seed_state": 11,
+      "seed_E_count": 3
+    },
+    "D6": {
+      "final_state": 14,
+      "is_P": true,
+      "prefix_state": 12,
+      "offset": -1,
+      "seed_state": 12,
+      "seed_E_count": 2
+    },
+    "D7": {
+      "final_state": 9,
+      "is_P": false,
+      "prefix_state": 12,
+      "offset": 0,
+      "seed_state": 15,
+      "seed_E_count": 3
+    },
+    "M12": {
+      "final_state": 8,
+      "is_P": false,
+      "prefix_state": 8,
+      "offset": 0,
+      "seed_state": 5,
+      "seed_E_count": 3
+    },
+    "M23": {
+      "final_state": 14,
+      "is_P": true,
+      "prefix_state": 14,
+      "offset": 0,
+      "seed_state": 16,
+      "seed_E_count": 3
+    },
+    "M34": {
+      "final_state": 2,
+      "is_P": true,
+      "prefix_state": 2,
+      "offset": 0,
+      "seed_state": 4,
+      "seed_E_count": 3
+    },
+    "M45": {
+      "final_state": 14,
+      "is_P": true,
+      "prefix_state": 14,
+      "offset": 0,
+      "seed_state": 16,
+      "seed_E_count": 3
+    },
+    "M56": {
+      "final_state": 14,
+      "is_P": true,
+      "prefix_state": 12,
+      "offset": 1,
+      "seed_state": 12,
+      "seed_E_count": 4
+    },
+    "M67": {
+      "final_state": 9,
+      "is_P": false,
+      "prefix_state": 12,
+      "offset": 1,
+      "seed_state": 12,
+      "seed_E_count": 4
+    },
+    "Drop": {
+      "final_state": 12,
+      "is_P": false,
+      "prefix_state": 12,
+      "offset": 0,
+      "seed_state": 15,
+      "seed_E_count": 3
+    }
+  },
+  "boundary_policy": "odd d>=3 represented by E^(3+b)(EE)^k with exact fixed points; no parameter sweep",
+  "not_performed": [
+    "SG calculation",
+    "game-tree expansion",
+    "old script execution",
+    "old test or certificate rerun"
+  ]
+}

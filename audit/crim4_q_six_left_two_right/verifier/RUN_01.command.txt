@@ -1,0 +1,22 @@
+Exact tools.exec_command command:
+
+python - <<'PY'
+from pathlib import Path
+import subprocess,sys
+root=Path('/workspace/scratch/261f044369bd/six2_fresh_verifier')
+run='RUN_01'
+for suffix in ('.stdout.txt','.stderr.txt','.exit_code.txt'):
+ assert not (root/(run+suffix)).exists(), 'run evidence must not be overwritten'
+process=subprocess.run([sys.executable,str(root/'independent_symbolic_verifier.py')],capture_output=True,text=True)
+(root/(run+'.stdout.txt')).write_text(process.stdout)
+(root/(run+'.stderr.txt')).write_text(process.stderr)
+(root/(run+'.exit_code.txt')).write_text(str(process.returncode)+'\n')
+print('actual_exit_code=',process.returncode)
+print('stdout_lines=',len(process.stdout.splitlines()))
+for line in process.stdout.splitlines():
+ if line.startswith(('FAIL','FINAL','FINDING','REVISION_BINDING')): print(line)
+if process.stderr: print(process.stderr)
+PY
+
+Actual verifier subprocess exit code: 0
+Actual wrapper process exit code: 0

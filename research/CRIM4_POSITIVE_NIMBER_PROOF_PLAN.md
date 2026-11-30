@@ -118,37 +118,43 @@ A reply to an SG-1 position proves only that the parent child is not SG 1. It do
 
 **Status:** Q remains open. The module has an exact finite N=5 base case and a complete symbolic first-level child closure, but the positive-Grundy lemmas above are still open. Do not switch to T/U/V/D until the Q module is either proved or its obstruction is explicitly isolated. PR #5 remains Draft.
 
-### Current Q checkpoint: the six-left odd boundary is closed
+### Current Q checkpoint: the eighteen-child six-left two-right reduction
 
-[Q Section 21](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#21-the-six-left-odd-boundary-is-closed-30-november-2026)
-is the current entry. The [complete odd-boundary proof](CRIM4_Q_SIX_LEFT_ODD_BOUNDARY_CLOSURE.md)
-establishes G(X_d(6,0))=2 for every odd d>=3, including X5(6,0).
-Its complete fourteen-child table reuses the fixed even-row one-witness
-and closes the former six no-two rows by four new SG-2 targets:
-D4 reaches B_d; D5 and M23 reach W_d; D6 and M12 reach G_d;
-M34 reaches Z_d. Each target has its own complete proof, with all
-source domains and the d=3 endpoint checked before parent assembly.
+[Q Section 22](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#22-six-left-two-right-complete-ledger-and-exact-residual-conditions-30-november-2026)
+is the current entry. The complete eighteen-child table for X_d(6,2),
+odd d>=3, closes eight parent exclusions from fixed inputs:
+D1,D2,D9,M56,M67,M78,M89 and final deletion. The ten other exclusions
+D3,D4,D5,D6,D7,D8,M12,M23,M34,M45 remain open. Zero and one witnesses
+are already proved; no exact X5(6,2) value is asserted.
 
-The actual adjacent merges to X5(6,0)=2 give Q(7,0)!=2 and
-Q(6,1)!=2. These two exclusions do not give exact Q=3 or the full
-even-even X5 theorem. The old direct-D3 search at X5(6,0) is no
-longer required. All accepted u=4 strip and even-row proofs are
-reused unchanged.
+The [central reduction R2](CRIM4_Q_SIX_LEFT_V2_CENTRAL_REDUCTION_R2.md)
+proves G(X_c(6,2))=1 iff G(X_c(5,2))!=1 for even c>=4, with eight
+independently proved extended even SG-1 row families. The
+[first-merge reduction](CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md)
+proves G(2,1^4,d,1,1)=1 iff G(2,1^4,d,1)!=1 for odd d>=3.
+Both are exact conditional statements, not completed parent exclusions.
 
-**Next selected task: the complete no-two condition for X5(6,2).**
-Its zero witness is already final deletion to X5(6,1)=0. Its one
-witness is already decrementing the last 1 to (1^6,5,1,0)=1,
-by Old Corollary 3.1 with u=6 and positive even right length v=2.
-These establish only the two lower mex witnesses. List every child
-and give each a valid exclusion of 2 before asserting X5(6,2)=2.
-Do not repeat the finished witnesses or reopen the earlier D3 route.
+**Next selected task:** attack X4(5,2)!=1 directly, or the independent
+first-merge residual (2,1^4,5,1)!=1. The proposed I_d=(1^5,d,1)=1
+could suffice, but its complete fourteen-child table still has eight
+open exclusions of 1. It is neither an accepted input nor a compulsory
+detour. The other parent obligations remain separate.
 
+The [M45 interface ledger](CRIM4_Q_SIX_LEFT_V2_INTERFACE_REDUCTION.md)
+and the central note's D8 table record their exact unresolved conditions.
+Do not append two ones to the old B=2 theorem: that new tuple has an
+actual SG-2 option and is not 2. Do not use the failed S2 shifted inputs,
+start the I_d=1 induction at I1=S7, or call the
+[Delta terminal reply](CRIM4_Q_SIX_LEFT_V2_ZERO_REPLY_OBSTRUCTION.md)
+SG 1; each shortcut has a concrete contrary certificate.
+
+The accepted X_d(6,0)=2 for odd d>=3, X_c(6,0)=1 for even c>=2,
+u=4 strip, and Q(7,0)/Q(6,1) exclusions are reused unchanged.
 General Q!=2, exact Q=3 and the staircase conclusion remain open.
-Use new symbolic one-step, finite-state and source/domain checks;
-do not run SG recursion, game-tree search, parameter sweeps or old
-programs. The [current audit](../audit/CRIM4_Q_SIX_LEFT_ODD_BOUNDARY_REVIEW.md)
-binds the separate Reviewer and fresh-context Verifier evidence,
-including the repaired [K R2 proof](CRIM4_Q_SIX_LEFT_K_SUPPORT_R2.md)
-and the retained failed first draft. Publish only after both review
-roles accept the final mathematical and publication objects.
-PR #5 stays Draft; do not merge, synchronize the base or modify main.
+Use only new named symbolic one-step tables, explicit replies,
+finite DFA identities and source/domain checks. No SG evaluator,
+recursion, game-tree expansion, parameter sweeps, old programs or CI.
+The [current audit](../audit/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REVIEW.md)
+binds separate Reviewer and fresh-context Verifier evidence and
+publication bytes. PR #5 remains Draft; do not merge, synchronize the
+base or modify main.

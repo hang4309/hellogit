@@ -1,0 +1,28 @@
+Real tool-return transcription from a preliminary AST-constant extraction.
+This was before the complete new mathematical checker execution.
+
+Parsed file: research/crim4_family_automaton_check.py
+Attempt: ast.literal_eval(node.value) on the ACCEPTING assignment.
+Actual process exit code: 1
+
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/ast.py", line 112, in literal_eval
+    return _convert(node_or_string)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/ast.py", line 111, in _convert
+    return _convert_signed_num(node)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/ast.py", line 85, in _convert_signed_num
+    return _convert_num(node)
+           ^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/ast.py", line 76, in _convert_num
+    _raise_malformed_node(node)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/ast.py", line 73, in _raise_malformed_node
+    raise ValueError(msg + f': {node!r}')
+ValueError: malformed node or string on line 19: <ast.Call object at 0x7f3d913fded0>
+
+The accepted set has a frozenset(...) wrapper.  Its literal argument was
+subsequently read without executing that Call.  The transition tuple is
+named TRANSITIONS.  The final checker independently verifies that both
+legacy sources' literal transitions and accepting sets are equal.

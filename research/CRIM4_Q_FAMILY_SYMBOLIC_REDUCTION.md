@@ -1,18 +1,18 @@
 # CRIM Q-family: symbolic response reduction
 
-**Current checkpoint:** Section 21 proves G(X_d(6,0))=2 for every odd
-d>=3, including X5(6,0). The six remaining no-two obligations are closed,
-and Q(7,0)!=2 and Q(6,1)!=2 follow by actual adjacent merges.
-General Q remains open. Continue at the no-two condition for X5(6,2);
-its zero and one witnesses are already proved. The completed u=4
-positive-even-right strip remains in Section 18.
+**Current checkpoint:** Section 22 gives the complete eighteen-child ledger
+for X_d(6,2), with eight direct exclusions of 2 and ten still open.
+New exact conditional reductions isolate the central and first-merge
+SG-1 routes; their residual hypotheses are not assumed. X5(6,2)=2
+and general Q remain unproved. Section 21's odd zero-right theorem
+and Section 18's u=4 positive-even-right strip remain accepted inputs.
 
 **Target:** prove `G(Q(a,b))=3` for `a,b>=0`, `a+b` odd, `a+b>=5`, where `Q(a,b)=(1^a,4,1^b)`.
 
-**Status:** continue only Q, now with the complete no-two task at
-X5(6,2). Sections 7–20 preserve prior proofs and checkpoint descriptions;
-Section 21 gives the current scope. The older direct-D3 route for
-X5(6,0) is no longer a required task.
+**Status:** continue only Q at X5(6,2), using Section 22's exact open
+conditions and verified shortcut obstructions. Sections 7–21 preserve
+prior proofs and checkpoint descriptions. The completed X5(6,0)
+proof and its old direct-D3 route are not tasks to redo.
 
 ## 1. Single-spike notation and partition form
 
@@ -1841,7 +1841,136 @@ The remaining task is a complete no-two proof for its children;
 no exact X5(6,2) value follows from the witnesses alone.
 
 
-## 22. Research hygiene
+## 22. Six-left, two-right: complete ledger and exact residual conditions (30 November 2026)
+
+The [new parent ledger](CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md)
+lists all eighteen different children of X_d(6,2), for every odd d>=3.
+The selected target remains X5(6,2). Eight children now have direct
+fixed-input exclusions of 2; ten remain open. Neither the conditional
+reductions below nor the old zero/one witnesses prove X5(6,2)=2.
+
+### 22.1 The eight closed parent rows
+
+| Parent operation | Established exclusion of 2 |
+|---|---|
+| D1 | X_d(5,2)=0 by odd outer total 7 |
+| D2 | Decrement its leading 1 and trim to X_d(4,2)=2 |
+| D9 | (1^6,d,1,0)=1 by the specified Old terminal-zero lift |
+| M56 | Merge the adjacent 2+d to X_(d+2)(4,2)=2 |
+| M67 | Merge the remaining adjacent 1+(d+1) to X_(d+2)(4,2)=2 |
+| M78 | Merge the final (d+1)+1 to X_(d+2)(6,0)=2 |
+| M89 | Delete the final 2 to X_d(6,0)=2 |
+| Final deletion | X_d(6,1)=0 by odd outer total 7 |
+
+Each reply is one actual legal move. The old n=2 four-left theorem
+allows every odd parameter >=3, and the completed six-left zero-right
+theorem allows every odd parameter >=3. The shifted calls are at d+2>=5.
+The complete parent table has nine decrements, eight merges and a final
+deletion; an affine collision check covers the whole domain, including d=3.
+
+Precisely these ten parent exclusions remain unproved:
+
+$$D3,D4,D5,D6,D7,D8,M12,M23,M34,M45.$$
+
+### 22.2 Two exact conditional reductions, not completed parent exclusions
+
+The [central reduction, revised R2](CRIM4_Q_SIX_LEFT_V2_CENTRAL_REDUCTION_R2.md)
+proves for every even c>=4 that
+
+$$\boxed{G(X_c(6,2))=1\iff G(X_c(5,2))\ne1.}$$
+
+Seventeen of its eighteen children avoid 1 by complete new arguments.
+The necessary helper inputs include the unconditional exact values
+
+$$G(P,c,1,1)=1\qquad(c\ge4\text{ even}),$$
+
+for precisely the following eight fixed prefixes:
+
+$$P\in\{(2,0,1,1),(2,1,1,0),(3,1,1,1),(5,1),
+(3,1),(1,1,3,1),(2,0,1,1,1),(2,1,1,0,1)\}.$$
+
+Their terminal-zero supports and complete mexes do not use an unproved
+interface or parent value. At c=4, this supplies an exact route to the
+original parent's D7 exclusion: prove X4(5,2)!=1, then X4(6,2)=1.
+It does not assert that the latter exclusion of 2 is equivalent to
+X4(5,2)!=1; other ways of excluding 2 could exist.
+
+Independently, the [first-merge reduction](CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md)
+proves, for every odd d>=3,
+
+$$\boxed{G(2,1^4,d,1,1)=1\iff G(2,1^4,d,1)\ne1.}$$
+
+Its sixteen-child table has eight P children, seven with actual zero
+and one options, and the single final-deletion residual. The seven
+lower bounds use separately proved terminal-zero supports. They are
+not promoted to exact SG 2.
+
+The candidate G(I_d)=1, I_d=(1^5,d,1), would suffice for both routes
+(using I_(c+1) in the central one), but is still unproved. Its complete
+fourteen-child table closes six rows and leaves eight exclusions of 1:
+D3,D4,D5,D6,D7,M12,M23,M34. It is a possible sufficient route, not
+the only permitted continuation.
+
+### 22.3 The open right-zero and preceding-merge candidates
+
+The central note gives the full seventeen-operation/sixteen-child table
+for K_d=(1^6,d,0,1), the parent's D8 child. Seven are P, nine are N;
+no positive value is inferred for the latter. The proposed central reply
+to (1^6,d-1,0,1) would need a new six-left F theorem. Existing four-left
+F results do not apply automatically.
+
+The [interface reduction](CRIM4_Q_SIX_LEFT_V2_INTERFACE_REDUCTION.md)
+records a possible final-deletion reply for M45, to
+L_d=(1,1,1,2,1,d,1). Its complete fourteen-child table has six P rows,
+one row with actual 0/1/2 witnesses, and one row with a fixed SG-2
+reply. Six exclusions of 2 and a value-one witness are still required
+before assigning G(L_d)=2. In particular this note does not close M45.
+
+### 22.4 Verified boundaries of attempted shortcuts
+
+These are concrete failed certificates, not merely absent proofs:
+
+- The old B_d followed by two ones, (1,1,0,1,1,d,1,1), merges at its
+  internal zero to X_d(4,2)=2. It is therefore not 2 and cannot supply
+  the proposed first-decrement reply for parent D4.
+- The S2 lift of the old terminal-two target would require
+  (3,2,1,d,2)=2. That tuple is P, so this particular prefix lemma's
+  hypotheses fail. No value of its larger lifted candidate is inferred.
+- I_1=S7 has an SG-1 option (2,1^5), so it cannot start an induction
+  asserting I_d=1. The shifted S2 input (3,1,1,d,1) also has an actual
+  SG-1 option (3,1,1,d,0), and thus is not 1.
+- The [new short zero-reply obstruction](CRIM4_Q_SIX_LEFT_V2_ZERO_REPLY_OBSTRUCTION.md)
+  proves G(2,0,1,1,d,0)=1 by its complete eight-child mex. Consequently
+  Delta_d=(1,1,0,1,1,d,0) has value different from 1. It cannot be
+  the SG-1 terminal-decrement reply from the I_d D3 child.
+
+The last certificate makes no exact claim about that D3 child or I_d.
+Three provisional P guesses for the I_d rows D4,M12,M34 were rejected
+before adoption: each has exact final DFA state 5, not an accepting state.
+The [review record](../audit/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REVIEW.md)
+preserves the frozen originals, independent evidence, and the central
+R1-to-R2 precision repair: a paired reply shortens the word by at least
+two letters, with possible additional leading-N trimming.
+
+### 22.5 Exact next breakpoint
+
+Continue only Q. A concrete next task is to attack X4(5,2)!=1 directly,
+using the accepted central equivalence; another is the first-merge
+residual (2,1,1,1,1,5,1)!=1. I5=1 is only one candidate certificate
+for these tasks and must not be silently assumed. The ten original
+parent exclusions remain independently necessary until justified.
+
+Reuse the eight closed parent rows and all accepted auxiliary proofs.
+Do not repeat the zero/one witnesses, reopen the completed zero-right
+boundary, interchange axes, or import an arbitrary OAE positive-value
+preservation principle. General Q!=2, exact Q=3, and the staircase
+conclusion remain open. Use only new named symbolic one-step arguments,
+actual replies, exact finite DFA identities and source/domain checks.
+No SG evaluator, recursion, game-tree expansion, parameter sweep, old
+test/certificate or CI rerun was part of this continuation. PR #5 stays Draft.
+
+
+## 23. Research hygiene
 
 - The P/N statement for odd-spike `X_d` is an application of Theorem 1 (OAE) and Theorem 2 (EAO, requiring more than one row and column and even Dyson rank), not a new result. Source: Bašić–Gottlieb–Krnc, [CRIM: A Natural Game on Integer Partitions](https://arxiv.org/abs/2606.16828v1), Sections 2.2 and 3.2.
 - The 40-parent / 840-child T audit remains finite evidence only.
