@@ -1,5 +1,11 @@
 # Q continuation checkpoint: the partial X5(6,0) boundary ledger
 
+**Updated checkpoint:** the [even-row theorem](CRIM4_Q_SIX_LEFT_EVEN_ROW.md)
+now proves D7=X4(6,0)=1. It supplies the parent's one-witness and
+removes D7 from the no-two set below. The six other listed no-two rows
+remain open. This ledger retains its earlier checkpoint; current
+scope is in [Q Section 20](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#20-the-six-left-even-row-supplies-the-one-witness-30-november-2026).
+
 **Status:** independently reviewed partial ledger; no parent SG value or SG-1 witness is proved.
 **Fixed source checkpoint:** `51e8d15167099ac50de40762d6ab717c0592960a`.
 **Review and publication scope:** the complete first-move ledger and its fixed-input

@@ -1,5 +1,12 @@
 # Q: the immediate B6 child reduces to one new obligation
 
+**Updated checkpoint:** the [even-row proof](CRIM4_Q_SIX_LEFT_EVEN_ROW.md)
+now proves V=(2,0,1,1,6)=1 through its necessary even-row helper, so
+the conditional theorem below gives B6>=3. This closes U6 of the
+older direct-D3 route only. X4(6,0)=1 already supplies the parent's
+one-witness; the current six no-two obligations are in Q Section 20.
+The following text preserves the original conditional checkpoint.
+
 **Status:** independently reviewed conditional supplement; no positive SG value
 is assigned to the open candidate. Sources are fixed at commit
 `223f5a5a4ff4dbba708f4b3ad8f09a4ca261e899`.

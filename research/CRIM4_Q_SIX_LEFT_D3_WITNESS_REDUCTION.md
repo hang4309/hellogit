@@ -1,5 +1,11 @@
 # Q: exact conditional reduction for the third-decrement witness
 
+**Updated checkpoint:** the [even-row theorem](CRIM4_Q_SIX_LEFT_EVEN_ROW.md)
+provides X4(6,0)=1 directly. Its necessary V helper also gives V6=1
+and hence B6>=3, settling U6(5) of this route. The other five Y5
+conditions remain open, but this route is no longer required for the
+parent's one-witness. The conditional theorem below remains valid.
+
 **Status:** independently reviewed conditional reduction only; no SG-1 witness is proved.
 This object uses only accepted source blobs at commit
 `223f5a5a4ff4dbba708f4b3ad8f09a4ca261e899`. It does not use the current

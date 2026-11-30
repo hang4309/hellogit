@@ -1,5 +1,11 @@
 # Q boundary: the exact five-obligation central SG-1 route
 
+**Updated checkpoint:** the [even-row theorem](CRIM4_Q_SIX_LEFT_EVEN_ROW.md)
+now proves G(X_c(6,0))=1 for every even c>=2, including this c=4
+candidate. The five no-one conditions below are closed by its actual
+replies. This note preserves the earlier conditional reduction and
+failed B5 reply; current parent obligations are in Q Section 20.
+
 **Status:** independently reviewed conditional reduction and failed reply; the central SG-1 value remains open.
 **Fixed input checkpoint:** `223f5a5a4ff4dbba708f4b3ad8f09a4ca261e899`.
 **Scope:** only the proposed central SG-1 witness for `X5(6,0)`.

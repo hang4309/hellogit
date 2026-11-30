@@ -1,0 +1,266 @@
+--- 9061df7/research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md
++++ published/research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md
+@@ -1,13 +1,15 @@
+ # CRIM Q-family: symbolic response reduction
+ 
+-**Current checkpoint:** Section 19 records the complete partial ledger for
+-X5(6,0), a new short SG-2 endpoint, and exact conditional witness reductions.
+-An actual SG-1 child and seven no-two obligations remain open. The proved
+-positive-even u=4 strip is retained in Section 18; general Q remains open.
++**Current checkpoint:** Section 20 proves G(X_c(6,0))=1 for every even
++c>=2. At c=4 this supplies the missing SG-1 child of X5(6,0).
++Six parent no-two obligations remain; neither X5(6,0)=2 nor general Q
++is proved. The completed u=4 positive-even-right strip remains in Section 18.
+ 
+ **Target:** prove `G(Q(a,b))=3` for `a,b>=0`, `a+b` odd, `a+b>=5`, where `Q(a,b)=(1^a,4,1^b)`.
+ 
+-**Status:** continue only the zero-right-side Q boundary in Section 19. The full positive-even u=4 strip and all its inputs are reused unchanged. Sections 7–18 retain their earlier checkpoints; none supplies the missing SG-1 witness at X5(6,0).
++**Status:** continue only Q, now with the six remaining no-two rows at
++X5(6,0). Sections 7–19 preserve earlier checkpoints. The direct D3 route
++is no longer needed to supply this parent's one-witness.
+ 
+ ## 1. Single-spike notation and partition form
+ 
+@@ -1520,6 +1522,10 @@
+ 
+ ## 19. The six-left zero-right boundary remains open (30 November 2026)
+ 
++**Historical checkpoint:** Section 20 now proves X4(6,0)=1. The one-witness
++and D7's no-two condition recorded open below are closed; six other no-two
++rows remain. The earlier direct-D3/V route is retained as history.
++
+ The selected parent is still
+ 
+ $$P=X_5(6,0)=(1,1,1,1,1,1,5).$$
+@@ -1614,7 +1620,102 @@
+ positive-value premises.
+ 
+ 
+-## 20. Research hygiene
++## 20. The six-left even row supplies the one-witness (30 November 2026)
++
++The [even-row proof](CRIM4_Q_SIX_LEFT_EVEN_ROW.md) establishes
++
++$$\boxed{G(X_c(6,0))=G(1^6,c)=1\qquad(c\ge2\text{ even}).}$$
++
++It uses the user's induction by two in c, accepted P/N classification,
++and a separately proved [short base](CRIM4_Q_SIX_LEFT_EVEN_BASE.md).
++It does not require the older direct-D3 route or a value for an odd
++six-left-one row as an induction premise.
++
++### 20.1 All fourteen children and the six actual replies
++
++For every even c>=2 there are fourteen distinct children. Exactly these
++eight are P:
++
++$$D2,D4,D6,M12,M34,M56,M67,\mathrm{drop}.$$
++
++The remaining six have the following SG-1 replies. Indices are those
++of the seven coordinates of X_c(6,0).
++
++| Non-P child | One legal reply of SG 1 |
++|---|---|
++| D1=(1^5,c) | Delete c to fixed S5=1 |
++| D3=(1,1,0,1,1,1,c) | Merge the first two 1s to (2,0,1,1,1,c)=1 |
++| D5=(1,1,1,1,0,1,c) | Merge the first two 1s to (2,1,1,0,1,c)=1 |
++| D7=(1^6,c-1), c>=4 | Decrement the last coordinate again to X_(c-2)(6,0)=1 by induction |
++| D7=S7, c=2 | Merge the first two 1s to the new K=(2,1,1,1,1,1)=1 |
++| M23=(1,2,1,1,1,c) | Merge the first 1 and 2 to (3,1,1,1,c)=1 |
++| M45=(1,1,1,2,1,c) | Merge its third and fourth coordinates to (1,1,3,1,c)=1 |
++
++The two D7 rows partition one child type. Its DFA state is 3 at c=2
++and 8 for even c>=4; both are nonaccepting. The replies, not those
++states, exclude SG 1. A zero option is present, and every child avoids
++1, so the complete mex is 1.
++
++### 20.2 The short base and helper dependencies
++
++The new K proof uses four short terminal-zero positions. Their complete
++letter-deletion classifications leave only initial-E and terminal-N
++exceptions; these are covered by the accepted H=2 endpoint, Interface
++bounds, exact P inputs and one earlier short SG-1 reply. K then has
++twelve distinct children: six P, five with actual SG-1 replies, and one
++fixed final-drop child of value at least 3. This proves K=1 without
++assuming an exact value for S7 or any new even-row value.
++
++The generic row helpers are proved before they are used in the table.
++Their c=0 bases, where included, are fixed terminal-zero inputs or the
++new short base E=(2,0,1,1,0)=1. Positive even parameters use complete
++move lists and induction by two, with c=2 explicitly replying to the
++proved c=0 helper base. The two D3/D5 reply families then use their
++shorter even-row helpers; no unknown direct-D3 value is a premise.
++
++The tempting paired-zero helper (1,1,0,0,1,1,c)=1 cannot be used on
++this domain: at c=2 its central-decrement child is conjugate to the
++fixed SG-1 position (1,1,1,3,1). The actual first-pair merges in the
++table avoid that failed candidate.
++
++### 20.3 Exact Q-route consequence and next task
++
++For every odd d>=3, decrementing d gives the proved even row, and
++final deletion gives S6=0. Hence
++
++$$\boxed{G(X_d(6,0))\ge2\qquad(d\ge3\text{ odd}).}$$
++
++This is a lower bound, with no upper bound asserted. At d=5 the
++central child D7=X4(6,0) has exact value 1, so the parent's missing
++one-witness is supplied and D7 also avoids 2. The remaining no-two
++set is exactly
++
++$$\boxed{D4,D5,D6,M12,M23,M34.}$$
++
++Their explicit positions are (1,1,1,0,1,1,5), (1,1,1,1,0,1,5),
++(1,1,1,1,1,0,5), (2,1,1,1,1,5), (1,2,1,1,1,5), and
++(1,1,2,1,1,5). None of these six exclusions follows merely from the
++new one-witness. The next task is to construct an actual SG-2 reply
++or another valid no-two certificate for these rows, starting with D4.
++The old terminal-deletion failure certificates remain valid.
++
++One necessary new helper also proves G(2,0,1,1,c)=1 for even c>=0.
++Thus the former local test V=(2,0,1,1,6) is now 1; the fixed B6
++reduction gives B6>=3. This resolves only U6 of the older direct-D3
++route, leaving its other five conditions open. That route is no longer
++needed for the one-witness because D7 already supplies it.
++
++The u=4 strip and its Q consequence are reused unchanged. General
++Q exclusion, exact Q=3 and the staircase conclusion remain open.
++The [independent audit](../audit/CRIM4_Q_SIX_LEFT_EVEN_ROW_REVIEW.md)
++records separate Reviewer and fresh-context Verifier checks of both
++frozen proofs, source domains, finite-state/affine identities, c=2,
++all replies, acyclic induction and exact publication bindings.
++No SG evaluator/recursion, exploratory game tree, parameter sweep,
++old test/certificate or CI rerun is used.
++
++
++## 21. Research hygiene
+ 
+ - The P/N statement for odd-spike `X_d` is an application of Theorem 1 (OAE) and Theorem 2 (EAO, requiring more than one row and column and even Dyson rank), not a new result. Source: Bašić–Gottlieb–Krnc, [CRIM: A Natural Game on Integer Partitions](https://arxiv.org/abs/2606.16828v1), Sections 2.2 and 3.2.
+ - The 40-parent / 840-child T audit remains finite evidence only.
+--- 9061df7/research/CRIM4_POSITIVE_NIMBER_PROOF_PLAN.md
++++ published/research/CRIM4_POSITIVE_NIMBER_PROOF_PLAN.md
+@@ -118,47 +118,32 @@
+ 
+ **Status:** Q remains open. The module has an exact finite N=5 base case and a complete symbolic first-level child closure, but the positive-Grundy lemmas above are still open. Do not switch to T/U/V/D until the Q module is either proved or its obstruction is explicitly isolated. PR #5 remains Draft.
+ 
+-### Current Q checkpoint: the six-left zero-right boundary
++### Current Q checkpoint: the six-left even row is proved
+ 
+-The current summary is [Q Section 19](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#19-the-six-left-zero-right-boundary-remains-open-30-november-2026).
+-The [full positive-even u=4 strip](CRIM4_Q_FOUR_LEFT_GENERAL_STRIP.md)
+-remains proved: G(X_d(4,n))=2 for odd d>=5 and positive even n,
+-with G(Q(5,n))!=2 as a consequence. Its proof and exact auxiliary
+-domains are reused unchanged.
++[Q Section 20](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#20-the-six-left-even-row-supplies-the-one-witness-30-november-2026)
++is the current entry. The [even-row theorem](CRIM4_Q_SIX_LEFT_EVEN_ROW.md)
++proves G(X_c(6,0))=1 for all even c>=2. The induction decreases c
++by two. At c=2, the central-decrement child S7 merges its first two
++ones to the separately proved [K=(2,1^5)=1](CRIM4_Q_SIX_LEFT_EVEN_BASE.md).
++The other non-P children have the explicit SG-1 replies in the proof;
++no odd-row equality or direct-D3 closure is assumed.
+ 
+-For the selected parent X5(6,0)=(1^6,5), the
+-[fourteen-child ledger](CRIM4_Q_SIX_LEFT_BOUNDARY.md) has seven
+-proved no-two exclusions and seven still open: D4,D5,D6,D7,M12,M23,M34.
+-An actual SG-1 child is also still missing. There are nine remaining
+-possible one-witness candidates; the parent is not reduced to its
+-seven no-two conditions alone.
++For every odd d>=3, zero and one options now give G(X_d(6,0))>=2.
++At X5(6,0), D7=X4(6,0)=1 supplies the actual one-witness and avoids 2.
++Six no-two obligations remain: D4,D5,D6,M12,M23,M34. Continue only
++these Q-route obligations, first D4=(1,1,1,0,1,1,5), seeking an actual
++SG-2 reply or another valid exclusion. Their final-deletion targets
++still cannot serve as SG-2 replies. X5(6,0)=2 is not proved.
+ 
+-The [new short endpoint](CRIM4_Q_SIX_LEFT_TERMINAL_OBSTRUCTION.md)
+-proves G(1,2,1,1,0)=2, adding only d=1 to the old positive-odd
+-G(1,2,1,d,0)=2 family. Its conjugate and three explicit 0/1/2
+-witness lists prove G(1^a,2,1^(4-a))>=3 for a=0,1,2. As a result,
+-final deletion supplies no SG-2 reply for any of the seven open rows.
+-This is a failed-strategy certificate, not seven new exclusions.
++The necessary helper G(2,0,1,1,c)=1 for even c>=0 also settles the
++former V=(2,0,1,1,6) test. B6>=3 follows from its fixed conditional
++reduction. The other five direct-D3 conditions remain open, but this
++route is no longer needed to obtain the parent's one-witness.
+ 
+-Two exact conditional witness routes are recorded:
+-
+-- [Central X4(6,0)](CRIM4_Q_SIX_LEFT_CENTRAL_OBSTRUCTION.md): five
+-  no-one obligations remain. Odd B_d=(1,1,0,1,1,d) has a fixed SG-1
+-  reply, so the proposed central reply to B5 fails.
+-- [Direct third decrement Y_d](CRIM4_Q_SIX_LEFT_D3_WITNESS_REDUCTION.md):
+-  for odd d>=3, SG 1 is equivalent to six explicit no-one conditions.
+-  At d=5, the [B6 supplement](CRIM4_Q_SIX_LEFT_B6_REDUCTION.md) reduces
+-  its U6 condition to G(2,0,1,1,6)=1.
+-
+-The next selected local test is V=(2,0,1,1,6). Its value is unknown.
+-If V=1, that closes only U6 of the direct D3 route, leaving five
+-other conditions. If V!=1, B6=1 and Y5>=3, so that one-witness
+-candidate fails. Do not treat either route as an equivalence for
+-G(X5(6,0))=2; another child could supply the one-witness.
+-
+-General even-even X5, general Q!=2, exact Q=3 and the staircase
+-conclusion remain open. Continue only Q and reuse fixed proofs.
+-No SG evaluator/recursion, game-tree expansion, parameter sweep,
+-old test/certificate or CI rerun. Independent review evidence is
+-in the [current audit](../audit/CRIM4_Q_SIX_LEFT_BOUNDARY_REVIEW.md).
+-Preserve PR #5 as Draft, do not merge, and do not change main.
++The full u=4 positive-even-right strip and all earlier accepted proofs
++are reused unchanged. General Q!=2, exact Q=3 and the staircase
++conclusion remain open. Use new symbolic one-step and source/domain
++checks, not SG recursion, game-tree search, parameter sweeps or old
++program reruns. The [current audit](../audit/CRIM4_Q_SIX_LEFT_EVEN_ROW_REVIEW.md)
++preserves separate Reviewer and fresh-context Verifier evidence.
++PR #5 stays Draft; do not merge, synchronize the base or modify main.
+--- 9061df7/research/CRIM4_Q_SIX_LEFT_BOUNDARY.md
++++ published/research/CRIM4_Q_SIX_LEFT_BOUNDARY.md
+@@ -1,4 +1,10 @@
+ # Q continuation checkpoint: the partial X5(6,0) boundary ledger
++
++**Updated checkpoint:** the [even-row theorem](CRIM4_Q_SIX_LEFT_EVEN_ROW.md)
++now proves D7=X4(6,0)=1. It supplies the parent's one-witness and
++removes D7 from the no-two set below. The six other listed no-two rows
++remain open. This ledger retains its earlier checkpoint; current
++scope is in [Q Section 20](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#20-the-six-left-even-row-supplies-the-one-witness-30-november-2026).
+ 
+ **Status:** independently reviewed partial ledger; no parent SG value or SG-1 witness is proved.
+ **Fixed source checkpoint:** `51e8d15167099ac50de40762d6ab717c0592960a`.
+--- 9061df7/research/CRIM4_Q_SIX_LEFT_CENTRAL_OBSTRUCTION.md
++++ published/research/CRIM4_Q_SIX_LEFT_CENTRAL_OBSTRUCTION.md
+@@ -1,4 +1,10 @@
+ # Q boundary: the exact five-obligation central SG-1 route
++
++**Updated checkpoint:** the [even-row theorem](CRIM4_Q_SIX_LEFT_EVEN_ROW.md)
++now proves G(X_c(6,0))=1 for every even c>=2, including this c=4
++candidate. The five no-one conditions below are closed by its actual
++replies. This note preserves the earlier conditional reduction and
++failed B5 reply; current parent obligations are in Q Section 20.
+ 
+ **Status:** independently reviewed conditional reduction and failed reply; the central SG-1 value remains open.
+ **Fixed input checkpoint:** `223f5a5a4ff4dbba708f4b3ad8f09a4ca261e899`.
+--- 9061df7/research/CRIM4_Q_SIX_LEFT_D3_WITNESS_REDUCTION.md
++++ published/research/CRIM4_Q_SIX_LEFT_D3_WITNESS_REDUCTION.md
+@@ -1,4 +1,10 @@
+ # Q: exact conditional reduction for the third-decrement witness
++
++**Updated checkpoint:** the [even-row theorem](CRIM4_Q_SIX_LEFT_EVEN_ROW.md)
++provides X4(6,0)=1 directly. Its necessary V helper also gives V6=1
++and hence B6>=3, settling U6(5) of this route. The other five Y5
++conditions remain open, but this route is no longer required for the
++parent's one-witness. The conditional theorem below remains valid.
+ 
+ **Status:** independently reviewed conditional reduction only; no SG-1 witness is proved.
+ This object uses only accepted source blobs at commit
+--- 9061df7/research/CRIM4_Q_SIX_LEFT_B6_REDUCTION.md
++++ published/research/CRIM4_Q_SIX_LEFT_B6_REDUCTION.md
+@@ -1,4 +1,11 @@
+ # Q: the immediate B6 child reduces to one new obligation
++
++**Updated checkpoint:** the [even-row proof](CRIM4_Q_SIX_LEFT_EVEN_ROW.md)
++now proves V=(2,0,1,1,6)=1 through its necessary even-row helper, so
++the conditional theorem below gives B6>=3. This closes U6 of the
++older direct-D3 route only. X4(6,0)=1 already supplies the parent's
++one-witness; the current six no-two obligations are in Q Section 20.
++The following text preserves the original conditional checkpoint.
+ 
+ **Status:** independently reviewed conditional supplement; no positive SG value
+ is assigned to the open candidate. Sources are fixed at commit

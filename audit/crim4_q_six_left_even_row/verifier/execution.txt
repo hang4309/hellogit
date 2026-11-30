@@ -1,0 +1,124 @@
+$ python /workspace/scratch/261f044369bd/even6_fresh_verifier/verify_even6.py --repo /workspace/scratch/261f044369bd/open-math-research --base-draft /workspace/scratch/261f044369bd/even6_base_author/CRIM4_Q_SIX_LEFT_EVEN_BASE.md --main-draft /workspace/scratch/261f044369bd/even6_author/CRIM4_Q_SIX_LEFT_EVEN_ROW.md --out /workspace/scratch/261f044369bd/even6_fresh_verifier
+
+{
+  "status": "PASS",
+  "draft_sha256": {
+    "base": "37ebf4e32869455f82d638b4f23b77bcfad1f6b6da03e464f503fce7e89b6725",
+    "main": "0f549e2229910f22a00287298286cddcde1d0e46dd41ff108fd0f2aa2f6505ba"
+  },
+  "fixed_sources": 9,
+  "base_helper_lengths": {
+    "E": 9,
+    "C": 11,
+    "D": 11,
+    "A": 11
+  },
+  "K_distinct_children": 12,
+  "K_zero_children": [
+    "D1",
+    "D2",
+    "D4",
+    "D6",
+    "M34",
+    "M56"
+  ],
+  "K_reply_children": [
+    "D3",
+    "D5",
+    "M12",
+    "M23",
+    "M45"
+  ],
+  "all_c_move_counts": {
+    "V": {
+      "raw": 9,
+      "distinct": 8
+    },
+    "U": {
+      "raw": 9,
+      "distinct": 8
+    },
+    "R": {
+      "raw": 10,
+      "distinct": 10
+    },
+    "W": {
+      "raw": 6,
+      "distinct": 6
+    },
+    "S": {
+      "raw": 10,
+      "distinct": 10
+    },
+    "T": {
+      "raw": 11,
+      "distinct": 10
+    },
+    "J": {
+      "raw": 11,
+      "distinct": 10
+    },
+    "X": {
+      "raw": 14,
+      "distinct": 14
+    }
+  },
+  "X_D7_c2_vs_later": {
+    "prefix_state": 10,
+    "E_base": 1,
+    "repeat": "EE",
+    "orbit": [
+      1,
+      4
+    ],
+    "cycle_entry": 1,
+    "suffix": "N",
+    "output_states": [
+      3,
+      8
+    ],
+    "states": [
+      3,
+      8
+    ]
+  },
+  "dependency_order": [
+    "E",
+    "C_base",
+    "D_base",
+    "U",
+    "R",
+    "W",
+    "A_base",
+    "V",
+    "S",
+    "J",
+    "K",
+    "T",
+    "X"
+  ],
+  "parent_consequences": {
+    "X5_6_0": {
+      "new_one_witness": "D7=X4(6,0)=1",
+      "zero_witness": "final deletion S6=0",
+      "new_no_two_rows": [
+        "D7"
+      ],
+      "remaining_no_two_rows": [
+        "D4",
+        "D5",
+        "D6",
+        "M12",
+        "M23",
+        "M34"
+      ],
+      "parent_exact_value": "not proved",
+      "available_lower_bound": 2,
+      "exact_mex_equivalence": "parent=2 iff all six remaining rows avoid 2"
+    },
+    "odd_spike": "G(X_d(6,0))>=2 for every odd d>=3; no exact odd value",
+    "local_test": "V6=1 implies B6>=3 by the accepted B6 conditional supplement; other five direct-D3 obligations remain open"
+  }
+}
+
+exit_code=0

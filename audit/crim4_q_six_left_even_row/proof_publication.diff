@@ -1,0 +1,109 @@
+--- audit/crim4_q_six_left_even_row/frozen/base_author.md
++++ research/CRIM4_Q_SIX_LEFT_EVEN_BASE.md
+@@ -1,6 +1,8 @@
+ # Q: the short SG-1 reply needed at the even-row base
+ 
+-**Status:** frozen author proof; independent review required.
++**Status:** independently reviewed short-base proof. See the
++[audit](../audit/CRIM4_Q_SIX_LEFT_EVEN_ROW_REVIEW.md) for the
++separate Reviewer and fresh-context Verifier evidence.
+ **Fixed input checkpoint:** `9061df7a0679e423c644145caa33c061f113dff5`.
+ **Scope:** the single value
+ 
+@@ -21,7 +23,8 @@
+ 
+ | Input | Fixed statement and domain |
+ |---|---|
+-| Legal moves and conjugation | `CRIM4_COMPOSITION_GAME.md`, Sections 1–2: positive-coordinate decrement, adjacent merge, final deletion, with leading-zero normalization |
++| Legal moves | `CRIM4_COMPOSITION_GAME.md`, Sections 1–2: positive-coordinate decrement, adjacent merge, final deletion, with leading-zero normalization |
++| Conjugation | Old Section 3.2 and Endpoint Section 1: reverse the canonical boundary word and exchange E/N; SG is invariant |
+ | Protected ends | **Old**, `CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md`, Lemma 1: a canonical boundary word beginning EE and ending NN is P exactly when its length is even |
+ | Terminal-zero one | Old Lemma 2: G(d,1^n,0)=1 for odd d>=3 and odd n>=1; here (d,n)=(3,3) |
+ | H endpoint | **Endpoint**, `CRIM4_Q_SIX_LEFT_TERMINAL_OBSTRUCTION.md`, (1): G(1,2,1,1,0)=2 |
+@@ -148,9 +151,12 @@
+ | research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md | 5e418237d37a1f1d899cff9fe8df60951827fa96d5fac6da18dcab459793638f |
+ | research/crim4_family_automaton_check.py, literal data only | 74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66 |
+ 
+-The companion new author checker validates only these named immediate
+-move tables, protected-end cases, explicit replies, conjugation and source
+-bindings. It does not evaluate SG, recurse through game positions, sweep
+-parameters, inspect a finite SG certificate, import/run the old automaton
+-program, or invoke CI. It is author transcription evidence; independent
+-review and a fresh-context verification remain separate requirements.
++The independent Reviewer and fresh-context Verifier checked the
++named immediate move tables, protected-end cases, explicit replies,
++conjugations, source domains and absence of circular dependencies.
++Their separate programs, actual results and execution records are
++preserved in the [audit](../audit/CRIM4_Q_SIX_LEFT_EVEN_ROW_REVIEW.md).
++No SG evaluator, recursion, game-tree search, parameter sweep, old
++test/certificate execution or CI run is used. Publication changes
++only status, source locators and audit navigation; the frozen
++mathematical argument is preserved there without alteration.
+--- audit/crim4_q_six_left_even_row/frozen/row_author.md
++++ research/CRIM4_Q_SIX_LEFT_EVEN_ROW.md
+@@ -1,7 +1,8 @@
+ # Q: the six-left-one even row has SG 1
+ 
+-**Status:** frozen author proof, to be reviewed together with the separately
+-frozen short base. No independent approval is claimed here.
++**Status:** independently reviewed theorem, together with the separate
++short base. The [audit](../audit/CRIM4_Q_SIX_LEFT_EVEN_ROW_REVIEW.md)
++preserves the distinct Reviewer and fresh-context Verifier evidence.
+ **Fixed old-input checkpoint:** 9061df7a0679e423c644145caa33c061f113dff5.
+ 
+ ## 1. Statement, inputs and dependency order
+@@ -27,16 +28,18 @@
+ 
+ | Name | Exact input used |
+ |---|---|
+-| Old | [Positive auxiliary lemmas](CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md), Lemma 2: G(d,1^n,0)=1 for odd d>=3 and odd n>=1; Theorem 3.3 lifts this specific suffix through any OAE prefix |
++| Old | [Positive auxiliary lemmas](CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md), Lemma 2: G(d,1^n,0)=1 for odd d>=3 and odd n>=1; Section 3.3, Theorem 3 lifts this specific suffix through any OAE prefix |
+ | Four | [Four-left-one reduction](CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md), II.1: G(S5)=1; III.4: G(3,1,c)=1 for even c>=2 and G(3,1,d,0)=1 for positive odd d, including d=1 |
+ | Interface | [Three-left-one interface](CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md), Section 4.2: G(1,1,1,c,0)>=3 for even c>=2, including c=2 |
+ | Endpoint | [Short endpoint](CRIM4_Q_SIX_LEFT_TERMINAL_OBSTRUCTION.md), equation (1): G(1,2,1,1,0)=2 |
+ | P/N | The adopted exact 17-state DFA, used solely for zero/nonzero status, and the fixed even-staircase P theorem |
+ | New Base | [Separate short base](CRIM4_Q_SIX_LEFT_EVEN_BASE.md), equations (1) and (2): K=(2,1^5) and E=(2,0,1,1,0) both have SG 1 |
+ 
+-New Base is a separate frozen author object with SHA-256
++The reviewed New Base input was frozen with SHA-256
+ 37ebf4e32869455f82d638b4f23b77bcfad1f6b6da03e464f503fce7e89b6725.
+-Its proof uses only fixed old inputs and does not assume (1) or any
++The audit archives that original and binds its publication-only
++status and source-locator edits to the current note. Its proof uses
++only fixed old inputs and does not assume (1) or any
+ family introduced below. The dependency order is New Base, the four
+ rows in Section 2, the S row, the T/J rows, then (1). No D3 witness
+ equivalence or unresolved V value is used as a premise.
+@@ -101,7 +104,7 @@
+ 
+ $$\boxed{G(S_c)=1\qquad(c\ge0\text{ even}).}\tag{3}$$
+ 
+-The base S0=(1,1) meld (3,1,0) has SG 1 by Old Theorem 3.3:
++The base S0=(1,1) meld (3,1,0) has SG 1 by Old Section 3.3, Theorem 3:
+ the prefix S2=(1,1) is OAE and the suffix is exactly Y3(1).
+ This is the stated terminal-zero lifting theorem, not an assumed
+ general OAE preservation of positive SG values.
+@@ -268,14 +271,15 @@
+ main D7 row genuinely has the two states 3 and 8 recorded above.
+ Rejecting states are never assigned a positive SG value.
+ 
+-Complete one-step symbolic lists, affine collision equations, named
+-reply identities, and conjugations are checked by the accompanying
+-new author transcription program. This program is not independent
+-approval. Independent review must check the actual positive source
+-domains, the four c=0 helper bases, the separate K base, complete
+-mex arguments and the acyclic dependency order. No SG evaluator,
+-recursion, game-tree search, finite parameter sweep, old test or
+-certificate execution, or CI run is used.
++The independent Reviewer and fresh-context Verifier checked complete
++one-step symbolic lists, affine collisions, finite-state identities,
++named reply identities and conjugations. Their mathematical readings
++also checked the actual positive source domains, four c=0 helper
++bases, separate K base, complete mex arguments and acyclic dependency
++order. The [audit](../audit/CRIM4_Q_SIX_LEFT_EVEN_ROW_REVIEW.md) records
++each role's own program, actual execution and publication binding.
++No SG evaluator, recursion, game-tree search, finite parameter sweep,
++old test or certificate execution, or CI run is used.
+ 
+ | Fixed source at 9061df7 | SHA-256 |
+ |---|---|
