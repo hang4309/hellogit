@@ -1,0 +1,216 @@
+METHOD static affine identities, named one-step tables, literal replies, exact finite DFA orbits. Parameter d=3+2h, h>=0. No parameter instances are evaluated.
+PASS 0001 fixed accepted-source HEAD: afe4b9966ab4cc5b2ae1cc478ef231bd405a7205
+PASS 0002 sha256 /workspace/scratch/261f044369bd/even5_zero_author/terminal_support/CRIM4_Q_FIVE_LEFT_ZERO_M45_SUPPORT.md: eed24c7f2ce4812103af46b92f90937056da87d7edac00edbf09e996f4ff7fdb
+PASS 0003 sha256 /workspace/scratch/261f044369bd/open-math-research/research/CRIM4_COMPOSITION_GAME.md: 4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67
+PASS 0004 sha256 /workspace/scratch/261f044369bd/open-math-research/research/CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md: 8b8edb6232abf95dd0000267d123f4fda0032efaf223530adc88b1369ea16fb1
+PASS 0005 sha256 /workspace/scratch/261f044369bd/open-math-research/research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md: 9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415
+PASS 0006 sha256 /workspace/scratch/261f044369bd/open-math-research/research/crim4_family_automaton_check.py: 74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66
+PASS 0007 literal DFA shape: 17
+PASS 0008 literal accepting set: [0, 1, 2, 4, 10, 14, 16]
+PASS 0009 Old Lemma 1 initial state: 2
+PASS 0010 protected-end parity invariant: [2, 8] -> [4, 5] <= [4, 5]
+PASS 0011 protected-end parity invariant: [4, 5] -> [2, 8] <= [2, 8]
+PASS 0012 even protected terminal NN: 2-> 2
+PASS 0013 even protected terminal NN: 8-> 2
+PASS 0014 odd protected terminal NN: 4-> 5
+PASS 0015 odd protected terminal NN: 5-> 5
+PASS 0016 S2 literal prefix state: 10
+PASS 0017 Old Lemma 3.1 EE synchronization: 0-> 2
+PASS 0018 Old Lemma 3.1 EE synchronization: 2-> 2
+PASS 0019 Old Lemma 3.1 EE synchronization: 10-> 2
+PASS 0020 exact odd domain including d=3: 2h+3
+PASS 0021 W_3(d) operation completeness: actual=['D1', 'D2', 'M12', 'M23', 'drop'] claimed=['D1', 'D2', 'M12', 'M23', 'drop']
+PASS 0022 W_3(d) literal child D1: actual=(2,2h+3,0); claimed=(2,2h+3,0)
+PASS 0023 W_3(d)/D1 whole-domain legal: coordinate minima at h=0: [2, 3, 0]; coefficients=[0, 2, 0]
+PASS 0024 W_3(d) literal child D2: actual=(3,2h+2,0); claimed=(3,2h+2,0)
+PASS 0025 W_3(d)/D2 whole-domain legal: coordinate minima at h=0: [3, 2, 0]; coefficients=[0, 2, 0]
+PASS 0026 W_3(d) literal child M12: actual=(2h+6,0); claimed=(2h+6,0)
+PASS 0027 W_3(d)/M12 whole-domain legal: coordinate minima at h=0: [6, 0]; coefficients=[2, 0]
+PASS 0028 W_3(d) literal child M23: actual=(3,2h+3); claimed=(3,2h+3)
+PASS 0029 W_3(d)/M23 whole-domain legal: coordinate minima at h=0: [3, 3]; coefficients=[0, 2]
+PASS 0030 W_3(d) literal child drop: actual=(3,2h+3); claimed=(3,2h+3)
+PASS 0031 W_3(d)/drop whole-domain legal: coordinate minima at h=0: [3, 3]; coefficients=[0, 2]
+COLLISION W_3(d)/D1:D2 result=none:constant root=None
+COLLISION W_3(d)/D1:M12 result=none:length root=None
+COLLISION W_3(d)/D1:M23 result=none:length root=None
+COLLISION W_3(d)/D1:drop result=none:length root=None
+COLLISION W_3(d)/D2:M12 result=none:length root=None
+COLLISION W_3(d)/D2:M23 result=none:length root=None
+COLLISION W_3(d)/D2:drop result=none:length root=None
+COLLISION W_3(d)/M12:M23 result=none:outside-integer-domain root=-3/2
+COLLISION W_3(d)/M12:drop result=none:outside-integer-domain root=-3/2
+COLLISION W_3(d)/M23:drop result=all root=None
+PASS 0032 W_3(d) exact all-domain duplicates: actual=[['M23', 'drop']]; expected=[['M23', 'drop']]
+PASS 0033 W_3(d) no hidden endpoint/interior collision: []
+PASS 0034 W_3(d) distinct child count: 4
+PASS 0035 W_3(d)/D1 Old Lemma 1 exact hypotheses: min initial run=2; trailing zero=0; canonical length=2h+8
+PASS 0036 W_3(d)/D2 Old Lemma 1 exact hypotheses: min initial run=3; trailing zero=0; canonical length=2h+8
+PASS 0037 W_3(d)/M12 Old Lemma 1 exact hypotheses: min initial run=6; trailing zero=0; canonical length=2h+8
+PASS 0038 W_3(d)/D1 suffix-lift EE condition: min initial increment=2
+ORBIT W_3(d)/D1 coordinate=2 exponent=2h+3 block=E^2 values=(8,) cycle_index=0
+PASS 0039 W_3(d)/D1 exact whole-domain P: [2]
+PASS 0040 W_3(d)/D2 suffix-lift EE condition: min initial increment=3
+ORBIT W_3(d)/D2 coordinate=2 exponent=2h+2 block=E^2 values=(8,) cycle_index=0
+PASS 0041 W_3(d)/D2 exact whole-domain P: [2]
+PASS 0042 W_3(d)/M12 suffix-lift EE condition: min initial increment=6
+ORBIT W_3(d)/M12 coordinate=1 exponent=2h+6 block=E^2 values=(2,) cycle_index=0
+PASS 0043 W_3(d)/M12 exact whole-domain P: [2]
+PASS 0044 W_3(d)/M23 suffix-lift EE condition: min initial increment=3
+ORBIT W_3(d)/M23 coordinate=2 exponent=2h+3 block=E^2 values=(5,) cycle_index=0
+PASS 0045 W_3(d)/M23 exact whole-domain P: [2]
+PASS 0046 W_3(d)/drop suffix-lift EE condition: min initial increment=3
+ORBIT W_3(d)/drop coordinate=2 exponent=2h+3 block=E^2 values=(5,) cycle_index=0
+PASS 0047 W_3(d)/drop exact whole-domain P: [2]
+PASS 0048 bare a=3 claimed prefix state: 8
+PASS 0049 bare a=3 claimed d=3 offset: 5
+PASS 0050 bare a=3 exact EE orbit: ((5,), 0)
+PASS 0051 bare a=3 final N: 2
+PASS 0052 W_3(d) mex coverage: [('D1', 'P'), ('D2', 'P'), ('M12', 'P'), ('M23', 'P'), ('drop', 'P')]
+PASS 0053 W_3(d) every option excludes 1: [('D1', 'P'), ('D2', 'P'), ('M12', 'P'), ('M23', 'P'), ('drop', 'P')]
+PASS 0054 W_3(d) zero option exists: ['D1', 'D2', 'M12', 'M23', 'drop']
+DEDUCTION W_3(d): complete option set contains 0 and excludes 1; mex is 1. No SG evaluator used.
+PASS 0055 W_5(d) operation completeness: actual=['D1', 'D2', 'M12', 'M23', 'drop'] claimed=['D1', 'D2', 'M12', 'M23', 'drop']
+PASS 0056 W_5(d) literal child D1: actual=(4,2h+3,0); claimed=(4,2h+3,0)
+PASS 0057 W_5(d)/D1 whole-domain legal: coordinate minima at h=0: [4, 3, 0]; coefficients=[0, 2, 0]
+PASS 0058 W_5(d) literal child D2: actual=(5,2h+2,0); claimed=(5,2h+2,0)
+PASS 0059 W_5(d)/D2 whole-domain legal: coordinate minima at h=0: [5, 2, 0]; coefficients=[0, 2, 0]
+PASS 0060 W_5(d) literal child M12: actual=(2h+8,0); claimed=(2h+8,0)
+PASS 0061 W_5(d)/M12 whole-domain legal: coordinate minima at h=0: [8, 0]; coefficients=[2, 0]
+PASS 0062 W_5(d) literal child M23: actual=(5,2h+3); claimed=(5,2h+3)
+PASS 0063 W_5(d)/M23 whole-domain legal: coordinate minima at h=0: [5, 3]; coefficients=[0, 2]
+PASS 0064 W_5(d) literal child drop: actual=(5,2h+3); claimed=(5,2h+3)
+PASS 0065 W_5(d)/drop whole-domain legal: coordinate minima at h=0: [5, 3]; coefficients=[0, 2]
+COLLISION W_5(d)/D1:D2 result=none:constant root=None
+COLLISION W_5(d)/D1:M12 result=none:length root=None
+COLLISION W_5(d)/D1:M23 result=none:length root=None
+COLLISION W_5(d)/D1:drop result=none:length root=None
+COLLISION W_5(d)/D2:M12 result=none:length root=None
+COLLISION W_5(d)/D2:M23 result=none:length root=None
+COLLISION W_5(d)/D2:drop result=none:length root=None
+COLLISION W_5(d)/M12:M23 result=none:outside-integer-domain root=-3/2
+COLLISION W_5(d)/M12:drop result=none:outside-integer-domain root=-3/2
+COLLISION W_5(d)/M23:drop result=all root=None
+PASS 0066 W_5(d) exact all-domain duplicates: actual=[['M23', 'drop']]; expected=[['M23', 'drop']]
+PASS 0067 W_5(d) no hidden endpoint/interior collision: []
+PASS 0068 W_5(d) distinct child count: 4
+PASS 0069 W_5(d)/D1 Old Lemma 1 exact hypotheses: min initial run=4; trailing zero=0; canonical length=2h+10
+PASS 0070 W_5(d)/D2 Old Lemma 1 exact hypotheses: min initial run=5; trailing zero=0; canonical length=2h+10
+PASS 0071 W_5(d)/M12 Old Lemma 1 exact hypotheses: min initial run=8; trailing zero=0; canonical length=2h+10
+PASS 0072 W_5(d)/D1 suffix-lift EE condition: min initial increment=4
+ORBIT W_5(d)/D1 coordinate=2 exponent=2h+3 block=E^2 values=(8,) cycle_index=0
+PASS 0073 W_5(d)/D1 exact whole-domain P: [2]
+PASS 0074 W_5(d)/D2 suffix-lift EE condition: min initial increment=5
+ORBIT W_5(d)/D2 coordinate=2 exponent=2h+2 block=E^2 values=(8,) cycle_index=0
+PASS 0075 W_5(d)/D2 exact whole-domain P: [2]
+PASS 0076 W_5(d)/M12 suffix-lift EE condition: min initial increment=8
+ORBIT W_5(d)/M12 coordinate=1 exponent=2h+8 block=E^2 values=(2,) cycle_index=0
+PASS 0077 W_5(d)/M12 exact whole-domain P: [2]
+PASS 0078 W_5(d)/M23 suffix-lift EE condition: min initial increment=5
+ORBIT W_5(d)/M23 coordinate=2 exponent=2h+3 block=E^2 values=(5,) cycle_index=0
+PASS 0079 W_5(d)/M23 exact whole-domain P: [2]
+PASS 0080 W_5(d)/drop suffix-lift EE condition: min initial increment=5
+ORBIT W_5(d)/drop coordinate=2 exponent=2h+3 block=E^2 values=(5,) cycle_index=0
+PASS 0081 W_5(d)/drop exact whole-domain P: [2]
+PASS 0082 bare a=5 claimed prefix state: 8
+PASS 0083 bare a=5 claimed d=3 offset: 5
+PASS 0084 bare a=5 exact EE orbit: ((5,), 0)
+PASS 0085 bare a=5 final N: 2
+PASS 0086 W_5(d) mex coverage: [('D1', 'P'), ('D2', 'P'), ('M12', 'P'), ('M23', 'P'), ('drop', 'P')]
+PASS 0087 W_5(d) every option excludes 1: [('D1', 'P'), ('D2', 'P'), ('M12', 'P'), ('M23', 'P'), ('drop', 'P')]
+PASS 0088 W_5(d) zero option exists: ['D1', 'D2', 'M12', 'M23', 'drop']
+DEDUCTION W_5(d): complete option set contains 0 and excludes 1; mex is 1. No SG evaluator used.
+PASS 0089 R_d operation completeness: actual=['D1', 'D2', 'D3', 'D4', 'M12', 'M23', 'M34', 'M45', 'drop'] claimed=['D1', 'D2', 'D3', 'D4', 'M12', 'M23', 'M34', 'M45', 'drop']
+PASS 0090 R_d literal child D1: actual=(1,3,2h+3,0); claimed=(1,3,2h+3,0)
+PASS 0091 R_d/D1 whole-domain legal: coordinate minima at h=0: [1, 3, 3, 0]; coefficients=[0, 0, 2, 0]
+PASS 0092 R_d literal child D2: actual=(1,0,3,2h+3,0); claimed=(1,0,3,2h+3,0)
+PASS 0093 R_d/D2 whole-domain legal: coordinate minima at h=0: [1, 0, 3, 3, 0]; coefficients=[0, 0, 0, 2, 0]
+PASS 0094 R_d literal child D3: actual=(1,1,2,2h+3,0); claimed=(1,1,2,2h+3,0)
+PASS 0095 R_d/D3 whole-domain legal: coordinate minima at h=0: [1, 1, 2, 3, 0]; coefficients=[0, 0, 0, 2, 0]
+PASS 0096 R_d literal child D4: actual=(1,1,3,2h+2,0); claimed=(1,1,3,2h+2,0)
+PASS 0097 R_d/D4 whole-domain legal: coordinate minima at h=0: [1, 1, 3, 2, 0]; coefficients=[0, 0, 0, 2, 0]
+PASS 0098 R_d literal child M12: actual=(2,3,2h+3,0); claimed=(2,3,2h+3,0)
+PASS 0099 R_d/M12 whole-domain legal: coordinate minima at h=0: [2, 3, 3, 0]; coefficients=[0, 0, 2, 0]
+PASS 0100 R_d literal child M23: actual=(1,4,2h+3,0); claimed=(1,4,2h+3,0)
+PASS 0101 R_d/M23 whole-domain legal: coordinate minima at h=0: [1, 4, 3, 0]; coefficients=[0, 0, 2, 0]
+PASS 0102 R_d literal child M34: actual=(1,1,2h+6,0); claimed=(1,1,2h+6,0)
+PASS 0103 R_d/M34 whole-domain legal: coordinate minima at h=0: [1, 1, 6, 0]; coefficients=[0, 0, 2, 0]
+PASS 0104 R_d literal child M45: actual=(1,1,3,2h+3); claimed=(1,1,3,2h+3)
+PASS 0105 R_d/M45 whole-domain legal: coordinate minima at h=0: [1, 1, 3, 3]; coefficients=[0, 0, 0, 2]
+PASS 0106 R_d literal child drop: actual=(1,1,3,2h+3); claimed=(1,1,3,2h+3)
+PASS 0107 R_d/drop whole-domain legal: coordinate minima at h=0: [1, 1, 3, 3]; coefficients=[0, 0, 0, 2]
+COLLISION R_d/D1:D2 result=none:length root=None
+COLLISION R_d/D1:D3 result=none:length root=None
+COLLISION R_d/D1:D4 result=none:length root=None
+COLLISION R_d/D1:M12 result=none:constant root=None
+COLLISION R_d/D1:M23 result=none:constant root=None
+COLLISION R_d/D1:M34 result=none:constant root=None
+COLLISION R_d/D1:M45 result=none:constant root=None
+COLLISION R_d/D1:drop result=none:constant root=None
+COLLISION R_d/D2:D3 result=none:constant root=None
+COLLISION R_d/D2:D4 result=none:constant root=None
+COLLISION R_d/D2:M12 result=none:length root=None
+COLLISION R_d/D2:M23 result=none:length root=None
+COLLISION R_d/D2:M34 result=none:length root=None
+COLLISION R_d/D2:M45 result=none:length root=None
+COLLISION R_d/D2:drop result=none:length root=None
+COLLISION R_d/D3:D4 result=none:constant root=None
+COLLISION R_d/D3:M12 result=none:length root=None
+COLLISION R_d/D3:M23 result=none:length root=None
+COLLISION R_d/D3:M34 result=none:length root=None
+COLLISION R_d/D3:M45 result=none:length root=None
+COLLISION R_d/D3:drop result=none:length root=None
+COLLISION R_d/D4:M12 result=none:length root=None
+COLLISION R_d/D4:M23 result=none:length root=None
+COLLISION R_d/D4:M34 result=none:length root=None
+COLLISION R_d/D4:M45 result=none:length root=None
+COLLISION R_d/D4:drop result=none:length root=None
+COLLISION R_d/M12:M23 result=none:constant root=None
+COLLISION R_d/M12:M34 result=none:constant root=None
+COLLISION R_d/M12:M45 result=none:constant root=None
+COLLISION R_d/M12:drop result=none:constant root=None
+COLLISION R_d/M23:M34 result=none:constant root=None
+COLLISION R_d/M23:M45 result=none:constant root=None
+COLLISION R_d/M23:drop result=none:constant root=None
+COLLISION R_d/M34:M45 result=none:outside-integer-domain root=-3/2
+COLLISION R_d/M34:drop result=none:outside-integer-domain root=-3/2
+COLLISION R_d/M45:drop result=all root=None
+PASS 0108 R_d exact all-domain duplicates: actual=[['M45', 'drop']]; expected=[['M45', 'drop']]
+PASS 0109 R_d no hidden endpoint/interior collision: []
+PASS 0110 R_d distinct child count: 8
+PASS 0111 R_d/D3 exact S2 lift hypotheses: suffix=(2,2h+3,0), min initial=2
+ORBIT R_d/D3/bare-suffix coordinate=2 exponent=2h+3 block=E^2 values=(8,) cycle_index=0
+PASS 0112 R_d/D3/bare-suffix exact whole-domain P: [2]
+ORBIT R_d/D3/complete coordinate=4 exponent=2h+3 block=E^2 values=(8,) cycle_index=0
+PASS 0113 R_d/D3/complete exact whole-domain P: [2]
+PASS 0114 R_d/D4 exact S2 lift hypotheses: suffix=(3,2h+2,0), min initial=3
+ORBIT R_d/D4/bare-suffix coordinate=2 exponent=2h+2 block=E^2 values=(8,) cycle_index=0
+PASS 0115 R_d/D4/bare-suffix exact whole-domain P: [2]
+ORBIT R_d/D4/complete coordinate=4 exponent=2h+2 block=E^2 values=(8,) cycle_index=0
+PASS 0116 R_d/D4/complete exact whole-domain P: [2]
+PASS 0117 R_d/M34 exact S2 lift hypotheses: suffix=(2h+6,0), min initial=6
+ORBIT R_d/M34/bare-suffix coordinate=1 exponent=2h+6 block=E^2 values=(2,) cycle_index=0
+PASS 0118 R_d/M34/bare-suffix exact whole-domain P: [2]
+ORBIT R_d/M34/complete coordinate=3 exponent=2h+6 block=E^2 values=(2,) cycle_index=0
+PASS 0119 R_d/M34/complete exact whole-domain P: [2]
+PASS 0120 R_d/M45 exact S2 lift hypotheses: suffix=(3,2h+3), min initial=3
+ORBIT R_d/M45/bare-suffix coordinate=2 exponent=2h+3 block=E^2 values=(5,) cycle_index=0
+PASS 0121 R_d/M45/bare-suffix exact whole-domain P: [2]
+ORBIT R_d/M45/complete coordinate=4 exponent=2h+3 block=E^2 values=(5,) cycle_index=0
+PASS 0122 R_d/M45/complete exact whole-domain P: [2]
+PASS 0123 R_d/drop exact S2 lift hypotheses: suffix=(3,2h+3), min initial=3
+ORBIT R_d/drop/bare-suffix coordinate=2 exponent=2h+3 block=E^2 values=(5,) cycle_index=0
+PASS 0124 R_d/drop/bare-suffix exact whole-domain P: [2]
+ORBIT R_d/drop/complete coordinate=4 exponent=2h+3 block=E^2 values=(5,) cycle_index=0
+PASS 0125 R_d/drop/complete exact whole-domain P: [2]
+PASS 0126 R_d/D1 literal one-move reply D1: (1,3,2h+3,0)->(3,2h+3,0) = W_3(d)
+PASS 0127 R_d/D2 literal one-move reply D1: (1,0,3,2h+3,0)->(3,2h+3,0) = W_3(d)
+PASS 0128 R_d/M12 literal one-move reply M12: (2,3,2h+3,0)->(5,2h+3,0) = W_5(d)
+PASS 0129 R_d/M23 literal one-move reply M12: (1,4,2h+3,0)->(5,2h+3,0) = W_5(d)
+PASS 0130 R_d mex coverage: [('D1', 'reply-to-1'), ('D2', 'reply-to-1'), ('D3', 'P'), ('D4', 'P'), ('M12', 'reply-to-1'), ('M23', 'reply-to-1'), ('M34', 'P'), ('M45', 'P'), ('drop', 'P')]
+PASS 0131 R_d every option excludes 1: [('D1', 'reply-to-1'), ('D2', 'reply-to-1'), ('D3', 'P'), ('D4', 'P'), ('M12', 'reply-to-1'), ('M23', 'reply-to-1'), ('M34', 'P'), ('M45', 'P'), ('drop', 'P')]
+PASS 0132 R_d zero option exists: ['D3', 'D4', 'M34', 'M45', 'drop']
+DEDUCTION R_d: complete option set contains 0 and excludes 1; mex is 1. No SG evaluator used.
+PASS 0133 C_d exact M34 reply to proved R_d=1: (1,1,1,2,2h+3,0)->(1,1,3,2h+3,0)
+SCOPE_ACCEPT: G(1,1,3,d,0)=1 and G(1,1,1,2,d,0)!=1 for odd d>=3. No exact C_d, Z_d, I_d, or even-interface result is concluded.
+DEPENDENCY_DAG: fixed move semantics + fixed DFA/P lemmas -> W_3,W_5 -> R_d -> C_d exclusion. All positive new dependencies proved in this script; no I_d/even-interface premise.
+TOTAL assertions=133 failures=0

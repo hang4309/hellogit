@@ -1,0 +1,49 @@
+METHOD application-only: exactly three witnesses from new A_c, then one literal parent D7 edge. Old R2 theorem and parent ledger are read/used, not recomputed. No DFA or SG evaluation.
+PASS 0001 fixed source checkpoint: afe4b9966ab4cc5b2ae1cc478ef231bd405a7205
+PASS 0002 sha256 /workspace/scratch/261f044369bd/even5_assembly_author/CRIM4_Q_SIX_LEFT_EVEN_CENTRAL_CLOSURE.md: 66d5e15d77e59de15301e439119119ac0eb523fe40c3d271f84b4b8c1e9ce278
+PASS 0003 sha256 /workspace/scratch/261f044369bd/even5_interface_author/CRIM4_Q_FIVE_LEFT_EVEN_INTERFACE.md: fc1f2a5282fc91439dd2714c42fc068c653ef1637fd01a61c35007a86333f06c
+PASS 0004 sha256 /workspace/scratch/261f044369bd/even5_zero_author/CRIM4_Q_FIVE_LEFT_ODD_TERMINAL_ZERO.md: f141326d85cb4af9cffe3cbee56d89050c46fc8f7248bed1fc393ffee136d7b3
+PASS 0005 sha256 /workspace/scratch/261f044369bd/even5_zero_author/terminal_support/CRIM4_Q_FIVE_LEFT_ZERO_M45_SUPPORT.md: eed24c7f2ce4812103af46b92f90937056da87d7edac00edbf09e996f4ff7fdb
+PASS 0006 sha256 /workspace/scratch/261f044369bd/open-math-research/research/CRIM4_COMPOSITION_GAME.md: 4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67
+PASS 0007 sha256 /workspace/scratch/261f044369bd/open-math-research/research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md: 9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415
+PASS 0008 sha256 /workspace/scratch/261f044369bd/open-math-research/research/CRIM4_Q_FOUR_LEFT_BASE_D3.md: d022cb39249eaa4eabd3fe6b9f61cad00b40f9397a0bc2be5121738e9cfcfefd
+PASS 0009 sha256 /workspace/scratch/261f044369bd/open-math-research/research/CRIM4_Q_SIX_LEFT_V2_CENTRAL_REDUCTION_R2.md: 38c0d987aff092898520b51396e249a9350781ab3c3d5d10ca88ee59d6a7babc
+PASS 0010 sha256 /workspace/scratch/261f044369bd/open-math-research/research/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md: 2912c29f671820f02df65211a4445c10a92996a7e451b64e590ac26c0d0a797f
+PASS 0011 exact accepted odd-spike P domain: odd spike >=3, odd outer sum
+PASS 0012 exact accepted four-left-two-right theorem: G=2 for odd spike >=3
+PASS 0013 exact accepted R2 equivalence and domain: even c>=4; X_c(5,2)!=1 iff X_c(6,2)=1
+PASS 0014 R2 sufficient candidate is not a premise: accepted source explicitly separates equation (2) from proof of equivalence (1)
+REUSED_NEW_THEOREMS: prior runs establish the M45 support, odd Z, and even interface in that dependency order. No prior mathematics is executed here.
+PASS 0015 A_c literal witness D6: (1,1,1,1,1,2h+4,1,1)->(1,1,1,1,1,2h+3,1,1); value=0, source=fixed odd-spike P
+PASS 0016 A_c literal witness drop: (1,1,1,1,1,2h+4,1,1)->(1,1,1,1,1,2h+4,1); value=1, source=new run03 even interface
+PASS 0017 A_c literal witness M56: (1,1,1,1,1,2h+4,1,1)->(1,1,1,1,2h+5,1,1); value=2, source=fixed four-left-two-right
+PASS 0018 zero witness c-1 in fixed odd domain: parameter=2h+3; parity=1; threshold=3
+PASS 0019 zero witness odd outer count: 7
+PASS 0020 one witness c in new even domain: parameter=2h+4; parity=0; threshold=4
+PASS 0021 two witness c+1 in fixed odd domain: parameter=2h+5; parity=1; threshold=3
+PASS 0022 three-witness affine distinctness D6/drop: none:length; root=None
+PASS 0023 three-witness affine distinctness D6/M56: none:length; root=None
+PASS 0024 three-witness affine distinctness drop/M56: none:inconsistent; root=None
+PASS 0025 frozen fifth-coordinate distinction: drop[5]=1, merge[5]=2h+5
+PASS 0026 mex lower bound uses exactly 0/1/2 witnesses: [0, 1, 2]
+DEDUCTION G(X_c(5,2))>=3: 0,1,2 occur among actual option values; other options need not be enumerated. This is not an equality claim.
+PASS 0027 R2 application domain for same c: parameter=2h+4; parity=0; threshold=4
+PASS 0028 R2 residual condition follows from lower bound: G>=3 implies G!=1
+DEDUCTION accepted R2 yields G(X_c(6,2))=1 for even c>=4. No old R2 helper/table was constructed or evaluated.
+PASS 0029 only new odd-parent edge: literal D7: (1,1,1,1,1,1,2h+5,1,1)->(1,1,1,1,1,1,2h+4,1,1)
+PASS 0030 parent D7 parameter substitution: d=2h+5, d-1=2h+4, c=2h+4
+PASS 0031 odd parent domain for D7 closure: parameter=2h+5; parity=1; threshold=5
+PASS 0032 D7 target in new central theorem: parameter=2h+4; parity=0; threshold=4
+PASS 0033 selected endpoint substitution d=5 -> c=4: algebraic domain endpoints; no numerical game computation
+PASS 0034 d=3 stays outside new central/R2 application: c=2<4; D7 remains unclosed there
+PASS 0035 read inherited ledger label count, without recomputation: ['D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8', 'D9', 'M12', 'M23', 'M34', 'M45', 'M56', 'M67', 'M78', 'M89', 'drop']
+PASS 0036 exact inherited ten unresolved labels: ['D3', 'D4', 'D5', 'D6', 'D7', 'D8', 'M12', 'M23', 'M34', 'M45']
+PASS 0037 exact inherited eight closed labels: ['D1', 'D2', 'D9', 'M56', 'M67', 'M78', 'M89', 'drop']
+PASS 0038 accepted D7 ledger substitution agrees with new edge: (1,1,1,1,1,1,d-1,1,1)=X_(d-1)(6,2)
+PASS 0039 new nine closed labels for odd d>=5: ['D1', 'D2', 'D7', 'D9', 'M56', 'M67', 'M78', 'M89', 'drop']
+PASS 0040 precise nine remaining original exclusions: ['D3', 'D4', 'D5', 'D6', 'D8', 'M12', 'M23', 'M34', 'M45']
+PASS 0041 updated ledger remains an exact partition: closed=9, open=9, all=18
+PASS 0042 first-merge residual remains open: refuting I_d=1 does not settle M12
+SCOPE_ACCEPT: X_c(5,2)>=3 and X_c(6,2)=1 for even c>=4; odd-parent D7=1 for odd d>=5; nine listed exclusions remain. At d=3 retain old eight closed/ten open status.
+NONCONCLUSIONS: no exact X_c(5,2), X5(6,2), general Q, exact Q=3, or staircase value follows.
+TOTAL assertions=42 failures=0

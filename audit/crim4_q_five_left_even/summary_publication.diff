@@ -1,0 +1,401 @@
+--- a/research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md
++++ b/research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md
+@@ -1,18 +1,18 @@
+ # CRIM Q-family: symbolic response reduction
+ 
+-**Current checkpoint:** Section 22 gives the complete eighteen-child ledger
+-for X_d(6,2), with eight direct exclusions of 2 and ten still open.
+-New exact conditional reductions isolate the central and first-merge
+-SG-1 routes; their residual hypotheses are not assumed. X5(6,2)=2
+-and general Q remain unproved. Section 21's odd zero-right theorem
+-and Section 18's u=4 positive-even-right strip remain accepted inputs.
++**Current checkpoint:** Section 23 proves the even five-left interface
++G(X_c(5,1))=1 for even c>=4 and applies the accepted R2 reduction
++to obtain G(X_c(5,2))>=3 and G(X_c(6,2))=1. The selected parent
++X5(6,2) now has nine closed exclusions of 2 and nine still open.
++Its exact value and general Q remain unproved. The odd candidate
++I_d=1 is refuted for all odd d>=3 by the new terminal-zero theorem.
+ 
+ **Target:** prove `G(Q(a,b))=3` for `a,b>=0`, `a+b` odd, `a+b>=5`, where `Q(a,b)=(1^a,4,1^b)`.
+ 
+-**Status:** continue only Q at X5(6,2), using Section 22's exact open
+-conditions and verified shortcut obstructions. Sections 7–21 preserve
+-prior proofs and checkpoint descriptions. The completed X5(6,0)
+-proof and its old direct-D3 route are not tasks to redo.
++**Status:** continue only Q at Section 23's remaining nine parent
++obligations. Sections 7–22 retain earlier checkpoint descriptions;
++their proposed I_d=1 detour is superseded. The accepted four-left
++strip and completed six-left zero-right boundary are not tasks to redo.
+ 
+ ## 1. Single-spike notation and partition form
+ 
+@@ -1970,7 +1970,123 @@
+ test/certificate or CI rerun was part of this continuation. PR #5 stays Draft.
+ 
+ 
+-## 23. Research hygiene
++## 23. The even five-left interface closes the central child (30 November 2026)
++
++The new [even-interface theorem](CRIM4_Q_FIVE_LEFT_EVEN_INTERFACE.md)
++proves G(X_c(5,1))=1 for every even c>=4. The
++[central application](CRIM4_Q_SIX_LEFT_EVEN_CENTRAL_CLOSURE.md)
++then establishes
++
++$$\boxed{G(X_c(5,2))\ge3,\qquad G(X_c(6,2))=1
++\quad(c\ge4\text{ even}).}$$
++
++This closes the central D7 exclusion of 2 for X_d(6,2) on odd
++d>=5, including the selected d=5. Nine of its eighteen parent
++exclusions are now closed; nine remain. X5(6,2)=2 is still open.
++
++### 23.1 The terminal-zero support and the rejected odd interface
++
++The [new odd terminal-zero proof](CRIM4_Q_FIVE_LEFT_ODD_TERMINAL_ZERO.md)
++establishes
++
++$$G(1^5,d,0)=1\qquad(d\ge3\text{ odd}).$$
++
++Its thirteen operations have twelve distinct children, with only
++the final merge and final deletion coinciding. Six are P. Each
++of the other six has an actual SG-1 reply; the only induction
++step decreases the odd d by two. The independent base (1^6,0)
++is conjugate to the accepted K=(2,1^5), of value 1. The new
++[short M45 support](CRIM4_Q_FIVE_LEFT_ZERO_M45_SUPPORT.md)
++proves G(1,1,3,d,0)=1 using complete short mex arguments. No
++even-interface or larger parent value enters this odd proof.
++
++Consequently the older sufficient candidate I_d=(1^5,d,1)=1
++is now refuted throughout odd d>=3: decrement its final 1 to
++the proved terminal-zero value. Precisely,
++
++$$\boxed{G(I_d)\ne1\qquad(d\ge3\text{ odd}).}$$
++
++This is an exclusion of 1, not an exact value of I_d. Section
++22's proposed use of I_d=1 is a historical, unsuccessful route.
++The accepted conditional reductions themselves remain valid.
++
++### 23.2 The complete even-interface mex
++
++For E_c=X_c(5,1), all fourteen children are distinct throughout
++even c>=4. D3,D5,M23,M45,M56,M67 are P. Each of the other
++eight children has a literal SG-1 reply. Three new terminal-zero
++rows supply the replies from D2,D4,M34:
++
++$$
++(1,0,1,1,1,c,0),\qquad
++(1,1,1,0,1,c,0),\qquad
++(1,1,2,1,c,0).
++$$
++
++All three are proved to have value 1 by complete new option
++tables and shorter explicitly named supports. The D6 child
++I_(c-1) decrements its final 1 to the new odd terminal-zero
++theorem at c-1>=3. The other four non-P children reply to fixed
++accepted value-one rows. Thus zero occurs and one is absent,
++proving G(E_c)=1. The proof does not induct in c or assume I_d=1.
++
++### 23.3 Three witnesses and the exact R2 application
++
++The following literal moves from X_c(5,2) are enough:
++
++| Move | Target | Value and domain |
++|---|---|---|
++| D6 | X_(c-1)(5,2) | 0: odd spike c-1>=3 and odd outer total 7 |
++| Final deletion | X_c(5,1) | 1: the new even-interface theorem, c>=4 |
++| M56 | X_(c+1)(4,2) | 2: the accepted four-left theorem, odd c+1>=5 |
++
++These give G(X_c(5,2))>=3, without asserting equality to 3.
++The accepted [central R2](CRIM4_Q_SIX_LEFT_V2_CENTRAL_REDUCTION_R2.md)
++states G(X_c(6,2))=1 iff G(X_c(5,2))!=1 for even c>=4.
++Its residual condition is now satisfied. Reusing R2 proves the
++central value, without repeating its auxiliary proofs or full table.
++
++For odd d>=5, original D7 is exactly X_(d-1)(6,2), hence has
++value 1. At d=3 it would use c=2, outside this result. No new
++D7 closure at d=3 and no new even-interface value at c=2 is claimed.
++
++### 23.4 Exact remaining parent obligations
++
++For every odd d>=5, the closed original parent rows are
++
++$$D1,D2,D7,D9,M56,M67,M78,M89,\text{ final deletion}.$$
++
++The remaining nine exclusions of 2 are exactly
++
++$$\boxed{D3,D4,D5,D6,D8,M12,M23,M34,M45.}$$
++
++For d=3, reuse only the previous eight closed rows and keep the
++previous ten open rows, including D7. The selected target is still
++X5(6,2), so its current count is nine closed and nine open.
++
++The first-merge equivalence
++G(2,1^4,d,1,1)=1 iff G(2,1^4,d,1)!=1 remains accepted for odd
++d>=3, but its residual is still open. The refutation of I_d=1
++does not decide that residual or the value of M12.
++
++Continue at one of these nine original obligations. A concrete
++next breakpoint is D8=(1^6,5,0,1): reuse its existing complete
++sixteen-child ledger and seek a justified exclusion of 2. Do not
++automatically import a four-left F theorem into this six-left row.
++The other eight obligations remain independent. Preserve the old
++M45 ledger and the failed-certificate records as scoped evidence.
++
++The [current review record](../audit/CRIM4_Q_FIVE_LEFT_EVEN_REVIEW.md)
++binds the separate Reviewer and fresh-context Verifier to four
++frozen drafts. Their new static checks cover symbolic one-step
++tables, literal replies, complete-domain collisions, exact DFA
++orbits, source domains and the single odd induction. No SG
++evaluator/recursion, game-tree expansion, parameter sweep, old
++test/certificate or CI rerun was used. General Q!=2, exact Q=3
++and the staircase conclusion remain open. PR #5 remains Draft.
++
++
++## 24. Research hygiene
+ 
+ - The P/N statement for odd-spike `X_d` is an application of Theorem 1 (OAE) and Theorem 2 (EAO, requiring more than one row and column and even Dyson rank), not a new result. Source: Bašić–Gottlieb–Krnc, [CRIM: A Natural Game on Integer Partitions](https://arxiv.org/abs/2606.16828v1), Sections 2.2 and 3.2.
+ - The 40-parent / 840-child T audit remains finite evidence only.
+--- a/research/CRIM4_POSITIVE_NIMBER_PROOF_PLAN.md
++++ b/research/CRIM4_POSITIVE_NIMBER_PROOF_PLAN.md
+@@ -118,43 +118,44 @@
+ 
+ **Status:** Q remains open. The module has an exact finite N=5 base case and a complete symbolic first-level child closure, but the positive-Grundy lemmas above are still open. Do not switch to T/U/V/D until the Q module is either proved or its obstruction is explicitly isolated. PR #5 remains Draft.
+ 
+-### Current Q checkpoint: the eighteen-child six-left two-right reduction
++### Current Q checkpoint: the even interface closes original D7
+ 
+-[Q Section 22](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#22-six-left-two-right-complete-ledger-and-exact-residual-conditions-30-november-2026)
+-is the current entry. The complete eighteen-child table for X_d(6,2),
+-odd d>=3, closes eight parent exclusions from fixed inputs:
+-D1,D2,D9,M56,M67,M78,M89 and final deletion. The ten other exclusions
+-D3,D4,D5,D6,D7,D8,M12,M23,M34,M45 remain open. Zero and one witnesses
+-are already proved; no exact X5(6,2) value is asserted.
++[Q Section 23](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#23-the-even-five-left-interface-closes-the-central-child-30-november-2026)
++is the current entry. The new [terminal-zero theorem](CRIM4_Q_FIVE_LEFT_ODD_TERMINAL_ZERO.md)
++proves G(1^5,d,0)=1 for all odd d>=3, from the accepted conjugate
++d=1 base and one induction in steps of two. It refutes the old
++candidate I_d=(1^5,d,1)=1: the final decrement is an SG-1 option.
++No exact value of I_d follows.
+ 
+-The [central reduction R2](CRIM4_Q_SIX_LEFT_V2_CENTRAL_REDUCTION_R2.md)
+-proves G(X_c(6,2))=1 iff G(X_c(5,2))!=1 for even c>=4, with eight
+-independently proved extended even SG-1 row families. The
+-[first-merge reduction](CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md)
+-proves G(2,1^4,d,1,1)=1 iff G(2,1^4,d,1)!=1 for odd d>=3.
+-Both are exact conditional statements, not completed parent exclusions.
++The [even-interface theorem](CRIM4_Q_FIVE_LEFT_EVEN_INTERFACE.md)
++proves G(X_c(5,1))=1 for even c>=4 by a complete fourteen-child
++mex with explicit terminal-zero supports. Deleting the final 1
++of X_c(5,2) reaches it. Together with the old zero and two
++options this gives G(X_c(5,2))>=3. The
++[central application](CRIM4_Q_SIX_LEFT_EVEN_CENTRAL_CLOSURE.md)
++then uses the accepted R2 equivalence to obtain G(X_c(6,2))=1.
++Thus original D7 is closed for odd d>=5; c=2/d=3 is not extended.
+ 
+-**Next selected task:** attack X4(5,2)!=1 directly, or the independent
+-first-merge residual (2,1^4,5,1)!=1. The proposed I_d=(1^5,d,1)=1
+-could suffice, but its complete fourteen-child table still has eight
+-open exclusions of 1. It is neither an accepted input nor a compulsory
+-detour. The other parent obligations remain separate.
++For the selected X5(6,2), the nine closed exclusions are
++D1,D2,D7,D9,M56,M67,M78,M89 and final deletion. The nine open
++exclusions are D3,D4,D5,D6,D8,M12,M23,M34,M45. Old zero and
++one witnesses do not complete the parent mex while these remain.
+ 
+-The [M45 interface ledger](CRIM4_Q_SIX_LEFT_V2_INTERFACE_REDUCTION.md)
+-and the central note's D8 table record their exact unresolved conditions.
+-Do not append two ones to the old B=2 theorem: that new tuple has an
+-actual SG-2 option and is not 2. Do not use the failed S2 shifted inputs,
+-start the I_d=1 induction at I1=S7, or call the
+-[Delta terminal reply](CRIM4_Q_SIX_LEFT_V2_ZERO_REPLY_OBSTRUCTION.md)
+-SG 1; each shortcut has a concrete contrary certificate.
++**Next selected breakpoint:** original D8=(1^6,5,0,1). Reuse
++its existing sixteen-child ledger and seek a valid exclusion of
++2; do not silently promote the four-left F theorem to six left.
++The other eight original obligations remain independent. In
++particular the accepted first-merge conditional reduction is
++unchanged, but its residual (2,1^4,5,1)!=1 remains unproved.
++I5=1 can no longer be proposed as its supporting certificate.
+ 
+-The accepted X_d(6,0)=2 for odd d>=3, X_c(6,0)=1 for even c>=2,
+-u=4 strip, and Q(7,0)/Q(6,1) exclusions are reused unchanged.
+-General Q!=2, exact Q=3 and the staircase conclusion remain open.
+-Use only new named symbolic one-step tables, explicit replies,
+-finite DFA identities and source/domain checks. No SG evaluator,
+-recursion, game-tree expansion, parameter sweeps, old programs or CI.
+-The [current audit](../audit/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REVIEW.md)
+-binds separate Reviewer and fresh-context Verifier evidence and
+-publication bytes. PR #5 remains Draft; do not merge, synchronize the
+-base or modify main.
++Reuse all accepted supports, the completed X_d(6,0)=2 theorem
++for odd d>=3, the even zero-right row for c>=2, and the u=4
++strip. General Q!=2, exact Q=3 and the staircase conclusion
++remain open. Use new named one-step symbolic tables, actual
++replies, conjugation, exact finite DFA identities and source/domain
++checks only. No SG evaluator, recursion, exploratory game tree,
++parameter sweeps, old programs or CI. The
++[current audit](../audit/CRIM4_Q_FIVE_LEFT_EVEN_REVIEW.md)
++binds separate mathematical and publication checks. PR #5 stays
++Draft; do not merge, synchronize the base or modify main.
+--- a/HANDOFF.md
++++ b/HANDOFF.md
+@@ -1,92 +1,88 @@
+ # Q 模块最新交接 — 2026-11-30（UTC+8）
+ 
+-**当前目标仍是 X5(6,2)，尚未证明其 SG=2。**
+-完整十八后继已列全，八项排二直接闭合，十项仍开放。
+-本轮新增中央与首合并后继的两个精确条件归约，并证明了各自所需的有限辅助引理。
+-下一步优先直接攻 X4(5,2)≠1，或首合并的独立剩余条件；不要默认 I5=(1^5,5,1)=1。
++**本轮已证 G(X_c(5,1))=1 与 G(X_c(6,2))=1，域为偶 c>=4。**
++中间还得到 G(X_c(5,2))>=3。原父 X5(6,2) 的 D7 已排二，
++完整十八子中现在九项闭合、九项待证；父 SG=2 仍未证明。
++另已证 G(1^5,d,0)=1（奇 d>=3），所以旧候选 I_d=(1^5,d,1)=1 已被否定。
+ 
+ ## 1. 固定版本与入口
+ 
+ - 研究分支：`crim4-staircase-sg-20261129`。
+ - [PR #5](https://github.com/hang4309/open-math-research/pull/5)：Open、Draft、未合并；不改 main，不同步基线。
+-- 本轮固定输入：[5275716](https://github.com/hang4309/open-math-research/commit/5275716774783ba7434176e07e4f6d64d6062fac)。
+-- 数学与审计提交：[46f4ad2](https://github.com/hang4309/open-math-research/commit/46f4ad2ae46ef555f56bda4da7794303df20304a)；完整 SHA：`46f4ad2ae46ef555f56bda4da7794303df20304a`。
++- 本轮固定输入：[afe4b99](https://github.com/hang4309/open-math-research/commit/afe4b9966ab4cc5b2ae1cc478ef231bd405a7205)。
++- 数学与审计提交：[__EVEN5_SHORT__](https://github.com/hang4309/open-math-research/commit/__EVEN5_SHA__)；完整 SHA：`__EVEN5_SHA__`。
+ - 本交接另作后续提交，最新 HEAD 以读取 PR 为准。
+ 
+ | 用途 | 文件 |
+ |---|---|
+-| 当前结论与下一断点 | [Q Section 22](research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#22-six-left-two-right-complete-ledger-and-exact-residual-conditions-30-november-2026) |
+-| 完整十八子与八个直接排二 | [父局面账](research/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md) |
+-| 中央偶参数条件归约 | [中央 R2](research/CRIM4_Q_SIX_LEFT_V2_CENTRAL_REDUCTION_R2.md) |
+-| 首合并条件归约及 I_d 台账 | [首合并](research/CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md) |
+-| M45 的未闭回复台账 | [接口](research/CRIM4_Q_SIX_LEFT_V2_INTERFACE_REDUCTION.md) |
+-| 新短 SG-1 引理与失败回复 | [Delta 障碍](research/CRIM4_Q_SIX_LEFT_V2_ZERO_REPLY_OBSTRUCTION.md) |
+-| 两路独立核验和修订证据 | [本轮审计](audit/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REVIEW.md) |
+-
+-## 2. 十八后继的准确进度
+-
+-对全部奇 d>=3，D1、D2、D9、M56、M67、M78、M89 和末项删除已排二。
+-D1 和删除为 P，D9 精确为 1；其余五项分别有已证 SG-2 回复。
+-其中 M56 合并 2+d、M67 再合并 1+(d+1)，均到 X_(d+2)(4,2)；
+-M78 再合并右端到 X_(d+2)(6,0)；M89 删除末 2 到 X_d(6,0)。
+-
+-**仍需排二的原父后继恰为：D3、D4、D5、D6、D7、D8、M12、M23、M34、M45。**
+-零、一见证沿用旧证明，不能据此推出父 SG=2。
+-
+-## 3. 两个条件归约与已证新支持
+-
+-对偶 c>=4：
+-
+-`G(X_c(6,2))=1 iff G(X_c(5,2))!=1`。
+-
+-十八子中其余十七项已排一。证明独立闭合八个固定前缀 P 的
+-`G(P,c,1,1)=1`，以及它们的终零支持；具体 P 和域见中央 R2。
+-因此证明 X4(5,2)≠1 即可得 X4(6,2)=1，从而处理原父 D7。
+-这条路线未闭合，不代表 D7 的排二只能这样做。
+-
+-对奇 d>=3：
+-
+-`G(2,1^4,d,1,1)=1 iff G(2,1^4,d,1)!=1`。
+-
+-完整十六子中八项 P，七项具有实际零、一后继，唯一排一剩余是末项删除子。
+-这些下界不冒充精确 SG=2。原父 M12 的排二仍开放。
+-
+-I_d=(1^5,d,1)=1 是上述两条路线的一个充分候选，目前十四子表仅闭六项，
+-八项排一仍为 D3、D4、D5、D6、D7、M12、M23、M34。
+-不要把 I_d 当已证输入，也不要把它当成唯一必经路线。
+-
+-## 4. 已核失败捷径与其它未闭项
+-
+-- 旧 B_d 后接 11 后能一步到 X_d(4,2)=2，自身不为 2，不能作原父 D4 的回复。
+-- M45 的终二 S2 提升需要的移位后缀 (3,2,1,d,2) 实为 P，故该提升证书不适用。
+-- I1=S7 有已证 SG-1 回复，不能作为 I_d=1 的归纳基底；移位后缀 (3,1,1,d,1) 也有 SG-1 回复，自身不为 1。
+-- 新短引理 V*_d=(2,0,1,1,d,0)=1 已完整证明，因此 Delta_d=(1,1,0,1,1,d,0) 不为 1，不能用来排掉 I_d 的 D3 子的一值。
+-
+-这些是对具体回复证书的否定；未据此给 I_d、M45 或父局面赋值。
+-I_d 的三条临时 P 猜测在采用前被精确 DFA 否定，均末态 5；失败记录留在首合并稿。
+-中央首稿的“恰缩短二字母”修成“至少缩短二字母，前导 N 修剪可能更多”，
+-R1 与 R2 差异及两路核验均保留。
+-
+-原父 D8=(1^6,d,0,1) 有 17 操作、16 子，七 P 九 N，正值仍待证；
+-不能把四左 F 定理直接套到六左。M45 的终项删除候选 (1^3,2,1,d,1)
+-有完整十四子表，仍缺六项排二和一见证。
++| 当前结论与下一断点 | [Q Section 23](research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#23-the-even-five-left-interface-closes-the-central-child-30-november-2026) |
++| 奇终零 SG-1 与 I_d 排一 | [终零证明](research/CRIM4_Q_FIVE_LEFT_ODD_TERMINAL_ZERO.md) |
++| 终零 M45 的独立短支持 | [短支持](research/CRIM4_Q_FIVE_LEFT_ZERO_M45_SUPPORT.md) |
++| 偶 c>=4 的十四子完整 mex | [偶接口](research/CRIM4_Q_FIVE_LEFT_EVEN_INTERFACE.md) |
++| 三值见证、R2 应用和原父 D7 | [中央闭合](research/CRIM4_Q_SIX_LEFT_EVEN_CENTRAL_CLOSURE.md) |
++| 原父完整十八子历史账 | [父局面账](research/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md) |
++| 已接受的中央条件归约 | [中央 R2](research/CRIM4_Q_SIX_LEFT_V2_CENTRAL_REDUCTION_R2.md) |
++| 两路独立核验及发布绑定 | [本轮审计](audit/CRIM4_Q_FIVE_LEFT_EVEN_REVIEW.md) |
++
++## 2. 本轮完整依赖链
++
++奇 d>=3 的 Z_d=(1^5,d,0) 有 13 个操作、12 个不同后继。
++六个为 P，其余六个各有明确 SG-1 回复。唯一归纳是 d 降二；
++Z1=(1^6,0) 共轭于旧 K=(2,1^5)=1。新短支持包括
++(2,1,1,0,d,0)=1 和 (1,1,3,d,0)=1，均已列全后继并闭合 mex。
++因此 G(Z_d)=1。I_d 的末 1 减为 0 即到 Z_d，故 G(I_d)≠1；
++没有给 I_d 指定精确值。
++
++偶 c>=4 的 E_c=X_c(5,1) 有十四个不同后继，六 P、八个有实际 SG-1 回复。
++三类新的终零支持各自已有完整证明。中心递减子使用 Z_(c−1)=1，
++在 c=4 时恰调用 Z3；没有使用 I_d=1，也没有反向依赖。
++由完整 mex 得 G(E_c)=1。
++
++X_c(5,2) 的三个实际后继是：中心减一到 X_(c−1)(5,2)=0，
++删除末 1 到新 E_c=1，合并最后左 1 与 c 到 X_(c+1)(4,2)=2。
++所以 G(X_c(5,2))>=3。旧 R2 的精确等价式随即给出
++G(X_c(6,2))=1；不重证 R2，也不把前一下界写成精确 3。
++
++## 3. 原父的准确进度与域
++
++对全部奇 d>=5，已闭合的九项排二为：
++D1、D2、D7、D9、M56、M67、M78、M89 和末项删除。
++其中新增 D7=X_(d−1)(6,2)=1。选择 d=5 即得 X4(6,2)=1。
++
++**仍需排二的九项恰为：D3、D4、D5、D6、D8、M12、M23、M34、M45。**
++旧零、一见证沿用，父 X5(6,2)=2 仍开放。
++
++d=3 会落到 c=2，本轮没有扩域：只保留旧八项闭合、十项待证，D7 仍在其中。
++不要把偶六左零右行允许 c=2 的旧域，误用为本轮正右边界的域。
++
++## 4. 下一断点与失败候选
++
++下一具体断点可选原父 D8=(1^6,5,0,1)，复用中央 R2 稿中的
++17 操作、16 不同子账，继续找有合法域保证的排二回复。
++四左 F 结论不能自动提升到六左。其它八项仍是独立义务。
++
++原首合并条件归约仍成立：对奇 d>=3，
++G(2,1^4,d,1,1)=1 iff G(2,1^4,d,1)≠1。
++其剩余条件仍未证明；I_d≠1 不会自动决定该条件或 M12 的值。
++I_d=1 已有反证，不应再作为充分候选反复尝试。
++旧 B 后接 11、M45 的失效 S2 移位输入及 Delta 障碍记录均保留原范围。
+ 
+ ## 5. 续接范围与外部核查
+ 
+-只继续 Q。复用本轮八项排二和全部接受的新支持；不重做旧证明、不搬运旧聊天。
+-已证 X_d(6,0)=2（奇 d>=3）和偶六左行=1（偶 c>=2）保持有效。
++只继续 Q。复用既有全部接受证明；不重做旧证明、不搬运旧聊天。
+ 一般 Q 排二、精确 Q=3 和阶梯结论仍开放。
+-仅用新命名符号一步表、实际回复、共轭、静态 DFA 与源域核验；不跑 SG 求值/递归、
+-游戏树展开、参数扫表、旧测试/证书或 CI。
+-
+-本轮公开审计与已核个人 GitHub 通知未见新变化；#11 的现有评论是 Lean CI
+-Challenge/Comparator 证据建议，不是 Q 证明缺口。#15 未变，未访问工作邮箱。
+-PR 保持 Open、Draft、未合并，实际 main ref 为
++仅用新命名符号一步表、实际回复、共轭、精确 DFA 与源域核验；
++不跑 SG 求值/递归、游戏树展开、参数扫表、旧测试/证书或 CI。
++本轮四份冻结稿经过独立 Reviewer 与 fresh-context Verifier；发布另核字节和范围。
++
++本轮公开审计及已核个人 GitHub 通知未见新变化；#11 现有评论仍是
++Lean CI Challenge/Comparator 证据建议，不是新增 Q 证明缺口。
++#15 未变，未访问工作邮箱。实际 main ref 仍为
+ `f82d7321cad795548e12c22adcfe503092250e91`；提交后须再次读回核对。
+ 
+-> 下一窗先读 PR #5 最新 HANDOFF、Q Section 22 与本轮审计。
+-> 当前只证明了条件归约和指定辅助引理，没有证明 X5(6,2)=2。
+-> 优先直接核 X4(5,2)≠1；I5=1 只是候选。原父其余排二保持独立。
++> 下一窗先读最新 HANDOFF、Q Section 23 与本轮审计。
++> 偶接口和中央 D7 路线已经闭合；不要重复其证明，也不要再假定 I5=1。
++> 原父 X5(6,2) 尚有九项排二，下一可从 D8 继续，其余义务保持独立。
+ > 核新公开审计及可访问的个人 GitHub 通知；不访问工作邮箱。
+ > 独立核验后提交现有研究分支，PR #5 保持 Draft，不合并、不改 main。
+ 

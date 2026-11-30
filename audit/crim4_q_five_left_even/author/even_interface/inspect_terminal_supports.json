@@ -1,0 +1,540 @@
+{
+  "scope": "Only named A=(1,0,1,1,1,c,0), B=(1,1,1,0,1,c,0), C=(1,1,2,1,c,0); c even>=4. Exactly one move from each. No SG or recursive tree.",
+  "dfa_sha256": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66",
+  "parents": {
+    "A": {
+      "parent": "(1,0,1,1,1,c,0)",
+      "parent_state": 5,
+      "rows": [
+        {
+          "move": "D1",
+          "child": "(1,1,1,c,0)",
+          "state": 9,
+          "P": false,
+          "orbit": [
+            [
+              3,
+              4,
+              9,
+              9
+            ]
+          ]
+        },
+        {
+          "move": "D3",
+          "child": "(1,0,0,1,1,c,0)",
+          "state": 9,
+          "P": false,
+          "orbit": [
+            [
+              3,
+              4,
+              9,
+              9
+            ]
+          ]
+        },
+        {
+          "move": "D4",
+          "child": "(1,0,1,0,1,c,0)",
+          "state": 2,
+          "P": true,
+          "orbit": [
+            [
+              8,
+              4,
+              8,
+              8
+            ]
+          ]
+        },
+        {
+          "move": "D5",
+          "child": "(1,0,1,1,0,c,0)",
+          "state": 2,
+          "P": true,
+          "orbit": [
+            [
+              2,
+              4,
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "move": "D6",
+          "child": "(1,0,1,1,1,c-1,0)",
+          "state": 2,
+          "P": true,
+          "orbit": [
+            [
+              5,
+              3,
+              8,
+              8
+            ]
+          ]
+        },
+        {
+          "move": "M12",
+          "child": "(1,1,1,1,c,0)",
+          "state": 2,
+          "P": true,
+          "orbit": [
+            [
+              10,
+              4,
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "move": "M23",
+          "child": "(1,1,1,1,c,0)",
+          "state": 2,
+          "P": true,
+          "orbit": [
+            [
+              10,
+              4,
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "move": "M34",
+          "child": "(1,0,2,1,c,0)",
+          "state": 2,
+          "P": true,
+          "orbit": [
+            [
+              8,
+              4,
+              8,
+              8
+            ]
+          ]
+        },
+        {
+          "move": "M45",
+          "child": "(1,0,1,2,c,0)",
+          "state": 2,
+          "P": true,
+          "orbit": [
+            [
+              2,
+              4,
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "move": "M56",
+          "child": "(1,0,1,1,c+1,0)",
+          "state": 2,
+          "P": true,
+          "orbit": [
+            [
+              5,
+              5,
+              8,
+              8
+            ]
+          ]
+        },
+        {
+          "move": "M67",
+          "child": "(1,0,1,1,1,c)",
+          "state": 2,
+          "P": true,
+          "orbit": [
+            [
+              5,
+              4,
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "move": "drop",
+          "child": "(1,0,1,1,1,c)",
+          "state": 2,
+          "P": true,
+          "orbit": [
+            [
+              5,
+              4,
+              5,
+              5
+            ]
+          ]
+        }
+      ],
+      "collision_pairs": [
+        [
+          "M12",
+          "M23"
+        ],
+        [
+          "M67",
+          "drop"
+        ]
+      ]
+    },
+    "B": {
+      "parent": "(1,1,1,0,1,c,0)",
+      "parent_state": 5,
+      "rows": [
+        {
+          "move": "D1",
+          "child": "(1,1,0,1,c,0)",
+          "state": 12,
+          "P": false,
+          "orbit": [
+            [
+              12,
+              4,
+              12,
+              12
+            ]
+          ]
+        },
+        {
+          "move": "D2",
+          "child": "(1,0,1,0,1,c,0)",
+          "state": 2,
+          "P": true,
+          "orbit": [
+            [
+              8,
+              4,
+              8,
+              8
+            ]
+          ]
+        },
+        {
+          "move": "D3",
+          "child": "(1,1,0,0,1,c,0)",
+          "state": 9,
+          "P": false,
+          "orbit": [
+            [
+              3,
+              4,
+              9,
+              9
+            ]
+          ]
+        },
+        {
+          "move": "D5",
+          "child": "(1,1,1,0,0,c,0)",
+          "state": 9,
+          "P": false,
+          "orbit": [
+            [
+              3,
+              4,
+              9,
+              9
+            ]
+          ]
+        },
+        {
+          "move": "D6",
+          "child": "(1,1,1,0,1,c-1,0)",
+          "state": 2,
+          "P": true,
+          "orbit": [
+            [
+              5,
+              3,
+              8,
+              8
+            ]
+          ]
+        },
+        {
+          "move": "M12",
+          "child": "(2,1,0,1,c,0)",
+          "state": 2,
+          "P": true,
+          "orbit": [
+            [
+              8,
+              4,
+              8,
+              8
+            ]
+          ]
+        },
+        {
+          "move": "M23",
+          "child": "(1,2,0,1,c,0)",
+          "state": 9,
+          "P": false,
+          "orbit": [
+            [
+              14,
+              4,
+              14,
+              14
+            ]
+          ]
+        },
+        {
+          "move": "M34",
+          "child": "(1,1,1,1,c,0)",
+          "state": 2,
+          "P": true,
+          "orbit": [
+            [
+              10,
+              4,
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "move": "M45",
+          "child": "(1,1,1,1,c,0)",
+          "state": 2,
+          "P": true,
+          "orbit": [
+            [
+              10,
+              4,
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "move": "M56",
+          "child": "(1,1,1,0,c+1,0)",
+          "state": 2,
+          "P": true,
+          "orbit": [
+            [
+              7,
+              5,
+              8,
+              8
+            ]
+          ]
+        },
+        {
+          "move": "M67",
+          "child": "(1,1,1,0,1,c)",
+          "state": 2,
+          "P": true,
+          "orbit": [
+            [
+              5,
+              4,
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "move": "drop",
+          "child": "(1,1,1,0,1,c)",
+          "state": 2,
+          "P": true,
+          "orbit": [
+            [
+              5,
+              4,
+              5,
+              5
+            ]
+          ]
+        }
+      ],
+      "collision_pairs": [
+        [
+          "M34",
+          "M45"
+        ],
+        [
+          "M67",
+          "drop"
+        ]
+      ]
+    },
+    "C": {
+      "parent": "(1,1,2,1,c,0)",
+      "parent_state": 5,
+      "rows": [
+        {
+          "move": "D1",
+          "child": "(1,2,1,c,0)",
+          "state": 12,
+          "P": false,
+          "orbit": [
+            [
+              12,
+              4,
+              12,
+              12
+            ]
+          ]
+        },
+        {
+          "move": "D2",
+          "child": "(1,0,2,1,c,0)",
+          "state": 2,
+          "P": true,
+          "orbit": [
+            [
+              8,
+              4,
+              8,
+              8
+            ]
+          ]
+        },
+        {
+          "move": "D3",
+          "child": "(1,1,1,1,c,0)",
+          "state": 2,
+          "P": true,
+          "orbit": [
+            [
+              10,
+              4,
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "move": "D4",
+          "child": "(1,1,2,0,c,0)",
+          "state": 2,
+          "P": true,
+          "orbit": [
+            [
+              2,
+              4,
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "move": "D5",
+          "child": "(1,1,2,1,c-1,0)",
+          "state": 2,
+          "P": true,
+          "orbit": [
+            [
+              5,
+              3,
+              8,
+              8
+            ]
+          ]
+        },
+        {
+          "move": "M12",
+          "child": "(2,2,1,c,0)",
+          "state": 2,
+          "P": true,
+          "orbit": [
+            [
+              8,
+              4,
+              8,
+              8
+            ]
+          ]
+        },
+        {
+          "move": "M23",
+          "child": "(1,3,1,c,0)",
+          "state": 9,
+          "P": false,
+          "orbit": [
+            [
+              9,
+              4,
+              9,
+              9
+            ]
+          ]
+        },
+        {
+          "move": "M34",
+          "child": "(1,1,3,c,0)",
+          "state": 2,
+          "P": true,
+          "orbit": [
+            [
+              8,
+              4,
+              8,
+              8
+            ]
+          ]
+        },
+        {
+          "move": "M45",
+          "child": "(1,1,2,c+1,0)",
+          "state": 2,
+          "P": true,
+          "orbit": [
+            [
+              5,
+              5,
+              8,
+              8
+            ]
+          ]
+        },
+        {
+          "move": "M56",
+          "child": "(1,1,2,1,c)",
+          "state": 2,
+          "P": true,
+          "orbit": [
+            [
+              5,
+              4,
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "move": "drop",
+          "child": "(1,1,2,1,c)",
+          "state": 2,
+          "P": true,
+          "orbit": [
+            [
+              5,
+              4,
+              5,
+              5
+            ]
+          ]
+        }
+      ],
+      "collision_pairs": [
+        [
+          "M56",
+          "drop"
+        ]
+      ]
+    }
+  }
+}

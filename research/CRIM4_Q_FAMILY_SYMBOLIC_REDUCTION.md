@@ -1,18 +1,18 @@
 # CRIM Q-family: symbolic response reduction
 
-**Current checkpoint:** Section 22 gives the complete eighteen-child ledger
-for X_d(6,2), with eight direct exclusions of 2 and ten still open.
-New exact conditional reductions isolate the central and first-merge
-SG-1 routes; their residual hypotheses are not assumed. X5(6,2)=2
-and general Q remain unproved. Section 21's odd zero-right theorem
-and Section 18's u=4 positive-even-right strip remain accepted inputs.
+**Current checkpoint:** Section 23 proves the even five-left interface
+G(X_c(5,1))=1 for even c>=4 and applies the accepted R2 reduction
+to obtain G(X_c(5,2))>=3 and G(X_c(6,2))=1. The selected parent
+X5(6,2) now has nine closed exclusions of 2 and nine still open.
+Its exact value and general Q remain unproved. The odd candidate
+I_d=1 is refuted for all odd d>=3 by the new terminal-zero theorem.
 
 **Target:** prove `G(Q(a,b))=3` for `a,b>=0`, `a+b` odd, `a+b>=5`, where `Q(a,b)=(1^a,4,1^b)`.
 
-**Status:** continue only Q at X5(6,2), using Section 22's exact open
-conditions and verified shortcut obstructions. Sections 7–21 preserve
-prior proofs and checkpoint descriptions. The completed X5(6,0)
-proof and its old direct-D3 route are not tasks to redo.
+**Status:** continue only Q at Section 23's remaining nine parent
+obligations. Sections 7–22 retain earlier checkpoint descriptions;
+their proposed I_d=1 detour is superseded. The accepted four-left
+strip and completed six-left zero-right boundary are not tasks to redo.
 
 ## 1. Single-spike notation and partition form
 
@@ -1970,7 +1970,123 @@ No SG evaluator, recursion, game-tree expansion, parameter sweep, old
 test/certificate or CI rerun was part of this continuation. PR #5 stays Draft.
 
 
-## 23. Research hygiene
+## 23. The even five-left interface closes the central child (30 November 2026)
+
+The new [even-interface theorem](CRIM4_Q_FIVE_LEFT_EVEN_INTERFACE.md)
+proves G(X_c(5,1))=1 for every even c>=4. The
+[central application](CRIM4_Q_SIX_LEFT_EVEN_CENTRAL_CLOSURE.md)
+then establishes
+
+$$\boxed{G(X_c(5,2))\ge3,\qquad G(X_c(6,2))=1
+\quad(c\ge4\text{ even}).}$$
+
+This closes the central D7 exclusion of 2 for X_d(6,2) on odd
+d>=5, including the selected d=5. Nine of its eighteen parent
+exclusions are now closed; nine remain. X5(6,2)=2 is still open.
+
+### 23.1 The terminal-zero support and the rejected odd interface
+
+The [new odd terminal-zero proof](CRIM4_Q_FIVE_LEFT_ODD_TERMINAL_ZERO.md)
+establishes
+
+$$G(1^5,d,0)=1\qquad(d\ge3\text{ odd}).$$
+
+Its thirteen operations have twelve distinct children, with only
+the final merge and final deletion coinciding. Six are P. Each
+of the other six has an actual SG-1 reply; the only induction
+step decreases the odd d by two. The independent base (1^6,0)
+is conjugate to the accepted K=(2,1^5), of value 1. The new
+[short M45 support](CRIM4_Q_FIVE_LEFT_ZERO_M45_SUPPORT.md)
+proves G(1,1,3,d,0)=1 using complete short mex arguments. No
+even-interface or larger parent value enters this odd proof.
+
+Consequently the older sufficient candidate I_d=(1^5,d,1)=1
+is now refuted throughout odd d>=3: decrement its final 1 to
+the proved terminal-zero value. Precisely,
+
+$$\boxed{G(I_d)\ne1\qquad(d\ge3\text{ odd}).}$$
+
+This is an exclusion of 1, not an exact value of I_d. Section
+22's proposed use of I_d=1 is a historical, unsuccessful route.
+The accepted conditional reductions themselves remain valid.
+
+### 23.2 The complete even-interface mex
+
+For E_c=X_c(5,1), all fourteen children are distinct throughout
+even c>=4. D3,D5,M23,M45,M56,M67 are P. Each of the other
+eight children has a literal SG-1 reply. Three new terminal-zero
+rows supply the replies from D2,D4,M34:
+
+$$
+(1,0,1,1,1,c,0),\qquad
+(1,1,1,0,1,c,0),\qquad
+(1,1,2,1,c,0).
+$$
+
+All three are proved to have value 1 by complete new option
+tables and shorter explicitly named supports. The D6 child
+I_(c-1) decrements its final 1 to the new odd terminal-zero
+theorem at c-1>=3. The other four non-P children reply to fixed
+accepted value-one rows. Thus zero occurs and one is absent,
+proving G(E_c)=1. The proof does not induct in c or assume I_d=1.
+
+### 23.3 Three witnesses and the exact R2 application
+
+The following literal moves from X_c(5,2) are enough:
+
+| Move | Target | Value and domain |
+|---|---|---|
+| D6 | X_(c-1)(5,2) | 0: odd spike c-1>=3 and odd outer total 7 |
+| Final deletion | X_c(5,1) | 1: the new even-interface theorem, c>=4 |
+| M56 | X_(c+1)(4,2) | 2: the accepted four-left theorem, odd c+1>=5 |
+
+These give G(X_c(5,2))>=3, without asserting equality to 3.
+The accepted [central R2](CRIM4_Q_SIX_LEFT_V2_CENTRAL_REDUCTION_R2.md)
+states G(X_c(6,2))=1 iff G(X_c(5,2))!=1 for even c>=4.
+Its residual condition is now satisfied. Reusing R2 proves the
+central value, without repeating its auxiliary proofs or full table.
+
+For odd d>=5, original D7 is exactly X_(d-1)(6,2), hence has
+value 1. At d=3 it would use c=2, outside this result. No new
+D7 closure at d=3 and no new even-interface value at c=2 is claimed.
+
+### 23.4 Exact remaining parent obligations
+
+For every odd d>=5, the closed original parent rows are
+
+$$D1,D2,D7,D9,M56,M67,M78,M89,\text{ final deletion}.$$
+
+The remaining nine exclusions of 2 are exactly
+
+$$\boxed{D3,D4,D5,D6,D8,M12,M23,M34,M45.}$$
+
+For d=3, reuse only the previous eight closed rows and keep the
+previous ten open rows, including D7. The selected target is still
+X5(6,2), so its current count is nine closed and nine open.
+
+The first-merge equivalence
+G(2,1^4,d,1,1)=1 iff G(2,1^4,d,1)!=1 remains accepted for odd
+d>=3, but its residual is still open. The refutation of I_d=1
+does not decide that residual or the value of M12.
+
+Continue at one of these nine original obligations. A concrete
+next breakpoint is D8=(1^6,5,0,1): reuse its existing complete
+sixteen-child ledger and seek a justified exclusion of 2. Do not
+automatically import a four-left F theorem into this six-left row.
+The other eight obligations remain independent. Preserve the old
+M45 ledger and the failed-certificate records as scoped evidence.
+
+The [current review record](../audit/CRIM4_Q_FIVE_LEFT_EVEN_REVIEW.md)
+binds the separate Reviewer and fresh-context Verifier to four
+frozen drafts. Their new static checks cover symbolic one-step
+tables, literal replies, complete-domain collisions, exact DFA
+orbits, source domains and the single odd induction. No SG
+evaluator/recursion, game-tree expansion, parameter sweep, old
+test/certificate or CI rerun was used. General Q!=2, exact Q=3
+and the staircase conclusion remain open. PR #5 remains Draft.
+
+
+## 24. Research hygiene
 
 - The P/N statement for odd-spike `X_d` is an application of Theorem 1 (OAE) and Theorem 2 (EAO, requiring more than one row and column and even Dyson rank), not a new result. Source: Bašić–Gottlieb–Krnc, [CRIM: A Natural Game on Integer Partitions](https://arxiv.org/abs/2606.16828v1), Sections 2.2 and 3.2.
 - The 40-parent / 840-child T audit remains finite evidence only.

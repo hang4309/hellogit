@@ -118,43 +118,44 @@ A reply to an SG-1 position proves only that the parent child is not SG 1. It do
 
 **Status:** Q remains open. The module has an exact finite N=5 base case and a complete symbolic first-level child closure, but the positive-Grundy lemmas above are still open. Do not switch to T/U/V/D until the Q module is either proved or its obstruction is explicitly isolated. PR #5 remains Draft.
 
-### Current Q checkpoint: the eighteen-child six-left two-right reduction
+### Current Q checkpoint: the even interface closes original D7
 
-[Q Section 22](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#22-six-left-two-right-complete-ledger-and-exact-residual-conditions-30-november-2026)
-is the current entry. The complete eighteen-child table for X_d(6,2),
-odd d>=3, closes eight parent exclusions from fixed inputs:
-D1,D2,D9,M56,M67,M78,M89 and final deletion. The ten other exclusions
-D3,D4,D5,D6,D7,D8,M12,M23,M34,M45 remain open. Zero and one witnesses
-are already proved; no exact X5(6,2) value is asserted.
+[Q Section 23](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#23-the-even-five-left-interface-closes-the-central-child-30-november-2026)
+is the current entry. The new [terminal-zero theorem](CRIM4_Q_FIVE_LEFT_ODD_TERMINAL_ZERO.md)
+proves G(1^5,d,0)=1 for all odd d>=3, from the accepted conjugate
+d=1 base and one induction in steps of two. It refutes the old
+candidate I_d=(1^5,d,1)=1: the final decrement is an SG-1 option.
+No exact value of I_d follows.
 
-The [central reduction R2](CRIM4_Q_SIX_LEFT_V2_CENTRAL_REDUCTION_R2.md)
-proves G(X_c(6,2))=1 iff G(X_c(5,2))!=1 for even c>=4, with eight
-independently proved extended even SG-1 row families. The
-[first-merge reduction](CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md)
-proves G(2,1^4,d,1,1)=1 iff G(2,1^4,d,1)!=1 for odd d>=3.
-Both are exact conditional statements, not completed parent exclusions.
+The [even-interface theorem](CRIM4_Q_FIVE_LEFT_EVEN_INTERFACE.md)
+proves G(X_c(5,1))=1 for even c>=4 by a complete fourteen-child
+mex with explicit terminal-zero supports. Deleting the final 1
+of X_c(5,2) reaches it. Together with the old zero and two
+options this gives G(X_c(5,2))>=3. The
+[central application](CRIM4_Q_SIX_LEFT_EVEN_CENTRAL_CLOSURE.md)
+then uses the accepted R2 equivalence to obtain G(X_c(6,2))=1.
+Thus original D7 is closed for odd d>=5; c=2/d=3 is not extended.
 
-**Next selected task:** attack X4(5,2)!=1 directly, or the independent
-first-merge residual (2,1^4,5,1)!=1. The proposed I_d=(1^5,d,1)=1
-could suffice, but its complete fourteen-child table still has eight
-open exclusions of 1. It is neither an accepted input nor a compulsory
-detour. The other parent obligations remain separate.
+For the selected X5(6,2), the nine closed exclusions are
+D1,D2,D7,D9,M56,M67,M78,M89 and final deletion. The nine open
+exclusions are D3,D4,D5,D6,D8,M12,M23,M34,M45. Old zero and
+one witnesses do not complete the parent mex while these remain.
 
-The [M45 interface ledger](CRIM4_Q_SIX_LEFT_V2_INTERFACE_REDUCTION.md)
-and the central note's D8 table record their exact unresolved conditions.
-Do not append two ones to the old B=2 theorem: that new tuple has an
-actual SG-2 option and is not 2. Do not use the failed S2 shifted inputs,
-start the I_d=1 induction at I1=S7, or call the
-[Delta terminal reply](CRIM4_Q_SIX_LEFT_V2_ZERO_REPLY_OBSTRUCTION.md)
-SG 1; each shortcut has a concrete contrary certificate.
+**Next selected breakpoint:** original D8=(1^6,5,0,1). Reuse
+its existing sixteen-child ledger and seek a valid exclusion of
+2; do not silently promote the four-left F theorem to six left.
+The other eight original obligations remain independent. In
+particular the accepted first-merge conditional reduction is
+unchanged, but its residual (2,1^4,5,1)!=1 remains unproved.
+I5=1 can no longer be proposed as its supporting certificate.
 
-The accepted X_d(6,0)=2 for odd d>=3, X_c(6,0)=1 for even c>=2,
-u=4 strip, and Q(7,0)/Q(6,1) exclusions are reused unchanged.
-General Q!=2, exact Q=3 and the staircase conclusion remain open.
-Use only new named symbolic one-step tables, explicit replies,
-finite DFA identities and source/domain checks. No SG evaluator,
-recursion, game-tree expansion, parameter sweeps, old programs or CI.
-The [current audit](../audit/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REVIEW.md)
-binds separate Reviewer and fresh-context Verifier evidence and
-publication bytes. PR #5 remains Draft; do not merge, synchronize the
-base or modify main.
+Reuse all accepted supports, the completed X_d(6,0)=2 theorem
+for odd d>=3, the even zero-right row for c>=2, and the u=4
+strip. General Q!=2, exact Q=3 and the staircase conclusion
+remain open. Use new named one-step symbolic tables, actual
+replies, conjugation, exact finite DFA identities and source/domain
+checks only. No SG evaluator, recursion, exploratory game tree,
+parameter sweeps, old programs or CI. The
+[current audit](../audit/CRIM4_Q_FIVE_LEFT_EVEN_REVIEW.md)
+binds separate mathematical and publication checks. PR #5 stays
+Draft; do not merge, synchronize the base or modify main.
