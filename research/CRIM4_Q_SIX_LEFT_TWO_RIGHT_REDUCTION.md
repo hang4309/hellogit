@@ -1,14 +1,15 @@
 # Q: the exact eighteen-child reduction for X_d(6,2)
 
 **Current update:** this is the preserved original-parent ledger.
-[Q Section 28](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#28-original-d4-complete-reductions-and-two-short-gap-conditions-30-november-2026)
-continues original D4 through exact support theorems and conditional
-mex reductions, without closing original D4. The latest Bgap test
-has two unresolved children. Accepted M34, D6, D8 and M12 cover
-every odd d>=3, and D7 covers odd d>=5. There remain thirteen
-closed exclusions and five open for odd d>=5: D3,D4,D5,M23,M45.
-At d=3 original D7 additionally remains open, giving twelve closed
-and six open. The original proof body below is preserved.
+[Q Section 29](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#29-both-short-gaps-equal-one-the-a1-shortcut-is-refuted-30-november-2026)
+now proves Bgap=Cgap=1 and A>=3 for every odd d>=3, refuting the
+short A=1 route without closing original D4. The complete D4
+conditional reductions remain valid; its R witness set now excludes A.
+Accepted M34, D6, D8 and M12 cover every odd d>=3, and D7 covers
+odd d>=5. There remain thirteen closed exclusions and five open
+for odd d>=5: D3,D4,D5,M23,M45. At d=3 original D7 additionally
+remains open, giving twelve closed and six open. No original-parent
+obligation was removed. The original proof body below is preserved.
 
 **Status:** independently reviewed for the stated auxiliary lemmas,
 conditional reductions and certificate obstructions. The target

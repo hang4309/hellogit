@@ -1,0 +1,577 @@
+{
+  "scope": {
+    "mathematical_tables": [
+      "R3",
+      "R4",
+      "F3",
+      "F4"
+    ],
+    "raw_operations": 36,
+    "distinct_rows": 20,
+    "pair_obligations": 42,
+    "base_positions": 4,
+    "parity_induction_steps": 8,
+    "U1_reply_edges": 1,
+    "U1_exact_value_assigned": false,
+    "U2_value_assigned": false,
+    "Bgap_value_assigned": false,
+    "D4_closed": false,
+    "author_history_checked": false,
+    "old_program_executed": false,
+    "SG_evaluator_used": false,
+    "parameter_sweep_used": false
+  },
+  "bases": {
+    "R3": {
+      "c": 1,
+      "parent": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "rows": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "conjugate": [
+        2,
+        4
+      ],
+      "conjugate_rows": [
+        2,
+        6
+      ],
+      "accepted_parameter": 4,
+      "value": 0,
+      "source_contract": "two_row_and_S2_bases"
+    },
+    "R4": {
+      "c": 1,
+      "parent": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "rows": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "conjugate": [
+        2,
+        5
+      ],
+      "conjugate_rows": [
+        2,
+        7
+      ],
+      "accepted_parameter": 5,
+      "value": 3,
+      "source_contract": "two_row_and_S2_bases"
+    },
+    "F3": {
+      "c": 1,
+      "parent": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "rows": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        3
+      ],
+      "conjugate": [
+        1,
+        1,
+        4
+      ],
+      "conjugate_rows": [
+        1,
+        2,
+        6
+      ],
+      "accepted_parameter": 4,
+      "value": 2,
+      "source_contract": "two_row_and_S2_bases"
+    },
+    "F4": {
+      "c": 1,
+      "parent": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "rows": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3
+      ],
+      "conjugate": [
+        1,
+        1,
+        5
+      ],
+      "conjugate_rows": [
+        1,
+        2,
+        7
+      ],
+      "accepted_parameter": 5,
+      "value": 1,
+      "source_contract": "two_row_and_S2_bases"
+    }
+  },
+  "parity_steps": {
+    "R3": [
+      {
+        "domain": "even c>=2",
+        "option_values": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "mex": 2,
+        "contracts": [
+          {
+            "contract": "rectangle",
+            "parameter": "c",
+            "minimum_parameter": 2,
+            "parity_parameter": 0,
+            "value": 0
+          },
+          {
+            "contract": "R3",
+            "parameter": "c-1",
+            "minimum_parameter": 1,
+            "parity_parameter": 1,
+            "value": 0
+          },
+          {
+            "contract": "R2",
+            "parameter": "c",
+            "minimum_parameter": 2,
+            "parity_parameter": 0,
+            "value": 1
+          },
+          {
+            "contract": "H3",
+            "parameter": "c",
+            "minimum_parameter": 2,
+            "parity_parameter": 0,
+            "value": 0
+          }
+        ]
+      },
+      {
+        "domain": "odd c>=3",
+        "option_values": [
+          2,
+          2,
+          3,
+          3
+        ],
+        "mex": 0,
+        "contracts": [
+          {
+            "contract": "rectangle",
+            "parameter": "c",
+            "minimum_parameter": 3,
+            "parity_parameter": 1,
+            "value": 2
+          },
+          {
+            "contract": "R3",
+            "parameter": "c-1",
+            "minimum_parameter": 2,
+            "parity_parameter": 0,
+            "value": 2
+          },
+          {
+            "contract": "R2",
+            "parameter": "c",
+            "minimum_parameter": 3,
+            "parity_parameter": 1,
+            "value": 3
+          },
+          {
+            "contract": "H3",
+            "parameter": "c",
+            "minimum_parameter": 3,
+            "parity_parameter": 1,
+            "value": 3
+          }
+        ]
+      }
+    ],
+    "R4": [
+      {
+        "domain": "even c>=2",
+        "option_values": [
+          0,
+          3,
+          2,
+          3
+        ],
+        "mex": 1,
+        "contracts": [
+          {
+            "contract": "rectangle",
+            "parameter": "c",
+            "minimum_parameter": 2,
+            "parity_parameter": 0,
+            "value": 0
+          },
+          {
+            "contract": "R4",
+            "parameter": "c-1",
+            "minimum_parameter": 1,
+            "parity_parameter": 1,
+            "value": 3
+          },
+          {
+            "contract": "R3",
+            "parameter": "c",
+            "minimum_parameter": 2,
+            "parity_parameter": 0,
+            "value": 2
+          },
+          {
+            "contract": "H4",
+            "parameter": "c",
+            "minimum_parameter": 2,
+            "parity_parameter": 0,
+            "value": 3
+          }
+        ]
+      },
+      {
+        "domain": "odd c>=3",
+        "option_values": [
+          2,
+          1,
+          0,
+          0
+        ],
+        "mex": 3,
+        "contracts": [
+          {
+            "contract": "rectangle",
+            "parameter": "c",
+            "minimum_parameter": 3,
+            "parity_parameter": 1,
+            "value": 2
+          },
+          {
+            "contract": "R4",
+            "parameter": "c-1",
+            "minimum_parameter": 2,
+            "parity_parameter": 0,
+            "value": 1
+          },
+          {
+            "contract": "R3",
+            "parameter": "c",
+            "minimum_parameter": 3,
+            "parity_parameter": 1,
+            "value": 0
+          },
+          {
+            "contract": "H4",
+            "parameter": "c",
+            "minimum_parameter": 3,
+            "parity_parameter": 1,
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "F3": [
+      {
+        "domain": "even c>=2",
+        "option_values": [
+          3,
+          2,
+          2,
+          2,
+          3,
+          0
+        ],
+        "mex": 1,
+        "contracts": [
+          {
+            "contract": "two_increment",
+            "parameter": "c",
+            "minimum_parameter": 2,
+            "parity_parameter": 0,
+            "value": 3
+          },
+          {
+            "contract": "F3",
+            "parameter": "c-1",
+            "minimum_parameter": 1,
+            "parity_parameter": 1,
+            "value": 2
+          },
+          {
+            "contract": "R3",
+            "parameter": "c",
+            "minimum_parameter": 2,
+            "parity_parameter": 0,
+            "value": 2
+          },
+          {
+            "contract": "F2",
+            "parameter": "c",
+            "minimum_parameter": 2,
+            "parity_parameter": 0,
+            "value": 2
+          },
+          {
+            "contract": "H3",
+            "parameter": "c+1",
+            "minimum_parameter": 3,
+            "parity_parameter": 1,
+            "value": 3
+          },
+          {
+            "contract": "H3",
+            "parameter": "c",
+            "minimum_parameter": 2,
+            "parity_parameter": 0,
+            "value": 0
+          }
+        ]
+      },
+      {
+        "domain": "odd c>=3",
+        "option_values": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          3
+        ],
+        "mex": 2,
+        "contracts": [
+          {
+            "contract": "two_increment",
+            "parameter": "c",
+            "minimum_parameter": 3,
+            "parity_parameter": 1,
+            "value": 0
+          },
+          {
+            "contract": "F3",
+            "parameter": "c-1",
+            "minimum_parameter": 2,
+            "parity_parameter": 0,
+            "value": 1
+          },
+          {
+            "contract": "R3",
+            "parameter": "c",
+            "minimum_parameter": 3,
+            "parity_parameter": 1,
+            "value": 0
+          },
+          {
+            "contract": "F2",
+            "parameter": "c",
+            "minimum_parameter": 3,
+            "parity_parameter": 1,
+            "value": 1
+          },
+          {
+            "contract": "H3",
+            "parameter": "c+1",
+            "minimum_parameter": 4,
+            "parity_parameter": 0,
+            "value": 0
+          },
+          {
+            "contract": "H3",
+            "parameter": "c",
+            "minimum_parameter": 3,
+            "parity_parameter": 1,
+            "value": 3
+          }
+        ]
+      }
+    ],
+    "F4": [
+      {
+        "domain": "even c>=2",
+        "option_values": [
+          3,
+          1,
+          1,
+          1,
+          0,
+          3
+        ],
+        "mex": 2,
+        "contracts": [
+          {
+            "contract": "two_increment",
+            "parameter": "c",
+            "minimum_parameter": 2,
+            "parity_parameter": 0,
+            "value": 3
+          },
+          {
+            "contract": "F4",
+            "parameter": "c-1",
+            "minimum_parameter": 1,
+            "parity_parameter": 1,
+            "value": 1
+          },
+          {
+            "contract": "R4",
+            "parameter": "c",
+            "minimum_parameter": 2,
+            "parity_parameter": 0,
+            "value": 1
+          },
+          {
+            "contract": "F3",
+            "parameter": "c",
+            "minimum_parameter": 2,
+            "parity_parameter": 0,
+            "value": 1
+          },
+          {
+            "contract": "H4",
+            "parameter": "c+1",
+            "minimum_parameter": 3,
+            "parity_parameter": 1,
+            "value": 0
+          },
+          {
+            "contract": "H4",
+            "parameter": "c",
+            "minimum_parameter": 2,
+            "parity_parameter": 0,
+            "value": 3
+          }
+        ]
+      },
+      {
+        "domain": "odd c>=3",
+        "option_values": [
+          0,
+          2,
+          3,
+          2,
+          3,
+          0
+        ],
+        "mex": 1,
+        "contracts": [
+          {
+            "contract": "two_increment",
+            "parameter": "c",
+            "minimum_parameter": 3,
+            "parity_parameter": 1,
+            "value": 0
+          },
+          {
+            "contract": "F4",
+            "parameter": "c-1",
+            "minimum_parameter": 2,
+            "parity_parameter": 0,
+            "value": 2
+          },
+          {
+            "contract": "R4",
+            "parameter": "c",
+            "minimum_parameter": 3,
+            "parity_parameter": 1,
+            "value": 3
+          },
+          {
+            "contract": "F3",
+            "parameter": "c",
+            "minimum_parameter": 3,
+            "parity_parameter": 1,
+            "value": 2
+          },
+          {
+            "contract": "H4",
+            "parameter": "c+1",
+            "minimum_parameter": 4,
+            "parity_parameter": 0,
+            "value": 3
+          },
+          {
+            "contract": "H4",
+            "parameter": "c",
+            "minimum_parameter": 3,
+            "parity_parameter": 1,
+            "value": 0
+          }
+        ]
+      }
+    ]
+  },
+  "U1_edge": {
+    "parent": "(1,0,0,1,0,c,1)",
+    "operation": "D4",
+    "target": "(1,0,0,0,0,c,1)",
+    "domain": "odd d>=3",
+    "target_value": 1,
+    "conclusion": "G(U1)!=1; no other exact U1 value asserted"
+  },
+  "unpromoted_U2_seed": {
+    "prefix": "ENNNENEN",
+    "q": 3,
+    "minimum": 2,
+    "exponent": 1,
+    "r": 6,
+    "EE_r": 11,
+    "EE_fixed": false,
+    "tail": "NEN",
+    "orbit": [
+      6,
+      11
+    ],
+    "cycle_start": 1,
+    "tail_states": [
+      3,
+      9
+    ]
+  },
+  "failed_checks": []
+}
+INDEPENDENT_U1_REVIEW_CHECKER_COMPLETED

@@ -1,0 +1,71 @@
+SOURCE CRIM4_COMPOSITION_GAME.md 4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67
+SOURCE crim4_family_automaton_check.py 74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66
+SOURCE CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md 8b8edb6232abf95dd0000267d123f4fda0032efaf223530adc88b1369ea16fb1
+SOURCE CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md 2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e
+SOURCE CRIM4_Q_TERMINAL_TWO_SUPPORT.md 63231e2d79b2bf7d7cdca530aeb1258da2cb1a70dbe9171a16013dc53af98b2f
+SOURCE CRIM4_Q_SECOND_ZERO_LAST_REPLY.md ddf2afbdeaa7e46d7b9857f3cd4090049257addda81679b63dd938c957a3b2bd
+SOURCE CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md 39894967d3afb38ec7c3937ba17ff3bd679df31a2bf8f6e6b3edef63e9b88126
+
+TABLE U1_odd (1,0,0,1,0,p,1) lower 3 parity 1
+raw_operations 11 distinct_children 8
+D1 (1,0,p,1) {"EE_fixed": true, "P": false, "q": 7, "r": 8, "seed_exp": 3, "state": 5, "u": "ENN", "v": "NEN"}
+D4 (1,0,0,0,0,p,1) {"EE_fixed": true, "P": false, "q": 3, "r": 11, "seed_exp": 3, "state": 9, "u": "ENNNNN", "v": "NEN"}
+D6 (1,0,0,1,0,p-1,1) {"EE_fixed": true, "P": true, "q": 13, "r": 12, "seed_exp": 2, "state": 14, "u": "ENNNENN", "v": "NEN"}
+D7 (1,0,0,1,0,p,0) {"EE_fixed": true, "P": false, "q": 13, "r": 15, "seed_exp": 3, "state": 9, "u": "ENNNENN", "v": "NN"}
+M12,M23,M34 (1,0,1,0,p,1) {"EE_fixed": true, "P": true, "q": 2, "r": 4, "seed_exp": 3, "state": 2, "u": "ENNENN", "v": "NEN"}
+M45,M56 (1,0,0,1,p,1) {"EE_fixed": true, "P": true, "q": 10, "r": 4, "seed_exp": 3, "state": 2, "u": "ENNNEN", "v": "NEN"}
+M67 (1,0,0,1,0,p+1) {"EE_fixed": true, "P": false, "q": 13, "r": 12, "seed_exp": 4, "state": 9, "u": "ENNNENN", "v": "N"}
+drop (1,0,0,1,0,p) {"EE_fixed": true, "P": false, "q": 13, "r": 15, "seed_exp": 3, "state": 12, "u": "ENNNENN", "v": "N"}
+affine_distinct_row_comparisons 28 additional_collisions 0
+
+TABLE U2_even (1,0,0,1,1,p,1) lower 2 parity 0
+raw_operations 12 distinct_children 10
+D1 (1,1,p,1) {"EE_fixed": true, "P": false, "q": 10, "r": 2, "seed_exp": 2, "state": 5, "u": "ENEN", "v": "NEN"}
+D4 (1,0,0,0,1,p,1) {"EE_fixed": true, "P": false, "q": 5, "r": 5, "seed_exp": 2, "state": 8, "u": "ENNNNEN", "v": "NEN"}
+D5 (1,0,0,1,0,p,1) {"EE_fixed": true, "P": true, "q": 13, "r": 12, "seed_exp": 2, "state": 14, "u": "ENNNENN", "v": "NEN"}
+D6 (1,0,0,1,1,p-1,1) {"EE_fixed": false, "P": false, "q": 3, "r": 6, "seed_exp": 1, "state": 3, "u": "ENNNENEN", "v": "NEN"}
+D7 (1,0,0,1,1,p,0) {"EE_fixed": true, "P": false, "q": 3, "r": 9, "seed_exp": 2, "state": 9, "u": "ENNNENEN", "v": "NN"}
+M12,M23,M34 (1,0,1,1,p,1) {"EE_fixed": true, "P": false, "q": 5, "r": 5, "seed_exp": 2, "state": 8, "u": "ENNENEN", "v": "NEN"}
+M45 (1,0,0,2,p,1) {"EE_fixed": true, "P": true, "q": 12, "r": 12, "seed_exp": 2, "state": 14, "u": "ENNNEEN", "v": "NEN"}
+M56 (1,0,0,1,p+1,1) {"EE_fixed": true, "P": true, "q": 10, "r": 4, "seed_exp": 3, "state": 2, "u": "ENNNEN", "v": "NEN"}
+M67 (1,0,0,1,1,p+1) {"EE_fixed": true, "P": true, "q": 3, "r": 11, "seed_exp": 3, "state": 14, "u": "ENNNENEN", "v": "N"}
+drop (1,0,0,1,1,p) {"EE_fixed": true, "P": false, "q": 3, "r": 9, "seed_exp": 2, "state": 12, "u": "ENNNENEN", "v": "N"}
+affine_distinct_row_comparisons 45 additional_collisions 0
+
+TABLE R3_positive_ge2 (1,0,0,0,p,0) lower 2 parity None
+raw_operations 8 distinct_children 4
+D1 (p,0) 
+D5 (1,0,0,0,p-1,0) 
+M12,M23,M34,M45 (1,0,0,p,0) 
+M56,drop (1,0,0,0,p) 
+affine_distinct_row_comparisons 6 additional_collisions 0
+
+TABLE R4_positive_ge2 (1,0,0,0,0,p,0) lower 2 parity None
+raw_operations 9 distinct_children 4
+D1 (p,0) 
+D6 (1,0,0,0,0,p-1,0) 
+M12,M23,M34,M45,M56 (1,0,0,0,p,0) 
+M67,drop (1,0,0,0,0,p) 
+affine_distinct_row_comparisons 6 additional_collisions 0
+
+TABLE F3_positive_ge2 (1,0,0,0,p,1) lower 2 parity None
+raw_operations 9 distinct_children 6
+D1 (p,1) 
+D5 (1,0,0,0,p-1,1) 
+D6 (1,0,0,0,p,0) 
+M12,M23,M34,M45 (1,0,0,p,1) 
+M56 (1,0,0,0,p+1) 
+drop (1,0,0,0,p) 
+affine_distinct_row_comparisons 15 additional_collisions 0
+
+TABLE F4_positive_ge2 (1,0,0,0,0,p,1) lower 2 parity None
+raw_operations 10 distinct_children 6
+D1 (p,1) 
+D6 (1,0,0,0,0,p-1,1) 
+D7 (1,0,0,0,0,p,0) 
+M12,M23,M34,M45,M56 (1,0,0,0,p,1) 
+M67 (1,0,0,0,0,p+1) 
+drop (1,0,0,0,0,p) 
+affine_distinct_row_comparisons 15 additional_collisions 0
+
+One-step bookkeeping completed. No positive SG value is assigned by this script.

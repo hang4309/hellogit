@@ -1,0 +1,242 @@
+TABLE R3: source=(1,0,0,0,t,0), min=2, parity=None; raw=8, distinct=4
+  D1 -> (t,0)
+  D5 -> (1,0,0,0,t-1,0)
+  M12,M23,M34,M45 -> (1,0,0,t,0)
+  M56,drop -> (1,0,0,0,t)
+  EQUALITY (t,0) == (1,0,0,0,t-1,0): EMPTY:length
+  EQUALITY (t,0) == (1,0,0,t,0): EMPTY:length
+  EQUALITY (t,0) == (1,0,0,0,t): EMPTY:length
+  EQUALITY (1,0,0,0,t-1,0) == (1,0,0,t,0): EMPTY:length
+  EQUALITY (1,0,0,0,t-1,0) == (1,0,0,0,t): EMPTY:length
+  EQUALITY (1,0,0,t,0) == (1,0,0,0,t): EMPTY:root_outside:0
+  Full-domain distinct-row comparisons: 6; every equality domain is empty.
+TABLE R4: source=(1,0,0,0,0,t,0), min=2, parity=None; raw=9, distinct=4
+  D1 -> (t,0)
+  D6 -> (1,0,0,0,0,t-1,0)
+  M12,M23,M34,M45,M56 -> (1,0,0,0,t,0)
+  M67,drop -> (1,0,0,0,0,t)
+  EQUALITY (t,0) == (1,0,0,0,0,t-1,0): EMPTY:length
+  EQUALITY (t,0) == (1,0,0,0,t,0): EMPTY:length
+  EQUALITY (t,0) == (1,0,0,0,0,t): EMPTY:length
+  EQUALITY (1,0,0,0,0,t-1,0) == (1,0,0,0,t,0): EMPTY:length
+  EQUALITY (1,0,0,0,0,t-1,0) == (1,0,0,0,0,t): EMPTY:length
+  EQUALITY (1,0,0,0,t,0) == (1,0,0,0,0,t): EMPTY:root_outside:0
+  Full-domain distinct-row comparisons: 6; every equality domain is empty.
+TABLE F3: source=(1,0,0,0,t,1), min=2, parity=None; raw=9, distinct=6
+  D1 -> (t,1)
+  D5 -> (1,0,0,0,t-1,1)
+  D6 -> (1,0,0,0,t,0)
+  M12,M23,M34,M45 -> (1,0,0,t,1)
+  M56 -> (1,0,0,0,t+1)
+  drop -> (1,0,0,0,t)
+  EQUALITY (t,1) == (1,0,0,0,t-1,1): EMPTY:length
+  EQUALITY (t,1) == (1,0,0,0,t,0): EMPTY:length
+  EQUALITY (t,1) == (1,0,0,t,1): EMPTY:length
+  EQUALITY (t,1) == (1,0,0,0,t+1): EMPTY:length
+  EQUALITY (t,1) == (1,0,0,0,t): EMPTY:length
+  EQUALITY (1,0,0,0,t-1,1) == (1,0,0,0,t,0): EMPTY:constant
+  EQUALITY (1,0,0,0,t-1,1) == (1,0,0,t,1): EMPTY:length
+  EQUALITY (1,0,0,0,t-1,1) == (1,0,0,0,t+1): EMPTY:length
+  EQUALITY (1,0,0,0,t-1,1) == (1,0,0,0,t): EMPTY:length
+  EQUALITY (1,0,0,0,t,0) == (1,0,0,t,1): EMPTY:length
+  EQUALITY (1,0,0,0,t,0) == (1,0,0,0,t+1): EMPTY:length
+  EQUALITY (1,0,0,0,t,0) == (1,0,0,0,t): EMPTY:length
+  EQUALITY (1,0,0,t,1) == (1,0,0,0,t+1): EMPTY:root_outside:0
+  EQUALITY (1,0,0,t,1) == (1,0,0,0,t): EMPTY:inconsistent
+  EQUALITY (1,0,0,0,t+1) == (1,0,0,0,t): EMPTY:constant
+  Full-domain distinct-row comparisons: 15; every equality domain is empty.
+TABLE F4: source=(1,0,0,0,0,t,1), min=2, parity=None; raw=10, distinct=6
+  D1 -> (t,1)
+  D6 -> (1,0,0,0,0,t-1,1)
+  D7 -> (1,0,0,0,0,t,0)
+  M12,M23,M34,M45,M56 -> (1,0,0,0,t,1)
+  M67 -> (1,0,0,0,0,t+1)
+  drop -> (1,0,0,0,0,t)
+  EQUALITY (t,1) == (1,0,0,0,0,t-1,1): EMPTY:length
+  EQUALITY (t,1) == (1,0,0,0,0,t,0): EMPTY:length
+  EQUALITY (t,1) == (1,0,0,0,t,1): EMPTY:length
+  EQUALITY (t,1) == (1,0,0,0,0,t+1): EMPTY:length
+  EQUALITY (t,1) == (1,0,0,0,0,t): EMPTY:length
+  EQUALITY (1,0,0,0,0,t-1,1) == (1,0,0,0,0,t,0): EMPTY:constant
+  EQUALITY (1,0,0,0,0,t-1,1) == (1,0,0,0,t,1): EMPTY:length
+  EQUALITY (1,0,0,0,0,t-1,1) == (1,0,0,0,0,t+1): EMPTY:length
+  EQUALITY (1,0,0,0,0,t-1,1) == (1,0,0,0,0,t): EMPTY:length
+  EQUALITY (1,0,0,0,0,t,0) == (1,0,0,0,t,1): EMPTY:length
+  EQUALITY (1,0,0,0,0,t,0) == (1,0,0,0,0,t+1): EMPTY:length
+  EQUALITY (1,0,0,0,0,t,0) == (1,0,0,0,0,t): EMPTY:length
+  EQUALITY (1,0,0,0,t,1) == (1,0,0,0,0,t+1): EMPTY:root_outside:0
+  EQUALITY (1,0,0,0,t,1) == (1,0,0,0,0,t): EMPTY:inconsistent
+  EQUALITY (1,0,0,0,0,t+1) == (1,0,0,0,0,t): EMPTY:constant
+  Full-domain distinct-row comparisons: 15; every equality domain is empty.
+TABLE E: source=(1,0,0,0,1,t), min=1, parity=None; raw=9, distinct=6
+  D1 -> (1,t)
+  D5 -> (1,0,0,0,0,t)
+  D6 -> (1,0,0,0,1,t-1)
+  M12,M23,M34,M45 -> (1,0,0,1,t)
+  M56 -> (1,0,0,0,t+1)
+  drop -> (1,0,0,0,1)
+  EQUALITY (1,t) == (1,0,0,0,0,t): EMPTY:length
+  EQUALITY (1,t) == (1,0,0,0,1,t-1): EMPTY:length
+  EQUALITY (1,t) == (1,0,0,1,t): EMPTY:length
+  EQUALITY (1,t) == (1,0,0,0,t+1): EMPTY:length
+  EQUALITY (1,t) == (1,0,0,0,1): EMPTY:length
+  EQUALITY (1,0,0,0,0,t) == (1,0,0,0,1,t-1): EMPTY:constant
+  EQUALITY (1,0,0,0,0,t) == (1,0,0,1,t): EMPTY:length
+  EQUALITY (1,0,0,0,0,t) == (1,0,0,0,t+1): EMPTY:length
+  EQUALITY (1,0,0,0,0,t) == (1,0,0,0,1): EMPTY:length
+  EQUALITY (1,0,0,0,1,t-1) == (1,0,0,1,t): EMPTY:length
+  EQUALITY (1,0,0,0,1,t-1) == (1,0,0,0,t+1): EMPTY:length
+  EQUALITY (1,0,0,0,1,t-1) == (1,0,0,0,1): EMPTY:length
+  EQUALITY (1,0,0,1,t) == (1,0,0,0,t+1): EMPTY:constant
+  EQUALITY (1,0,0,1,t) == (1,0,0,0,1): EMPTY:constant
+  EQUALITY (1,0,0,0,t+1) == (1,0,0,0,1): EMPTY:root_outside:0
+  Full-domain distinct-row comparisons: 15; every equality domain is empty.
+TABLE V_even: source=(1,0,0,0,1,t,1), min=2, parity=0; raw=11, distinct=8
+  D1 -> (1,t,1)
+  D5 -> (1,0,0,0,0,t,1)
+  D6 -> (1,0,0,0,1,t-1,1)
+  D7 -> (1,0,0,0,1,t,0)
+  M12,M23,M34,M45 -> (1,0,0,1,t,1)
+  M56 -> (1,0,0,0,t+1,1)
+  M67 -> (1,0,0,0,1,t+1)
+  drop -> (1,0,0,0,1,t)
+  EQUALITY (1,t,1) == (1,0,0,0,0,t,1): EMPTY:length
+  EQUALITY (1,t,1) == (1,0,0,0,1,t-1,1): EMPTY:length
+  EQUALITY (1,t,1) == (1,0,0,0,1,t,0): EMPTY:length
+  EQUALITY (1,t,1) == (1,0,0,1,t,1): EMPTY:length
+  EQUALITY (1,t,1) == (1,0,0,0,t+1,1): EMPTY:length
+  EQUALITY (1,t,1) == (1,0,0,0,1,t+1): EMPTY:length
+  EQUALITY (1,t,1) == (1,0,0,0,1,t): EMPTY:length
+  EQUALITY (1,0,0,0,0,t,1) == (1,0,0,0,1,t-1,1): EMPTY:constant
+  EQUALITY (1,0,0,0,0,t,1) == (1,0,0,0,1,t,0): EMPTY:constant
+  EQUALITY (1,0,0,0,0,t,1) == (1,0,0,1,t,1): EMPTY:length
+  EQUALITY (1,0,0,0,0,t,1) == (1,0,0,0,t+1,1): EMPTY:length
+  EQUALITY (1,0,0,0,0,t,1) == (1,0,0,0,1,t+1): EMPTY:length
+  EQUALITY (1,0,0,0,0,t,1) == (1,0,0,0,1,t): EMPTY:length
+  EQUALITY (1,0,0,0,1,t-1,1) == (1,0,0,0,1,t,0): EMPTY:constant
+  EQUALITY (1,0,0,0,1,t-1,1) == (1,0,0,1,t,1): EMPTY:length
+  EQUALITY (1,0,0,0,1,t-1,1) == (1,0,0,0,t+1,1): EMPTY:length
+  EQUALITY (1,0,0,0,1,t-1,1) == (1,0,0,0,1,t+1): EMPTY:length
+  EQUALITY (1,0,0,0,1,t-1,1) == (1,0,0,0,1,t): EMPTY:length
+  EQUALITY (1,0,0,0,1,t,0) == (1,0,0,1,t,1): EMPTY:length
+  EQUALITY (1,0,0,0,1,t,0) == (1,0,0,0,t+1,1): EMPTY:length
+  EQUALITY (1,0,0,0,1,t,0) == (1,0,0,0,1,t+1): EMPTY:length
+  EQUALITY (1,0,0,0,1,t,0) == (1,0,0,0,1,t): EMPTY:length
+  EQUALITY (1,0,0,1,t,1) == (1,0,0,0,t+1,1): EMPTY:constant
+  EQUALITY (1,0,0,1,t,1) == (1,0,0,0,1,t+1): EMPTY:constant
+  EQUALITY (1,0,0,1,t,1) == (1,0,0,0,1,t): EMPTY:constant
+  EQUALITY (1,0,0,0,t+1,1) == (1,0,0,0,1,t+1): EMPTY:root_outside:0
+  EQUALITY (1,0,0,0,t+1,1) == (1,0,0,0,1,t): EMPTY:inconsistent
+  EQUALITY (1,0,0,0,1,t+1) == (1,0,0,0,1,t): EMPTY:constant
+  Full-domain distinct-row comparisons: 28; every equality domain is empty.
+TABLE Bgap_odd_old_conditional_transfer: source=(1,0,0,1,1,t,1), min=3, parity=1; raw=12, distinct=10
+  D1 -> (1,1,t,1)
+  D4 -> (1,0,0,0,1,t,1)
+  D5 -> (1,0,0,1,0,t,1)
+  D6 -> (1,0,0,1,1,t-1,1)
+  D7 -> (1,0,0,1,1,t,0)
+  M12,M23,M34 -> (1,0,1,1,t,1)
+  M45 -> (1,0,0,2,t,1)
+  M56 -> (1,0,0,1,t+1,1)
+  M67 -> (1,0,0,1,1,t+1)
+  drop -> (1,0,0,1,1,t)
+  EQUALITY (1,1,t,1) == (1,0,0,0,1,t,1): EMPTY:length
+  EQUALITY (1,1,t,1) == (1,0,0,1,0,t,1): EMPTY:length
+  EQUALITY (1,1,t,1) == (1,0,0,1,1,t-1,1): EMPTY:length
+  EQUALITY (1,1,t,1) == (1,0,0,1,1,t,0): EMPTY:length
+  EQUALITY (1,1,t,1) == (1,0,1,1,t,1): EMPTY:length
+  EQUALITY (1,1,t,1) == (1,0,0,2,t,1): EMPTY:length
+  EQUALITY (1,1,t,1) == (1,0,0,1,t+1,1): EMPTY:length
+  EQUALITY (1,1,t,1) == (1,0,0,1,1,t+1): EMPTY:length
+  EQUALITY (1,1,t,1) == (1,0,0,1,1,t): EMPTY:length
+  EQUALITY (1,0,0,0,1,t,1) == (1,0,0,1,0,t,1): EMPTY:constant
+  EQUALITY (1,0,0,0,1,t,1) == (1,0,0,1,1,t-1,1): EMPTY:constant
+  EQUALITY (1,0,0,0,1,t,1) == (1,0,0,1,1,t,0): EMPTY:constant
+  EQUALITY (1,0,0,0,1,t,1) == (1,0,1,1,t,1): EMPTY:length
+  EQUALITY (1,0,0,0,1,t,1) == (1,0,0,2,t,1): EMPTY:length
+  EQUALITY (1,0,0,0,1,t,1) == (1,0,0,1,t+1,1): EMPTY:length
+  EQUALITY (1,0,0,0,1,t,1) == (1,0,0,1,1,t+1): EMPTY:length
+  EQUALITY (1,0,0,0,1,t,1) == (1,0,0,1,1,t): EMPTY:length
+  EQUALITY (1,0,0,1,0,t,1) == (1,0,0,1,1,t-1,1): EMPTY:constant
+  EQUALITY (1,0,0,1,0,t,1) == (1,0,0,1,1,t,0): EMPTY:constant
+  EQUALITY (1,0,0,1,0,t,1) == (1,0,1,1,t,1): EMPTY:length
+  EQUALITY (1,0,0,1,0,t,1) == (1,0,0,2,t,1): EMPTY:length
+  EQUALITY (1,0,0,1,0,t,1) == (1,0,0,1,t+1,1): EMPTY:length
+  EQUALITY (1,0,0,1,0,t,1) == (1,0,0,1,1,t+1): EMPTY:length
+  EQUALITY (1,0,0,1,0,t,1) == (1,0,0,1,1,t): EMPTY:length
+  EQUALITY (1,0,0,1,1,t-1,1) == (1,0,0,1,1,t,0): EMPTY:constant
+  EQUALITY (1,0,0,1,1,t-1,1) == (1,0,1,1,t,1): EMPTY:length
+  EQUALITY (1,0,0,1,1,t-1,1) == (1,0,0,2,t,1): EMPTY:length
+  EQUALITY (1,0,0,1,1,t-1,1) == (1,0,0,1,t+1,1): EMPTY:length
+  EQUALITY (1,0,0,1,1,t-1,1) == (1,0,0,1,1,t+1): EMPTY:length
+  EQUALITY (1,0,0,1,1,t-1,1) == (1,0,0,1,1,t): EMPTY:length
+  EQUALITY (1,0,0,1,1,t,0) == (1,0,1,1,t,1): EMPTY:length
+  EQUALITY (1,0,0,1,1,t,0) == (1,0,0,2,t,1): EMPTY:length
+  EQUALITY (1,0,0,1,1,t,0) == (1,0,0,1,t+1,1): EMPTY:length
+  EQUALITY (1,0,0,1,1,t,0) == (1,0,0,1,1,t+1): EMPTY:length
+  EQUALITY (1,0,0,1,1,t,0) == (1,0,0,1,1,t): EMPTY:length
+  EQUALITY (1,0,1,1,t,1) == (1,0,0,2,t,1): EMPTY:constant
+  EQUALITY (1,0,1,1,t,1) == (1,0,0,1,t+1,1): EMPTY:constant
+  EQUALITY (1,0,1,1,t,1) == (1,0,0,1,1,t+1): EMPTY:constant
+  EQUALITY (1,0,1,1,t,1) == (1,0,0,1,1,t): EMPTY:constant
+  EQUALITY (1,0,0,2,t,1) == (1,0,0,1,t+1,1): EMPTY:constant
+  EQUALITY (1,0,0,2,t,1) == (1,0,0,1,1,t+1): EMPTY:constant
+  EQUALITY (1,0,0,2,t,1) == (1,0,0,1,1,t): EMPTY:constant
+  EQUALITY (1,0,0,1,t+1,1) == (1,0,0,1,1,t+1): EMPTY:root_outside:0
+  EQUALITY (1,0,0,1,t+1,1) == (1,0,0,1,1,t): EMPTY:inconsistent
+  EQUALITY (1,0,0,1,1,t+1) == (1,0,0,1,1,t): EMPTY:constant
+  Full-domain distinct-row comparisons: 45; every equality domain is empty.
+PROMOTED SIX TABLE TOTALS {"distinct": 34, "pairs": 85, "raw": 56}
+OLD CONDITIONAL BGAP TRANSPORT TABLE {"distinct": 10, "pairs": 45, "raw": 12}
+BASE R3(1): rows=(1, 1, 1, 1, 2, 2); transpose_rows=(2, 6); increments=(2, 4); accepted_S2_value=0
+BASE R4(1): rows=(1, 1, 1, 1, 1, 2, 2); transpose_rows=(2, 7); increments=(2, 5); accepted_S2_value=3
+BASE F3(1): rows=(1, 1, 1, 1, 2, 3); transpose_rows=(1, 2, 6); increments=(1, 1, 4); accepted_S2_value=2
+BASE F4(1): rows=(1, 1, 1, 1, 1, 2, 3); transpose_rows=(1, 2, 7); increments=(1, 1, 5); accepted_S2_value=1
+BASE E(0): rows=(1, 1, 1, 1, 2, 2); transpose_rows=(2, 6); increments=(2, 4); accepted_S2_value=0
+PARITY R3 c=even>=2: displayed_values=(0, 0, 1, 0); mex=2; previous_parameter_parity=1
+PARITY R4 c=even>=2: displayed_values=(0, 3, 2, 3); mex=1; previous_parameter_parity=1
+PARITY F3 c=even>=2: displayed_values=(3, 2, 2, 2, 3, 0); mex=1; previous_parameter_parity=1
+PARITY F4 c=even>=2: displayed_values=(3, 1, 1, 1, 0, 3); mex=2; previous_parameter_parity=1
+PARITY E c=even>=2: displayed_values=(3, 3, 2, 2, 3, 3); mex=0; previous_parameter_parity=1
+PARITY R3 c=odd>=3: displayed_values=(2, 2, 3, 3); mex=0; previous_parameter_parity=0
+PARITY R4 c=odd>=3: displayed_values=(2, 1, 0, 0); mex=3; previous_parameter_parity=0
+PARITY F3 c=odd>=3: displayed_values=(0, 1, 0, 1, 0, 3); mex=2; previous_parameter_parity=0
+PARITY F4 c=odd>=3: displayed_values=(0, 2, 3, 2, 3, 0); mex=1; previous_parameter_parity=0
+PARITY E c=odd>=3: displayed_values=(0, 0, 0, 1, 0, 3); mex=2; previous_parameter_parity=0
+PARITY E c=1: actual_E0=0; displayed_values=(0, 0, 0, 1, 0, 3); mex=2
+Induction rank: c-1 within each fixed R3,R4,F3,F4,E family; actual c=1 bases (E starts c=0) anchor every first step.
+DFA V D1: u=EN, q=3, seed=2, r=9, EE(r)=9, v=NEN, final=12, P=False
+DFA V D5: u=ENNNNN, q=3, seed=2, r=9, EE(r)=9, v=NEN, final=12, P=False
+DFA V D6: u=ENNNNEN, q=5, seed=1, r=8, EE(r)=8, v=NEN, final=5, P=False
+DFA V D7: u=ENNNNEN, q=5, seed=2, r=5, EE(r)=5, v=NN, final=5, P=False
+DFA V M12-M45: u=ENNNEN, q=10, seed=2, r=2, EE(r)=2, v=NEN, final=5, P=False
+DFA V M56: u=ENNNN, q=7, seed=3, r=8, EE(r)=8, v=NEN, final=5, P=False
+DFA V M67: u=ENNNNEN, q=5, seed=3, r=8, EE(r)=8, v=N, final=5, P=False
+DFA V drop: u=ENNNNEN, q=5, seed=2, r=5, EE(r)=5, v=N, final=2, P=True
+DFA Bgap D1: u=ENEN, q=10, seed=3, r=4, EE(r)=4, v=NEN, final=2, P=True
+DFA Bgap drop: u=ENNNENEN, q=3, seed=3, r=11, EE(r)=11, v=N, final=14, P=True
+DFA A M23: u=ENENENEN, q=10, seed=3, r=4, EE(r)=4, v=NEN, final=2, P=True
+All eleven profiles use fixed seed plus the exact EE identity; no parameter sweep or SG inference from rejecting states.
+EDGE U1 obstruction: (1,0,0,1,0,t,1) --D4--> (1,0,0,0,0,t,1); legal throughout minimum=3, parity=1
+EDGE U2 obstruction: (1,0,0,1,1,t-1,1) --D4--> (1,0,0,0,1,t-1,1); legal throughout minimum=3, parity=1
+EDGE V D6 reply: (1,0,0,0,1,t-1,1) --D1--> (1,t-1,1); legal throughout minimum=2, parity=0
+EDGE V D7 reply: (1,0,0,0,1,t,0) --D1--> (1,t,0); legal throughout minimum=2, parity=0
+EDGE V common merge reply: (1,0,0,1,t,1) --D4--> (1,0,0,0,t,1); legal throughout minimum=2, parity=0
+EDGE Bgap D4 reply: (1,0,0,0,1,t,1) --D1--> (1,t,1); legal throughout minimum=3, parity=1
+EDGE Bgap M45 reply: (1,0,0,2,t,1) --M56--> (1,0,0,2,t+1); legal throughout minimum=3, parity=1
+EDGE Bgap M67 reply: (1,0,0,1,1,t+1) --M56--> (1,0,0,1,t+2); legal throughout minimum=3, parity=1
+EDGE old U3 reply: (1,0,0,1,1,t,0) --M45--> (1,0,0,2,t,0); legal throughout minimum=3, parity=1
+EDGE old U4 reply: (1,0,1,1,t,1) --M12--> (1,1,1,t,1); legal throughout minimum=3, parity=1
+EDGE old U5 reply: (1,0,0,1,t+1,1) --M56--> (1,0,0,1,t+2); legal throughout minimum=3, parity=1
+EDGE A zero witness: (1,1,0,1,1,t,1) --M23--> (1,1,1,1,t,1); legal throughout minimum=3, parity=1
+EDGE A one witness: (1,1,0,1,1,t,1) --D2--> (1,0,0,1,1,t,1); legal throughout minimum=3, parity=1
+EDGE A two witness: (1,1,0,1,1,t,1) --drop--> (1,1,0,1,1,t); legal throughout minimum=3, parity=1
+V mex: all eight children avoid one; drop E(c)=0 exists; hence V_even=1. No V_odd value is used.
+Endpoint calls: c=2 gives K(c-1)=K1, L2, F3(2), F3(3), F4(2), E(2), E(3); all proved or accepted domains include them.
+d=3 gives U1 D4 -> F4(3), U2 D4 -> V2; OldB(3)=2 is inside the accepted odd>=3 domain.
+Bgap equivalence: zero is present; every child except U1/U2 is certified !=1; therefore Bgap=1 iff U1!=1 AND U2!=1.
+Substituting both exclusions yields Bgap=1, never Bgap!=1. Its negation is the disjunction U1=1 OR U2=1.
+A has three actual options with respective values 0,1,2; mex therefore >=3, with no exact A value assigned.
+ACYCLIC dependency order: old -> old_even_S -> E -> R3 -> old_J -> F3 -> R4 -> old_W -> F4 -> old_B_equivalence -> U1 -> V_even -> U2 -> Bgap -> A_lower
+The only same-family obligations are explicitly descending c-1 parity inductions, anchored in actual fixed bases.
+Completed exactly the enumerated symbolic objects. No forbidden evaluation or broad search was performed.

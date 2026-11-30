@@ -1,0 +1,333 @@
+{
+  "scope": {
+    "new_full_tables": [
+      "E",
+      "V"
+    ],
+    "raw_operations": 20,
+    "distinct_rows": 14,
+    "pair_obligations": 43,
+    "E_base": 0,
+    "E_values": "odd 2/even 0 for c>=0",
+    "V_domain": "even c>=2",
+    "V_exact_value": 1,
+    "U2_value": "not 1 only",
+    "Bgap_value": 1,
+    "A_value": "at least 3, not exact",
+    "D4_closed": false,
+    "author_history_inspected": false,
+    "old_program_executed": false,
+    "SG_evaluation": false,
+    "parameter_sweep": false
+  },
+  "E0": {
+    "parent": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "rows": [
+      1,
+      1,
+      1,
+      1,
+      2,
+      2
+    ],
+    "conjugate": [
+      2,
+      4
+    ],
+    "value": 0,
+    "reason": "accepted (2,4), positive even S2 parameter"
+  },
+  "E_induction": [
+    {
+      "domain": "odd c>=1",
+      "option_values": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        3
+      ],
+      "mex": 2,
+      "contracts": [
+        {
+          "contract": "I",
+          "parameter": "c",
+          "minimum": 1,
+          "parity": 1,
+          "value": 0
+        },
+        {
+          "contract": "H4",
+          "parameter": "c",
+          "minimum": 1,
+          "parity": 1,
+          "value": 0
+        },
+        {
+          "contract": "E",
+          "parameter": "c-1",
+          "minimum": 0,
+          "parity": 0,
+          "value": 0
+        },
+        {
+          "contract": "H",
+          "parameter": "c",
+          "minimum": 1,
+          "parity": 1,
+          "value": 1
+        },
+        {
+          "contract": "H3",
+          "parameter": "c+1",
+          "minimum": 2,
+          "parity": 0,
+          "value": 0
+        },
+        {
+          "contract": "H3",
+          "parameter": "1",
+          "minimum": 1,
+          "parity": 1,
+          "value": 3
+        }
+      ]
+    },
+    {
+      "domain": "even c>=2",
+      "option_values": [
+        3,
+        3,
+        2,
+        2,
+        3,
+        3
+      ],
+      "mex": 0,
+      "contracts": [
+        {
+          "contract": "I",
+          "parameter": "c",
+          "minimum": 2,
+          "parity": 0,
+          "value": 3
+        },
+        {
+          "contract": "H4",
+          "parameter": "c",
+          "minimum": 2,
+          "parity": 0,
+          "value": 3
+        },
+        {
+          "contract": "E",
+          "parameter": "c-1",
+          "minimum": 1,
+          "parity": 1,
+          "value": 2
+        },
+        {
+          "contract": "H",
+          "parameter": "c",
+          "minimum": 2,
+          "parity": 0,
+          "value": 2
+        },
+        {
+          "contract": "H3",
+          "parameter": "c+1",
+          "minimum": 3,
+          "parity": 1,
+          "value": 3
+        },
+        {
+          "contract": "H3",
+          "parameter": "1",
+          "minimum": 1,
+          "parity": 1,
+          "value": 3
+        }
+      ]
+    }
+  ],
+  "V_reasons": [
+    {
+      "op": "D1",
+      "child": "(1,c,1)",
+      "reason": "exact value",
+      "value": 2,
+      "contract": {
+        "contract": "K",
+        "parameter": "c",
+        "minimum": 2,
+        "parity": 0,
+        "value": 2
+      }
+    },
+    {
+      "op": "D5",
+      "child": "(1,0,0,0,0,c,1)",
+      "reason": "exact value",
+      "value": 2,
+      "contract": {
+        "contract": "F4",
+        "parameter": "c",
+        "minimum": 2,
+        "parity": 0,
+        "value": 2
+      }
+    },
+    {
+      "op": "M56",
+      "child": "(1,0,0,0,c+1,1)",
+      "reason": "exact value",
+      "value": 2,
+      "contract": {
+        "contract": "F3",
+        "parameter": "c+1",
+        "minimum": 3,
+        "parity": 1,
+        "value": 2
+      }
+    },
+    {
+      "op": "M67",
+      "child": "(1,0,0,0,1,c+1)",
+      "reason": "exact value",
+      "value": 2,
+      "contract": {
+        "contract": "E",
+        "parameter": "c+1",
+        "minimum": 3,
+        "parity": 1,
+        "value": 2
+      }
+    },
+    {
+      "op": "drop",
+      "child": "(1,0,0,0,1,c)",
+      "reason": "exact value",
+      "value": 0,
+      "contract": {
+        "contract": "E",
+        "parameter": "c",
+        "minimum": 2,
+        "parity": 0,
+        "value": 0
+      }
+    },
+    {
+      "op": "D6",
+      "child": "(1,0,0,0,1,c-1,1)",
+      "reason": "legal reply to value one",
+      "target": "(1,c-1,1)"
+    },
+    {
+      "op": "D7",
+      "child": "(1,0,0,0,1,c,0)",
+      "reason": "legal reply to value one",
+      "target": "(1,c,0)"
+    },
+    {
+      "op": "M12",
+      "child": "(1,0,0,1,c,1)",
+      "reason": "legal reply to value one",
+      "target": "(1,0,0,0,c,1)"
+    }
+  ],
+  "V_replies": [
+    {
+      "parent_row": "D6",
+      "source": "(1,0,0,0,1,c-1,1)",
+      "reply": "D1",
+      "target": "(1,c-1,1)",
+      "value": 1,
+      "contract": {
+        "contract": "K",
+        "parameter": "c-1",
+        "minimum": 1,
+        "parity": 1,
+        "value": 1
+      }
+    },
+    {
+      "parent_row": "D7",
+      "source": "(1,0,0,0,1,c,0)",
+      "reply": "D1",
+      "target": "(1,c,0)",
+      "value": 1,
+      "contract": {
+        "contract": "L",
+        "parameter": "c",
+        "minimum": 2,
+        "parity": 0,
+        "value": 1
+      }
+    },
+    {
+      "parent_row": "M12",
+      "source": "(1,0,0,1,c,1)",
+      "reply": "D4",
+      "target": "(1,0,0,0,c,1)",
+      "value": 1,
+      "contract": {
+        "contract": "F3",
+        "parameter": "c",
+        "minimum": 2,
+        "parity": 0,
+        "value": 1
+      }
+    }
+  ],
+  "U2_edge": {
+    "source": "(1,0,0,1,1,c-1,1)",
+    "operation": "D4",
+    "target": "(1,0,0,0,1,c-1,1)",
+    "domain": "odd d>=3, hence even c=d-1>=2",
+    "conclusion": "U2!=1"
+  },
+  "Bgap_logic": {
+    "U1_equals_one": false,
+    "U2_equals_one": false,
+    "old_rhs": true,
+    "conclusion": "Bgap=1"
+  },
+  "A_witnesses": [
+    {
+      "op": "M23",
+      "child": "(1,1,1,1,c,1)",
+      "value": 0,
+      "profile": {
+        "prefix": "ENENENEN",
+        "q": 10,
+        "seed_exponent": 3,
+        "r": 4,
+        "EE_r": 4,
+        "tail": "NEN",
+        "final": 2
+      }
+    },
+    {
+      "op": "D2",
+      "child": "(1,0,0,1,1,c,1)",
+      "value": 1,
+      "source": "Bgap proved from both exclusions"
+    },
+    {
+      "op": "drop",
+      "child": "(1,1,0,1,1,c)",
+      "value": 2,
+      "source": "accepted OldB odd d>=3"
+    }
+  ],
+  "failed_checks": []
+}
+INDEPENDENT_U2_REVIEW_CHECKER_COMPLETED
