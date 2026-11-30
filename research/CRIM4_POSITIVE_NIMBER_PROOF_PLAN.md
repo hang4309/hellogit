@@ -118,77 +118,53 @@ A reply to an SG-1 position proves only that the parent child is not SG 1. It do
 
 **Status:** Q remains open. The module has an exact finite N=5 base case and a complete symbolic first-level child closure, but the positive-Grundy lemmas above are still open. Do not switch to T/U/V/D until the Q module is either proved or its obstruction is explicitly isolated. PR #5 remains Draft.
 
-### Current Q checkpoint: O's terminal reply is proved; reported false routes retired
+### Current Q checkpoint: local O-D3 closed; eight global O conditions remain
 
-[Q Section 30](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#30-o-has-a-proved-one-valued-reply-the-reported-false-routes-are-retired-1-december-2026)
-is the current entry. For every odd d>=3, the new
-[O-terminal theorem](CRIM4_Q_D4_O_TERMINAL_REPLY.md) proves
+[Q Section 31](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#31-o-local-d3-is-closed-and-three-reply-routes-are-excluded-1-december-2026) is the current entry; the earlier Section 30
+and its preserved conditional manuscripts remain valid historical
+reductions. The [local O-D3 theorem](CRIM4_Q_D4_O_D3_REPLY.md) proves
+G(1,1,0,0,0,1,d,1)=2 for every odd d>=3. Therefore O's D3 child
+avoids two. O=(1,1,1,0,0,1,d,1,1) still has known zero and one
+options, but equality O=2 is unproved.
 
-$$G(1,1,1,0,0,1,d,1,0)=1,\qquad
-G(1,1,1,0,0,1,d,1,1)\ne1.$$
+Its remaining eight noncentral exclusions are D2,D6,D8,M12,M23,
+M67,M78,M89. The central D7 exclusion is also required pointwise;
+it is closed at d=3 by the actual O1=2 and is conditional on the
+smaller O value otherwise. Across all odd d>=3, the complete O=2
+claim is equivalent to the eight noncentral exclusions over the
+same whole domain. The equivalence is not a proof of either side.
 
-The latter tuple is O, the D5 child of original D4's
-H=(1,1,1,0,1,1,d,1,1). This supplies a value-one option for O;
-it does not prove O=2 or H!=2. The earlier Bgap=Cgap=1 and A>=3
-results remain unconditional on the same odd domain.
+Two proved obstruction notes prevent reuse of failed reply routes:
 
-The new [R conditional note](CRIM4_Q_D4_R_ONE_WITNESS_REDUCTION.md)
-excludes E^R from one for all odd d>=3, and C^R from one only for
-odd d>=5. Thus R!=1 iff M^R=1 or T^R=1 for odd d>=5;
-at d=3 C^R_3=1 remains an extra alternative. All four separate
-no-two requirements in the R=2 equivalence remain. The new
-[S conditional note](CRIM4_Q_D4_SEND_CONDITIONAL_REDUCTION.md)
-retains four candidates for an S one-witness and two conditions
-for its first candidate. Neither note proves its remaining witnesses.
-The combined H=1 criterion is a diagnostic identity only.
+- [Short K](CRIM4_Q_D4_SHORT_K_OBSTRUCTION.md):
+  G(2,1,0,0,1,d)=2, so Kshort=(1,1,1,0,0,1,d)!=2.
+  The O-M78/M89 routes through this shorter K do not work.
+- [W/S](CRIM4_Q_O_D2_FIRST_REPLY_OBSTRUCTION.md):
+  G(1,0,0,1,d,2)=2, W=(1,0,0,1,d,1,1)!=2, and
+  S=(3,0,0,1,d,1,1)=0. O-D2's leading trim to W and
+  the common O-M12/M23 merge to S do not supply two-valued replies.
 
-Public [#17](https://github.com/hang4309/open-math-research/issues/17)
-reports R=1 for odd d=3..15 and H=3 for odd d=3..13;
-[#16](https://github.com/hang4309/open-math-research/issues/16)
-reports L^{M45}=(1,1,1,2,1,d,1)=5 for d=3,5,7,9.
-These are external finite reports, read but not independently
-recomputed here. R=2, H=1 and L^{M45}=2 are therefore retired
-from current universal targets. The accepted conditional formulas
-and all source domains remain intact. The separate original-M12
-and original-M34 families are now explicitly L^{M12} and L^{M34};
-both retain their proved value one. Original D6's different H
-family is unaffected.
+Those obstructions do not close their source O rows. Do not infer a
+positive nimber from rejection by the P/N automaton, or replace an
+actual single reply with a two-edge path.
 
-The [O value-two residual](CRIM4_Q_D4_O_TWO_REDUCTION.md) now
-records the complete 16-operation/14-row table, O>=2, the actual
-O1 conjugate X3(4,2)=2, and the zero-merge child's reply to
-X_d(4,2)=2. Its pointwise criterion has ten no-two atoms; at d=3
-the central one is closed by O1. The universal O=2 assertion is
-exactly equivalent to the nine noncentral rows D2,D3,D6,D8,M12,
-M23,M67,M78,M89 avoiding two for all odd d>=3, by conditional
-decreasing induction. None of those nine global conditions is proved.
-The shorter K=(1,1,1,0,0,1,d) has K1!=2, so its analogous base
-cannot be borrowed from O1.
+**Next:** continue original D4's direct H!=2 route via O. Start with
+the local O-D6 child (1,1,1,0,0,0,d,1,1), using its complete one-step
+table and an actual proved reply; the eight-row list is the scope.
+The original-parent ledger stays at 13/18 for odd d>=5 and 12/18
+at d=3. The open original rows are D3,D4,D5,M23,M45, plus D7 at d=3.
 
-The [five-left I residual](CRIM4_Q_FIVE_LEFT_ODD_I_TWO_REDUCTION.md)
-proves I=(1^5,d,1)>=2 and reduces I=2, for odd d>=5, to the
-three no-two rows (1,0,1,1,1,d,1), (2,1,1,1,d,1),
-(1,1,2,1,d,1). At d=3 retain the additional (1^5,2,1)!=2
-condition. This is not an I=2 theorem and does not yet establish
-L^{M45}!=2 or R!=2 analytically.
+The accepted T^O=1, Bgap=Cgap=1, A>=3 and original M12/M34/D6/D8
+proofs remain available; original D7 is restricted to odd d>=5.
+The R/S and five-left I manuscripts are still conditional. Preserve
+the R and I d=3 exceptions: c=d-1=2 is outside old c>=4 contracts.
+The external #16/#17 values remain explicitly un-recomputed reports;
+their R=2,H=1,L^M45=2 universal routes stay retired. Earlier corrected
+L naming and Z_R hypotheses need no repeated repair.
 
-**Next D4 target:** directly prove H!=2. A complete O=2 theorem
-would suffice through H --D5--> O; its full table, both mex witnesses and O1 base are now recorded,
-but all nine noncentral no-two families remain. Prove those
-conditions with the stated induction boundary before asserting O=2.
-For M45 seek a different actual reply or direct exclusion. Do not
-resume the retired universal targets or the already disproved
-A=1 shortcut.
-
-The original-parent ledger is unchanged: thirteen exclusions closed
-and D3,D4,D5,M23,M45 open for odd d>=5; twelve closed and six open
-at d=3, including D7. The parent equality, general Q exclusion,
-exact Q=3 and staircase formula remain open.
-
-The [current audit](../audit/CRIM4_Q_D4_O_AND_ROUTES_REVIEW.md)
-binds the accepted mathematical scope, separate roles and failures.
-Use named one-step symbolic tables, exact affine identities, literal
-replies, explicit bases and decreasing mex induction. No SG
-recursion, parameter sweep, old checker/test/certificate or CI
-was run. Continue only Q; keep PR #5 Draft, with no merge,
-base synchronization or main modification.
+See [independent review and fresh verification](../audit/CRIM4_Q_O_D3_RECOVERY_REVIEW.md).
+The three new proof manuscripts retain their exact reviewed author
+bytes; draft labels inside them belong to that frozen input and are
+superseded by this published acceptance record. No SG search or
+parameter sweep was used. Q and the staircase conjecture remain open.
+Keep PR #5 Draft; do not merge, synchronize the base, or modify main.

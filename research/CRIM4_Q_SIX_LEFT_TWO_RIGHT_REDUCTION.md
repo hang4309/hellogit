@@ -1,16 +1,12 @@
 # Q: the exact eighteen-child reduction for X_d(6,2)
 
-**Current update:** this is the preserved original-parent ledger.
-[Q Section 30](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#30-o-has-a-proved-one-valued-reply-the-reported-false-routes-are-retired-1-december-2026) proves the O-terminal value one and O!=1,
-and records conditional R/S reductions and external route corrections.
-Original D4 remains open. The universal H=1/R=2/M45-L=2 goals are
-retired following explicitly external finite reports; accepted conditional
-identities remain intact. Accepted M34, D6, D8 and M12 cover every
-odd d>=3, and D7 covers odd d>=5. There remain thirteen closed
-exclusions and five open for odd d>=5: D3,D4,D5,M23,M45.
-At d=3 original D7 additionally remains open, giving twelve closed
-and six open. No original-parent obligation was removed. The original
-proof body below is preserved.
+**Current update:** [Q Section 31](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#31-o-local-d3-is-closed-and-three-reply-routes-are-excluded-1-december-2026) closes
+one internal O row and excludes short reply routes. It removes no
+original-parent obligation. For odd d>=5 the original ledger remains
+13/18 closed with D3,D4,D5,M23,M45 open; d=3 additionally leaves D7
+open, hence 12/18 closed. Original D4 and X5(6,2)=2 remain unproved.
+The exact original proof body and its initial eight-row accounting
+below are preserved as historical mathematics.
 
 **Status:** independently reviewed for the stated auxiliary lemmas,
 conditional reductions and certificate obstructions. The target

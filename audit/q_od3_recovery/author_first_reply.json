@@ -1,0 +1,162 @@
+{
+  "scope": "One exact affine option table, 28 exact collision comparisons, uniform DFA EE identities, six literal replies, one fixed conjugation. No SG evaluator, recursion, parameter sampling, or old checker execution.",
+  "J_table": [
+    {
+      "operations": "D1",
+      "child": "(1,d,2)",
+      "profile": {
+        "u": "EN",
+        "q": 3,
+        "seed": 3,
+        "r": 11,
+        "v": "NEEN",
+        "state": 12
+      },
+      "P": false
+    },
+    {
+      "operations": "D4",
+      "child": "(1,0,0,0,d,2)",
+      "profile": {
+        "u": "ENNNN",
+        "q": 7,
+        "seed": 3,
+        "r": 8,
+        "v": "NEEN",
+        "state": 2
+      },
+      "P": true
+    },
+    {
+      "operations": "D5",
+      "child": "(1,0,0,1,d - 1,2)",
+      "profile": {
+        "u": "ENNNEN",
+        "q": 10,
+        "seed": 2,
+        "r": 2,
+        "v": "NEEN",
+        "state": 2
+      },
+      "P": true
+    },
+    {
+      "operations": "D6",
+      "child": "(1,0,0,1,d,1)",
+      "profile": {
+        "u": "ENNNEN",
+        "q": 10,
+        "seed": 3,
+        "r": 4,
+        "v": "NEN",
+        "state": 2
+      },
+      "P": true
+    },
+    {
+      "operations": "M12 M23 M34",
+      "child": "(1,0,1,d,2)",
+      "profile": {
+        "u": "ENNEN",
+        "q": 5,
+        "seed": 3,
+        "r": 8,
+        "v": "NEEN",
+        "state": 2
+      },
+      "P": true
+    },
+    {
+      "operations": "M45",
+      "child": "(1,0,0,d + 1,2)",
+      "profile": {
+        "u": "ENNN",
+        "q": 3,
+        "seed": 4,
+        "r": 9,
+        "v": "NEEN",
+        "state": 9
+      },
+      "P": false
+    },
+    {
+      "operations": "M56",
+      "child": "(1,0,0,1,d + 2)",
+      "profile": {
+        "u": "ENNNEN",
+        "q": 10,
+        "seed": 5,
+        "r": 4,
+        "v": "N",
+        "state": 8
+      },
+      "P": false
+    },
+    {
+      "operations": "drop",
+      "child": "(1,0,0,1,d)",
+      "profile": {
+        "u": "ENNNEN",
+        "q": 10,
+        "seed": 3,
+        "r": 4,
+        "v": "N",
+        "state": 8
+      },
+      "P": false
+    }
+  ],
+  "J_raw_operations": 10,
+  "J_distinct_children": 8,
+  "S_profile": {
+    "u": "EEENNNEN",
+    "q": 8,
+    "seed": 3,
+    "r": 5,
+    "v": "NENEN",
+    "state": 2
+  },
+  "replies": [
+    {
+      "name": "J D1",
+      "source": "(1,d,2)",
+      "operation": "D1",
+      "target": "(d,2)"
+    },
+    {
+      "name": "J M45",
+      "source": "(1,0,0,d + 1,2)",
+      "operation": "D5",
+      "target": "(1,0,0,d + 1,1)"
+    },
+    {
+      "name": "W rejection",
+      "source": "(1,0,0,1,d,1,1)",
+      "operation": "M67",
+      "target": "(1,0,0,1,d,2)"
+    },
+    {
+      "name": "U2 proposed reply",
+      "source": "(1,0,1,0,0,1,d,1,1)",
+      "operation": "D1",
+      "target": "(1,0,0,1,d,1,1)"
+    },
+    {
+      "name": "O M12 proposed reply",
+      "source": "(2,1,0,0,1,d,1,1)",
+      "operation": "M12",
+      "target": "(3,0,0,1,d,1,1)"
+    },
+    {
+      "name": "O M23 proposed reply",
+      "source": "(1,2,0,0,1,d,1,1)",
+      "operation": "M12",
+      "target": "(3,0,0,1,d,1,1)"
+    }
+  ],
+  "W1_conjugation": {
+    "source": "ENNNENENENEN",
+    "target": "ENENENENEEEN",
+    "target_composition": "(1,1,1,1,3)"
+  }
+}

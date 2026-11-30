@@ -1,0 +1,326 @@
+{
+  "method": "exact affine one-layer operations, simultaneous equality solving, seed plus EE fixed-point proofs",
+  "tables": {
+    "Z0": {
+      "parent": "(2,0,0,0,1,d,0)",
+      "raw_operations": 10,
+      "distinct_rows": 6,
+      "P_rows": 6,
+      "N_rows": 0,
+      "DFA_profiles_checked": 6,
+      "pair_equations_checked": 15,
+      "pair_equation_results": {
+        "constant_contradiction": 5,
+        "different_length": 9,
+        "outside_domain_0": 1
+      },
+      "exact_duplicate_groups": [
+        [
+          "M12",
+          "M23",
+          "M34",
+          "M45"
+        ],
+        [
+          "M67",
+          "drop"
+        ]
+      ],
+      "d3_extra_collision": false
+    },
+    "Z1": {
+      "parent": "(3,0,0,1,d,0)",
+      "raw_operations": 9,
+      "distinct_rows": 6,
+      "P_rows": 6,
+      "N_rows": 0,
+      "DFA_profiles_checked": 6,
+      "pair_equations_checked": 15,
+      "pair_equation_results": {
+        "constant_contradiction": 5,
+        "different_length": 9,
+        "outside_domain_0": 1
+      },
+      "exact_duplicate_groups": [
+        [
+          "M12",
+          "M23",
+          "M34"
+        ],
+        [
+          "M56",
+          "drop"
+        ]
+      ],
+      "d3_extra_collision": false
+    },
+    "F0": {
+      "parent": "(2,0,0,0,1,d,1,0)",
+      "raw_operations": 12,
+      "distinct_rows": 8,
+      "P_rows": 7,
+      "N_rows": 1,
+      "DFA_profiles_checked": 8,
+      "pair_equations_checked": 28,
+      "pair_equation_results": {
+        "constant_contradiction": 10,
+        "different_length": 16,
+        "outside_domain_0": 1,
+        "inconsistent_equations": 1
+      },
+      "exact_duplicate_groups": [
+        [
+          "M12",
+          "M23",
+          "M34",
+          "M45"
+        ],
+        [
+          "M78",
+          "drop"
+        ]
+      ],
+      "d3_extra_collision": false
+    },
+    "F1": {
+      "parent": "(3,0,0,1,d,1,0)",
+      "raw_operations": 11,
+      "distinct_rows": 8,
+      "P_rows": 7,
+      "N_rows": 1,
+      "DFA_profiles_checked": 8,
+      "pair_equations_checked": 28,
+      "pair_equation_results": {
+        "constant_contradiction": 10,
+        "different_length": 16,
+        "outside_domain_0": 1,
+        "inconsistent_equations": 1
+      },
+      "exact_duplicate_groups": [
+        [
+          "M12",
+          "M23",
+          "M34"
+        ],
+        [
+          "M67",
+          "drop"
+        ]
+      ],
+      "d3_extra_collision": false
+    },
+    "E": {
+      "parent": "(2,1,0,0,d+1,1,0)",
+      "raw_operations": 11,
+      "distinct_rows": 8,
+      "P_rows": 7,
+      "N_rows": 1,
+      "DFA_profiles_checked": 8,
+      "pair_equations_checked": 28,
+      "pair_equation_results": {
+        "constant_contradiction": 10,
+        "different_length": 16,
+        "outside_domain_-1": 1,
+        "inconsistent_equations": 1
+      },
+      "exact_duplicate_groups": [
+        [
+          "M23",
+          "M34",
+          "M45"
+        ],
+        [
+          "M67",
+          "drop"
+        ]
+      ],
+      "d3_extra_collision": false
+    },
+    "T": {
+      "parent": "(1,1,1,0,0,1,d,1,0)",
+      "raw_operations": 15,
+      "distinct_rows": 12,
+      "P_rows": 8,
+      "N_rows": 4,
+      "DFA_profiles_checked": 12,
+      "pair_equations_checked": 66,
+      "pair_equation_results": {
+        "different_length": 35,
+        "constant_contradiction": 29,
+        "outside_domain_0": 1,
+        "inconsistent_equations": 1
+      },
+      "exact_duplicate_groups": [
+        [
+          "M34",
+          "M45",
+          "M56"
+        ],
+        [
+          "M89",
+          "drop"
+        ]
+      ],
+      "d3_extra_collision": false
+    },
+    "O": {
+      "parent": "(1,1,1,0,0,1,d,1,1)",
+      "raw_operations": 16,
+      "distinct_rows": 14,
+      "P_rows": 2,
+      "N_rows": 12,
+      "DFA_profiles_checked": 14,
+      "pair_equations_checked": 91,
+      "pair_equation_results": {
+        "different_length": 48,
+        "constant_contradiction": 40,
+        "outside_domain_0": 1,
+        "inconsistent_equations": 2
+      },
+      "exact_duplicate_groups": [
+        [
+          "M34",
+          "M45",
+          "M56"
+        ]
+      ],
+      "d3_extra_collision": false
+    }
+  },
+  "edges": [
+    {
+      "label": "F0.drop reply",
+      "source": "(2,0,0,0,1,d,1)",
+      "operation": "D7",
+      "target": "(2,0,0,0,1,d,0)",
+      "affine_identity": true
+    },
+    {
+      "label": "F1.drop reply",
+      "source": "(3,0,0,1,d,1)",
+      "operation": "D6",
+      "target": "(3,0,0,1,d,0)",
+      "affine_identity": true
+    },
+    {
+      "label": "E.drop reply",
+      "source": "(2,1,0,0,d+1,1)",
+      "operation": "D5",
+      "target": "(2,1,0,0,d,1)",
+      "affine_identity": true
+    },
+    {
+      "label": "T.D1 reply",
+      "source": "(1,1,0,0,1,d,1,0)",
+      "operation": "drop",
+      "target": "(1,1,0,0,1,d,1)",
+      "affine_identity": true
+    },
+    {
+      "label": "T.D3 reply",
+      "source": "(1,1,0,0,0,1,d,1,0)",
+      "operation": "M12",
+      "target": "(2,0,0,0,1,d,1,0)",
+      "affine_identity": true
+    },
+    {
+      "label": "T.M23 reply",
+      "source": "(1,2,0,0,1,d,1,0)",
+      "operation": "M12",
+      "target": "(3,0,0,1,d,1,0)",
+      "affine_identity": true
+    },
+    {
+      "label": "T.M67 reply",
+      "source": "(1,1,1,0,0,d+1,1,0)",
+      "operation": "M12",
+      "target": "(2,1,0,0,d+1,1,0)",
+      "affine_identity": true
+    },
+    {
+      "label": "O terminal witness",
+      "source": "(1,1,1,0,0,1,d,1,1)",
+      "operation": "D9",
+      "target": "(1,1,1,0,0,1,d,1,0)",
+      "affine_identity": true
+    },
+    {
+      "label": "J^O no-two reply",
+      "source": "(1,1,1,0,1,d,1,1)",
+      "operation": "M34",
+      "target": "(1,1,1,1,d,1,1)",
+      "affine_identity": true
+    },
+    {
+      "label": "central decreasing reply",
+      "source": "(1,1,1,0,0,1,d-1,1,1)",
+      "operation": "D7",
+      "target": "(1,1,1,0,0,1,d-2,1,1)",
+      "affine_identity": true
+    },
+    {
+      "label": "H actual O option",
+      "source": "(1,1,1,0,1,1,d,1,1)",
+      "operation": "D5",
+      "target": "(1,1,1,0,0,1,d,1,1)",
+      "affine_identity": true
+    },
+    {
+      "label": "V89 candidate reply only",
+      "source": "(1,1,1,0,0,1,d,2)",
+      "operation": "drop",
+      "target": "(1,1,1,0,0,1,d)",
+      "affine_identity": true
+    },
+    {
+      "label": "V78 candidate reply only",
+      "source": "(1,1,1,0,0,1,d+1,1)",
+      "operation": "M78",
+      "target": "(1,1,1,0,0,1,d+2)",
+      "affine_identity": true
+    },
+    {
+      "label": "conjugate K1 has covered two-left option",
+      "source": "(1,1,3,1,1)",
+      "operation": "M45",
+      "target": "(1,1,3,2)",
+      "affine_identity": true
+    }
+  ],
+  "conjugations": [
+    {
+      "label": "actual O1 base",
+      "source_word": "ENENENNNENENENEN",
+      "conjugate_word": "ENENENENEEENENEN",
+      "target": "(1,1,1,1,3,1,1)"
+    },
+    {
+      "label": "K1 obstruction",
+      "source_word": "ENENENNNENEN",
+      "conjugate_word": "ENENEEENENEN",
+      "target": "(1,1,3,1,1)"
+    }
+  ],
+  "terminal_non_P_response_coverage": "all 7 distinct non-P rows have exactly their specified legal replies",
+  "totals": {
+    "raw_operations": 84,
+    "distinct_rows": 62,
+    "pair_equations_checked": 271,
+    "DFA_profiles_checked": 62,
+    "legal_reply_edges_checked": 14,
+    "fixed_conjugations_checked": 2
+  },
+  "limitations": [
+    "P/N correctness uses the accepted DFA theorem; this script checks its exact application.",
+    "Accepted Cgap=1, Wj=1, four-left value 2 and two-left value 2 contracts are proof inputs, not computed SG values.",
+    "No exact positive value of O_d for odd d>=3 is computed or established.",
+    "No SG evaluation, recursive game tree, parameter sweep, old certificate execution, or test suite is performed."
+  ],
+  "source_sha256": "55aa144026d73152a68fe61ad34761c82b758f9e2ccbd34ff56ca1dfe19b9ae7",
+  "input_revision": "6495f318a05ab106f31f42c5a8a606964a938a08",
+  "input_bindings": {
+    "CRIM4_Q_D4_O_TERMINAL_REPLY.md": "ed14a885ddf22fa95110ae30090cef35efcd51c7f27f572bf36b67375d7f85be",
+    "CRIM4_Q_D4_O_TWO_REDUCTION.md": "3f3768d2f7392e527ef5ba705f405fc30ba43aa238d9e5716b8742433072715d",
+    "crim4_family_automaton_check.py": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66"
+  }
+}

@@ -1,0 +1,773 @@
+{
+  "scope": "exact affine one-step tables, DFA orbits, specified edges and conjugations; no SG evaluation",
+  "source_sha256": {
+    "CRIM4_COMPOSITION_GAME.md": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67",
+    "CRIM4_Q_D4_CGAP_OBSTRUCTION.md": "b3edd323d86948e6348c0514bfbca93602bf8f3079595b08ceb1e8dbd8af1fb1",
+    "CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md": "2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e",
+    "CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md": "8b8edb6232abf95dd0000267d123f4fda0032efaf223530adc88b1369ea16fb1",
+    "CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md": "9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415",
+    "crim4_family_automaton_check.py": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66"
+  },
+  "tables": {
+    "R_even": [
+      {
+        "ops": [
+          "D1"
+        ],
+        "tuple": "(1,0,0,0,t)",
+        "profile": {
+          "u": "ENNNN",
+          "q": 7,
+          "seed": 2,
+          "orbit": [
+            5
+          ],
+          "repeat_index": 0,
+          "v": "N",
+          "states": [
+            2
+          ]
+        }
+      },
+      {
+        "ops": [
+          "D5"
+        ],
+        "tuple": "(2,0,0,0,t-1)",
+        "profile": {
+          "u": "EENNNN",
+          "q": 2,
+          "seed": 1,
+          "orbit": [
+            4
+          ],
+          "repeat_index": 0,
+          "v": "N",
+          "states": [
+            8
+          ]
+        }
+      },
+      {
+        "ops": [
+          "M12",
+          "M23",
+          "M34",
+          "M45"
+        ],
+        "tuple": "(2,0,0,t)",
+        "profile": {
+          "u": "EENNN",
+          "q": 5,
+          "seed": 2,
+          "orbit": [
+            5
+          ],
+          "repeat_index": 0,
+          "v": "N",
+          "states": [
+            2
+          ]
+        }
+      },
+      {
+        "ops": [
+          "drop"
+        ],
+        "tuple": "(2,0,0,0)",
+        "profile": {
+          "word": "EENNNN",
+          "state": 2
+        }
+      }
+    ],
+    "L_even": [
+      {
+        "ops": [
+          "D1"
+        ],
+        "tuple": "(1,0,0,0,t)",
+        "profile": {
+          "u": "ENNNN",
+          "q": 7,
+          "seed": 2,
+          "orbit": [
+            5
+          ],
+          "repeat_index": 0,
+          "v": "N",
+          "states": [
+            2
+          ]
+        }
+      },
+      {
+        "ops": [
+          "D2"
+        ],
+        "tuple": "(1,0,0,0,0,t)",
+        "profile": {
+          "u": "ENNNNN",
+          "q": 3,
+          "seed": 2,
+          "orbit": [
+            9
+          ],
+          "repeat_index": 0,
+          "v": "N",
+          "states": [
+            12
+          ]
+        }
+      },
+      {
+        "ops": [
+          "D6"
+        ],
+        "tuple": "(1,1,0,0,0,t-1)",
+        "profile": {
+          "u": "ENENNNN",
+          "q": 13,
+          "seed": 1,
+          "orbit": [
+            15
+          ],
+          "repeat_index": 0,
+          "v": "N",
+          "states": [
+            12
+          ]
+        }
+      },
+      {
+        "ops": [
+          "M12"
+        ],
+        "tuple": "(2,0,0,0,t)",
+        "profile": {
+          "u": "EENNNN",
+          "q": 2,
+          "seed": 2,
+          "orbit": [
+            2
+          ],
+          "repeat_index": 0,
+          "v": "N",
+          "states": [
+            5
+          ]
+        }
+      },
+      {
+        "ops": [
+          "M23",
+          "M34",
+          "M45",
+          "M56"
+        ],
+        "tuple": "(1,1,0,0,t)",
+        "profile": {
+          "u": "ENENNN",
+          "q": 10,
+          "seed": 2,
+          "orbit": [
+            2
+          ],
+          "repeat_index": 0,
+          "v": "N",
+          "states": [
+            5
+          ]
+        }
+      },
+      {
+        "ops": [
+          "drop"
+        ],
+        "tuple": "(1,1,0,0,0)",
+        "profile": {
+          "word": "ENENNNN",
+          "state": 13
+        }
+      }
+    ],
+    "V_even": [
+      {
+        "ops": [
+          "D1"
+        ],
+        "tuple": "(1,1,0,0,0,t)",
+        "profile": {
+          "u": "ENENNNN",
+          "q": 13,
+          "seed": 2,
+          "orbit": [
+            12
+          ],
+          "repeat_index": 0,
+          "v": "N",
+          "states": [
+            9
+          ]
+        }
+      },
+      {
+        "ops": [
+          "D2"
+        ],
+        "tuple": "(2,0,0,0,0,t)",
+        "profile": {
+          "u": "EENNNNN",
+          "q": 5,
+          "seed": 2,
+          "orbit": [
+            5
+          ],
+          "repeat_index": 0,
+          "v": "N",
+          "states": [
+            2
+          ]
+        }
+      },
+      {
+        "ops": [
+          "D6"
+        ],
+        "tuple": "(2,1,0,0,0,t-1)",
+        "profile": {
+          "u": "EENENNNN",
+          "q": 2,
+          "seed": 1,
+          "orbit": [
+            4
+          ],
+          "repeat_index": 0,
+          "v": "N",
+          "states": [
+            8
+          ]
+        }
+      },
+      {
+        "ops": [
+          "M12"
+        ],
+        "tuple": "(3,0,0,0,t)",
+        "profile": {
+          "u": "EEENNNN",
+          "q": 5,
+          "seed": 2,
+          "orbit": [
+            5
+          ],
+          "repeat_index": 0,
+          "v": "N",
+          "states": [
+            2
+          ]
+        }
+      },
+      {
+        "ops": [
+          "M23",
+          "M34",
+          "M45",
+          "M56"
+        ],
+        "tuple": "(2,1,0,0,t)",
+        "profile": {
+          "u": "EENENNN",
+          "q": 5,
+          "seed": 2,
+          "orbit": [
+            5
+          ],
+          "repeat_index": 0,
+          "v": "N",
+          "states": [
+            2
+          ]
+        }
+      },
+      {
+        "ops": [
+          "drop"
+        ],
+        "tuple": "(2,1,0,0,0)",
+        "profile": {
+          "word": "EENENNNN",
+          "state": 2
+        }
+      }
+    ],
+    "V_odd": [
+      {
+        "ops": [
+          "D1"
+        ],
+        "tuple": "(1,1,0,0,0,t)",
+        "profile": {
+          "u": "ENENNNN",
+          "q": 13,
+          "seed": 3,
+          "orbit": [
+            15
+          ],
+          "repeat_index": 0,
+          "v": "N",
+          "states": [
+            12
+          ]
+        }
+      },
+      {
+        "ops": [
+          "D2"
+        ],
+        "tuple": "(2,0,0,0,0,t)",
+        "profile": {
+          "u": "EENNNNN",
+          "q": 5,
+          "seed": 3,
+          "orbit": [
+            8
+          ],
+          "repeat_index": 0,
+          "v": "N",
+          "states": [
+            5
+          ]
+        }
+      },
+      {
+        "ops": [
+          "D6"
+        ],
+        "tuple": "(2,1,0,0,0,t-1)",
+        "profile": {
+          "u": "EENENNNN",
+          "q": 2,
+          "seed": 2,
+          "orbit": [
+            2
+          ],
+          "repeat_index": 0,
+          "v": "N",
+          "states": [
+            5
+          ]
+        }
+      },
+      {
+        "ops": [
+          "M12"
+        ],
+        "tuple": "(3,0,0,0,t)",
+        "profile": {
+          "u": "EEENNNN",
+          "q": 5,
+          "seed": 3,
+          "orbit": [
+            8
+          ],
+          "repeat_index": 0,
+          "v": "N",
+          "states": [
+            5
+          ]
+        }
+      },
+      {
+        "ops": [
+          "M23",
+          "M34",
+          "M45",
+          "M56"
+        ],
+        "tuple": "(2,1,0,0,t)",
+        "profile": {
+          "u": "EENENNN",
+          "q": 5,
+          "seed": 3,
+          "orbit": [
+            8
+          ],
+          "repeat_index": 0,
+          "v": "N",
+          "states": [
+            5
+          ]
+        }
+      },
+      {
+        "ops": [
+          "drop"
+        ],
+        "tuple": "(2,1,0,0,0)",
+        "profile": {
+          "word": "EENENNNN",
+          "state": 2
+        }
+      }
+    ],
+    "B_odd": [
+      {
+        "ops": [
+          "D1"
+        ],
+        "tuple": "(1,1,0,0,1,t)",
+        "profile": {
+          "u": "ENENNNEN",
+          "q": 3,
+          "seed": 3,
+          "orbit": [
+            11
+          ],
+          "repeat_index": 0,
+          "v": "N",
+          "states": [
+            14
+          ]
+        }
+      },
+      {
+        "ops": [
+          "D2"
+        ],
+        "tuple": "(2,0,0,0,1,t)",
+        "profile": {
+          "u": "EENNNNEN",
+          "q": 8,
+          "seed": 3,
+          "orbit": [
+            5
+          ],
+          "repeat_index": 0,
+          "v": "N",
+          "states": [
+            2
+          ]
+        }
+      },
+      {
+        "ops": [
+          "D5"
+        ],
+        "tuple": "(2,1,0,0,0,t)",
+        "profile": {
+          "u": "EENENNNN",
+          "q": 2,
+          "seed": 3,
+          "orbit": [
+            4
+          ],
+          "repeat_index": 0,
+          "v": "N",
+          "states": [
+            8
+          ]
+        }
+      },
+      {
+        "ops": [
+          "D6"
+        ],
+        "tuple": "(2,1,0,0,1,t-1)",
+        "profile": {
+          "u": "EENENNNEN",
+          "q": 5,
+          "seed": 2,
+          "orbit": [
+            5
+          ],
+          "repeat_index": 0,
+          "v": "N",
+          "states": [
+            2
+          ]
+        }
+      },
+      {
+        "ops": [
+          "M12"
+        ],
+        "tuple": "(3,0,0,1,t)",
+        "profile": {
+          "u": "EEENNNEN",
+          "q": 8,
+          "seed": 3,
+          "orbit": [
+            5
+          ],
+          "repeat_index": 0,
+          "v": "N",
+          "states": [
+            2
+          ]
+        }
+      },
+      {
+        "ops": [
+          "M23",
+          "M34",
+          "M45"
+        ],
+        "tuple": "(2,1,0,1,t)",
+        "profile": {
+          "u": "EENENNEN",
+          "q": 8,
+          "seed": 3,
+          "orbit": [
+            5
+          ],
+          "repeat_index": 0,
+          "v": "N",
+          "states": [
+            2
+          ]
+        }
+      },
+      {
+        "ops": [
+          "M56"
+        ],
+        "tuple": "(2,1,0,0,t+1)",
+        "profile": {
+          "u": "EENENNN",
+          "q": 5,
+          "seed": 4,
+          "orbit": [
+            5
+          ],
+          "repeat_index": 0,
+          "v": "N",
+          "states": [
+            2
+          ]
+        }
+      },
+      {
+        "ops": [
+          "drop"
+        ],
+        "tuple": "(2,1,0,0,1)",
+        "profile": {
+          "word": "EENENNNEN",
+          "state": 5
+        }
+      }
+    ]
+  },
+  "raw_operations": 44,
+  "distinct_rows": 30,
+  "affine_pairs": 79,
+  "zero_profiles": [
+    {
+      "table": "R_even",
+      "op": "drop",
+      "word": "EENNNN",
+      "state": 2
+    },
+    {
+      "table": "V_even",
+      "op": "D2",
+      "u": "EENNNNN",
+      "q": 5,
+      "seed": 2,
+      "orbit": [
+        5
+      ],
+      "repeat_index": 0,
+      "v": "N",
+      "states": [
+        2
+      ]
+    },
+    {
+      "table": "V_even",
+      "op": "M12",
+      "u": "EEENNNN",
+      "q": 5,
+      "seed": 2,
+      "orbit": [
+        5
+      ],
+      "repeat_index": 0,
+      "v": "N",
+      "states": [
+        2
+      ]
+    },
+    {
+      "table": "V_even",
+      "op": "M23",
+      "u": "EENENNN",
+      "q": 5,
+      "seed": 2,
+      "orbit": [
+        5
+      ],
+      "repeat_index": 0,
+      "v": "N",
+      "states": [
+        2
+      ]
+    },
+    {
+      "table": "V_even",
+      "op": "drop",
+      "word": "EENENNNN",
+      "state": 2
+    },
+    {
+      "table": "V_odd",
+      "op": "drop",
+      "word": "EENENNNN",
+      "state": 2
+    },
+    {
+      "table": "B_odd",
+      "op": "D1",
+      "u": "ENENNNEN",
+      "q": 3,
+      "seed": 3,
+      "orbit": [
+        11
+      ],
+      "repeat_index": 0,
+      "v": "N",
+      "states": [
+        14
+      ]
+    },
+    {
+      "table": "B_odd",
+      "op": "D2",
+      "u": "EENNNNEN",
+      "q": 8,
+      "seed": 3,
+      "orbit": [
+        5
+      ],
+      "repeat_index": 0,
+      "v": "N",
+      "states": [
+        2
+      ]
+    },
+    {
+      "table": "B_odd",
+      "op": "D6",
+      "u": "EENENNNEN",
+      "q": 5,
+      "seed": 2,
+      "orbit": [
+        5
+      ],
+      "repeat_index": 0,
+      "v": "N",
+      "states": [
+        2
+      ]
+    },
+    {
+      "table": "B_odd",
+      "op": "M12",
+      "u": "EEENNNEN",
+      "q": 8,
+      "seed": 3,
+      "orbit": [
+        5
+      ],
+      "repeat_index": 0,
+      "v": "N",
+      "states": [
+        2
+      ]
+    },
+    {
+      "table": "B_odd",
+      "op": "M23",
+      "u": "EENENNEN",
+      "q": 8,
+      "seed": 3,
+      "orbit": [
+        5
+      ],
+      "repeat_index": 0,
+      "v": "N",
+      "states": [
+        2
+      ]
+    },
+    {
+      "table": "B_odd",
+      "op": "M56",
+      "u": "EENENNN",
+      "q": 5,
+      "seed": 4,
+      "orbit": [
+        5
+      ],
+      "repeat_index": 0,
+      "v": "N",
+      "states": [
+        2
+      ]
+    }
+  ],
+  "legal_edges": [
+    "A_odd to R",
+    "C_odd to R",
+    "E_odd to Crow",
+    "K to B",
+    "V89 to K",
+    "V78 to shifted K"
+  ],
+  "fixed_conjugations": [
+    [
+      [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    [
+      [
+        2,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        1,
+        0
+      ]
+    ],
+    [
+      [
+        2,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        3,
+        1,
+        0
+      ]
+    ]
+  ]
+}

@@ -1,12 +1,11 @@
 # CRIM Q-family: symbolic response reduction
 
-**Current checkpoint:** [Section 30](#30-o-has-a-proved-one-valued-reply-the-reported-false-routes-are-retired-1-december-2026)
-proves the exact O terminal reply and O!=1 for every odd d>=3.
-R and S have sharper conditional descriptions, with the R d=3
-exception preserved. Original D4 remains open. External finite
-reports in #16/#17 retire the universal H=1, R=2 and L^{M45}=2
-goals from the current plan; their numbers were not independently
-recomputed here. Accepted conditional identities remain valid.
+**Current checkpoint:** [Section 31](#31-o-local-d3-is-closed-and-three-reply-routes-are-excluded-1-december-2026) closes
+O's local D3 for every odd d>=3, reducing its universal noncentral
+no-two residual from nine rows to eight. The shorter K=2 reply and
+the W/S candidate replies are rigorously excluded. O=2 and original
+D4 remain unproved. [Section 30](#30-o-has-a-proved-one-valued-reply-the-reported-false-routes-are-retired-1-december-2026)
+is the previous checkpoint; its nine-row wording is superseded here.
 
 **Target:** prove `G(Q(a,b))=3` for `a,b>=0`, `a+b` odd, `a+b>=5`, where `Q(a,b)=(1^a,4,1^b)`.
 
@@ -14,7 +13,7 @@ recomputed here. Accepted conditional identities remain valid.
 no-two exclusions remain closed and D3,D4,D5,M23,M45 remain open;
 at d=3 original D7 additionally remains open. No original-parent
 obligation is removed by this update. Bgap=Cgap=1 and A>=3
-remain proved. Sections 1-29 retain historical mathematics with
+remain proved. Sections 1-30 retain historical mathematics with
 explicit superseding status notes and three qualified L symbols.
 Accepted original M34, D6, D8, M12 and D7 within its domain are
 not tasks to redo. No exact original H/R/parent or general Q value
@@ -3089,7 +3088,111 @@ old mathematical test/certificate or CI was run. PR #5 remains Draft;
 no merge, main modification or base synchronization is part of this work.
 
 
-## 31. Research hygiene
+## 31. O local D3 is closed and three reply routes are excluded (1 December 2026)
+
+This continuation first reread the remote branch. It was still at
+`6495f318a05ab106f31f42c5a8a606964a938a08`: the preceding conversation's
+late O-D3/short-K package had not been published. The two results below
+were reconstructed and reviewed afresh, not copied from a reported PASS.
+The [new review record](../audit/CRIM4_Q_O_D3_RECOVERY_REVIEW.md) supplies
+the current acceptance status for the three byte-preserved author
+manuscripts; their internal draft labels record the pre-review snapshot.
+
+### 31.1 One O residual is now closed
+
+For every odd d>=3, the [local O-D3 theorem](CRIM4_Q_D4_O_D3_REPLY.md)
+proves
+
+$$G(K^{O3}_d)=2,\qquad K^{O3}_d=(1,1,0,0,0,1,d,1).$$
+
+The exact edges are
+
+$$O_d=(1,1,1,0,0,1,d,1,1)
+\xrightarrow{D3}U^{O3}_d=(1,1,0,0,0,1,d,1,1)
+\xrightarrow{drop}K^{O3}_d.$$
+
+Thus G(U^{O3}_d)!=2. This is **O's local D3**, not the original
+X_d(6,2) D3. Its proof has complete B/R/K tables, actual fixed
+conjugations, and a strictly decreasing B induction from the true B1.
+No O equality is assumed.
+
+The current noncentral O residual is therefore exactly
+
+$$\mathcal R^{new}_d=\{D2,D6,D8,M12,M23,M67,M78,M89\},$$
+
+with the literal tuples in the preserved [O table](CRIM4_Q_D4_O_TWO_REDUCTION.md).
+At an arbitrary fixed odd d>=3, O_d=2 iff these eight children
+and its central C_d=(1,1,1,0,0,1,d-1,1,1) all avoid two.
+There are nine pointwise conditions. At d=3, C3 is already excluded
+by its actual O1=2 reply, leaving eight conditions.
+
+Over the whole odd domain, O_d=2 is equivalent to the eight
+noncentral exclusions holding for every odd d>=3: induction from
+the known O1 proves the reverse implication. Neither side of this
+global equivalence has been established. The known terminal reply
+T^O=1 and lower bound O>=2 remain unchanged.
+
+### 31.2 The shorter K route is excluded throughout the odd domain
+
+The [short-K obstruction](CRIM4_Q_D4_SHORT_K_OBSTRUCTION.md) proves
+
+$$G(B_d)=2,\quad B_d=(2,1,0,0,1,d),\qquad
+G(K^{short}_d)\ne2,\quad K^{short}_d=(1,1,1,0,0,1,d).$$
+
+The latter follows from the actual M12 move to B. The support proof
+uses V_c=(2,1,0,0,0,c), with V_even=2 for c>=2 and V_odd=1 for
+c>=3. Its real V1 has 0,1,2 options and hence value at least 3;
+the induction never substitutes the false V1=1.
+
+Accordingly O-M89's drop to K^{short}_d and O-M78's last-pair
+merge to K^{short}_{d+2} are not value-two replies. Both source
+exclusions remain open. K^{short} is distinct from K^{O3} above.
+
+### 31.3 New continuation: the leading-trim and common-merge candidates fail
+
+The [O-D2 candidate obstruction](CRIM4_Q_O_D2_FIRST_REPLY_OBSTRUCTION.md)
+proves, for every odd d>=3,
+
+$$G(J_d)=2,\quad J_d=(1,0,0,1,d,2),$$
+$$G(W_d)\ne2,\quad W_d=(1,0,0,1,d,1,1),\qquad
+G(S_d)=0,\quad S_d=(3,0,0,1,d,1,1).$$
+
+J has a complete eight-row mex proof. W has the single M67 reply
+to J; S is P by an exact all-odd DFA identity. Also the real W1 is
+conjugate to X3(4,0)=1. Therefore the first-decrement reply from
+O-D2 to W cannot close that row, and the first-pair merges from
+O-M12 and O-M23 to S cannot close those rows. A two-step path
+to a value-two position is not a one-step value-two reply.
+
+These are proved unbounded obstructions, not finite counterexample
+reports. They remove **no** further row from the eight-item residual.
+
+### 31.4 Original-parent scope and next step
+
+The original X_d(6,2) ledger is unchanged:
+
+| Parameter domain | Closed no-two rows | Open rows |
+|---|---:|---|
+| odd d>=5 | 13/18 | D3,D4,D5,M23,M45 |
+| d=3 | 12/18 | D3,D4,D5,D7,M23,M45 |
+
+In particular original D4's H=(1,1,1,0,1,1,d,1,1) still needs
+G(H)!=2. A complete O=2 proof would close it through H --D5--> O,
+but that proof is not supplied here. General Q exclusion, exact Q=3
+and the staircase formula remain open.
+
+Continue only Q. A concrete next local target is O-D6's child
+(1,1,1,0,0,0,d,1,1): construct its complete named table and seek an
+actual proved value-two reply. The other seven O rows remain equally
+open. Do not retry K^{short}=2, W=2, S=2, or the externally retired
+R=2/H=1/M45-L=2 targets. Do not erase the central condition at an
+arbitrary parameter without its smaller O premise.
+
+PR #5 remains Draft. No merge, main edit, baseline synchronization,
+SG evaluator, recursive game search, parameter sweep, or CI proof
+claim is part of this publication.
+
+## 32. Research hygiene
 
 - The P/N statement for odd-spike `X_d` is an application of Theorem 1 (OAE) and Theorem 2 (EAO, requiring more than one row and column and even Dyson rank), not a new result. Source: Bašić–Gottlieb–Krnc, [CRIM: A Natural Game on Integer Partitions](https://arxiv.org/abs/2606.16828v1), Sections 2.2 and 3.2.
 - The 40-parent / 840-child T audit remains finite evidence only.

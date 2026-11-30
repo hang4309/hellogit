@@ -1,5 +1,20 @@
 # Q: exact residual conditions for an O value-two reply to original D4
 
+**Current update (1 December 2026):** [Q Section 31](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#31-o-local-d3-is-closed-and-three-reply-routes-are-excluded-1-december-2026)
+and the independently reviewed [local O-D3 proof](CRIM4_Q_D4_O_D3_REPLY.md)
+now exclude U3 from two for every odd d>=3. The full-domain
+noncentral residual is **eight** rows: D2,D6,D8,M12,M23,M67,M78,M89.
+Pointwise there are nine conditions including C_d, or eight at d=3
+where O1 closes C3. O=2 and original D4 remain open. The
+[short-K theorem](CRIM4_Q_D4_SHORT_K_OBSTRUCTION.md) now proves the
+Section 8 short K_d!=2 for all odd d>=3; its two proposed right-side
+replies are unavailable. The [W/S obstruction](CRIM4_Q_O_D2_FIRST_REPLY_OBSTRUCTION.md)
+excludes the stated left-side candidates without closing their source
+rows. The original nine-row mathematical reduction below remains a
+valid, byte-preserved earlier checkpoint; its claims that U3 or the
+all-odd short-K obstruction were then unproved are historical.
+
+
 **Status:** revision 1 independently reviewed and independently verified for O>=2, the actual O1=2 base, the precise pointwise/global residual equivalences, and the fixed K1!=2 obstruction. O=2 at any odd d>=3 and original D4 remain unproved. See the [review record](../audit/CRIM4_Q_D4_O_AND_ROUTES_REVIEW.md) and [current Q Section 30](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#30-o-has-a-proved-one-valued-reply-the-reported-false-routes-are-retired-1-december-2026). Earlier draft 09704 and all real runs are retained as author history; exploratory B/W/K inventories are outside independent mathematical acceptance. The frozen mathematical body below is preserved.
 
 **Fixed repository input:** `629f24039300527772a9952a8ee9517f85623701`.
