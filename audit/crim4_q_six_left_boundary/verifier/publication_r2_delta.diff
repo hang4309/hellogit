@@ -1,0 +1,16 @@
+--- R1:research/CRIM4_Q_SIX_LEFT_D3_WITNESS_REDUCTION.md
++++ R2:research/CRIM4_Q_SIX_LEFT_D3_WITNESS_REDUCTION.md
+@@ -112,9 +112,10 @@
+ Each increment tuple $(c_1,\ldots,c_r)$ is read as the canonical word
+ $E^{c_1}N\cdots E^{c_r}N$. Write $d=3+2h$ with arbitrary integer
+ $h\ge0$. Each child in the table contains at most one variable block.
+-The independent checkers in the [audit](../audit/CRIM4_Q_SIX_LEFT_BOUNDARY_REVIEW.md)
+-follow the finite orbit of $EE$ after
+-the fixed initial part of that block. This computes its exact set of
++The [audit](../audit/CRIM4_Q_SIX_LEFT_BOUNDARY_REVIEW.md) records two
++independent implementations: the fresh Verifier follows the finite orbit of
++$EE$ after the fixed initial part of that block, while the Reviewer uses an
++equivalent global transition-function identity. Both compute its exact set of
+ possible states for all $h\ge0$, without sampling parameters or
+ assuming independence between repeated occurrences of a parameter.
+ Every row's resulting set is the singleton displayed in the table.

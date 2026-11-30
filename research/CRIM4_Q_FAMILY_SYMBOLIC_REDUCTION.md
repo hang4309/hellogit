@@ -1,12 +1,13 @@
 # CRIM Q-family: symbolic response reduction
 
-**Current checkpoint:** Section 18 proves G(X_d(4,n))=2 for every odd
-d>=5 and positive even n. The next selected parent is X5(6,0), whose
-SG-1 witness remains open. General Q exclusion and exact Q=3 remain open.
+**Current checkpoint:** Section 19 records the complete partial ledger for
+X5(6,0), a new short SG-2 endpoint, and exact conditional witness reductions.
+An actual SG-1 child and seven no-two obligations remain open. The proved
+positive-even u=4 strip is retained in Section 18; general Q remains open.
 
 **Target:** prove `G(Q(a,b))=3` for `a,b>=0`, `a+b` odd, `a+b>=5`, where `Q(a,b)=(1^a,4,1^b)`.
 
-**Status:** Section 18 closes the full positive-even u=4 strip using new short replacements and R/A auxiliary strips. The v=2/v=4, two-gap, D/C and direct-merge results are reused unchanged; Sections 7–17 are historical checkpoints.
+**Status:** continue only the zero-right-side Q boundary in Section 19. The full positive-even u=4 strip and all its inputs are reused unchanged. Sections 7–18 retain their earlier checkpoints; none supplies the missing SG-1 witness at X5(6,0).
 
 ## 1. Single-spike notation and partition form
 
@@ -1423,6 +1424,8 @@ No SG recursion, parameter sweep, old certificate or CI run is used.
 
 ## 18. The complete four-left-one positive-even strip (30 November 2026)
 
+**Completed checkpoint:** this strip remains proved; the selected zero-right-side continuation is recorded in Section 19.
+
 The [general strip proof](CRIM4_Q_FOUR_LEFT_GENERAL_STRIP.md) establishes
 
 $$
@@ -1515,7 +1518,103 @@ game-tree expansion, parameter sweep, old certificate/test or CI
 rerun is used. Sections 7--17 retain historical checkpoints.
 
 
-## 19. Research hygiene
+## 19. The six-left zero-right boundary remains open (30 November 2026)
+
+The selected parent is still
+
+$$P=X_5(6,0)=(1,1,1,1,1,1,5).$$
+
+The [complete boundary ledger](CRIM4_Q_SIX_LEFT_BOUNDARY.md) has fourteen
+distinct children. Fixed inputs give SG 0 to D1 and final deletion;
+D2, M56 and M67 are at least 3; D3 and M45 avoid 2 by fixed SG-2
+terminal replies. Thus seven children already avoid 2, and the seven
+remaining no-two obligations are
+
+$$D4, D5, D6, D7, M12, M23, M34.$$
+
+The indices refer to the seven coordinates of P. There is still no
+proved SG-1 child. The possible one-witness set after these fixed
+exclusions is D3,D4,D5,D6,D7,M12,M23,M34,M45. The parent has not been
+reduced to its seven no-two conditions alone.
+
+### 19.1 A new short endpoint and the failed terminal strategy
+
+The [short endpoint proof](CRIM4_Q_SIX_LEFT_TERMINAL_OBSTRUCTION.md)
+establishes
+
+$$
+G(1,2,1,1,0)=G(2,1,1,0,1)=2.
+$$
+
+Only the d=1 endpoint is new. Combined with the fixed Four III.5
+theorem, it gives G(1,2,1,d,0)=2 for every positive odd d.
+The proof lists all nine legal composition operations and their eight
+distinct children, exhibits values 0 and 1, and excludes 2 in every row.
+The parameter-1 uses of the old rectangle and row inputs are checked
+against their exact statements; the old d>=3 endpoint family is not
+reproved or assumed at d=1.
+
+With P_a=(1^a,2,1^(4-a)), this supplies actual 0,1,2 options proving
+G(P_a)>=3 for a=0,1,2. The final-deletion targets of D4,D5,D6 are
+conjugate to P2,P1,P0 respectively; those of M12,M23,M34 are
+P0,P1,P2 themselves.
+The final-deletion target of D7 is S6, of value 0. Hence none of the
+seven still-open rows can obtain its SG-2 reply by final deletion.
+This rejects that reply strategy only: a 0 or >=3 option does not
+prove its parent child avoids 2. All seven no-two obligations remain.
+
+### 19.2 Two conditional routes to a one-witness
+
+The [central reduction](CRIM4_Q_SIX_LEFT_CENTRAL_OBSTRUCTION.md)
+gives a complete fourteen-child table for X4(6,0). Eight children
+are P, and a ninth has actual 0,1,2 options. Therefore X4(6,0)=1
+if and only if its five remaining children D3,D5,D7,M23,M45 all
+avoid 1. In particular the X3(6,0) condition is retained explicitly.
+For B_d=(1,1,0,1,1,d), odd d>=1, removing the zero by a merge
+reaches the fixed SG-1 row (1^4,d), so B_d!=1. The proposed reply
+to B5 cannot close the central D3 condition.
+
+The separate [direct D3 reduction](CRIM4_Q_SIX_LEFT_D3_WITNESS_REDUCTION.md)
+treats Y_d=(1,1,0,1,1,1,d) for every odd d>=3. Its thirteen raw
+operations yield twelve distinct children. Four are P; one has a
+fixed SG-1 reply; final deletion has fixed SG 2. Consequently
+G(Y_d)=1 if and only if all six displayed U_i(d) avoid 1. If any
+one of those six has value 1, then G(Y_d)>=3. No Y_d value is
+asserted, including at d=5.
+
+At d=5, U6(5)=B6=(1,1,0,1,1,6). Its
+[ten-child reduction](CRIM4_Q_SIX_LEFT_B6_REDUCTION.md) isolates
+
+$$
+G(B6)=1\quad\Longleftrightarrow\quad G(V)\ne1,
+\qquad V=(2,0,1,1,6).
+$$
+
+Thus this one D3 obligation B6!=1 is equivalent to G(V)=1.
+Determining V is the next selected local test. If V=1, the other
+five D3 exclusions still remain; if V!=1, then B6=1 and Y5>=3,
+so this particular proposed one-witness fails. Neither alternative
+settles the central route, the other possible witnesses, or P itself.
+No value of V or B6 is assumed.
+
+### 19.3 Scope and verification
+
+The earlier theorem G(X_d(4,n))=2 for odd d>=5 and positive even n
+and its Q(5,n)!=2 consequence remain unchanged. The positive-right
+SG-1 witness still cannot be transferred to v=0. General even-even
+X5, general Q!=2, exact Q=3 and the staircase conclusion remain open.
+
+The [independent audit](../audit/CRIM4_Q_SIX_LEFT_BOUNDARY_REVIEW.md)
+records separate Reviewer and fresh-context Verifier checks of all
+five frozen notes, complete immediate-child lists, actual single replies,
+conjugations, fixed theorem domains and exact finite-state closures.
+It binds status/link changes separately. No SG evaluator or recursion,
+game-tree expansion, parameter sweep, old certificate/test or CI rerun
+is used. These conditional reductions are not proofs of their open
+positive-value premises.
+
+
+## 20. Research hygiene
 
 - The P/N statement for odd-spike `X_d` is an application of Theorem 1 (OAE) and Theorem 2 (EAO, requiring more than one row and column and even Dyson rank), not a new result. Source: Bašić–Gottlieb–Krnc, [CRIM: A Natural Game on Integer Partitions](https://arxiv.org/abs/2606.16828v1), Sections 2.2 and 3.2.
 - The 40-parent / 840-child T audit remains finite evidence only.

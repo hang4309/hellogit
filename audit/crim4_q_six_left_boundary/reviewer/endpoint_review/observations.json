@@ -1,0 +1,1998 @@
+{
+  "input_sha256": "977a55fd8d2c1ec51c900c4cb1869ae50a852a6875b4bebada3e42910a0826a3",
+  "head": "223f5a5a4ff4dbba708f4b3ad8f09a4ca261e899",
+  "sources": {
+    "research/CRIM4_COMPOSITION_GAME.md": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67",
+    "research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md": "9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415",
+    "research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md": "2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e",
+    "research/CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md": "39894967d3afb38ec7c3937ba17ff3bd679df31a2bf8f6e6b3edef63e9b88126",
+    "research/CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md": "ba5afa2100691d0b2dfd81afb7ab5f86425759957eac5b03fceb0bb3872d06e9",
+    "research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md": "95923c94eec4b12ee0b6699c8e36f939c32d91bf173b136dc2b846e79d1343e6",
+    "research/crim4_family_automaton_check.py": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66"
+  },
+  "prior_frozen_artifacts": {
+    "/workspace/scratch/261f044369bd/six_boundary_reviewer": {
+      "REVIEW.md": "bbf51980e755d0a842e6c16243c1b8acc5656e1dbc806cada69076bdd4a1b937",
+      "check_boundary.py": "677c121499c7e1cf8143430442349c1d30ce0471c5c5084200eab246450d5d77",
+      "execution.txt": "144e6d91aee15eb4e2d47a93dce67d44c957e7060301ba687bc396b03f943b02",
+      "frozen_boundary_note.md": "a538876ffad4c198883c27aee0e43377f08de8aed859817d99ec65e9f2c89f9c",
+      "observations.json": "3076a2cc87fbd43b5effd7051ae4c41b70afe66fa4eb07f23b4d6f46d27e93b5",
+      "source_manifest.json": "f3d03acbf5112536f837a75c8ce2be8abcb5ff105745c08aefe7a7bd4cb92eb4"
+    },
+    "/workspace/scratch/261f044369bd/six_boundary_reviewer/central_review": {
+      "REVIEW.md": "2a3f94d569ff63a9b6051472051ec94b244c5f70a57de5fa325804860966a254",
+      "check_central.py": "d2338af46434783fea0ccd5080c4b9244e1a64a7c5364ccf836352f45630a97a",
+      "execution.txt": "9e9c2d481b8d1b47721aa3d873e1b37e607217960c92ee26ba20855664a95e3d",
+      "frozen_central_note.md": "1c9378efbd829d89c4c76e3cb96419fc1c429839ec6924b211519a95276c867a",
+      "observations.json": "38dcd6b8bdf7c00492b16978383b10ccb42342de5a6b348cb9d755b2ac27b838"
+    }
+  },
+  "W_certificate": {
+    "position": [
+      1,
+      2,
+      0,
+      1,
+      0
+    ],
+    "bound": 3,
+    "witnesses": [
+      {
+        "target": [
+          3,
+          0,
+          1,
+          0
+        ],
+        "value": 0,
+        "source": "Old Lemma 1"
+      },
+      {
+        "target": [
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "value": 1,
+        "source": "Four III.2 equation (2.4), c=1"
+      },
+      {
+        "target": [
+          2,
+          0,
+          1,
+          0
+        ],
+        "value": 2,
+        "source": "Four III.2 equation (2.2), c=1"
+      }
+    ]
+  },
+  "H": {
+    "position": [
+      1,
+      2,
+      1,
+      1,
+      0
+    ],
+    "raw_operation_count": 9,
+    "literal_letter_count": 10,
+    "distinct_count": 8,
+    "complete_children": [
+      {
+        "label": "D1",
+        "child": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "conclusion": "exact 0",
+        "source": "Old protected ends, length 8",
+        "dfa_state": 2
+      },
+      {
+        "label": "D2",
+        "child": [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "conclusion": ">=3",
+        "source": "conjugate of fixed Four II.1 child",
+        "dfa_state": 13
+      },
+      {
+        "label": "D3",
+        "child": [
+          1,
+          2,
+          0,
+          1,
+          0
+        ],
+        "conclusion": ">=3",
+        "source": "new W three-witness bound",
+        "dfa_state": 12
+      },
+      {
+        "label": "D4",
+        "child": [
+          1,
+          2,
+          1,
+          0,
+          0
+        ],
+        "conclusion": "!=2",
+        "source": "conjugate has the legal old F_(4,1)(0)=2 reply",
+        "dfa_state": 12
+      },
+      {
+        "label": "M12",
+        "child": [
+          3,
+          1,
+          1,
+          0
+        ],
+        "conclusion": "exact 1",
+        "source": "Four III.4 (4.1), d=1",
+        "dfa_state": 5
+      },
+      {
+        "label": "M23",
+        "child": [
+          1,
+          3,
+          1,
+          0
+        ],
+        "conclusion": "exact 3",
+        "source": "Four III.3 V_1",
+        "dfa_state": 12
+      },
+      {
+        "label": "M34",
+        "child": [
+          1,
+          2,
+          2,
+          0
+        ],
+        "conclusion": "exact 3",
+        "source": "Four III.3 (3.3), c=2",
+        "dfa_state": 12
+      },
+      {
+        "label": "M45",
+        "child": [
+          1,
+          2,
+          1,
+          1
+        ],
+        "conclusion": ">=3",
+        "source": "fixed Four II.1 child; also final deletion",
+        "dfa_state": 12
+      }
+    ],
+    "certified_new_value": 2,
+    "dfa_state": 9
+  },
+  "H_conjugate": [
+    2,
+    1,
+    1,
+    0,
+    1
+  ],
+  "P_lower_bounds": [
+    {
+      "name": "P0",
+      "position": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "witnesses": [
+        {
+          "target": [
+            3,
+            1,
+            1,
+            1
+          ],
+          "value": 0,
+          "source": "Q4 odd spike/outer-total P"
+        },
+        {
+          "target": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "value": 1,
+          "source": "Four II.1 S5"
+        },
+        {
+          "target": [
+            2,
+            1,
+            1,
+            0,
+            1
+          ],
+          "value": 2,
+          "source": "new endpoint/conjugate"
+        }
+      ],
+      "bound": 3
+    },
+    {
+      "name": "P1",
+      "position": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "witnesses": [
+        {
+          "target": [
+            3,
+            1,
+            1,
+            1
+          ],
+          "value": 0,
+          "source": "Q4 odd spike/outer-total P"
+        },
+        {
+          "target": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "value": 1,
+          "source": "Four II.1 S5"
+        },
+        {
+          "target": [
+            1,
+            2,
+            1,
+            1,
+            0
+          ],
+          "value": 2,
+          "source": "new endpoint/conjugate"
+        }
+      ],
+      "bound": 3
+    },
+    {
+      "name": "P2",
+      "position": [
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "witnesses": [
+        {
+          "target": [
+            1,
+            1,
+            3,
+            1
+          ],
+          "value": 0,
+          "source": "Q4 odd spike/outer-total P"
+        },
+        {
+          "target": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "value": 1,
+          "source": "Four II.1 S5"
+        },
+        {
+          "target": [
+            1,
+            1,
+            2,
+            0,
+            1
+          ],
+          "value": 2,
+          "source": "Closure 3.1"
+        }
+      ],
+      "bound": 3
+    }
+  ],
+  "terminal_failures": [
+    {
+      "child_label": "D4",
+      "child": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        5
+      ],
+      "terminal": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "P_target": "P2",
+      "conjugation": true,
+      "terminal_bound": 3,
+      "parent_no_two_discharged": false
+    },
+    {
+      "child_label": "D5",
+      "child": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        5
+      ],
+      "terminal": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "P_target": "P1",
+      "conjugation": true,
+      "terminal_bound": 3,
+      "parent_no_two_discharged": false
+    },
+    {
+      "child_label": "D6",
+      "child": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        5
+      ],
+      "terminal": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "P_target": "P0",
+      "conjugation": true,
+      "terminal_bound": 3,
+      "parent_no_two_discharged": false
+    },
+    {
+      "child_label": "M12",
+      "child": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        5
+      ],
+      "terminal": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "P_target": "P0",
+      "conjugation": false,
+      "terminal_bound": 3,
+      "parent_no_two_discharged": false
+    },
+    {
+      "child_label": "M23",
+      "child": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        5
+      ],
+      "terminal": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "P_target": "P1",
+      "conjugation": false,
+      "terminal_bound": 3,
+      "parent_no_two_discharged": false
+    },
+    {
+      "child_label": "M34",
+      "child": [
+        1,
+        1,
+        2,
+        1,
+        1,
+        5
+      ],
+      "terminal": [
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "P_target": "P2",
+      "conjugation": false,
+      "terminal_bound": 3,
+      "parent_no_two_discharged": false
+    },
+    {
+      "child_label": "D7",
+      "child": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        4
+      ],
+      "terminal": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "terminal_value": 0,
+      "parent_no_two_discharged": false
+    }
+  ],
+  "extension_scope": "only d=1 new; combine with old d>=3 odd theorem",
+  "remaining_parent_no_two": [
+    "D4",
+    "D5",
+    "D6",
+    "D7",
+    "M12",
+    "M23",
+    "M34"
+  ],
+  "remaining_central_no_one": [
+    "D3",
+    "D5",
+    "D7",
+    "M23",
+    "M45"
+  ],
+  "parent_sg1_witness_established": false,
+  "X4_or_X5_value_assigned": false,
+  "checks": [
+    {
+      "label": "frozen endpoint hash BEFORE content decode",
+      "ok": true,
+      "observed": "977a55fd8d2c1ec51c900c4cb1869ae50a852a6875b4bebada3e42910a0826a3"
+    },
+    {
+      "label": "endpoint source checkpoint is assigned HEAD",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "previous review artifact remains byte-frozen: /workspace/scratch/261f044369bd/six_boundary_reviewer/REVIEW.md",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "previous review artifact remains byte-frozen: /workspace/scratch/261f044369bd/six_boundary_reviewer/check_boundary.py",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "previous review artifact remains byte-frozen: /workspace/scratch/261f044369bd/six_boundary_reviewer/execution.txt",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "previous review artifact remains byte-frozen: /workspace/scratch/261f044369bd/six_boundary_reviewer/frozen_boundary_note.md",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "previous review artifact remains byte-frozen: /workspace/scratch/261f044369bd/six_boundary_reviewer/observations.json",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "previous review artifact remains byte-frozen: /workspace/scratch/261f044369bd/six_boundary_reviewer/source_manifest.json",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "previous review artifact remains byte-frozen: /workspace/scratch/261f044369bd/six_boundary_reviewer/central_review/REVIEW.md",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "previous review artifact remains byte-frozen: /workspace/scratch/261f044369bd/six_boundary_reviewer/central_review/check_central.py",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "previous review artifact remains byte-frozen: /workspace/scratch/261f044369bd/six_boundary_reviewer/central_review/execution.txt",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "previous review artifact remains byte-frozen: /workspace/scratch/261f044369bd/six_boundary_reviewer/central_review/frozen_central_note.md",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "previous review artifact remains byte-frozen: /workspace/scratch/261f044369bd/six_boundary_reviewer/central_review/observations.json",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "repository HEAD is fixed",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "repository clean before review execution",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "source blob SHA256 matches: research/CRIM4_COMPOSITION_GAME.md",
+      "ok": true,
+      "observed": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67"
+    },
+    {
+      "label": "source blob SHA256 matches: research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md",
+      "ok": true,
+      "observed": "9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415"
+    },
+    {
+      "label": "source blob SHA256 matches: research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md",
+      "ok": true,
+      "observed": "2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e"
+    },
+    {
+      "label": "source blob SHA256 matches: research/CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md",
+      "ok": true,
+      "observed": "39894967d3afb38ec7c3937ba17ff3bd679df31a2bf8f6e6b3edef63e9b88126"
+    },
+    {
+      "label": "source blob SHA256 matches: research/CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md",
+      "ok": true,
+      "observed": "ba5afa2100691d0b2dfd81afb7ab5f86425759957eac5b03fceb0bb3872d06e9"
+    },
+    {
+      "label": "source blob SHA256 matches: research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md",
+      "ok": true,
+      "observed": "95923c94eec4b12ee0b6699c8e36f939c32d91bf173b136dc2b846e79d1343e6"
+    },
+    {
+      "label": "source blob SHA256 matches: research/crim4_family_automaton_check.py",
+      "ok": true,
+      "observed": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66"
+    },
+    {
+      "label": "exact old endpoint-domain/dependency anchor",
+      "ok": true,
+      "observed": "\\boxed{G(S_5)=1.}\\tag{1.1}"
+    },
+    {
+      "label": "exact old endpoint-domain/dependency anchor",
+      "ok": true,
+      "observed": "| (1,2,1,1) | decrement 2 to S4 |"
+    },
+    {
+      "label": "exact old endpoint-domain/dependency anchor",
+      "ok": true,
+      "observed": "| (2,1,1,1) | decrement 2 to S4 |"
+    },
+    {
+      "label": "exact old endpoint-domain/dependency anchor",
+      "ok": true,
+      "observed": "G(D^0_c)=2\\ (c\\text{ odd})"
+    },
+    {
+      "label": "exact old endpoint-domain/dependency anchor",
+      "ok": true,
+      "observed": "for positive c. Even c is protected-ends P."
+    },
+    {
+      "label": "exact old endpoint-domain/dependency anchor",
+      "ok": true,
+      "observed": "\\boxed{G(N_c)=1\\ (c\\text{ odd})"
+    },
+    {
+      "label": "exact old endpoint-domain/dependency anchor",
+      "ok": true,
+      "observed": "N_0=(1,1,0,0,0) is conjugate to (4,1)"
+    },
+    {
+      "label": "exact old endpoint-domain/dependency anchor",
+      "ok": true,
+      "observed": "Its base V_0=(1,3,0,0)"
+    },
+    {
+      "label": "exact old endpoint-domain/dependency anchor",
+      "ok": true,
+      "observed": "so mex is 3. At positive even c, they are"
+    },
+    {
+      "label": "exact old endpoint-domain/dependency anchor",
+      "ok": true,
+      "observed": "G(U_c)=3\\quad(c\\ge2\\text{ even})"
+    },
+    {
+      "label": "exact old endpoint-domain/dependency anchor",
+      "ok": true,
+      "observed": "the odd-parameter base is (3,1,1)=X_3(0,2)"
+    },
+    {
+      "label": "exact old endpoint-domain/dependency anchor",
+      "ok": true,
+      "observed": "G(3,1,d,0)=1\\quad(d\\text{ odd})"
+    },
+    {
+      "label": "exact old endpoint-domain/dependency anchor",
+      "ok": true,
+      "observed": "| (3,1,0,1), c=2 | Merge 3 and 1 to F_{4,1}(0) |"
+    },
+    {
+      "label": "old H_d proof does not assume H0/H1",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "exact old endpoint-domain/dependency anchor",
+      "ok": true,
+      "observed": "G(H_d)=G(1,2,1,d,0)=2\\quad(d\\ge3\\text{ odd})"
+    },
+    {
+      "label": "Old F theorem domain is exact",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "protected-end zero theorem source statement",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "unique fixed DFA literal",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          2,
+          0,
+          1,
+          0
+        ],
+        "M",
+        1,
+        [
+          3,
+          0,
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          2,
+          0,
+          1,
+          0
+        ],
+        "D",
+        2,
+        [
+          1,
+          1,
+          0,
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          2,
+          0,
+          1,
+          0
+        ],
+        "D",
+        1,
+        [
+          2,
+          0,
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "label": "W exact three witness targets",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "fixed protected-end theorem applies",
+      "ok": true,
+      "observed": [
+        [
+          3,
+          0,
+          1,
+          0
+        ],
+        "EEENNENN",
+        8
+      ]
+    },
+    {
+      "label": "DFA agrees with protected-end zero",
+      "ok": true,
+      "observed": 2
+    },
+    {
+      "label": "N_c and D^0_c exact shapes at positive odd c=1",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "rectangle c=1 lies in positive-odd domains",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "positive rectangle inputs agree with P/N only",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "final zero is not a legal decrement coordinate",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          2,
+          1,
+          1,
+          0
+        ],
+        "D",
+        1,
+        [
+          2,
+          1,
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          2,
+          1,
+          1,
+          0
+        ],
+        "D",
+        2,
+        [
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          2,
+          1,
+          1,
+          0
+        ],
+        "D",
+        3,
+        [
+          1,
+          2,
+          0,
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          2,
+          1,
+          1,
+          0
+        ],
+        "D",
+        4,
+        [
+          1,
+          2,
+          1,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          2,
+          1,
+          1,
+          0
+        ],
+        "M",
+        1,
+        [
+          3,
+          1,
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          2,
+          1,
+          1,
+          0
+        ],
+        "M",
+        2,
+        [
+          1,
+          3,
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          2,
+          1,
+          1,
+          0
+        ],
+        "M",
+        3,
+        [
+          1,
+          2,
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          2,
+          1,
+          1,
+          0
+        ],
+        "M",
+        4,
+        [
+          1,
+          2,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          2,
+          1,
+          1,
+          0
+        ],
+        "F",
+        null,
+        [
+          1,
+          2,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "all nine H increment operations equal the proposed table",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "nine increment operations have exactly eight distinct children",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "ten literal letter deletions give the same complete eight-child set",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "the sole increment-operation duplicate is final merge/deletion",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "fixed protected-end theorem applies",
+      "ok": true,
+      "observed": [
+        [
+          2,
+          1,
+          1,
+          0
+        ],
+        "EENENENN",
+        8
+      ]
+    },
+    {
+      "label": "DFA agrees with protected-end zero",
+      "ok": true,
+      "observed": 2
+    },
+    {
+      "label": "conjugation agrees in two independent encodings",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "cited conjugation is involutive",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "conjugation agrees in two independent encodings",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          2,
+          1,
+          0,
+          0
+        ],
+        [
+          3,
+          1,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "cited conjugation is involutive",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          2,
+          1,
+          0,
+          0
+        ],
+        [
+          3,
+          1,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          3,
+          1,
+          0,
+          1
+        ],
+        "M",
+        1,
+        [
+          4,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "H0 conjugate reply is F_(4,1)(0) in Old Theorem 4 domain",
+      "ok": true,
+      "observed": [
+        4,
+        0,
+        1
+      ]
+    },
+    {
+      "label": "one witness uses rectangle (4.1) at odd d=1",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "V_1 has its old positive-odd value 3",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "U_2 is within even c>=2 value-3 domain",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "every distinct H child has an exclusion justification",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "every certified H conclusion excludes 2",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "complete H mex has actual zero and one witnesses",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "conjugation agrees in two independent encodings",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          1,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "cited conjugation is involutive",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          1,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "new exact H/H-prime values agree with P/N",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "M",
+        1,
+        [
+          3,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "D",
+        1,
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "D",
+        4,
+        [
+          2,
+          1,
+          1,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "P0 has the exact stated three targets",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "P0 zero target has odd spike 3 and odd outer total 3",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "P0 zero target is independently accepted by DFA",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "new endpoint certification precedes its P0/P1 use",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          2,
+          1,
+          1,
+          1
+        ],
+        "M",
+        1,
+        [
+          3,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          2,
+          1,
+          1,
+          1
+        ],
+        "D",
+        2,
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          2,
+          1,
+          1,
+          1
+        ],
+        "D",
+        5,
+        [
+          1,
+          2,
+          1,
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "label": "P1 has the exact stated three targets",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "P1 zero target has odd spike 3 and odd outer total 3",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "P1 zero target is independently accepted by DFA",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "new endpoint certification precedes its P0/P1 use",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          2,
+          1,
+          1
+        ],
+        "M",
+        3,
+        [
+          1,
+          1,
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          2,
+          1,
+          1
+        ],
+        "D",
+        3,
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          2,
+          1,
+          1
+        ],
+        "D",
+        4,
+        [
+          1,
+          1,
+          2,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "P2 has the exact stated three targets",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "P2 zero target has odd spike 3 and odd outer total 3",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "P2 zero target is independently accepted by DFA",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "new endpoint certification precedes its P0/P1 use",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          5
+        ],
+        "D",
+        4,
+        [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          5
+        ],
+        "F",
+        null,
+        [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "conjugation agrees in two independent encodings",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "cited conjugation is involutive",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          5
+        ],
+        "D",
+        5,
+        [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          5
+        ],
+        "F",
+        null,
+        [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "conjugation agrees in two independent encodings",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          2,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "cited conjugation is involutive",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          2,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          5
+        ],
+        "D",
+        6,
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          5
+        ]
+      ]
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          5
+        ],
+        "F",
+        null,
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "label": "conjugation agrees in two independent encodings",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "cited conjugation is involutive",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          5
+        ],
+        "M",
+        1,
+        [
+          2,
+          1,
+          1,
+          1,
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          2,
+          1,
+          1,
+          1,
+          1,
+          5
+        ],
+        "F",
+        null,
+        [
+          2,
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "exact direct terminal P target: M12",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          5
+        ],
+        "M",
+        2,
+        [
+          1,
+          2,
+          1,
+          1,
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          2,
+          1,
+          1,
+          1,
+          5
+        ],
+        "F",
+        null,
+        [
+          1,
+          2,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "exact direct terminal P target: M23",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          5
+        ],
+        "M",
+        3,
+        [
+          1,
+          1,
+          2,
+          1,
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          2,
+          1,
+          1,
+          5
+        ],
+        "F",
+        null,
+        [
+          1,
+          1,
+          2,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "exact direct terminal P target: M34",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          5
+        ],
+        "D",
+        7,
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "label": "specified move agrees with its boundary-letter deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          4
+        ],
+        "F",
+        null,
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "central final deletion is exactly the old even staircase S6=0",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "all seven previously open terminal-drop shortcuts accounted for",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "terminal exclusions do not falsely close their parents",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "label": "repository unchanged by endpoint review",
+      "ok": true,
+      "observed": null
+    }
+  ],
+  "result": "complete endpoint mex and all seven failed terminal replies verified on exact fixed domains"
+}

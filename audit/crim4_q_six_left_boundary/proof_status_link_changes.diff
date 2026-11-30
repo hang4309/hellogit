@@ -1,0 +1,263 @@
+--- audit/crim4_q_six_left_boundary/frozen/boundary_author.md
++++ research/CRIM4_Q_SIX_LEFT_BOUNDARY.md
+@@ -1,10 +1,12 @@
+-# Q continuation checkpoint: X5(6,0), author-only boundary analysis
++# Q continuation checkpoint: the partial X5(6,0) boundary ledger
+ 
+-**Status: author-only analysis; not independently reviewed or accepted.**
++**Status:** independently reviewed partial ledger; no parent SG value or SG-1 witness is proved.
+ **Fixed source checkpoint:** `51e8d15167099ac50de40762d6ab717c0592960a`.
+-**Storage and publication scope:** scratch continuation note only. This note is
+-not part of the current four-proof L/R/C3/A publication and must not be cited
+-as an accepted new theorem. No repository file or frozen C3 draft is modified.
++**Review and publication scope:** the complete first-move ledger and its fixed-input
++exclusions were independently checked in this continuation; see the
++[review record](../audit/CRIM4_Q_SIX_LEFT_BOUNDARY_REVIEW.md). The original
++author draft is archived there without alteration. Its fixed source checkpoint
++is intentionally older than the current continuation checkpoint.
+ 
+ This note preserves a first-move analysis of
+ 
+@@ -12,11 +14,12 @@
+ P=X_5(6,0)=(1,1,1,1,1,1,5).
+ $$
+ 
+-Its sources are only the fixed Q notes below. The next continuation should
+-independently verify this assembled ledger and its apparent exclusions before
+-promoting them. The parent SG value, a one witness, and seven no-two obligations
+-remain unproved here. Even if the new A positive-even-right strip succeeds,
+-it does not cover this zero-right-side boundary or justify interchanging axes.
++Its sources are only the fixed Q notes below. The independently checked
++assembly proves the exclusions stated here, while the parent SG value, a one
++witness, and seven no-two obligations remain unproved. The now-proved A
++positive-even-right strip does not cover this zero-right-side boundary or
++justify interchanging axes. The current follow-up reductions and failed
++terminal replies are summarized in [Q Section 19](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#19-the-six-left-zero-right-boundary-remains-open-30-november-2026).
+ 
+ ## 1. Exact fixed sources
+ 
+@@ -45,13 +48,13 @@
+ 
+ By fixed Q Section 7.2, only D1 and the final-deletion child are P. Every
+ other listed child is N. The positive exclusions in the final column are
+-author deductions from fixed values, not independently reviewed conclusions.
++independently reviewed deductions from the fixed values.
+ 
+-| Operation | Exact child | Author assessment from fixed inputs |
++| Operation | Exact child | Established information from fixed inputs |
+ |---|---|---|
+ | D1: decrement first left 1 and trim | (1,1,1,1,1,5) | SG 0: X5(5,0), by Q Sections 4 and 7.2 |
+-| D2: decrement second left 1 | (1,0,1,1,1,1,5) | Apparent SG>=3; the explicit 0,1,2 witnesses are in Section 3 below |
+-| D3: decrement third left 1 | (1,1,0,1,1,1,5) | Apparent SG!=2: drop final 5; the target is conjugate to (1,1,1,2,1)=2 by Interface Section 6 |
++| D2: decrement second left 1 | (1,0,1,1,1,1,5) | SG>=3; the explicit 0,1,2 witnesses are in Section 3 below |
++| D3: decrement third left 1 | (1,1,0,1,1,1,5) | SG!=2: drop final 5; the target is conjugate to (1,1,1,2,1)=2 by Interface Section 6 |
+ | D4: decrement fourth left 1 | (1,1,1,0,1,1,5) | No-two obligation open |
+ | D5: decrement fifth left 1 | (1,1,1,1,0,1,5) | No-two obligation open |
+ | D6: decrement sixth left 1 | (1,1,1,1,1,0,5) | No-two obligation open |
+@@ -59,12 +62,12 @@
+ | M12: merge coordinates 1 and 2 | (2,1,1,1,1,5) | No-two obligation open |
+ | M23: merge coordinates 2 and 3 | (1,2,1,1,1,5) | No-two obligation open |
+ | M34: merge coordinates 3 and 4 | (1,1,2,1,1,5) | No-two obligation open |
+-| M45: merge coordinates 4 and 5 | (1,1,1,2,1,5) | Apparent SG!=2: drop final 5 to (1,1,1,2,1)=2 by Interface Section 6 |
+-| M56: merge coordinates 5 and 6 | (1,1,1,1,2,5) | Apparent SG>=3; explicit witnesses in Section 3 |
+-| M67: merge last left 1 with 5 | (1,1,1,1,1,6) | X6(5,0); apparent SG>=3, explicit witnesses in Section 3 |
++| M45: merge coordinates 4 and 5 | (1,1,1,2,1,5) | SG!=2: drop final 5 to (1,1,1,2,1)=2 by Interface Section 6 |
++| M56: merge coordinates 5 and 6 | (1,1,1,1,2,5) | SG>=3; explicit witnesses in Section 3 |
++| M67: merge last left 1 with 5 | (1,1,1,1,1,6) | X6(5,0); SG>=3, explicit witnesses in Section 3 |
+ | Delete final 5 | (1,1,1,1,1,1) | SG 0: even staircase S6, as in Q Section 7.2 |
+ 
+-The author ledger therefore records seven apparent no-two exclusions among
++The reviewed ledger therefore records seven no-two exclusions among
+ fourteen children: D1,D2,D3,M45,M56,M67 and final deletion. The remaining
+ seven no-two obligations are
+ 
+@@ -75,7 +78,7 @@
+ This accounting does not establish an SG-1 child. In particular, the parent
+ has not been reduced to seven exclusions alone: a one witness is still needed.
+ 
+-## 3. Exact fixed positive values behind the apparent exclusions
++## 3. Exact fixed positive values behind the exclusions
+ 
+ Let A=(1,1,1,1). Fixed Four Part II proves
+ 
+@@ -105,8 +108,8 @@
+ | M56=(1^4,2,5) | Decrement 2 to 1, giving X5(5,0) | Merge 2+5 to (1^4,7), value 1 by Four II | Delete 5 to (1^4,2), value 2 by Four II |
+ | M67=(1^5,6) | Decrement 6 to 5, giving X5(5,0) | Merge its last left 1 with 6 to (1^4,7), value 1 by Four II | Decrement its first 1 and trim to (1^4,6), value 2 by Four II |
+ 
+-If these author deductions are independently confirmed, D2,M56,M67 are
+-all at least 3 and therefore cannot serve as the missing one witness. The
++D2,M56,M67 are all at least 3 and therefore cannot serve as the missing
++one witness. The
+ remaining possible one-witness set in this ledger is
+ 
+ $$
+@@ -156,19 +159,19 @@
+ This is a dependency warning inside Q, not authorization to begin a broad
+ X3/T classification or change the active module.
+ 
+-Suggested narrow handoff wording:
+-
+-> Next parent: X5(6,0). A zero witness is already available, while an SG-1
+-> witness remains missing. The author-only scratch ledger lists all fourteen
+-> children and apparent old-input exclusions; review it independently before
+-> treating its new assembly as accepted. Positive-even-right A strips do not
+-> cover v=0. Continue only Q, without SG recursion, sweeps or old-test reruns.
++The current continuation keeps this same parent. The
++[central reduction](CRIM4_Q_SIX_LEFT_CENTRAL_OBSTRUCTION.md) and
++[direct D3 reduction](CRIM4_Q_SIX_LEFT_D3_WITNESS_REDUCTION.md) record
++separate conditional routes; neither supplies an SG-1 witness. The
++[short endpoint proof](CRIM4_Q_SIX_LEFT_TERMINAL_OBSTRUCTION.md) explains
++why final deletion cannot supply SG-2 replies for any of the seven open rows.
++Continue only Q, without SG recursion, sweeps or old-test reruns.
+ 
+ ## 6. Method and authority limits
+ 
+ This note was assembled by reading fixed Git objects and applying existing
+ named theorems to explicit one-step moves and conjugate positions. No SG
+ evaluator, recursion, game-tree expansion, parameter sweep, old test or CI
+-was run. It is an author continuation checkpoint, not an independent review
+-of the C3 proof, the new A strip, or this ledger itself. The current accepted
+-publication scope remains the four separate L/R/C3/A proof documents.
++was run. The separate [audit](../audit/CRIM4_Q_SIX_LEFT_BOUNDARY_REVIEW.md)
++records independent verification of this ledger and the current follow-up
++notes. The old C3 and A strip proofs remain fixed inputs and were not redone.
+--- audit/crim4_q_six_left_boundary/frozen/central_author.md
++++ research/CRIM4_Q_SIX_LEFT_CENTRAL_OBSTRUCTION.md
+@@ -1,6 +1,6 @@
+ # Q boundary: the exact five-obligation central SG-1 route
+ 
+-**Status:** author proof of a reduction and a failed reply; awaiting independent review.
++**Status:** independently reviewed conditional reduction and failed reply; the central SG-1 value remains open.
+ **Fixed input checkpoint:** `223f5a5a4ff4dbba708f4b3ad8f09a4ca261e899`.
+ **Scope:** only the proposed central SG-1 witness for `X5(6,0)`.
+ 
+@@ -140,10 +140,9 @@
+ | research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md | 2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e |
+ | research/crim4_family_automaton_check.py, constants only | 74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66 |
+ 
+-The accompanying new author transcription checker regenerates exactly
+-the fourteen immediate children, verifies their distinctness and DFA
+-states, verifies the three fixed-value witnesses for H, and verifies
+-the zero-removal identity for arbitrary d=1+2h. It computes no positive
+-SG value, recurses through no game position, and runs no old program,
+-parameter sweep, game-tree expansion, certificate or CI. Its execution
+-is author evidence, not independent approval.
++The independent checkers recorded in the [audit](../audit/CRIM4_Q_SIX_LEFT_BOUNDARY_REVIEW.md)
++regenerate the fourteen immediate children, their distinctness and DFA
++states, the three fixed-value witnesses for H, and the zero-removal identity
++for arbitrary d=1+2h. They compute no positive SG value, recurse through no
++game position, and run no old program, parameter sweep, game-tree expansion,
++certificate or CI. The frozen author draft is preserved separately.
+--- audit/crim4_q_six_left_boundary/frozen/endpoint_author.md
++++ research/CRIM4_Q_SIX_LEFT_TERMINAL_OBSTRUCTION.md
+@@ -1,8 +1,8 @@
+ # Q module: the missing short endpoint and failed terminal replies
+ 
+-**Status:** frozen author proof draft; independent review required.
++**Status:** independently reviewed endpoint proof and terminal-reply failure certificate.
+ **Fixed source checkpoint:** 223f5a5a4ff4dbba708f4b3ad8f09a4ca261e899.
+-**Planned repository path:** research/CRIM4_Q_SIX_LEFT_TERMINAL_OBSTRUCTION.md.
++**Independent evidence:** [review record](../audit/CRIM4_Q_SIX_LEFT_BOUNDARY_REVIEW.md).
+ 
+ This note proves the new endpoint
+ 
+@@ -185,4 +185,6 @@
+ 
+ This is a symbolic proof and a finite complete first-move table, not
+ an SG-recursive computation, game-tree expansion or parameter sweep.
+-No old test, certificate or CI is run. Independent review is required.
++No old test, certificate or CI is run. Separate Reviewer and fresh-context
++Verifier evidence, including the unchanged author draft, is preserved in the
++[audit](../audit/CRIM4_Q_SIX_LEFT_BOUNDARY_REVIEW.md).
+--- audit/crim4_q_six_left_boundary/frozen/d3_author.md
++++ research/CRIM4_Q_SIX_LEFT_D3_WITNESS_REDUCTION.md
+@@ -1,6 +1,6 @@
+ # Q: exact conditional reduction for the third-decrement witness
+ 
+-**Author status:** conditional reduction only; no SG-1 witness is proved.
++**Status:** independently reviewed conditional reduction only; no SG-1 witness is proved.
+ This object uses only accepted source blobs at commit
+ `223f5a5a4ff4dbba708f4b3ad8f09a4ca261e899`. It does not use the current
+ central-candidate work, the new short-endpoint work, or another author's
+@@ -112,8 +112,10 @@
+ Each increment tuple $(c_1,\ldots,c_r)$ is read as the canonical word
+ $E^{c_1}N\cdots E^{c_r}N$. Write $d=3+2h$ with arbitrary integer
+ $h\ge0$. Each child in the table contains at most one variable block.
+-The attached author checker follows the finite orbit of $EE$ after
+-the fixed initial part of that block. This computes its exact set of
++The [audit](../audit/CRIM4_Q_SIX_LEFT_BOUNDARY_REVIEW.md) records two
++independent implementations: the fresh Verifier follows the finite orbit of
++$EE$ after the fixed initial part of that block, while the Reviewer uses an
++equivalent global transition-function identity. Both compute its exact set of
+ possible states for all $h\ge0$, without sampling parameters or
+ assuming independence between repeated occurrences of a parameter.
+ Every row's resulting set is the singleton displayed in the table.
+@@ -144,10 +146,14 @@
+ | `research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md` | `95923c94eec4b12ee0b6699c8e36f939c32d91bf173b136dc2b846e79d1343e6` | Accepted use of the exact P/N DFA, with the fixed R07 Theorem 1 source |
+ | `research/crim4_family_automaton_check.py` | `74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66` | Literal transition table only; old program is neither imported nor executed |
+ 
+-The companion `check_d3_reduction.py` and its
+-`d3_observations.json` are author transcription aids. They do not
+-independently review the positive theorems, prove a missing no-one
+-obligation, or turn this conditional reduction into a completed
+-witness. No SG recursion, game-tree expansion, parameter sweep, old
+-test/certificate execution, CI run, or broad auxiliary classification
+-is used. Independent review remains a separate step.
++The separate Reviewer and fresh-context Verifier each read the fixed
++source statements and executed their own new checks; the
++[audit](../audit/CRIM4_Q_SIX_LEFT_BOUNDARY_REVIEW.md) preserves that evidence
++and the unchanged author draft. These checks do not prove a missing no-one
++obligation or turn this conditional reduction into a completed witness.
++No SG recursion, game-tree expansion, parameter sweep, old test/certificate
++execution, CI run, or broad auxiliary classification is used.
++
++At d=5, the U6 child has the further
++[B6 conditional reduction](CRIM4_Q_SIX_LEFT_B6_REDUCTION.md); its remaining
++position is not assigned a value here.
+--- audit/crim4_q_six_left_boundary/frozen/b6_author.md
++++ research/CRIM4_Q_SIX_LEFT_B6_REDUCTION.md
+@@ -1,11 +1,10 @@
+ # Q: the immediate B6 child reduces to one new obligation
+ 
+-**Author status:** conditional supplement; no new positive SG value is
+-asserted. Sources are fixed at commit
++**Status:** independently reviewed conditional supplement; no positive SG value
++is assigned to the open candidate. Sources are fixed at commit
+ `223f5a5a4ff4dbba708f4b3ad8f09a4ca261e899`.
+ 
+-This object is separate from the frozen D3 reduction
+-`CRIM4_Q_SIX_LEFT_D3_WITNESS_REDUCTION.md`, SHA-256
++This object is separate from the [frozen D3 draft](../audit/crim4_q_six_left_boundary/frozen/d3_author.md), SHA-256
+ `a758a75a5ba8894ee8f73f0480b902773afec5db73399dfdae6326063d17e058`.
+ No changes to that object, and no inspection of moves from the
+ unresolved position V below, are part of this supplement.
+@@ -101,11 +100,10 @@
+ 
+ ## 4. Artifact and source bindings
+ 
+-The companion `check_b6_reduction.py` enumerates only the immediate
+-children of B6. It checks the listed literal replies, fixed-position
+-DFA states, duplicate and conjugation. It never enumerates moves
+-from V. The resulting author observation file is
+-`b6_observations.json`.
++The independent checkers in the [audit](../audit/CRIM4_Q_SIX_LEFT_BOUNDARY_REVIEW.md)
++verify the immediate children of B6, the listed literal replies, fixed-position
++DFA states, duplicate and conjugation. No move list for V is expanded.
++The unchanged author draft is archived separately.
+ 
+ The checker reads the following exact source blobs using their
+ fixed commit and verifies SHA-256. The old automaton program is
+@@ -118,8 +116,8 @@
+ | `research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md` | `95923c94eec4b12ee0b6699c8e36f939c32d91bf173b136dc2b846e79d1343e6` |
+ | `research/crim4_family_automaton_check.py` | `74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66` |
+ 
+-This is an author object awaiting separate review. The checker is a
+-transcription aid, not independent proof validation. No SG evaluator,
+-recursive computation, game-tree expansion, parameter sweep,
+-old test/certificate execution, CI run, or unrelated helper theorem
+-is included.
++Separate Reviewer and fresh-context Verifier evidence is recorded in the
++[audit](../audit/CRIM4_Q_SIX_LEFT_BOUNDARY_REVIEW.md). Their checks support
++this conditional reduction and do not prove its open premise. No SG evaluator,
++recursive computation, game-tree expansion, parameter sweep, old test/certificate
++execution, CI run, or unrelated helper theorem is included.

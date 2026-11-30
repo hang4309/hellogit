@@ -1,0 +1,2076 @@
+{
+  "reviewed_input_sha256": "a538876ffad4c198883c27aee0e43377f08de8aed859817d99ec65e9f2c89f9c",
+  "source_base": "51e8d15167099ac50de40762d6ab717c0592960a",
+  "source_head": "223f5a5a4ff4dbba708f4b3ad8f09a4ca261e899",
+  "method": "one-step operations, literal parent deletion set, two conjugation encodings, DFA, named theorem domains only",
+  "scope_limits": [
+    "no SG recurrence or evaluator",
+    "no game-tree search",
+    "no parameter grid",
+    "no old/author checker run or import",
+    "no old certificate/CI run",
+    "positive values are frozen theorem inputs; checker pass is not a proof"
+  ],
+  "source_manifest": {
+    "research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md": {
+      "old_git_blob": "5970c2ba570dc77de88a521e7f5e8ff1a0cb2363",
+      "new_git_blob": "23866296e00c6114160941522359f3a3baf301ef",
+      "old_sha256": "deaa6f605f093593c383f3d08f6a93c89c39c9f52fe2adf7f97729146ef003f9",
+      "new_sha256": "95923c94eec4b12ee0b6699c8e36f939c32d91bf173b136dc2b846e79d1343e6",
+      "whole_blob_unchanged": false,
+      "used_sections": {
+        "## 2. Exact symbolic move taxonomy for X_d(a,b)": {
+          "old_sha256": "96e9b49c91e36338a1a204ca4c13c75aadec06a030737ddabaf614e968f372d4",
+          "new_sha256": "96e9b49c91e36338a1a204ca4c13c75aadec06a030737ddabaf614e968f372d4",
+          "exact_unchanged": true,
+          "unchanged_after_one_documented_status_insertion": true
+        },
+        "## 4. The SG-zero witness is an infinite theorem": {
+          "old_sha256": "4e4f4af7d0c26d28940ae9285d30c3ce767a53eb8b035cbcd4a229e67932f976",
+          "new_sha256": "4e4f4af7d0c26d28940ae9285d30c3ce767a53eb8b035cbcd4a229e67932f976",
+          "exact_unchanged": true,
+          "unchanged_after_one_documented_status_insertion": true
+        },
+        "### 7.2 All first-level children and the exact zero-option set": {
+          "old_sha256": "2f022e8db2363f1a32cee724d6de6cba124b9b67b788030b9720f4b106b8bbb0",
+          "new_sha256": "2f022e8db2363f1a32cee724d6de6cba124b9b67b788030b9720f4b106b8bbb0",
+          "exact_unchanged": true,
+          "unchanged_after_one_documented_status_insertion": true
+        },
+        "### 7.3 The first unclosed mex condition and its smallest chosen input": {
+          "old_sha256": "bf24fe446e4ed2e701ba28fdba101cf233a41e083abae664817bf6d8ec7f3ac4",
+          "new_sha256": "bf24fe446e4ed2e701ba28fdba101cf233a41e083abae664817bf6d8ec7f3ac4",
+          "exact_unchanged": true,
+          "unchanged_after_one_documented_status_insertion": true
+        },
+        "## 17. The four-left-one v=4 theorem is closed (30 November 2026)": {
+          "old_sha256": "33a1b8d4aa9213ab714489a8aa46251c2e04650b0a16aa141936d491557e3c3a",
+          "new_sha256": "ba52ee8b1ef53d5c5b3de58ac1e0d847b0f39330f75b6c73b0015e2bc09633b5",
+          "exact_unchanged": false,
+          "unchanged_after_one_documented_status_insertion": true
+        }
+      }
+    },
+    "research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md": {
+      "old_git_blob": "429cf4fd7d0cd1e26ed14d0b456dd130a4bbac8b",
+      "new_git_blob": "429cf4fd7d0cd1e26ed14d0b456dd130a4bbac8b",
+      "old_sha256": "9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415",
+      "new_sha256": "9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415",
+      "whole_blob_unchanged": true
+    },
+    "research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md": {
+      "old_git_blob": "c0c4c4636483c49ecedff9ce76bb04a72527450f",
+      "new_git_blob": "c0c4c4636483c49ecedff9ce76bb04a72527450f",
+      "old_sha256": "2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e",
+      "new_sha256": "2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e",
+      "whole_blob_unchanged": true
+    },
+    "research/CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md": {
+      "old_git_blob": "0c7485047419982ad239953fa54d1696251de34b",
+      "new_git_blob": "0c7485047419982ad239953fa54d1696251de34b",
+      "old_sha256": "39894967d3afb38ec7c3937ba17ff3bd679df31a2bf8f6e6b3edef63e9b88126",
+      "new_sha256": "39894967d3afb38ec7c3937ba17ff3bd679df31a2bf8f6e6b3edef63e9b88126",
+      "whole_blob_unchanged": true
+    },
+    "research/CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md": {
+      "old_git_blob": "1580ff60b006fdb79986e6ea25216db50dd090a1",
+      "new_git_blob": "1580ff60b006fdb79986e6ea25216db50dd090a1",
+      "old_sha256": "ba5afa2100691d0b2dfd81afb7ab5f86425759957eac5b03fceb0bb3872d06e9",
+      "new_sha256": "ba5afa2100691d0b2dfd81afb7ab5f86425759957eac5b03fceb0bb3872d06e9",
+      "whole_blob_unchanged": true
+    },
+    "research/CRIM4_COMPOSITION_GAME.md": {
+      "old_git_blob": "e75a201810b1904ba6e52164bb7d09e0fe7842f8",
+      "new_git_blob": "e75a201810b1904ba6e52164bb7d09e0fe7842f8",
+      "old_sha256": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67",
+      "new_sha256": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67",
+      "whole_blob_unchanged": true
+    },
+    "research/crim4_family_automaton_check.py": {
+      "old_git_blob": "9459698413a1b79342040f4b42795613d9b00e45",
+      "new_git_blob": "9459698413a1b79342040f4b42795613d9b00e45",
+      "old_sha256": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66",
+      "new_sha256": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66",
+      "whole_blob_unchanged": true
+    },
+    "research/CRIM4_Q_FOUR_LEFT_GENERAL_STRIP.md": {
+      "new_git_blob": "b273f5f189924d6ee4fb059d020d1ef2035e24f3",
+      "new_sha256": "d0c553a923e3466f9f2ff8987bc26fadd291eccaccafa7e382d941358adae412",
+      "use": "domain/scope only; no proof rerun"
+    }
+  },
+  "parent": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    5
+  ],
+  "parent_dfa_state": 8,
+  "parent_conjugate": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "children": [
+    {
+      "label": "D1",
+      "child": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        5
+      ],
+      "canonical_word": "ENENENENENEEEEEN",
+      "dfa_state": 14,
+      "P": true,
+      "literal_move_multiplicity": 1
+    },
+    {
+      "label": "D2",
+      "child": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        5
+      ],
+      "canonical_word": "ENNENENENENEEEEEN",
+      "dfa_state": 5,
+      "P": false,
+      "literal_move_multiplicity": 1
+    },
+    {
+      "label": "D3",
+      "child": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        5
+      ],
+      "canonical_word": "ENENNENENENEEEEEN",
+      "dfa_state": 12,
+      "P": false,
+      "literal_move_multiplicity": 1
+    },
+    {
+      "label": "D4",
+      "child": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        5
+      ],
+      "canonical_word": "ENENENNENENEEEEEN",
+      "dfa_state": 5,
+      "P": false,
+      "literal_move_multiplicity": 1
+    },
+    {
+      "label": "D5",
+      "child": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        5
+      ],
+      "canonical_word": "ENENENENNENEEEEEN",
+      "dfa_state": 12,
+      "P": false,
+      "literal_move_multiplicity": 1
+    },
+    {
+      "label": "D6",
+      "child": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        5
+      ],
+      "canonical_word": "ENENENENENNEEEEEN",
+      "dfa_state": 5,
+      "P": false,
+      "literal_move_multiplicity": 1
+    },
+    {
+      "label": "D7",
+      "child": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        4
+      ],
+      "canonical_word": "ENENENENENENEEEEN",
+      "dfa_state": 5,
+      "P": false,
+      "literal_move_multiplicity": 5
+    },
+    {
+      "label": "M12",
+      "child": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        5
+      ],
+      "canonical_word": "EENENENENENEEEEEN",
+      "dfa_state": 5,
+      "P": false,
+      "literal_move_multiplicity": 1
+    },
+    {
+      "label": "M23",
+      "child": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        5
+      ],
+      "canonical_word": "ENEENENENENEEEEEN",
+      "dfa_state": 12,
+      "P": false,
+      "literal_move_multiplicity": 1
+    },
+    {
+      "label": "M34",
+      "child": [
+        1,
+        1,
+        2,
+        1,
+        1,
+        5
+      ],
+      "canonical_word": "ENENEENENENEEEEEN",
+      "dfa_state": 5,
+      "P": false,
+      "literal_move_multiplicity": 1
+    },
+    {
+      "label": "M45",
+      "child": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        5
+      ],
+      "canonical_word": "ENENENEENENEEEEEN",
+      "dfa_state": 12,
+      "P": false,
+      "literal_move_multiplicity": 1
+    },
+    {
+      "label": "M56",
+      "child": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        5
+      ],
+      "canonical_word": "ENENENENEENEEEEEN",
+      "dfa_state": 5,
+      "P": false,
+      "literal_move_multiplicity": 1
+    },
+    {
+      "label": "M67",
+      "child": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        6
+      ],
+      "canonical_word": "ENENENENENEEEEEEN",
+      "dfa_state": 12,
+      "P": false,
+      "literal_move_multiplicity": 1
+    },
+    {
+      "label": "DEL",
+      "child": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "canonical_word": "ENENENENENEN",
+      "dfa_state": 10,
+      "P": true,
+      "literal_move_multiplicity": 1
+    }
+  ],
+  "conjugations": [
+    {
+      "from": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "to": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "dfa_states": [
+        5,
+        5
+      ]
+    },
+    {
+      "from": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "to": [
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "dfa_states": [
+        12,
+        12
+      ]
+    },
+    {
+      "from": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "to": [
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "dfa_states": [
+        5,
+        5
+      ]
+    }
+  ],
+  "witnesses_012": [
+    {
+      "source_label": "D2",
+      "move": "M1",
+      "raw_target": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        5
+      ],
+      "target": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        5
+      ],
+      "conjugation": false,
+      "value": 0,
+      "source_theorem": "Q4 odd-spike P"
+    },
+    {
+      "source_label": "D2",
+      "move": "D1",
+      "raw_target": [
+        1,
+        1,
+        1,
+        1,
+        5
+      ],
+      "target": [
+        1,
+        1,
+        1,
+        1,
+        5
+      ],
+      "conjugation": false,
+      "value": 1,
+      "source_theorem": "Four II row"
+    },
+    {
+      "source_label": "D2",
+      "move": "DEL",
+      "raw_target": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "target": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "conjugation": true,
+      "value": 2,
+      "source_theorem": "Four II row"
+    },
+    {
+      "source_label": "M56",
+      "move": "D5",
+      "raw_target": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        5
+      ],
+      "target": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        5
+      ],
+      "conjugation": false,
+      "value": 0,
+      "source_theorem": "Q4 odd-spike P"
+    },
+    {
+      "source_label": "M56",
+      "move": "M5",
+      "raw_target": [
+        1,
+        1,
+        1,
+        1,
+        7
+      ],
+      "target": [
+        1,
+        1,
+        1,
+        1,
+        7
+      ],
+      "conjugation": false,
+      "value": 1,
+      "source_theorem": "Four II row"
+    },
+    {
+      "source_label": "M56",
+      "move": "DEL",
+      "raw_target": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "target": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "conjugation": false,
+      "value": 2,
+      "source_theorem": "Four II row"
+    },
+    {
+      "source_label": "M67",
+      "move": "D6",
+      "raw_target": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        5
+      ],
+      "target": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        5
+      ],
+      "conjugation": false,
+      "value": 0,
+      "source_theorem": "Q4 odd-spike P"
+    },
+    {
+      "source_label": "M67",
+      "move": "M5",
+      "raw_target": [
+        1,
+        1,
+        1,
+        1,
+        7
+      ],
+      "target": [
+        1,
+        1,
+        1,
+        1,
+        7
+      ],
+      "conjugation": false,
+      "value": 1,
+      "source_theorem": "Four II row"
+    },
+    {
+      "source_label": "M67",
+      "move": "D1",
+      "raw_target": [
+        1,
+        1,
+        1,
+        1,
+        6
+      ],
+      "target": [
+        1,
+        1,
+        1,
+        1,
+        6
+      ],
+      "conjugation": false,
+      "value": 2,
+      "source_theorem": "Four II row"
+    }
+  ],
+  "extra_two_replies": [
+    {
+      "source": "D3",
+      "move": "DEL",
+      "raw_target": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "target": [
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "conjugation": true,
+      "theorem": "Interface E, c=2",
+      "value": 2
+    },
+    {
+      "source": "M45",
+      "move": "DEL",
+      "raw_target": [
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "target": [
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "conjugation": false,
+      "theorem": "Interface E, c=2",
+      "value": 2
+    }
+  ],
+  "lower_bound_ge3": [
+    "D2",
+    "M56",
+    "M67"
+  ],
+  "excluded_two": [
+    "D1",
+    "D2",
+    "D3",
+    "M45",
+    "M56",
+    "M67",
+    "DEL"
+  ],
+  "remaining_no_two": [
+    "D4",
+    "D5",
+    "D6",
+    "D7",
+    "M12",
+    "M23",
+    "M34"
+  ],
+  "possible_sg1_children": [
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "D7",
+    "M12",
+    "M23",
+    "M34",
+    "M45"
+  ],
+  "failed_middle_route": {
+    "D4_terminal": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "M34_terminal": [
+      1,
+      1,
+      2,
+      1,
+      1
+    ],
+    "terminal_reply": [
+      1,
+      1,
+      2,
+      0,
+      1
+    ],
+    "reply_move": "D4",
+    "reply_value": 2,
+    "conclusion": "both terminal targets are !=2; exact values unassigned"
+  },
+  "central_x3_dfa_state": 8,
+  "exact_parent_sg": null,
+  "sg1_witness_proved": false,
+  "checks": [
+    {
+      "label": "input digest verified BEFORE content decode",
+      "ok": true,
+      "detail": "a538876ffad4c198883c27aee0e43377f08de8aed859817d99ec65e9f2c89f9c"
+    },
+    {
+      "label": "author checkpoint matches frozen base",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "repository HEAD matches assigned fixed checkpoint",
+      "ok": true,
+      "detail": "223f5a5a4ff4dbba708f4b3ad8f09a4ca261e899"
+    },
+    {
+      "label": "repository starts clean",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "used immutable source blob: research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md",
+      "ok": true,
+      "detail": {
+        "old_git_blob": "429cf4fd7d0cd1e26ed14d0b456dd130a4bbac8b",
+        "new_git_blob": "429cf4fd7d0cd1e26ed14d0b456dd130a4bbac8b",
+        "old_sha256": "9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415",
+        "new_sha256": "9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415",
+        "whole_blob_unchanged": true
+      }
+    },
+    {
+      "label": "used immutable source blob: research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md",
+      "ok": true,
+      "detail": {
+        "old_git_blob": "c0c4c4636483c49ecedff9ce76bb04a72527450f",
+        "new_git_blob": "c0c4c4636483c49ecedff9ce76bb04a72527450f",
+        "old_sha256": "2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e",
+        "new_sha256": "2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e",
+        "whole_blob_unchanged": true
+      }
+    },
+    {
+      "label": "used immutable source blob: research/CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md",
+      "ok": true,
+      "detail": {
+        "old_git_blob": "0c7485047419982ad239953fa54d1696251de34b",
+        "new_git_blob": "0c7485047419982ad239953fa54d1696251de34b",
+        "old_sha256": "39894967d3afb38ec7c3937ba17ff3bd679df31a2bf8f6e6b3edef63e9b88126",
+        "new_sha256": "39894967d3afb38ec7c3937ba17ff3bd679df31a2bf8f6e6b3edef63e9b88126",
+        "whole_blob_unchanged": true
+      }
+    },
+    {
+      "label": "used immutable source blob: research/CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md",
+      "ok": true,
+      "detail": {
+        "old_git_blob": "1580ff60b006fdb79986e6ea25216db50dd090a1",
+        "new_git_blob": "1580ff60b006fdb79986e6ea25216db50dd090a1",
+        "old_sha256": "ba5afa2100691d0b2dfd81afb7ab5f86425759957eac5b03fceb0bb3872d06e9",
+        "new_sha256": "ba5afa2100691d0b2dfd81afb7ab5f86425759957eac5b03fceb0bb3872d06e9",
+        "whole_blob_unchanged": true
+      }
+    },
+    {
+      "label": "used immutable source blob: research/CRIM4_COMPOSITION_GAME.md",
+      "ok": true,
+      "detail": {
+        "old_git_blob": "e75a201810b1904ba6e52164bb7d09e0fe7842f8",
+        "new_git_blob": "e75a201810b1904ba6e52164bb7d09e0fe7842f8",
+        "old_sha256": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67",
+        "new_sha256": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67",
+        "whole_blob_unchanged": true
+      }
+    },
+    {
+      "label": "used immutable source blob: research/crim4_family_automaton_check.py",
+      "ok": true,
+      "detail": {
+        "old_git_blob": "9459698413a1b79342040f4b42795613d9b00e45",
+        "new_git_blob": "9459698413a1b79342040f4b42795613d9b00e45",
+        "old_sha256": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66",
+        "new_sha256": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66",
+        "whole_blob_unchanged": true
+      }
+    },
+    {
+      "label": "unchanged used Q section after recorded status insertion: ## 2. Exact symbolic move taxonomy for X_d(a,b)",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "unchanged used Q section after recorded status insertion: ## 4. The SG-zero witness is an infinite theorem",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "unchanged used Q section after recorded status insertion: ### 7.2 All first-level children and the exact zero-option set",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "unchanged used Q section after recorded status insertion: ### 7.3 The first unclosed mex condition and its smallest chosen input",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "unchanged used Q section after recorded status insertion: ## 17. The four-left-one v=4 theorem is closed (30 November 2026)",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "theorem-domain/source anchor: research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md",
+      "ok": true,
+      "detail": "G(1^u,5,1^{v-1},0)=1"
+    },
+    {
+      "label": "theorem-domain/source anchor: research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md",
+      "ok": true,
+      "detail": "u\\ge0\\text{ even},\\ v\\ge2\\text{ even}"
+    },
+    {
+      "label": "theorem-domain/source anchor: research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md",
+      "ok": true,
+      "detail": "It does not apply when $v=0$."
+    },
+    {
+      "label": "theorem-domain/source anchor: research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md",
+      "ok": true,
+      "detail": "For every positive c, put A_c=(1,1,1,1,c)."
+    },
+    {
+      "label": "theorem-domain/source anchor: research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md",
+      "ok": true,
+      "detail": "G(A_c)=2\\quad(c\\text{ even})"
+    },
+    {
+      "label": "theorem-domain/source anchor: research/CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md",
+      "ok": true,
+      "detail": "E_c=(1,1,1,c,1)\\qquad(c\\ge1)"
+    },
+    {
+      "label": "theorem-domain/source anchor: research/CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md",
+      "ok": true,
+      "detail": "2,&c\\text{ even}."
+    },
+    {
+      "label": "theorem-domain/source anchor: research/CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md",
+      "ok": true,
+      "detail": "### 3.1 The S base: $(1,1,2,0,1)$"
+    },
+    {
+      "label": "theorem-domain/source anchor: research/CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md",
+      "ok": true,
+      "detail": "$(1,1,2,1,1)$ | Decrement its penultimate 1 to $(1,1,2,0,1)$"
+    },
+    {
+      "label": "new strip has fixed u=4 and positive even right side",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "unique TRANSITIONS data literal",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "DFA data dimensions",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "acceptance set sourced from theorem note",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "composition/letter deletion agrees for (1, 1, 1, 1, 1, 1, 5) D1",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        5
+      ]
+    },
+    {
+      "label": "composition/letter deletion agrees for (1, 1, 1, 1, 1, 1, 5) D2",
+      "ok": true,
+      "detail": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        5
+      ]
+    },
+    {
+      "label": "composition/letter deletion agrees for (1, 1, 1, 1, 1, 1, 5) D3",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        5
+      ]
+    },
+    {
+      "label": "composition/letter deletion agrees for (1, 1, 1, 1, 1, 1, 5) D4",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        5
+      ]
+    },
+    {
+      "label": "composition/letter deletion agrees for (1, 1, 1, 1, 1, 1, 5) D5",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        5
+      ]
+    },
+    {
+      "label": "composition/letter deletion agrees for (1, 1, 1, 1, 1, 1, 5) D6",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        5
+      ]
+    },
+    {
+      "label": "composition/letter deletion agrees for (1, 1, 1, 1, 1, 1, 5) D7",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        4
+      ]
+    },
+    {
+      "label": "composition/letter deletion agrees for (1, 1, 1, 1, 1, 1, 5) M1",
+      "ok": true,
+      "detail": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        5
+      ]
+    },
+    {
+      "label": "composition/letter deletion agrees for (1, 1, 1, 1, 1, 1, 5) M2",
+      "ok": true,
+      "detail": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        5
+      ]
+    },
+    {
+      "label": "composition/letter deletion agrees for (1, 1, 1, 1, 1, 1, 5) M3",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        2,
+        1,
+        1,
+        5
+      ]
+    },
+    {
+      "label": "composition/letter deletion agrees for (1, 1, 1, 1, 1, 1, 5) M4",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        5
+      ]
+    },
+    {
+      "label": "composition/letter deletion agrees for (1, 1, 1, 1, 1, 1, 5) M5",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "label": "composition/letter deletion agrees for (1, 1, 1, 1, 1, 1, 5) M6",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        6
+      ]
+    },
+    {
+      "label": "composition/letter deletion agrees for (1, 1, 1, 1, 1, 1, 5) DEL",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "label": "all 14 increment operations match independently transcribed ledger",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "18 literal row/column moves give 14 distinct children",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "taxonomy equals exhaustive ONE-letter deletion set",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "adversarial omission of the central decrement is detected",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "exact zero-child set is D1 plus final deletion",
+      "ok": true,
+      "detail": [
+        "D1",
+        "DEL"
+      ]
+    },
+    {
+      "label": "two independent conjugation encodings agree",
+      "ok": true,
+      "detail": [
+        [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "label": "conjugation inverse on cited pair",
+      "ok": true,
+      "detail": [
+        [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "label": "cited conjugate P/N agreement",
+      "ok": true,
+      "detail": [
+        5,
+        5
+      ]
+    },
+    {
+      "label": "two independent conjugation encodings agree",
+      "ok": true,
+      "detail": [
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "conjugation inverse on cited pair",
+      "ok": true,
+      "detail": [
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "cited conjugate P/N agreement",
+      "ok": true,
+      "detail": [
+        12,
+        12
+      ]
+    },
+    {
+      "label": "two independent conjugation encodings agree",
+      "ok": true,
+      "detail": [
+        [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "conjugation inverse on cited pair",
+      "ok": true,
+      "detail": [
+        [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "cited conjugate P/N agreement",
+      "ok": true,
+      "detail": [
+        5,
+        5
+      ]
+    },
+    {
+      "label": "composition/letter deletion agrees for (1, 0, 1, 1, 1, 1, 5) M1",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        5
+      ]
+    },
+    {
+      "label": "specified 0/1/2 witness target: D2",
+      "ok": true,
+      "detail": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          5
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "label": "odd spike d=5,total=5 P domain",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        5
+      ]
+    },
+    {
+      "label": "named theorem supplies claimed witness value",
+      "ok": true,
+      "detail": [
+        "Q4 odd-spike P",
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          5
+        ],
+        0
+      ]
+    },
+    {
+      "label": "witness P/N is consistent with imported exact value",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "composition/letter deletion agrees for (1, 0, 1, 1, 1, 1, 5) D1",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        1,
+        5
+      ]
+    },
+    {
+      "label": "specified 0/1/2 witness target: D2",
+      "ok": true,
+      "detail": [
+        [
+          1,
+          1,
+          1,
+          1,
+          5
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "label": "Four II requires four left ones and positive last increment",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        1,
+        5
+      ]
+    },
+    {
+      "label": "named theorem supplies claimed witness value",
+      "ok": true,
+      "detail": [
+        "Four II row",
+        [
+          1,
+          1,
+          1,
+          1,
+          5
+        ],
+        1
+      ]
+    },
+    {
+      "label": "witness P/N is consistent with imported exact value",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "composition/letter deletion agrees for (1, 0, 1, 1, 1, 1, 5) DEL",
+      "ok": true,
+      "detail": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "label": "specified 0/1/2 witness target: D2",
+      "ok": true,
+      "detail": [
+        [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "label": "Four II requires four left ones and positive last increment",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "label": "named theorem supplies claimed witness value",
+      "ok": true,
+      "detail": [
+        "Four II row",
+        [
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        2
+      ]
+    },
+    {
+      "label": "witness P/N is consistent with imported exact value",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "composition/letter deletion agrees for (1, 1, 1, 1, 2, 5) D5",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        5
+      ]
+    },
+    {
+      "label": "specified 0/1/2 witness target: M56",
+      "ok": true,
+      "detail": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          5
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "label": "odd spike d=5,total=5 P domain",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        5
+      ]
+    },
+    {
+      "label": "named theorem supplies claimed witness value",
+      "ok": true,
+      "detail": [
+        "Q4 odd-spike P",
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          5
+        ],
+        0
+      ]
+    },
+    {
+      "label": "witness P/N is consistent with imported exact value",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "composition/letter deletion agrees for (1, 1, 1, 1, 2, 5) M5",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        1,
+        7
+      ]
+    },
+    {
+      "label": "specified 0/1/2 witness target: M56",
+      "ok": true,
+      "detail": [
+        [
+          1,
+          1,
+          1,
+          1,
+          7
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          7
+        ]
+      ]
+    },
+    {
+      "label": "Four II requires four left ones and positive last increment",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        1,
+        7
+      ]
+    },
+    {
+      "label": "named theorem supplies claimed witness value",
+      "ok": true,
+      "detail": [
+        "Four II row",
+        [
+          1,
+          1,
+          1,
+          1,
+          7
+        ],
+        1
+      ]
+    },
+    {
+      "label": "witness P/N is consistent with imported exact value",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "composition/letter deletion agrees for (1, 1, 1, 1, 2, 5) DEL",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "label": "specified 0/1/2 witness target: M56",
+      "ok": true,
+      "detail": [
+        [
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "label": "Four II requires four left ones and positive last increment",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "label": "named theorem supplies claimed witness value",
+      "ok": true,
+      "detail": [
+        "Four II row",
+        [
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        2
+      ]
+    },
+    {
+      "label": "witness P/N is consistent with imported exact value",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "composition/letter deletion agrees for (1, 1, 1, 1, 1, 6) D6",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        5
+      ]
+    },
+    {
+      "label": "specified 0/1/2 witness target: M67",
+      "ok": true,
+      "detail": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          5
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "label": "odd spike d=5,total=5 P domain",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        5
+      ]
+    },
+    {
+      "label": "named theorem supplies claimed witness value",
+      "ok": true,
+      "detail": [
+        "Q4 odd-spike P",
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          5
+        ],
+        0
+      ]
+    },
+    {
+      "label": "witness P/N is consistent with imported exact value",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "composition/letter deletion agrees for (1, 1, 1, 1, 1, 6) M5",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        1,
+        7
+      ]
+    },
+    {
+      "label": "specified 0/1/2 witness target: M67",
+      "ok": true,
+      "detail": [
+        [
+          1,
+          1,
+          1,
+          1,
+          7
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          7
+        ]
+      ]
+    },
+    {
+      "label": "Four II requires four left ones and positive last increment",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        1,
+        7
+      ]
+    },
+    {
+      "label": "named theorem supplies claimed witness value",
+      "ok": true,
+      "detail": [
+        "Four II row",
+        [
+          1,
+          1,
+          1,
+          1,
+          7
+        ],
+        1
+      ]
+    },
+    {
+      "label": "witness P/N is consistent with imported exact value",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "composition/letter deletion agrees for (1, 1, 1, 1, 1, 6) D1",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        1,
+        6
+      ]
+    },
+    {
+      "label": "specified 0/1/2 witness target: M67",
+      "ok": true,
+      "detail": [
+        [
+          1,
+          1,
+          1,
+          1,
+          6
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          6
+        ]
+      ]
+    },
+    {
+      "label": "Four II requires four left ones and positive last increment",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        1,
+        6
+      ]
+    },
+    {
+      "label": "named theorem supplies claimed witness value",
+      "ok": true,
+      "detail": [
+        "Four II row",
+        [
+          1,
+          1,
+          1,
+          1,
+          6
+        ],
+        2
+      ]
+    },
+    {
+      "label": "witness P/N is consistent with imported exact value",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "three imported witness values give lower bound >=3: D2",
+      "ok": true,
+      "detail": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "label": "three imported witness values give lower bound >=3: M56",
+      "ok": true,
+      "detail": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "label": "three imported witness values give lower bound >=3: M67",
+      "ok": true,
+      "detail": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "label": "composition/letter deletion agrees for (1, 1, 0, 1, 1, 1, 5) DEL",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "label": "Interface E requires (1,1,1,c,1), c>=1",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "label": "Interface c=2 supplies no-two reply: D3",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "composition/letter deletion agrees for (1, 1, 1, 2, 1, 5) DEL",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "label": "Interface E requires (1,1,1,c,1), c>=1",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "label": "Interface c=2 supplies no-two reply: M45",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "seven no-two exclusions",
+      "ok": true,
+      "detail": [
+        "D1",
+        "D2",
+        "D3",
+        "M45",
+        "M56",
+        "M67",
+        "DEL"
+      ]
+    },
+    {
+      "label": "seven remaining no-two obligations",
+      "ok": true,
+      "detail": [
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "M12",
+        "M23",
+        "M34"
+      ]
+    },
+    {
+      "label": "nine remaining potential SG-1 children; no existence assertion",
+      "ok": true,
+      "detail": [
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "M12",
+        "M23",
+        "M34",
+        "M45"
+      ]
+    },
+    {
+      "label": "composition/letter deletion agrees for (1, 1, 1, 0, 1, 1, 5) DEL",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "label": "composition/letter deletion agrees for (1, 1, 2, 1, 1, 5) DEL",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "label": "D4 and M34 final-deletion targets are conjugate",
+      "ok": true,
+      "detail": [
+        [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "composition/letter deletion agrees for (1, 1, 2, 1, 1) D4",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "label": "Closure 3.1 is its exact fixed S base",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "label": "middle terminal target has old SG-2 child",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "composition/letter deletion agrees for (1, 1, 1, 1, 1, 1, 4) D7",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "label": "central X4 candidate has the separately unresolved X3 no-one obligation",
+      "ok": true,
+      "detail": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3
+        ],
+        8
+      ]
+    },
+    {
+      "label": "terminal-zero SG-1 theorem rejects v=0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "new u=4 positive-right theorem does not cover the selected parent",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "conjugation is not interchange of the two single-spike axes",
+      "ok": true,
+      "detail": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "label": "repository unchanged by review",
+      "ok": true,
+      "detail": null
+    }
+  ],
+  "result": "structural/domain checks passed; parent equality remains unproved"
+}

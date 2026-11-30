@@ -118,41 +118,47 @@ A reply to an SG-1 position proves only that the parent child is not SG 1. It do
 
 **Status:** Q remains open. The module has an exact finite N=5 base case and a complete symbolic first-level child closure, but the positive-Grundy lemmas above are still open. Do not switch to T/U/V/D until the Q module is either proved or its obstruction is explicitly isolated. PR #5 remains Draft.
 
-### Current Q checkpoint: the full positive-even u=4 strip is closed
+### Current Q checkpoint: the six-left zero-right boundary
 
-The current summary is [Q Section 18](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#18-the-complete-four-left-one-positive-even-strip-30-november-2026).
-The [complete strip proof](CRIM4_Q_FOUR_LEFT_GENERAL_STRIP.md) proves
-G(X_d(4,n))=2 for odd d>=5 and every positive even n. Its new
-induction covers even n>=6; the n=2 and n=4 theorems are reused
-unchanged. The former selected X5(4,6) obstruction is closed.
+The current summary is [Q Section 19](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#19-the-six-left-zero-right-boundary-remains-open-30-november-2026).
+The [full positive-even u=4 strip](CRIM4_Q_FOUR_LEFT_GENERAL_STRIP.md)
+remains proved: G(X_d(4,n))=2 for odd d>=5 and positive even n,
+with G(Q(5,n))!=2 as a consequence. Its proof and exact auxiliary
+domains are reused unchanged.
 
-The new dependency chain is the [short L replacement](CRIM4_Q_R_ZERO_THREE_REPLACEMENT.md),
-then the independent [R strip](CRIM4_Q_R_GENERAL_STRIP.md) and
-[C^(3) replacement](CRIM4_Q_A_ZERO_THREE_REPLACEMENT.md), then
-A B/M, NN support, E, J, and X. R M/E cover even c>=4. The new
-A M/E statements cover only even c>=6; the fixed A E_4(0) remains
-available, and A E_4(p>0) is not assumed.
+For the selected parent X5(6,0)=(1^6,5), the
+[fourteen-child ledger](CRIM4_Q_SIX_LEFT_BOUNDARY.md) has seven
+proved no-two exclusions and seven still open: D4,D5,D6,D7,M12,M23,M34.
+An actual SG-1 child is also still missing. There are nine remaining
+possible one-witness candidates; the parent is not reduced to its
+seven no-two conditions alone.
 
-The boundary change that closes A J is explicit: if s=0,p>0,
-merge d with the first following 1 in (d,1^p,2,1), reaching
-E_(d+1)(p-1), whose central parameter is even and at least six.
-The separate p=0 case uses only fixed E_(d-1)(0). In the X
-induction, a distinguished 2 directly adjacent to d merges with
-it to X_(d+2)(4,n-2); this retains the user's direct-merge route.
+The [new short endpoint](CRIM4_Q_SIX_LEFT_TERMINAL_OBSTRUCTION.md)
+proves G(1,2,1,1,0)=2, adding only d=1 to the old positive-odd
+G(1,2,1,d,0)=2 family. Its conjugate and three explicit 0/1/2
+witness lists prove G(1^a,2,1^(4-a))>=3 for a=0,1,2. As a result,
+final deletion supplies no SG-2 reply for any of the seven open rows.
+This is a failed-strategy certificate, not seven new exclusions.
 
-The left-interface consequence is G(X_c(5,n))!=2 for every even
-c>=4 and positive even n, hence G(Q(5,n))!=2 on that range.
-No exact value of Q follows. The odd d=3 endpoint remains proved
-only for n=2, and C meld(d,1,1) still is not 2.
+Two exact conditional witness routes are recorded:
 
-The next selected parent is X5(6,0)=(1^6,5). Begin with the
-existing zero-option lemma and its complete one-step move list;
-the first missing mex condition remains an actual SG-1 child.
-In particular X4(6,0)=1 is not an available input. The positive
-right-side Y witness requires a nonempty right side and cannot
-be imported into this boundary by analogy.
+- [Central X4(6,0)](CRIM4_Q_SIX_LEFT_CENTRAL_OBSTRUCTION.md): five
+  no-one obligations remain. Odd B_d=(1,1,0,1,1,d) has a fixed SG-1
+  reply, so the proposed central reply to B5 fails.
+- [Direct third decrement Y_d](CRIM4_Q_SIX_LEFT_D3_WITNESS_REDUCTION.md):
+  for odd d>=3, SG 1 is equivalent to six explicit no-one conditions.
+  At d=5, the [B6 supplement](CRIM4_Q_SIX_LEFT_B6_REDUCTION.md) reduces
+  its U6 condition to G(2,0,1,1,6)=1.
+
+The next selected local test is V=(2,0,1,1,6). Its value is unknown.
+If V=1, that closes only U6 of the direct D3 route, leaving five
+other conditions. If V!=1, B6=1 and Y5>=3, so that one-witness
+candidate fails. Do not treat either route as an equivalence for
+G(X5(6,0))=2; another child could supply the one-witness.
 
 General even-even X5, general Q!=2, exact Q=3 and the staircase
-conclusion remain open. Reuse all existing proofs without SG
-sweeps or old test/certificate reruns. Continue only Q; preserve
-PR #5 as Draft, do not merge, and do not change main.
+conclusion remain open. Continue only Q and reuse fixed proofs.
+No SG evaluator/recursion, game-tree expansion, parameter sweep,
+old test/certificate or CI rerun. Independent review evidence is
+in the [current audit](../audit/CRIM4_Q_SIX_LEFT_BOUNDARY_REVIEW.md).
+Preserve PR #5 as Draft, do not merge, and do not change main.

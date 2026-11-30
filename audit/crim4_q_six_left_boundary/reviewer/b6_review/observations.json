@@ -1,0 +1,1071 @@
+{
+  "input_sha256": "dacf79f6ff2bd17c7ac4ea6fcb8631119eb7dc7a21e87595ece876fb20efe780",
+  "d3_dependency_sha256": "a758a75a5ba8894ee8f73f0480b902773afec5db73399dfdae6326063d17e058",
+  "head": "223f5a5a4ff4dbba708f4b3ad8f09a4ca261e899",
+  "source_sha256": {
+    "research/CRIM4_COMPOSITION_GAME.md": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67",
+    "research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md": "2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e",
+    "research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md": "95923c94eec4b12ee0b6699c8e36f939c32d91bf173b136dc2b846e79d1343e6",
+    "research/crim4_family_automaton_check.py": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66",
+    "research/CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md": "39894967d3afb38ec7c3937ba17ff3bd679df31a2bf8f6e6b3edef63e9b88126"
+  },
+  "B6": [
+    1,
+    1,
+    0,
+    1,
+    1,
+    6
+  ],
+  "V": [
+    2,
+    0,
+    1,
+    1,
+    6
+  ],
+  "children": {
+    "D1": [
+      1,
+      0,
+      1,
+      1,
+      6
+    ],
+    "D2": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      6
+    ],
+    "D4": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      6
+    ],
+    "D5": [
+      1,
+      1,
+      0,
+      1,
+      0,
+      6
+    ],
+    "D6": [
+      1,
+      1,
+      0,
+      1,
+      1,
+      5
+    ],
+    "M12": [
+      2,
+      0,
+      1,
+      1,
+      6
+    ],
+    "M23": [
+      1,
+      1,
+      1,
+      1,
+      6
+    ],
+    "M34": [
+      1,
+      1,
+      1,
+      1,
+      6
+    ],
+    "M45": [
+      1,
+      1,
+      0,
+      2,
+      6
+    ],
+    "M56": [
+      1,
+      1,
+      0,
+      1,
+      7
+    ],
+    "DROP": [
+      1,
+      1,
+      0,
+      1,
+      1
+    ]
+  },
+  "DFA_states": {
+    "D1": 2,
+    "D2": 12,
+    "D4": 12,
+    "D5": 12,
+    "D6": 12,
+    "M12": 5,
+    "M23": 5,
+    "M34": 5,
+    "M45": 12,
+    "M56": 12,
+    "DROP": 12
+  },
+  "SG1_replies": [
+    {
+      "child": "D2",
+      "move": [
+        "M",
+        5
+      ],
+      "target": [
+        1,
+        0,
+        0,
+        1,
+        7
+      ],
+      "imported_value": 1,
+      "source": "Four II.2 (2.2), c=7 positive odd"
+    },
+    {
+      "child": "D4",
+      "move": [
+        "M",
+        5
+      ],
+      "target": [
+        1,
+        1,
+        0,
+        0,
+        7
+      ],
+      "imported_value": 1,
+      "source": "Four II (0.1), c=7 positive odd"
+    },
+    {
+      "child": "D5",
+      "move": [
+        "M",
+        4
+      ],
+      "target": [
+        1,
+        1,
+        0,
+        1,
+        6
+      ],
+      "imported_value": 1,
+      "source": "Four II.2 (2.1), c=6 even >=2"
+    },
+    {
+      "child": "D6",
+      "move": [
+        "M",
+        2
+      ],
+      "target": [
+        1,
+        1,
+        1,
+        1,
+        5
+      ],
+      "imported_value": 1,
+      "source": "Four II statement, c=5 positive odd"
+    },
+    {
+      "child": "M45",
+      "move": [
+        "D",
+        4
+      ],
+      "target": [
+        1,
+        1,
+        0,
+        1,
+        6
+      ],
+      "imported_value": 1,
+      "source": "Four II.2 (2.1), c=6 even >=2"
+    },
+    {
+      "child": "M56",
+      "move": [
+        "D",
+        4
+      ],
+      "target": [
+        1,
+        1,
+        0,
+        0,
+        7
+      ],
+      "imported_value": 1,
+      "source": "Four II (0.1), c=7 positive odd"
+    }
+  ],
+  "resolved_no_one_rows": [
+    "D1",
+    "D2",
+    "D4",
+    "D5",
+    "D6",
+    "DROP",
+    "M23",
+    "M45",
+    "M56"
+  ],
+  "sole_open_row": "M12",
+  "drop_conjugate": [
+    1,
+    1,
+    2,
+    1
+  ],
+  "drop_bound": 3,
+  "B6_conclusion": "B6=1 iff V!=1; V=1 implies B6>=3",
+  "Y5_consequence": "V!=1 implies B6=1 and Y5>=3; V=1 leaves the other five Y5 no-one conditions",
+  "V_move_calls": 0,
+  "V_value_assigned": false,
+  "SG1_witness_established": false,
+  "checks": [
+    {
+      "name": "B6 target hash verified before content decode",
+      "ok": true,
+      "observed": "dacf79f6ff2bd17c7ac4ea6fcb8631119eb7dc7a21e87595ece876fb20efe780"
+    },
+    {
+      "name": "separate frozen D3 input matches claimed dependency",
+      "ok": true,
+      "observed": "a758a75a5ba8894ee8f73f0480b902773afec5db73399dfdae6326063d17e058"
+    },
+    {
+      "name": "B6 text correctly binds D3 and fixed source checkpoint",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "name": "repository fixed HEAD",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "name": "repository clean before check",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "name": "fixed source digest: research/CRIM4_COMPOSITION_GAME.md",
+      "ok": true,
+      "observed": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67"
+    },
+    {
+      "name": "fixed source digest: research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md",
+      "ok": true,
+      "observed": "2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e"
+    },
+    {
+      "name": "fixed source digest: research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md",
+      "ok": true,
+      "observed": "95923c94eec4b12ee0b6699c8e36f939c32d91bf173b136dc2b846e79d1343e6"
+    },
+    {
+      "name": "fixed source digest: research/crim4_family_automaton_check.py",
+      "ok": true,
+      "observed": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66"
+    },
+    {
+      "name": "fixed source digest: research/CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md",
+      "ok": true,
+      "observed": "39894967d3afb38ec7c3937ba17ff3bd679df31a2bf8f6e6b3edef63e9b88126"
+    },
+    {
+      "name": "exact positive-value input/domain anchor",
+      "ok": true,
+      "observed": "For every positive c, put A_c=(1,1,1,1,c)."
+    },
+    {
+      "name": "exact positive-value input/domain anchor",
+      "ok": true,
+      "observed": "G(A_c)=1\\quad(c\\text{ odd})"
+    },
+    {
+      "name": "exact positive-value input/domain anchor",
+      "ok": true,
+      "observed": "G(A_c)=2\\quad(c\\text{ even})"
+    },
+    {
+      "name": "exact positive-value input/domain anchor",
+      "ok": true,
+      "observed": "C_c=(1,1,0,0,c)&1&2."
+    },
+    {
+      "name": "exact positive-value input/domain anchor",
+      "ok": true,
+      "observed": "All four hold for positive c."
+    },
+    {
+      "name": "exact positive-value input/domain anchor",
+      "ok": true,
+      "observed": "G(Z_c)=1\\quad(c\\ge2\\text{ even})"
+    },
+    {
+      "name": "exact positive-value input/domain anchor",
+      "ok": true,
+      "observed": "Z_c=(1,1,0,1,c)."
+    },
+    {
+      "name": "exact positive-value input/domain anchor",
+      "ok": true,
+      "observed": "First define P_c=(1,0,1,c) and H_c=(1,0,0,1,c)."
+    },
+    {
+      "name": "exact positive-value input/domain anchor",
+      "ok": true,
+      "observed": "G(H_c)=1\\ (c\\text{ odd})"
+    },
+    {
+      "name": "exact positive-value input/domain anchor",
+      "ok": true,
+      "observed": "The actual zero-parameter positions above supply the c=1 starts."
+    },
+    {
+      "name": "exact positive-value input/domain anchor",
+      "ok": true,
+      "observed": "| (1,1,2,1) | decrement 2 to S4 | merge 2+1 to Rstar_3 | drop final 1 to Rstar_2 |"
+    },
+    {
+      "name": "one fixed DFA data literal",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "name": "exact five decrement indices; no D3",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "name": "chosen move matches one literal boundary deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          6
+        ],
+        "D",
+        1,
+        [
+          1,
+          0,
+          1,
+          1,
+          6
+        ]
+      ]
+    },
+    {
+      "name": "chosen move matches one literal boundary deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          6
+        ],
+        "D",
+        2,
+        [
+          1,
+          0,
+          0,
+          1,
+          1,
+          6
+        ]
+      ]
+    },
+    {
+      "name": "chosen move matches one literal boundary deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          6
+        ],
+        "D",
+        4,
+        [
+          1,
+          1,
+          0,
+          0,
+          1,
+          6
+        ]
+      ]
+    },
+    {
+      "name": "chosen move matches one literal boundary deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          6
+        ],
+        "D",
+        5,
+        [
+          1,
+          1,
+          0,
+          1,
+          0,
+          6
+        ]
+      ]
+    },
+    {
+      "name": "chosen move matches one literal boundary deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          6
+        ],
+        "D",
+        6,
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "name": "chosen move matches one literal boundary deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          6
+        ],
+        "M",
+        1,
+        [
+          2,
+          0,
+          1,
+          1,
+          6
+        ]
+      ]
+    },
+    {
+      "name": "chosen move matches one literal boundary deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          6
+        ],
+        "M",
+        2,
+        [
+          1,
+          1,
+          1,
+          1,
+          6
+        ]
+      ]
+    },
+    {
+      "name": "chosen move matches one literal boundary deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          6
+        ],
+        "M",
+        3,
+        [
+          1,
+          1,
+          1,
+          1,
+          6
+        ]
+      ]
+    },
+    {
+      "name": "chosen move matches one literal boundary deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          6
+        ],
+        "M",
+        4,
+        [
+          1,
+          1,
+          0,
+          2,
+          6
+        ]
+      ]
+    },
+    {
+      "name": "chosen move matches one literal boundary deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          6
+        ],
+        "M",
+        5,
+        [
+          1,
+          1,
+          0,
+          1,
+          7
+        ]
+      ]
+    },
+    {
+      "name": "chosen move matches one literal boundary deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          6
+        ],
+        "F",
+        null,
+        [
+          1,
+          1,
+          0,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "all eleven composition operations match the proposed table",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "name": "eleven operations give exactly ten distinct children",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "name": "sixteen literal row/column deletions give the same complete child set",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "name": "all fixed-position DFA states match the author table",
+      "ok": true,
+      "observed": {
+        "D1": 2,
+        "D2": 12,
+        "D4": 12,
+        "D5": 12,
+        "D6": 12,
+        "M12": 5,
+        "M23": 5,
+        "M34": 5,
+        "M45": 12,
+        "M56": 12,
+        "DROP": 12
+      }
+    },
+    {
+      "name": "D1 is the sole P child",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "name": "all invoked positive-one parameter domains satisfied",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "name": "chosen move matches one literal boundary deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          0,
+          0,
+          1,
+          1,
+          6
+        ],
+        "M",
+        5,
+        [
+          1,
+          0,
+          0,
+          1,
+          7
+        ]
+      ]
+    },
+    {
+      "name": "fixed SG1 reply exact target: D2",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          0,
+          0,
+          1,
+          7
+        ],
+        "H7"
+      ]
+    },
+    {
+      "name": "positive theorem input agrees with P/N: H7",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "name": "chosen move matches one literal boundary deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          0,
+          0,
+          1,
+          6
+        ],
+        "M",
+        5,
+        [
+          1,
+          1,
+          0,
+          0,
+          7
+        ]
+      ]
+    },
+    {
+      "name": "fixed SG1 reply exact target: D4",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          0,
+          0,
+          7
+        ],
+        "C7"
+      ]
+    },
+    {
+      "name": "positive theorem input agrees with P/N: C7",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "name": "chosen move matches one literal boundary deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          0,
+          1,
+          0,
+          6
+        ],
+        "M",
+        4,
+        [
+          1,
+          1,
+          0,
+          1,
+          6
+        ]
+      ]
+    },
+    {
+      "name": "fixed SG1 reply exact target: D5",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          0,
+          1,
+          6
+        ],
+        "Z6"
+      ]
+    },
+    {
+      "name": "positive theorem input agrees with P/N: Z6",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "name": "chosen move matches one literal boundary deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          5
+        ],
+        "M",
+        2,
+        [
+          1,
+          1,
+          1,
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "name": "fixed SG1 reply exact target: D6",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          1,
+          1,
+          5
+        ],
+        "A5"
+      ]
+    },
+    {
+      "name": "positive theorem input agrees with P/N: A5",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "name": "chosen move matches one literal boundary deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          0,
+          2,
+          6
+        ],
+        "D",
+        4,
+        [
+          1,
+          1,
+          0,
+          1,
+          6
+        ]
+      ]
+    },
+    {
+      "name": "fixed SG1 reply exact target: M45",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          0,
+          1,
+          6
+        ],
+        "Z6"
+      ]
+    },
+    {
+      "name": "positive theorem input agrees with P/N: Z6",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "name": "chosen move matches one literal boundary deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          0,
+          1,
+          7
+        ],
+        "D",
+        4,
+        [
+          1,
+          1,
+          0,
+          0,
+          7
+        ]
+      ]
+    },
+    {
+      "name": "fixed SG1 reply exact target: M56",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          0,
+          0,
+          7
+        ],
+        "C7"
+      ]
+    },
+    {
+      "name": "positive theorem input agrees with P/N: C7",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "name": "duplicated zero-merge child is exactly A6=2 on Four II domain",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "name": "conjugation checked in two independent encodings",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "V is the sole unclassified no-one obligation",
+      "ok": true,
+      "observed": [
+        "M12"
+      ]
+    },
+    {
+      "name": "complete B6 mex partition is nine resolved plus V",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "name": "chosen move matches one literal boundary deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          5
+        ],
+        "M",
+        6,
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          6
+        ]
+      ]
+    },
+    {
+      "name": "Y5 has the specified immediate B6 child",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "name": "chosen move matches one literal boundary deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          5
+        ],
+        "M",
+        2,
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "name": "Y5 actual SG0 witness remains present",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "name": "chosen move matches one literal boundary deletion",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          5
+        ],
+        "F",
+        null,
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "conjugation checked in two independent encodings",
+      "ok": true,
+      "observed": [
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "Y5 drop SG2 input is exact Interface c=2, as in frozen D3 reduction",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "name": "no move from unresolved V was generated",
+      "ok": true,
+      "observed": {
+        "V_move_calls": 0
+      }
+    },
+    {
+      "name": "repository unchanged",
+      "ok": true,
+      "observed": null
+    }
+  ],
+  "result": "ten-child B6 conditional mex verified; V remains open and unexpanded"
+}
