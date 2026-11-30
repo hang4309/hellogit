@@ -1,0 +1,42 @@
+MAIN_FROZEN_INPUT 3a7f326d3cedd8170b53ccaa446e6c7d57d04e6d6d439e574d577e3e9f2db3a4
+AUXILIARY_PREVIOUS_JUDGMENT_BOUND 926860962bc6db788e6c5138a42f1c7830adedd6a150e07873f6f38cd020e69c no mathematical rerun
+T5_EXACT_OAE_LIFT {"OAE_prefix": "(1,1,1,1,0,0)", "columns": [6, 5, 4, 3], "odd_n": 1, "odd_spike_lower_bound": 3, "prefix_word": "ENENENENNN", "rows": [4, 4, 4, 3, 2, 1], "source": "Old Theorem 3"}
+COMPLETE_TABLE B {"N": 0, "P": 6, "distinct": 6, "operations": 8} dependencies=
+COMPLETE_TABLE Ev {"N": 0, "P": 6, "distinct": 6, "operations": 9} dependencies=
+COMPLETE_TABLE Ej {"N": 0, "P": 6, "distinct": 6, "operations": 9} dependencies=
+COMPLETE_TABLE Ep {"N": 0, "P": 6, "distinct": 6, "operations": 8} dependencies=
+ACTUAL_REPLY Wv D5 D6 (2,0,1,0,d-1,0) Ev {"minimum_argument": 3, "parameter": "d", "source_minimum": 3}
+ACTUAL_REPLY Wv M34,M45 D5 (2,0,1,d,0) B {"minimum_argument": 3, "parameter": "d", "source_minimum": 3}
+ACTUAL_REPLY Wv drop M12 (2,1,0,d) OldT {"minimum_argument": 3, "parameter": "d", "source_minimum": 3}
+COMPLETE_TABLE Wv {"N": 3, "P": 5, "distinct": 8, "operations": 10} dependencies=B,Ev,OldT
+ACTUAL_REPLY Wj D5 D6 (2,1,0,0,d-1,0) Ej {"minimum_argument": 3, "parameter": "d", "source_minimum": 3}
+ACTUAL_REPLY Wj drop D1 (1,1,0,0,d) OldCRow {"minimum_argument": 3, "parameter": "d", "source_minimum": 1}
+COMPLETE_TABLE Wj {"N": 2, "P": 6, "distinct": 8, "operations": 10} dependencies=Ej,OldCRow
+ACTUAL_REPLY Wp D4 D5 (3,1,0,d-1,0) Ep {"minimum_argument": 3, "parameter": "d", "source_minimum": 3}
+ACTUAL_REPLY Wp drop D1 (2,1,0,d) OldT {"minimum_argument": 3, "parameter": "d", "source_minimum": 3}
+COMPLETE_TABLE Wp {"N": 2, "P": 6, "distinct": 8, "operations": 9} dependencies=Ep,OldT
+ACTUAL_REPLY A D1 M34 (1,1,1,d,1) ThreeOddInterface {"minimum_argument": 3, "parameter": "d", "source_minimum": 1}
+ACTUAL_REPLY A D3 M12 (2,0,1,0,d,1) Wv {"minimum_argument": 3, "parameter": "d", "source_minimum": 3}
+ACTUAL_REPLY A D4 M12 (2,1,0,0,d,1) Wj {"minimum_argument": 3, "parameter": "d", "source_minimum": 3}
+ACTUAL_REPLY A D7 M12 (2,1,1,0,d,0) Ustar {"minimum_argument": 3, "parameter": "d", "source_minimum": 3}
+ACTUAL_REPLY A M23 M12 (3,1,0,d,1) Wp {"minimum_argument": 3, "parameter": "d", "source_minimum": 3}
+ACTUAL_REPLY A M67 M12 (2,1,1,0,d+1) EvenU {"minimum_argument": 4, "parameter": "d+1", "source_minimum": 0}
+ACTUAL_REPLY A drop M45 (1,1,1,1,d) FourOddRow {"minimum_argument": 3, "parameter": "d", "source_minimum": 1}
+COMPLETE_TABLE A {"N": 7, "P": 5, "distinct": 12, "operations": 13} dependencies=EvenU,FourOddRow,ThreeOddInterface,Ustar,Wj,Wp,Wv
+ACTUAL_REPLY H D1 drop (1,1,1,1,0,d,1) A {"minimum_argument": 3, "parameter": "d", "source_minimum": 3}
+ACTUAL_REPLY H D2 D9 (1,0,1,1,1,0,d,1,0) T1 {"minimum_argument": 3, "parameter": "d", "source_minimum": 3}
+ACTUAL_REPLY H D4 D9 (1,1,1,0,1,0,d,1,0) T2 {"minimum_argument": 3, "parameter": "d", "source_minimum": 3}
+ACTUAL_REPLY H D5 D9 (1,1,1,1,0,0,d,1,0) OldT5 {"minimum_argument": 3, "parameter": "d", "source_minimum": 3}
+ACTUAL_REPLY H D8 D9 (1,1,1,1,1,0,d,0,0) D8C {"minimum_argument": 3, "parameter": "d", "source_minimum": 3}
+ACTUAL_REPLY H M12 D8 (2,1,1,1,0,d,1,0) T3 {"minimum_argument": 3, "parameter": "d", "source_minimum": 3}
+ACTUAL_REPLY H M34 D8 (1,1,2,1,0,d,1,0) T4 {"minimum_argument": 3, "parameter": "d", "source_minimum": 3}
+ACTUAL_REPLY H M78 M56 (1,1,1,1,1,d+1,1) FiveEven {"minimum_argument": 4, "parameter": "d+1", "source_minimum": 4}
+ACTUAL_REPLY H drop D1 (1,1,1,1,0,d,1) A {"minimum_argument": 3, "parameter": "d", "source_minimum": 3}
+COMPLETE_TABLE H {"N": 9, "P": 7, "distinct": 16, "operations": 17} dependencies=A,D8C,FiveEven,OldT5,T1,T2,T3,T4
+ORIGINAL_D6_IDENTITY {"move": "D6", "original": "(1,1,1,1,1,1,d,1,1)", "target": "(1,1,1,1,1,0,d,1,1)"}
+LITERAL_SHARED_CHILD {"from_original_D5": "D6", "from_original_D6": "D5", "historical_identity_claimed": false, "positive_value_claimed": false, "reply": "D9 to OldT5", "tuple": "(1,1,1,1,0,0,d,1,1)"}
+EVEN_SUPPORT_ENDPOINT {"bijection": "Every even c>=2 gives the unique odd d=c+1>=3.", "even_c_minimum": 2, "formula": "c=d-1", "lowest_central_decrement_exponent": 1, "odd_d_minimum": 3}
+OBSERVED_TOTALS {"N": 23, "P": 53, "distinct": 76, "distinct_pair_comparisons": 330, "families": 9, "operations": 93, "replies": 23}
+OBSERVATIONS_SHA256 5d6e65443052e0a353438b03944b3b62f3fe444a35feaa496dc12025ac41c090
+COMPLETED: all nine complete main tables, affine collisions, EE identities, actual replies, exact source domains and dependency order checked.
+No auxiliary mathematical rerun, author checker/output file, SG evaluator, game-tree expansion, parameter sampling/sweep, or old-code execution was used.

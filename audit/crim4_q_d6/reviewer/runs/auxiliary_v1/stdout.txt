@@ -1,0 +1,25 @@
+FROZEN_INPUT 45b163fbb4c7951a0822659eb09737f31e5b6044fcd5147b267747a67b3e21de
+FIXED_DFA_LITERAL 74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66
+OLD_SOURCE_CALLS {"OldRect": {"OAE_prefix": "(2,0)", "odd_n": 1, "odd_spike_lower_bound": 3, "source": "Old Theorem 3"}, "OldS4": {"OAE_prefix": "(1,1,1,1)", "odd_n": 1, "odd_spike_lower_bound": 3, "source": "Old Theorem 3"}}
+ACTUAL_REPLY V M12,M23 M12 (2,0,d,1,0) OldRect {"minimum_argument": 3, "parameter": "d", "source_minimum": 3}
+COMPLETE_TABLE V {"N": 1, "P": 7, "distinct": 8, "operations": 11} dependencies=OldRect
+ACTUAL_REPLY J D1 M12 (2,0,d,1,0) OldRect {"minimum_argument": 3, "parameter": "d", "source_minimum": 3}
+COMPLETE_TABLE J {"N": 1, "P": 7, "distinct": 8, "operations": 10} dependencies=OldRect
+COMPLETE_TABLE P3 {"N": 0, "P": 8, "distinct": 8, "operations": 11} dependencies=
+COMPLETE_TABLE P4 {"N": 0, "P": 8, "distinct": 8, "operations": 10} dependencies=
+ACTUAL_REPLY T1 M12,M23 M45 (1,1,1,1,d,1,0) OldS4 {"minimum_argument": 3, "parameter": "d", "source_minimum": 3}
+COMPLETE_TABLE T1 {"N": 1, "P": 11, "distinct": 12, "operations": 15} dependencies=OldS4
+ACTUAL_REPLY T2 D1 D1 (1,0,1,0,d,1,0) V {"minimum_argument": 3, "parameter": "d", "source_minimum": 3}
+ACTUAL_REPLY T2 M23 M12 (3,0,1,0,d,1,0) P3 {"minimum_argument": 3, "parameter": "d", "source_minimum": 3}
+ACTUAL_REPLY T2 M34,M45 M45 (1,1,1,1,d,1,0) OldS4 {"minimum_argument": 3, "parameter": "d", "source_minimum": 3}
+COMPLETE_TABLE T2 {"N": 3, "P": 9, "distinct": 12, "operations": 15} dependencies=OldS4,P3,V
+ACTUAL_REPLY T3 D1 M45 (1,1,1,1,d,1,0) OldS4 {"minimum_argument": 3, "parameter": "d", "source_minimum": 3}
+COMPLETE_TABLE T3 {"N": 1, "P": 11, "distinct": 12, "operations": 14} dependencies=OldS4
+ACTUAL_REPLY T4 D1 D1 (2,1,0,d,1,0) J {"minimum_argument": 3, "parameter": "d", "source_minimum": 3}
+ACTUAL_REPLY T4 D3 M45 (1,1,1,1,d,1,0) OldS4 {"minimum_argument": 3, "parameter": "d", "source_minimum": 3}
+ACTUAL_REPLY T4 M23 M12 (4,1,0,d,1,0) P4 {"minimum_argument": 3, "parameter": "d", "source_minimum": 3}
+COMPLETE_TABLE T4 {"N": 3, "P": 9, "distinct": 12, "operations": 14} dependencies=J,OldS4,P4
+OBSERVED_TOTALS {"N": 10, "P": 70, "distinct": 80, "families": 8, "operations": 100, "replies": 10}
+OBSERVATIONS_SHA256 0d57af86da32abd4843ba9d98ded660a4b61db9e886b6b07ee50556ed96752f1
+COMPLETED: symbolic tables, exact collision equations, EE identities, actual replies, source domains, and acyclic dependencies checked.
+No SG evaluator, game-tree expansion, parameter sampling/sweep, old-code execution, or external author evidence was used.

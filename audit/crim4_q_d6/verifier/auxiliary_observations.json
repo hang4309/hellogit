@@ -1,0 +1,3504 @@
+{
+  "input_draft_sha256": "45b163fbb4c7951a0822659eb09737f31e5b6044fcd5147b267747a67b3e21de",
+  "accepted_commit": "6eacee8f915d56d170e84354bb65e81f395f6e90",
+  "accepted_source_hashes": {
+    "research/CRIM4_COMPOSITION_GAME.md": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67",
+    "research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md": "9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415",
+    "research/CRIM4_Q_SIX_LEFT_D8_ODD_SUPPORT.md": "48f1076cc5b0039f7f43799be9ffd748e30967f5743ca05295f28f015301f5ea",
+    "research/CRIM4_Q_FIVE_LEFT_EVEN_INTERFACE.md": "89f0e441bba2935dd9918ee396d9f893554895f968af07050fcbb0e32f3acc58",
+    "research/crim4_family_automaton_check.py": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66"
+  },
+  "dfa_accepting": [
+    0,
+    1,
+    2,
+    4,
+    10,
+    14,
+    16
+  ],
+  "scope": "Exactly eight named complete one-step symbolic tables; no parameter instantiation sweep or SG evaluation",
+  "oae_calls": {
+    "OldRect": {
+      "word": "EENN",
+      "rows_top_to_bottom": [
+        2,
+        2
+      ],
+      "columns_left_to_right": [
+        2,
+        2
+      ],
+      "odd_indexed_rows_even": true,
+      "odd_indexed_columns_even": true,
+      "suffix": "(d,1,0)",
+      "source": "Old Theorem 3, d odd>=3, n=1 odd>=1"
+    },
+    "OldS4": {
+      "word": "ENENENEN",
+      "rows_top_to_bottom": [
+        4,
+        3,
+        2,
+        1
+      ],
+      "columns_left_to_right": [
+        4,
+        3,
+        2,
+        1
+      ],
+      "odd_indexed_rows_even": true,
+      "odd_indexed_columns_even": true,
+      "suffix": "(d,1,0)",
+      "source": "Old Theorem 3, d odd>=3, n=1 odd>=1"
+    }
+  },
+  "families": {
+    "V": {
+      "parent": "(1,0,1,0,d,1,0)",
+      "domain": "d=3+2k, integer k>=0",
+      "raw_operations": 11,
+      "distinct_children": 8,
+      "P_children": 7,
+      "N_children": 1,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "child": "(1,0,d,1,0)",
+          "profile_name": "p1",
+          "profile": {
+            "fixed_prefix": "ENN",
+            "q": 7,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "D3"
+          ],
+          "child": "(1,0,0,0,d,1,0)",
+          "profile_name": "p1",
+          "profile": {
+            "fixed_prefix": "ENNNN",
+            "q": 7,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "D5"
+          ],
+          "child": "(1,0,1,0,d-1,1,0)",
+          "profile_name": "p2",
+          "profile": {
+            "fixed_prefix": "ENNENN",
+            "q": 2,
+            "seed_exponent": 2,
+            "r": 2,
+            "EE": 2,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "D6"
+          ],
+          "child": "(1,0,1,0,d,0,0)",
+          "profile_name": "p3",
+          "profile": {
+            "fixed_prefix": "ENNENN",
+            "q": 2,
+            "seed_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "tail": "NNN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M12",
+            "M23"
+          ],
+          "child": "(1,1,0,d,1,0)",
+          "profile_name": "p4",
+          "profile": {
+            "fixed_prefix": "ENENN",
+            "q": 13,
+            "seed_exponent": 3,
+            "r": 15,
+            "EE": 15,
+            "tail": "NENN",
+            "last_state": 9
+          },
+          "classification": "N; no exact positive value inferred from DFA",
+          "reply": {
+            "local_operation": "M12",
+            "target_name": "OldRect",
+            "target": "(2,0,d,1,0)",
+            "source_value": 1
+          }
+        },
+        {
+          "operations": [
+            "M34",
+            "M45"
+          ],
+          "child": "(1,0,1,d,1,0)",
+          "profile_name": "p5",
+          "profile": {
+            "fixed_prefix": "ENNEN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M56"
+          ],
+          "child": "(1,0,1,0,d+1,0)",
+          "profile_name": "p6",
+          "profile": {
+            "fixed_prefix": "ENNENN",
+            "q": 2,
+            "seed_exponent": 4,
+            "r": 2,
+            "EE": 2,
+            "tail": "NN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M67",
+            "drop"
+          ],
+          "child": "(1,0,1,0,d,1)",
+          "profile_name": "p7",
+          "profile": {
+            "fixed_prefix": "ENNENN",
+            "q": 2,
+            "seed_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "tail": "NEN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        }
+      ],
+      "collision_equation_results": [
+        [
+          "(1,0,d,1,0)",
+          "(1,0,0,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,d,1,0)",
+          "(1,0,1,0,d-1,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,d,1,0)",
+          "(1,0,1,0,d,0,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,d,1,0)",
+          "(1,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,d,1,0)",
+          "(1,0,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,d,1,0)",
+          "(1,0,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,d,1,0)",
+          "(1,0,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,0,0,d,1,0)",
+          "(1,0,1,0,d-1,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,0,0,d,1,0)",
+          "(1,0,1,0,d,0,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,0,0,d,1,0)",
+          "(1,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,0,0,d,1,0)",
+          "(1,0,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,0,0,d,1,0)",
+          "(1,0,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,0,0,d,1,0)",
+          "(1,0,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,0,d-1,1,0)",
+          "(1,0,1,0,d,0,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,0,d-1,1,0)",
+          "(1,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,0,d-1,1,0)",
+          "(1,0,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,0,d-1,1,0)",
+          "(1,0,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,0,d-1,1,0)",
+          "(1,0,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,0,d,0,0)",
+          "(1,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,0,d,0,0)",
+          "(1,0,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,0,d,0,0)",
+          "(1,0,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,0,d,0,0)",
+          "(1,0,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,0,d,1,0)",
+          "(1,0,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,0,d,1,0)",
+          "(1,0,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,0,d,1,0)",
+          "(1,0,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,d,1,0)",
+          "(1,0,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,d,1,0)",
+          "(1,0,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,0,d+1,0)",
+          "(1,0,1,0,d,1)",
+          "no solution in odd d>=3"
+        ]
+      ],
+      "mex_obligation": "zero occurs; every remaining option has a legal option of value one; hence no option has value one"
+    },
+    "J": {
+      "parent": "(2,1,0,d,1,0)",
+      "domain": "d=3+2k, integer k>=0",
+      "raw_operations": 10,
+      "distinct_children": 8,
+      "P_children": 7,
+      "N_children": 1,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "child": "(1,1,0,d,1,0)",
+          "profile_name": "p4",
+          "profile": {
+            "fixed_prefix": "ENENN",
+            "q": 13,
+            "seed_exponent": 3,
+            "r": 15,
+            "EE": 15,
+            "tail": "NENN",
+            "last_state": 9
+          },
+          "classification": "N; no exact positive value inferred from DFA",
+          "reply": {
+            "local_operation": "M12",
+            "target_name": "OldRect",
+            "target": "(2,0,d,1,0)",
+            "source_value": 1
+          }
+        },
+        {
+          "operations": [
+            "D2"
+          ],
+          "child": "(2,0,0,d,1,0)",
+          "profile_name": "p5",
+          "profile": {
+            "fixed_prefix": "EENNN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "D4"
+          ],
+          "child": "(2,1,0,d-1,1,0)",
+          "profile_name": "p2",
+          "profile": {
+            "fixed_prefix": "EENENN",
+            "q": 2,
+            "seed_exponent": 2,
+            "r": 2,
+            "EE": 2,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "D5"
+          ],
+          "child": "(2,1,0,d,0,0)",
+          "profile_name": "p3",
+          "profile": {
+            "fixed_prefix": "EENENN",
+            "q": 2,
+            "seed_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "tail": "NNN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M12"
+          ],
+          "child": "(3,0,d,1,0)",
+          "profile_name": "p5",
+          "profile": {
+            "fixed_prefix": "EEENN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M23",
+            "M34"
+          ],
+          "child": "(2,1,d,1,0)",
+          "profile_name": "p5",
+          "profile": {
+            "fixed_prefix": "EENEN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M45"
+          ],
+          "child": "(2,1,0,d+1,0)",
+          "profile_name": "p6",
+          "profile": {
+            "fixed_prefix": "EENENN",
+            "q": 2,
+            "seed_exponent": 4,
+            "r": 2,
+            "EE": 2,
+            "tail": "NN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M56",
+            "drop"
+          ],
+          "child": "(2,1,0,d,1)",
+          "profile_name": "p7",
+          "profile": {
+            "fixed_prefix": "EENENN",
+            "q": 2,
+            "seed_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "tail": "NEN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        }
+      ],
+      "collision_equation_results": [
+        [
+          "(1,1,0,d,1,0)",
+          "(2,0,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,0,d,1,0)",
+          "(2,1,0,d-1,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,0,d,1,0)",
+          "(2,1,0,d,0,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,0,d,1,0)",
+          "(3,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,0,d,1,0)",
+          "(2,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,0,d,1,0)",
+          "(2,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,0,d,1,0)",
+          "(2,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,0,0,d,1,0)",
+          "(2,1,0,d-1,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,0,0,d,1,0)",
+          "(2,1,0,d,0,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,0,0,d,1,0)",
+          "(3,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,0,0,d,1,0)",
+          "(2,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,0,0,d,1,0)",
+          "(2,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,0,0,d,1,0)",
+          "(2,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,0,d-1,1,0)",
+          "(2,1,0,d,0,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,0,d-1,1,0)",
+          "(3,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,0,d-1,1,0)",
+          "(2,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,0,d-1,1,0)",
+          "(2,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,0,d-1,1,0)",
+          "(2,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,0,d,0,0)",
+          "(3,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,0,d,0,0)",
+          "(2,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,0,d,0,0)",
+          "(2,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,0,d,0,0)",
+          "(2,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,0,d,1,0)",
+          "(2,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,0,d,1,0)",
+          "(2,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,0,d,1,0)",
+          "(2,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,d,1,0)",
+          "(2,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,d,1,0)",
+          "(2,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,0,d+1,0)",
+          "(2,1,0,d,1)",
+          "no solution in odd d>=3"
+        ]
+      ],
+      "mex_obligation": "zero occurs; every remaining option has a legal option of value one; hence no option has value one"
+    },
+    "P3": {
+      "parent": "(3,0,1,0,d,1,0)",
+      "domain": "d=3+2k, integer k>=0",
+      "raw_operations": 11,
+      "distinct_children": 8,
+      "P_children": 8,
+      "N_children": 0,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "child": "(2,0,1,0,d,1,0)",
+          "profile_name": "p5",
+          "profile": {
+            "fixed_prefix": "EENNENN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "D3"
+          ],
+          "child": "(3,0,0,0,d,1,0)",
+          "profile_name": "p5",
+          "profile": {
+            "fixed_prefix": "EEENNNN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "D5"
+          ],
+          "child": "(3,0,1,0,d-1,1,0)",
+          "profile_name": "p2",
+          "profile": {
+            "fixed_prefix": "EEENNENN",
+            "q": 2,
+            "seed_exponent": 2,
+            "r": 2,
+            "EE": 2,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "D6"
+          ],
+          "child": "(3,0,1,0,d,0,0)",
+          "profile_name": "p3",
+          "profile": {
+            "fixed_prefix": "EEENNENN",
+            "q": 2,
+            "seed_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "tail": "NNN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M12",
+            "M23"
+          ],
+          "child": "(3,1,0,d,1,0)",
+          "profile_name": "p5",
+          "profile": {
+            "fixed_prefix": "EEENENN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M34",
+            "M45"
+          ],
+          "child": "(3,0,1,d,1,0)",
+          "profile_name": "p5",
+          "profile": {
+            "fixed_prefix": "EEENNEN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M56"
+          ],
+          "child": "(3,0,1,0,d+1,0)",
+          "profile_name": "p6",
+          "profile": {
+            "fixed_prefix": "EEENNENN",
+            "q": 2,
+            "seed_exponent": 4,
+            "r": 2,
+            "EE": 2,
+            "tail": "NN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M67",
+            "drop"
+          ],
+          "child": "(3,0,1,0,d,1)",
+          "profile_name": "p7",
+          "profile": {
+            "fixed_prefix": "EEENNENN",
+            "q": 2,
+            "seed_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "tail": "NEN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        }
+      ],
+      "collision_equation_results": [
+        [
+          "(2,0,1,0,d,1,0)",
+          "(3,0,0,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,0,1,0,d,1,0)",
+          "(3,0,1,0,d-1,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,0,1,0,d,1,0)",
+          "(3,0,1,0,d,0,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,0,1,0,d,1,0)",
+          "(3,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,0,1,0,d,1,0)",
+          "(3,0,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,0,1,0,d,1,0)",
+          "(3,0,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,0,1,0,d,1,0)",
+          "(3,0,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,0,0,0,d,1,0)",
+          "(3,0,1,0,d-1,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,0,0,0,d,1,0)",
+          "(3,0,1,0,d,0,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,0,0,0,d,1,0)",
+          "(3,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,0,0,0,d,1,0)",
+          "(3,0,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,0,0,0,d,1,0)",
+          "(3,0,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,0,0,0,d,1,0)",
+          "(3,0,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,0,1,0,d-1,1,0)",
+          "(3,0,1,0,d,0,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,0,1,0,d-1,1,0)",
+          "(3,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,0,1,0,d-1,1,0)",
+          "(3,0,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,0,1,0,d-1,1,0)",
+          "(3,0,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,0,1,0,d-1,1,0)",
+          "(3,0,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,0,1,0,d,0,0)",
+          "(3,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,0,1,0,d,0,0)",
+          "(3,0,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,0,1,0,d,0,0)",
+          "(3,0,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,0,1,0,d,0,0)",
+          "(3,0,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,1,0,d,1,0)",
+          "(3,0,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,1,0,d,1,0)",
+          "(3,0,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,1,0,d,1,0)",
+          "(3,0,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,0,1,d,1,0)",
+          "(3,0,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,0,1,d,1,0)",
+          "(3,0,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,0,1,0,d+1,0)",
+          "(3,0,1,0,d,1)",
+          "no solution in odd d>=3"
+        ]
+      ],
+      "mex_obligation": "zero occurs; every remaining option has a legal option of value one; hence no option has value one"
+    },
+    "P4": {
+      "parent": "(4,1,0,d,1,0)",
+      "domain": "d=3+2k, integer k>=0",
+      "raw_operations": 10,
+      "distinct_children": 8,
+      "P_children": 8,
+      "N_children": 0,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "child": "(3,1,0,d,1,0)",
+          "profile_name": "p5",
+          "profile": {
+            "fixed_prefix": "EEENENN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "D2"
+          ],
+          "child": "(4,0,0,d,1,0)",
+          "profile_name": "p5",
+          "profile": {
+            "fixed_prefix": "EEEENNN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "D4"
+          ],
+          "child": "(4,1,0,d-1,1,0)",
+          "profile_name": "p2",
+          "profile": {
+            "fixed_prefix": "EEEENENN",
+            "q": 2,
+            "seed_exponent": 2,
+            "r": 2,
+            "EE": 2,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "D5"
+          ],
+          "child": "(4,1,0,d,0,0)",
+          "profile_name": "p3",
+          "profile": {
+            "fixed_prefix": "EEEENENN",
+            "q": 2,
+            "seed_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "tail": "NNN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M12"
+          ],
+          "child": "(5,0,d,1,0)",
+          "profile_name": "p5",
+          "profile": {
+            "fixed_prefix": "EEEEENN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M23",
+            "M34"
+          ],
+          "child": "(4,1,d,1,0)",
+          "profile_name": "p5",
+          "profile": {
+            "fixed_prefix": "EEEENEN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M45"
+          ],
+          "child": "(4,1,0,d+1,0)",
+          "profile_name": "p6",
+          "profile": {
+            "fixed_prefix": "EEEENENN",
+            "q": 2,
+            "seed_exponent": 4,
+            "r": 2,
+            "EE": 2,
+            "tail": "NN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M56",
+            "drop"
+          ],
+          "child": "(4,1,0,d,1)",
+          "profile_name": "p7",
+          "profile": {
+            "fixed_prefix": "EEEENENN",
+            "q": 2,
+            "seed_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "tail": "NEN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        }
+      ],
+      "collision_equation_results": [
+        [
+          "(3,1,0,d,1,0)",
+          "(4,0,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,1,0,d,1,0)",
+          "(4,1,0,d-1,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,1,0,d,1,0)",
+          "(4,1,0,d,0,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,1,0,d,1,0)",
+          "(5,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,1,0,d,1,0)",
+          "(4,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,1,0,d,1,0)",
+          "(4,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,1,0,d,1,0)",
+          "(4,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(4,0,0,d,1,0)",
+          "(4,1,0,d-1,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(4,0,0,d,1,0)",
+          "(4,1,0,d,0,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(4,0,0,d,1,0)",
+          "(5,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(4,0,0,d,1,0)",
+          "(4,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(4,0,0,d,1,0)",
+          "(4,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(4,0,0,d,1,0)",
+          "(4,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(4,1,0,d-1,1,0)",
+          "(4,1,0,d,0,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(4,1,0,d-1,1,0)",
+          "(5,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(4,1,0,d-1,1,0)",
+          "(4,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(4,1,0,d-1,1,0)",
+          "(4,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(4,1,0,d-1,1,0)",
+          "(4,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(4,1,0,d,0,0)",
+          "(5,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(4,1,0,d,0,0)",
+          "(4,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(4,1,0,d,0,0)",
+          "(4,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(4,1,0,d,0,0)",
+          "(4,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(5,0,d,1,0)",
+          "(4,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(5,0,d,1,0)",
+          "(4,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(5,0,d,1,0)",
+          "(4,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(4,1,d,1,0)",
+          "(4,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(4,1,d,1,0)",
+          "(4,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(4,1,0,d+1,0)",
+          "(4,1,0,d,1)",
+          "no solution in odd d>=3"
+        ]
+      ],
+      "mex_obligation": "zero occurs; every remaining option has a legal option of value one; hence no option has value one"
+    },
+    "T1": {
+      "parent": "(1,0,1,1,1,0,d,1,0)",
+      "domain": "d=3+2k, integer k>=0",
+      "raw_operations": 15,
+      "distinct_children": 12,
+      "P_children": 11,
+      "N_children": 1,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "child": "(1,1,1,0,d,1,0)",
+          "profile_name": "p1",
+          "profile": {
+            "fixed_prefix": "ENENENN",
+            "q": 7,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "D3"
+          ],
+          "child": "(1,0,0,1,1,0,d,1,0)",
+          "profile_name": "p1",
+          "profile": {
+            "fixed_prefix": "ENNNENENN",
+            "q": 7,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "D4"
+          ],
+          "child": "(1,0,1,0,1,0,d,1,0)",
+          "profile_name": "p5",
+          "profile": {
+            "fixed_prefix": "ENNENNENN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "D5"
+          ],
+          "child": "(1,0,1,1,0,0,d,1,0)",
+          "profile_name": "p5",
+          "profile": {
+            "fixed_prefix": "ENNENENNN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "D7"
+          ],
+          "child": "(1,0,1,1,1,0,d-1,1,0)",
+          "profile_name": "p2",
+          "profile": {
+            "fixed_prefix": "ENNENENENN",
+            "q": 2,
+            "seed_exponent": 2,
+            "r": 2,
+            "EE": 2,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "D8"
+          ],
+          "child": "(1,0,1,1,1,0,d,0,0)",
+          "profile_name": "p3",
+          "profile": {
+            "fixed_prefix": "ENNENENENN",
+            "q": 2,
+            "seed_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "tail": "NNN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M12",
+            "M23"
+          ],
+          "child": "(1,1,1,1,0,d,1,0)",
+          "profile_name": "p4",
+          "profile": {
+            "fixed_prefix": "ENENENENN",
+            "q": 13,
+            "seed_exponent": 3,
+            "r": 15,
+            "EE": 15,
+            "tail": "NENN",
+            "last_state": 9
+          },
+          "classification": "N; no exact positive value inferred from DFA",
+          "reply": {
+            "local_operation": "M45",
+            "target_name": "OldS4",
+            "target": "(1,1,1,1,d,1,0)",
+            "source_value": 1
+          }
+        },
+        {
+          "operations": [
+            "M34"
+          ],
+          "child": "(1,0,2,1,0,d,1,0)",
+          "profile_name": "p5",
+          "profile": {
+            "fixed_prefix": "ENNEENENN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M45"
+          ],
+          "child": "(1,0,1,2,0,d,1,0)",
+          "profile_name": "p5",
+          "profile": {
+            "fixed_prefix": "ENNENEENN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M56",
+            "M67"
+          ],
+          "child": "(1,0,1,1,1,d,1,0)",
+          "profile_name": "p5",
+          "profile": {
+            "fixed_prefix": "ENNENENEN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M78"
+          ],
+          "child": "(1,0,1,1,1,0,d+1,0)",
+          "profile_name": "p6",
+          "profile": {
+            "fixed_prefix": "ENNENENENN",
+            "q": 2,
+            "seed_exponent": 4,
+            "r": 2,
+            "EE": 2,
+            "tail": "NN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M89",
+            "drop"
+          ],
+          "child": "(1,0,1,1,1,0,d,1)",
+          "profile_name": "p7",
+          "profile": {
+            "fixed_prefix": "ENNENENENN",
+            "q": 2,
+            "seed_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "tail": "NEN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        }
+      ],
+      "collision_equation_results": [
+        [
+          "(1,1,1,0,d,1,0)",
+          "(1,0,0,1,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,d,1,0)",
+          "(1,0,1,0,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,d,1,0)",
+          "(1,0,1,1,0,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,d,1,0)",
+          "(1,0,1,1,1,0,d-1,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,d,1,0)",
+          "(1,0,1,1,1,0,d,0,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,d,1,0)",
+          "(1,1,1,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,d,1,0)",
+          "(1,0,2,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,d,1,0)",
+          "(1,0,1,2,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,d,1,0)",
+          "(1,0,1,1,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,d,1,0)",
+          "(1,0,1,1,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,d,1,0)",
+          "(1,0,1,1,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,0,1,1,0,d,1,0)",
+          "(1,0,1,0,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,0,1,1,0,d,1,0)",
+          "(1,0,1,1,0,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,0,1,1,0,d,1,0)",
+          "(1,0,1,1,1,0,d-1,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,0,1,1,0,d,1,0)",
+          "(1,0,1,1,1,0,d,0,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,0,1,1,0,d,1,0)",
+          "(1,1,1,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,0,1,1,0,d,1,0)",
+          "(1,0,2,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,0,1,1,0,d,1,0)",
+          "(1,0,1,2,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,0,1,1,0,d,1,0)",
+          "(1,0,1,1,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,0,1,1,0,d,1,0)",
+          "(1,0,1,1,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,0,1,1,0,d,1,0)",
+          "(1,0,1,1,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,0,1,0,d,1,0)",
+          "(1,0,1,1,0,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,0,1,0,d,1,0)",
+          "(1,0,1,1,1,0,d-1,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,0,1,0,d,1,0)",
+          "(1,0,1,1,1,0,d,0,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,0,1,0,d,1,0)",
+          "(1,1,1,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,0,1,0,d,1,0)",
+          "(1,0,2,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,0,1,0,d,1,0)",
+          "(1,0,1,2,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,0,1,0,d,1,0)",
+          "(1,0,1,1,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,0,1,0,d,1,0)",
+          "(1,0,1,1,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,0,1,0,d,1,0)",
+          "(1,0,1,1,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,1,0,0,d,1,0)",
+          "(1,0,1,1,1,0,d-1,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,1,0,0,d,1,0)",
+          "(1,0,1,1,1,0,d,0,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,1,0,0,d,1,0)",
+          "(1,1,1,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,1,0,0,d,1,0)",
+          "(1,0,2,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,1,0,0,d,1,0)",
+          "(1,0,1,2,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,1,0,0,d,1,0)",
+          "(1,0,1,1,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,1,0,0,d,1,0)",
+          "(1,0,1,1,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,1,0,0,d,1,0)",
+          "(1,0,1,1,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,1,1,0,d-1,1,0)",
+          "(1,0,1,1,1,0,d,0,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,1,1,0,d-1,1,0)",
+          "(1,1,1,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,1,1,0,d-1,1,0)",
+          "(1,0,2,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,1,1,0,d-1,1,0)",
+          "(1,0,1,2,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,1,1,0,d-1,1,0)",
+          "(1,0,1,1,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,1,1,0,d-1,1,0)",
+          "(1,0,1,1,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,1,1,0,d-1,1,0)",
+          "(1,0,1,1,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,1,1,0,d,0,0)",
+          "(1,1,1,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,1,1,0,d,0,0)",
+          "(1,0,2,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,1,1,0,d,0,0)",
+          "(1,0,1,2,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,1,1,0,d,0,0)",
+          "(1,0,1,1,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,1,1,0,d,0,0)",
+          "(1,0,1,1,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,1,1,0,d,0,0)",
+          "(1,0,1,1,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,1,0,d,1,0)",
+          "(1,0,2,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,1,0,d,1,0)",
+          "(1,0,1,2,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,1,0,d,1,0)",
+          "(1,0,1,1,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,1,0,d,1,0)",
+          "(1,0,1,1,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,1,0,d,1,0)",
+          "(1,0,1,1,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,2,1,0,d,1,0)",
+          "(1,0,1,2,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,2,1,0,d,1,0)",
+          "(1,0,1,1,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,2,1,0,d,1,0)",
+          "(1,0,1,1,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,2,1,0,d,1,0)",
+          "(1,0,1,1,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,2,0,d,1,0)",
+          "(1,0,1,1,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,2,0,d,1,0)",
+          "(1,0,1,1,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,2,0,d,1,0)",
+          "(1,0,1,1,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,1,1,d,1,0)",
+          "(1,0,1,1,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,1,1,d,1,0)",
+          "(1,0,1,1,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,1,1,0,d+1,0)",
+          "(1,0,1,1,1,0,d,1)",
+          "no solution in odd d>=3"
+        ]
+      ],
+      "mex_obligation": "zero occurs; every remaining option has a legal option of value one; hence no option has value one"
+    },
+    "T2": {
+      "parent": "(1,1,1,0,1,0,d,1,0)",
+      "domain": "d=3+2k, integer k>=0",
+      "raw_operations": 15,
+      "distinct_children": 12,
+      "P_children": 9,
+      "N_children": 3,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "child": "(1,1,0,1,0,d,1,0)",
+          "profile_name": "p8",
+          "profile": {
+            "fixed_prefix": "ENENNENN",
+            "q": 9,
+            "seed_exponent": 3,
+            "r": 11,
+            "EE": 11,
+            "tail": "NENN",
+            "last_state": 12
+          },
+          "classification": "N; no exact positive value inferred from DFA",
+          "reply": {
+            "local_operation": "D1",
+            "target_name": "V",
+            "target": "(1,0,1,0,d,1,0)",
+            "source_value": 1
+          }
+        },
+        {
+          "operations": [
+            "D2"
+          ],
+          "child": "(1,0,1,0,1,0,d,1,0)",
+          "profile_name": "p5",
+          "profile": {
+            "fixed_prefix": "ENNENNENN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "D3"
+          ],
+          "child": "(1,1,0,0,1,0,d,1,0)",
+          "profile_name": "p1",
+          "profile": {
+            "fixed_prefix": "ENENNNENN",
+            "q": 7,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "D5"
+          ],
+          "child": "(1,1,1,0,0,0,d,1,0)",
+          "profile_name": "p1",
+          "profile": {
+            "fixed_prefix": "ENENENNNN",
+            "q": 7,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "D7"
+          ],
+          "child": "(1,1,1,0,1,0,d-1,1,0)",
+          "profile_name": "p2",
+          "profile": {
+            "fixed_prefix": "ENENENNENN",
+            "q": 2,
+            "seed_exponent": 2,
+            "r": 2,
+            "EE": 2,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "D8"
+          ],
+          "child": "(1,1,1,0,1,0,d,0,0)",
+          "profile_name": "p3",
+          "profile": {
+            "fixed_prefix": "ENENENNENN",
+            "q": 2,
+            "seed_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "tail": "NNN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M12"
+          ],
+          "child": "(2,1,0,1,0,d,1,0)",
+          "profile_name": "p5",
+          "profile": {
+            "fixed_prefix": "EENENNENN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M23"
+          ],
+          "child": "(1,2,0,1,0,d,1,0)",
+          "profile_name": "p9",
+          "profile": {
+            "fixed_prefix": "ENEENNENN",
+            "q": 12,
+            "seed_exponent": 3,
+            "r": 15,
+            "EE": 15,
+            "tail": "NENN",
+            "last_state": 9
+          },
+          "classification": "N; no exact positive value inferred from DFA",
+          "reply": {
+            "local_operation": "M12",
+            "target_name": "P3",
+            "target": "(3,0,1,0,d,1,0)",
+            "source_value": 1
+          }
+        },
+        {
+          "operations": [
+            "M34",
+            "M45"
+          ],
+          "child": "(1,1,1,1,0,d,1,0)",
+          "profile_name": "p4",
+          "profile": {
+            "fixed_prefix": "ENENENENN",
+            "q": 13,
+            "seed_exponent": 3,
+            "r": 15,
+            "EE": 15,
+            "tail": "NENN",
+            "last_state": 9
+          },
+          "classification": "N; no exact positive value inferred from DFA",
+          "reply": {
+            "local_operation": "M45",
+            "target_name": "OldS4",
+            "target": "(1,1,1,1,d,1,0)",
+            "source_value": 1
+          }
+        },
+        {
+          "operations": [
+            "M56",
+            "M67"
+          ],
+          "child": "(1,1,1,0,1,d,1,0)",
+          "profile_name": "p5",
+          "profile": {
+            "fixed_prefix": "ENENENNEN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M78"
+          ],
+          "child": "(1,1,1,0,1,0,d+1,0)",
+          "profile_name": "p6",
+          "profile": {
+            "fixed_prefix": "ENENENNENN",
+            "q": 2,
+            "seed_exponent": 4,
+            "r": 2,
+            "EE": 2,
+            "tail": "NN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M89",
+            "drop"
+          ],
+          "child": "(1,1,1,0,1,0,d,1)",
+          "profile_name": "p7",
+          "profile": {
+            "fixed_prefix": "ENENENNENN",
+            "q": 2,
+            "seed_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "tail": "NEN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        }
+      ],
+      "collision_equation_results": [
+        [
+          "(1,1,0,1,0,d,1,0)",
+          "(1,0,1,0,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,0,1,0,d,1,0)",
+          "(1,1,0,0,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,0,1,0,d,1,0)",
+          "(1,1,1,0,0,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,0,1,0,d,1,0)",
+          "(1,1,1,0,1,0,d-1,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,0,1,0,d,1,0)",
+          "(1,1,1,0,1,0,d,0,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,0,1,0,d,1,0)",
+          "(2,1,0,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,0,1,0,d,1,0)",
+          "(1,2,0,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,0,1,0,d,1,0)",
+          "(1,1,1,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,0,1,0,d,1,0)",
+          "(1,1,1,0,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,0,1,0,d,1,0)",
+          "(1,1,1,0,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,0,1,0,d,1,0)",
+          "(1,1,1,0,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,0,1,0,d,1,0)",
+          "(1,1,0,0,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,0,1,0,d,1,0)",
+          "(1,1,1,0,0,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,0,1,0,d,1,0)",
+          "(1,1,1,0,1,0,d-1,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,0,1,0,d,1,0)",
+          "(1,1,1,0,1,0,d,0,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,0,1,0,d,1,0)",
+          "(2,1,0,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,0,1,0,d,1,0)",
+          "(1,2,0,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,0,1,0,d,1,0)",
+          "(1,1,1,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,0,1,0,d,1,0)",
+          "(1,1,1,0,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,0,1,0,d,1,0)",
+          "(1,1,1,0,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,1,0,1,0,d,1,0)",
+          "(1,1,1,0,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,0,0,1,0,d,1,0)",
+          "(1,1,1,0,0,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,0,0,1,0,d,1,0)",
+          "(1,1,1,0,1,0,d-1,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,0,0,1,0,d,1,0)",
+          "(1,1,1,0,1,0,d,0,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,0,0,1,0,d,1,0)",
+          "(2,1,0,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,0,0,1,0,d,1,0)",
+          "(1,2,0,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,0,0,1,0,d,1,0)",
+          "(1,1,1,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,0,0,1,0,d,1,0)",
+          "(1,1,1,0,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,0,0,1,0,d,1,0)",
+          "(1,1,1,0,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,0,0,1,0,d,1,0)",
+          "(1,1,1,0,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,0,0,d,1,0)",
+          "(1,1,1,0,1,0,d-1,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,0,0,d,1,0)",
+          "(1,1,1,0,1,0,d,0,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,0,0,d,1,0)",
+          "(2,1,0,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,0,0,d,1,0)",
+          "(1,2,0,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,0,0,d,1,0)",
+          "(1,1,1,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,0,0,d,1,0)",
+          "(1,1,1,0,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,0,0,d,1,0)",
+          "(1,1,1,0,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,0,0,d,1,0)",
+          "(1,1,1,0,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,1,0,d-1,1,0)",
+          "(1,1,1,0,1,0,d,0,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,1,0,d-1,1,0)",
+          "(2,1,0,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,1,0,d-1,1,0)",
+          "(1,2,0,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,1,0,d-1,1,0)",
+          "(1,1,1,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,1,0,d-1,1,0)",
+          "(1,1,1,0,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,1,0,d-1,1,0)",
+          "(1,1,1,0,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,1,0,d-1,1,0)",
+          "(1,1,1,0,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,1,0,d,0,0)",
+          "(2,1,0,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,1,0,d,0,0)",
+          "(1,2,0,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,1,0,d,0,0)",
+          "(1,1,1,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,1,0,d,0,0)",
+          "(1,1,1,0,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,1,0,d,0,0)",
+          "(1,1,1,0,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,1,0,d,0,0)",
+          "(1,1,1,0,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,0,1,0,d,1,0)",
+          "(1,2,0,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,0,1,0,d,1,0)",
+          "(1,1,1,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,0,1,0,d,1,0)",
+          "(1,1,1,0,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,0,1,0,d,1,0)",
+          "(1,1,1,0,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,0,1,0,d,1,0)",
+          "(1,1,1,0,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,2,0,1,0,d,1,0)",
+          "(1,1,1,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,2,0,1,0,d,1,0)",
+          "(1,1,1,0,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,2,0,1,0,d,1,0)",
+          "(1,1,1,0,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,2,0,1,0,d,1,0)",
+          "(1,1,1,0,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,1,0,d,1,0)",
+          "(1,1,1,0,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,1,0,d,1,0)",
+          "(1,1,1,0,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,1,0,d,1,0)",
+          "(1,1,1,0,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,1,d,1,0)",
+          "(1,1,1,0,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,1,d,1,0)",
+          "(1,1,1,0,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,0,1,0,d+1,0)",
+          "(1,1,1,0,1,0,d,1)",
+          "no solution in odd d>=3"
+        ]
+      ],
+      "mex_obligation": "zero occurs; every remaining option has a legal option of value one; hence no option has value one"
+    },
+    "T3": {
+      "parent": "(2,1,1,1,0,d,1,0)",
+      "domain": "d=3+2k, integer k>=0",
+      "raw_operations": 14,
+      "distinct_children": 12,
+      "P_children": 11,
+      "N_children": 1,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "child": "(1,1,1,1,0,d,1,0)",
+          "profile_name": "p4",
+          "profile": {
+            "fixed_prefix": "ENENENENN",
+            "q": 13,
+            "seed_exponent": 3,
+            "r": 15,
+            "EE": 15,
+            "tail": "NENN",
+            "last_state": 9
+          },
+          "classification": "N; no exact positive value inferred from DFA",
+          "reply": {
+            "local_operation": "M45",
+            "target_name": "OldS4",
+            "target": "(1,1,1,1,d,1,0)",
+            "source_value": 1
+          }
+        },
+        {
+          "operations": [
+            "D2"
+          ],
+          "child": "(2,0,1,1,0,d,1,0)",
+          "profile_name": "p5",
+          "profile": {
+            "fixed_prefix": "EENNENENN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "D3"
+          ],
+          "child": "(2,1,0,1,0,d,1,0)",
+          "profile_name": "p5",
+          "profile": {
+            "fixed_prefix": "EENENNENN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "D4"
+          ],
+          "child": "(2,1,1,0,0,d,1,0)",
+          "profile_name": "p5",
+          "profile": {
+            "fixed_prefix": "EENENENNN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "D6"
+          ],
+          "child": "(2,1,1,1,0,d-1,1,0)",
+          "profile_name": "p2",
+          "profile": {
+            "fixed_prefix": "EENENENENN",
+            "q": 2,
+            "seed_exponent": 2,
+            "r": 2,
+            "EE": 2,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "D7"
+          ],
+          "child": "(2,1,1,1,0,d,0,0)",
+          "profile_name": "p3",
+          "profile": {
+            "fixed_prefix": "EENENENENN",
+            "q": 2,
+            "seed_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "tail": "NNN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M12"
+          ],
+          "child": "(3,1,1,0,d,1,0)",
+          "profile_name": "p5",
+          "profile": {
+            "fixed_prefix": "EEENENENN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M23"
+          ],
+          "child": "(2,2,1,0,d,1,0)",
+          "profile_name": "p5",
+          "profile": {
+            "fixed_prefix": "EENEENENN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M34"
+          ],
+          "child": "(2,1,2,0,d,1,0)",
+          "profile_name": "p5",
+          "profile": {
+            "fixed_prefix": "EENENEENN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M45",
+            "M56"
+          ],
+          "child": "(2,1,1,1,d,1,0)",
+          "profile_name": "p5",
+          "profile": {
+            "fixed_prefix": "EENENENEN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M67"
+          ],
+          "child": "(2,1,1,1,0,d+1,0)",
+          "profile_name": "p6",
+          "profile": {
+            "fixed_prefix": "EENENENENN",
+            "q": 2,
+            "seed_exponent": 4,
+            "r": 2,
+            "EE": 2,
+            "tail": "NN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M78",
+            "drop"
+          ],
+          "child": "(2,1,1,1,0,d,1)",
+          "profile_name": "p7",
+          "profile": {
+            "fixed_prefix": "EENENENENN",
+            "q": 2,
+            "seed_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "tail": "NEN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        }
+      ],
+      "collision_equation_results": [
+        [
+          "(1,1,1,1,0,d,1,0)",
+          "(2,0,1,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,1,0,d,1,0)",
+          "(2,1,0,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,1,0,d,1,0)",
+          "(2,1,1,0,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,1,0,d,1,0)",
+          "(2,1,1,1,0,d-1,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,1,0,d,1,0)",
+          "(2,1,1,1,0,d,0,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,1,0,d,1,0)",
+          "(3,1,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,1,0,d,1,0)",
+          "(2,2,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,1,0,d,1,0)",
+          "(2,1,2,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,1,0,d,1,0)",
+          "(2,1,1,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,1,0,d,1,0)",
+          "(2,1,1,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,1,0,d,1,0)",
+          "(2,1,1,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,0,1,1,0,d,1,0)",
+          "(2,1,0,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,0,1,1,0,d,1,0)",
+          "(2,1,1,0,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,0,1,1,0,d,1,0)",
+          "(2,1,1,1,0,d-1,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,0,1,1,0,d,1,0)",
+          "(2,1,1,1,0,d,0,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,0,1,1,0,d,1,0)",
+          "(3,1,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,0,1,1,0,d,1,0)",
+          "(2,2,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,0,1,1,0,d,1,0)",
+          "(2,1,2,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,0,1,1,0,d,1,0)",
+          "(2,1,1,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,0,1,1,0,d,1,0)",
+          "(2,1,1,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,0,1,1,0,d,1,0)",
+          "(2,1,1,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,0,1,0,d,1,0)",
+          "(2,1,1,0,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,0,1,0,d,1,0)",
+          "(2,1,1,1,0,d-1,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,0,1,0,d,1,0)",
+          "(2,1,1,1,0,d,0,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,0,1,0,d,1,0)",
+          "(3,1,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,0,1,0,d,1,0)",
+          "(2,2,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,0,1,0,d,1,0)",
+          "(2,1,2,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,0,1,0,d,1,0)",
+          "(2,1,1,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,0,1,0,d,1,0)",
+          "(2,1,1,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,0,1,0,d,1,0)",
+          "(2,1,1,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,1,0,0,d,1,0)",
+          "(2,1,1,1,0,d-1,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,1,0,0,d,1,0)",
+          "(2,1,1,1,0,d,0,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,1,0,0,d,1,0)",
+          "(3,1,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,1,0,0,d,1,0)",
+          "(2,2,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,1,0,0,d,1,0)",
+          "(2,1,2,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,1,0,0,d,1,0)",
+          "(2,1,1,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,1,0,0,d,1,0)",
+          "(2,1,1,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,1,0,0,d,1,0)",
+          "(2,1,1,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,1,1,0,d-1,1,0)",
+          "(2,1,1,1,0,d,0,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,1,1,0,d-1,1,0)",
+          "(3,1,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,1,1,0,d-1,1,0)",
+          "(2,2,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,1,1,0,d-1,1,0)",
+          "(2,1,2,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,1,1,0,d-1,1,0)",
+          "(2,1,1,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,1,1,0,d-1,1,0)",
+          "(2,1,1,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,1,1,0,d-1,1,0)",
+          "(2,1,1,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,1,1,0,d,0,0)",
+          "(3,1,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,1,1,0,d,0,0)",
+          "(2,2,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,1,1,0,d,0,0)",
+          "(2,1,2,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,1,1,0,d,0,0)",
+          "(2,1,1,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,1,1,0,d,0,0)",
+          "(2,1,1,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,1,1,0,d,0,0)",
+          "(2,1,1,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,1,1,0,d,1,0)",
+          "(2,2,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,1,1,0,d,1,0)",
+          "(2,1,2,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,1,1,0,d,1,0)",
+          "(2,1,1,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,1,1,0,d,1,0)",
+          "(2,1,1,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(3,1,1,0,d,1,0)",
+          "(2,1,1,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,2,1,0,d,1,0)",
+          "(2,1,2,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,2,1,0,d,1,0)",
+          "(2,1,1,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,2,1,0,d,1,0)",
+          "(2,1,1,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,2,1,0,d,1,0)",
+          "(2,1,1,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,2,0,d,1,0)",
+          "(2,1,1,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,2,0,d,1,0)",
+          "(2,1,1,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,2,0,d,1,0)",
+          "(2,1,1,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,1,1,d,1,0)",
+          "(2,1,1,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,1,1,d,1,0)",
+          "(2,1,1,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,1,1,1,0,d+1,0)",
+          "(2,1,1,1,0,d,1)",
+          "no solution in odd d>=3"
+        ]
+      ],
+      "mex_obligation": "zero occurs; every remaining option has a legal option of value one; hence no option has value one"
+    },
+    "T4": {
+      "parent": "(1,1,2,1,0,d,1,0)",
+      "domain": "d=3+2k, integer k>=0",
+      "raw_operations": 14,
+      "distinct_children": 12,
+      "P_children": 9,
+      "N_children": 3,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "child": "(1,2,1,0,d,1,0)",
+          "profile_name": "p8",
+          "profile": {
+            "fixed_prefix": "ENEENENN",
+            "q": 9,
+            "seed_exponent": 3,
+            "r": 11,
+            "EE": 11,
+            "tail": "NENN",
+            "last_state": 12
+          },
+          "classification": "N; no exact positive value inferred from DFA",
+          "reply": {
+            "local_operation": "D1",
+            "target_name": "J",
+            "target": "(2,1,0,d,1,0)",
+            "source_value": 1
+          }
+        },
+        {
+          "operations": [
+            "D2"
+          ],
+          "child": "(1,0,2,1,0,d,1,0)",
+          "profile_name": "p5",
+          "profile": {
+            "fixed_prefix": "ENNEENENN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "D3"
+          ],
+          "child": "(1,1,1,1,0,d,1,0)",
+          "profile_name": "p4",
+          "profile": {
+            "fixed_prefix": "ENENENENN",
+            "q": 13,
+            "seed_exponent": 3,
+            "r": 15,
+            "EE": 15,
+            "tail": "NENN",
+            "last_state": 9
+          },
+          "classification": "N; no exact positive value inferred from DFA",
+          "reply": {
+            "local_operation": "M45",
+            "target_name": "OldS4",
+            "target": "(1,1,1,1,d,1,0)",
+            "source_value": 1
+          }
+        },
+        {
+          "operations": [
+            "D4"
+          ],
+          "child": "(1,1,2,0,0,d,1,0)",
+          "profile_name": "p5",
+          "profile": {
+            "fixed_prefix": "ENENEENNN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "D6"
+          ],
+          "child": "(1,1,2,1,0,d-1,1,0)",
+          "profile_name": "p2",
+          "profile": {
+            "fixed_prefix": "ENENEENENN",
+            "q": 2,
+            "seed_exponent": 2,
+            "r": 2,
+            "EE": 2,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "D7"
+          ],
+          "child": "(1,1,2,1,0,d,0,0)",
+          "profile_name": "p3",
+          "profile": {
+            "fixed_prefix": "ENENEENENN",
+            "q": 2,
+            "seed_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "tail": "NNN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M12"
+          ],
+          "child": "(2,2,1,0,d,1,0)",
+          "profile_name": "p5",
+          "profile": {
+            "fixed_prefix": "EENEENENN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M23"
+          ],
+          "child": "(1,3,1,0,d,1,0)",
+          "profile_name": "p9",
+          "profile": {
+            "fixed_prefix": "ENEEENENN",
+            "q": 12,
+            "seed_exponent": 3,
+            "r": 15,
+            "EE": 15,
+            "tail": "NENN",
+            "last_state": 9
+          },
+          "classification": "N; no exact positive value inferred from DFA",
+          "reply": {
+            "local_operation": "M12",
+            "target_name": "P4",
+            "target": "(4,1,0,d,1,0)",
+            "source_value": 1
+          }
+        },
+        {
+          "operations": [
+            "M34"
+          ],
+          "child": "(1,1,3,0,d,1,0)",
+          "profile_name": "p5",
+          "profile": {
+            "fixed_prefix": "ENENEEENN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M45",
+            "M56"
+          ],
+          "child": "(1,1,2,1,d,1,0)",
+          "profile_name": "p5",
+          "profile": {
+            "fixed_prefix": "ENENEENEN",
+            "q": 5,
+            "seed_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "tail": "NENN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M67"
+          ],
+          "child": "(1,1,2,1,0,d+1,0)",
+          "profile_name": "p6",
+          "profile": {
+            "fixed_prefix": "ENENEENENN",
+            "q": 2,
+            "seed_exponent": 4,
+            "r": 2,
+            "EE": 2,
+            "tail": "NN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        },
+        {
+          "operations": [
+            "M78",
+            "drop"
+          ],
+          "child": "(1,1,2,1,0,d,1)",
+          "profile_name": "p7",
+          "profile": {
+            "fixed_prefix": "ENENEENENN",
+            "q": 2,
+            "seed_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "tail": "NEN",
+            "last_state": 2
+          },
+          "classification": "P (exact SG 0)"
+        }
+      ],
+      "collision_equation_results": [
+        [
+          "(1,2,1,0,d,1,0)",
+          "(1,0,2,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,2,1,0,d,1,0)",
+          "(1,1,1,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,2,1,0,d,1,0)",
+          "(1,1,2,0,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,2,1,0,d,1,0)",
+          "(1,1,2,1,0,d-1,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,2,1,0,d,1,0)",
+          "(1,1,2,1,0,d,0,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,2,1,0,d,1,0)",
+          "(2,2,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,2,1,0,d,1,0)",
+          "(1,3,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,2,1,0,d,1,0)",
+          "(1,1,3,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,2,1,0,d,1,0)",
+          "(1,1,2,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,2,1,0,d,1,0)",
+          "(1,1,2,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,2,1,0,d,1,0)",
+          "(1,1,2,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,2,1,0,d,1,0)",
+          "(1,1,1,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,2,1,0,d,1,0)",
+          "(1,1,2,0,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,2,1,0,d,1,0)",
+          "(1,1,2,1,0,d-1,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,2,1,0,d,1,0)",
+          "(1,1,2,1,0,d,0,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,2,1,0,d,1,0)",
+          "(2,2,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,2,1,0,d,1,0)",
+          "(1,3,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,2,1,0,d,1,0)",
+          "(1,1,3,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,2,1,0,d,1,0)",
+          "(1,1,2,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,2,1,0,d,1,0)",
+          "(1,1,2,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,0,2,1,0,d,1,0)",
+          "(1,1,2,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,1,0,d,1,0)",
+          "(1,1,2,0,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,1,0,d,1,0)",
+          "(1,1,2,1,0,d-1,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,1,0,d,1,0)",
+          "(1,1,2,1,0,d,0,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,1,0,d,1,0)",
+          "(2,2,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,1,0,d,1,0)",
+          "(1,3,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,1,0,d,1,0)",
+          "(1,1,3,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,1,0,d,1,0)",
+          "(1,1,2,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,1,0,d,1,0)",
+          "(1,1,2,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,1,1,0,d,1,0)",
+          "(1,1,2,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,2,0,0,d,1,0)",
+          "(1,1,2,1,0,d-1,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,2,0,0,d,1,0)",
+          "(1,1,2,1,0,d,0,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,2,0,0,d,1,0)",
+          "(2,2,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,2,0,0,d,1,0)",
+          "(1,3,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,2,0,0,d,1,0)",
+          "(1,1,3,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,2,0,0,d,1,0)",
+          "(1,1,2,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,2,0,0,d,1,0)",
+          "(1,1,2,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,2,0,0,d,1,0)",
+          "(1,1,2,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,2,1,0,d-1,1,0)",
+          "(1,1,2,1,0,d,0,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,2,1,0,d-1,1,0)",
+          "(2,2,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,2,1,0,d-1,1,0)",
+          "(1,3,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,2,1,0,d-1,1,0)",
+          "(1,1,3,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,2,1,0,d-1,1,0)",
+          "(1,1,2,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,2,1,0,d-1,1,0)",
+          "(1,1,2,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,2,1,0,d-1,1,0)",
+          "(1,1,2,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,2,1,0,d,0,0)",
+          "(2,2,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,2,1,0,d,0,0)",
+          "(1,3,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,2,1,0,d,0,0)",
+          "(1,1,3,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,2,1,0,d,0,0)",
+          "(1,1,2,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,2,1,0,d,0,0)",
+          "(1,1,2,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,2,1,0,d,0,0)",
+          "(1,1,2,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,2,1,0,d,1,0)",
+          "(1,3,1,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,2,1,0,d,1,0)",
+          "(1,1,3,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,2,1,0,d,1,0)",
+          "(1,1,2,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,2,1,0,d,1,0)",
+          "(1,1,2,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(2,2,1,0,d,1,0)",
+          "(1,1,2,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,3,1,0,d,1,0)",
+          "(1,1,3,0,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,3,1,0,d,1,0)",
+          "(1,1,2,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,3,1,0,d,1,0)",
+          "(1,1,2,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,3,1,0,d,1,0)",
+          "(1,1,2,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,3,0,d,1,0)",
+          "(1,1,2,1,d,1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,3,0,d,1,0)",
+          "(1,1,2,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,3,0,d,1,0)",
+          "(1,1,2,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,2,1,d,1,0)",
+          "(1,1,2,1,0,d+1,0)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,2,1,d,1,0)",
+          "(1,1,2,1,0,d,1)",
+          "no solution in odd d>=3"
+        ],
+        [
+          "(1,1,2,1,0,d+1,0)",
+          "(1,1,2,1,0,d,1)",
+          "no solution in odd d>=3"
+        ]
+      ],
+      "mex_obligation": "zero occurs; every remaining option has a legal option of value one; hence no option has value one"
+    }
+  },
+  "totals": {
+    "families": 8,
+    "raw_operations": 100,
+    "distinct_children": 80,
+    "P_children": 70,
+    "N_children": 10,
+    "literal_replies": 10,
+    "pairwise_collision_obligations": 376
+  },
+  "dependency_order": [
+    "OldRect",
+    "OldS4",
+    "V",
+    "J",
+    "P3",
+    "P4",
+    "T1",
+    "T2",
+    "T3",
+    "T4"
+  ]
+}

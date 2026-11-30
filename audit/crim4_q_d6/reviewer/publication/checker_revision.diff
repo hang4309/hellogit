@@ -1,0 +1,26 @@
+--- publication_v1/check_publication.py
++++ publication_v2/check_publication.py
+@@ -229,19 +229,21 @@
+     # Scope comparisons use the sealed review's already accepted bookkeeping.
+     expected_open = "D3,D4,D5,M23,M34,M45"
+     expected_closed = "D1,D2,D6,D7,D8,D9,M12,M56,M67,M78,M89"
++    flat_plan = " ".join(plan_current.split())
++    flat_audit = " ".join(audit.split())
+     assert expected_open in q_current and expected_closed in q_current
+     assert expected_open in plan_current and expected_closed in plan_current
+     assert expected_open in parent_current and expected_open in audit
+     assert "D3、D4、D5、M23、M34、M45" in current_handoff
+     assert "D1、D2、D6、D7、D8、D9、M12、M56、M67、M78、M89" in current_handoff
+     assert "twelve" in q_current and "six still open" in q_current and "eleven" in q_current and "seven remain" in q_current
+-    assert "eleven closed and seven" in plan_current and "original D7" in plan_current
++    assert "eleven closed and seven" in flat_plan and "original D7" in flat_plan
+     assert "十二项" in current_handoff and "十一项闭合、七项待证" in current_handoff
+     assert "remain unproved" in q_current and "exact Q=3" in q_current and "staircase" in q_current
+     assert "仍未证明" in current_handoff and "父 SG=2 尚未证明" in current_handoff
+     assert "parent equality" in audit and "remain open" in audit
+     assert "no historical candidate attribution" in (REPO / "research/CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md").read_text()
+-    assert "from original D5 by its local D6" in audit and "D6 by its local D5" in audit
++    assert "from original D5 by its local D6" in flat_audit and "D6 by its local D5" in flat_audit
+     assert NEW_EXPOSURE in audit
+     print("CURRENT_SCOPE", "D6 only; odd d>=5: 12 closed / 6 open; d=3: 11 closed / 7 open; D7 at d=3 remains open")
+ 

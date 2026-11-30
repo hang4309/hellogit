@@ -1,0 +1,6857 @@
+{
+  "scope": "exact symbolic one-step tables only; no SG evaluation",
+  "domain": "d=3+2k, k>=0",
+  "totals": {
+    "families": 9,
+    "raw_operations": 93,
+    "distinct_children": 76,
+    "P_children": 53,
+    "literal_N_replies": 23,
+    "affine_pair_checks": 330
+  },
+  "tables": {
+    "B": {
+      "parent": "(2,0,1,d,0)",
+      "raw": 8,
+      "distinct": 6,
+      "P": 6,
+      "N": 0,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "tuple": "(1,0,1,d,0)",
+          "affine_tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "ENNEN",
+            "q": 5,
+            "seed_E_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "D3"
+          ],
+          "tuple": "(2,0,0,d,0)",
+          "affine_tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENNN",
+            "q": 5,
+            "seed_E_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "D4"
+          ],
+          "tuple": "(2,0,1,d-1,0)",
+          "affine_tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENNEN",
+            "q": 8,
+            "seed_E_exponent": 2,
+            "r": 8,
+            "EE": 8,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "M12",
+            "M23"
+          ],
+          "tuple": "(2,1,d,0)",
+          "affine_tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENEN",
+            "q": 5,
+            "seed_E_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "M34"
+          ],
+          "tuple": "(2,0,d+1,0)",
+          "affine_tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENN",
+            "q": 2,
+            "seed_E_exponent": 4,
+            "r": 2,
+            "EE": 2,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "M45",
+            "drop"
+          ],
+          "tuple": "(2,0,1,d)",
+          "affine_tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENNEN",
+            "q": 8,
+            "seed_E_exponent": 3,
+            "r": 5,
+            "EE": 5,
+            "v": "N",
+            "s": 2,
+            "P": true
+          }
+        }
+      ],
+      "collision_equations": [
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "D3"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "D4"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "M12",
+            "M23"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "M34"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "M45",
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "D4"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "M12",
+            "M23"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "M34"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "M45",
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D4"
+          ],
+          "b": [
+            "M12",
+            "M23"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D4"
+          ],
+          "b": [
+            "M34"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D4"
+          ],
+          "b": [
+            "M45",
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "M12",
+            "M23"
+          ],
+          "b": [
+            "M34"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M12",
+            "M23"
+          ],
+          "b": [
+            "M45",
+            "drop"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M34"
+          ],
+          "b": [
+            "M45",
+            "drop"
+          ],
+          "result": "none",
+          "candidate": "0",
+          "reason": "domain intersection"
+        }
+      ]
+    },
+    "Ev": {
+      "parent": "(2,0,1,0,d-1,0)",
+      "raw": 9,
+      "distinct": 6,
+      "P": 6,
+      "N": 0,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "tuple": "(1,0,1,0,d-1,0)",
+          "affine_tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "ENNENN",
+            "q": 2,
+            "seed_E_exponent": 2,
+            "r": 2,
+            "EE": 2,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "D3"
+          ],
+          "tuple": "(2,0,0,0,d-1,0)",
+          "affine_tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENNNN",
+            "q": 2,
+            "seed_E_exponent": 2,
+            "r": 2,
+            "EE": 2,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "D5"
+          ],
+          "tuple": "(2,0,1,0,d-2,0)",
+          "affine_tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              -2
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENNENN",
+            "q": 5,
+            "seed_E_exponent": 1,
+            "r": 8,
+            "EE": 8,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "M12",
+            "M23"
+          ],
+          "tuple": "(2,1,0,d-1,0)",
+          "affine_tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENENN",
+            "q": 2,
+            "seed_E_exponent": 2,
+            "r": 2,
+            "EE": 2,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "M34",
+            "M45"
+          ],
+          "tuple": "(2,0,1,d-1,0)",
+          "affine_tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENNEN",
+            "q": 8,
+            "seed_E_exponent": 2,
+            "r": 8,
+            "EE": 8,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "M56",
+            "drop"
+          ],
+          "tuple": "(2,0,1,0,d-1)",
+          "affine_tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              -1
+            ]
+          ],
+          "profile": {
+            "u": "EENNENN",
+            "q": 5,
+            "seed_E_exponent": 2,
+            "r": 5,
+            "EE": 5,
+            "v": "N",
+            "s": 2,
+            "P": true
+          }
+        }
+      ],
+      "collision_equations": [
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "D3"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "D5"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "M12",
+            "M23"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "M34",
+            "M45"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "M56",
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "D5"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "M12",
+            "M23"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "M34",
+            "M45"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "M56",
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D5"
+          ],
+          "b": [
+            "M12",
+            "M23"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D5"
+          ],
+          "b": [
+            "M34",
+            "M45"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D5"
+          ],
+          "b": [
+            "M56",
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "M12",
+            "M23"
+          ],
+          "b": [
+            "M34",
+            "M45"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M12",
+            "M23"
+          ],
+          "b": [
+            "M56",
+            "drop"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M34",
+            "M45"
+          ],
+          "b": [
+            "M56",
+            "drop"
+          ],
+          "result": "none",
+          "candidate": "1",
+          "reason": "domain intersection"
+        }
+      ]
+    },
+    "Ej": {
+      "parent": "(2,1,0,0,d-1,0)",
+      "raw": 9,
+      "distinct": 6,
+      "P": 6,
+      "N": 0,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "tuple": "(1,1,0,0,d-1,0)",
+          "affine_tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "ENENNN",
+            "q": 10,
+            "seed_E_exponent": 2,
+            "r": 2,
+            "EE": 2,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "D2"
+          ],
+          "tuple": "(2,0,0,0,d-1,0)",
+          "affine_tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENNNN",
+            "q": 2,
+            "seed_E_exponent": 2,
+            "r": 2,
+            "EE": 2,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "D5"
+          ],
+          "tuple": "(2,1,0,0,d-2,0)",
+          "affine_tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              -2
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENENNN",
+            "q": 5,
+            "seed_E_exponent": 1,
+            "r": 8,
+            "EE": 8,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "M12"
+          ],
+          "tuple": "(3,0,0,d-1,0)",
+          "affine_tuple": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EEENNN",
+            "q": 2,
+            "seed_E_exponent": 2,
+            "r": 2,
+            "EE": 2,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "tuple": "(2,1,0,d-1,0)",
+          "affine_tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENENN",
+            "q": 2,
+            "seed_E_exponent": 2,
+            "r": 2,
+            "EE": 2,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "M56",
+            "drop"
+          ],
+          "tuple": "(2,1,0,0,d-1)",
+          "affine_tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              -1
+            ]
+          ],
+          "profile": {
+            "u": "EENENNN",
+            "q": 5,
+            "seed_E_exponent": 2,
+            "r": 5,
+            "EE": 5,
+            "v": "N",
+            "s": 2,
+            "P": true
+          }
+        }
+      ],
+      "collision_equations": [
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "D2"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "D5"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "M12"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "M56",
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "D5"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "M12"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "M56",
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D5"
+          ],
+          "b": [
+            "M12"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D5"
+          ],
+          "b": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D5"
+          ],
+          "b": [
+            "M56",
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "M12"
+          ],
+          "b": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M12"
+          ],
+          "b": [
+            "M56",
+            "drop"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "b": [
+            "M56",
+            "drop"
+          ],
+          "result": "none",
+          "candidate": "1",
+          "reason": "domain intersection"
+        }
+      ]
+    },
+    "Ep": {
+      "parent": "(3,1,0,d-1,0)",
+      "raw": 8,
+      "distinct": 6,
+      "P": 6,
+      "N": 0,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "tuple": "(2,1,0,d-1,0)",
+          "affine_tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENENN",
+            "q": 2,
+            "seed_E_exponent": 2,
+            "r": 2,
+            "EE": 2,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "D2"
+          ],
+          "tuple": "(3,0,0,d-1,0)",
+          "affine_tuple": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EEENNN",
+            "q": 2,
+            "seed_E_exponent": 2,
+            "r": 2,
+            "EE": 2,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "D4"
+          ],
+          "tuple": "(3,1,0,d-2,0)",
+          "affine_tuple": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              -2
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EEENENN",
+            "q": 5,
+            "seed_E_exponent": 1,
+            "r": 8,
+            "EE": 8,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "M12"
+          ],
+          "tuple": "(4,0,d-1,0)",
+          "affine_tuple": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EEEENN",
+            "q": 2,
+            "seed_E_exponent": 2,
+            "r": 2,
+            "EE": 2,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "M23",
+            "M34"
+          ],
+          "tuple": "(3,1,d-1,0)",
+          "affine_tuple": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EEENEN",
+            "q": 2,
+            "seed_E_exponent": 2,
+            "r": 2,
+            "EE": 2,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "M45",
+            "drop"
+          ],
+          "tuple": "(3,1,0,d-1)",
+          "affine_tuple": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              -1
+            ]
+          ],
+          "profile": {
+            "u": "EEENENN",
+            "q": 5,
+            "seed_E_exponent": 2,
+            "r": 5,
+            "EE": 5,
+            "v": "N",
+            "s": 2,
+            "P": true
+          }
+        }
+      ],
+      "collision_equations": [
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "D2"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "D4"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "M12"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "M23",
+            "M34"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "M45",
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "D4"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "M12"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "M23",
+            "M34"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "M45",
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D4"
+          ],
+          "b": [
+            "M12"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D4"
+          ],
+          "b": [
+            "M23",
+            "M34"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D4"
+          ],
+          "b": [
+            "M45",
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "M12"
+          ],
+          "b": [
+            "M23",
+            "M34"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M12"
+          ],
+          "b": [
+            "M45",
+            "drop"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M23",
+            "M34"
+          ],
+          "b": [
+            "M45",
+            "drop"
+          ],
+          "result": "none",
+          "candidate": "1",
+          "reason": "domain intersection"
+        }
+      ]
+    },
+    "Wv": {
+      "parent": "(2,0,1,0,d,1)",
+      "raw": 10,
+      "distinct": 8,
+      "P": 5,
+      "N": 3,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "tuple": "(1,0,1,0,d,1)",
+          "affine_tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "ENNENN",
+            "q": 2,
+            "seed_E_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "v": "NEN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "D3"
+          ],
+          "tuple": "(2,0,0,0,d,1)",
+          "affine_tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "EENNNN",
+            "q": 2,
+            "seed_E_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "v": "NEN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "D5"
+          ],
+          "tuple": "(2,0,1,0,d-1,1)",
+          "affine_tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "EENNENN",
+            "q": 5,
+            "seed_E_exponent": 2,
+            "r": 5,
+            "EE": 5,
+            "v": "NEN",
+            "s": 8,
+            "P": false
+          },
+          "reply": {
+            "operation": "D6",
+            "target_name": "Ev",
+            "tuple": "(2,0,1,0,d-1,0)"
+          }
+        },
+        {
+          "operations": [
+            "D6"
+          ],
+          "tuple": "(2,0,1,0,d,0)",
+          "affine_tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENNENN",
+            "q": 5,
+            "seed_E_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "M12",
+            "M23"
+          ],
+          "tuple": "(2,1,0,d,1)",
+          "affine_tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "EENENN",
+            "q": 2,
+            "seed_E_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "v": "NEN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "M34",
+            "M45"
+          ],
+          "tuple": "(2,0,1,d,1)",
+          "affine_tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "EENNEN",
+            "q": 8,
+            "seed_E_exponent": 3,
+            "r": 5,
+            "EE": 5,
+            "v": "NEN",
+            "s": 8,
+            "P": false
+          },
+          "reply": {
+            "operation": "D5",
+            "target_name": "B",
+            "tuple": "(2,0,1,d,0)"
+          }
+        },
+        {
+          "operations": [
+            "M56"
+          ],
+          "tuple": "(2,0,1,0,d+1)",
+          "affine_tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "EENNENN",
+            "q": 5,
+            "seed_E_exponent": 4,
+            "r": 5,
+            "EE": 5,
+            "v": "N",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "drop"
+          ],
+          "tuple": "(2,0,1,0,d)",
+          "affine_tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENNENN",
+            "q": 5,
+            "seed_E_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "v": "N",
+            "s": 5,
+            "P": false
+          },
+          "reply": {
+            "operation": "M12",
+            "target_name": "OldT",
+            "tuple": "(2,1,0,d)"
+          }
+        }
+      ],
+      "collision_equations": [
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "D3"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "D5"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "D6"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "M12",
+            "M23"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "M34",
+            "M45"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "M56"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "D5"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "D6"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "M12",
+            "M23"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "M34",
+            "M45"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "M56"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D5"
+          ],
+          "b": [
+            "D6"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D5"
+          ],
+          "b": [
+            "M12",
+            "M23"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D5"
+          ],
+          "b": [
+            "M34",
+            "M45"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D5"
+          ],
+          "b": [
+            "M56"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D5"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D6"
+          ],
+          "b": [
+            "M12",
+            "M23"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D6"
+          ],
+          "b": [
+            "M34",
+            "M45"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D6"
+          ],
+          "b": [
+            "M56"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D6"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "M12",
+            "M23"
+          ],
+          "b": [
+            "M34",
+            "M45"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M12",
+            "M23"
+          ],
+          "b": [
+            "M56"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M12",
+            "M23"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M34",
+            "M45"
+          ],
+          "b": [
+            "M56"
+          ],
+          "result": "none",
+          "candidate": "0",
+          "reason": "domain intersection"
+        },
+        {
+          "a": [
+            "M34",
+            "M45"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "inconsistent affine equations"
+        },
+        {
+          "a": [
+            "M56"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        }
+      ]
+    },
+    "Wj": {
+      "parent": "(2,1,0,0,d,1)",
+      "raw": 10,
+      "distinct": 8,
+      "P": 6,
+      "N": 2,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "tuple": "(1,1,0,0,d,1)",
+          "affine_tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "ENENNN",
+            "q": 10,
+            "seed_E_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "v": "NEN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "D2"
+          ],
+          "tuple": "(2,0,0,0,d,1)",
+          "affine_tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "EENNNN",
+            "q": 2,
+            "seed_E_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "v": "NEN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "D5"
+          ],
+          "tuple": "(2,1,0,0,d-1,1)",
+          "affine_tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "EENENNN",
+            "q": 5,
+            "seed_E_exponent": 2,
+            "r": 5,
+            "EE": 5,
+            "v": "NEN",
+            "s": 8,
+            "P": false
+          },
+          "reply": {
+            "operation": "D6",
+            "target_name": "Ej",
+            "tuple": "(2,1,0,0,d-1,0)"
+          }
+        },
+        {
+          "operations": [
+            "D6"
+          ],
+          "tuple": "(2,1,0,0,d,0)",
+          "affine_tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENENNN",
+            "q": 5,
+            "seed_E_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "M12"
+          ],
+          "tuple": "(3,0,0,d,1)",
+          "affine_tuple": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "EEENNN",
+            "q": 2,
+            "seed_E_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "v": "NEN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "tuple": "(2,1,0,d,1)",
+          "affine_tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "EENENN",
+            "q": 2,
+            "seed_E_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "v": "NEN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "M56"
+          ],
+          "tuple": "(2,1,0,0,d+1)",
+          "affine_tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "EENENNN",
+            "q": 5,
+            "seed_E_exponent": 4,
+            "r": 5,
+            "EE": 5,
+            "v": "N",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "drop"
+          ],
+          "tuple": "(2,1,0,0,d)",
+          "affine_tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EENENNN",
+            "q": 5,
+            "seed_E_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "v": "N",
+            "s": 5,
+            "P": false
+          },
+          "reply": {
+            "operation": "D1",
+            "target_name": "OldCRow",
+            "tuple": "(1,1,0,0,d)"
+          }
+        }
+      ],
+      "collision_equations": [
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "D2"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "D5"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "D6"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "M12"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "M56"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "D5"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "D6"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "M12"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "M56"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D5"
+          ],
+          "b": [
+            "D6"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D5"
+          ],
+          "b": [
+            "M12"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D5"
+          ],
+          "b": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D5"
+          ],
+          "b": [
+            "M56"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D5"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D6"
+          ],
+          "b": [
+            "M12"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D6"
+          ],
+          "b": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D6"
+          ],
+          "b": [
+            "M56"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D6"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "M12"
+          ],
+          "b": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M12"
+          ],
+          "b": [
+            "M56"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M12"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "b": [
+            "M56"
+          ],
+          "result": "none",
+          "candidate": "0",
+          "reason": "domain intersection"
+        },
+        {
+          "a": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "inconsistent affine equations"
+        },
+        {
+          "a": [
+            "M56"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        }
+      ]
+    },
+    "Wp": {
+      "parent": "(3,1,0,d,1)",
+      "raw": 9,
+      "distinct": 8,
+      "P": 6,
+      "N": 2,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "tuple": "(2,1,0,d,1)",
+          "affine_tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "EENENN",
+            "q": 2,
+            "seed_E_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "v": "NEN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "D2"
+          ],
+          "tuple": "(3,0,0,d,1)",
+          "affine_tuple": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "EEENNN",
+            "q": 2,
+            "seed_E_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "v": "NEN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "D4"
+          ],
+          "tuple": "(3,1,0,d-1,1)",
+          "affine_tuple": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "EEENENN",
+            "q": 5,
+            "seed_E_exponent": 2,
+            "r": 5,
+            "EE": 5,
+            "v": "NEN",
+            "s": 8,
+            "P": false
+          },
+          "reply": {
+            "operation": "D5",
+            "target_name": "Ep",
+            "tuple": "(3,1,0,d-1,0)"
+          }
+        },
+        {
+          "operations": [
+            "D5"
+          ],
+          "tuple": "(3,1,0,d,0)",
+          "affine_tuple": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EEENENN",
+            "q": 5,
+            "seed_E_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "v": "NN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "M12"
+          ],
+          "tuple": "(4,0,d,1)",
+          "affine_tuple": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "EEEENN",
+            "q": 2,
+            "seed_E_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "v": "NEN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "M23",
+            "M34"
+          ],
+          "tuple": "(3,1,d,1)",
+          "affine_tuple": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "EEENEN",
+            "q": 2,
+            "seed_E_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "v": "NEN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "M45"
+          ],
+          "tuple": "(3,1,0,d+1)",
+          "affine_tuple": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "EEENENN",
+            "q": 5,
+            "seed_E_exponent": 4,
+            "r": 5,
+            "EE": 5,
+            "v": "N",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "drop"
+          ],
+          "tuple": "(3,1,0,d)",
+          "affine_tuple": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EEENENN",
+            "q": 5,
+            "seed_E_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "v": "N",
+            "s": 5,
+            "P": false
+          },
+          "reply": {
+            "operation": "D1",
+            "target_name": "OldT",
+            "tuple": "(2,1,0,d)"
+          }
+        }
+      ],
+      "collision_equations": [
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "D2"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "D4"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "D5"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "M12"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "M23",
+            "M34"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "M45"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "D4"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "D5"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "M12"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "M23",
+            "M34"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "M45"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D4"
+          ],
+          "b": [
+            "D5"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D4"
+          ],
+          "b": [
+            "M12"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D4"
+          ],
+          "b": [
+            "M23",
+            "M34"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D4"
+          ],
+          "b": [
+            "M45"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D4"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D5"
+          ],
+          "b": [
+            "M12"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D5"
+          ],
+          "b": [
+            "M23",
+            "M34"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D5"
+          ],
+          "b": [
+            "M45"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D5"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "M12"
+          ],
+          "b": [
+            "M23",
+            "M34"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M12"
+          ],
+          "b": [
+            "M45"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M12"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M23",
+            "M34"
+          ],
+          "b": [
+            "M45"
+          ],
+          "result": "none",
+          "candidate": "0",
+          "reason": "domain intersection"
+        },
+        {
+          "a": [
+            "M23",
+            "M34"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "inconsistent affine equations"
+        },
+        {
+          "a": [
+            "M45"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        }
+      ]
+    },
+    "A": {
+      "parent": "(1,1,1,1,0,d,1)",
+      "raw": 13,
+      "distinct": 12,
+      "P": 5,
+      "N": 7,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "tuple": "(1,1,1,0,d,1)",
+          "affine_tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "ENENENN",
+            "q": 7,
+            "seed_E_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "v": "NEN",
+            "s": 5,
+            "P": false
+          },
+          "reply": {
+            "operation": "M34",
+            "target_name": "ThreeOddInterface",
+            "tuple": "(1,1,1,d,1)"
+          }
+        },
+        {
+          "operations": [
+            "D2"
+          ],
+          "tuple": "(1,0,1,1,0,d,1)",
+          "affine_tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "ENNENENN",
+            "q": 2,
+            "seed_E_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "v": "NEN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "D3"
+          ],
+          "tuple": "(1,1,0,1,0,d,1)",
+          "affine_tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "ENENNENN",
+            "q": 9,
+            "seed_E_exponent": 3,
+            "r": 11,
+            "EE": 11,
+            "v": "NEN",
+            "s": 9,
+            "P": false
+          },
+          "reply": {
+            "operation": "M12",
+            "target_name": "Wv",
+            "tuple": "(2,0,1,0,d,1)"
+          }
+        },
+        {
+          "operations": [
+            "D4"
+          ],
+          "tuple": "(1,1,1,0,0,d,1)",
+          "affine_tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "ENENENNN",
+            "q": 3,
+            "seed_E_exponent": 3,
+            "r": 11,
+            "EE": 11,
+            "v": "NEN",
+            "s": 9,
+            "P": false
+          },
+          "reply": {
+            "operation": "M12",
+            "target_name": "Wj",
+            "tuple": "(2,1,0,0,d,1)"
+          }
+        },
+        {
+          "operations": [
+            "D6"
+          ],
+          "tuple": "(1,1,1,1,0,d-1,1)",
+          "affine_tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "ENENENENN",
+            "q": 13,
+            "seed_E_exponent": 2,
+            "r": 12,
+            "EE": 12,
+            "v": "NEN",
+            "s": 14,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "D7"
+          ],
+          "tuple": "(1,1,1,1,0,d,0)",
+          "affine_tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "ENENENENN",
+            "q": 13,
+            "seed_E_exponent": 3,
+            "r": 15,
+            "EE": 15,
+            "v": "NN",
+            "s": 9,
+            "P": false
+          },
+          "reply": {
+            "operation": "M12",
+            "target_name": "Ustar",
+            "tuple": "(2,1,1,0,d,0)"
+          }
+        },
+        {
+          "operations": [
+            "M12"
+          ],
+          "tuple": "(2,1,1,0,d,1)",
+          "affine_tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "EENENENN",
+            "q": 2,
+            "seed_E_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "v": "NEN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "M23"
+          ],
+          "tuple": "(1,2,1,0,d,1)",
+          "affine_tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "ENEENENN",
+            "q": 9,
+            "seed_E_exponent": 3,
+            "r": 11,
+            "EE": 11,
+            "v": "NEN",
+            "s": 9,
+            "P": false
+          },
+          "reply": {
+            "operation": "M12",
+            "target_name": "Wp",
+            "tuple": "(3,1,0,d,1)"
+          }
+        },
+        {
+          "operations": [
+            "M34"
+          ],
+          "tuple": "(1,1,2,0,d,1)",
+          "affine_tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "ENENEENN",
+            "q": 2,
+            "seed_E_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "v": "NEN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "M45",
+            "M56"
+          ],
+          "tuple": "(1,1,1,1,d,1)",
+          "affine_tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "ENENENEN",
+            "q": 10,
+            "seed_E_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "v": "NEN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "M67"
+          ],
+          "tuple": "(1,1,1,1,0,d+1)",
+          "affine_tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "ENENENENN",
+            "q": 13,
+            "seed_E_exponent": 4,
+            "r": 12,
+            "EE": 12,
+            "v": "N",
+            "s": 9,
+            "P": false
+          },
+          "reply": {
+            "operation": "M12",
+            "target_name": "EvenU",
+            "tuple": "(2,1,1,0,d+1)"
+          }
+        },
+        {
+          "operations": [
+            "drop"
+          ],
+          "tuple": "(1,1,1,1,0,d)",
+          "affine_tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "ENENENENN",
+            "q": 13,
+            "seed_E_exponent": 3,
+            "r": 15,
+            "EE": 15,
+            "v": "N",
+            "s": 12,
+            "P": false
+          },
+          "reply": {
+            "operation": "M45",
+            "target_name": "FourOddRow",
+            "tuple": "(1,1,1,1,d)"
+          }
+        }
+      ],
+      "collision_equations": [
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "D2"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "D3"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "D4"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "D6"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "D7"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "M12"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "M23"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "M34"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "M45",
+            "M56"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "M67"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "D3"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "D4"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "D6"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "D7"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "M12"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "M23"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "M34"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "M45",
+            "M56"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "M67"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "D4"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "D6"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "D7"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "M12"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "M23"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "M34"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "M45",
+            "M56"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "M67"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D4"
+          ],
+          "b": [
+            "D6"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D4"
+          ],
+          "b": [
+            "D7"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D4"
+          ],
+          "b": [
+            "M12"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D4"
+          ],
+          "b": [
+            "M23"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D4"
+          ],
+          "b": [
+            "M34"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D4"
+          ],
+          "b": [
+            "M45",
+            "M56"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D4"
+          ],
+          "b": [
+            "M67"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D4"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D6"
+          ],
+          "b": [
+            "D7"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D6"
+          ],
+          "b": [
+            "M12"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D6"
+          ],
+          "b": [
+            "M23"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D6"
+          ],
+          "b": [
+            "M34"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D6"
+          ],
+          "b": [
+            "M45",
+            "M56"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D6"
+          ],
+          "b": [
+            "M67"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D6"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D7"
+          ],
+          "b": [
+            "M12"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D7"
+          ],
+          "b": [
+            "M23"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D7"
+          ],
+          "b": [
+            "M34"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D7"
+          ],
+          "b": [
+            "M45",
+            "M56"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D7"
+          ],
+          "b": [
+            "M67"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D7"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "M12"
+          ],
+          "b": [
+            "M23"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M12"
+          ],
+          "b": [
+            "M34"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M12"
+          ],
+          "b": [
+            "M45",
+            "M56"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M12"
+          ],
+          "b": [
+            "M67"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M12"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M23"
+          ],
+          "b": [
+            "M34"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M23"
+          ],
+          "b": [
+            "M45",
+            "M56"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M23"
+          ],
+          "b": [
+            "M67"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M23"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M34"
+          ],
+          "b": [
+            "M45",
+            "M56"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M34"
+          ],
+          "b": [
+            "M67"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M34"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M45",
+            "M56"
+          ],
+          "b": [
+            "M67"
+          ],
+          "result": "none",
+          "candidate": "0",
+          "reason": "domain intersection"
+        },
+        {
+          "a": [
+            "M45",
+            "M56"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "inconsistent affine equations"
+        },
+        {
+          "a": [
+            "M67"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        }
+      ]
+    },
+    "H": {
+      "parent": "(1,1,1,1,1,0,d,1,1)",
+      "raw": 17,
+      "distinct": 16,
+      "P": 7,
+      "N": 9,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "tuple": "(1,1,1,1,0,d,1,1)",
+          "affine_tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "ENENENENN",
+            "q": 13,
+            "seed_E_exponent": 3,
+            "r": 15,
+            "EE": 15,
+            "v": "NENEN",
+            "s": 12,
+            "P": false
+          },
+          "reply": {
+            "operation": "drop",
+            "target_name": "A",
+            "tuple": "(1,1,1,1,0,d,1)"
+          }
+        },
+        {
+          "operations": [
+            "D2"
+          ],
+          "tuple": "(1,0,1,1,1,0,d,1,1)",
+          "affine_tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "ENNENENENN",
+            "q": 2,
+            "seed_E_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "v": "NENEN",
+            "s": 8,
+            "P": false
+          },
+          "reply": {
+            "operation": "D9",
+            "target_name": "AuxT1",
+            "tuple": "(1,0,1,1,1,0,d,1,0)"
+          }
+        },
+        {
+          "operations": [
+            "D3"
+          ],
+          "tuple": "(1,1,0,1,1,0,d,1,1)",
+          "affine_tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "ENENNENENN",
+            "q": 9,
+            "seed_E_exponent": 3,
+            "r": 11,
+            "EE": 11,
+            "v": "NENEN",
+            "s": 14,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "D4"
+          ],
+          "tuple": "(1,1,1,0,1,0,d,1,1)",
+          "affine_tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "ENENENNENN",
+            "q": 2,
+            "seed_E_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "v": "NENEN",
+            "s": 8,
+            "P": false
+          },
+          "reply": {
+            "operation": "D9",
+            "target_name": "AuxT2",
+            "tuple": "(1,1,1,0,1,0,d,1,0)"
+          }
+        },
+        {
+          "operations": [
+            "D5"
+          ],
+          "tuple": "(1,1,1,1,0,0,d,1,1)",
+          "affine_tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "ENENENENNN",
+            "q": 10,
+            "seed_E_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "v": "NENEN",
+            "s": 8,
+            "P": false
+          },
+          "reply": {
+            "operation": "D9",
+            "target_name": "OAE5",
+            "tuple": "(1,1,1,1,0,0,d,1,0)"
+          }
+        },
+        {
+          "operations": [
+            "D7"
+          ],
+          "tuple": "(1,1,1,1,1,0,d-1,1,1)",
+          "affine_tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "ENENENENENN",
+            "q": 7,
+            "seed_E_exponent": 2,
+            "r": 5,
+            "EE": 5,
+            "v": "NENEN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "D8"
+          ],
+          "tuple": "(1,1,1,1,1,0,d,0,1)",
+          "affine_tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "ENENENENENN",
+            "q": 7,
+            "seed_E_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "v": "NNEN",
+            "s": 8,
+            "P": false
+          },
+          "reply": {
+            "operation": "D9",
+            "target_name": "D8C",
+            "tuple": "(1,1,1,1,1,0,d,0,0)"
+          }
+        },
+        {
+          "operations": [
+            "D9"
+          ],
+          "tuple": "(1,1,1,1,1,0,d,1,0)",
+          "affine_tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "ENENENENENN",
+            "q": 7,
+            "seed_E_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "v": "NENN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "M12"
+          ],
+          "tuple": "(2,1,1,1,0,d,1,1)",
+          "affine_tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "EENENENENN",
+            "q": 2,
+            "seed_E_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "v": "NENEN",
+            "s": 8,
+            "P": false
+          },
+          "reply": {
+            "operation": "D8",
+            "target_name": "AuxT3",
+            "tuple": "(2,1,1,1,0,d,1,0)"
+          }
+        },
+        {
+          "operations": [
+            "M23"
+          ],
+          "tuple": "(1,2,1,1,0,d,1,1)",
+          "affine_tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "ENEENENENN",
+            "q": 9,
+            "seed_E_exponent": 3,
+            "r": 11,
+            "EE": 11,
+            "v": "NENEN",
+            "s": 14,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "M34"
+          ],
+          "tuple": "(1,1,2,1,0,d,1,1)",
+          "affine_tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "ENENEENENN",
+            "q": 2,
+            "seed_E_exponent": 3,
+            "r": 4,
+            "EE": 4,
+            "v": "NENEN",
+            "s": 8,
+            "P": false
+          },
+          "reply": {
+            "operation": "D8",
+            "target_name": "AuxT4",
+            "tuple": "(1,1,2,1,0,d,1,0)"
+          }
+        },
+        {
+          "operations": [
+            "M45"
+          ],
+          "tuple": "(1,1,1,2,0,d,1,1)",
+          "affine_tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "ENENENEENN",
+            "q": 9,
+            "seed_E_exponent": 3,
+            "r": 11,
+            "EE": 11,
+            "v": "NENEN",
+            "s": 14,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "M56",
+            "M67"
+          ],
+          "tuple": "(1,1,1,1,1,d,1,1)",
+          "affine_tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "ENENENENEN",
+            "q": 3,
+            "seed_E_exponent": 3,
+            "r": 11,
+            "EE": 11,
+            "v": "NENEN",
+            "s": 14,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "M78"
+          ],
+          "tuple": "(1,1,1,1,1,0,d+1,1)",
+          "affine_tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "ENENENENENN",
+            "q": 7,
+            "seed_E_exponent": 4,
+            "r": 5,
+            "EE": 5,
+            "v": "NEN",
+            "s": 8,
+            "P": false
+          },
+          "reply": {
+            "operation": "M56",
+            "target_name": "FiveEven",
+            "tuple": "(1,1,1,1,1,d+1,1)"
+          }
+        },
+        {
+          "operations": [
+            "M89"
+          ],
+          "tuple": "(1,1,1,1,1,0,d,2)",
+          "affine_tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "profile": {
+            "u": "ENENENENENN",
+            "q": 7,
+            "seed_E_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "v": "NEEN",
+            "s": 2,
+            "P": true
+          }
+        },
+        {
+          "operations": [
+            "drop"
+          ],
+          "tuple": "(1,1,1,1,1,0,d,1)",
+          "affine_tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "ENENENENENN",
+            "q": 7,
+            "seed_E_exponent": 3,
+            "r": 8,
+            "EE": 8,
+            "v": "NEN",
+            "s": 5,
+            "P": false
+          },
+          "reply": {
+            "operation": "D1",
+            "target_name": "A",
+            "tuple": "(1,1,1,1,0,d,1)"
+          }
+        }
+      ],
+      "collision_equations": [
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "D2"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "D3"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "D4"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "D5"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "D7"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "D8"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "D9"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "M12"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "M23"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "M34"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "M45"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "M56",
+            "M67"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "M78"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "M89"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D1"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "D3"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "D4"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "D5"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "D7"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "D8"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "D9"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "M12"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "M23"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "M34"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "M45"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "M56",
+            "M67"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "M78"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "M89"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D2"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "D4"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "D5"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "D7"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "D8"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "D9"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "M12"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "M23"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "M34"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "M45"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "M56",
+            "M67"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "M78"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "M89"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D3"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D4"
+          ],
+          "b": [
+            "D5"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D4"
+          ],
+          "b": [
+            "D7"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D4"
+          ],
+          "b": [
+            "D8"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D4"
+          ],
+          "b": [
+            "D9"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D4"
+          ],
+          "b": [
+            "M12"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D4"
+          ],
+          "b": [
+            "M23"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D4"
+          ],
+          "b": [
+            "M34"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D4"
+          ],
+          "b": [
+            "M45"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D4"
+          ],
+          "b": [
+            "M56",
+            "M67"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D4"
+          ],
+          "b": [
+            "M78"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D4"
+          ],
+          "b": [
+            "M89"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D4"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D5"
+          ],
+          "b": [
+            "D7"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D5"
+          ],
+          "b": [
+            "D8"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D5"
+          ],
+          "b": [
+            "D9"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D5"
+          ],
+          "b": [
+            "M12"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D5"
+          ],
+          "b": [
+            "M23"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D5"
+          ],
+          "b": [
+            "M34"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D5"
+          ],
+          "b": [
+            "M45"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D5"
+          ],
+          "b": [
+            "M56",
+            "M67"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D5"
+          ],
+          "b": [
+            "M78"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D5"
+          ],
+          "b": [
+            "M89"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D5"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D7"
+          ],
+          "b": [
+            "D8"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D7"
+          ],
+          "b": [
+            "D9"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D7"
+          ],
+          "b": [
+            "M12"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D7"
+          ],
+          "b": [
+            "M23"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D7"
+          ],
+          "b": [
+            "M34"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D7"
+          ],
+          "b": [
+            "M45"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D7"
+          ],
+          "b": [
+            "M56",
+            "M67"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D7"
+          ],
+          "b": [
+            "M78"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D7"
+          ],
+          "b": [
+            "M89"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D7"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D8"
+          ],
+          "b": [
+            "D9"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "D8"
+          ],
+          "b": [
+            "M12"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D8"
+          ],
+          "b": [
+            "M23"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D8"
+          ],
+          "b": [
+            "M34"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D8"
+          ],
+          "b": [
+            "M45"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D8"
+          ],
+          "b": [
+            "M56",
+            "M67"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D8"
+          ],
+          "b": [
+            "M78"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D8"
+          ],
+          "b": [
+            "M89"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D8"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D9"
+          ],
+          "b": [
+            "M12"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D9"
+          ],
+          "b": [
+            "M23"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D9"
+          ],
+          "b": [
+            "M34"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D9"
+          ],
+          "b": [
+            "M45"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D9"
+          ],
+          "b": [
+            "M56",
+            "M67"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D9"
+          ],
+          "b": [
+            "M78"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D9"
+          ],
+          "b": [
+            "M89"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "D9"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "length"
+        },
+        {
+          "a": [
+            "M12"
+          ],
+          "b": [
+            "M23"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M12"
+          ],
+          "b": [
+            "M34"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M12"
+          ],
+          "b": [
+            "M45"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M12"
+          ],
+          "b": [
+            "M56",
+            "M67"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M12"
+          ],
+          "b": [
+            "M78"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M12"
+          ],
+          "b": [
+            "M89"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M12"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M23"
+          ],
+          "b": [
+            "M34"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M23"
+          ],
+          "b": [
+            "M45"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M23"
+          ],
+          "b": [
+            "M56",
+            "M67"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M23"
+          ],
+          "b": [
+            "M78"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M23"
+          ],
+          "b": [
+            "M89"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M23"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M34"
+          ],
+          "b": [
+            "M45"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M34"
+          ],
+          "b": [
+            "M56",
+            "M67"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M34"
+          ],
+          "b": [
+            "M78"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M34"
+          ],
+          "b": [
+            "M89"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M34"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M45"
+          ],
+          "b": [
+            "M56",
+            "M67"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M45"
+          ],
+          "b": [
+            "M78"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M45"
+          ],
+          "b": [
+            "M89"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M45"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M56",
+            "M67"
+          ],
+          "b": [
+            "M78"
+          ],
+          "result": "none",
+          "candidate": "0",
+          "reason": "domain intersection"
+        },
+        {
+          "a": [
+            "M56",
+            "M67"
+          ],
+          "b": [
+            "M89"
+          ],
+          "result": "none",
+          "reason": "inconsistent affine equations"
+        },
+        {
+          "a": [
+            "M56",
+            "M67"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "inconsistent affine equations"
+        },
+        {
+          "a": [
+            "M78"
+          ],
+          "b": [
+            "M89"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M78"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        },
+        {
+          "a": [
+            "M89"
+          ],
+          "b": [
+            "drop"
+          ],
+          "result": "none",
+          "reason": "constant coordinate"
+        }
+      ]
+    }
+  }
+}

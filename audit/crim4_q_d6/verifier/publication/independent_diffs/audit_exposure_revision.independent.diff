@@ -1,0 +1,22 @@
+--- audit/CRIM4_Q_D6_REVIEW.md.before
++++ audit/CRIM4_Q_D6_REVIEW.md.after
+@@ -91,11 +91,14 @@
+ boundary parameters, the acyclic dependency order and the final mex.
+ 
+ Both frozen manuscripts contain author-output assertions inside
+-their evidence appendices. The independent reports disclose that
+-those assertions were seen in the permitted text and were not used
+-as evidence. There is no claim that the roles were unexposed to
+-all author assertions. Separate author checker/ledger/output files
+-and the other independent role's report were not read before sealing.
++their evidence appendices. The Reviewer saw the auxiliary embedded
++assertions; for the main manuscript it read the mathematics and
++accepted-source hash rows while withholding the author-run material.
++The Verifier encountered embedded assertions while reading the frozen
++proofs. Neither role used those assertions as evidence. These exact
++exposure distinctions are retained in their sealed reports. Neither
++role read separate author checker/ledger/output files or the other
++independent role's report before sealing its mathematical judgment.
+ 
+ These are independent model checks of a symbolic proof. They are
+ not CRIM Lean formalization, a CI proof of an unbounded statement,
