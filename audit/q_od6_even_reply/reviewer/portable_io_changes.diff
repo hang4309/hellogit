@@ -1,0 +1,154 @@
+--- historical_before_portable/independent_review.py
++++ independent_review.py
+@@ -8,6 +8,7 @@
+ """
+ from __future__ import annotations
+ 
++import argparse
+ import ast
+ from collections import defaultdict
+ from fractions import Fraction
+@@ -19,10 +20,15 @@
+ import subprocess
+ 
+ ROOT = Path('/workspace/scratch/41e6a1a96562')
+-REPO = ROOT / 'open-math-research'
+-OUT = ROOT / 'reviewer_od6'
++parser = argparse.ArgumentParser(description=__doc__)
++parser.add_argument('--repo', type=Path, default=ROOT / 'open-math-research')
++parser.add_argument('--manuscript', type=Path, default=ROOT / 'draft_od6/CRIM4_Q_O_D6_TERMINAL_REPLY_OBSTRUCTION.md')
++parser.add_argument('--output-dir', type=Path, default=ROOT / 'reviewer_od6')
++args = parser.parse_args()
++REPO = args.repo
++OUT = args.output_dir
+ COMMIT = '72d33fcc7e748547fafff40c010b604be76cd7a2'
+-DRAFT = ROOT / 'draft_od6/CRIM4_Q_O_D6_TERMINAL_REPLY_OBSTRUCTION.md'
++DRAFT = args.manuscript
+ DRAFT_HASH = '55cdfee12fd9c613c4de6ef8cd02208289e789c380aac28c4bbba9ee753e4b9c'
+ HASHES = {
+     'research/CRIM4_COMPOSITION_GAME.md': '4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67',
+@@ -358,7 +364,7 @@
+     'scope': scope,
+     'result': 'All independently reconstructed obligations agree with the frozen manuscript; the U-D6 exclusion remains open.',
+ }
+-OUT.mkdir(exist_ok=True)
++OUT.mkdir(parents=True, exist_ok=True)
+ output = OUT / 'independent_observations.json'
+ output.write_text(json.dumps(observations, ensure_ascii=False, indent=2) + '\n')
+ print(json.dumps({'counts': observations['counts'], 'per_family': {k: {f: v[f] for f in ('raw_count', 'distinct_count', 'pair_count')} for k, v in table_records.items()}, 'U_unassigned': u_unknown, 'result': observations['result'], 'observations_sha256': sha(output.read_bytes())}, ensure_ascii=False, indent=2))
+--- historical_before_portable/four_zero_review.py
++++ four_zero_review.py
+@@ -6,6 +6,7 @@
+ The single transient is discovered from the finite EE-state map, not from
+ sampling parameter values. No SG function or recursive game tree exists.
+ """
++import argparse
+ import ast
+ from collections import defaultdict
+ from fractions import Fraction
+@@ -17,9 +18,14 @@
+ import subprocess
+ 
+ ROOT=Path('/workspace/scratch/41e6a1a96562')
+-REPO=ROOT/'open-math-research'
+-OUT=ROOT/'reviewer_od6'
+-DRAFT=ROOT/'draft_od6_root/CRIM4_Q_O_D6_FOUR_ZERO_REPLY_OBSTRUCTION.md'
++parser=argparse.ArgumentParser(description=__doc__)
++parser.add_argument('--repo',type=Path,default=ROOT/'open-math-research')
++parser.add_argument('--manuscript',type=Path,default=ROOT/'draft_od6_root/CRIM4_Q_O_D6_FOUR_ZERO_REPLY_OBSTRUCTION.md')
++parser.add_argument('--output-dir',type=Path,default=ROOT/'reviewer_od6')
++args=parser.parse_args()
++REPO=args.repo
++OUT=args.output_dir
++DRAFT=args.manuscript
+ SHA='dbdfed564be02cba2d3a76dbc65a400fb249ea1b4c5c0666a880e9924f87143d'
+ PIN='72d33fcc7e748547fafff40c010b604be76cd7a2'
+ 
+@@ -269,6 +275,7 @@
+     'scope':{'Z_avoids_two':True,'secondary_R_source_avoids_two':True,'U_avoids_two_proved':False,'O_remaining_obligations_removed':0,'no_new_induction':True},
+     'verdict':'All reconstructed obligations agree with the frozen four-zero manuscript; only the stated four families and two source exclusions are accepted.'
+ }
++OUT.mkdir(parents=True,exist_ok=True)
+ out=OUT/'four_zero_review.json'
+ out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+ print(json.dumps({'counts':result['counts'],'transient':transient_records,'deduced_values':deductions,'scope':result['scope'],'observations_sha256':digest(out.read_bytes())},ensure_ascii=False,indent=2))
+--- historical_before_portable/middle_review.py
++++ middle_review.py
+@@ -3,6 +3,7 @@
+ No author code/data, SG evaluator, recursive game tree, parameter sweep,
+ old mathematical checker, or repository import is used.
+ """
++import argparse
+ import ast
+ from collections import defaultdict
+ from fractions import Fraction
+@@ -13,13 +14,22 @@
+ import re
+ import subprocess
+ 
+-ROOT=Path('/workspace/scratch/41e6a1a96562'); REPO=ROOT/'open-math-research'; OUT=ROOT/'reviewer_od6'
++ROOT=Path('/workspace/scratch/41e6a1a96562')
++parser=argparse.ArgumentParser(description=__doc__)
++parser.add_argument('--repo',type=Path,default=ROOT/'open-math-research')
++parser.add_argument('--manuscript',type=Path,default=ROOT/'draft_od6_middle/CRIM4_Q_O_D6_MIDDLE_REPLY_OBSTRUCTION.md')
++parser.add_argument('--companion',type=Path,default=ROOT/'draft_od6_root/CRIM4_Q_O_D6_FOUR_ZERO_REPLY_OBSTRUCTION.md')
++parser.add_argument('--companion-review',type=Path,default=ROOT/'reviewer_od6/historical_before_portable/REVIEW_FOUR_ZERO.md')
++parser.add_argument('--output-dir',type=Path,default=ROOT/'reviewer_od6')
++args=parser.parse_args()
++REPO=args.repo
++OUT=args.output_dir
+ PIN='72d33fcc7e748547fafff40c010b604be76cd7a2'
+-MANUSCRIPT=ROOT/'draft_od6_middle/CRIM4_Q_O_D6_MIDDLE_REPLY_OBSTRUCTION.md'
++MANUSCRIPT=args.manuscript
+ EXPECTED='d5e25e753119c84630d06659dd54864956c3b04bb4e6cb0d3647c9051f69ee88'
+-COMPANION=ROOT/'draft_od6_root/CRIM4_Q_O_D6_FOUR_ZERO_REPLY_OBSTRUCTION.md'
++COMPANION=args.companion
+ COMPANION_HASH='dbdfed564be02cba2d3a76dbc65a400fb249ea1b4c5c0666a880e9924f87143d'
+-ACCEPTANCE=OUT/'REVIEW_FOUR_ZERO.md'
++ACCEPTANCE=args.companion_review
+ ACCEPTANCE_HASH='2af39a977e1e9a4e6e64053967eba95f3b1c400012327d0a15d0ab66b00f1134'
+ def sha(b): return hashlib.sha256(b).hexdigest()
+ def git(*args): return subprocess.run(['git',*args],cwd=REPO,check=True,capture_output=True).stdout
+@@ -180,5 +190,6 @@
+     'scope':{'J_equals_two':True,'P_avoids_two':True,'P_exact_value_assigned':False,'U_avoids_two_proved':False,'O_obligations_removed':0,'P_only_P_option':'drop'},
+     'verdict':'Approve the frozen J=2 and P!=2 proof using the now independently accepted companion L=1; no larger conclusion follows.'
+ }
++OUT.mkdir(parents=True,exist_ok=True)
+ out=OUT/'middle_review.json';out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+ print(json.dumps({'counts':result['counts'],'J_proof':result['J_proof'],'scope':result['scope'],'observations_sha256':sha(out.read_bytes())},ensure_ascii=False,indent=2))
+--- historical_before_portable/first_decrement_review.py
++++ first_decrement_review.py
+@@ -6,6 +6,7 @@
+ No author code/data, SG solver, recursive game tree, parameter sweep,
+ repository code execution, old checker, or CI is used.
+ """
++import argparse
+ import ast
+ from collections import defaultdict
+ from fractions import Fraction
+@@ -16,9 +17,16 @@
+ import re
+ import subprocess
+ 
+-ROOT=Path('/workspace/scratch/41e6a1a96562'); REPO=ROOT/'open-math-research'; OUT=ROOT/'reviewer_od6'
++ROOT=Path('/workspace/scratch/41e6a1a96562')
++parser=argparse.ArgumentParser(description=__doc__)
++parser.add_argument('--repo',type=Path,default=ROOT/'open-math-research')
++parser.add_argument('--manuscript',type=Path,default=ROOT/'draft_od6_second/CRIM4_Q_O_D6_FIRST_DECREMENT_OBSTRUCTION.md')
++parser.add_argument('--output-dir',type=Path,default=ROOT/'reviewer_od6')
++args=parser.parse_args()
++REPO=args.repo
++OUT=args.output_dir
+ PIN='72d33fcc7e748547fafff40c010b604be76cd7a2'
+-DRAFT=ROOT/'draft_od6_second/CRIM4_Q_O_D6_FIRST_DECREMENT_OBSTRUCTION.md'
++DRAFT=args.manuscript
+ EXPECTED='c7e6df9c3f4b0cd2e80b2ffaea771cc7c443b62d37c3ff83205c4b7b66237055'
+ def sha(b):return hashlib.sha256(b).hexdigest()
+ def git(*args):return subprocess.run(['git',*args],cwd=REPO,check=True,capture_output=True).stdout
+@@ -299,5 +307,6 @@
+     {'contract':'Diagnostic G(2,1,t)','domain':'odd t>=3','use':'t=5','value':2},
+ ]
+ result={'basis':{'draft_sha256':EXPECTED,'commit':PIN,'author_code_read':False,'author_observations_read':False,'SG_evaluator':False,'recursive_game_tree':False,'parameter_sweep':False,'old_checker_executed':False},'sources':source_records,'dfa':{'transitions':T,'accepting':sorted(Pset)},'counts':{'full_tables':11,'raw_operations':96,'distinct_rows':48,'affine_pair_comparisons':92,'variable_EE_profiles':40,'constant_row_words':8,'additional_direct_zero_profiles':3,'fixed_conjugations':4,'symbolic_conjugations':1,'OAE_prefix_checks':2,'literal_reply_and_identification_edges':9,'strict_recurrence_families':2},'tables':observed,'generic_fixed_k_inventory':generic,'direct_zero_profiles':direct_zeros,'fixed_conjugations':fixed,'symbolic_D0_conjugation':symbolic_conjugation,'OAE':oae,'edges':edges,'strict_recurrences':recurrences,'positive_contract_domains':domains,'complete_proof_coverage':coverage,'scope':{'T_equals_two_odd_ge3':True,'Y_avoids_two_odd_ge3':True,'A4_avoids_two_odd_ge3':True,'A4_actual1_equals_two':True,'U_avoids_two_proved':False,'O_noncentral_obligations_removed':0,'unbounded_k_formula_claimed':False},'verdict':'All independently reconstructed obligations agree; accept the stated support formulas, T=2 and Y!=2 only, with all boundaries and scope retained.'}
++OUT.mkdir(parents=True,exist_ok=True)
+ out=OUT/'first_decrement_review.json';out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+ print(json.dumps({'counts':result['counts'],'strict_recurrences':recurrences,'OAE':oae,'scope':result['scope'],'observations_sha256':sha(out.read_bytes())},ensure_ascii=False,indent=2))

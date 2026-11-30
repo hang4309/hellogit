@@ -1,0 +1,3301 @@
+{
+  "basis": {
+    "commit": "72d33fcc7e748547fafff40c010b604be76cd7a2",
+    "manuscript_sha256": "c62f4451e8ac4c433fd30b945264b3b877ffc04c55fd32c23f17a481606dcd15",
+    "companion_sha256": "55cdfee12fd9c613c4de6ef8cd02208289e789c380aac28c4bbba9ee753e4b9c",
+    "companion_prior_independent_review": "REVIEW.md for frozen 55cd... manuscript",
+    "other_new_obstruction_manuscripts_used": false,
+    "author_code_read": false,
+    "author_observations_read": false,
+    "SG_evaluator": false,
+    "recursive_game_tree": false,
+    "parameter_sweep": false,
+    "old_checker_execution": false
+  },
+  "sources": [
+    {
+      "path": "research/CRIM4_COMPOSITION_GAME.md",
+      "sha256": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67",
+      "pinned_bytes_equal": true
+    },
+    {
+      "path": "research/crim4_family_automaton_check.py",
+      "sha256": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66",
+      "pinned_bytes_equal": true
+    },
+    {
+      "path": "research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md",
+      "sha256": "2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e",
+      "pinned_bytes_equal": true
+    },
+    {
+      "path": "research/CRIM4_Q_D4_U1_OBSTRUCTION.md",
+      "sha256": "144f203e7cbe4a6477e0eabd78acabc869618bf439cc8ccfc8d6879a3da714d0",
+      "pinned_bytes_equal": true
+    },
+    {
+      "path": "research/CRIM4_Q_D4_CGAP_OBSTRUCTION.md",
+      "sha256": "b3edd323d86948e6348c0514bfbca93602bf8f3079595b08ceb1e8dbd8af1fb1",
+      "pinned_bytes_equal": true
+    },
+    {
+      "path": "research/CRIM4_Q_D4_SHORT_K_OBSTRUCTION.md",
+      "sha256": "75333c4d70e74372b119adac680fef6c2a1173ad9a48351a5b22f847e082275a",
+      "pinned_bytes_equal": true
+    },
+    {
+      "path": "research/CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md",
+      "sha256": "1e2e68e2d488a1183a94ac1542b317fb9a781aef5f7704d45fbe1549af036973",
+      "pinned_bytes_equal": true
+    },
+    {
+      "path": "research/CRIM4_Q_THREE_TWO_ZERO_ROW.md",
+      "sha256": "220a1035590dbbceccd2982e535a727a2b5aeed763586dece1ed5cddc0e27d73",
+      "pinned_bytes_equal": true
+    },
+    {
+      "path": "research/CRIM4_Q_ORIGINAL_D4_REDUCTION.md",
+      "sha256": "4d6772fd03b26fefc29dfd0e04d8a343071adc7e9c65780b1f1e4c74e1a6c7f8",
+      "pinned_bytes_equal": true
+    }
+  ],
+  "frontier_source_records": [
+    {
+      "path": "research/CRIM4_Q_D4_O_D3_REPLY.md",
+      "sha256": "cf205ab8428ce7408a48771235175858750c9a32f306db5f232b0445df622806",
+      "pinned_bytes_equal": true
+    },
+    {
+      "path": "research/CRIM4_Q_D4_O_TWO_REDUCTION.md",
+      "sha256": "c5166b1fb72f4c83d3289d4ec125a1b91530df1ff68af78604ba603a93a61239",
+      "pinned_bytes_equal": true
+    },
+    {
+      "path": "audit/CRIM4_Q_O_D3_RECOVERY_REVIEW.md",
+      "sha256": "ec29e13321f8bc11b323813a4d103069d75bc40f9bb124ef6d3ed6df32317d24",
+      "pinned_bytes_equal": true
+    }
+  ],
+  "counts": {
+    "complete_tables": 7,
+    "raw_operations": 68,
+    "distinct_rows": 48,
+    "affine_pair_comparisons": 152,
+    "table_variable_EE_profiles": 46,
+    "table_fixed_words": 2,
+    "lower_bound_zero_profiles": 4,
+    "lower_bound_witness_edges": 12,
+    "ordinary_reply_edges": 17,
+    "frontier_edges": 4,
+    "explicit_domain_checks": 19
+  },
+  "dfa": {
+    "transitions": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        1,
+        13
+      ],
+      [
+        9,
+        14
+      ],
+      [
+        15,
+        9
+      ],
+      [
+        15,
+        10
+      ],
+      [
+        16,
+        12
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        14,
+        9
+      ]
+    ],
+    "accepting": [
+      0,
+      1,
+      2,
+      4,
+      10,
+      14,
+      16
+    ]
+  },
+  "tables": {
+    "E": {
+      "source": "(1,0,1,0,0,0,c)",
+      "raw_count": 10,
+      "distinct_count": 6,
+      "pair_count": 15,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "child": "(1,0,0,0,c)",
+          "profile": {
+            "u": "ENNNN",
+            "q": 7,
+            "exponent": 4,
+            "r": 5,
+            "EE_state": 5,
+            "v": "N",
+            "s": 2,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": true,
+          "reason": "Hook value 0, k=3"
+        },
+        {
+          "operations": [
+            "D3"
+          ],
+          "child": "(1,0,0,0,0,0,c)",
+          "profile": {
+            "u": "ENNNNNN",
+            "q": 7,
+            "exponent": 4,
+            "r": 5,
+            "EE_state": 5,
+            "v": "N",
+            "s": 2,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": true,
+          "reason": "Hook value 0, k=5"
+        },
+        {
+          "operations": [
+            "D7"
+          ],
+          "child": "(1,0,1,0,0,0,c-1)",
+          "profile": {
+            "u": "ENNENNNN",
+            "q": 2,
+            "exponent": 3,
+            "r": 4,
+            "EE_state": 4,
+            "v": "N",
+            "s": 8,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": false,
+          "reason": "M12 reaches Old L_(c-1)=2"
+        },
+        {
+          "operations": [
+            "M12",
+            "M23"
+          ],
+          "child": "(1,1,0,0,0,c)",
+          "profile": {
+            "u": "ENENNNN",
+            "q": 13,
+            "exponent": 4,
+            "r": 12,
+            "EE_state": 12,
+            "v": "N",
+            "s": 9,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": false,
+          "reason": "Even short L, exactly 1"
+        },
+        {
+          "operations": [
+            "M34",
+            "M45",
+            "M56",
+            "M67"
+          ],
+          "child": "(1,0,1,0,0,c)",
+          "profile": {
+            "u": "ENNENNN",
+            "q": 5,
+            "exponent": 4,
+            "r": 5,
+            "EE_state": 5,
+            "v": "N",
+            "s": 2,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": true,
+          "reason": "P, value 0"
+        },
+        {
+          "operations": [
+            "drop"
+          ],
+          "child": "(1,0,1,0,0,0)",
+          "profile": {
+            "constant_word": "ENNENNNN",
+            "s": 2
+          },
+          "P": true,
+          "reason": "P, value 0"
+        }
+      ],
+      "collisions": [
+        {
+          "left": "(1,0,0,0,c)",
+          "right": "(1,0,0,0,0,0,c)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,c)",
+          "right": "(1,0,1,0,0,0,c-1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,c)",
+          "right": "(1,1,0,0,0,c)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,c)",
+          "right": "(1,0,1,0,0,c)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,c)",
+          "right": "(1,0,1,0,0,0)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,0,c)",
+          "right": "(1,0,1,0,0,0,c-1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,0,c)",
+          "right": "(1,1,0,0,0,c)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,0,c)",
+          "right": "(1,0,1,0,0,c)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,0,c)",
+          "right": "(1,0,1,0,0,0)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,c-1)",
+          "right": "(1,1,0,0,0,c)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,c-1)",
+          "right": "(1,0,1,0,0,c)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,c-1)",
+          "right": "(1,0,1,0,0,0)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,c)",
+          "right": "(1,0,1,0,0,c)",
+          "equations_equal_zero": [
+            "0",
+            "1",
+            "-1",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,c)",
+          "right": "(1,0,1,0,0,0)",
+          "equations_equal_zero": [
+            "0",
+            "1",
+            "-1",
+            "0",
+            "0",
+            "c"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,c)",
+          "right": "(1,0,1,0,0,0)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "c"
+          ],
+          "candidate_c": "0",
+          "reason": "candidate outside domain",
+          "empty": true
+        }
+      ]
+    },
+    "T": {
+      "source": "(2,1,0,c)",
+      "raw_count": 7,
+      "distinct_count": 6,
+      "pair_count": 15,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "child": "(1,1,0,c)",
+          "profile": {
+            "u": "ENENN",
+            "q": 13,
+            "exponent": 4,
+            "r": 12,
+            "EE_state": 12,
+            "v": "N",
+            "s": 9,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": false,
+          "reason": "1 by N-row"
+        },
+        {
+          "operations": [
+            "D2"
+          ],
+          "child": "(2,0,0,c)",
+          "profile": {
+            "u": "EENNN",
+            "q": 5,
+            "exponent": 4,
+            "r": 5,
+            "EE_state": 5,
+            "v": "N",
+            "s": 2,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": true,
+          "reason": "0 by M-row"
+        },
+        {
+          "operations": [
+            "D4"
+          ],
+          "child": "(2,1,0,c-1)",
+          "profile": {
+            "u": "EENENN",
+            "q": 2,
+            "exponent": 3,
+            "r": 4,
+            "EE_state": 4,
+            "v": "N",
+            "s": 8,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": false,
+          "reason": "1 by Old T, c-1>=3"
+        },
+        {
+          "operations": [
+            "M12"
+          ],
+          "child": "(3,0,c)",
+          "profile": {
+            "u": "EEENN",
+            "q": 5,
+            "exponent": 4,
+            "r": 5,
+            "EE_state": 5,
+            "v": "N",
+            "s": 2,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": true,
+          "reason": "0 by DFA"
+        },
+        {
+          "operations": [
+            "M23",
+            "M34"
+          ],
+          "child": "(2,1,c)",
+          "profile": {
+            "u": "EENEN",
+            "q": 5,
+            "exponent": 4,
+            "r": 5,
+            "EE_state": 5,
+            "v": "N",
+            "s": 2,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": true,
+          "reason": "0 by DFA"
+        },
+        {
+          "operations": [
+            "drop"
+          ],
+          "child": "(2,1,0)",
+          "profile": {
+            "constant_word": "EENENN",
+            "s": 2
+          },
+          "P": true,
+          "reason": "0 by DFA"
+        }
+      ],
+      "collisions": [
+        {
+          "left": "(1,1,0,c)",
+          "right": "(2,0,0,c)",
+          "equations_equal_zero": [
+            "-1",
+            "1",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,c)",
+          "right": "(2,1,0,c-1)",
+          "equations_equal_zero": [
+            "-1",
+            "0",
+            "0",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,c)",
+          "right": "(3,0,c)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,c)",
+          "right": "(2,1,c)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,c)",
+          "right": "(2,1,0)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,c)",
+          "right": "(2,1,0,c-1)",
+          "equations_equal_zero": [
+            "0",
+            "-1",
+            "0",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,c)",
+          "right": "(3,0,c)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,c)",
+          "right": "(2,1,c)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,c)",
+          "right": "(2,1,0)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,1,0,c-1)",
+          "right": "(3,0,c)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,1,0,c-1)",
+          "right": "(2,1,c)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,1,0,c-1)",
+          "right": "(2,1,0)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(3,0,c)",
+          "right": "(2,1,c)",
+          "equations_equal_zero": [
+            "1",
+            "-1",
+            "0"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(3,0,c)",
+          "right": "(2,1,0)",
+          "equations_equal_zero": [
+            "1",
+            "-1",
+            "c"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(2,1,c)",
+          "right": "(2,1,0)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "c"
+          ],
+          "candidate_c": "0",
+          "reason": "candidate outside domain",
+          "empty": true
+        }
+      ]
+    },
+    "F": {
+      "source": "(2,0,0,c,0)",
+      "raw_count": 7,
+      "distinct_count": 4,
+      "pair_count": 6,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "child": "(1,0,0,c,0)",
+          "profile": {
+            "u": "ENNN",
+            "q": 3,
+            "exponent": 4,
+            "r": 9,
+            "EE_state": 9,
+            "v": "NN",
+            "s": 9,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": false,
+          "reason": "1 by R2"
+        },
+        {
+          "operations": [
+            "D4"
+          ],
+          "child": "(2,0,0,c-1,0)",
+          "profile": {
+            "u": "EENNN",
+            "q": 5,
+            "exponent": 3,
+            "r": 8,
+            "EE_state": 8,
+            "v": "NN",
+            "s": 2,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": true,
+          "reason": "0 by DFA"
+        },
+        {
+          "operations": [
+            "M12",
+            "M23",
+            "M34"
+          ],
+          "child": "(2,0,c,0)",
+          "profile": {
+            "u": "EENN",
+            "q": 2,
+            "exponent": 4,
+            "r": 2,
+            "EE_state": 2,
+            "v": "NN",
+            "s": 2,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": true,
+          "reason": "0 by DFA"
+        },
+        {
+          "operations": [
+            "M45",
+            "drop"
+          ],
+          "child": "(2,0,0,c)",
+          "profile": {
+            "u": "EENNN",
+            "q": 5,
+            "exponent": 4,
+            "r": 5,
+            "EE_state": 5,
+            "v": "N",
+            "s": 2,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": true,
+          "reason": "0 by M-row"
+        }
+      ],
+      "collisions": [
+        {
+          "left": "(1,0,0,c,0)",
+          "right": "(2,0,0,c-1,0)",
+          "equations_equal_zero": [
+            "-1",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,c,0)",
+          "right": "(2,0,c,0)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,c,0)",
+          "right": "(2,0,0,c)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,c-1,0)",
+          "right": "(2,0,c,0)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,c-1,0)",
+          "right": "(2,0,0,c)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,0,c,0)",
+          "right": "(2,0,0,c)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "c",
+            "-c"
+          ],
+          "candidate_c": "0",
+          "reason": "candidate outside domain",
+          "empty": true
+        }
+      ]
+    },
+    "J": {
+      "source": "(2,1,0,0,c,1)",
+      "raw_count": 10,
+      "distinct_count": 8,
+      "pair_count": 28,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "child": "(1,1,0,0,c,1)",
+          "profile": {
+            "u": "ENENNN",
+            "q": 10,
+            "exponent": 4,
+            "r": 2,
+            "EE_state": 2,
+            "v": "NEN",
+            "s": 5,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": false,
+          "reason": "Drop reaches C-row even `(1,1,0,0,c)=2`"
+        },
+        {
+          "operations": [
+            "D2"
+          ],
+          "child": "(2,0,0,0,c,1)",
+          "profile": {
+            "u": "EENNNN",
+            "q": 2,
+            "exponent": 4,
+            "r": 2,
+            "EE_state": 2,
+            "v": "NEN",
+            "s": 5,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": false,
+          "reason": "Drop reaches even short R `(2,0,0,0,c)=2`"
+        },
+        {
+          "operations": [
+            "D5"
+          ],
+          "child": "(2,1,0,0,c-1,1)",
+          "profile": {
+            "u": "EENENNN",
+            "q": 5,
+            "exponent": 3,
+            "r": 8,
+            "EE_state": 8,
+            "v": "NEN",
+            "s": 5,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": false,
+          "reason": "Exactly 1 by Wj at odd c-1>=3"
+        },
+        {
+          "operations": [
+            "D6"
+          ],
+          "child": "(2,1,0,0,c,0)",
+          "profile": {
+            "u": "EENENNN",
+            "q": 5,
+            "exponent": 4,
+            "r": 5,
+            "EE_state": 5,
+            "v": "NN",
+            "s": 5,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": false,
+          "reason": "Exactly 1 by Ej"
+        },
+        {
+          "operations": [
+            "M12"
+          ],
+          "child": "(3,0,0,c,1)",
+          "profile": {
+            "u": "EEENNN",
+            "q": 2,
+            "exponent": 4,
+            "r": 2,
+            "EE_state": 2,
+            "v": "NEN",
+            "s": 5,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": false,
+          "reason": "M45 reaches `(3,0,0,c+1)=2`"
+        },
+        {
+          "operations": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "child": "(2,1,0,c,1)",
+          "profile": {
+            "u": "EENENN",
+            "q": 2,
+            "exponent": 4,
+            "r": 2,
+            "EE_state": 2,
+            "v": "NEN",
+            "s": 5,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": false,
+          "reason": "Drop reaches T_c=2 by (4)"
+        },
+        {
+          "operations": [
+            "M56"
+          ],
+          "child": "(2,1,0,0,c+1)",
+          "profile": {
+            "u": "EENENNN",
+            "q": 5,
+            "exponent": 5,
+            "r": 8,
+            "EE_state": 8,
+            "v": "N",
+            "s": 5,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": false,
+          "reason": "At least 3 by (6)"
+        },
+        {
+          "operations": [
+            "drop"
+          ],
+          "child": "(2,1,0,0,c)",
+          "profile": {
+            "u": "EENENNN",
+            "q": 5,
+            "exponent": 4,
+            "r": 5,
+            "EE_state": 5,
+            "v": "N",
+            "s": 2,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": true,
+          "reason": "P, value 0"
+        }
+      ],
+      "collisions": [
+        {
+          "left": "(1,1,0,0,c,1)",
+          "right": "(2,0,0,0,c,1)",
+          "equations_equal_zero": [
+            "-1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,c,1)",
+          "right": "(2,1,0,0,c-1,1)",
+          "equations_equal_zero": [
+            "-1",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,c,1)",
+          "right": "(2,1,0,0,c,0)",
+          "equations_equal_zero": [
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,c,1)",
+          "right": "(3,0,0,c,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,c,1)",
+          "right": "(2,1,0,c,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,c,1)",
+          "right": "(2,1,0,0,c+1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,c,1)",
+          "right": "(2,1,0,0,c)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,0,c,1)",
+          "right": "(2,1,0,0,c-1,1)",
+          "equations_equal_zero": [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,0,c,1)",
+          "right": "(2,1,0,0,c,0)",
+          "equations_equal_zero": [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,0,c,1)",
+          "right": "(3,0,0,c,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,0,c,1)",
+          "right": "(2,1,0,c,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,0,c,1)",
+          "right": "(2,1,0,0,c+1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,0,c,1)",
+          "right": "(2,1,0,0,c)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,1,0,0,c-1,1)",
+          "right": "(2,1,0,0,c,0)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(2,1,0,0,c-1,1)",
+          "right": "(3,0,0,c,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,1,0,0,c-1,1)",
+          "right": "(2,1,0,c,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,1,0,0,c-1,1)",
+          "right": "(2,1,0,0,c+1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,1,0,0,c-1,1)",
+          "right": "(2,1,0,0,c)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,1,0,0,c,0)",
+          "right": "(3,0,0,c,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,1,0,0,c,0)",
+          "right": "(2,1,0,c,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,1,0,0,c,0)",
+          "right": "(2,1,0,0,c+1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,1,0,0,c,0)",
+          "right": "(2,1,0,0,c)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(3,0,0,c,1)",
+          "right": "(2,1,0,c,1)",
+          "equations_equal_zero": [
+            "1",
+            "-1",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(3,0,0,c,1)",
+          "right": "(2,1,0,0,c+1)",
+          "equations_equal_zero": [
+            "1",
+            "-1",
+            "0",
+            "c",
+            "-c"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(3,0,0,c,1)",
+          "right": "(2,1,0,0,c)",
+          "equations_equal_zero": [
+            "1",
+            "-1",
+            "0",
+            "c",
+            "-c+1"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(2,1,0,c,1)",
+          "right": "(2,1,0,0,c+1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "c",
+            "-c"
+          ],
+          "candidate_c": "0",
+          "reason": "candidate outside domain",
+          "empty": true
+        },
+        {
+          "left": "(2,1,0,c,1)",
+          "right": "(2,1,0,0,c)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "c",
+            "-c+1"
+          ],
+          "candidate_c": "0",
+          "reason": "inconsistent equations",
+          "empty": true
+        },
+        {
+          "left": "(2,1,0,0,c+1)",
+          "right": "(2,1,0,0,c)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        }
+      ]
+    },
+    "N": {
+      "source": "(1,2,0,0,0,c,0)",
+      "raw_count": 10,
+      "distinct_count": 6,
+      "pair_count": 15,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "child": "(2,0,0,0,c,0)",
+          "profile": {
+            "u": "EENNNN",
+            "q": 2,
+            "exponent": 4,
+            "r": 2,
+            "EE_state": 2,
+            "v": "NN",
+            "s": 2,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": true,
+          "reason": "P, value 0"
+        },
+        {
+          "operations": [
+            "D2"
+          ],
+          "child": "(1,1,0,0,0,c,0)",
+          "profile": {
+            "u": "ENENNNN",
+            "q": 13,
+            "exponent": 4,
+            "r": 12,
+            "EE_state": 12,
+            "v": "NN",
+            "s": 12,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": false,
+          "reason": "At least 3 by (6)"
+        },
+        {
+          "operations": [
+            "D6"
+          ],
+          "child": "(1,2,0,0,0,c-1,0)",
+          "profile": {
+            "u": "ENEENNNN",
+            "q": 9,
+            "exponent": 3,
+            "r": 11,
+            "EE_state": 11,
+            "v": "NN",
+            "s": 12,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": false,
+          "reason": "D1 and trim reaches Old rectangle K_(c-1)=2"
+        },
+        {
+          "operations": [
+            "M12"
+          ],
+          "child": "(3,0,0,0,c,0)",
+          "profile": {
+            "u": "EEENNNN",
+            "q": 5,
+            "exponent": 4,
+            "r": 5,
+            "EE_state": 5,
+            "v": "NN",
+            "s": 5,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": false,
+          "reason": "Exactly 1 by C1"
+        },
+        {
+          "operations": [
+            "M23",
+            "M34",
+            "M45",
+            "M56"
+          ],
+          "child": "(1,2,0,0,c,0)",
+          "profile": {
+            "u": "ENEENNN",
+            "q": 12,
+            "exponent": 4,
+            "r": 12,
+            "EE_state": 12,
+            "v": "NN",
+            "s": 12,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": false,
+          "reason": "D1 and trim reaches F_c=2 by (5)"
+        },
+        {
+          "operations": [
+            "M67",
+            "drop"
+          ],
+          "child": "(1,2,0,0,0,c)",
+          "profile": {
+            "u": "ENEENNNN",
+            "q": 9,
+            "exponent": 4,
+            "r": 9,
+            "EE_state": 9,
+            "v": "N",
+            "s": 12,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": false,
+          "reason": "At least 3 by (6)"
+        }
+      ],
+      "collisions": [
+        {
+          "left": "(2,0,0,0,c,0)",
+          "right": "(1,1,0,0,0,c,0)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,0,c,0)",
+          "right": "(1,2,0,0,0,c-1,0)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,0,c,0)",
+          "right": "(3,0,0,0,c,0)",
+          "equations_equal_zero": [
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,0,c,0)",
+          "right": "(1,2,0,0,c,0)",
+          "equations_equal_zero": [
+            "1",
+            "-2",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,0,c,0)",
+          "right": "(1,2,0,0,0,c)",
+          "equations_equal_zero": [
+            "1",
+            "-2",
+            "0",
+            "0",
+            "c",
+            "-c"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,c,0)",
+          "right": "(1,2,0,0,0,c-1,0)",
+          "equations_equal_zero": [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,c,0)",
+          "right": "(3,0,0,0,c,0)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,c,0)",
+          "right": "(1,2,0,0,c,0)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,c,0)",
+          "right": "(1,2,0,0,0,c)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,2,0,0,0,c-1,0)",
+          "right": "(3,0,0,0,c,0)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,2,0,0,0,c-1,0)",
+          "right": "(1,2,0,0,c,0)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,2,0,0,0,c-1,0)",
+          "right": "(1,2,0,0,0,c)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(3,0,0,0,c,0)",
+          "right": "(1,2,0,0,c,0)",
+          "equations_equal_zero": [
+            "2",
+            "-2",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction 2=0",
+          "empty": true
+        },
+        {
+          "left": "(3,0,0,0,c,0)",
+          "right": "(1,2,0,0,0,c)",
+          "equations_equal_zero": [
+            "2",
+            "-2",
+            "0",
+            "0",
+            "c",
+            "-c"
+          ],
+          "reason": "contradiction 2=0",
+          "empty": true
+        },
+        {
+          "left": "(1,2,0,0,c,0)",
+          "right": "(1,2,0,0,0,c)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "c",
+            "-c"
+          ],
+          "candidate_c": "0",
+          "reason": "candidate outside domain",
+          "empty": true
+        }
+      ]
+    },
+    "M": {
+      "source": "(1,2,0,0,0,c,1)",
+      "raw_count": 11,
+      "distinct_count": 8,
+      "pair_count": 28,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "child": "(2,0,0,0,c,1)",
+          "profile": {
+            "u": "EENNNN",
+            "q": 2,
+            "exponent": 4,
+            "r": 2,
+            "EE_state": 2,
+            "v": "NEN",
+            "s": 5,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": false,
+          "reason": "D1 reaches F3(c)=1"
+        },
+        {
+          "operations": [
+            "D2"
+          ],
+          "child": "(1,1,0,0,0,c,1)",
+          "profile": {
+            "u": "ENENNNN",
+            "q": 13,
+            "exponent": 4,
+            "r": 12,
+            "EE_state": 12,
+            "v": "NEN",
+            "s": 14,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": true,
+          "reason": "P, value 0"
+        },
+        {
+          "operations": [
+            "D6"
+          ],
+          "child": "(1,2,0,0,0,c-1,1)",
+          "profile": {
+            "u": "ENEENNNN",
+            "q": 9,
+            "exponent": 3,
+            "r": 11,
+            "EE_state": 11,
+            "v": "NEN",
+            "s": 9,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": false,
+          "reason": "Exactly 2 by C2 at odd c-1>=3"
+        },
+        {
+          "operations": [
+            "D7"
+          ],
+          "child": "(1,2,0,0,0,c,0)",
+          "profile": {
+            "u": "ENEENNNN",
+            "q": 9,
+            "exponent": 4,
+            "r": 9,
+            "EE_state": 9,
+            "v": "NN",
+            "s": 9,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": false,
+          "reason": "Exactly 2 by (8)"
+        },
+        {
+          "operations": [
+            "M12"
+          ],
+          "child": "(3,0,0,0,c,1)",
+          "profile": {
+            "u": "EEENNNN",
+            "q": 5,
+            "exponent": 4,
+            "r": 5,
+            "EE_state": 5,
+            "v": "NEN",
+            "s": 8,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": false,
+          "reason": "D6 reaches `(3,0,0,0,c,0)=1` by C1"
+        },
+        {
+          "operations": [
+            "M23",
+            "M34",
+            "M45",
+            "M56"
+          ],
+          "child": "(1,2,0,0,c,1)",
+          "profile": {
+            "u": "ENEENNN",
+            "q": 12,
+            "exponent": 4,
+            "r": 12,
+            "EE_state": 12,
+            "v": "NEN",
+            "s": 14,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": true,
+          "reason": "D1 and trim reaches EvenL `(2,0,0,c,1)=1`"
+        },
+        {
+          "operations": [
+            "M67"
+          ],
+          "child": "(1,2,0,0,0,c+1)",
+          "profile": {
+            "u": "ENEENNNN",
+            "q": 9,
+            "exponent": 5,
+            "r": 11,
+            "EE_state": 11,
+            "v": "N",
+            "s": 14,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": true,
+          "reason": "P, value 0"
+        },
+        {
+          "operations": [
+            "drop"
+          ],
+          "child": "(1,2,0,0,0,c)",
+          "profile": {
+            "u": "ENEENNNN",
+            "q": 9,
+            "exponent": 4,
+            "r": 9,
+            "EE_state": 9,
+            "v": "N",
+            "s": 12,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": false,
+          "reason": "D2 reaches even short L `(1,1,0,0,0,c)=1`"
+        }
+      ],
+      "collisions": [
+        {
+          "left": "(2,0,0,0,c,1)",
+          "right": "(1,1,0,0,0,c,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,0,c,1)",
+          "right": "(1,2,0,0,0,c-1,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,0,c,1)",
+          "right": "(1,2,0,0,0,c,0)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,0,c,1)",
+          "right": "(3,0,0,0,c,1)",
+          "equations_equal_zero": [
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,0,c,1)",
+          "right": "(1,2,0,0,c,1)",
+          "equations_equal_zero": [
+            "1",
+            "-2",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,0,c,1)",
+          "right": "(1,2,0,0,0,c+1)",
+          "equations_equal_zero": [
+            "1",
+            "-2",
+            "0",
+            "0",
+            "c",
+            "-c"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,0,c,1)",
+          "right": "(1,2,0,0,0,c)",
+          "equations_equal_zero": [
+            "1",
+            "-2",
+            "0",
+            "0",
+            "c",
+            "-c+1"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,c,1)",
+          "right": "(1,2,0,0,0,c-1,1)",
+          "equations_equal_zero": [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,c,1)",
+          "right": "(1,2,0,0,0,c,0)",
+          "equations_equal_zero": [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,c,1)",
+          "right": "(3,0,0,0,c,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,c,1)",
+          "right": "(1,2,0,0,c,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,c,1)",
+          "right": "(1,2,0,0,0,c+1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,c,1)",
+          "right": "(1,2,0,0,0,c)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,2,0,0,0,c-1,1)",
+          "right": "(1,2,0,0,0,c,0)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,2,0,0,0,c-1,1)",
+          "right": "(3,0,0,0,c,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,2,0,0,0,c-1,1)",
+          "right": "(1,2,0,0,c,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,2,0,0,0,c-1,1)",
+          "right": "(1,2,0,0,0,c+1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,2,0,0,0,c-1,1)",
+          "right": "(1,2,0,0,0,c)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,2,0,0,0,c,0)",
+          "right": "(3,0,0,0,c,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,2,0,0,0,c,0)",
+          "right": "(1,2,0,0,c,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,2,0,0,0,c,0)",
+          "right": "(1,2,0,0,0,c+1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,2,0,0,0,c,0)",
+          "right": "(1,2,0,0,0,c)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(3,0,0,0,c,1)",
+          "right": "(1,2,0,0,c,1)",
+          "equations_equal_zero": [
+            "2",
+            "-2",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction 2=0",
+          "empty": true
+        },
+        {
+          "left": "(3,0,0,0,c,1)",
+          "right": "(1,2,0,0,0,c+1)",
+          "equations_equal_zero": [
+            "2",
+            "-2",
+            "0",
+            "0",
+            "c",
+            "-c"
+          ],
+          "reason": "contradiction 2=0",
+          "empty": true
+        },
+        {
+          "left": "(3,0,0,0,c,1)",
+          "right": "(1,2,0,0,0,c)",
+          "equations_equal_zero": [
+            "2",
+            "-2",
+            "0",
+            "0",
+            "c",
+            "-c+1"
+          ],
+          "reason": "contradiction 2=0",
+          "empty": true
+        },
+        {
+          "left": "(1,2,0,0,c,1)",
+          "right": "(1,2,0,0,0,c+1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "c",
+            "-c"
+          ],
+          "candidate_c": "0",
+          "reason": "candidate outside domain",
+          "empty": true
+        },
+        {
+          "left": "(1,2,0,0,c,1)",
+          "right": "(1,2,0,0,0,c)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "c",
+            "-c+1"
+          ],
+          "candidate_c": "0",
+          "reason": "inconsistent equations",
+          "empty": true
+        },
+        {
+          "left": "(1,2,0,0,0,c+1)",
+          "right": "(1,2,0,0,0,c)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        }
+      ]
+    },
+    "K": {
+      "source": "(1,1,1,0,0,0,c,1)",
+      "raw_count": 13,
+      "distinct_count": 10,
+      "pair_count": 45,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "child": "(1,1,0,0,0,c,1)",
+          "profile": {
+            "u": "ENENNNN",
+            "q": 13,
+            "exponent": 4,
+            "r": 12,
+            "EE_state": 12,
+            "v": "NEN",
+            "s": 14,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": true,
+          "reason": "P, value 0"
+        },
+        {
+          "operations": [
+            "D2"
+          ],
+          "child": "(1,0,1,0,0,0,c,1)",
+          "profile": {
+            "u": "ENNENNNN",
+            "q": 2,
+            "exponent": 4,
+            "r": 2,
+            "EE_state": 2,
+            "v": "NEN",
+            "s": 5,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": false,
+          "reason": "Drop reaches E_c=2 by (3)"
+        },
+        {
+          "operations": [
+            "D3"
+          ],
+          "child": "(1,1,0,0,0,0,c,1)",
+          "profile": {
+            "u": "ENENNNNN",
+            "q": 10,
+            "exponent": 4,
+            "r": 2,
+            "EE_state": 2,
+            "v": "NEN",
+            "s": 5,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": false,
+          "reason": "D1 and trim reaches F4(c)=2"
+        },
+        {
+          "operations": [
+            "D7"
+          ],
+          "child": "(1,1,1,0,0,0,c-1,1)",
+          "profile": {
+            "u": "ENENENNNN",
+            "q": 7,
+            "exponent": 3,
+            "r": 8,
+            "EE_state": 8,
+            "v": "NEN",
+            "s": 5,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": false,
+          "reason": "M23 reaches `(1,2,0,0,0,c-1,1)=2` by C2"
+        },
+        {
+          "operations": [
+            "D8"
+          ],
+          "child": "(1,1,1,0,0,0,c,0)",
+          "profile": {
+            "u": "ENENENNNN",
+            "q": 7,
+            "exponent": 4,
+            "r": 5,
+            "EE_state": 5,
+            "v": "NN",
+            "s": 5,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": false,
+          "reason": "M23 reaches N_c=2 by (8)"
+        },
+        {
+          "operations": [
+            "M12"
+          ],
+          "child": "(2,1,0,0,0,c,1)",
+          "profile": {
+            "u": "EENENNNN",
+            "q": 2,
+            "exponent": 4,
+            "r": 2,
+            "EE_state": 2,
+            "v": "NEN",
+            "s": 5,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": false,
+          "reason": "Drop reaches Short V_even `(2,1,0,0,0,c)=2`"
+        },
+        {
+          "operations": [
+            "M23"
+          ],
+          "child": "(1,2,0,0,0,c,1)",
+          "profile": {
+            "u": "ENEENNNN",
+            "q": 9,
+            "exponent": 4,
+            "r": 9,
+            "EE_state": 9,
+            "v": "NEN",
+            "s": 12,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": false,
+          "reason": "Exactly 1 by (9)"
+        },
+        {
+          "operations": [
+            "M34",
+            "M45",
+            "M56",
+            "M67"
+          ],
+          "child": "(1,1,1,0,0,c,1)",
+          "profile": {
+            "u": "ENENENNN",
+            "q": 3,
+            "exponent": 4,
+            "r": 9,
+            "EE_state": 9,
+            "v": "NEN",
+            "s": 12,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": false,
+          "reason": "M12 reaches J_c=2 by (7)"
+        },
+        {
+          "operations": [
+            "M78"
+          ],
+          "child": "(1,1,1,0,0,0,c+1)",
+          "profile": {
+            "u": "ENENENNNN",
+            "q": 7,
+            "exponent": 5,
+            "r": 8,
+            "EE_state": 8,
+            "v": "N",
+            "s": 5,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": false,
+          "reason": "At least 3 by (6)"
+        },
+        {
+          "operations": [
+            "drop"
+          ],
+          "child": "(1,1,1,0,0,0,c)",
+          "profile": {
+            "u": "ENENENNNN",
+            "q": 7,
+            "exponent": 4,
+            "r": 5,
+            "EE_state": 5,
+            "v": "N",
+            "s": 2,
+            "domain": "c=4+2n, n integer>=0"
+          },
+          "P": true,
+          "reason": "P, value 0"
+        }
+      ],
+      "collisions": [
+        {
+          "left": "(1,1,0,0,0,c,1)",
+          "right": "(1,0,1,0,0,0,c,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,c,1)",
+          "right": "(1,1,0,0,0,0,c,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,c,1)",
+          "right": "(1,1,1,0,0,0,c-1,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,c,1)",
+          "right": "(1,1,1,0,0,0,c,0)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,c,1)",
+          "right": "(2,1,0,0,0,c,1)",
+          "equations_equal_zero": [
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,c,1)",
+          "right": "(1,2,0,0,0,c,1)",
+          "equations_equal_zero": [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,c,1)",
+          "right": "(1,1,1,0,0,c,1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,c,1)",
+          "right": "(1,1,1,0,0,0,c+1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "c",
+            "-c"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,c,1)",
+          "right": "(1,1,1,0,0,0,c)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "c",
+            "-c+1"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,c,1)",
+          "right": "(1,1,0,0,0,0,c,1)",
+          "equations_equal_zero": [
+            "0",
+            "-1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,c,1)",
+          "right": "(1,1,1,0,0,0,c-1,1)",
+          "equations_equal_zero": [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,c,1)",
+          "right": "(1,1,1,0,0,0,c,0)",
+          "equations_equal_zero": [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,c,1)",
+          "right": "(2,1,0,0,0,c,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,c,1)",
+          "right": "(1,2,0,0,0,c,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,c,1)",
+          "right": "(1,1,1,0,0,c,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,c,1)",
+          "right": "(1,1,1,0,0,0,c+1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,c,1)",
+          "right": "(1,1,1,0,0,0,c)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,0,c,1)",
+          "right": "(1,1,1,0,0,0,c-1,1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,0,c,1)",
+          "right": "(1,1,1,0,0,0,c,0)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,0,c,1)",
+          "right": "(2,1,0,0,0,c,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,0,c,1)",
+          "right": "(1,2,0,0,0,c,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,0,c,1)",
+          "right": "(1,1,1,0,0,c,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,0,c,1)",
+          "right": "(1,1,1,0,0,0,c+1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,0,c,1)",
+          "right": "(1,1,1,0,0,0,c)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,c-1,1)",
+          "right": "(1,1,1,0,0,0,c,0)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,c-1,1)",
+          "right": "(2,1,0,0,0,c,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,c-1,1)",
+          "right": "(1,2,0,0,0,c,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,c-1,1)",
+          "right": "(1,1,1,0,0,c,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,c-1,1)",
+          "right": "(1,1,1,0,0,0,c+1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,c-1,1)",
+          "right": "(1,1,1,0,0,0,c)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,c,0)",
+          "right": "(2,1,0,0,0,c,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,c,0)",
+          "right": "(1,2,0,0,0,c,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,c,0)",
+          "right": "(1,1,1,0,0,c,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,c,0)",
+          "right": "(1,1,1,0,0,0,c+1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,c,0)",
+          "right": "(1,1,1,0,0,0,c)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,1,0,0,0,c,1)",
+          "right": "(1,2,0,0,0,c,1)",
+          "equations_equal_zero": [
+            "1",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(2,1,0,0,0,c,1)",
+          "right": "(1,1,1,0,0,c,1)",
+          "equations_equal_zero": [
+            "1",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(2,1,0,0,0,c,1)",
+          "right": "(1,1,1,0,0,0,c+1)",
+          "equations_equal_zero": [
+            "1",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "c",
+            "-c"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(2,1,0,0,0,c,1)",
+          "right": "(1,1,1,0,0,0,c)",
+          "equations_equal_zero": [
+            "1",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "c",
+            "-c+1"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,2,0,0,0,c,1)",
+          "right": "(1,1,1,0,0,c,1)",
+          "equations_equal_zero": [
+            "0",
+            "1",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,2,0,0,0,c,1)",
+          "right": "(1,1,1,0,0,0,c+1)",
+          "equations_equal_zero": [
+            "0",
+            "1",
+            "-1",
+            "0",
+            "0",
+            "c",
+            "-c"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,2,0,0,0,c,1)",
+          "right": "(1,1,1,0,0,0,c)",
+          "equations_equal_zero": [
+            "0",
+            "1",
+            "-1",
+            "0",
+            "0",
+            "c",
+            "-c+1"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,c,1)",
+          "right": "(1,1,1,0,0,0,c+1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "c",
+            "-c"
+          ],
+          "candidate_c": "0",
+          "reason": "candidate outside domain",
+          "empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,c,1)",
+          "right": "(1,1,1,0,0,0,c)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "c",
+            "-c+1"
+          ],
+          "candidate_c": "0",
+          "reason": "inconsistent equations",
+          "empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,c+1)",
+          "right": "(1,1,1,0,0,0,c)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        }
+      ]
+    }
+  },
+  "lower_bounds": [
+    {
+      "name": "AJ",
+      "source": "(2,1,0,0,c+1)",
+      "witnesses": [
+        {
+          "operation": "D5",
+          "target": "(2,1,0,0,c)",
+          "exact_value": 0,
+          "contract": "DFA"
+        },
+        {
+          "operation": "D1",
+          "target": "(1,1,0,0,c+1)",
+          "exact_value": 1,
+          "contract": "C-row odd"
+        },
+        {
+          "operation": "M12",
+          "target": "(3,0,0,c+1)",
+          "exact_value": 2,
+          "contract": "Three-two-zero row odd"
+        }
+      ],
+      "conclusion": "G>=3, hence G!=2"
+    },
+    {
+      "name": "AN",
+      "source": "(1,1,0,0,0,c,0)",
+      "witnesses": [
+        {
+          "operation": "M12",
+          "target": "(2,0,0,0,c,0)",
+          "exact_value": 0,
+          "contract": "DFA"
+        },
+        {
+          "operation": "D2",
+          "target": "(1,0,0,0,0,c,0)",
+          "exact_value": 1,
+          "contract": "R4 even"
+        },
+        {
+          "operation": "D1",
+          "target": "(1,0,0,0,c,0)",
+          "exact_value": 2,
+          "contract": "R3 even"
+        }
+      ],
+      "conclusion": "G>=3, hence G!=2"
+    },
+    {
+      "name": "BN",
+      "source": "(1,2,0,0,0,c)",
+      "witnesses": [
+        {
+          "operation": "D6",
+          "target": "(1,2,0,0,0,c-1)",
+          "exact_value": 0,
+          "contract": "DFA"
+        },
+        {
+          "operation": "D2",
+          "target": "(1,1,0,0,0,c)",
+          "exact_value": 1,
+          "contract": "Even short L"
+        },
+        {
+          "operation": "D1",
+          "target": "(2,0,0,0,c)",
+          "exact_value": 2,
+          "contract": "Even short R"
+        }
+      ],
+      "conclusion": "G>=3, hence G!=2"
+    },
+    {
+      "name": "AK",
+      "source": "(1,1,1,0,0,0,c+1)",
+      "witnesses": [
+        {
+          "operation": "D7",
+          "target": "(1,1,1,0,0,0,c)",
+          "exact_value": 0,
+          "contract": "DFA"
+        },
+        {
+          "operation": "M12",
+          "target": "(2,1,0,0,0,c+1)",
+          "exact_value": 1,
+          "contract": "Short V odd"
+        },
+        {
+          "operation": "D1",
+          "target": "(1,1,0,0,0,c+1)",
+          "exact_value": 2,
+          "contract": "Old L odd"
+        }
+      ],
+      "conclusion": "G>=3, hence G!=2"
+    }
+  ],
+  "lower_bound_zero_profiles": [
+    {
+      "bound": "AJ",
+      "target": "(2,1,0,0,c)",
+      "profile": {
+        "u": "EENENNN",
+        "q": 5,
+        "exponent": 4,
+        "r": 5,
+        "EE_state": 5,
+        "v": "N",
+        "s": 2,
+        "domain": "c=4+2n, n integer>=0"
+      }
+    },
+    {
+      "bound": "AN",
+      "target": "(2,0,0,0,c,0)",
+      "profile": {
+        "u": "EENNNN",
+        "q": 2,
+        "exponent": 4,
+        "r": 2,
+        "EE_state": 2,
+        "v": "NN",
+        "s": 2,
+        "domain": "c=4+2n, n integer>=0"
+      }
+    },
+    {
+      "bound": "BN",
+      "target": "(1,2,0,0,0,c-1)",
+      "profile": {
+        "u": "ENEENNNN",
+        "q": 9,
+        "exponent": 3,
+        "r": 11,
+        "EE_state": 11,
+        "v": "N",
+        "s": 14,
+        "domain": "c=4+2n, n integer>=0"
+      }
+    },
+    {
+      "bound": "AK",
+      "target": "(1,1,1,0,0,0,c)",
+      "profile": {
+        "u": "ENENENNNN",
+        "q": 7,
+        "exponent": 4,
+        "r": 5,
+        "EE_state": 5,
+        "v": "N",
+        "s": 2,
+        "domain": "c=4+2n, n integer>=0"
+      }
+    }
+  ],
+  "literal_replies": [
+    {
+      "label": "E D7",
+      "source": "(1,0,1,0,0,0,c-1)",
+      "operation": "M12",
+      "target": "(1,1,0,0,0,c-1)",
+      "target_value": 2,
+      "contract": "Old L odd c-1>=3",
+      "whole_even_c_ge4_domain": true
+    },
+    {
+      "label": "J D1",
+      "source": "(1,1,0,0,c,1)",
+      "operation": "drop",
+      "target": "(1,1,0,0,c)",
+      "target_value": 2,
+      "contract": "C-row even",
+      "whole_even_c_ge4_domain": true
+    },
+    {
+      "label": "J D2",
+      "source": "(2,0,0,0,c,1)",
+      "operation": "drop",
+      "target": "(2,0,0,0,c)",
+      "target_value": 2,
+      "contract": "Even short R",
+      "whole_even_c_ge4_domain": true
+    },
+    {
+      "label": "J M12",
+      "source": "(3,0,0,c,1)",
+      "operation": "M45",
+      "target": "(3,0,0,c+1)",
+      "target_value": 2,
+      "contract": "Three-two-zero row odd c+1>=5",
+      "whole_even_c_ge4_domain": true
+    },
+    {
+      "label": "J zero merges",
+      "source": "(2,1,0,c,1)",
+      "operation": "drop",
+      "target": "(2,1,0,c)",
+      "target_value": 2,
+      "contract": "new T",
+      "whole_even_c_ge4_domain": true
+    },
+    {
+      "label": "N D6",
+      "source": "(1,2,0,0,0,c-1,0)",
+      "operation": "D1",
+      "target": "(2,0,0,0,c-1,0)",
+      "target_value": 2,
+      "contract": "Old rectangle K odd c-1>=3",
+      "whole_even_c_ge4_domain": true
+    },
+    {
+      "label": "N zero merges",
+      "source": "(1,2,0,0,c,0)",
+      "operation": "D1",
+      "target": "(2,0,0,c,0)",
+      "target_value": 2,
+      "contract": "new F",
+      "whole_even_c_ge4_domain": true
+    },
+    {
+      "label": "M D1",
+      "source": "(2,0,0,0,c,1)",
+      "operation": "D1",
+      "target": "(1,0,0,0,c,1)",
+      "target_value": 1,
+      "contract": "F3 even",
+      "whole_even_c_ge4_domain": true
+    },
+    {
+      "label": "M M12",
+      "source": "(3,0,0,0,c,1)",
+      "operation": "D6",
+      "target": "(3,0,0,0,c,0)",
+      "target_value": 1,
+      "contract": "C1 even",
+      "whole_even_c_ge4_domain": true
+    },
+    {
+      "label": "M zero merges",
+      "source": "(1,2,0,0,c,1)",
+      "operation": "D1",
+      "target": "(2,0,0,c,1)",
+      "target_value": 1,
+      "contract": "EvenL, even c>=4 exactly",
+      "whole_even_c_ge4_domain": true
+    },
+    {
+      "label": "M drop",
+      "source": "(1,2,0,0,0,c)",
+      "operation": "D2",
+      "target": "(1,1,0,0,0,c)",
+      "target_value": 1,
+      "contract": "Even short L",
+      "whole_even_c_ge4_domain": true
+    },
+    {
+      "label": "K D2",
+      "source": "(1,0,1,0,0,0,c,1)",
+      "operation": "drop",
+      "target": "(1,0,1,0,0,0,c)",
+      "target_value": 2,
+      "contract": "new E",
+      "whole_even_c_ge4_domain": true
+    },
+    {
+      "label": "K D3",
+      "source": "(1,1,0,0,0,0,c,1)",
+      "operation": "D1",
+      "target": "(1,0,0,0,0,c,1)",
+      "target_value": 2,
+      "contract": "F4 even",
+      "whole_even_c_ge4_domain": true
+    },
+    {
+      "label": "K D7",
+      "source": "(1,1,1,0,0,0,c-1,1)",
+      "operation": "M23",
+      "target": "(1,2,0,0,0,c-1,1)",
+      "target_value": 2,
+      "contract": "C2 odd c-1>=3",
+      "whole_even_c_ge4_domain": true
+    },
+    {
+      "label": "K D8",
+      "source": "(1,1,1,0,0,0,c,0)",
+      "operation": "M23",
+      "target": "(1,2,0,0,0,c,0)",
+      "target_value": 2,
+      "contract": "new N",
+      "whole_even_c_ge4_domain": true
+    },
+    {
+      "label": "K M12",
+      "source": "(2,1,0,0,0,c,1)",
+      "operation": "drop",
+      "target": "(2,1,0,0,0,c)",
+      "target_value": 2,
+      "contract": "Short V even c>=2",
+      "whole_even_c_ge4_domain": true
+    },
+    {
+      "label": "K zero merges",
+      "source": "(1,1,1,0,0,c,1)",
+      "operation": "M12",
+      "target": "(2,1,0,0,c,1)",
+      "target_value": 2,
+      "contract": "new J",
+      "whole_even_c_ge4_domain": true
+    }
+  ],
+  "complete_proof_coverage": {
+    "E": [
+      [
+        "D1",
+        0
+      ],
+      [
+        "D3",
+        0
+      ],
+      [
+        "D7",
+        "not 2"
+      ],
+      [
+        "M12",
+        1
+      ],
+      [
+        "M34",
+        0
+      ],
+      [
+        "drop",
+        0
+      ]
+    ],
+    "T": [
+      [
+        "D1",
+        1
+      ],
+      [
+        "D2",
+        0
+      ],
+      [
+        "D4",
+        1
+      ],
+      [
+        "M12",
+        0
+      ],
+      [
+        "M23",
+        0
+      ],
+      [
+        "drop",
+        0
+      ]
+    ],
+    "F": [
+      [
+        "D1",
+        1
+      ],
+      [
+        "D4",
+        0
+      ],
+      [
+        "M12",
+        0
+      ],
+      [
+        "M45",
+        0
+      ]
+    ],
+    "J": [
+      [
+        "D1",
+        "not 2"
+      ],
+      [
+        "D2",
+        "not 2"
+      ],
+      [
+        "D5",
+        1
+      ],
+      [
+        "D6",
+        1
+      ],
+      [
+        "M12",
+        "not 2"
+      ],
+      [
+        "M23",
+        "not 2"
+      ],
+      [
+        "M56",
+        ">=3"
+      ],
+      [
+        "drop",
+        0
+      ]
+    ],
+    "N": [
+      [
+        "D1",
+        0
+      ],
+      [
+        "D2",
+        ">=3"
+      ],
+      [
+        "D6",
+        "not 2"
+      ],
+      [
+        "M12",
+        1
+      ],
+      [
+        "M23",
+        "not 2"
+      ],
+      [
+        "M67",
+        ">=3"
+      ]
+    ],
+    "M": [
+      [
+        "D1",
+        "not 1"
+      ],
+      [
+        "D2",
+        0
+      ],
+      [
+        "D6",
+        2
+      ],
+      [
+        "D7",
+        2
+      ],
+      [
+        "M12",
+        "not 1"
+      ],
+      [
+        "M23",
+        "not 1"
+      ],
+      [
+        "M67",
+        0
+      ],
+      [
+        "drop",
+        "not 1"
+      ]
+    ],
+    "K": [
+      [
+        "D1",
+        0
+      ],
+      [
+        "D2",
+        "not 2"
+      ],
+      [
+        "D3",
+        "not 2"
+      ],
+      [
+        "D7",
+        "not 2"
+      ],
+      [
+        "D8",
+        "not 2"
+      ],
+      [
+        "M12",
+        "not 2"
+      ],
+      [
+        "M23",
+        1
+      ],
+      [
+        "M34",
+        "not 2"
+      ],
+      [
+        "M78",
+        ">=3"
+      ],
+      [
+        "drop",
+        0
+      ]
+    ]
+  },
+  "deduced_exact_values": {
+    "E": 2,
+    "T": 2,
+    "F": 2,
+    "J": 2,
+    "N": 2,
+    "M": 1,
+    "K": 2
+  },
+  "domains": [
+    {
+      "contract": "Hooks k=3,5",
+      "parameter": "c",
+      "minimum": 4,
+      "required_lower": 1,
+      "parity": "even"
+    },
+    {
+      "contract": "N/M/C rows even",
+      "parameter": "c",
+      "minimum": 4,
+      "required_lower": 1,
+      "parity": "even"
+    },
+    {
+      "contract": "C-row odd",
+      "parameter": "c+1",
+      "minimum": 5,
+      "required_lower": 1,
+      "parity": "odd"
+    },
+    {
+      "contract": "R2",
+      "parameter": "c",
+      "minimum": 4,
+      "required_lower": 1,
+      "parity": "even"
+    },
+    {
+      "contract": "Old T",
+      "parameter": "c-1",
+      "minimum": 3,
+      "required_lower": 3,
+      "parity": "odd"
+    },
+    {
+      "contract": "F3/F4/R3/R4",
+      "parameter": "c",
+      "minimum": 4,
+      "required_lower": 1,
+      "parity": "even"
+    },
+    {
+      "contract": "Old L",
+      "parameter": "c-1",
+      "minimum": 3,
+      "required_lower": 1,
+      "parity": "odd"
+    },
+    {
+      "contract": "Old L",
+      "parameter": "c+1",
+      "minimum": 5,
+      "required_lower": 1,
+      "parity": "odd"
+    },
+    {
+      "contract": "Old rectangle K",
+      "parameter": "c-1",
+      "minimum": 3,
+      "required_lower": 3,
+      "parity": "odd"
+    },
+    {
+      "contract": "Even short R/L",
+      "parameter": "c",
+      "minimum": 4,
+      "required_lower": 2,
+      "parity": "even"
+    },
+    {
+      "contract": "Short V even",
+      "parameter": "c",
+      "minimum": 4,
+      "required_lower": 2,
+      "parity": "even"
+    },
+    {
+      "contract": "Short V odd",
+      "parameter": "c+1",
+      "minimum": 5,
+      "required_lower": 3,
+      "parity": "odd"
+    },
+    {
+      "contract": "Wj",
+      "parameter": "c-1",
+      "minimum": 3,
+      "required_lower": 3,
+      "parity": "odd"
+    },
+    {
+      "contract": "Ej",
+      "parameter": "c",
+      "minimum": 4,
+      "required_lower": 2,
+      "parity": "even"
+    },
+    {
+      "contract": "Three-two-zero row",
+      "parameter": "c+1",
+      "minimum": 5,
+      "required_lower": 1,
+      "parity": "odd"
+    },
+    {
+      "contract": "EvenL",
+      "parameter": "c",
+      "minimum": 4,
+      "required_lower": 4,
+      "parity": "even"
+    },
+    {
+      "contract": "C1 even",
+      "parameter": "c",
+      "minimum": 4,
+      "required_lower": 2,
+      "parity": "even"
+    },
+    {
+      "contract": "C1 original parameter d=c+1",
+      "parameter": "c+1",
+      "minimum": 5,
+      "required_lower": 3,
+      "parity": "odd"
+    },
+    {
+      "contract": "C2 odd",
+      "parameter": "c-1",
+      "minimum": 3,
+      "required_lower": 1,
+      "parity": "odd"
+    }
+  ],
+  "frontier_edges": [
+    {
+      "label": "O local D6",
+      "source": "(1,1,1,0,0,1,d,1,1)",
+      "operation": "D6",
+      "target": "(1,1,1,0,0,0,d,1,1)",
+      "domain": "odd d>=3",
+      "target_even_parameter_when_K": "d+1>=4"
+    },
+    {
+      "label": "U reply",
+      "source": "(1,1,1,0,0,0,d,1,1)",
+      "operation": "M78",
+      "target": "(1,1,1,0,0,0,d+1,1)",
+      "domain": "odd d>=3",
+      "target_even_parameter_when_K": "d+1>=4"
+    },
+    {
+      "label": "O local M78",
+      "source": "(1,1,1,0,0,1,d,1,1)",
+      "operation": "M78",
+      "target": "(1,1,1,0,0,1,d+1,1)",
+      "domain": "odd d>=3",
+      "target_even_parameter_when_K": "d+1>=4"
+    },
+    {
+      "label": "V78 reply",
+      "source": "(1,1,1,0,0,1,d+1,1)",
+      "operation": "D6",
+      "target": "(1,1,1,0,0,0,d+1,1)",
+      "domain": "odd d>=3",
+      "target_even_parameter_when_K": "d+1>=4"
+    }
+  ],
+  "frontier": {
+    "before_noncentral": [
+      "D2",
+      "D6",
+      "D8",
+      "M12",
+      "M23",
+      "M67",
+      "M78",
+      "M89"
+    ],
+    "newly_closed": [
+      "D6",
+      "M78"
+    ],
+    "after_noncentral": [
+      "D2",
+      "D8",
+      "M12",
+      "M23",
+      "M67",
+      "M89"
+    ],
+    "arbitrary_d_pointwise_central_condition_remains": true,
+    "d3_central_target": "actual accepted O1=2",
+    "larger_d_central_reply": "requires already proved O_(d-2)=2",
+    "original_parent_closed_rows_odd_ge5": "13/18 unchanged",
+    "original_parent_closed_rows_d3": "12/18 unchanged",
+    "O_equals_two_proved": false,
+    "original_D4_proved": false,
+    "general_Q_proved": false
+  },
+  "verdict": "Approve even K(c)=2 for c>=4 and the two genuine local O exclusions D6 and M78; six noncentral O exclusions and the separately qualified central condition remain."
+}

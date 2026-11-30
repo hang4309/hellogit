@@ -1,12 +1,12 @@
 # Q: the exact eighteen-child reduction for X_d(6,2)
 
-**Current update:** [Q Section 31](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#31-o-local-d3-is-closed-and-three-reply-routes-are-excluded-1-december-2026) closes
-one internal O row and excludes short reply routes. It removes no
-original-parent obligation. For odd d>=5 the original ledger remains
-13/18 closed with D3,D4,D5,M23,M45 open; d=3 additionally leaves D7
-open, hence 12/18 closed. Original D4 and X5(6,2)=2 remain unproved.
-The exact original proof body and its initial eight-row accounting
-below are preserved as historical mathematics.
+**Current update:** [Q Section 32](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#32-even-gap-replies-close-o-d6-and-o-m78-1-december-2026)
+closes two more internal O rows, local D6 and M78, through a
+proved even K=2 reply. This removes no original-parent row.
+For odd d>=5 the original ledger remains 13/18 closed with
+D3,D4,D5,M23,M45 open; d=3 also leaves D7 open, hence 12/18.
+Original D4 and X5(6,2)=2 remain unproved. The original proof
+body and its initial eight-row accounting are historical.
 
 **Status:** independently reviewed for the stated auxiliary lemmas,
 conditional reductions and certificate obstructions. The target

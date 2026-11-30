@@ -1,5 +1,15 @@
 # Q: exact residual conditions for an O value-two reply to original D4
 
+**Current update (even-gap continuation):** [Q Section 32](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#32-even-gap-replies-close-o-d6-and-o-m78-1-december-2026)
+and the [even K theorem](CRIM4_Q_O_EVEN_GAP_REPLY.md) now close
+local O-D6 and O-M78 for all odd d>=3 by single replies to
+K_(d+1)=(1,1,1,0,0,0,d+1,1)=2. The remaining universal
+noncentral list is **six** rows: D2,D8,M12,M23,M67,M89.
+Pointwise there are seven conditions including C_d, or six at
+d=3 using O1. O=2 and original D4 remain open. The earlier
+eight/nine-row updates and the frozen mathematical body below
+are historical checkpoints, superseded only where stated here.
+
 **Current update (1 December 2026):** [Q Section 31](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#31-o-local-d3-is-closed-and-three-reply-routes-are-excluded-1-december-2026)
 and the independently reviewed [local O-D3 proof](CRIM4_Q_D4_O_D3_REPLY.md)
 now exclude U3 from two for every odd d>=3. The full-domain

@@ -1,0 +1,3051 @@
+{
+  "review_basis": {
+    "commit": "72d33fcc7e748547fafff40c010b604be76cd7a2",
+    "draft_sha256": "55cdfee12fd9c613c4de6ef8cd02208289e789c380aac28c4bbba9ee753e4b9c",
+    "author_checker_read": false,
+    "author_checker_executed": false,
+    "old_checker_executed": false,
+    "parameter_sampling": false,
+    "SG_evaluation": false,
+    "recursive_tree_expansion": false
+  },
+  "sources": [
+    {
+      "path": "research/CRIM4_COMPOSITION_GAME.md",
+      "sha256": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67",
+      "pinned_bytes_equal": true
+    },
+    {
+      "path": "research/crim4_family_automaton_check.py",
+      "sha256": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66",
+      "pinned_bytes_equal": true
+    },
+    {
+      "path": "research/CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md",
+      "sha256": "8b8edb6232abf95dd0000267d123f4fda0032efaf223530adc88b1369ea16fb1",
+      "pinned_bytes_equal": true
+    },
+    {
+      "path": "research/CRIM4_Q_D4_CGAP_OBSTRUCTION.md",
+      "sha256": "b3edd323d86948e6348c0514bfbca93602bf8f3079595b08ceb1e8dbd8af1fb1",
+      "pinned_bytes_equal": true
+    },
+    {
+      "path": "research/CRIM4_Q_D4_U1_OBSTRUCTION.md",
+      "sha256": "144f203e7cbe4a6477e0eabd78acabc869618bf439cc8ccfc8d6879a3da714d0",
+      "pinned_bytes_equal": true
+    },
+    {
+      "path": "research/CRIM4_Q_SECOND_ZERO_LAST_REPLY.md",
+      "sha256": "ddf2afbdeaa7e46d7b9857f3cd4090049257addda81679b63dd938c957a3b2bd",
+      "pinned_bytes_equal": true
+    }
+  ],
+  "dfa": {
+    "transitions": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        1,
+        13
+      ],
+      [
+        9,
+        14
+      ],
+      [
+        15,
+        9
+      ],
+      [
+        15,
+        10
+      ],
+      [
+        16,
+        12
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        14,
+        9
+      ]
+    ],
+    "accepting": [
+      0,
+      1,
+      2,
+      4,
+      10,
+      14,
+      16
+    ]
+  },
+  "counts": {
+    "raw_operations": 63,
+    "distinct_rows": 44,
+    "pairwise_affine_equation_checks": 166,
+    "variable_EE_profiles": 43,
+    "constant_words": 1,
+    "literal_proof_edges_and_identifications": 12
+  },
+  "tables": {
+    "A": {
+      "source": "(2,0,0,0,d+1)",
+      "source_profile": {
+        "u": "EENNNN",
+        "b": 1,
+        "q": 2,
+        "seed_length": 4,
+        "r": 2,
+        "ee_state": 2,
+        "v": "N",
+        "state": 5,
+        "proof_domain": "d=3+2k, integer k>=0"
+      },
+      "raw_count": 7,
+      "distinct_count": 4,
+      "pair_count": 6,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "child": "(1,0,0,0,d+1)",
+          "dfa_profile": {
+            "u": "ENNNN",
+            "b": 1,
+            "q": 7,
+            "seed_length": 4,
+            "r": 5,
+            "ee_state": 5,
+            "v": "N",
+            "state": 2,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": true,
+          "claim_text": "0"
+        },
+        {
+          "operations": [
+            "D5"
+          ],
+          "child": "(2,0,0,0,d)",
+          "dfa_profile": {
+            "u": "EENNNN",
+            "b": 0,
+            "q": 2,
+            "seed_length": 3,
+            "r": 4,
+            "ee_state": 4,
+            "v": "N",
+            "state": 8,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": false,
+          "claim_text": "1, Jold"
+        },
+        {
+          "operations": [
+            "M12",
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "child": "(2,0,0,d+1)",
+          "dfa_profile": {
+            "u": "EENNN",
+            "b": 1,
+            "q": 5,
+            "seed_length": 4,
+            "r": 5,
+            "ee_state": 5,
+            "v": "N",
+            "state": 2,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": true,
+          "claim_text": "0"
+        },
+        {
+          "operations": [
+            "drop"
+          ],
+          "child": "(2,0,0,0)",
+          "dfa_profile": {
+            "constant_word": "EENNNN",
+            "state": 2
+          },
+          "accepting": true,
+          "claim_text": "0"
+        }
+      ],
+      "affine_collision_equations": [
+        {
+          "left": "(1,0,0,0,d+1)",
+          "right": "(2,0,0,0,d)",
+          "equations_equal_zero": [
+            "-1",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,0,0,0,d+1)",
+          "right": "(2,0,0,d+1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,0,0,0,d+1)",
+          "right": "(2,0,0,0)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(2,0,0,0,d)",
+          "right": "(2,0,0,d+1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(2,0,0,0,d)",
+          "right": "(2,0,0,0)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(2,0,0,d+1)",
+          "right": "(2,0,0,0)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "d+1"
+          ],
+          "candidate_d": "-1",
+          "reason": "exact candidate outside odd d>=3",
+          "domain_intersection_empty": true
+        }
+      ]
+    },
+    "E": {
+      "source": "(3,0,0,0,d-1,0)",
+      "source_profile": {
+        "u": "EEENNNN",
+        "b": -1,
+        "q": 5,
+        "seed_length": 2,
+        "r": 5,
+        "ee_state": 5,
+        "v": "NN",
+        "state": 5,
+        "proof_domain": "d=3+2k, integer k>=0"
+      },
+      "raw_count": 8,
+      "distinct_count": 4,
+      "pair_count": 6,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "child": "(2,0,0,0,d-1,0)",
+          "dfa_profile": {
+            "u": "EENNNN",
+            "b": -1,
+            "q": 2,
+            "seed_length": 2,
+            "r": 2,
+            "ee_state": 2,
+            "v": "NN",
+            "state": 2,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": true,
+          "claim_text": "0"
+        },
+        {
+          "operations": [
+            "D5"
+          ],
+          "child": "(3,0,0,0,d-2,0)",
+          "dfa_profile": {
+            "u": "EEENNNN",
+            "b": -2,
+            "q": 5,
+            "seed_length": 1,
+            "r": 8,
+            "ee_state": 8,
+            "v": "NN",
+            "state": 2,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": true,
+          "claim_text": "0"
+        },
+        {
+          "operations": [
+            "M12",
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "child": "(3,0,0,d-1,0)",
+          "dfa_profile": {
+            "u": "EEENNN",
+            "b": -1,
+            "q": 2,
+            "seed_length": 2,
+            "r": 2,
+            "ee_state": 2,
+            "v": "NN",
+            "state": 2,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": true,
+          "claim_text": "0"
+        },
+        {
+          "operations": [
+            "M56",
+            "drop"
+          ],
+          "child": "(3,0,0,0,d-1)",
+          "dfa_profile": {
+            "u": "EEENNNN",
+            "b": -1,
+            "q": 5,
+            "seed_length": 2,
+            "r": 5,
+            "ee_state": 5,
+            "v": "N",
+            "state": 2,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": true,
+          "claim_text": "0"
+        }
+      ],
+      "affine_collision_equations": [
+        {
+          "left": "(2,0,0,0,d-1,0)",
+          "right": "(3,0,0,0,d-2,0)",
+          "equations_equal_zero": [
+            "-1",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(2,0,0,0,d-1,0)",
+          "right": "(3,0,0,d-1,0)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(2,0,0,0,d-1,0)",
+          "right": "(3,0,0,0,d-1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(3,0,0,0,d-2,0)",
+          "right": "(3,0,0,d-1,0)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(3,0,0,0,d-2,0)",
+          "right": "(3,0,0,0,d-1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(3,0,0,d-1,0)",
+          "right": "(3,0,0,0,d-1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "d-1",
+            "-d+1"
+          ],
+          "candidate_d": "1",
+          "reason": "exact candidate outside odd d>=3",
+          "domain_intersection_empty": true
+        }
+      ]
+    },
+    "B": {
+      "source": "(3,0,0,0,d,1)",
+      "source_profile": {
+        "u": "EEENNNN",
+        "b": 0,
+        "q": 5,
+        "seed_length": 3,
+        "r": 8,
+        "ee_state": 8,
+        "v": "NEN",
+        "state": 5,
+        "proof_domain": "d=3+2k, integer k>=0"
+      },
+      "raw_count": 9,
+      "distinct_count": 6,
+      "pair_count": 15,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "child": "(2,0,0,0,d,1)",
+          "dfa_profile": {
+            "u": "EENNNN",
+            "b": 0,
+            "q": 2,
+            "seed_length": 3,
+            "r": 4,
+            "ee_state": 4,
+            "v": "NEN",
+            "state": 2,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": true,
+          "claim_text": "P, value 0"
+        },
+        {
+          "operations": [
+            "D5"
+          ],
+          "child": "(3,0,0,0,d-1,1)",
+          "dfa_profile": {
+            "u": "EEENNNN",
+            "b": -1,
+            "q": 5,
+            "seed_length": 2,
+            "r": 5,
+            "ee_state": 5,
+            "v": "NEN",
+            "state": 8,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": false,
+          "claim_text": "Its D6 reaches E_d=1 by (3)"
+        },
+        {
+          "operations": [
+            "D6"
+          ],
+          "child": "(3,0,0,0,d,0)",
+          "dfa_profile": {
+            "u": "EEENNNN",
+            "b": 0,
+            "q": 5,
+            "seed_length": 3,
+            "r": 8,
+            "ee_state": 8,
+            "v": "NN",
+            "state": 2,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": true,
+          "claim_text": "P, value 0"
+        },
+        {
+          "operations": [
+            "M12",
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "child": "(3,0,0,d,1)",
+          "dfa_profile": {
+            "u": "EEENNN",
+            "b": 0,
+            "q": 2,
+            "seed_length": 3,
+            "r": 4,
+            "ee_state": 4,
+            "v": "NEN",
+            "state": 2,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": true,
+          "claim_text": "P, value 0"
+        },
+        {
+          "operations": [
+            "M56"
+          ],
+          "child": "(3,0,0,0,d+1)",
+          "dfa_profile": {
+            "u": "EEENNNN",
+            "b": 1,
+            "q": 5,
+            "seed_length": 4,
+            "r": 5,
+            "ee_state": 5,
+            "v": "N",
+            "state": 2,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": true,
+          "claim_text": "P, value 0"
+        },
+        {
+          "operations": [
+            "drop"
+          ],
+          "child": "(3,0,0,0,d)",
+          "dfa_profile": {
+            "u": "EEENNNN",
+            "b": 0,
+            "q": 5,
+            "seed_length": 3,
+            "r": 8,
+            "ee_state": 8,
+            "v": "N",
+            "state": 5,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": false,
+          "claim_text": "Its D1 reaches (2,0,0,0,d)=1 by Jold"
+        }
+      ],
+      "affine_collision_equations": [
+        {
+          "left": "(2,0,0,0,d,1)",
+          "right": "(3,0,0,0,d-1,1)",
+          "equations_equal_zero": [
+            "-1",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(2,0,0,0,d,1)",
+          "right": "(3,0,0,0,d,0)",
+          "equations_equal_zero": [
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(2,0,0,0,d,1)",
+          "right": "(3,0,0,d,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(2,0,0,0,d,1)",
+          "right": "(3,0,0,0,d+1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(2,0,0,0,d,1)",
+          "right": "(3,0,0,0,d)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(3,0,0,0,d-1,1)",
+          "right": "(3,0,0,0,d,0)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(3,0,0,0,d-1,1)",
+          "right": "(3,0,0,d,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(3,0,0,0,d-1,1)",
+          "right": "(3,0,0,0,d+1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(3,0,0,0,d-1,1)",
+          "right": "(3,0,0,0,d)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(3,0,0,0,d,0)",
+          "right": "(3,0,0,d,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(3,0,0,0,d,0)",
+          "right": "(3,0,0,0,d+1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(3,0,0,0,d,0)",
+          "right": "(3,0,0,0,d)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(3,0,0,d,1)",
+          "right": "(3,0,0,0,d+1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "d",
+            "-d"
+          ],
+          "candidate_d": "0",
+          "reason": "exact candidate outside odd d>=3",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(3,0,0,d,1)",
+          "right": "(3,0,0,0,d)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "d",
+            "-d+1"
+          ],
+          "candidate_d": "0",
+          "reason": "inconsistent simultaneous equations",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(3,0,0,0,d+1)",
+          "right": "(3,0,0,0,d)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          "reason": "contradiction 1=0",
+          "domain_intersection_empty": true
+        }
+      ]
+    },
+    "M": {
+      "source": "(1,2,0,0,0,d,1)",
+      "source_profile": {
+        "u": "ENEENNNN",
+        "b": 0,
+        "q": 9,
+        "seed_length": 3,
+        "r": 11,
+        "ee_state": 11,
+        "v": "NEN",
+        "state": 9,
+        "proof_domain": "d=3+2k, integer k>=0"
+      },
+      "raw_count": 11,
+      "distinct_count": 8,
+      "pair_count": 28,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "child": "(2,0,0,0,d,1)",
+          "dfa_profile": {
+            "u": "EENNNN",
+            "b": 0,
+            "q": 2,
+            "seed_length": 3,
+            "r": 4,
+            "ee_state": 4,
+            "v": "NEN",
+            "state": 2,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": true,
+          "claim_text": "P, value 0"
+        },
+        {
+          "operations": [
+            "D2"
+          ],
+          "child": "(1,1,0,0,0,d,1)",
+          "dfa_profile": {
+            "u": "ENENNNN",
+            "b": 0,
+            "q": 13,
+            "seed_length": 3,
+            "r": 15,
+            "ee_state": 15,
+            "v": "NEN",
+            "state": 12,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": false,
+          "claim_text": "Its D1 reaches (1,0,0,0,d,1)=2 by F3"
+        },
+        {
+          "operations": [
+            "D6"
+          ],
+          "child": "(1,2,0,0,0,d-1,1)",
+          "dfa_profile": {
+            "u": "ENEENNNN",
+            "b": -1,
+            "q": 9,
+            "seed_length": 2,
+            "r": 9,
+            "ee_state": 9,
+            "v": "NEN",
+            "state": 12,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": false,
+          "claim_text": "Its D6 reaches M_(d-2)=2 by induction"
+        },
+        {
+          "operations": [
+            "D7"
+          ],
+          "child": "(1,2,0,0,0,d,0)",
+          "dfa_profile": {
+            "u": "ENEENNNN",
+            "b": 0,
+            "q": 9,
+            "seed_length": 3,
+            "r": 11,
+            "ee_state": 11,
+            "v": "NN",
+            "state": 12,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": false,
+          "claim_text": "Its D1 reaches (2,0,0,0,d,0)=2 by Kold"
+        },
+        {
+          "operations": [
+            "M12"
+          ],
+          "child": "(3,0,0,0,d,1)",
+          "dfa_profile": {
+            "u": "EEENNNN",
+            "b": 0,
+            "q": 5,
+            "seed_length": 3,
+            "r": 8,
+            "ee_state": 8,
+            "v": "NEN",
+            "state": 5,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": false,
+          "claim_text": "Exactly 1 by (4)"
+        },
+        {
+          "operations": [
+            "M23",
+            "M34",
+            "M45",
+            "M56"
+          ],
+          "child": "(1,2,0,0,d,1)",
+          "dfa_profile": {
+            "u": "ENEENNN",
+            "b": 0,
+            "q": 12,
+            "seed_length": 3,
+            "r": 15,
+            "ee_state": 15,
+            "v": "NEN",
+            "state": 12,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": false,
+          "claim_text": "Its D1 reaches (2,0,0,d,1)=2 by Dold"
+        },
+        {
+          "operations": [
+            "M67"
+          ],
+          "child": "(1,2,0,0,0,d+1)",
+          "dfa_profile": {
+            "u": "ENEENNNN",
+            "b": 1,
+            "q": 9,
+            "seed_length": 4,
+            "r": 9,
+            "ee_state": 9,
+            "v": "N",
+            "state": 12,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": false,
+          "claim_text": "Its D1 reaches A_d=2 by (2)"
+        },
+        {
+          "operations": [
+            "drop"
+          ],
+          "child": "(1,2,0,0,0,d)",
+          "dfa_profile": {
+            "u": "ENEENNNN",
+            "b": 0,
+            "q": 9,
+            "seed_length": 3,
+            "r": 11,
+            "ee_state": 11,
+            "v": "N",
+            "state": 14,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": true,
+          "claim_text": "P, value 0"
+        }
+      ],
+      "affine_collision_equations": [
+        {
+          "left": "(2,0,0,0,d,1)",
+          "right": "(1,1,0,0,0,d,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(2,0,0,0,d,1)",
+          "right": "(1,2,0,0,0,d-1,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(2,0,0,0,d,1)",
+          "right": "(1,2,0,0,0,d,0)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(2,0,0,0,d,1)",
+          "right": "(3,0,0,0,d,1)",
+          "equations_equal_zero": [
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(2,0,0,0,d,1)",
+          "right": "(1,2,0,0,d,1)",
+          "equations_equal_zero": [
+            "1",
+            "-2",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction 1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(2,0,0,0,d,1)",
+          "right": "(1,2,0,0,0,d+1)",
+          "equations_equal_zero": [
+            "1",
+            "-2",
+            "0",
+            "0",
+            "d",
+            "-d"
+          ],
+          "reason": "contradiction 1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(2,0,0,0,d,1)",
+          "right": "(1,2,0,0,0,d)",
+          "equations_equal_zero": [
+            "1",
+            "-2",
+            "0",
+            "0",
+            "d",
+            "-d+1"
+          ],
+          "reason": "contradiction 1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,1)",
+          "right": "(1,2,0,0,0,d-1,1)",
+          "equations_equal_zero": [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,1)",
+          "right": "(1,2,0,0,0,d,0)",
+          "equations_equal_zero": [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,1)",
+          "right": "(3,0,0,0,d,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,1)",
+          "right": "(1,2,0,0,d,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,1)",
+          "right": "(1,2,0,0,0,d+1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,1)",
+          "right": "(1,2,0,0,0,d)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,2,0,0,0,d-1,1)",
+          "right": "(1,2,0,0,0,d,0)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,2,0,0,0,d-1,1)",
+          "right": "(3,0,0,0,d,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,2,0,0,0,d-1,1)",
+          "right": "(1,2,0,0,d,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,2,0,0,0,d-1,1)",
+          "right": "(1,2,0,0,0,d+1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,2,0,0,0,d-1,1)",
+          "right": "(1,2,0,0,0,d)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,2,0,0,0,d,0)",
+          "right": "(3,0,0,0,d,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,2,0,0,0,d,0)",
+          "right": "(1,2,0,0,d,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,2,0,0,0,d,0)",
+          "right": "(1,2,0,0,0,d+1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,2,0,0,0,d,0)",
+          "right": "(1,2,0,0,0,d)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(3,0,0,0,d,1)",
+          "right": "(1,2,0,0,d,1)",
+          "equations_equal_zero": [
+            "2",
+            "-2",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction 2=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(3,0,0,0,d,1)",
+          "right": "(1,2,0,0,0,d+1)",
+          "equations_equal_zero": [
+            "2",
+            "-2",
+            "0",
+            "0",
+            "d",
+            "-d"
+          ],
+          "reason": "contradiction 2=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(3,0,0,0,d,1)",
+          "right": "(1,2,0,0,0,d)",
+          "equations_equal_zero": [
+            "2",
+            "-2",
+            "0",
+            "0",
+            "d",
+            "-d+1"
+          ],
+          "reason": "contradiction 2=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,2,0,0,d,1)",
+          "right": "(1,2,0,0,0,d+1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "d",
+            "-d"
+          ],
+          "candidate_d": "0",
+          "reason": "exact candidate outside odd d>=3",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,2,0,0,d,1)",
+          "right": "(1,2,0,0,0,d)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "d",
+            "-d+1"
+          ],
+          "candidate_d": "0",
+          "reason": "inconsistent simultaneous equations",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,2,0,0,0,d+1)",
+          "right": "(1,2,0,0,0,d)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          "reason": "contradiction 1=0",
+          "domain_intersection_empty": true
+        }
+      ]
+    },
+    "K": {
+      "source": "(1,1,1,0,0,0,d,1)",
+      "source_profile": {
+        "u": "ENENENNNN",
+        "b": 0,
+        "q": 7,
+        "seed_length": 3,
+        "r": 8,
+        "ee_state": 8,
+        "v": "NEN",
+        "state": 5,
+        "proof_domain": "d=3+2k, integer k>=0"
+      },
+      "raw_count": 13,
+      "distinct_count": 10,
+      "pair_count": 45,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "child": "(1,1,0,0,0,d,1)",
+          "dfa_profile": {
+            "u": "ENENNNN",
+            "b": 0,
+            "q": 13,
+            "seed_length": 3,
+            "r": 15,
+            "ee_state": 15,
+            "v": "NEN",
+            "state": 12,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": false,
+          "claim_text": "Its D1 reaches F3(d)=2, so this child avoids two"
+        },
+        {
+          "operations": [
+            "D2"
+          ],
+          "child": "(1,0,1,0,0,0,d,1)",
+          "dfa_profile": {
+            "u": "ENNENNNN",
+            "b": 0,
+            "q": 2,
+            "seed_length": 3,
+            "r": 4,
+            "ee_state": 4,
+            "v": "NEN",
+            "state": 2,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": true,
+          "claim_text": "P, value 0"
+        },
+        {
+          "operations": [
+            "D3"
+          ],
+          "child": "(1,1,0,0,0,0,d,1)",
+          "dfa_profile": {
+            "u": "ENENNNNN",
+            "b": 0,
+            "q": 10,
+            "seed_length": 3,
+            "r": 4,
+            "ee_state": 4,
+            "v": "NEN",
+            "state": 2,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": true,
+          "claim_text": "P, value 0"
+        },
+        {
+          "operations": [
+            "D7"
+          ],
+          "child": "(1,1,1,0,0,0,d-1,1)",
+          "dfa_profile": {
+            "u": "ENENENNNN",
+            "b": -1,
+            "q": 7,
+            "seed_length": 2,
+            "r": 5,
+            "ee_state": 5,
+            "v": "NEN",
+            "state": 8,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": false,
+          "claim_text": "No exact value assigned here"
+        },
+        {
+          "operations": [
+            "D8"
+          ],
+          "child": "(1,1,1,0,0,0,d,0)",
+          "dfa_profile": {
+            "u": "ENENENNNN",
+            "b": 0,
+            "q": 7,
+            "seed_length": 3,
+            "r": 8,
+            "ee_state": 8,
+            "v": "NN",
+            "state": 2,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": true,
+          "claim_text": "P, value 0"
+        },
+        {
+          "operations": [
+            "M12"
+          ],
+          "child": "(2,1,0,0,0,d,1)",
+          "dfa_profile": {
+            "u": "EENENNNN",
+            "b": 0,
+            "q": 2,
+            "seed_length": 3,
+            "r": 4,
+            "ee_state": 4,
+            "v": "NEN",
+            "state": 2,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": true,
+          "claim_text": "P, value 0"
+        },
+        {
+          "operations": [
+            "M23"
+          ],
+          "child": "(1,2,0,0,0,d,1)",
+          "dfa_profile": {
+            "u": "ENEENNNN",
+            "b": 0,
+            "q": 9,
+            "seed_length": 3,
+            "r": 11,
+            "ee_state": 11,
+            "v": "NEN",
+            "state": 9,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": false,
+          "claim_text": "Exactly 2 by (6)"
+        },
+        {
+          "operations": [
+            "M34",
+            "M45",
+            "M56",
+            "M67"
+          ],
+          "child": "(1,1,1,0,0,d,1)",
+          "dfa_profile": {
+            "u": "ENENENNN",
+            "b": 0,
+            "q": 3,
+            "seed_length": 3,
+            "r": 11,
+            "ee_state": 11,
+            "v": "NEN",
+            "state": 9,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": false,
+          "claim_text": "No exact value assigned here"
+        },
+        {
+          "operations": [
+            "M78"
+          ],
+          "child": "(1,1,1,0,0,0,d+1)",
+          "dfa_profile": {
+            "u": "ENENENNNN",
+            "b": 1,
+            "q": 7,
+            "seed_length": 4,
+            "r": 5,
+            "ee_state": 5,
+            "v": "N",
+            "state": 2,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": true,
+          "claim_text": "P, value 0"
+        },
+        {
+          "operations": [
+            "drop"
+          ],
+          "child": "(1,1,1,0,0,0,d)",
+          "dfa_profile": {
+            "u": "ENENENNNN",
+            "b": 0,
+            "q": 7,
+            "seed_length": 3,
+            "r": 8,
+            "ee_state": 8,
+            "v": "N",
+            "state": 5,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": false,
+          "claim_text": "Its D1 reaches (1,1,0,0,0,d)=2 by Lold, so this child avoids two"
+        }
+      ],
+      "affine_collision_equations": [
+        {
+          "left": "(1,1,0,0,0,d,1)",
+          "right": "(1,0,1,0,0,0,d,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,1)",
+          "right": "(1,1,0,0,0,0,d,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,1)",
+          "right": "(1,1,1,0,0,0,d-1,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,1)",
+          "right": "(1,1,1,0,0,0,d,0)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,1)",
+          "right": "(2,1,0,0,0,d,1)",
+          "equations_equal_zero": [
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,1)",
+          "right": "(1,2,0,0,0,d,1)",
+          "equations_equal_zero": [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,1)",
+          "right": "(1,1,1,0,0,d,1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,1)",
+          "right": "(1,1,1,0,0,0,d+1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "d",
+            "-d"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,1)",
+          "right": "(1,1,1,0,0,0,d)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "d",
+            "-d+1"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,1)",
+          "right": "(1,1,0,0,0,0,d,1)",
+          "equations_equal_zero": [
+            "0",
+            "-1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,1)",
+          "right": "(1,1,1,0,0,0,d-1,1)",
+          "equations_equal_zero": [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,1)",
+          "right": "(1,1,1,0,0,0,d,0)",
+          "equations_equal_zero": [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,1)",
+          "right": "(2,1,0,0,0,d,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,1)",
+          "right": "(1,2,0,0,0,d,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,1)",
+          "right": "(1,1,1,0,0,d,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,1)",
+          "right": "(1,1,1,0,0,0,d+1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,1)",
+          "right": "(1,1,1,0,0,0,d)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,0,d,1)",
+          "right": "(1,1,1,0,0,0,d-1,1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,0,d,1)",
+          "right": "(1,1,1,0,0,0,d,0)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,0,d,1)",
+          "right": "(2,1,0,0,0,d,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,0,d,1)",
+          "right": "(1,2,0,0,0,d,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,0,d,1)",
+          "right": "(1,1,1,0,0,d,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,0,d,1)",
+          "right": "(1,1,1,0,0,0,d+1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,0,d,1)",
+          "right": "(1,1,1,0,0,0,d)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d-1,1)",
+          "right": "(1,1,1,0,0,0,d,0)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d-1,1)",
+          "right": "(2,1,0,0,0,d,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d-1,1)",
+          "right": "(1,2,0,0,0,d,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d-1,1)",
+          "right": "(1,1,1,0,0,d,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d-1,1)",
+          "right": "(1,1,1,0,0,0,d+1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d-1,1)",
+          "right": "(1,1,1,0,0,0,d)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d,0)",
+          "right": "(2,1,0,0,0,d,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d,0)",
+          "right": "(1,2,0,0,0,d,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d,0)",
+          "right": "(1,1,1,0,0,d,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d,0)",
+          "right": "(1,1,1,0,0,0,d+1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d,0)",
+          "right": "(1,1,1,0,0,0,d)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(2,1,0,0,0,d,1)",
+          "right": "(1,2,0,0,0,d,1)",
+          "equations_equal_zero": [
+            "1",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction 1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(2,1,0,0,0,d,1)",
+          "right": "(1,1,1,0,0,d,1)",
+          "equations_equal_zero": [
+            "1",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction 1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(2,1,0,0,0,d,1)",
+          "right": "(1,1,1,0,0,0,d+1)",
+          "equations_equal_zero": [
+            "1",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "d",
+            "-d"
+          ],
+          "reason": "contradiction 1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(2,1,0,0,0,d,1)",
+          "right": "(1,1,1,0,0,0,d)",
+          "equations_equal_zero": [
+            "1",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "d",
+            "-d+1"
+          ],
+          "reason": "contradiction 1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,2,0,0,0,d,1)",
+          "right": "(1,1,1,0,0,d,1)",
+          "equations_equal_zero": [
+            "0",
+            "1",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction 1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,2,0,0,0,d,1)",
+          "right": "(1,1,1,0,0,0,d+1)",
+          "equations_equal_zero": [
+            "0",
+            "1",
+            "-1",
+            "0",
+            "0",
+            "d",
+            "-d"
+          ],
+          "reason": "contradiction 1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,2,0,0,0,d,1)",
+          "right": "(1,1,1,0,0,0,d)",
+          "equations_equal_zero": [
+            "0",
+            "1",
+            "-1",
+            "0",
+            "0",
+            "d",
+            "-d+1"
+          ],
+          "reason": "contradiction 1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,d,1)",
+          "right": "(1,1,1,0,0,0,d+1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "d",
+            "-d"
+          ],
+          "candidate_d": "0",
+          "reason": "exact candidate outside odd d>=3",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,d,1)",
+          "right": "(1,1,1,0,0,0,d)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "d",
+            "-d+1"
+          ],
+          "candidate_d": "0",
+          "reason": "inconsistent simultaneous equations",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d+1)",
+          "right": "(1,1,1,0,0,0,d)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          "reason": "contradiction 1=0",
+          "domain_intersection_empty": true
+        }
+      ]
+    },
+    "U": {
+      "source": "(1,1,1,0,0,0,d,1,1)",
+      "source_profile": {
+        "u": "ENENENNNN",
+        "b": 0,
+        "q": 7,
+        "seed_length": 3,
+        "r": 8,
+        "ee_state": 8,
+        "v": "NENEN",
+        "state": 5,
+        "proof_domain": "d=3+2k, integer k>=0"
+      },
+      "raw_count": 15,
+      "distinct_count": 12,
+      "pair_count": 66,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "child": "(1,1,0,0,0,d,1,1)",
+          "dfa_profile": {
+            "u": "ENENNNN",
+            "b": 0,
+            "q": 13,
+            "seed_length": 3,
+            "r": 15,
+            "ee_state": 15,
+            "v": "NENEN",
+            "state": 12,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": false,
+          "claim_text": "Non-P; exact value unassigned"
+        },
+        {
+          "operations": [
+            "D2"
+          ],
+          "child": "(1,0,1,0,0,0,d,1,1)",
+          "dfa_profile": {
+            "u": "ENNENNNN",
+            "b": 0,
+            "q": 2,
+            "seed_length": 3,
+            "r": 4,
+            "ee_state": 4,
+            "v": "NENEN",
+            "state": 8,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": false,
+          "claim_text": "Non-P; exact value unassigned"
+        },
+        {
+          "operations": [
+            "D3"
+          ],
+          "child": "(1,1,0,0,0,0,d,1,1)",
+          "dfa_profile": {
+            "u": "ENENNNNN",
+            "b": 0,
+            "q": 10,
+            "seed_length": 3,
+            "r": 4,
+            "ee_state": 4,
+            "v": "NENEN",
+            "state": 8,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": false,
+          "claim_text": "Non-P; exact value unassigned"
+        },
+        {
+          "operations": [
+            "D7"
+          ],
+          "child": "(1,1,1,0,0,0,d-1,1,1)",
+          "dfa_profile": {
+            "u": "ENENENNNN",
+            "b": -1,
+            "q": 7,
+            "seed_length": 2,
+            "r": 5,
+            "ee_state": 5,
+            "v": "NENEN",
+            "state": 2,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": true,
+          "claim_text": "P, value 0"
+        },
+        {
+          "operations": [
+            "D8"
+          ],
+          "child": "(1,1,1,0,0,0,d,0,1)",
+          "dfa_profile": {
+            "u": "ENENENNNN",
+            "b": 0,
+            "q": 7,
+            "seed_length": 3,
+            "r": 8,
+            "ee_state": 8,
+            "v": "NNEN",
+            "state": 8,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": false,
+          "claim_text": "Non-P; exact value unassigned"
+        },
+        {
+          "operations": [
+            "D9"
+          ],
+          "child": "(1,1,1,0,0,0,d,1,0)",
+          "dfa_profile": {
+            "u": "ENENENNNN",
+            "b": 0,
+            "q": 7,
+            "seed_length": 3,
+            "r": 8,
+            "ee_state": 8,
+            "v": "NENN",
+            "state": 2,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": true,
+          "claim_text": "P, value 0"
+        },
+        {
+          "operations": [
+            "M12"
+          ],
+          "child": "(2,1,0,0,0,d,1,1)",
+          "dfa_profile": {
+            "u": "EENENNNN",
+            "b": 0,
+            "q": 2,
+            "seed_length": 3,
+            "r": 4,
+            "ee_state": 4,
+            "v": "NENEN",
+            "state": 8,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": false,
+          "claim_text": "Non-P; exact value unassigned"
+        },
+        {
+          "operations": [
+            "M23"
+          ],
+          "child": "(1,2,0,0,0,d,1,1)",
+          "dfa_profile": {
+            "u": "ENEENNNN",
+            "b": 0,
+            "q": 9,
+            "seed_length": 3,
+            "r": 11,
+            "ee_state": 11,
+            "v": "NENEN",
+            "state": 14,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": true,
+          "claim_text": "P, value 0"
+        },
+        {
+          "operations": [
+            "M34",
+            "M45",
+            "M56",
+            "M67"
+          ],
+          "child": "(1,1,1,0,0,d,1,1)",
+          "dfa_profile": {
+            "u": "ENENENNN",
+            "b": 0,
+            "q": 3,
+            "seed_length": 3,
+            "r": 11,
+            "ee_state": 11,
+            "v": "NENEN",
+            "state": 14,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": true,
+          "claim_text": "P, value 0"
+        },
+        {
+          "operations": [
+            "M78"
+          ],
+          "child": "(1,1,1,0,0,0,d+1,1)",
+          "dfa_profile": {
+            "u": "ENENENNNN",
+            "b": 1,
+            "q": 7,
+            "seed_length": 4,
+            "r": 5,
+            "ee_state": 5,
+            "v": "NEN",
+            "state": 8,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": false,
+          "claim_text": "Non-P; exact value unassigned"
+        },
+        {
+          "operations": [
+            "M89"
+          ],
+          "child": "(1,1,1,0,0,0,d,2)",
+          "dfa_profile": {
+            "u": "ENENENNNN",
+            "b": 0,
+            "q": 7,
+            "seed_length": 3,
+            "r": 8,
+            "ee_state": 8,
+            "v": "NEEN",
+            "state": 2,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": true,
+          "claim_text": "P, value 0"
+        },
+        {
+          "operations": [
+            "drop"
+          ],
+          "child": "(1,1,1,0,0,0,d,1)",
+          "dfa_profile": {
+            "u": "ENENENNNN",
+            "b": 0,
+            "q": 7,
+            "seed_length": 3,
+            "r": 8,
+            "ee_state": 8,
+            "v": "NEN",
+            "state": 5,
+            "proof_domain": "d=3+2k, integer k>=0"
+          },
+          "accepting": false,
+          "claim_text": "Avoids two by (7)"
+        }
+      ],
+      "affine_collision_equations": [
+        {
+          "left": "(1,1,0,0,0,d,1,1)",
+          "right": "(1,0,1,0,0,0,d,1,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,1,1)",
+          "right": "(1,1,0,0,0,0,d,1,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,1,1)",
+          "right": "(1,1,1,0,0,0,d-1,1,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,1,1)",
+          "right": "(1,1,1,0,0,0,d,0,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,1,1)",
+          "right": "(1,1,1,0,0,0,d,1,0)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,1,1)",
+          "right": "(2,1,0,0,0,d,1,1)",
+          "equations_equal_zero": [
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,1,1)",
+          "right": "(1,2,0,0,0,d,1,1)",
+          "equations_equal_zero": [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,1,1)",
+          "right": "(1,1,1,0,0,d,1,1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,1,1)",
+          "right": "(1,1,1,0,0,0,d+1,1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "d",
+            "-d",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,1,1)",
+          "right": "(1,1,1,0,0,0,d,2)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "d",
+            "-d+1",
+            "-1"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,1,1)",
+          "right": "(1,1,1,0,0,0,d,1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "d",
+            "-d+1",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,1,1)",
+          "right": "(1,1,0,0,0,0,d,1,1)",
+          "equations_equal_zero": [
+            "0",
+            "-1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,1,1)",
+          "right": "(1,1,1,0,0,0,d-1,1,1)",
+          "equations_equal_zero": [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,1,1)",
+          "right": "(1,1,1,0,0,0,d,0,1)",
+          "equations_equal_zero": [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,1,1)",
+          "right": "(1,1,1,0,0,0,d,1,0)",
+          "equations_equal_zero": [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,1,1)",
+          "right": "(2,1,0,0,0,d,1,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,1,1)",
+          "right": "(1,2,0,0,0,d,1,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,1,1)",
+          "right": "(1,1,1,0,0,d,1,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,1,1)",
+          "right": "(1,1,1,0,0,0,d+1,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,1,1)",
+          "right": "(1,1,1,0,0,0,d,2)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,1,1)",
+          "right": "(1,1,1,0,0,0,d,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,0,d,1,1)",
+          "right": "(1,1,1,0,0,0,d-1,1,1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,0,d,1,1)",
+          "right": "(1,1,1,0,0,0,d,0,1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,0,d,1,1)",
+          "right": "(1,1,1,0,0,0,d,1,0)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,0,d,1,1)",
+          "right": "(2,1,0,0,0,d,1,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,0,d,1,1)",
+          "right": "(1,2,0,0,0,d,1,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,0,d,1,1)",
+          "right": "(1,1,1,0,0,d,1,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,0,d,1,1)",
+          "right": "(1,1,1,0,0,0,d+1,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,0,d,1,1)",
+          "right": "(1,1,1,0,0,0,d,2)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,0,d,1,1)",
+          "right": "(1,1,1,0,0,0,d,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d-1,1,1)",
+          "right": "(1,1,1,0,0,0,d,0,1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "1",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d-1,1,1)",
+          "right": "(1,1,1,0,0,0,d,1,0)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d-1,1,1)",
+          "right": "(2,1,0,0,0,d,1,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d-1,1,1)",
+          "right": "(1,2,0,0,0,d,1,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d-1,1,1)",
+          "right": "(1,1,1,0,0,d,1,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d-1,1,1)",
+          "right": "(1,1,1,0,0,0,d+1,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d-1,1,1)",
+          "right": "(1,1,1,0,0,0,d,2)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d-1,1,1)",
+          "right": "(1,1,1,0,0,0,d,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d,0,1)",
+          "right": "(1,1,1,0,0,0,d,1,0)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d,0,1)",
+          "right": "(2,1,0,0,0,d,1,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d,0,1)",
+          "right": "(1,2,0,0,0,d,1,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d,0,1)",
+          "right": "(1,1,1,0,0,d,1,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d,0,1)",
+          "right": "(1,1,1,0,0,0,d+1,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d,0,1)",
+          "right": "(1,1,1,0,0,0,d,2)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d,0,1)",
+          "right": "(1,1,1,0,0,0,d,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d,1,0)",
+          "right": "(2,1,0,0,0,d,1,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d,1,0)",
+          "right": "(1,2,0,0,0,d,1,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d,1,0)",
+          "right": "(1,1,1,0,0,d,1,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d,1,0)",
+          "right": "(1,1,1,0,0,0,d+1,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d,1,0)",
+          "right": "(1,1,1,0,0,0,d,2)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d,1,0)",
+          "right": "(1,1,1,0,0,0,d,1)",
+          "reason": "different lengths",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(2,1,0,0,0,d,1,1)",
+          "right": "(1,2,0,0,0,d,1,1)",
+          "equations_equal_zero": [
+            "1",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction 1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(2,1,0,0,0,d,1,1)",
+          "right": "(1,1,1,0,0,d,1,1)",
+          "equations_equal_zero": [
+            "1",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction 1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(2,1,0,0,0,d,1,1)",
+          "right": "(1,1,1,0,0,0,d+1,1)",
+          "equations_equal_zero": [
+            "1",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "d",
+            "-d",
+            "0"
+          ],
+          "reason": "contradiction 1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(2,1,0,0,0,d,1,1)",
+          "right": "(1,1,1,0,0,0,d,2)",
+          "equations_equal_zero": [
+            "1",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "d",
+            "-d+1",
+            "-1"
+          ],
+          "reason": "contradiction 1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(2,1,0,0,0,d,1,1)",
+          "right": "(1,1,1,0,0,0,d,1)",
+          "equations_equal_zero": [
+            "1",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "d",
+            "-d+1",
+            "0"
+          ],
+          "reason": "contradiction 1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,2,0,0,0,d,1,1)",
+          "right": "(1,1,1,0,0,d,1,1)",
+          "equations_equal_zero": [
+            "0",
+            "1",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction 1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,2,0,0,0,d,1,1)",
+          "right": "(1,1,1,0,0,0,d+1,1)",
+          "equations_equal_zero": [
+            "0",
+            "1",
+            "-1",
+            "0",
+            "0",
+            "d",
+            "-d",
+            "0"
+          ],
+          "reason": "contradiction 1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,2,0,0,0,d,1,1)",
+          "right": "(1,1,1,0,0,0,d,2)",
+          "equations_equal_zero": [
+            "0",
+            "1",
+            "-1",
+            "0",
+            "0",
+            "d",
+            "-d+1",
+            "-1"
+          ],
+          "reason": "contradiction 1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,2,0,0,0,d,1,1)",
+          "right": "(1,1,1,0,0,0,d,1)",
+          "equations_equal_zero": [
+            "0",
+            "1",
+            "-1",
+            "0",
+            "0",
+            "d",
+            "-d+1",
+            "0"
+          ],
+          "reason": "contradiction 1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,d,1,1)",
+          "right": "(1,1,1,0,0,0,d+1,1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "d",
+            "-d",
+            "0"
+          ],
+          "candidate_d": "0",
+          "reason": "exact candidate outside odd d>=3",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,d,1,1)",
+          "right": "(1,1,1,0,0,0,d,2)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "d",
+            "-d+1",
+            "-1"
+          ],
+          "reason": "contradiction -1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,d,1,1)",
+          "right": "(1,1,1,0,0,0,d,1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "d",
+            "-d+1",
+            "0"
+          ],
+          "candidate_d": "0",
+          "reason": "inconsistent simultaneous equations",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d+1,1)",
+          "right": "(1,1,1,0,0,0,d,2)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "-1"
+          ],
+          "reason": "contradiction 1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d+1,1)",
+          "right": "(1,1,1,0,0,0,d,1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          "reason": "contradiction 1=0",
+          "domain_intersection_empty": true
+        },
+        {
+          "left": "(1,1,1,0,0,0,d,2)",
+          "right": "(1,1,1,0,0,0,d,1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          "reason": "contradiction 1=0",
+          "domain_intersection_empty": true
+        }
+      ]
+    }
+  },
+  "literal_edges": [
+    {
+      "label": "B.D5",
+      "source": "(3,0,0,0,d-1,1)",
+      "operation": "D6",
+      "target": "(3,0,0,0,d-1,0)",
+      "contract_and_domain": "E=1; even d-1>=2",
+      "legal_for_all_odd_d_ge_3": true
+    },
+    {
+      "label": "B.drop",
+      "source": "(3,0,0,0,d)",
+      "operation": "D1",
+      "target": "(2,0,0,0,d)",
+      "contract_and_domain": "Jold=1; positive odd d>=3",
+      "legal_for_all_odd_d_ge_3": true
+    },
+    {
+      "label": "M.D2",
+      "source": "(1,1,0,0,0,d,1)",
+      "operation": "D1",
+      "target": "(1,0,0,0,d,1)",
+      "contract_and_domain": "F3=2; positive odd d>=3",
+      "legal_for_all_odd_d_ge_3": true
+    },
+    {
+      "label": "M.D6",
+      "source": "(1,2,0,0,0,d-1,1)",
+      "operation": "D6",
+      "target": "(1,2,0,0,0,d-2,1)",
+      "contract_and_domain": "M(d-2)=2 by lower-rank induction; odd d-2>=1",
+      "legal_for_all_odd_d_ge_3": true
+    },
+    {
+      "label": "M.D7",
+      "source": "(1,2,0,0,0,d,0)",
+      "operation": "D1",
+      "target": "(2,0,0,0,d,0)",
+      "contract_and_domain": "Kold=2; odd d>=3",
+      "legal_for_all_odd_d_ge_3": true
+    },
+    {
+      "label": "M.zero_merges",
+      "source": "(1,2,0,0,d,1)",
+      "operation": "D1",
+      "target": "(2,0,0,d,1)",
+      "contract_and_domain": "Dold=2; odd d>=3",
+      "legal_for_all_odd_d_ge_3": true
+    },
+    {
+      "label": "M.M67",
+      "source": "(1,2,0,0,0,d+1)",
+      "operation": "D1",
+      "target": "(2,0,0,0,d+1)",
+      "contract_and_domain": "A=2; even d+1>=4",
+      "legal_for_all_odd_d_ge_3": true
+    },
+    {
+      "label": "K.D1",
+      "source": "(1,1,0,0,0,d,1)",
+      "operation": "D1",
+      "target": "(1,0,0,0,d,1)",
+      "contract_and_domain": "F3=2; positive odd d>=3",
+      "legal_for_all_odd_d_ge_3": true
+    },
+    {
+      "label": "K.drop",
+      "source": "(1,1,1,0,0,0,d)",
+      "operation": "D1",
+      "target": "(1,1,0,0,0,d)",
+      "contract_and_domain": "Lold=2; positive odd d>=3",
+      "legal_for_all_odd_d_ge_3": true
+    },
+    {
+      "label": "K decisive edge",
+      "source": "(1,1,1,0,0,0,d,1)",
+      "operation": "M23",
+      "target": "(1,2,0,0,0,d,1)",
+      "contract_and_domain": "M=2; odd d>=3",
+      "legal_for_all_odd_d_ge_3": true
+    },
+    {
+      "label": "U terminal edge",
+      "source": "(1,1,1,0,0,0,d,1,1)",
+      "operation": "drop",
+      "target": "(1,1,1,0,0,0,d,1)",
+      "contract_and_domain": "K avoids two; does not transfer M=2 through two edges",
+      "legal_for_all_odd_d_ge_3": true
+    },
+    {
+      "label": "O local D6 identification",
+      "source": "(1,1,1,0,0,1,d,1,1)",
+      "operation": "D6",
+      "target": "(1,1,1,0,0,0,d,1,1)",
+      "contract_and_domain": "literal source identification",
+      "legal_for_all_odd_d_ge_3": true
+    }
+  ],
+  "actual_base_conjugation": {
+    "source": "(1,2,0,0,0,1,1)",
+    "word": "ENEENNNNENEN",
+    "reverse_exchange_word": "ENENEEEENNEN",
+    "target": "(1,1,4,0,1)",
+    "target_word": "ENENEEEENNEN",
+    "source_bottom_rows": [
+      1,
+      3,
+      3,
+      3,
+      3,
+      4,
+      5
+    ],
+    "source_column_heights": [
+      7,
+      6,
+      6,
+      2,
+      1
+    ],
+    "conjugate_bottom_rows": [
+      1,
+      2,
+      6,
+      6,
+      7
+    ],
+    "accepted_base_contract": "S2 (3.1): even c>=4 and q>=0; here c=4,q=0"
+  },
+  "induction_rank": {
+    "rank": "(d-1)/2",
+    "step_domain": "d=2n+1, integer n>=1",
+    "reply_parameter": "d-2=2(n-1)+1",
+    "rank_drop": 1,
+    "base": "n=0,d=1",
+    "boundary_reply": "(1,2,0,0,0,2,1) --D6--> (1,2,0,0,0,1,1)",
+    "all_imported_odd_calls": "d>=3",
+    "A_parameter": "d+1 even >=4",
+    "E_parameter": "d-1 even >=2"
+  },
+  "proof_obligation_ledger": {
+    "A": {
+      "zero_rows": [
+        "D1",
+        "M12/M23/M34/M45",
+        "drop"
+      ],
+      "one_witness": "D5=Jold(d)",
+      "all_options_exactly_in": [
+        0,
+        1
+      ],
+      "deduced_value": 2
+    },
+    "E": {
+      "all_four_distinct_rows_zero": true,
+      "zero_witness": "D1",
+      "deduced_value": 1
+    },
+    "B": {
+      "zero_rows": [
+        "D1",
+        "D6",
+        "M12/M23/M34/M45",
+        "M56"
+      ],
+      "nonzero_rows_avoid_one_by_one_step": {
+        "D5": "E(d)=1",
+        "drop": "Jold(d)=1"
+      },
+      "deduced_value": 1
+    },
+    "M": {
+      "zero_rows": [
+        "D1",
+        "drop"
+      ],
+      "one_witness": "M12=B(d)",
+      "remaining_five_rows_avoid_two_by_one_step": {
+        "D2": "F3(d)",
+        "D6": "M(d-2)",
+        "D7": "Kold(d)",
+        "M23/M34/M45/M56": "Dold(d)",
+        "M67": "A(d)"
+      },
+      "actual_base": "conjugate of S2(c=4,q=0)",
+      "deduced_value": 2,
+      "domain": "all odd d>=1"
+    },
+    "K": {
+      "decisive_move": "M23 -> M(d)=2",
+      "deduced_statement": "G(K(d)) != 2"
+    }
+  },
+  "scope": {
+    "U_zero_groups": [
+      [
+        "D7"
+      ],
+      [
+        "D9"
+      ],
+      [
+        "M23"
+      ],
+      [
+        "M34",
+        "M45",
+        "M56",
+        "M67"
+      ],
+      [
+        "M89"
+      ]
+    ],
+    "U_exact_positive_values_unassigned": [
+      [
+        "D1"
+      ],
+      [
+        "D2"
+      ],
+      [
+        "D3"
+      ],
+      [
+        "D8"
+      ],
+      [
+        "M12"
+      ],
+      [
+        "M78"
+      ]
+    ],
+    "U_drop_excludes_two": true,
+    "U_SG_one_witness_established_here": false,
+    "U_avoids_two_proved": false,
+    "O_avoids_two_obligations_removed": 0
+  },
+  "result": "All independently reconstructed obligations agree with the frozen manuscript; the U-D6 exclusion remains open."
+}

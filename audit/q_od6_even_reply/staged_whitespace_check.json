@@ -1,0 +1,29 @@
+{
+  "recorded_utc": "2026-11-30T20:05:39.684847+00:00",
+  "command": [
+    "git",
+    "diff",
+    "--cached",
+    "--check"
+  ],
+  "exit_code": 2,
+  "stdout": "audit/q_od6_even_reply/reviewer/portable_io_changes.diff:6: trailing whitespace.\n+ \naudit/q_od6_even_reply/reviewer/portable_io_changes.diff:13: trailing whitespace.\n+ \naudit/q_od6_even_reply/reviewer/portable_io_changes.diff:51: trailing whitespace.\n+ \naudit/q_od6_even_reply/reviewer/portable_io_changes.diff:66: trailing whitespace.\n+ \naudit/q_od6_even_reply/reviewer/portable_io_changes.diff:88: trailing whitespace.\n+ \naudit/q_od6_even_reply/reviewer/portable_io_changes.diff:132: trailing whitespace.\n+ \nresearch/CRIM4_Q_O_D6_FIRST_DECREMENT_OBSTRUCTION.md:535: new blank line at EOF.\n",
+  "stderr": "",
+  "exact_warning_counts": {
+    "audit/q_od6_even_reply/reviewer/portable_io_changes.diff": 6,
+    "research/CRIM4_Q_O_D6_FIRST_DECREMENT_OBSTRUCTION.md": 1
+  },
+  "disposition": "Retain the accepted frozen bytes. Six context-blank lines belong to the preserved raw review diff; the accepted first-decrement manuscript has one extra final blank line. No mathematical text or independent review artifact is rewritten for cosmetic whitespace.",
+  "affected_artifacts": [
+    {
+      "path": "audit/q_od6_even_reply/reviewer/portable_io_changes.diff",
+      "sha256": "42988333532f14fc03f638c2a8e55880c9914ddc49e088c7d7e6d44dd1db5fb7"
+    },
+    {
+      "path": "research/CRIM4_Q_O_D6_FIRST_DECREMENT_OBSTRUCTION.md",
+      "sha256": "c7e6df9c3f4b0cd2e80b2ffaea771cc7c443b62d37c3ff83205c4b7b66237055"
+    }
+  ],
+  "all_other_publication_files_diff_check_exit_code": 0,
+  "prior_publication_checks_scope": "publication_checks.json records the earlier unstaged git diff --check over the five existing navigation files; this record adds the final staged inspection, including new frozen artifacts."
+}

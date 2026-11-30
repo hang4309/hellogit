@@ -1,0 +1,696 @@
+{
+  "scope": "Exact affine one-step tables, exact pair collision equations, whole-domain DFA seed/EE/suffix identities, specified legal replies and fixed conjugation. No SG evaluation, game-tree recursion, parameter sweep, or old checker execution.",
+  "tables": {
+    "A": {
+      "parent": "(2,0,0,0,d + 1)",
+      "raw_operations": 7,
+      "distinct_children": 4,
+      "pair_comparisons": 6,
+      "rows": [
+        {
+          "operations": "D1",
+          "child": "(1,0,0,0,d + 1)",
+          "profile": {
+            "u": "ENNNN",
+            "q": 7,
+            "seed": 4,
+            "r": 5,
+            "v": "N",
+            "state": 2
+          },
+          "P": true
+        },
+        {
+          "operations": "D5",
+          "child": "(2,0,0,0,d)",
+          "profile": {
+            "u": "EENNNN",
+            "q": 2,
+            "seed": 3,
+            "r": 4,
+            "v": "N",
+            "state": 8
+          },
+          "P": false
+        },
+        {
+          "operations": "M12 M23 M34 M45",
+          "child": "(2,0,0,d + 1)",
+          "profile": {
+            "u": "EENNN",
+            "q": 5,
+            "seed": 4,
+            "r": 5,
+            "v": "N",
+            "state": 2
+          },
+          "P": true
+        },
+        {
+          "operations": "drop",
+          "child": "(2,0,0,0)",
+          "profile": {
+            "word": "EENNNN",
+            "state": 2
+          },
+          "P": true
+        }
+      ]
+    },
+    "E": {
+      "parent": "(3,0,0,0,d - 1,0)",
+      "raw_operations": 8,
+      "distinct_children": 4,
+      "pair_comparisons": 6,
+      "rows": [
+        {
+          "operations": "D1",
+          "child": "(2,0,0,0,d - 1,0)",
+          "profile": {
+            "u": "EENNNN",
+            "q": 2,
+            "seed": 2,
+            "r": 2,
+            "v": "NN",
+            "state": 2
+          },
+          "P": true
+        },
+        {
+          "operations": "D5",
+          "child": "(3,0,0,0,d - 2,0)",
+          "profile": {
+            "u": "EEENNNN",
+            "q": 5,
+            "seed": 1,
+            "r": 8,
+            "v": "NN",
+            "state": 2
+          },
+          "P": true
+        },
+        {
+          "operations": "M12 M23 M34 M45",
+          "child": "(3,0,0,d - 1,0)",
+          "profile": {
+            "u": "EEENNN",
+            "q": 2,
+            "seed": 2,
+            "r": 2,
+            "v": "NN",
+            "state": 2
+          },
+          "P": true
+        },
+        {
+          "operations": "M56 drop",
+          "child": "(3,0,0,0,d - 1)",
+          "profile": {
+            "u": "EEENNNN",
+            "q": 5,
+            "seed": 2,
+            "r": 5,
+            "v": "N",
+            "state": 2
+          },
+          "P": true
+        }
+      ]
+    },
+    "B": {
+      "parent": "(3,0,0,0,d,1)",
+      "raw_operations": 9,
+      "distinct_children": 6,
+      "pair_comparisons": 15,
+      "rows": [
+        {
+          "operations": "D1",
+          "child": "(2,0,0,0,d,1)",
+          "profile": {
+            "u": "EENNNN",
+            "q": 2,
+            "seed": 3,
+            "r": 4,
+            "v": "NEN",
+            "state": 2
+          },
+          "P": true
+        },
+        {
+          "operations": "D5",
+          "child": "(3,0,0,0,d - 1,1)",
+          "profile": {
+            "u": "EEENNNN",
+            "q": 5,
+            "seed": 2,
+            "r": 5,
+            "v": "NEN",
+            "state": 8
+          },
+          "P": false
+        },
+        {
+          "operations": "D6",
+          "child": "(3,0,0,0,d,0)",
+          "profile": {
+            "u": "EEENNNN",
+            "q": 5,
+            "seed": 3,
+            "r": 8,
+            "v": "NN",
+            "state": 2
+          },
+          "P": true
+        },
+        {
+          "operations": "M12 M23 M34 M45",
+          "child": "(3,0,0,d,1)",
+          "profile": {
+            "u": "EEENNN",
+            "q": 2,
+            "seed": 3,
+            "r": 4,
+            "v": "NEN",
+            "state": 2
+          },
+          "P": true
+        },
+        {
+          "operations": "M56",
+          "child": "(3,0,0,0,d + 1)",
+          "profile": {
+            "u": "EEENNNN",
+            "q": 5,
+            "seed": 4,
+            "r": 5,
+            "v": "N",
+            "state": 2
+          },
+          "P": true
+        },
+        {
+          "operations": "drop",
+          "child": "(3,0,0,0,d)",
+          "profile": {
+            "u": "EEENNNN",
+            "q": 5,
+            "seed": 3,
+            "r": 8,
+            "v": "N",
+            "state": 5
+          },
+          "P": false
+        }
+      ]
+    },
+    "M": {
+      "parent": "(1,2,0,0,0,d,1)",
+      "raw_operations": 11,
+      "distinct_children": 8,
+      "pair_comparisons": 28,
+      "rows": [
+        {
+          "operations": "D1",
+          "child": "(2,0,0,0,d,1)",
+          "profile": {
+            "u": "EENNNN",
+            "q": 2,
+            "seed": 3,
+            "r": 4,
+            "v": "NEN",
+            "state": 2
+          },
+          "P": true
+        },
+        {
+          "operations": "D2",
+          "child": "(1,1,0,0,0,d,1)",
+          "profile": {
+            "u": "ENENNNN",
+            "q": 13,
+            "seed": 3,
+            "r": 15,
+            "v": "NEN",
+            "state": 12
+          },
+          "P": false
+        },
+        {
+          "operations": "D6",
+          "child": "(1,2,0,0,0,d - 1,1)",
+          "profile": {
+            "u": "ENEENNNN",
+            "q": 9,
+            "seed": 2,
+            "r": 9,
+            "v": "NEN",
+            "state": 12
+          },
+          "P": false
+        },
+        {
+          "operations": "D7",
+          "child": "(1,2,0,0,0,d,0)",
+          "profile": {
+            "u": "ENEENNNN",
+            "q": 9,
+            "seed": 3,
+            "r": 11,
+            "v": "NN",
+            "state": 12
+          },
+          "P": false
+        },
+        {
+          "operations": "M12",
+          "child": "(3,0,0,0,d,1)",
+          "profile": {
+            "u": "EEENNNN",
+            "q": 5,
+            "seed": 3,
+            "r": 8,
+            "v": "NEN",
+            "state": 5
+          },
+          "P": false
+        },
+        {
+          "operations": "M23 M34 M45 M56",
+          "child": "(1,2,0,0,d,1)",
+          "profile": {
+            "u": "ENEENNN",
+            "q": 12,
+            "seed": 3,
+            "r": 15,
+            "v": "NEN",
+            "state": 12
+          },
+          "P": false
+        },
+        {
+          "operations": "M67",
+          "child": "(1,2,0,0,0,d + 1)",
+          "profile": {
+            "u": "ENEENNNN",
+            "q": 9,
+            "seed": 4,
+            "r": 9,
+            "v": "N",
+            "state": 12
+          },
+          "P": false
+        },
+        {
+          "operations": "drop",
+          "child": "(1,2,0,0,0,d)",
+          "profile": {
+            "u": "ENEENNNN",
+            "q": 9,
+            "seed": 3,
+            "r": 11,
+            "v": "N",
+            "state": 14
+          },
+          "P": true
+        }
+      ]
+    },
+    "K": {
+      "parent": "(1,1,1,0,0,0,d,1)",
+      "raw_operations": 13,
+      "distinct_children": 10,
+      "pair_comparisons": 45,
+      "rows": [
+        {
+          "operations": "D1",
+          "child": "(1,1,0,0,0,d,1)",
+          "profile": {
+            "u": "ENENNNN",
+            "q": 13,
+            "seed": 3,
+            "r": 15,
+            "v": "NEN",
+            "state": 12
+          },
+          "P": false
+        },
+        {
+          "operations": "D2",
+          "child": "(1,0,1,0,0,0,d,1)",
+          "profile": {
+            "u": "ENNENNNN",
+            "q": 2,
+            "seed": 3,
+            "r": 4,
+            "v": "NEN",
+            "state": 2
+          },
+          "P": true
+        },
+        {
+          "operations": "D3",
+          "child": "(1,1,0,0,0,0,d,1)",
+          "profile": {
+            "u": "ENENNNNN",
+            "q": 10,
+            "seed": 3,
+            "r": 4,
+            "v": "NEN",
+            "state": 2
+          },
+          "P": true
+        },
+        {
+          "operations": "D7",
+          "child": "(1,1,1,0,0,0,d - 1,1)",
+          "profile": {
+            "u": "ENENENNNN",
+            "q": 7,
+            "seed": 2,
+            "r": 5,
+            "v": "NEN",
+            "state": 8
+          },
+          "P": false
+        },
+        {
+          "operations": "D8",
+          "child": "(1,1,1,0,0,0,d,0)",
+          "profile": {
+            "u": "ENENENNNN",
+            "q": 7,
+            "seed": 3,
+            "r": 8,
+            "v": "NN",
+            "state": 2
+          },
+          "P": true
+        },
+        {
+          "operations": "M12",
+          "child": "(2,1,0,0,0,d,1)",
+          "profile": {
+            "u": "EENENNNN",
+            "q": 2,
+            "seed": 3,
+            "r": 4,
+            "v": "NEN",
+            "state": 2
+          },
+          "P": true
+        },
+        {
+          "operations": "M23",
+          "child": "(1,2,0,0,0,d,1)",
+          "profile": {
+            "u": "ENEENNNN",
+            "q": 9,
+            "seed": 3,
+            "r": 11,
+            "v": "NEN",
+            "state": 9
+          },
+          "P": false
+        },
+        {
+          "operations": "M34 M45 M56 M67",
+          "child": "(1,1,1,0,0,d,1)",
+          "profile": {
+            "u": "ENENENNN",
+            "q": 3,
+            "seed": 3,
+            "r": 11,
+            "v": "NEN",
+            "state": 9
+          },
+          "P": false
+        },
+        {
+          "operations": "M78",
+          "child": "(1,1,1,0,0,0,d + 1)",
+          "profile": {
+            "u": "ENENENNNN",
+            "q": 7,
+            "seed": 4,
+            "r": 5,
+            "v": "N",
+            "state": 2
+          },
+          "P": true
+        },
+        {
+          "operations": "drop",
+          "child": "(1,1,1,0,0,0,d)",
+          "profile": {
+            "u": "ENENENNNN",
+            "q": 7,
+            "seed": 3,
+            "r": 8,
+            "v": "N",
+            "state": 5
+          },
+          "P": false
+        }
+      ]
+    },
+    "U": {
+      "parent": "(1,1,1,0,0,0,d,1,1)",
+      "raw_operations": 15,
+      "distinct_children": 12,
+      "pair_comparisons": 66,
+      "rows": [
+        {
+          "operations": "D1",
+          "child": "(1,1,0,0,0,d,1,1)",
+          "profile": {
+            "u": "ENENNNN",
+            "q": 13,
+            "seed": 3,
+            "r": 15,
+            "v": "NENEN",
+            "state": 12
+          },
+          "P": false
+        },
+        {
+          "operations": "D2",
+          "child": "(1,0,1,0,0,0,d,1,1)",
+          "profile": {
+            "u": "ENNENNNN",
+            "q": 2,
+            "seed": 3,
+            "r": 4,
+            "v": "NENEN",
+            "state": 8
+          },
+          "P": false
+        },
+        {
+          "operations": "D3",
+          "child": "(1,1,0,0,0,0,d,1,1)",
+          "profile": {
+            "u": "ENENNNNN",
+            "q": 10,
+            "seed": 3,
+            "r": 4,
+            "v": "NENEN",
+            "state": 8
+          },
+          "P": false
+        },
+        {
+          "operations": "D7",
+          "child": "(1,1,1,0,0,0,d - 1,1,1)",
+          "profile": {
+            "u": "ENENENNNN",
+            "q": 7,
+            "seed": 2,
+            "r": 5,
+            "v": "NENEN",
+            "state": 2
+          },
+          "P": true
+        },
+        {
+          "operations": "D8",
+          "child": "(1,1,1,0,0,0,d,0,1)",
+          "profile": {
+            "u": "ENENENNNN",
+            "q": 7,
+            "seed": 3,
+            "r": 8,
+            "v": "NNEN",
+            "state": 8
+          },
+          "P": false
+        },
+        {
+          "operations": "D9",
+          "child": "(1,1,1,0,0,0,d,1,0)",
+          "profile": {
+            "u": "ENENENNNN",
+            "q": 7,
+            "seed": 3,
+            "r": 8,
+            "v": "NENN",
+            "state": 2
+          },
+          "P": true
+        },
+        {
+          "operations": "M12",
+          "child": "(2,1,0,0,0,d,1,1)",
+          "profile": {
+            "u": "EENENNNN",
+            "q": 2,
+            "seed": 3,
+            "r": 4,
+            "v": "NENEN",
+            "state": 8
+          },
+          "P": false
+        },
+        {
+          "operations": "M23",
+          "child": "(1,2,0,0,0,d,1,1)",
+          "profile": {
+            "u": "ENEENNNN",
+            "q": 9,
+            "seed": 3,
+            "r": 11,
+            "v": "NENEN",
+            "state": 14
+          },
+          "P": true
+        },
+        {
+          "operations": "M34 M45 M56 M67",
+          "child": "(1,1,1,0,0,d,1,1)",
+          "profile": {
+            "u": "ENENENNN",
+            "q": 3,
+            "seed": 3,
+            "r": 11,
+            "v": "NENEN",
+            "state": 14
+          },
+          "P": true
+        },
+        {
+          "operations": "M78",
+          "child": "(1,1,1,0,0,0,d + 1,1)",
+          "profile": {
+            "u": "ENENENNNN",
+            "q": 7,
+            "seed": 4,
+            "r": 5,
+            "v": "NEN",
+            "state": 8
+          },
+          "P": false
+        },
+        {
+          "operations": "M89",
+          "child": "(1,1,1,0,0,0,d,2)",
+          "profile": {
+            "u": "ENENENNNN",
+            "q": 7,
+            "seed": 3,
+            "r": 8,
+            "v": "NEEN",
+            "state": 2
+          },
+          "P": true
+        },
+        {
+          "operations": "drop",
+          "child": "(1,1,1,0,0,0,d,1)",
+          "profile": {
+            "u": "ENENENNNN",
+            "q": 7,
+            "seed": 3,
+            "r": 8,
+            "v": "NEN",
+            "state": 5
+          },
+          "P": false
+        }
+      ]
+    }
+  },
+  "replies": [
+    {
+      "name": "B even child",
+      "source": "(3,0,0,0,d - 1,1)",
+      "operation": "D6",
+      "target": "(3,0,0,0,d - 1,0)"
+    },
+    {
+      "name": "B drop child",
+      "source": "(3,0,0,0,d)",
+      "operation": "D1",
+      "target": "(2,0,0,0,d)"
+    },
+    {
+      "name": "M D2",
+      "source": "(1,1,0,0,0,d,1)",
+      "operation": "D1",
+      "target": "(1,0,0,0,d,1)"
+    },
+    {
+      "name": "M central",
+      "source": "(1,2,0,0,0,d - 1,1)",
+      "operation": "D6",
+      "target": "(1,2,0,0,0,d - 2,1)"
+    },
+    {
+      "name": "M D7",
+      "source": "(1,2,0,0,0,d,0)",
+      "operation": "D1",
+      "target": "(2,0,0,0,d,0)"
+    },
+    {
+      "name": "M zero merge",
+      "source": "(1,2,0,0,d,1)",
+      "operation": "D1",
+      "target": "(2,0,0,d,1)"
+    },
+    {
+      "name": "M M67",
+      "source": "(1,2,0,0,0,d + 1)",
+      "operation": "D1",
+      "target": "(2,0,0,0,d + 1)"
+    },
+    {
+      "name": "K fatal row",
+      "source": "(1,1,1,0,0,0,d,1)",
+      "operation": "M23",
+      "target": "(1,2,0,0,0,d,1)"
+    },
+    {
+      "name": "K drop exclusion",
+      "source": "(1,1,1,0,0,0,d)",
+      "operation": "D1",
+      "target": "(1,1,0,0,0,d)"
+    },
+    {
+      "name": "U terminal candidate",
+      "source": "(1,1,1,0,0,0,d,1,1)",
+      "operation": "drop",
+      "target": "(1,1,1,0,0,0,d,1)"
+    }
+  ],
+  "M1_conjugation": {
+    "source_word": "ENEENNNNENEN",
+    "target_word": "ENENEEEENNEN",
+    "target_tuple": "(1,1,4,0,1)"
+  },
+  "induction": {
+    "family": "M",
+    "base": "M1 conjugate (1,1,4,0,1), S2 even F at c=4 q=0 k=1",
+    "rank": "(d-1)/2",
+    "reply": "M(d-2)",
+    "rank_decrease": 1,
+    "minimum_target_parameter": 1
+  }
+}

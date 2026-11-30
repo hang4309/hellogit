@@ -1,0 +1,2161 @@
+{
+  "basis": {
+    "draft_sha256": "dbdfed564be02cba2d3a76dbc65a400fb249ea1b4c5c0666a880e9924f87143d",
+    "commit": "72d33fcc7e748547fafff40c010b604be76cd7a2",
+    "author_code_read": false,
+    "author_observations_read": false,
+    "SG_evaluator": false,
+    "recursive_game_tree": false,
+    "parameter_sweep": false,
+    "old_checker_execution": false
+  },
+  "source_records": [
+    {
+      "path": "research/CRIM4_COMPOSITION_GAME.md",
+      "sha256": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67",
+      "pinned_bytes_equal": true
+    },
+    {
+      "path": "research/crim4_family_automaton_check.py",
+      "sha256": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66",
+      "pinned_bytes_equal": true
+    },
+    {
+      "path": "research/CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md",
+      "sha256": "8b8edb6232abf95dd0000267d123f4fda0032efaf223530adc88b1369ea16fb1",
+      "pinned_bytes_equal": true
+    },
+    {
+      "path": "research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md",
+      "sha256": "2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e",
+      "pinned_bytes_equal": true
+    },
+    {
+      "path": "research/CRIM4_Q_D4_U1_OBSTRUCTION.md",
+      "sha256": "144f203e7cbe4a6477e0eabd78acabc869618bf439cc8ccfc8d6879a3da714d0",
+      "pinned_bytes_equal": true
+    },
+    {
+      "path": "research/CRIM4_Q_D4_CGAP_OBSTRUCTION.md",
+      "sha256": "b3edd323d86948e6348c0514bfbca93602bf8f3079595b08ceb1e8dbd8af1fb1",
+      "pinned_bytes_equal": true
+    },
+    {
+      "path": "research/CRIM4_Q_LEFT_ZERO_BOUNDARY.md",
+      "sha256": "417344d8f75247e482a913956c3d56c17e33676c11dea08e7f4e96267041130c",
+      "pinned_bytes_equal": true
+    }
+  ],
+  "dfa": {
+    "transitions": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        1,
+        13
+      ],
+      [
+        9,
+        14
+      ],
+      [
+        15,
+        9
+      ],
+      [
+        15,
+        10
+      ],
+      [
+        16,
+        12
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        14,
+        9
+      ]
+    ],
+    "accepting": [
+      0,
+      1,
+      2,
+      4,
+      10,
+      14,
+      16
+    ]
+  },
+  "counts": {
+    "raw_operations": 42,
+    "distinct_rows": 28,
+    "pairwise_affine_equation_checks": 86,
+    "periodic_profiles": 28,
+    "transient_exception_records": 1,
+    "literal_reply_and_identification_edges": 12,
+    "explicit_domain_checks": 14
+  },
+  "tables": {
+    "R": {
+      "source": "(2,0,0,0,d,2)",
+      "domain": {
+        "lower": 3,
+        "parity": 1,
+        "parameter": "d"
+      },
+      "raw_count": 9,
+      "distinct_count": 6,
+      "pair_count": 15,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "child": "(1,0,0,0,d,2)",
+          "profile": {
+            "u": "ENNNN",
+            "b": 0,
+            "q": 7,
+            "periodic_start": 3,
+            "parameter": "d",
+            "exponent": 3,
+            "r": 8,
+            "ee_state": 8,
+            "v": "NEEN",
+            "state": 2,
+            "exceptions": [],
+            "EE_state_orbit": [
+              8
+            ],
+            "proof_domain": "d=3+2k, k integer >=0"
+          },
+          "P": true,
+          "proof_text": "0"
+        },
+        {
+          "operations": [
+            "D5"
+          ],
+          "child": "(2,0,0,0,d-1,2)",
+          "profile": {
+            "u": "EENNNN",
+            "b": -1,
+            "q": 2,
+            "periodic_start": 3,
+            "parameter": "d",
+            "exponent": 2,
+            "r": 2,
+            "ee_state": 2,
+            "v": "NEEN",
+            "state": 2,
+            "exceptions": [],
+            "EE_state_orbit": [
+              2
+            ],
+            "proof_domain": "d=3+2k, k integer >=0"
+          },
+          "P": true,
+          "proof_text": "0"
+        },
+        {
+          "operations": [
+            "D6"
+          ],
+          "child": "(2,0,0,0,d,1)",
+          "profile": {
+            "u": "EENNNN",
+            "b": 0,
+            "q": 2,
+            "periodic_start": 3,
+            "parameter": "d",
+            "exponent": 3,
+            "r": 4,
+            "ee_state": 4,
+            "v": "NEN",
+            "state": 2,
+            "exceptions": [],
+            "EE_state_orbit": [
+              4
+            ],
+            "proof_domain": "d=3+2k, k integer >=0"
+          },
+          "P": true,
+          "proof_text": "0"
+        },
+        {
+          "operations": [
+            "M12",
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "child": "(2,0,0,d,2)",
+          "profile": {
+            "u": "EENNN",
+            "b": 0,
+            "q": 5,
+            "periodic_start": 3,
+            "parameter": "d",
+            "exponent": 3,
+            "r": 8,
+            "ee_state": 8,
+            "v": "NEEN",
+            "state": 2,
+            "exceptions": [],
+            "EE_state_orbit": [
+              8
+            ],
+            "proof_domain": "d=3+2k, k integer >=0"
+          },
+          "P": true,
+          "proof_text": "0"
+        },
+        {
+          "operations": [
+            "M56"
+          ],
+          "child": "(2,0,0,0,d+2)",
+          "profile": {
+            "u": "EENNNN",
+            "b": 2,
+            "q": 2,
+            "periodic_start": 3,
+            "parameter": "d",
+            "exponent": 5,
+            "r": 4,
+            "ee_state": 4,
+            "v": "N",
+            "state": 8,
+            "exceptions": [],
+            "EE_state_orbit": [
+              4
+            ],
+            "proof_domain": "d=3+2k, k integer >=0"
+          },
+          "P": false,
+          "proof_text": "1 by Old J"
+        },
+        {
+          "operations": [
+            "drop"
+          ],
+          "child": "(2,0,0,0,d)",
+          "profile": {
+            "u": "EENNNN",
+            "b": 0,
+            "q": 2,
+            "periodic_start": 3,
+            "parameter": "d",
+            "exponent": 3,
+            "r": 4,
+            "ee_state": 4,
+            "v": "N",
+            "state": 8,
+            "exceptions": [],
+            "EE_state_orbit": [
+              4
+            ],
+            "proof_domain": "d=3+2k, k integer >=0"
+          },
+          "P": false,
+          "proof_text": "1 by Old J"
+        }
+      ],
+      "collisions": [
+        {
+          "left": "(1,0,0,0,d,2)",
+          "right": "(2,0,0,0,d-1,2)",
+          "equations_equal_zero": [
+            "-1",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,d,2)",
+          "right": "(2,0,0,0,d,1)",
+          "equations_equal_zero": [
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,d,2)",
+          "right": "(2,0,0,d,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,d,2)",
+          "right": "(2,0,0,0,d+2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,d,2)",
+          "right": "(2,0,0,0,d)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,0,d-1,2)",
+          "right": "(2,0,0,0,d,1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,0,d-1,2)",
+          "right": "(2,0,0,d,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,0,d-1,2)",
+          "right": "(2,0,0,0,d+2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,0,d-1,2)",
+          "right": "(2,0,0,0,d)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,0,d,1)",
+          "right": "(2,0,0,d,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,0,d,1)",
+          "right": "(2,0,0,0,d+2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,0,d,1)",
+          "right": "(2,0,0,0,d)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,d,2)",
+          "right": "(2,0,0,0,d+2)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "d",
+            "-d"
+          ],
+          "candidate": "0",
+          "reason": "candidate outside domain",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,d,2)",
+          "right": "(2,0,0,0,d)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "d",
+            "-d+2"
+          ],
+          "candidate": "0",
+          "reason": "inconsistent equations",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,0,d+2)",
+          "right": "(2,0,0,0,d)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "2"
+          ],
+          "reason": "contradiction 2=0",
+          "empty": true
+        }
+      ]
+    },
+    "A": {
+      "source": "(1,0,0,0,0,c,2)",
+      "domain": {
+        "lower": 2,
+        "parity": 0,
+        "parameter": "c"
+      },
+      "raw_count": 10,
+      "distinct_count": 6,
+      "pair_count": 15,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "child": "(c,2)",
+          "profile": {
+            "u": "",
+            "b": 0,
+            "q": 0,
+            "periodic_start": 2,
+            "parameter": "c",
+            "exponent": 2,
+            "r": 2,
+            "ee_state": 2,
+            "v": "NEEN",
+            "state": 2,
+            "exceptions": [],
+            "EE_state_orbit": [
+              2
+            ],
+            "proof_domain": "c=2+2k, k integer >=0"
+          },
+          "P": true,
+          "proof_text": "P, value 0"
+        },
+        {
+          "operations": [
+            "D6"
+          ],
+          "child": "(1,0,0,0,0,c-1,2)",
+          "profile": {
+            "u": "ENNNNN",
+            "b": -1,
+            "q": 3,
+            "periodic_start": 4,
+            "parameter": "c",
+            "exponent": 3,
+            "r": 11,
+            "ee_state": 11,
+            "v": "NEEN",
+            "state": 12,
+            "exceptions": [
+              {
+                "parameter": 2,
+                "exponent": 1,
+                "run_state": 6,
+                "final_state": 5
+              }
+            ],
+            "EE_state_orbit": [
+              6,
+              11
+            ],
+            "proof_domain": "c=2+2k, k integer >=0"
+          },
+          "P": false,
+          "proof_text": "D7 reaches F4(c-1), exactly 1"
+        },
+        {
+          "operations": [
+            "D7"
+          ],
+          "child": "(1,0,0,0,0,c,1)",
+          "profile": {
+            "u": "ENNNNN",
+            "b": 0,
+            "q": 3,
+            "periodic_start": 2,
+            "parameter": "c",
+            "exponent": 2,
+            "r": 9,
+            "ee_state": 9,
+            "v": "NEN",
+            "state": 12,
+            "exceptions": [],
+            "EE_state_orbit": [
+              9
+            ],
+            "proof_domain": "c=2+2k, k integer >=0"
+          },
+          "P": false,
+          "proof_text": "F4(c), exactly 2"
+        },
+        {
+          "operations": [
+            "M12",
+            "M23",
+            "M34",
+            "M45",
+            "M56"
+          ],
+          "child": "(1,0,0,0,c,2)",
+          "profile": {
+            "u": "ENNNN",
+            "b": 0,
+            "q": 7,
+            "periodic_start": 2,
+            "parameter": "c",
+            "exponent": 2,
+            "r": 5,
+            "ee_state": 5,
+            "v": "NEEN",
+            "state": 5,
+            "exceptions": [],
+            "EE_state_orbit": [
+              5
+            ],
+            "proof_domain": "c=2+2k, k integer >=0"
+          },
+          "P": false,
+          "proof_text": "D6 reaches F3(c), exactly 1"
+        },
+        {
+          "operations": [
+            "M67"
+          ],
+          "child": "(1,0,0,0,0,c+2)",
+          "profile": {
+            "u": "ENNNNN",
+            "b": 2,
+            "q": 3,
+            "periodic_start": 2,
+            "parameter": "c",
+            "exponent": 4,
+            "r": 9,
+            "ee_state": 9,
+            "v": "N",
+            "state": 12,
+            "exceptions": [],
+            "EE_state_orbit": [
+              9
+            ],
+            "proof_domain": "c=2+2k, k integer >=0"
+          },
+          "P": false,
+          "proof_text": "Hook value 3"
+        },
+        {
+          "operations": [
+            "drop"
+          ],
+          "child": "(1,0,0,0,0,c)",
+          "profile": {
+            "u": "ENNNNN",
+            "b": 0,
+            "q": 3,
+            "periodic_start": 2,
+            "parameter": "c",
+            "exponent": 2,
+            "r": 9,
+            "ee_state": 9,
+            "v": "N",
+            "state": 12,
+            "exceptions": [],
+            "EE_state_orbit": [
+              9
+            ],
+            "proof_domain": "c=2+2k, k integer >=0"
+          },
+          "P": false,
+          "proof_text": "Hook value 3"
+        }
+      ],
+      "collisions": [
+        {
+          "left": "(c,2)",
+          "right": "(1,0,0,0,0,c-1,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(c,2)",
+          "right": "(1,0,0,0,0,c,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(c,2)",
+          "right": "(1,0,0,0,c,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(c,2)",
+          "right": "(1,0,0,0,0,c+2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(c,2)",
+          "right": "(1,0,0,0,0,c)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,c-1,2)",
+          "right": "(1,0,0,0,0,c,1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,c-1,2)",
+          "right": "(1,0,0,0,c,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,c-1,2)",
+          "right": "(1,0,0,0,0,c+2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,c-1,2)",
+          "right": "(1,0,0,0,0,c)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,c,1)",
+          "right": "(1,0,0,0,c,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,c,1)",
+          "right": "(1,0,0,0,0,c+2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,c,1)",
+          "right": "(1,0,0,0,0,c)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,c,2)",
+          "right": "(1,0,0,0,0,c+2)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "c",
+            "-c"
+          ],
+          "candidate": "0",
+          "reason": "candidate outside domain",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,c,2)",
+          "right": "(1,0,0,0,0,c)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "c",
+            "-c+2"
+          ],
+          "candidate": "0",
+          "reason": "inconsistent equations",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,c+2)",
+          "right": "(1,0,0,0,0,c)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "2"
+          ],
+          "reason": "contradiction 2=0",
+          "empty": true
+        }
+      ]
+    },
+    "L": {
+      "source": "(1,1,0,0,0,d,2)",
+      "domain": {
+        "lower": 3,
+        "parity": 1,
+        "parameter": "d"
+      },
+      "raw_count": 11,
+      "distinct_count": 8,
+      "pair_count": 28,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "child": "(1,0,0,0,d,2)",
+          "profile": {
+            "u": "ENNNN",
+            "b": 0,
+            "q": 7,
+            "periodic_start": 3,
+            "parameter": "d",
+            "exponent": 3,
+            "r": 8,
+            "ee_state": 8,
+            "v": "NEEN",
+            "state": 2,
+            "exceptions": [],
+            "EE_state_orbit": [
+              8
+            ],
+            "proof_domain": "d=3+2k, k integer >=0"
+          },
+          "P": true,
+          "proof_text": "P, value 0"
+        },
+        {
+          "operations": [
+            "D2"
+          ],
+          "child": "(1,0,0,0,0,d,2)",
+          "profile": {
+            "u": "ENNNNN",
+            "b": 0,
+            "q": 3,
+            "periodic_start": 3,
+            "parameter": "d",
+            "exponent": 3,
+            "r": 11,
+            "ee_state": 11,
+            "v": "NEEN",
+            "state": 12,
+            "exceptions": [],
+            "EE_state_orbit": [
+              11
+            ],
+            "proof_domain": "d=3+2k, k integer >=0"
+          },
+          "P": false,
+          "proof_text": "D7 reaches F4(d)=1"
+        },
+        {
+          "operations": [
+            "D6"
+          ],
+          "child": "(1,1,0,0,0,d-1,2)",
+          "profile": {
+            "u": "ENENNNN",
+            "b": -1,
+            "q": 13,
+            "periodic_start": 3,
+            "parameter": "d",
+            "exponent": 2,
+            "r": 12,
+            "ee_state": 12,
+            "v": "NEEN",
+            "state": 12,
+            "exceptions": [],
+            "EE_state_orbit": [
+              12
+            ],
+            "proof_domain": "d=3+2k, k integer >=0"
+          },
+          "P": false,
+          "proof_text": "D2 reaches A_(d-1)=1 by (3)"
+        },
+        {
+          "operations": [
+            "D7"
+          ],
+          "child": "(1,1,0,0,0,d,1)",
+          "profile": {
+            "u": "ENENNNN",
+            "b": 0,
+            "q": 13,
+            "periodic_start": 3,
+            "parameter": "d",
+            "exponent": 3,
+            "r": 15,
+            "ee_state": 15,
+            "v": "NEN",
+            "state": 12,
+            "exceptions": [],
+            "EE_state_orbit": [
+              15
+            ],
+            "proof_domain": "d=3+2k, k integer >=0"
+          },
+          "P": false,
+          "proof_text": "D7 reaches Old N_d=1"
+        },
+        {
+          "operations": [
+            "M12"
+          ],
+          "child": "(2,0,0,0,d,2)",
+          "profile": {
+            "u": "EENNNN",
+            "b": 0,
+            "q": 2,
+            "periodic_start": 3,
+            "parameter": "d",
+            "exponent": 3,
+            "r": 4,
+            "ee_state": 4,
+            "v": "NEEN",
+            "state": 5,
+            "exceptions": [],
+            "EE_state_orbit": [
+              4
+            ],
+            "proof_domain": "d=3+2k, k integer >=0"
+          },
+          "P": false,
+          "proof_text": "Exactly 2 by (2)"
+        },
+        {
+          "operations": [
+            "M23",
+            "M34",
+            "M45",
+            "M56"
+          ],
+          "child": "(1,1,0,0,d,2)",
+          "profile": {
+            "u": "ENENNN",
+            "b": 0,
+            "q": 10,
+            "periodic_start": 3,
+            "parameter": "d",
+            "exponent": 3,
+            "r": 4,
+            "ee_state": 4,
+            "v": "NEEN",
+            "state": 5,
+            "exceptions": [],
+            "EE_state_orbit": [
+              4
+            ],
+            "proof_domain": "d=3+2k, k integer >=0"
+          },
+          "P": false,
+          "proof_text": "Exactly 2 by C terminal two"
+        },
+        {
+          "operations": [
+            "M67"
+          ],
+          "child": "(1,1,0,0,0,d+2)",
+          "profile": {
+            "u": "ENENNNN",
+            "b": 2,
+            "q": 13,
+            "periodic_start": 3,
+            "parameter": "d",
+            "exponent": 5,
+            "r": 15,
+            "ee_state": 15,
+            "v": "N",
+            "state": 12,
+            "exceptions": [],
+            "EE_state_orbit": [
+              15
+            ],
+            "proof_domain": "d=3+2k, k integer >=0"
+          },
+          "P": false,
+          "proof_text": "Exactly 2 by Old L"
+        },
+        {
+          "operations": [
+            "drop"
+          ],
+          "child": "(1,1,0,0,0,d)",
+          "profile": {
+            "u": "ENENNNN",
+            "b": 0,
+            "q": 13,
+            "periodic_start": 3,
+            "parameter": "d",
+            "exponent": 3,
+            "r": 15,
+            "ee_state": 15,
+            "v": "N",
+            "state": 12,
+            "exceptions": [],
+            "EE_state_orbit": [
+              15
+            ],
+            "proof_domain": "d=3+2k, k integer >=0"
+          },
+          "P": false,
+          "proof_text": "Exactly 2 by Old L"
+        }
+      ],
+      "collisions": [
+        {
+          "left": "(1,0,0,0,d,2)",
+          "right": "(1,0,0,0,0,d,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,d,2)",
+          "right": "(1,1,0,0,0,d-1,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,d,2)",
+          "right": "(1,1,0,0,0,d,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,d,2)",
+          "right": "(2,0,0,0,d,2)",
+          "equations_equal_zero": [
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,d,2)",
+          "right": "(1,1,0,0,d,2)",
+          "equations_equal_zero": [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,d,2)",
+          "right": "(1,1,0,0,0,d+2)",
+          "equations_equal_zero": [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "d",
+            "-d"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,d,2)",
+          "right": "(1,1,0,0,0,d)",
+          "equations_equal_zero": [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "d",
+            "-d+2"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,d,2)",
+          "right": "(1,1,0,0,0,d-1,2)",
+          "equations_equal_zero": [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,d,2)",
+          "right": "(1,1,0,0,0,d,1)",
+          "equations_equal_zero": [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,d,2)",
+          "right": "(2,0,0,0,d,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,d,2)",
+          "right": "(1,1,0,0,d,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,d,2)",
+          "right": "(1,1,0,0,0,d+2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,d,2)",
+          "right": "(1,1,0,0,0,d)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d-1,2)",
+          "right": "(1,1,0,0,0,d,1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d-1,2)",
+          "right": "(2,0,0,0,d,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d-1,2)",
+          "right": "(1,1,0,0,d,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d-1,2)",
+          "right": "(1,1,0,0,0,d+2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d-1,2)",
+          "right": "(1,1,0,0,0,d)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,1)",
+          "right": "(2,0,0,0,d,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,1)",
+          "right": "(1,1,0,0,d,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,1)",
+          "right": "(1,1,0,0,0,d+2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,1)",
+          "right": "(1,1,0,0,0,d)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,0,d,2)",
+          "right": "(1,1,0,0,d,2)",
+          "equations_equal_zero": [
+            "1",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,0,d,2)",
+          "right": "(1,1,0,0,0,d+2)",
+          "equations_equal_zero": [
+            "1",
+            "-1",
+            "0",
+            "0",
+            "d",
+            "-d"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,0,d,2)",
+          "right": "(1,1,0,0,0,d)",
+          "equations_equal_zero": [
+            "1",
+            "-1",
+            "0",
+            "0",
+            "d",
+            "-d+2"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,d,2)",
+          "right": "(1,1,0,0,0,d+2)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "d",
+            "-d"
+          ],
+          "candidate": "0",
+          "reason": "candidate outside domain",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,d,2)",
+          "right": "(1,1,0,0,0,d)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "d",
+            "-d+2"
+          ],
+          "candidate": "0",
+          "reason": "inconsistent equations",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d+2)",
+          "right": "(1,1,0,0,0,d)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "2"
+          ],
+          "reason": "contradiction 2=0",
+          "empty": true
+        }
+      ]
+    },
+    "B": {
+      "source": "(1,1,0,0,0,0,d,2)",
+      "domain": {
+        "lower": 3,
+        "parity": 1,
+        "parameter": "d"
+      },
+      "raw_count": 12,
+      "distinct_count": 8,
+      "pair_count": 28,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "child": "(1,0,0,0,0,d,2)",
+          "profile": {
+            "u": "ENNNNN",
+            "b": 0,
+            "q": 3,
+            "periodic_start": 3,
+            "parameter": "d",
+            "exponent": 3,
+            "r": 11,
+            "ee_state": 11,
+            "v": "NEEN",
+            "state": 12,
+            "exceptions": [],
+            "EE_state_orbit": [
+              11
+            ],
+            "proof_domain": "d=3+2k, k integer >=0"
+          },
+          "P": false,
+          "proof_text": "D1 and leading trim reaches (d,2)=2"
+        },
+        {
+          "operations": [
+            "D2"
+          ],
+          "child": "(1,0,0,0,0,0,d,2)",
+          "profile": {
+            "u": "ENNNNNN",
+            "b": 0,
+            "q": 7,
+            "periodic_start": 3,
+            "parameter": "d",
+            "exponent": 3,
+            "r": 8,
+            "ee_state": 8,
+            "v": "NEEN",
+            "state": 2,
+            "exceptions": [],
+            "EE_state_orbit": [
+              8
+            ],
+            "proof_domain": "d=3+2k, k integer >=0"
+          },
+          "P": true,
+          "proof_text": "P, value 0"
+        },
+        {
+          "operations": [
+            "D7"
+          ],
+          "child": "(1,1,0,0,0,0,d-1,2)",
+          "profile": {
+            "u": "ENENNNNN",
+            "b": -1,
+            "q": 10,
+            "periodic_start": 3,
+            "parameter": "d",
+            "exponent": 2,
+            "r": 2,
+            "ee_state": 2,
+            "v": "NEEN",
+            "state": 2,
+            "exceptions": [],
+            "EE_state_orbit": [
+              2
+            ],
+            "proof_domain": "d=3+2k, k integer >=0"
+          },
+          "P": true,
+          "proof_text": "P, value 0"
+        },
+        {
+          "operations": [
+            "D8"
+          ],
+          "child": "(1,1,0,0,0,0,d,1)",
+          "profile": {
+            "u": "ENENNNNN",
+            "b": 0,
+            "q": 10,
+            "periodic_start": 3,
+            "parameter": "d",
+            "exponent": 3,
+            "r": 4,
+            "ee_state": 4,
+            "v": "NEN",
+            "state": 2,
+            "exceptions": [],
+            "EE_state_orbit": [
+              4
+            ],
+            "proof_domain": "d=3+2k, k integer >=0"
+          },
+          "P": true,
+          "proof_text": "P, value 0"
+        },
+        {
+          "operations": [
+            "M12"
+          ],
+          "child": "(2,0,0,0,0,d,2)",
+          "profile": {
+            "u": "EENNNNN",
+            "b": 0,
+            "q": 5,
+            "periodic_start": 3,
+            "parameter": "d",
+            "exponent": 3,
+            "r": 8,
+            "ee_state": 8,
+            "v": "NEEN",
+            "state": 2,
+            "exceptions": [],
+            "EE_state_orbit": [
+              8
+            ],
+            "proof_domain": "d=3+2k, k integer >=0"
+          },
+          "P": true,
+          "proof_text": "P, value 0"
+        },
+        {
+          "operations": [
+            "M23",
+            "M34",
+            "M45",
+            "M56",
+            "M67"
+          ],
+          "child": "(1,1,0,0,0,d,2)",
+          "profile": {
+            "u": "ENENNNN",
+            "b": 0,
+            "q": 13,
+            "periodic_start": 3,
+            "parameter": "d",
+            "exponent": 3,
+            "r": 15,
+            "ee_state": 15,
+            "v": "NEEN",
+            "state": 9,
+            "exceptions": [],
+            "EE_state_orbit": [
+              15
+            ],
+            "proof_domain": "d=3+2k, k integer >=0"
+          },
+          "P": false,
+          "proof_text": "Exactly 1 by (4)"
+        },
+        {
+          "operations": [
+            "M78"
+          ],
+          "child": "(1,1,0,0,0,0,d+2)",
+          "profile": {
+            "u": "ENENNNNN",
+            "b": 2,
+            "q": 10,
+            "periodic_start": 3,
+            "parameter": "d",
+            "exponent": 5,
+            "r": 4,
+            "ee_state": 4,
+            "v": "N",
+            "state": 8,
+            "exceptions": [],
+            "EE_state_orbit": [
+              4
+            ],
+            "proof_domain": "d=3+2k, k integer >=0"
+          },
+          "P": false,
+          "proof_text": "M23 reaches Old L_(d+2)=2"
+        },
+        {
+          "operations": [
+            "drop"
+          ],
+          "child": "(1,1,0,0,0,0,d)",
+          "profile": {
+            "u": "ENENNNNN",
+            "b": 0,
+            "q": 10,
+            "periodic_start": 3,
+            "parameter": "d",
+            "exponent": 3,
+            "r": 4,
+            "ee_state": 4,
+            "v": "N",
+            "state": 8,
+            "exceptions": [],
+            "EE_state_orbit": [
+              4
+            ],
+            "proof_domain": "d=3+2k, k integer >=0"
+          },
+          "P": false,
+          "proof_text": "M23 reaches Old L_d=2"
+        }
+      ],
+      "collisions": [
+        {
+          "left": "(1,0,0,0,0,d,2)",
+          "right": "(1,0,0,0,0,0,d,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,d,2)",
+          "right": "(1,1,0,0,0,0,d-1,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,d,2)",
+          "right": "(1,1,0,0,0,0,d,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,d,2)",
+          "right": "(2,0,0,0,0,d,2)",
+          "equations_equal_zero": [
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,d,2)",
+          "right": "(1,1,0,0,0,d,2)",
+          "equations_equal_zero": [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,d,2)",
+          "right": "(1,1,0,0,0,0,d+2)",
+          "equations_equal_zero": [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "d",
+            "-d"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,d,2)",
+          "right": "(1,1,0,0,0,0,d)",
+          "equations_equal_zero": [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "d",
+            "-d+2"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,0,d,2)",
+          "right": "(1,1,0,0,0,0,d-1,2)",
+          "equations_equal_zero": [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,0,d,2)",
+          "right": "(1,1,0,0,0,0,d,1)",
+          "equations_equal_zero": [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,0,d,2)",
+          "right": "(2,0,0,0,0,d,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,0,d,2)",
+          "right": "(1,1,0,0,0,d,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,0,d,2)",
+          "right": "(1,1,0,0,0,0,d+2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,0,d,2)",
+          "right": "(1,1,0,0,0,0,d)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,0,d-1,2)",
+          "right": "(1,1,0,0,0,0,d,1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,0,d-1,2)",
+          "right": "(2,0,0,0,0,d,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,0,d-1,2)",
+          "right": "(1,1,0,0,0,d,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,0,d-1,2)",
+          "right": "(1,1,0,0,0,0,d+2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,0,d-1,2)",
+          "right": "(1,1,0,0,0,0,d)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,0,d,1)",
+          "right": "(2,0,0,0,0,d,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,0,d,1)",
+          "right": "(1,1,0,0,0,d,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,0,d,1)",
+          "right": "(1,1,0,0,0,0,d+2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,0,d,1)",
+          "right": "(1,1,0,0,0,0,d)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,0,0,d,2)",
+          "right": "(1,1,0,0,0,d,2)",
+          "equations_equal_zero": [
+            "1",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,0,0,d,2)",
+          "right": "(1,1,0,0,0,0,d+2)",
+          "equations_equal_zero": [
+            "1",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "d",
+            "-d"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(2,0,0,0,0,d,2)",
+          "right": "(1,1,0,0,0,0,d)",
+          "equations_equal_zero": [
+            "1",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "d",
+            "-d+2"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,2)",
+          "right": "(1,1,0,0,0,0,d+2)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "d",
+            "-d"
+          ],
+          "candidate": "0",
+          "reason": "candidate outside domain",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,2)",
+          "right": "(1,1,0,0,0,0,d)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "d",
+            "-d+2"
+          ],
+          "candidate": "0",
+          "reason": "inconsistent equations",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,0,d+2)",
+          "right": "(1,1,0,0,0,0,d)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "2"
+          ],
+          "reason": "contradiction 2=0",
+          "empty": true
+        }
+      ]
+    }
+  },
+  "transient": [
+    {
+      "family": "A",
+      "ops": [
+        "D6"
+      ],
+      "profile": {
+        "u": "ENNNNN",
+        "b": -1,
+        "q": 3,
+        "periodic_start": 4,
+        "parameter": "c",
+        "exponent": 3,
+        "r": 11,
+        "ee_state": 11,
+        "v": "NEEN",
+        "state": 12,
+        "exceptions": [
+          {
+            "parameter": 2,
+            "exponent": 1,
+            "run_state": 6,
+            "final_state": 5
+          }
+        ],
+        "EE_state_orbit": [
+          6,
+          11
+        ],
+        "proof_domain": "c=2+2k, k integer >=0"
+      }
+    }
+  ],
+  "domain_checks": [
+    {
+      "label": "R M56: Old J(d+2)",
+      "parameter": "x+2",
+      "minimum": 5,
+      "parity": 1,
+      "required_minimum": 1,
+      "required_parity": 1
+    },
+    {
+      "label": "R drop: Old J(d)",
+      "parameter": "x",
+      "minimum": 3,
+      "parity": 1,
+      "required_minimum": 1,
+      "required_parity": 1
+    },
+    {
+      "label": "A D6 reply: F4(c-1)",
+      "parameter": "x-1",
+      "minimum": 1,
+      "parity": 1,
+      "required_minimum": 1,
+      "required_parity": 1
+    },
+    {
+      "label": "A D7: F4(c)",
+      "parameter": "x",
+      "minimum": 2,
+      "parity": 0,
+      "required_minimum": 1,
+      "required_parity": 0
+    },
+    {
+      "label": "A zero merge reply: F3(c)",
+      "parameter": "x",
+      "minimum": 2,
+      "parity": 0,
+      "required_minimum": 1,
+      "required_parity": 0
+    },
+    {
+      "label": "A M67: hook k=4,t=c+2",
+      "parameter": "x+2",
+      "minimum": 4,
+      "parity": 0,
+      "required_minimum": 1,
+      "required_parity": 0
+    },
+    {
+      "label": "A drop: hook k=4,t=c",
+      "parameter": "x",
+      "minimum": 2,
+      "parity": 0,
+      "required_minimum": 1,
+      "required_parity": 0
+    },
+    {
+      "label": "L D2 reply: F4(d)",
+      "parameter": "x",
+      "minimum": 3,
+      "parity": 1,
+      "required_minimum": 1,
+      "required_parity": 1
+    },
+    {
+      "label": "L D6 reply: new A(d-1)",
+      "parameter": "x-1",
+      "minimum": 2,
+      "parity": 0,
+      "required_minimum": 2,
+      "required_parity": 0
+    },
+    {
+      "label": "L D7 reply: Old N(d)",
+      "parameter": "x",
+      "minimum": 3,
+      "parity": 1,
+      "required_minimum": 3,
+      "required_parity": 1
+    },
+    {
+      "label": "L zero merges: C terminal two(d)",
+      "parameter": "x",
+      "minimum": 3,
+      "parity": 1,
+      "required_minimum": 3,
+      "required_parity": 1
+    },
+    {
+      "label": "L M67 and B M78 reply: Old L(d+2)",
+      "parameter": "x+2",
+      "minimum": 5,
+      "parity": 1,
+      "required_minimum": 1,
+      "required_parity": 1
+    },
+    {
+      "label": "L drop and B drop reply: Old L(d)",
+      "parameter": "x",
+      "minimum": 3,
+      "parity": 1,
+      "required_minimum": 1,
+      "required_parity": 1
+    },
+    {
+      "label": "B D1 reply: bare(d,2)",
+      "parameter": "x",
+      "minimum": 3,
+      "parity": 1,
+      "required_minimum": 3,
+      "required_parity": 1
+    }
+  ],
+  "edges": [
+    {
+      "label": "A D6 reply",
+      "source": "(1,0,0,0,0,c-1,2)",
+      "operation": "D7",
+      "target": "(1,0,0,0,0,c-1,1)",
+      "contract": "F4(c-1)=1",
+      "whole_domain_legal": true
+    },
+    {
+      "label": "A zero merge reply",
+      "source": "(1,0,0,0,c,2)",
+      "operation": "D6",
+      "target": "(1,0,0,0,c,1)",
+      "contract": "F3(c)=1",
+      "whole_domain_legal": true
+    },
+    {
+      "label": "L D2 reply",
+      "source": "(1,0,0,0,0,d,2)",
+      "operation": "D7",
+      "target": "(1,0,0,0,0,d,1)",
+      "contract": "F4(d)=1",
+      "whole_domain_legal": true
+    },
+    {
+      "label": "L D6 reply",
+      "source": "(1,1,0,0,0,d-1,2)",
+      "operation": "D2",
+      "target": "(1,0,0,0,0,d-1,2)",
+      "contract": "A(d-1)=1",
+      "whole_domain_legal": true
+    },
+    {
+      "label": "L D7 reply",
+      "source": "(1,1,0,0,0,d,1)",
+      "operation": "D7",
+      "target": "(1,1,0,0,0,d,0)",
+      "contract": "Old N(d)=1",
+      "whole_domain_legal": true
+    },
+    {
+      "label": "B D1 reply",
+      "source": "(1,0,0,0,0,d,2)",
+      "operation": "D1",
+      "target": "(d,2)",
+      "contract": "bare(d,2)=2",
+      "whole_domain_legal": true
+    },
+    {
+      "label": "B M78 reply",
+      "source": "(1,1,0,0,0,0,d+2)",
+      "operation": "M23",
+      "target": "(1,1,0,0,0,d+2)",
+      "contract": "Old L(d+2)=2",
+      "whole_domain_legal": true
+    },
+    {
+      "label": "B drop reply",
+      "source": "(1,1,0,0,0,0,d)",
+      "operation": "M23",
+      "target": "(1,1,0,0,0,d)",
+      "contract": "Old L(d)=2",
+      "whole_domain_legal": true
+    },
+    {
+      "label": "R secondary consequence",
+      "source": "(2,0,0,0,d,1,1)",
+      "operation": "M67",
+      "target": "(2,0,0,0,d,2)",
+      "contract": "R(d)=2",
+      "whole_domain_legal": true
+    },
+    {
+      "label": "Z decisive edge",
+      "source": "(1,1,0,0,0,0,d,1,1)",
+      "operation": "M89",
+      "target": "(1,1,0,0,0,0,d,2)",
+      "contract": "B(d)=2",
+      "whole_domain_legal": true
+    },
+    {
+      "label": "U local D3 source",
+      "source": "(1,1,1,0,0,0,d,1,1)",
+      "operation": "D3",
+      "target": "(1,1,0,0,0,0,d,1,1)",
+      "contract": "only identifies the child Z",
+      "whole_domain_legal": true
+    },
+    {
+      "label": "O local D6 source",
+      "source": "(1,1,1,0,0,1,d,1,1)",
+      "operation": "D6",
+      "target": "(1,1,1,0,0,0,d,1,1)",
+      "contract": "only identifies the child U",
+      "whole_domain_legal": true
+    }
+  ],
+  "complete_proof_coverage": {
+    "R": [
+      [
+        "D1",
+        0,
+        null
+      ],
+      [
+        "D5",
+        0,
+        null
+      ],
+      [
+        "D6",
+        0,
+        null
+      ],
+      [
+        "M12",
+        0,
+        null
+      ],
+      [
+        "M56",
+        1,
+        "Old J(d+2)"
+      ],
+      [
+        "drop",
+        1,
+        "Old J(d)"
+      ]
+    ],
+    "A": [
+      [
+        "D1",
+        0,
+        null
+      ],
+      [
+        "D6",
+        "not 1",
+        "A D6 reply"
+      ],
+      [
+        "D7",
+        2,
+        "F4(c)"
+      ],
+      [
+        "M12",
+        "not 1",
+        "A zero merge reply"
+      ],
+      [
+        "M67",
+        3,
+        "Hook(k=4,c+2)"
+      ],
+      [
+        "drop",
+        3,
+        "Hook(k=4,c)"
+      ]
+    ],
+    "L": [
+      [
+        "D1",
+        0,
+        null
+      ],
+      [
+        "D2",
+        "not 1",
+        "L D2 reply"
+      ],
+      [
+        "D6",
+        "not 1",
+        "L D6 reply"
+      ],
+      [
+        "D7",
+        "not 1",
+        "L D7 reply"
+      ],
+      [
+        "M12",
+        2,
+        "new R(d)"
+      ],
+      [
+        "M23",
+        2,
+        "C terminal two(d)"
+      ],
+      [
+        "M67",
+        2,
+        "Old L(d+2)"
+      ],
+      [
+        "drop",
+        2,
+        "Old L(d)"
+      ]
+    ],
+    "B": [
+      [
+        "D1",
+        "not 2",
+        "B D1 reply"
+      ],
+      [
+        "D2",
+        0,
+        null
+      ],
+      [
+        "D7",
+        0,
+        null
+      ],
+      [
+        "D8",
+        0,
+        null
+      ],
+      [
+        "M12",
+        0,
+        null
+      ],
+      [
+        "M23",
+        1,
+        "new L(d)"
+      ],
+      [
+        "M78",
+        "not 2",
+        "B M78 reply"
+      ],
+      [
+        "drop",
+        "not 2",
+        "B drop reply"
+      ]
+    ]
+  },
+  "deduced_values": {
+    "R": 2,
+    "A": 1,
+    "L": 1,
+    "B": 2
+  },
+  "scope": {
+    "Z_avoids_two": true,
+    "secondary_R_source_avoids_two": true,
+    "U_avoids_two_proved": false,
+    "O_remaining_obligations_removed": 0,
+    "no_new_induction": true
+  },
+  "verdict": "All reconstructed obligations agree with the frozen four-zero manuscript; only the stated four families and two source exclusions are accepted."
+}

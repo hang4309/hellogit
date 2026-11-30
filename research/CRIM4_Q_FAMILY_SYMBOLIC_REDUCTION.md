@@ -1,11 +1,11 @@
 # CRIM Q-family: symbolic response reduction
 
-**Current checkpoint:** [Section 31](#31-o-local-d3-is-closed-and-three-reply-routes-are-excluded-1-december-2026) closes
-O's local D3 for every odd d>=3, reducing its universal noncentral
-no-two residual from nine rows to eight. The shorter K=2 reply and
-the W/S candidate replies are rigorously excluded. O=2 and original
-D4 remain unproved. [Section 30](#30-o-has-a-proved-one-valued-reply-the-reported-false-routes-are-retired-1-december-2026)
-is the previous checkpoint; its nine-row wording is superseded here.
+**Current checkpoint:** [Section 32](#32-even-gap-replies-close-o-d6-and-o-m78-1-december-2026) proves
+G(1,1,1,0,0,0,c,1)=2 for every even c>=4. Actual single replies
+close O's local D6 and M78 for every odd d>=3, reducing its universal
+noncentral no-two residual from eight rows to six. O=2 and original
+D4 remain open. Sections 30-31 are preserved earlier checkpoints;
+their nine/eight-row current-status wording is superseded here.
 
 **Target:** prove `G(Q(a,b))=3` for `a,b>=0`, `a+b` odd, `a+b>=5`, where `Q(a,b)=(1^a,4,1^b)`.
 
@@ -13,7 +13,7 @@ is the previous checkpoint; its nine-row wording is superseded here.
 no-two exclusions remain closed and D3,D4,D5,M23,M45 remain open;
 at d=3 original D7 additionally remains open. No original-parent
 obligation is removed by this update. Bgap=Cgap=1 and A>=3
-remain proved. Sections 1-30 retain historical mathematics with
+remain proved. Sections 1-31 retain historical mathematics with
 explicit superseding status notes and three qualified L symbols.
 Accepted original M34, D6, D8, M12 and D7 within its domain are
 not tasks to redo. No exact original H/R/parent or general Q value
@@ -3192,7 +3192,113 @@ PR #5 remains Draft. No merge, main edit, baseline synchronization,
 SG evaluator, recursive game search, parameter sweep, or CI proof
 claim is part of this publication.
 
-## 32. Research hygiene
+## 32. Even-gap replies close O-D6 and O-M78 (1 December 2026)
+
+The remote research branch and Draft PR #5 were first reread at
+`72d33fcc7e748547fafff40c010b604be76cd7a2`, confirming that the
+preceding O-D3 recovery had already been published. It was not
+recommitted. The new [review record](../audit/CRIM4_Q_O_EVEN_GAP_REVIEW.md)
+binds five frozen mathematical manuscripts, separate Reviewer and
+fresh-context Verifier evidence, source hashes and real executions.
+
+### 32.1 An exact even-spike theorem
+
+The [even-gap reply theorem](CRIM4_Q_O_EVEN_GAP_REPLY.md) proves
+
+$$G(K_c)=2,\qquad K_c=(1,1,1,0,0,0,c,1),\quad c\ge4\text{ even}.$$
+
+Its dependency chain contains seven complete one-layer mex tables,
+not an assumed parity preservation law. Four other sources are
+proved at least three by actual options of values 0,1,2. The proof
+does not need a c=2 base or an induction on K. Every smallest
+old odd call is at c-1=3 and every EvenL call is at c>=4.
+
+The only new companion needed is the independently accepted
+[odd-K support note](CRIM4_Q_O_D6_TERMINAL_REPLY_OBSTRUCTION.md):
+G(3,0,0,0,c,0)=1 for even c>=2 and
+G(1,2,0,0,0,t,1)=2 for positive odd t. The latter has a real
+t=1 conjugate base and strictly decreasing t-2 induction. These
+proofs do not depend on the even K theorem.
+
+### 32.2 Two actual single-step replies from O children
+
+For odd d>=3 put c=d+1>=4. The exact replies are
+
+$$U_d=(1,1,1,0,0,0,d,1,1)\xrightarrow{M78}K_{d+1},$$
+$$V78_d=(1,1,1,0,0,1,d+1,1)\xrightarrow{D6}K_{d+1}.$$
+
+U is O's local D6 child, and V78 is O's local M78 child. Both
+therefore avoid two on the whole domain, including d=3 via c=4.
+These are exclusions for two O rows, not new original-parent rows.
+
+### 32.3 Exact six-row residual and the central condition
+
+The remaining noncentral set is now
+
+$$\mathcal R_d=\{D2,D8,M12,M23,M67,M89\}.$$
+
+| Local O operation | Complete child still requiring no-two |
+|---|---|
+| D2 | (1,0,1,0,0,1,d,1,1) |
+| D8 | (1,1,1,0,0,1,d,0,1) |
+| M12 | (2,1,0,0,1,d,1,1) |
+| M23 | (1,2,0,0,1,d,1,1) |
+| M67 | (1,1,1,0,0,d+1,1,1) |
+| M89 | (1,1,1,0,0,1,d,2) |
+
+For an arbitrary fixed odd d>=3, O_d=2 iff those six children and
+C_d=(1,1,1,0,0,1,d-1,1,1) all avoid two: seven pointwise
+conditions. At d=3 the actual O1=2 excludes C3, leaving six.
+At larger d its decreasing reply is available only after the
+smaller O_(d-2)=2 has been proved.
+
+Over the whole odd domain, O=2 is equivalent to all six
+noncentral exclusions holding for every odd d>=3, by induction
+from the actual O1. Neither side of this equivalence is proved.
+O>=2 and its accepted terminal value-one witness remain valid.
+
+### 32.4 Three candidate obstructions and the odd/even distinction
+
+The new [first-decrement obstruction](CRIM4_Q_O_D6_FIRST_DECREMENT_OBSTRUCTION.md)
+proves T=(1,1,0,0,0,d,1,0)=2, so U's first-decrement child
+Y=(1,1,0,0,0,d,1,1) is not two. The proof separates the true
+c=2 rectangle from the even c>=4 formula in its short supports.
+
+The [four-zero obstruction](CRIM4_Q_O_D6_FOUR_ZERO_REPLY_OBSTRUCTION.md)
+proves B=(1,1,0,0,0,0,d,2)=2, so U's D3 child Z is not two.
+Its shorter terminal-two L=(1,1,0,0,0,d,2)=1 is then used by
+the [middle obstruction](CRIM4_Q_O_D6_MIDDLE_REPLY_OBSTRUCTION.md)
+to prove J=(1,0,1,0,0,0,d,2)=2; U's D2 child P therefore
+avoids two through a final merge.
+
+The odd terminal K^O6_d=(1,1,1,0,0,0,d,1) has a value-two
+M23 option by the first companion and is not two. This is
+consistent with the even K_c theorem. The unsuccessful paths
+U->Y/P/Z/Kodd->SG2 all have two edges and cannot be used as
+U's direct value-two replies. Section 32.2 supplies the actual
+one-edge solution instead.
+
+### 32.5 Scope and the next exact target
+
+Original X_d(6,2) remains 13/18 closed for odd d>=5, with
+D3,D4,D5,M23,M45 open. At d=3 original D7 also remains open,
+so it remains 12/18. Original D4's H still requires H!=2;
+the desired H --D5--> O route awaits a complete O=2 proof.
+No exact original-parent, general Q, or staircase value is asserted.
+
+Continue only Q. Prefer the remaining O-M67 child
+(1,1,1,0,0,d+1,1,1), now with the exact even K and
+J_c=(2,1,0,0,c,1)=2 available. Start from complete named
+one-step tables and legal replies; do not assume the candidate's
+value. Keep all c=2 exceptions. The optional U-D8/W exploration
+is an archived author-only checkpoint, not needed for the completed
+U exclusion and not an accepted extra theorem.
+
+PR #5 stays Draft. No main edit, merge, baseline synchronization,
+SG evaluation, recursive game search, parameter sweep, old
+mathematical test or CI run is part of this continuation.
+
+## 33. Research hygiene
 
 - The P/N statement for odd-spike `X_d` is an application of Theorem 1 (OAE) and Theorem 2 (EAO, requiring more than one row and column and even Dyson rank), not a new result. Source: Bašić–Gottlieb–Krnc, [CRIM: A Natural Game on Integer Partitions](https://arxiv.org/abs/2606.16828v1), Sections 2.2 and 3.2.
 - The 40-parent / 840-child T audit remains finite evidence only.

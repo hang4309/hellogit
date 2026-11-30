@@ -1,0 +1,1261 @@
+{
+  "basis": {
+    "manuscript_sha256": "d5e25e753119c84630d06659dd54864956c3b04bb4e6cb0d3647c9051f69ee88",
+    "commit": "72d33fcc7e748547fafff40c010b604be76cd7a2",
+    "companion_sha256": "dbdfed564be02cba2d3a76dbc65a400fb249ea1b4c5c0666a880e9924f87143d",
+    "independent_companion_acceptance_sha256": "2af39a977e1e9a4e6e64053967eba95f3b1c400012327d0a15d0ab66b00f1134",
+    "companion_acceptance_established_before_this_review": true,
+    "author_checker_read": false,
+    "author_observations_read": false,
+    "SG_evaluator": false,
+    "recursive_game_tree": false,
+    "parameter_sweep": false,
+    "old_checker_execution": false
+  },
+  "sources": [
+    {
+      "path": "research/CRIM4_COMPOSITION_GAME.md",
+      "sha256": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67",
+      "pinned_bytes_equal": true
+    },
+    {
+      "path": "research/crim4_family_automaton_check.py",
+      "sha256": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66",
+      "pinned_bytes_equal": true
+    },
+    {
+      "path": "research/CRIM4_Q_D4_CGAP_OBSTRUCTION.md",
+      "sha256": "b3edd323d86948e6348c0514bfbca93602bf8f3079595b08ceb1e8dbd8af1fb1",
+      "pinned_bytes_equal": true
+    }
+  ],
+  "dfa": {
+    "transitions": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        1,
+        13
+      ],
+      [
+        9,
+        14
+      ],
+      [
+        15,
+        9
+      ],
+      [
+        15,
+        10
+      ],
+      [
+        16,
+        12
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        14,
+        9
+      ]
+    ],
+    "accepting": [
+      0,
+      1,
+      2,
+      4,
+      10,
+      14,
+      16
+    ]
+  },
+  "counts": {
+    "raw_operations": 26,
+    "distinct_rows": 18,
+    "exact_affine_comparisons": 73,
+    "uniform_EE_profiles": 18,
+    "literal_edges": 6,
+    "domain_checks": 4
+  },
+  "tables": {
+    "J": {
+      "source": "(1,0,1,0,0,0,d,2)",
+      "raw_count": 12,
+      "distinct_count": 8,
+      "pair_count": 28,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "child": "(1,0,0,0,d,2)",
+          "profile": {
+            "u": "ENNNN",
+            "q": 7,
+            "exponent": 3,
+            "r": 8,
+            "EE_state": 8,
+            "v": "NEEN",
+            "s": 2,
+            "domain": "d=3+2k, k integer >=0"
+          },
+          "P": true
+        },
+        {
+          "operations": [
+            "D3"
+          ],
+          "child": "(1,0,0,0,0,0,d,2)",
+          "profile": {
+            "u": "ENNNNNN",
+            "q": 7,
+            "exponent": 3,
+            "r": 8,
+            "EE_state": 8,
+            "v": "NEEN",
+            "s": 2,
+            "domain": "d=3+2k, k integer >=0"
+          },
+          "P": true
+        },
+        {
+          "operations": [
+            "D7"
+          ],
+          "child": "(1,0,1,0,0,0,d-1,2)",
+          "profile": {
+            "u": "ENNENNNN",
+            "q": 2,
+            "exponent": 2,
+            "r": 2,
+            "EE_state": 2,
+            "v": "NEEN",
+            "s": 2,
+            "domain": "d=3+2k, k integer >=0"
+          },
+          "P": true
+        },
+        {
+          "operations": [
+            "D8"
+          ],
+          "child": "(1,0,1,0,0,0,d,1)",
+          "profile": {
+            "u": "ENNENNNN",
+            "q": 2,
+            "exponent": 3,
+            "r": 4,
+            "EE_state": 4,
+            "v": "NEN",
+            "s": 2,
+            "domain": "d=3+2k, k integer >=0"
+          },
+          "P": true
+        },
+        {
+          "operations": [
+            "M12",
+            "M23"
+          ],
+          "child": "(1,1,0,0,0,d,2)",
+          "profile": {
+            "u": "ENENNNN",
+            "q": 13,
+            "exponent": 3,
+            "r": 15,
+            "EE_state": 15,
+            "v": "NEEN",
+            "s": 9,
+            "domain": "d=3+2k, k integer >=0"
+          },
+          "P": false
+        },
+        {
+          "operations": [
+            "M34",
+            "M45",
+            "M56",
+            "M67"
+          ],
+          "child": "(1,0,1,0,0,d,2)",
+          "profile": {
+            "u": "ENNENNN",
+            "q": 5,
+            "exponent": 3,
+            "r": 8,
+            "EE_state": 8,
+            "v": "NEEN",
+            "s": 2,
+            "domain": "d=3+2k, k integer >=0"
+          },
+          "P": true
+        },
+        {
+          "operations": [
+            "M78"
+          ],
+          "child": "(1,0,1,0,0,0,d+2)",
+          "profile": {
+            "u": "ENNENNNN",
+            "q": 2,
+            "exponent": 5,
+            "r": 4,
+            "EE_state": 4,
+            "v": "N",
+            "s": 8,
+            "domain": "d=3+2k, k integer >=0"
+          },
+          "P": false
+        },
+        {
+          "operations": [
+            "drop"
+          ],
+          "child": "(1,0,1,0,0,0,d)",
+          "profile": {
+            "u": "ENNENNNN",
+            "q": 2,
+            "exponent": 3,
+            "r": 4,
+            "EE_state": 4,
+            "v": "N",
+            "s": 8,
+            "domain": "d=3+2k, k integer >=0"
+          },
+          "P": false
+        }
+      ],
+      "collisions": [
+        {
+          "left": "(1,0,0,0,d,2)",
+          "right": "(1,0,0,0,0,0,d,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,d,2)",
+          "right": "(1,0,1,0,0,0,d-1,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,d,2)",
+          "right": "(1,0,1,0,0,0,d,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,d,2)",
+          "right": "(1,1,0,0,0,d,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,d,2)",
+          "right": "(1,0,1,0,0,d,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,d,2)",
+          "right": "(1,0,1,0,0,0,d+2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,d,2)",
+          "right": "(1,0,1,0,0,0,d)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,0,d,2)",
+          "right": "(1,0,1,0,0,0,d-1,2)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,0,d,2)",
+          "right": "(1,0,1,0,0,0,d,1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,0,d,2)",
+          "right": "(1,1,0,0,0,d,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,0,d,2)",
+          "right": "(1,0,1,0,0,d,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,0,d,2)",
+          "right": "(1,0,1,0,0,0,d+2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,0,d,2)",
+          "right": "(1,0,1,0,0,0,d)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d-1,2)",
+          "right": "(1,0,1,0,0,0,d,1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d-1,2)",
+          "right": "(1,1,0,0,0,d,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d-1,2)",
+          "right": "(1,0,1,0,0,d,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d-1,2)",
+          "right": "(1,0,1,0,0,0,d+2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d-1,2)",
+          "right": "(1,0,1,0,0,0,d)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,1)",
+          "right": "(1,1,0,0,0,d,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,1)",
+          "right": "(1,0,1,0,0,d,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,1)",
+          "right": "(1,0,1,0,0,0,d+2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,1)",
+          "right": "(1,0,1,0,0,0,d)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,2)",
+          "right": "(1,0,1,0,0,d,2)",
+          "equations_equal_zero": [
+            "0",
+            "1",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,2)",
+          "right": "(1,0,1,0,0,0,d+2)",
+          "equations_equal_zero": [
+            "0",
+            "1",
+            "-1",
+            "0",
+            "0",
+            "d",
+            "-d"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,2)",
+          "right": "(1,0,1,0,0,0,d)",
+          "equations_equal_zero": [
+            "0",
+            "1",
+            "-1",
+            "0",
+            "0",
+            "d",
+            "-d+2"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,d,2)",
+          "right": "(1,0,1,0,0,0,d+2)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "d",
+            "-d"
+          ],
+          "candidate": "0",
+          "reason": "candidate outside domain",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,d,2)",
+          "right": "(1,0,1,0,0,0,d)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "d",
+            "-d+2"
+          ],
+          "candidate": "0",
+          "reason": "inconsistent equations",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d+2)",
+          "right": "(1,0,1,0,0,0,d)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "2"
+          ],
+          "reason": "contradiction 2=0",
+          "empty": true
+        }
+      ]
+    },
+    "P": {
+      "source": "(1,0,1,0,0,0,d,1,1)",
+      "raw_count": 14,
+      "distinct_count": 10,
+      "pair_count": 45,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "child": "(1,0,0,0,d,1,1)",
+          "profile": {
+            "u": "ENNNN",
+            "q": 7,
+            "exponent": 3,
+            "r": 8,
+            "EE_state": 8,
+            "v": "NENEN",
+            "s": 5,
+            "domain": "d=3+2k, k integer >=0"
+          },
+          "P": false
+        },
+        {
+          "operations": [
+            "D3"
+          ],
+          "child": "(1,0,0,0,0,0,d,1,1)",
+          "profile": {
+            "u": "ENNNNNN",
+            "q": 7,
+            "exponent": 3,
+            "r": 8,
+            "EE_state": 8,
+            "v": "NENEN",
+            "s": 5,
+            "domain": "d=3+2k, k integer >=0"
+          },
+          "P": false
+        },
+        {
+          "operations": [
+            "D7"
+          ],
+          "child": "(1,0,1,0,0,0,d-1,1,1)",
+          "profile": {
+            "u": "ENNENNNN",
+            "q": 2,
+            "exponent": 2,
+            "r": 2,
+            "EE_state": 2,
+            "v": "NENEN",
+            "s": 5,
+            "domain": "d=3+2k, k integer >=0"
+          },
+          "P": false
+        },
+        {
+          "operations": [
+            "D8"
+          ],
+          "child": "(1,0,1,0,0,0,d,0,1)",
+          "profile": {
+            "u": "ENNENNNN",
+            "q": 2,
+            "exponent": 3,
+            "r": 4,
+            "EE_state": 4,
+            "v": "NNEN",
+            "s": 5,
+            "domain": "d=3+2k, k integer >=0"
+          },
+          "P": false
+        },
+        {
+          "operations": [
+            "D9"
+          ],
+          "child": "(1,0,1,0,0,0,d,1,0)",
+          "profile": {
+            "u": "ENNENNNN",
+            "q": 2,
+            "exponent": 3,
+            "r": 4,
+            "EE_state": 4,
+            "v": "NENN",
+            "s": 5,
+            "domain": "d=3+2k, k integer >=0"
+          },
+          "P": false
+        },
+        {
+          "operations": [
+            "M12",
+            "M23"
+          ],
+          "child": "(1,1,0,0,0,d,1,1)",
+          "profile": {
+            "u": "ENENNNN",
+            "q": 13,
+            "exponent": 3,
+            "r": 15,
+            "EE_state": 15,
+            "v": "NENEN",
+            "s": 12,
+            "domain": "d=3+2k, k integer >=0"
+          },
+          "P": false
+        },
+        {
+          "operations": [
+            "M34",
+            "M45",
+            "M56",
+            "M67"
+          ],
+          "child": "(1,0,1,0,0,d,1,1)",
+          "profile": {
+            "u": "ENNENNN",
+            "q": 5,
+            "exponent": 3,
+            "r": 8,
+            "EE_state": 8,
+            "v": "NENEN",
+            "s": 5,
+            "domain": "d=3+2k, k integer >=0"
+          },
+          "P": false
+        },
+        {
+          "operations": [
+            "M78"
+          ],
+          "child": "(1,0,1,0,0,0,d+1,1)",
+          "profile": {
+            "u": "ENNENNNN",
+            "q": 2,
+            "exponent": 4,
+            "r": 2,
+            "EE_state": 2,
+            "v": "NEN",
+            "s": 5,
+            "domain": "d=3+2k, k integer >=0"
+          },
+          "P": false
+        },
+        {
+          "operations": [
+            "M89"
+          ],
+          "child": "(1,0,1,0,0,0,d,2)",
+          "profile": {
+            "u": "ENNENNNN",
+            "q": 2,
+            "exponent": 3,
+            "r": 4,
+            "EE_state": 4,
+            "v": "NEEN",
+            "s": 5,
+            "domain": "d=3+2k, k integer >=0"
+          },
+          "P": false
+        },
+        {
+          "operations": [
+            "drop"
+          ],
+          "child": "(1,0,1,0,0,0,d,1)",
+          "profile": {
+            "u": "ENNENNNN",
+            "q": 2,
+            "exponent": 3,
+            "r": 4,
+            "EE_state": 4,
+            "v": "NEN",
+            "s": 2,
+            "domain": "d=3+2k, k integer >=0"
+          },
+          "P": true
+        }
+      ],
+      "collisions": [
+        {
+          "left": "(1,0,0,0,d,1,1)",
+          "right": "(1,0,0,0,0,0,d,1,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,d,1,1)",
+          "right": "(1,0,1,0,0,0,d-1,1,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,d,1,1)",
+          "right": "(1,0,1,0,0,0,d,0,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,d,1,1)",
+          "right": "(1,0,1,0,0,0,d,1,0)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,d,1,1)",
+          "right": "(1,1,0,0,0,d,1,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,d,1,1)",
+          "right": "(1,0,1,0,0,d,1,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,d,1,1)",
+          "right": "(1,0,1,0,0,0,d+1,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,d,1,1)",
+          "right": "(1,0,1,0,0,0,d,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,d,1,1)",
+          "right": "(1,0,1,0,0,0,d,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,0,d,1,1)",
+          "right": "(1,0,1,0,0,0,d-1,1,1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,0,d,1,1)",
+          "right": "(1,0,1,0,0,0,d,0,1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,0,d,1,1)",
+          "right": "(1,0,1,0,0,0,d,1,0)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,0,d,1,1)",
+          "right": "(1,1,0,0,0,d,1,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,0,d,1,1)",
+          "right": "(1,0,1,0,0,d,1,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,0,d,1,1)",
+          "right": "(1,0,1,0,0,0,d+1,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,0,d,1,1)",
+          "right": "(1,0,1,0,0,0,d,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,0,0,0,0,d,1,1)",
+          "right": "(1,0,1,0,0,0,d,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d-1,1,1)",
+          "right": "(1,0,1,0,0,0,d,0,1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "1",
+            "0"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d-1,1,1)",
+          "right": "(1,0,1,0,0,0,d,1,0)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d-1,1,1)",
+          "right": "(1,1,0,0,0,d,1,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d-1,1,1)",
+          "right": "(1,0,1,0,0,d,1,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d-1,1,1)",
+          "right": "(1,0,1,0,0,0,d+1,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d-1,1,1)",
+          "right": "(1,0,1,0,0,0,d,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d-1,1,1)",
+          "right": "(1,0,1,0,0,0,d,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,0,1)",
+          "right": "(1,0,1,0,0,0,d,1,0)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "1"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,0,1)",
+          "right": "(1,1,0,0,0,d,1,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,0,1)",
+          "right": "(1,0,1,0,0,d,1,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,0,1)",
+          "right": "(1,0,1,0,0,0,d+1,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,0,1)",
+          "right": "(1,0,1,0,0,0,d,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,0,1)",
+          "right": "(1,0,1,0,0,0,d,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,1,0)",
+          "right": "(1,1,0,0,0,d,1,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,1,0)",
+          "right": "(1,0,1,0,0,d,1,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,1,0)",
+          "right": "(1,0,1,0,0,0,d+1,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,1,0)",
+          "right": "(1,0,1,0,0,0,d,2)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,1,0)",
+          "right": "(1,0,1,0,0,0,d,1)",
+          "reason": "different lengths",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,1,1)",
+          "right": "(1,0,1,0,0,d,1,1)",
+          "equations_equal_zero": [
+            "0",
+            "1",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,1,1)",
+          "right": "(1,0,1,0,0,0,d+1,1)",
+          "equations_equal_zero": [
+            "0",
+            "1",
+            "-1",
+            "0",
+            "0",
+            "d",
+            "-d",
+            "0"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,1,1)",
+          "right": "(1,0,1,0,0,0,d,2)",
+          "equations_equal_zero": [
+            "0",
+            "1",
+            "-1",
+            "0",
+            "0",
+            "d",
+            "-d+1",
+            "-1"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,1,0,0,0,d,1,1)",
+          "right": "(1,0,1,0,0,0,d,1)",
+          "equations_equal_zero": [
+            "0",
+            "1",
+            "-1",
+            "0",
+            "0",
+            "d",
+            "-d+1",
+            "0"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,d,1,1)",
+          "right": "(1,0,1,0,0,0,d+1,1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "d",
+            "-d",
+            "0"
+          ],
+          "candidate": "0",
+          "reason": "candidate outside domain",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,d,1,1)",
+          "right": "(1,0,1,0,0,0,d,2)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "d",
+            "-d+1",
+            "-1"
+          ],
+          "reason": "contradiction -1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,d,1,1)",
+          "right": "(1,0,1,0,0,0,d,1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "d",
+            "-d+1",
+            "0"
+          ],
+          "candidate": "0",
+          "reason": "inconsistent equations",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d+1,1)",
+          "right": "(1,0,1,0,0,0,d,2)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "-1"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d+1,1)",
+          "right": "(1,0,1,0,0,0,d,1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        },
+        {
+          "left": "(1,0,1,0,0,0,d,2)",
+          "right": "(1,0,1,0,0,0,d,1)",
+          "equations_equal_zero": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          "reason": "contradiction 1=0",
+          "empty": true
+        }
+      ]
+    }
+  },
+  "edges": [
+    {
+      "name": "J M78 old-row reply",
+      "source": "(1,0,1,0,0,0,d+2)",
+      "operation": "M12",
+      "target": "(1,1,0,0,0,d+2)",
+      "minimum_parameter": 3,
+      "parity": "odd",
+      "contract": "Old row L(d+2)=2"
+    },
+    {
+      "name": "J drop old-row reply",
+      "source": "(1,0,1,0,0,0,d)",
+      "operation": "M12",
+      "target": "(1,1,0,0,0,d)",
+      "minimum_parameter": 3,
+      "parity": "odd",
+      "contract": "Old row L(d)=2"
+    },
+    {
+      "name": "U to P",
+      "source": "(1,1,1,0,0,0,d,1,1)",
+      "operation": "D2",
+      "target": "(1,0,1,0,0,0,d,1,1)",
+      "minimum_parameter": 3,
+      "parity": "odd",
+      "contract": "source identification only"
+    },
+    {
+      "name": "P to J",
+      "source": "(1,0,1,0,0,0,d,1,1)",
+      "operation": "M89",
+      "target": "(1,0,1,0,0,0,d,2)",
+      "minimum_parameter": 3,
+      "parity": "odd",
+      "contract": "new J(d)=2"
+    },
+    {
+      "name": "O to U",
+      "source": "(1,1,1,0,0,1,d,1,1)",
+      "operation": "D6",
+      "target": "(1,1,1,0,0,0,d,1,1)",
+      "minimum_parameter": 3,
+      "parity": "odd",
+      "contract": "source identification only"
+    },
+    {
+      "name": "E(t) for all positive odd t",
+      "source": "(1,0,1,0,0,0,t)",
+      "operation": "M12",
+      "target": "(1,1,0,0,0,t)",
+      "minimum_parameter": 1,
+      "parity": "odd",
+      "contract": "Old row L(t)=2, including t=1"
+    }
+  ],
+  "domain_checks": [
+    {
+      "contract": "Old row L",
+      "parameter": "d",
+      "minimum": 3,
+      "required_minimum": 1,
+      "odd": true
+    },
+    {
+      "contract": "Old row L",
+      "parameter": "d+2",
+      "minimum": 5,
+      "required_minimum": 1,
+      "odd": true
+    },
+    {
+      "contract": "Old row L",
+      "parameter": "t",
+      "minimum": 1,
+      "required_minimum": 1,
+      "odd": true
+    },
+    {
+      "contract": "New terminal-two L",
+      "parameter": "d",
+      "minimum": 3,
+      "required_minimum": 3,
+      "odd": true
+    }
+  ],
+  "J_proof": {
+    "zero_groups": [
+      "D1",
+      "D3",
+      "D7",
+      "D8",
+      "M34"
+    ],
+    "one_witness": "M12/M23 -> independently accepted new terminal-two L=1",
+    "two_exclusions": [
+      "M78 ->M12 Old row L(d+2)=2",
+      "drop ->M12 Old row L(d)=2"
+    ],
+    "all_eight_distinct_rows_covered": true,
+    "direct_complete_mex_conclusion": 2,
+    "no_induction": true
+  },
+  "scope": {
+    "J_equals_two": true,
+    "P_avoids_two": true,
+    "P_exact_value_assigned": false,
+    "U_avoids_two_proved": false,
+    "O_obligations_removed": 0,
+    "P_only_P_option": "drop"
+  },
+  "verdict": "Approve the frozen J=2 and P!=2 proof using the now independently accepted companion L=1; no larger conclusion follows."
+}
