@@ -118,44 +118,43 @@ A reply to an SG-1 position proves only that the parent child is not SG 1. It do
 
 **Status:** Q remains open. The module has an exact finite N=5 base case and a complete symbolic first-level child closure, but the positive-Grundy lemmas above are still open. Do not switch to T/U/V/D until the Q module is either proved or its obstruction is explicitly isolated. PR #5 remains Draft.
 
-### Current Q checkpoint: O-D6 and O-M78 closed; six global O conditions remain
+### Current Q checkpoint: O-M23/M67 closed; four global O conditions remain
 
-[Q Section 32](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#32-even-gap-replies-close-o-d6-and-o-m78-1-december-2026)
-is the current entry. The [even-gap theorem](CRIM4_Q_O_EVEN_GAP_REPLY.md)
-proves G(1,1,1,0,0,0,c,1)=2 for every even c>=4. O's local
-D6 child reaches this family by M78, and its M78 child reaches
-it by D6, in both cases at c=d+1>=4. Thus two additional O
-no-two rows are closed for all odd d>=3, including d=3.
+[Q Section 33](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#33-shared-even-replies-close-o-m23-and-o-m67-1-december-2026)
+is the current entry. The [shared A theorem](CRIM4_Q_O_M23_M67_SHARED_REPLY.md)
+proves G(1,2,0,0,c,1,1)=2 for even c>=4. O's M23 child has
+M56 to A_(d+1), and its M67 child has M23 to the same target.
+The [even Y theorem](CRIM4_Q_O_M67_EVEN_REPLY.md) additionally proves
+G(1,1,0,0,0,c,1,1)=2 and supplies the latter child's D3 reply.
+Three replies close exactly two different O rows.
 
-The remaining six noncentral O rows are D2,D8,M12,M23,M67,M89.
-The central D7 condition is retained pointwise: seven conditions
-in general, six at d=3 using the actual O1=2. Only an established
-smaller O_(d-2)=2 removes the central condition at larger d.
-The universal six-row condition is equivalent to all-odd O=2;
-neither side is yet proved.
+The four remaining noncentral O rows are D2,D8,M12,M89.
+Pointwise the central condition remains, giving five conditions
+in general and four at d=3 using the actual O1=2 base. The strict
+smaller-O premise is required at larger d. The global four-row
+condition is equivalent to all-odd O=2; neither side is proved.
 
-The independent [odd-K companion](CRIM4_Q_O_D6_TERMINAL_REPLY_OBSTRUCTION.md)
-supplies the exact supports needed by the even theorem. Its
-odd K^O6_d is not two, which does not contradict the even result.
-Three other frozen notes rule out U's proposed first-decrement,
-middle-decrement and four-zero direct value-two candidates; they
-are recorded as obstructions, not counted as further O closures.
-The actual U solution is the new single M78 reply to K_(d+1).
+The common [terminal support](CRIM4_Q_O_M67_TERMINAL_TWO_SUPPORT.md)
+has exact c>=2 domains. The shared A proof explicitly proves
+L2=(2,0,0,2,1)=1 via a true conjugate of its central child,
+then uses B2 -> B3 -> A4. A,Y themselves are only claimed at
+even c>=4. [Terminal candidate obstructions](CRIM4_Q_O_M67_TERMINAL_CANDIDATE_OBSTRUCTIONS.md)
+exclude two alternate V candidates; they add no O closure.
 
 The original parent remains 13/18 closed for odd d>=5 and 12/18
 at d=3. Open original rows are D3,D4,D5,M23,M45, plus D7 at d=3.
-O=2, original D4, the parent equality, exact Q=3 and the staircase
-formula remain open. Existing original M12/M34/D6/D8 and the
-odd d>=5 original D7 proofs remain available.
+O=2, original D4, parent equality, exact Q=3 and the staircase
+formula remain open. Previous even K and O-D6/M78 closures remain
+available, as do the accepted original M12/M34/D6/D8 and d>=5 D7.
 
-**Next:** stay in Q, preferably the remaining O-M67 child
-(1,1,1,0,0,d+1,1,1). Reuse the new even K_c=2 and
-J_c=(2,1,0,0,c,1)=2 only at c>=4. Retain central conditions
-and c=2 boundaries. Do not repeat already rejected Kshort,
-W/S, R=2, H=1 or L^M45=2 routes.
+**Next:** stay in Q, preferably O's remaining M12 child
+(2,1,0,0,1,d,1,1). Inspect its complete one-step table and actual
+positive replies without assuming its value. Preserve c=2 limits,
+central conditions and the distinctions among locally named families.
+Do not repeat failed Kshort, W/S, R=2, H=1 or L^M45=2 routes.
 
-See the [independent review and fresh verification](../audit/CRIM4_Q_O_EVEN_GAP_REVIEW.md).
-Five mathematical drafts retain their exact reviewed bytes; their
-internal pending labels are historical. Only exact symbolic
-one-layer and theorem-domain checks were executed. Keep PR #5
-Draft; do not merge, synchronize the base, or change main.
+See the [independent review and fresh verification](../audit/CRIM4_Q_O_M23_M67_REVIEW.md).
+Four mathematical drafts retain their exact reviewed bytes; internal
+pending labels record the author stage. Only symbolic one-layer,
+finite-state identity and theorem-domain checks were executed.
+Keep PR #5 Draft; no merge, main change or baseline synchronization.

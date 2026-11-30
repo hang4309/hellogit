@@ -1,0 +1,191 @@
+{
+  "verdict": "ACCEPT all four frozen manuscripts, relative to fixed accepted old contracts",
+  "counts": {
+    "complete_tables": 17,
+    "raw_operations": 168,
+    "distinct_rows": 122,
+    "exact_pair_equations": 413,
+    "profiles": 122,
+    "full_mex_certificates": 16,
+    "fixed_conjugations": 3,
+    "source_contract_calls": 66,
+    "explicit_reply_edges": 44
+  },
+  "input_hashes": {
+    "CRIM4_Q_O_M67_TERMINAL_TWO_SUPPORT.md": "e5a45d2d15167d7a0f9f2c43b22585b1f406eca9427b7a6f0f4a8c87ab70789e",
+    "CRIM4_Q_O_M67_EVEN_REPLY.md": "11c0e70a7e360f92a2c1b205c3940a149fb2dd3d3deb2c0a37fcf9dc248b3c64",
+    "CRIM4_Q_O_M67_TERMINAL_CANDIDATE_OBSTRUCTIONS.md": "ddb094e50841ac84e5438e7b5b6831f7afdec4f5c57c2919f15314f6ccb873f3",
+    "CRIM4_Q_O_M23_M67_SHARED_REPLY.md": "aa1a7a34c60b18a2374353782ce93969ca635db159008fb215ca12152978e155"
+  },
+  "transient": {
+    "u": "ENNN",
+    "q": 3,
+    "exponent_offset": -1,
+    "minimum_exponent": 1,
+    "run_states": [
+      6,
+      11
+    ],
+    "repeat_index": 1,
+    "period": 1,
+    "EE_images": [
+      11,
+      11
+    ],
+    "v": "NEEN",
+    "final_states": [
+      5,
+      12
+    ],
+    "all_accepting": false
+  },
+  "fixed_conjugations": [
+    {
+      "name": "A1",
+      "source_tuple": "(1,0,1,0,0,1,1)",
+      "target_tuple": "(1,1,3,2)",
+      "source_word": "ENNENNNENEN",
+      "target_word": "ENENEEENEEN",
+      "rows_top_down": [
+        4,
+        3,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "columns_left_right": [
+        7,
+        5,
+        2,
+        1
+      ],
+      "value": 2,
+      "contract": {
+        "contract": "S2_odd_two",
+        "source": "CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md §2.4",
+        "tuple": "(1,1,3,2)",
+        "value": 2,
+        "domain": {
+          "source_domain": "x=1+2n, n>=0",
+          "substitution": "3",
+          "minimum": 3,
+          "step": 0,
+          "target_minimum": 3,
+          "target_parity": 1
+        }
+      }
+    },
+    {
+      "name": "Q_star",
+      "source_tuple": "(1,0,1,0,0)",
+      "target_tuple": "(3,2)",
+      "source_word": "ENNENNN",
+      "target_word": "EEENEEN",
+      "rows_top_down": [
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "columns_left_right": [
+        5,
+        3
+      ],
+      "value": 2,
+      "contract": {
+        "contract": "bare_odd_two",
+        "source": "CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md §2.4",
+        "tuple": "(3,2)",
+        "value": 2,
+        "domain": {
+          "source_domain": "x=1+2n, n>=0",
+          "substitution": "3",
+          "minimum": 3,
+          "step": 0,
+          "target_minimum": 3,
+          "target_parity": 1
+        }
+      }
+    },
+    {
+      "name": "shared_Z",
+      "source_tuple": "(2,0,0,1,1)",
+      "target_tuple": "(1,1,3,0)",
+      "source_word": "EENNNENEN",
+      "target_word": "ENENEEENN",
+      "rows_top_down": [
+        4,
+        3,
+        2,
+        2,
+        2
+      ],
+      "columns_left_right": [
+        5,
+        5,
+        2,
+        1
+      ],
+      "value": 2,
+      "contract": {
+        "contract": "S2_rectangle_odd",
+        "source": "CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md §2.3 (2.3)",
+        "tuple": "(1,1,3,0)",
+        "value": 2,
+        "domain": {
+          "source_domain": "x=1+2n, n>=0",
+          "substitution": "3",
+          "minimum": 3,
+          "step": 0,
+          "target_minimum": 3,
+          "target_parity": 1
+        }
+      }
+    }
+  ],
+  "scope": {
+    "old_noncentral": [
+      "D2",
+      "D8",
+      "M12",
+      "M23",
+      "M67",
+      "M89"
+    ],
+    "even_reply_intermediate_noncentral": [
+      "D2",
+      "D8",
+      "M12",
+      "M23",
+      "M89"
+    ],
+    "removed_exactly": [
+      "M23",
+      "M67"
+    ],
+    "new_noncentral": [
+      "D2",
+      "D8",
+      "M12",
+      "M89"
+    ],
+    "arbitrary_fixed_parameter_conditions": 5,
+    "d3_conditions": 4,
+    "central_condition": "G(C_d) != 2; only conditional on smaller O_(d-2)=2 for d>=5",
+    "original_parent_closed_odd_ge5": "13/18",
+    "original_parent_closed_d3": "12/18",
+    "unproved": [
+      "O=2",
+      "original D4 exclusion",
+      "original parent equality",
+      "general Q=3",
+      "staircase formula",
+      "Y2=2",
+      "shared A2=2"
+    ]
+  },
+  "verification_json_sha256": "dd7fd5cee66ec2fad5218bc191f1a1373977b4341f84950581be21cb00442acf"
+}

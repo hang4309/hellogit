@@ -1,5 +1,16 @@
 # Q: exact residual conditions for an O value-two reply to original D4
 
+**Current update (shared even replies):** [Q Section 33](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#33-shared-even-replies-close-o-m23-and-o-m67-1-december-2026)
+and the [shared A theorem](CRIM4_Q_O_M23_M67_SHARED_REPLY.md) close
+O's local M23 and M67 for all odd d>=3. The [even Y theorem](CRIM4_Q_O_M67_EVEN_REPLY.md)
+supplies a second reply for the same M67 row, not another closure.
+The remaining universal noncentral list is **four** rows:
+D2,D8,M12,M89. Pointwise there are five conditions including C_d,
+or four at d=3 using actual O1. Larger d still requires the smaller-O
+induction premise. O=2 and original D4 remain open. All earlier
+current-status headers below are preserved historical checkpoints;
+their six/eight/nine-row counts are superseded only as stated here.
+
 **Current update (even-gap continuation):** [Q Section 32](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#32-even-gap-replies-close-o-d6-and-o-m78-1-december-2026)
 and the [even K theorem](CRIM4_Q_O_EVEN_GAP_REPLY.md) now close
 local O-D6 and O-M78 for all odd d>=3 by single replies to
