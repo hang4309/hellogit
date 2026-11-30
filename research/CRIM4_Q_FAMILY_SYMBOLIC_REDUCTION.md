@@ -1,18 +1,19 @@
 # CRIM Q-family: symbolic response reduction
 
-**Current checkpoint:** Section 24 proves G(2,1^4,d)=1 and original
-M12=(2,1^4,d,1,1) has SG 1 for every odd d>=3. Together with
-the previously accepted D7 result, the selected X5(6,2) now has
-ten closed exclusions of 2 and eight still open. Its exact value
-and general Q remain unproved. D7 still requires odd d>=5.
+**Current checkpoint:** Section 25 proves original D8=(1^6,d,0,1)
+has SG 1 for every odd d>=3. The d=3 endpoint is independently
+proved; the old c>=4 suffix theorem is not extended. For the
+selected X5(6,2), eleven exclusions of 2 are closed and seven
+remain. The parent equality and general Q are still unproved.
+Original D7 still requires odd d>=5.
 
 **Target:** prove `G(Q(a,b))=3` for `a,b>=0`, `a+b` odd, `a+b>=5`, where `Q(a,b)=(1^a,4,1^b)`.
 
-**Status:** continue only Q at Section 24's remaining eight parent
-obligations. Sections 7–23 retain earlier checkpoint descriptions;
-their M12 residual and proposed I_d=1 detour are superseded.
+**Status:** continue only Q at Section 25's remaining seven parent
+obligations for d=5. Sections 7–24 retain historical checkpoints;
+their D8/M12 residuals and proposed I_d=1 detour are superseded.
 The accepted four-left strip, six-left zero-right boundary, D7
-route and new M12 proof are not tasks to redo.
+in its stated domain, M12 and D8 are not tasks to redo.
 
 ## 1. Single-spike notation and partition form
 
@@ -2177,7 +2178,111 @@ left ones. The other seven obligations remain independent.
 Keep PR #5 Draft; do not merge, synchronize its base or modify main.
 
 
-## 25. Research hygiene
+## 25. Terminal-zero replies close original D8 (30 November 2026)
+
+The new [odd D8 proof](CRIM4_Q_SIX_LEFT_D8_ODD_SUPPORT.md)
+proves
+
+$$G(K_d)=1,\qquad K_d=(1^6,d,0,1),\qquad d\ge5\text{ odd}.$$
+
+The [separate endpoint proof](CRIM4_Q_SIX_LEFT_D8_D3_ENDPOINT.md)
+establishes the additional fixed support
+
+$$G(1^6,2,0,0)=G(3,0,1^6)=1,$$
+
+where the two positions are conjugate. Substitution into the same
+complete K ledger proves G(K_3)=1. Thus the assembled result is
+
+$$\boxed{G(1^6,d,0,1)=1\qquad(d\ge3\text{ odd}).}$$
+
+This tuple is original D8 of X_d(6,2)=(1^6,d,1,1), so the
+original D8 exclusion of 2 is closed throughout this odd domain.
+The c=2 support is proved separately; the older protected-suffix
+theorem continues to have its original even c>=4 domain.
+
+### 25.1 Complete D8 mex and the actual replies
+
+K_d has seventeen legal operations and sixteen different children.
+The sole collision is M78=M89. Seven children are P:
+
+$$D3,D5,D9,M23,M45,M67,M78=M89.$$
+
+The nine remaining children have actual moves to positions with
+SG 1. In this paragraph and table, operation labels belong to K_d,
+not to its original parent X_d(6,2).
+
+| K child | Actual reply target | Exact justification |
+|---|---|---|
+| D1 | (1^5,d,0) | Delete the last 1; accepted odd terminal-zero theorem, odd d>=3 |
+| D2 | (1,0,1,1,1,1,d,0,0) | Decrement the last 1; new named double-zero support |
+| D4 | (1,1,1,0,1,1,d,0,0) | Decrement the last 1; new named double-zero support |
+| D6 | (1,1,1,1,1,0,d,0,0) | Decrement the last 1; new named double-zero support |
+| D7 | (1^6,d-1,0,0) | Decrement the last 1; accepted even c=d-1>=4 lift for d>=5, separate fixed endpoint for d=3 |
+| M12 | (2,1,1,1,1,d,0,0) | Decrement the last 1; accepted first-merge note, Section 3.1 equation (5), odd d>=3 |
+| M34 | (1,1,2,1,1,d,0,0) | Decrement the last 1; new named double-zero support |
+| M56 | (1,1,1,1,2,d,0,0) | Decrement the last 1; new named double-zero support |
+| Final deletion | (1^5,d,0) | Decrement the first 1 and trim its leading zero; accepted odd terminal-zero theorem |
+
+Each of the five new target families is proved for all odd d>=3
+by its own complete one-step classification and an acyclic chain
+of explicit shorter supports. The proofs retain internal and final
+zeros, solve all parameter collisions, and use the accepted DFA
+only for P/N. A seed plus an exact EE fixed point proves the
+all-odd parameter identities; it is not parameter sampling.
+
+Every K child therefore avoids value 1, and its seven P children
+supply zero. The complete mex is 1. No exact positive value of
+the nine N children is needed.
+
+### 25.2 The c=2 endpoint is an independent argument
+
+The endpoint proof conjugates J=(1^6,2,0,0) to T6=(3,0,1^6).
+It supplies a complete fixed one-step ledger, proves its newly
+needed named supports, and cites only the exact domains of old
+short values and the specified two-left lift. It does not replace
+c>=4 by c>=2 in the older OAE protected-suffix theorem.
+
+This closes D8 at d=3 only. Original D7 at d=3 is the different
+position X2(6,2)=(1^6,2,1,1); its prior proof still requires
+even c>=4 and it remains open.
+
+### 25.3 Exact remaining original-parent obligations
+
+For every odd d>=5, including the selected d=5, the eleven closed
+exclusions are D1,D2,D7,D8,D9,M12,M56,M67,M78,M89 and final
+deletion. The seven still open are exactly
+
+$$\boxed{D3,D4,D5,D6,M23,M34,M45.}$$
+
+At d=3, ten exclusions are closed and eight remain: add D7 to
+that seven-row list. Neither the parent equality X_d(6,2)=2,
+general Q!=2, exact Q=3 nor the staircase conclusion is proved
+by this one additional closure.
+
+### 25.4 Review and continuation
+
+The [D8 review record](../audit/CRIM4_Q_D8_REVIEW.md) binds the
+two frozen manuscripts, separate independent Reviewer and
+fresh-context Verifier evidence, and publication-only byte/scope
+checks. The authors do not grade their own proof. These are
+model-based checks of a symbolic argument, not Lean formalization.
+No SG solver, recursive evaluation, game-tree expansion, parameter
+sweep, old mathematical test/certificate or CI run was used.
+
+The fixed input is b0d32b. Its root HANDOFF and the relevant
+public audit corrections were already current; no new inherited
+P0/P1 defect was found in the scoped D8 inputs. The actual root
+HANDOFF is updated with these proofs, preserving its historical
+tail byte for byte. Older checkpoints retain their historical scope.
+
+Continue only Q at the seven remaining exclusions for d=5.
+Do not reprove M12, D7 in its accepted range, D8, the completed
+zero-right boundary or the four-left strip. No new parent row
+was investigated in this D8 continuation. PR #5 stays Draft;
+do not merge, synchronize its base or modify main.
+
+
+## 26. Research hygiene
 
 - The P/N statement for odd-spike `X_d` is an application of Theorem 1 (OAE) and Theorem 2 (EAO, requiring more than one row and column and even Dyson rank), not a new result. Source: Bašić–Gottlieb–Krnc, [CRIM: A Natural Game on Integer Partitions](https://arxiv.org/abs/2606.16828v1), Sections 2.2 and 3.2.
 - The 40-parent / 840-child T audit remains finite evidence only.

@@ -1,0 +1,2904 @@
+{
+  "accepted_commit": "b0d32b10887aee19d98c3dde1443591f208e63d5",
+  "scope": "odd d>=5 for K; odd d>=3 for sixteen supports",
+  "method": "named symbolic one-step tables, direct replies, affine collision solving, DFA seeds and EE fixed points; no SG evaluation",
+  "source_sha256": {
+    "research/CRIM4_COMPOSITION_GAME.md": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67",
+    "research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md": "9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415",
+    "research/CRIM4_Q_SIX_LEFT_V2_FIRST_MERGE_REDUCTION.md": "94e6abc2f8eb45f484538650b0eaca199c52bd30a403733b144112be6e479a8d",
+    "research/CRIM4_Q_FIVE_LEFT_ODD_TERMINAL_ZERO.md": "6c67668167c390e86075a00db03baf96cb8e2870e65e71e51b4d558eaa7f70b3",
+    "research/CRIM4_Q_SIX_LEFT_V2_CENTRAL_REDUCTION_R2.md": "38c0d987aff092898520b51396e249a9350781ab3c3d5d10ca88ee59d6a7babc",
+    "research/crim4_family_automaton_check.py": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66"
+  },
+  "families": [
+    {
+      "name": "J1",
+      "parent": "(2,1,d,0,0)",
+      "minimum_odd_d": 3,
+      "raw_operations": 8,
+      "distinct_children": 6,
+      "P_children": 6,
+      "nonP_replies": 0,
+      "rows": [
+        {
+          "moves": [
+            "D1"
+          ],
+          "child": "(1,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 10,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D2"
+          ],
+          "child": "(2,0,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D3"
+          ],
+          "child": "(2,1,d-1,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 5,
+            "seed_exponent": 2,
+            "after_seed": 5,
+            "EE_fixed": 5,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M12"
+          ],
+          "child": "(3,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 8,
+            "seed_exponent": 3,
+            "after_seed": 5,
+            "EE_fixed": 5,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M23"
+          ],
+          "child": "(2,d+1,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 5,
+            "seed_exponent": 4,
+            "after_seed": 5,
+            "EE_fixed": 5,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M34",
+            "M45",
+            "drop"
+          ],
+          "child": "(2,1,d,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 5,
+            "seed_exponent": 3,
+            "after_seed": 8,
+            "EE_fixed": 8,
+            "tail_word": "NN",
+            "terminal_state": 2
+          },
+          "P": true
+        }
+      ]
+    },
+    {
+      "name": "J0",
+      "parent": "(2,d,0,0)",
+      "minimum_odd_d": 3,
+      "raw_operations": 6,
+      "distinct_children": 4,
+      "P_children": 3,
+      "nonP_replies": 1,
+      "rows": [
+        {
+          "moves": [
+            "D1"
+          ],
+          "child": "(1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 3,
+            "seed_exponent": 3,
+            "after_seed": 11,
+            "EE_fixed": 11,
+            "tail_word": "NNN",
+            "terminal_state": 9
+          },
+          "P": false,
+          "protected_length": "1*d+4",
+          "reply": {
+            "move": "M12",
+            "target": "(d+1,0,0)",
+            "source": "PROTECTED"
+          }
+        },
+        {
+          "moves": [
+            "D2"
+          ],
+          "child": "(2,d-1,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 5,
+            "seed_exponent": 2,
+            "after_seed": 5,
+            "EE_fixed": 5,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M12"
+          ],
+          "child": "(d+2,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 0,
+            "seed_exponent": 5,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M23",
+            "M34",
+            "drop"
+          ],
+          "child": "(2,d,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 5,
+            "seed_exponent": 3,
+            "after_seed": 8,
+            "EE_fixed": 8,
+            "tail_word": "NN",
+            "terminal_state": 2
+          },
+          "P": true
+        }
+      ]
+    },
+    {
+      "name": "J2",
+      "parent": "(2,1,1,d,0,0)",
+      "minimum_odd_d": 3,
+      "raw_operations": 10,
+      "distinct_children": 8,
+      "P_children": 7,
+      "nonP_replies": 1,
+      "rows": [
+        {
+          "moves": [
+            "D1"
+          ],
+          "child": "(1,1,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 3,
+            "seed_exponent": 3,
+            "after_seed": 11,
+            "EE_fixed": 11,
+            "tail_word": "NNN",
+            "terminal_state": 9
+          },
+          "P": false,
+          "reply": {
+            "move": "M12",
+            "target": "(2,1,d,0,0)",
+            "source": "J1"
+          }
+        },
+        {
+          "moves": [
+            "D2"
+          ],
+          "child": "(2,0,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 8,
+            "seed_exponent": 3,
+            "after_seed": 5,
+            "EE_fixed": 5,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D3"
+          ],
+          "child": "(2,1,0,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D4"
+          ],
+          "child": "(2,1,1,d-1,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 5,
+            "seed_exponent": 2,
+            "after_seed": 5,
+            "EE_fixed": 5,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M12"
+          ],
+          "child": "(3,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M23"
+          ],
+          "child": "(2,2,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M34"
+          ],
+          "child": "(2,1,d+1,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 5,
+            "seed_exponent": 4,
+            "after_seed": 5,
+            "EE_fixed": 5,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M45",
+            "M56",
+            "drop"
+          ],
+          "child": "(2,1,1,d,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 5,
+            "seed_exponent": 3,
+            "after_seed": 8,
+            "EE_fixed": 8,
+            "tail_word": "NN",
+            "terminal_state": 2
+          },
+          "P": true
+        }
+      ]
+    },
+    {
+      "name": "R0",
+      "parent": "(1,0,d,0,0)",
+      "minimum_odd_d": 3,
+      "raw_operations": 7,
+      "distinct_children": 4,
+      "P_children": 3,
+      "nonP_replies": 1,
+      "rows": [
+        {
+          "moves": [
+            "D1"
+          ],
+          "child": "(d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 0,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D3"
+          ],
+          "child": "(1,0,d-1,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 7,
+            "seed_exponent": 2,
+            "after_seed": 5,
+            "EE_fixed": 5,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M12",
+            "M23"
+          ],
+          "child": "(1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 3,
+            "seed_exponent": 3,
+            "after_seed": 11,
+            "EE_fixed": 11,
+            "tail_word": "NNN",
+            "terminal_state": 9
+          },
+          "P": false,
+          "protected_length": "1*d+4",
+          "reply": {
+            "move": "M12",
+            "target": "(d+1,0,0)",
+            "source": "PROTECTED"
+          }
+        },
+        {
+          "moves": [
+            "M34",
+            "M45",
+            "drop"
+          ],
+          "child": "(1,0,d,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 7,
+            "seed_exponent": 3,
+            "after_seed": 8,
+            "EE_fixed": 8,
+            "tail_word": "NN",
+            "terminal_state": 2
+          },
+          "P": true
+        }
+      ]
+    },
+    {
+      "name": "R1",
+      "parent": "(1,0,1,1,d,0,0)",
+      "minimum_odd_d": 3,
+      "raw_operations": 11,
+      "distinct_children": 8,
+      "P_children": 7,
+      "nonP_replies": 1,
+      "rows": [
+        {
+          "moves": [
+            "D1"
+          ],
+          "child": "(1,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 10,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D3"
+          ],
+          "child": "(1,0,0,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 10,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D4"
+          ],
+          "child": "(1,0,1,0,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D5"
+          ],
+          "child": "(1,0,1,1,d-1,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 5,
+            "seed_exponent": 2,
+            "after_seed": 5,
+            "EE_fixed": 5,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M12",
+            "M23"
+          ],
+          "child": "(1,1,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 3,
+            "seed_exponent": 3,
+            "after_seed": 11,
+            "EE_fixed": 11,
+            "tail_word": "NNN",
+            "terminal_state": 9
+          },
+          "P": false,
+          "reply": {
+            "move": "M12",
+            "target": "(2,1,d,0,0)",
+            "source": "J1"
+          }
+        },
+        {
+          "moves": [
+            "M34"
+          ],
+          "child": "(1,0,2,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M45"
+          ],
+          "child": "(1,0,1,d+1,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 5,
+            "seed_exponent": 4,
+            "after_seed": 5,
+            "EE_fixed": 5,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M56",
+            "M67",
+            "drop"
+          ],
+          "child": "(1,0,1,1,d,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 5,
+            "seed_exponent": 3,
+            "after_seed": 8,
+            "EE_fixed": 8,
+            "tail_word": "NN",
+            "terminal_state": 2
+          },
+          "P": true
+        }
+      ]
+    },
+    {
+      "name": "R2",
+      "parent": "(1,1,1,0,d,0,0)",
+      "minimum_odd_d": 3,
+      "raw_operations": 11,
+      "distinct_children": 8,
+      "P_children": 5,
+      "nonP_replies": 3,
+      "rows": [
+        {
+          "moves": [
+            "D1"
+          ],
+          "child": "(1,1,0,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 13,
+            "seed_exponent": 3,
+            "after_seed": 15,
+            "EE_fixed": 15,
+            "tail_word": "NNN",
+            "terminal_state": 12
+          },
+          "P": false,
+          "reply": {
+            "move": "D1",
+            "target": "(1,0,d,0,0)",
+            "source": "R0"
+          }
+        },
+        {
+          "moves": [
+            "D2"
+          ],
+          "child": "(1,0,1,0,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D3"
+          ],
+          "child": "(1,1,0,0,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 10,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D5"
+          ],
+          "child": "(1,1,1,0,d-1,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 7,
+            "seed_exponent": 2,
+            "after_seed": 5,
+            "EE_fixed": 5,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M12"
+          ],
+          "child": "(2,1,0,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M23"
+          ],
+          "child": "(1,2,0,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 9,
+            "seed_exponent": 3,
+            "after_seed": 11,
+            "EE_fixed": 11,
+            "tail_word": "NNN",
+            "terminal_state": 9
+          },
+          "P": false,
+          "protected_length": "1*d+8",
+          "reply": {
+            "move": "M12",
+            "target": "(3,0,d,0,0)",
+            "source": "PROTECTED"
+          }
+        },
+        {
+          "moves": [
+            "M34",
+            "M45"
+          ],
+          "child": "(1,1,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 3,
+            "seed_exponent": 3,
+            "after_seed": 11,
+            "EE_fixed": 11,
+            "tail_word": "NNN",
+            "terminal_state": 9
+          },
+          "P": false,
+          "reply": {
+            "move": "M12",
+            "target": "(2,1,d,0,0)",
+            "source": "J1"
+          }
+        },
+        {
+          "moves": [
+            "M56",
+            "M67",
+            "drop"
+          ],
+          "child": "(1,1,1,0,d,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 7,
+            "seed_exponent": 3,
+            "after_seed": 8,
+            "EE_fixed": 8,
+            "tail_word": "NN",
+            "terminal_state": 2
+          },
+          "P": true
+        }
+      ]
+    },
+    {
+      "name": "R3",
+      "parent": "(1,1,2,d,0,0)",
+      "minimum_odd_d": 3,
+      "raw_operations": 10,
+      "distinct_children": 8,
+      "P_children": 5,
+      "nonP_replies": 3,
+      "rows": [
+        {
+          "moves": [
+            "D1"
+          ],
+          "child": "(1,2,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 12,
+            "seed_exponent": 3,
+            "after_seed": 15,
+            "EE_fixed": 15,
+            "tail_word": "NNN",
+            "terminal_state": 12
+          },
+          "P": false,
+          "reply": {
+            "move": "D1",
+            "target": "(2,d,0,0)",
+            "source": "J0"
+          }
+        },
+        {
+          "moves": [
+            "D2"
+          ],
+          "child": "(1,0,2,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D3"
+          ],
+          "child": "(1,1,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 3,
+            "seed_exponent": 3,
+            "after_seed": 11,
+            "EE_fixed": 11,
+            "tail_word": "NNN",
+            "terminal_state": 9
+          },
+          "P": false,
+          "reply": {
+            "move": "M12",
+            "target": "(2,1,d,0,0)",
+            "source": "J1"
+          }
+        },
+        {
+          "moves": [
+            "D4"
+          ],
+          "child": "(1,1,2,d-1,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 5,
+            "seed_exponent": 2,
+            "after_seed": 5,
+            "EE_fixed": 5,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M12"
+          ],
+          "child": "(2,2,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M23"
+          ],
+          "child": "(1,3,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 14,
+            "seed_exponent": 3,
+            "after_seed": 16,
+            "EE_fixed": 16,
+            "tail_word": "NNN",
+            "terminal_state": 9
+          },
+          "P": false,
+          "protected_length": "1*d+8",
+          "reply": {
+            "move": "M12",
+            "target": "(4,d,0,0)",
+            "source": "PROTECTED"
+          }
+        },
+        {
+          "moves": [
+            "M34"
+          ],
+          "child": "(1,1,d+2,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 10,
+            "seed_exponent": 5,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M45",
+            "M56",
+            "drop"
+          ],
+          "child": "(1,1,2,d,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 5,
+            "seed_exponent": 3,
+            "after_seed": 8,
+            "EE_fixed": 8,
+            "tail_word": "NN",
+            "terminal_state": 2
+          },
+          "P": true
+        }
+      ]
+    },
+    {
+      "name": "H1",
+      "parent": "(2,0,1,1,0,d,0,0)",
+      "minimum_odd_d": 3,
+      "raw_operations": 12,
+      "distinct_children": 8,
+      "P_children": 8,
+      "nonP_replies": 0,
+      "rows": [
+        {
+          "moves": [
+            "D1"
+          ],
+          "child": "(1,0,1,1,0,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D3"
+          ],
+          "child": "(2,0,0,1,0,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D4"
+          ],
+          "child": "(2,0,1,0,0,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D6"
+          ],
+          "child": "(2,0,1,1,0,d-1,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 5,
+            "seed_exponent": 2,
+            "after_seed": 5,
+            "EE_fixed": 5,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M12",
+            "M23"
+          ],
+          "child": "(2,1,1,0,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M34"
+          ],
+          "child": "(2,0,2,0,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M45",
+            "M56"
+          ],
+          "child": "(2,0,1,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M67",
+            "M78",
+            "drop"
+          ],
+          "child": "(2,0,1,1,0,d,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 5,
+            "seed_exponent": 3,
+            "after_seed": 8,
+            "EE_fixed": 8,
+            "tail_word": "NN",
+            "terminal_state": 2
+          },
+          "P": true
+        }
+      ]
+    },
+    {
+      "name": "H2",
+      "parent": "(2,1,2,0,d,0,0)",
+      "minimum_odd_d": 3,
+      "raw_operations": 11,
+      "distinct_children": 8,
+      "P_children": 8,
+      "nonP_replies": 0,
+      "rows": [
+        {
+          "moves": [
+            "D1"
+          ],
+          "child": "(1,1,2,0,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D2"
+          ],
+          "child": "(2,0,2,0,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D3"
+          ],
+          "child": "(2,1,1,0,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D5"
+          ],
+          "child": "(2,1,2,0,d-1,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 5,
+            "seed_exponent": 2,
+            "after_seed": 5,
+            "EE_fixed": 5,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M12"
+          ],
+          "child": "(3,2,0,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M23"
+          ],
+          "child": "(2,3,0,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M34",
+            "M45"
+          ],
+          "child": "(2,1,2,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M56",
+            "M67",
+            "drop"
+          ],
+          "child": "(2,1,2,0,d,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 5,
+            "seed_exponent": 3,
+            "after_seed": 8,
+            "EE_fixed": 8,
+            "tail_word": "NN",
+            "terminal_state": 2
+          },
+          "P": true
+        }
+      ]
+    },
+    {
+      "name": "H3",
+      "parent": "(2,0,1,2,d,0,0)",
+      "minimum_odd_d": 3,
+      "raw_operations": 11,
+      "distinct_children": 8,
+      "P_children": 8,
+      "nonP_replies": 0,
+      "rows": [
+        {
+          "moves": [
+            "D1"
+          ],
+          "child": "(1,0,1,2,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D3"
+          ],
+          "child": "(2,0,0,2,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D4"
+          ],
+          "child": "(2,0,1,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D5"
+          ],
+          "child": "(2,0,1,2,d-1,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 5,
+            "seed_exponent": 2,
+            "after_seed": 5,
+            "EE_fixed": 5,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M12",
+            "M23"
+          ],
+          "child": "(2,1,2,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M34"
+          ],
+          "child": "(2,0,3,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 8,
+            "seed_exponent": 3,
+            "after_seed": 5,
+            "EE_fixed": 5,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M45"
+          ],
+          "child": "(2,0,1,d+2,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 8,
+            "seed_exponent": 5,
+            "after_seed": 5,
+            "EE_fixed": 5,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M56",
+            "M67",
+            "drop"
+          ],
+          "child": "(2,0,1,2,d,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 5,
+            "seed_exponent": 3,
+            "after_seed": 8,
+            "EE_fixed": 8,
+            "tail_word": "NN",
+            "terminal_state": 2
+          },
+          "P": true
+        }
+      ]
+    },
+    {
+      "name": "H4",
+      "parent": "(2,1,3,d,0,0)",
+      "minimum_odd_d": 3,
+      "raw_operations": 10,
+      "distinct_children": 8,
+      "P_children": 8,
+      "nonP_replies": 0,
+      "rows": [
+        {
+          "moves": [
+            "D1"
+          ],
+          "child": "(1,1,3,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 8,
+            "seed_exponent": 3,
+            "after_seed": 5,
+            "EE_fixed": 5,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D2"
+          ],
+          "child": "(2,0,3,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 8,
+            "seed_exponent": 3,
+            "after_seed": 5,
+            "EE_fixed": 5,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D3"
+          ],
+          "child": "(2,1,2,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D4"
+          ],
+          "child": "(2,1,3,d-1,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 5,
+            "seed_exponent": 2,
+            "after_seed": 5,
+            "EE_fixed": 5,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M12"
+          ],
+          "child": "(3,3,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M23"
+          ],
+          "child": "(2,4,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M34"
+          ],
+          "child": "(2,1,d+3,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 5,
+            "seed_exponent": 6,
+            "after_seed": 5,
+            "EE_fixed": 5,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M45",
+            "M56",
+            "drop"
+          ],
+          "child": "(2,1,3,d,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 5,
+            "seed_exponent": 3,
+            "after_seed": 8,
+            "EE_fixed": 8,
+            "tail_word": "NN",
+            "terminal_state": 2
+          },
+          "P": true
+        }
+      ]
+    },
+    {
+      "name": "A",
+      "parent": "(1,0,1,1,1,1,d,0,0)",
+      "minimum_odd_d": 3,
+      "raw_operations": 15,
+      "distinct_children": 12,
+      "P_children": 11,
+      "nonP_replies": 1,
+      "rows": [
+        {
+          "moves": [
+            "D1"
+          ],
+          "child": "(1,1,1,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 10,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D3"
+          ],
+          "child": "(1,0,0,1,1,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 10,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D4"
+          ],
+          "child": "(1,0,1,0,1,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D5"
+          ],
+          "child": "(1,0,1,1,0,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 8,
+            "seed_exponent": 3,
+            "after_seed": 5,
+            "EE_fixed": 5,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D6"
+          ],
+          "child": "(1,0,1,1,1,0,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D7"
+          ],
+          "child": "(1,0,1,1,1,1,d-1,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 5,
+            "seed_exponent": 2,
+            "after_seed": 5,
+            "EE_fixed": 5,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M12",
+            "M23"
+          ],
+          "child": "(1,1,1,1,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 3,
+            "seed_exponent": 3,
+            "after_seed": 11,
+            "EE_fixed": 11,
+            "tail_word": "NNN",
+            "terminal_state": 9
+          },
+          "P": false,
+          "reply": {
+            "move": "M12",
+            "target": "(2,1,1,1,d,0,0)",
+            "source": "J3"
+          }
+        },
+        {
+          "moves": [
+            "M34"
+          ],
+          "child": "(1,0,2,1,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M45"
+          ],
+          "child": "(1,0,1,2,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 8,
+            "seed_exponent": 3,
+            "after_seed": 5,
+            "EE_fixed": 5,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M56"
+          ],
+          "child": "(1,0,1,1,2,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M67"
+          ],
+          "child": "(1,0,1,1,1,d+1,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 5,
+            "seed_exponent": 4,
+            "after_seed": 5,
+            "EE_fixed": 5,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M78",
+            "M89",
+            "drop"
+          ],
+          "child": "(1,0,1,1,1,1,d,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 5,
+            "seed_exponent": 3,
+            "after_seed": 8,
+            "EE_fixed": 8,
+            "tail_word": "NN",
+            "terminal_state": 2
+          },
+          "P": true
+        }
+      ]
+    },
+    {
+      "name": "B",
+      "parent": "(1,1,1,0,1,1,d,0,0)",
+      "minimum_odd_d": 3,
+      "raw_operations": 15,
+      "distinct_children": 12,
+      "P_children": 9,
+      "nonP_replies": 3,
+      "rows": [
+        {
+          "moves": [
+            "D1"
+          ],
+          "child": "(1,1,0,1,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 12,
+            "seed_exponent": 3,
+            "after_seed": 15,
+            "EE_fixed": 15,
+            "tail_word": "NNN",
+            "terminal_state": 12
+          },
+          "P": false,
+          "reply": {
+            "move": "D1",
+            "target": "(1,0,1,1,d,0,0)",
+            "source": "R1"
+          }
+        },
+        {
+          "moves": [
+            "D2"
+          ],
+          "child": "(1,0,1,0,1,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D3"
+          ],
+          "child": "(1,1,0,0,1,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 10,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D5"
+          ],
+          "child": "(1,1,1,0,0,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 10,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D6"
+          ],
+          "child": "(1,1,1,0,1,0,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D7"
+          ],
+          "child": "(1,1,1,0,1,1,d-1,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 5,
+            "seed_exponent": 2,
+            "after_seed": 5,
+            "EE_fixed": 5,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M12"
+          ],
+          "child": "(2,1,0,1,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M23"
+          ],
+          "child": "(1,2,0,1,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 9,
+            "seed_exponent": 3,
+            "after_seed": 11,
+            "EE_fixed": 11,
+            "tail_word": "NNN",
+            "terminal_state": 9
+          },
+          "P": false,
+          "protected_length": "1*d+12",
+          "reply": {
+            "move": "M12",
+            "target": "(3,0,1,1,d,0,0)",
+            "source": "PROTECTED"
+          }
+        },
+        {
+          "moves": [
+            "M34",
+            "M45"
+          ],
+          "child": "(1,1,1,1,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 3,
+            "seed_exponent": 3,
+            "after_seed": 11,
+            "EE_fixed": 11,
+            "tail_word": "NNN",
+            "terminal_state": 9
+          },
+          "P": false,
+          "reply": {
+            "move": "M12",
+            "target": "(2,1,1,1,d,0,0)",
+            "source": "J3"
+          }
+        },
+        {
+          "moves": [
+            "M56"
+          ],
+          "child": "(1,1,1,0,2,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M67"
+          ],
+          "child": "(1,1,1,0,1,d+1,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 5,
+            "seed_exponent": 4,
+            "after_seed": 5,
+            "EE_fixed": 5,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M78",
+            "M89",
+            "drop"
+          ],
+          "child": "(1,1,1,0,1,1,d,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 5,
+            "seed_exponent": 3,
+            "after_seed": 8,
+            "EE_fixed": 8,
+            "tail_word": "NN",
+            "terminal_state": 2
+          },
+          "P": true
+        }
+      ]
+    },
+    {
+      "name": "C",
+      "parent": "(1,1,1,1,1,0,d,0,0)",
+      "minimum_odd_d": 3,
+      "raw_operations": 15,
+      "distinct_children": 12,
+      "P_children": 7,
+      "nonP_replies": 5,
+      "rows": [
+        {
+          "moves": [
+            "D1"
+          ],
+          "child": "(1,1,1,1,0,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 13,
+            "seed_exponent": 3,
+            "after_seed": 15,
+            "EE_fixed": 15,
+            "tail_word": "NNN",
+            "terminal_state": 12
+          },
+          "P": false,
+          "reply": {
+            "move": "D1",
+            "target": "(1,1,1,0,d,0,0)",
+            "source": "R2"
+          }
+        },
+        {
+          "moves": [
+            "D2"
+          ],
+          "child": "(1,0,1,1,1,0,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D3"
+          ],
+          "child": "(1,1,0,1,1,0,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 9,
+            "seed_exponent": 3,
+            "after_seed": 11,
+            "EE_fixed": 11,
+            "tail_word": "NNN",
+            "terminal_state": 9
+          },
+          "P": false,
+          "reply": {
+            "move": "M12",
+            "target": "(2,0,1,1,0,d,0,0)",
+            "source": "H1"
+          }
+        },
+        {
+          "moves": [
+            "D4"
+          ],
+          "child": "(1,1,1,0,1,0,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D5"
+          ],
+          "child": "(1,1,1,1,0,0,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 10,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D7"
+          ],
+          "child": "(1,1,1,1,1,0,d-1,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 7,
+            "seed_exponent": 2,
+            "after_seed": 5,
+            "EE_fixed": 5,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M12"
+          ],
+          "child": "(2,1,1,1,0,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M23"
+          ],
+          "child": "(1,2,1,1,0,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 9,
+            "seed_exponent": 3,
+            "after_seed": 11,
+            "EE_fixed": 11,
+            "tail_word": "NNN",
+            "terminal_state": 9
+          },
+          "P": false,
+          "protected_length": "1*d+12",
+          "reply": {
+            "move": "M12",
+            "target": "(3,1,1,0,d,0,0)",
+            "source": "PROTECTED"
+          }
+        },
+        {
+          "moves": [
+            "M34"
+          ],
+          "child": "(1,1,2,1,0,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M45"
+          ],
+          "child": "(1,1,1,2,0,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 9,
+            "seed_exponent": 3,
+            "after_seed": 11,
+            "EE_fixed": 11,
+            "tail_word": "NNN",
+            "terminal_state": 9
+          },
+          "P": false,
+          "reply": {
+            "move": "M12",
+            "target": "(2,1,2,0,d,0,0)",
+            "source": "H2"
+          }
+        },
+        {
+          "moves": [
+            "M56",
+            "M67"
+          ],
+          "child": "(1,1,1,1,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 3,
+            "seed_exponent": 3,
+            "after_seed": 11,
+            "EE_fixed": 11,
+            "tail_word": "NNN",
+            "terminal_state": 9
+          },
+          "P": false,
+          "reply": {
+            "move": "M12",
+            "target": "(2,1,1,1,d,0,0)",
+            "source": "J3"
+          }
+        },
+        {
+          "moves": [
+            "M78",
+            "M89",
+            "drop"
+          ],
+          "child": "(1,1,1,1,1,0,d,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 7,
+            "seed_exponent": 3,
+            "after_seed": 8,
+            "EE_fixed": 8,
+            "tail_word": "NN",
+            "terminal_state": 2
+          },
+          "P": true
+        }
+      ]
+    },
+    {
+      "name": "U",
+      "parent": "(1,1,2,1,1,d,0,0)",
+      "minimum_odd_d": 3,
+      "raw_operations": 14,
+      "distinct_children": 12,
+      "P_children": 9,
+      "nonP_replies": 3,
+      "rows": [
+        {
+          "moves": [
+            "D1"
+          ],
+          "child": "(1,2,1,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 12,
+            "seed_exponent": 3,
+            "after_seed": 15,
+            "EE_fixed": 15,
+            "tail_word": "NNN",
+            "terminal_state": 12
+          },
+          "P": false,
+          "reply": {
+            "move": "D1",
+            "target": "(2,1,1,d,0,0)",
+            "source": "J2"
+          }
+        },
+        {
+          "moves": [
+            "D2"
+          ],
+          "child": "(1,0,2,1,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D3"
+          ],
+          "child": "(1,1,1,1,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 3,
+            "seed_exponent": 3,
+            "after_seed": 11,
+            "EE_fixed": 11,
+            "tail_word": "NNN",
+            "terminal_state": 9
+          },
+          "P": false,
+          "reply": {
+            "move": "M12",
+            "target": "(2,1,1,1,d,0,0)",
+            "source": "J3"
+          }
+        },
+        {
+          "moves": [
+            "D4"
+          ],
+          "child": "(1,1,2,0,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 8,
+            "seed_exponent": 3,
+            "after_seed": 5,
+            "EE_fixed": 5,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D5"
+          ],
+          "child": "(1,1,2,1,0,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D6"
+          ],
+          "child": "(1,1,2,1,1,d-1,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 5,
+            "seed_exponent": 2,
+            "after_seed": 5,
+            "EE_fixed": 5,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M12"
+          ],
+          "child": "(2,2,1,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M23"
+          ],
+          "child": "(1,3,1,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 14,
+            "seed_exponent": 3,
+            "after_seed": 16,
+            "EE_fixed": 16,
+            "tail_word": "NNN",
+            "terminal_state": 9
+          },
+          "P": false,
+          "protected_length": "1*d+12",
+          "reply": {
+            "move": "M12",
+            "target": "(4,1,1,d,0,0)",
+            "source": "PROTECTED"
+          }
+        },
+        {
+          "moves": [
+            "M34"
+          ],
+          "child": "(1,1,3,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M45"
+          ],
+          "child": "(1,1,2,2,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M56"
+          ],
+          "child": "(1,1,2,1,d+1,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 5,
+            "seed_exponent": 4,
+            "after_seed": 5,
+            "EE_fixed": 5,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M67",
+            "M78",
+            "drop"
+          ],
+          "child": "(1,1,2,1,1,d,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 5,
+            "seed_exponent": 3,
+            "after_seed": 8,
+            "EE_fixed": 8,
+            "tail_word": "NN",
+            "terminal_state": 2
+          },
+          "P": true
+        }
+      ]
+    },
+    {
+      "name": "V",
+      "parent": "(1,1,1,1,2,d,0,0)",
+      "minimum_odd_d": 3,
+      "raw_operations": 14,
+      "distinct_children": 12,
+      "P_children": 7,
+      "nonP_replies": 5,
+      "rows": [
+        {
+          "moves": [
+            "D1"
+          ],
+          "child": "(1,1,1,2,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 12,
+            "seed_exponent": 3,
+            "after_seed": 15,
+            "EE_fixed": 15,
+            "tail_word": "NNN",
+            "terminal_state": 12
+          },
+          "P": false,
+          "reply": {
+            "move": "D1",
+            "target": "(1,1,2,d,0,0)",
+            "source": "R3"
+          }
+        },
+        {
+          "moves": [
+            "D2"
+          ],
+          "child": "(1,0,1,1,2,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D3"
+          ],
+          "child": "(1,1,0,1,2,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 9,
+            "seed_exponent": 3,
+            "after_seed": 11,
+            "EE_fixed": 11,
+            "tail_word": "NNN",
+            "terminal_state": 9
+          },
+          "P": false,
+          "reply": {
+            "move": "M12",
+            "target": "(2,0,1,2,d,0,0)",
+            "source": "H3"
+          }
+        },
+        {
+          "moves": [
+            "D4"
+          ],
+          "child": "(1,1,1,0,2,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D5"
+          ],
+          "child": "(1,1,1,1,1,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 3,
+            "seed_exponent": 3,
+            "after_seed": 11,
+            "EE_fixed": 11,
+            "tail_word": "NNN",
+            "terminal_state": 9
+          },
+          "P": false,
+          "reply": {
+            "move": "M12",
+            "target": "(2,1,1,1,d,0,0)",
+            "source": "J3"
+          }
+        },
+        {
+          "moves": [
+            "D6"
+          ],
+          "child": "(1,1,1,1,2,d-1,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 5,
+            "seed_exponent": 2,
+            "after_seed": 5,
+            "EE_fixed": 5,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M12"
+          ],
+          "child": "(2,1,1,2,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M23"
+          ],
+          "child": "(1,2,1,2,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 9,
+            "seed_exponent": 3,
+            "after_seed": 11,
+            "EE_fixed": 11,
+            "tail_word": "NNN",
+            "terminal_state": 9
+          },
+          "P": false,
+          "protected_length": "1*d+12",
+          "reply": {
+            "move": "M12",
+            "target": "(3,1,2,d,0,0)",
+            "source": "PROTECTED"
+          }
+        },
+        {
+          "moves": [
+            "M34"
+          ],
+          "child": "(1,1,2,2,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 2,
+            "seed_exponent": 3,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M45"
+          ],
+          "child": "(1,1,1,3,d,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 14,
+            "seed_exponent": 3,
+            "after_seed": 16,
+            "EE_fixed": 16,
+            "tail_word": "NNN",
+            "terminal_state": 9
+          },
+          "P": false,
+          "reply": {
+            "move": "M12",
+            "target": "(2,1,3,d,0,0)",
+            "source": "H4"
+          }
+        },
+        {
+          "moves": [
+            "M56"
+          ],
+          "child": "(1,1,1,1,d+2,0,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 10,
+            "seed_exponent": 5,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M67",
+            "M78",
+            "drop"
+          ],
+          "child": "(1,1,1,1,2,d,0)",
+          "dfa": {
+            "seed_d": 3,
+            "prefix_state": 5,
+            "seed_exponent": 3,
+            "after_seed": 8,
+            "EE_fixed": 8,
+            "tail_word": "NN",
+            "terminal_state": 2
+          },
+          "P": true
+        }
+      ]
+    },
+    {
+      "name": "K",
+      "parent": "(1,1,1,1,1,1,d,0,1)",
+      "minimum_odd_d": 5,
+      "raw_operations": 17,
+      "distinct_children": 16,
+      "P_children": 7,
+      "nonP_replies": 9,
+      "rows": [
+        {
+          "moves": [
+            "D1"
+          ],
+          "child": "(1,1,1,1,1,d,0,1)",
+          "dfa": {
+            "seed_d": 5,
+            "prefix_state": 3,
+            "seed_exponent": 5,
+            "after_seed": 11,
+            "EE_fixed": 11,
+            "tail_word": "NNEN",
+            "terminal_state": 12
+          },
+          "P": false,
+          "reply": {
+            "move": "drop",
+            "target": "(1,1,1,1,1,d,0)",
+            "source": "Z"
+          }
+        },
+        {
+          "moves": [
+            "D2"
+          ],
+          "child": "(1,0,1,1,1,1,d,0,1)",
+          "dfa": {
+            "seed_d": 5,
+            "prefix_state": 5,
+            "seed_exponent": 5,
+            "after_seed": 8,
+            "EE_fixed": 8,
+            "tail_word": "NNEN",
+            "terminal_state": 8
+          },
+          "P": false,
+          "reply": {
+            "move": "D9",
+            "target": "(1,0,1,1,1,1,d,0,0)",
+            "source": "A"
+          }
+        },
+        {
+          "moves": [
+            "D3"
+          ],
+          "child": "(1,1,0,1,1,1,d,0,1)",
+          "dfa": {
+            "seed_d": 5,
+            "prefix_state": 12,
+            "seed_exponent": 5,
+            "after_seed": 15,
+            "EE_fixed": 15,
+            "tail_word": "NNEN",
+            "terminal_state": 14
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D4"
+          ],
+          "child": "(1,1,1,0,1,1,d,0,1)",
+          "dfa": {
+            "seed_d": 5,
+            "prefix_state": 5,
+            "seed_exponent": 5,
+            "after_seed": 8,
+            "EE_fixed": 8,
+            "tail_word": "NNEN",
+            "terminal_state": 8
+          },
+          "P": false,
+          "reply": {
+            "move": "D9",
+            "target": "(1,1,1,0,1,1,d,0,0)",
+            "source": "B"
+          }
+        },
+        {
+          "moves": [
+            "D5"
+          ],
+          "child": "(1,1,1,1,0,1,d,0,1)",
+          "dfa": {
+            "seed_d": 5,
+            "prefix_state": 12,
+            "seed_exponent": 5,
+            "after_seed": 15,
+            "EE_fixed": 15,
+            "tail_word": "NNEN",
+            "terminal_state": 14
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "D6"
+          ],
+          "child": "(1,1,1,1,1,0,d,0,1)",
+          "dfa": {
+            "seed_d": 5,
+            "prefix_state": 7,
+            "seed_exponent": 5,
+            "after_seed": 8,
+            "EE_fixed": 8,
+            "tail_word": "NNEN",
+            "terminal_state": 8
+          },
+          "P": false,
+          "reply": {
+            "move": "D9",
+            "target": "(1,1,1,1,1,0,d,0,0)",
+            "source": "C"
+          }
+        },
+        {
+          "moves": [
+            "D7"
+          ],
+          "child": "(1,1,1,1,1,1,d-1,0,1)",
+          "dfa": {
+            "seed_d": 5,
+            "prefix_state": 10,
+            "seed_exponent": 4,
+            "after_seed": 2,
+            "EE_fixed": 2,
+            "tail_word": "NNEN",
+            "terminal_state": 8
+          },
+          "P": false,
+          "reply": {
+            "move": "D9",
+            "target": "(1,1,1,1,1,1,d-1,0,0)",
+            "source": "E"
+          }
+        },
+        {
+          "moves": [
+            "D9"
+          ],
+          "child": "(1,1,1,1,1,1,d,0,0)",
+          "dfa": {
+            "seed_d": 5,
+            "prefix_state": 10,
+            "seed_exponent": 5,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NNN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M12"
+          ],
+          "child": "(2,1,1,1,1,d,0,1)",
+          "dfa": {
+            "seed_d": 5,
+            "prefix_state": 5,
+            "seed_exponent": 5,
+            "after_seed": 8,
+            "EE_fixed": 8,
+            "tail_word": "NNEN",
+            "terminal_state": 8
+          },
+          "P": false,
+          "reply": {
+            "move": "D8",
+            "target": "(2,1,1,1,1,d,0,0)",
+            "source": "J4"
+          }
+        },
+        {
+          "moves": [
+            "M23"
+          ],
+          "child": "(1,2,1,1,1,d,0,1)",
+          "dfa": {
+            "seed_d": 5,
+            "prefix_state": 12,
+            "seed_exponent": 5,
+            "after_seed": 15,
+            "EE_fixed": 15,
+            "tail_word": "NNEN",
+            "terminal_state": 14
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M34"
+          ],
+          "child": "(1,1,2,1,1,d,0,1)",
+          "dfa": {
+            "seed_d": 5,
+            "prefix_state": 5,
+            "seed_exponent": 5,
+            "after_seed": 8,
+            "EE_fixed": 8,
+            "tail_word": "NNEN",
+            "terminal_state": 8
+          },
+          "P": false,
+          "reply": {
+            "move": "D8",
+            "target": "(1,1,2,1,1,d,0,0)",
+            "source": "U"
+          }
+        },
+        {
+          "moves": [
+            "M45"
+          ],
+          "child": "(1,1,1,2,1,d,0,1)",
+          "dfa": {
+            "seed_d": 5,
+            "prefix_state": 12,
+            "seed_exponent": 5,
+            "after_seed": 15,
+            "EE_fixed": 15,
+            "tail_word": "NNEN",
+            "terminal_state": 14
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M56"
+          ],
+          "child": "(1,1,1,1,2,d,0,1)",
+          "dfa": {
+            "seed_d": 5,
+            "prefix_state": 5,
+            "seed_exponent": 5,
+            "after_seed": 8,
+            "EE_fixed": 8,
+            "tail_word": "NNEN",
+            "terminal_state": 8
+          },
+          "P": false,
+          "reply": {
+            "move": "D8",
+            "target": "(1,1,1,1,2,d,0,0)",
+            "source": "V"
+          }
+        },
+        {
+          "moves": [
+            "M67"
+          ],
+          "child": "(1,1,1,1,1,d+1,0,1)",
+          "dfa": {
+            "seed_d": 5,
+            "prefix_state": 3,
+            "seed_exponent": 6,
+            "after_seed": 9,
+            "EE_fixed": 9,
+            "tail_word": "NNEN",
+            "terminal_state": 14
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "M78",
+            "M89"
+          ],
+          "child": "(1,1,1,1,1,1,d,1)",
+          "dfa": {
+            "seed_d": 5,
+            "prefix_state": 10,
+            "seed_exponent": 5,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NEN",
+            "terminal_state": 2
+          },
+          "P": true
+        },
+        {
+          "moves": [
+            "drop"
+          ],
+          "child": "(1,1,1,1,1,1,d,0)",
+          "dfa": {
+            "seed_d": 5,
+            "prefix_state": 10,
+            "seed_exponent": 5,
+            "after_seed": 4,
+            "EE_fixed": 4,
+            "tail_word": "NN",
+            "terminal_state": 5
+          },
+          "P": false,
+          "reply": {
+            "move": "D1",
+            "target": "(1,1,1,1,1,d,0)",
+            "source": "Z"
+          }
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "families": 17,
+    "raw_operations": 197,
+    "distinct_children": 154,
+    "literal_nonP_replies": 36
+  },
+  "status": "all stated symbolic obligations checked"
+}

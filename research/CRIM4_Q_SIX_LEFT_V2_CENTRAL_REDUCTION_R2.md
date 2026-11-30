@@ -1,5 +1,12 @@
 # Q: a finite reduction of the central child of X5(6,2)
 
+**Current update:** Section 5 below is the accepted historical D8
+ledger. The [new D8 proof](CRIM4_Q_SIX_LEFT_D8_ODD_SUPPORT.md)
+closes its mex at SG 1 for odd d>=5; the [separate endpoint](CRIM4_Q_SIX_LEFT_D8_D3_ENDPOINT.md)
+closes d=3. The original mathematical body is retained below.
+Its protected-suffix theorem in Section 2.1 still has even c>=4;
+the new fixed c=2 support is not a general extension of that theorem.
+
 **Status:** independently reviewed for the stated auxiliary lemmas,
 conditional reductions and certificate obstructions. The target
 X5(6,2)=2 remains unproved. See the

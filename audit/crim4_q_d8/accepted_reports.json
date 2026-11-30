@@ -1,0 +1,40 @@
+{
+  "fixed_input": "b0d32b10887aee19d98c3dde1443591f208e63d5",
+  "reviewer_accepts": true,
+  "fresh_verifier_accepts": true,
+  "scope": "K_d=(1^6,d,0,1) has SG1 for odd d>=5; separate J=(1^6,2,0,0) SG1 proof closes d3, hence combined all odd d>=3. Original parent d3 D7 remains open.",
+  "reports": [
+    {
+      "role": "reviewer",
+      "path": "d8_review/INDEPENDENT_MATHEMATICAL_REVIEW.md",
+      "archive_path": "audit/crim4_q_d8/reviewer/INDEPENDENT_MATHEMATICAL_REVIEW.md",
+      "sha256": "0172bdaaf733b1a05ed791715f943225e8ca78bec6cdf0b65ce52b251358be11"
+    },
+    {
+      "role": "reviewer_seal",
+      "path": "d8_review/sealed_manifest.json",
+      "archive_path": "audit/crim4_q_d8/reviewer/sealed_manifest.json",
+      "sha256": "d38ba07271caddb5e93915d2f977d7e389d01d7f710fc227a9d9371f53df4f52"
+    },
+    {
+      "role": "fresh_verifier",
+      "path": "d8_verify/INDEPENDENT_VERIFICATION_REPORT.md",
+      "archive_path": "audit/crim4_q_d8/verifier/INDEPENDENT_VERIFICATION_REPORT.md",
+      "sha256": "f28e28ed1fd23ffaa36185dc3c8006454a28109f94a2af20a1f426073eee80d0"
+    },
+    {
+      "role": "fresh_verifier_seal",
+      "path": "d8_verify/MATH_VERDICT_SEAL.json",
+      "archive_path": "audit/crim4_q_d8/verifier/MATH_VERDICT_SEAL.json",
+      "sha256": "ef515955a29bd5ca6d091e03c6107971fd259cd8526b779fba4e98cc7194a06a"
+    }
+  ],
+  "endpoint_author_evidence": [
+    "FROZEN_MANIFEST.json",
+    "d8_d3_endpoint_static_check.py",
+    "d8_d3_endpoint_execution_transcript.json",
+    "EXECUTION_EVIDENCE_MANIFEST.json"
+  ],
+  "author_evidence_status": "Provenance only, not independent acceptance.",
+  "publication_requirement": "Two main appendix table gaps may be removed with explicit formatting-only diff; mathematical content and frozen manuscripts remain unchanged."
+}
