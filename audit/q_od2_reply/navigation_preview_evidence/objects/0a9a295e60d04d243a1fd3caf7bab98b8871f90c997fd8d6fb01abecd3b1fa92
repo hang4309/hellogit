@@ -1,0 +1,117 @@
+{
+  "kind": "independent_mathematical_acceptance",
+  "recorded_at_utc": "2026-11-30T23:13:42.174121+00:00",
+  "fixed_input_commit": "ad41ccec394051a4014da064dd8f3180041d728f",
+  "proof_sha256": {
+    "CRIM4_Q_O_D2_SHORT_SUPPORT.md": "010a6b0f083f142b83b39054c09d0133a617c84b51c1d75964efdbf08ade5255",
+    "CRIM4_Q_O_D2_D3_REPLY_OBSTRUCTION.md": "559f9a6d2c9c91f379cb48b38581c58a8b1b7b63e0e8e6128012b3601ffe0391",
+    "CRIM4_Q_O_D2_EVEN_CENTRAL_SUPPORT.md": "4524fce4387efacec804437093eaf8b45012af2f8389ed60ebb807b3ed27c9be",
+    "CRIM4_Q_O_D2_EVEN_ZERO_REPLY.md": "9372f88dfb1516cec7349852c307e02362d61035a25fa73fbd771ee4819d8622",
+    "CRIM4_Q_O_D2_C_TERMINAL_SUPPORTS.md": "ed8c80556cfb3ccb4a1163ad4457cb6c964fc349ec29ea0469248e17d1b96d15",
+    "CRIM4_Q_O_D2_REPLY_TWO.md": "1a9a1a23a74ad23bdc236e14f5f195ec6804eb0b337b092e7caa54ddd72d3d16"
+  },
+  "reviewer": {
+    "decision": "ACCEPT all six final frozen manuscripts",
+    "accepted_all_six": true,
+    "report_path": "audit/q_od2_reply/reviewer/REVIEW_SUMMARY.md",
+    "report_sha256": "9eca93583970a6774ad0b69e7e1743ec3f0adc7b57cdff35b77a29d3d6311b9a",
+    "manifest_path": "audit/q_od2_reply/reviewer/SHA256SUMS",
+    "manifest_sha256": "0d8e9ff9318163e0e0e896e47a68ddf4cb62fe5ccee42dc0e526a7d22740523a",
+    "manifest_covered_files": 218,
+    "math_runs": 12,
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "captured_runs_including_source_and_intake": 24,
+    "failed_captured_runs": 0,
+    "p0": 0,
+    "p1": 0,
+    "p2": 0
+  },
+  "fresh_verifier": {
+    "decision": "ACCEPT all six final frozen manuscripts",
+    "accepted_all_six": true,
+    "fork_turns": "none",
+    "report_path": "audit/q_od2_reply/verifier/VERIFIER_REPORT.md",
+    "report_sha256": "c3b3b57fce3ae41eef2733d5d359cae587d12618070a5c2308b033c0c454680f",
+    "manifest_path": "audit/q_od2_reply/verifier/SHA256SUMS.txt",
+    "manifest_sha256": "7751317264a5ead26c67d61fcd0b296b92cb979d4f3f4f898380b9f7d0520df4",
+    "manifest_covered_files": 54,
+    "script_sha256": "554b2f4e903690ea00d36774c89787564129066c43a33e3a7d3cc6b88975ea20",
+    "capture_sha256": "1c4aa2f835be81a5a9173727e8bd59eabcbdf163605fe37402185eada1967c25",
+    "math_runs": 2,
+    "exit_codes": [
+      1,
+      0
+    ],
+    "final_math_exit": 0,
+    "failed_run": "003 retained; incorrect old-source text anchor corrected to actual domain/value passage; no mathematical input changed",
+    "p0": 0,
+    "p1": 0,
+    "p2": 0
+  },
+  "new_mathematical_objects": {
+    "complete_tables": 14,
+    "raw_operations": 158,
+    "sum_of_within_table_distinct_rows": 102,
+    "all_domain_affine_pairs": 320,
+    "fixed_pairs": 15,
+    "canonical_EE_profiles": 93,
+    "fixed_child_words": 9,
+    "actual_fixed_conjugacies": 2,
+    "complete_mex_proofs": 13
+  },
+  "exact_result": "G(1,0,1,0,0,1,d,0,1)=2 for every odd integer d>=3",
+  "actual_application": "O_d --D2--> A_d=(1,0,1,0,0,1,d,1,1) --D8--> C_d=2, hence A_d!=2",
+  "newly_closed_row": "O-local D2 only",
+  "noncentral_O_residuals": [
+    "M89"
+  ],
+  "central_condition": {
+    "tuple": "(1,1,1,0,0,1,d-1,1,1)",
+    "name_in_new_main": "B_d; different from the new C_d",
+    "required": "!=2",
+    "general_pointwise_conditions": 2,
+    "d3_conditions_after_actual_O1_reply": 1,
+    "larger_d_reply_requires": "previously proved O_(d-2)=2"
+  },
+  "original_parent": {
+    "odd_d_ge_5_closed": "13/18",
+    "d3_closed": "12/18",
+    "odd_d_ge_5_open": [
+      "D3",
+      "D4",
+      "D5",
+      "M23",
+      "M45"
+    ],
+    "d3_additionally_open": "D7"
+  },
+  "not_proved": [
+    "exact A value",
+    "O=2 at d>=3",
+    "original D4 closure",
+    "original-parent equality",
+    "general Q=3",
+    "staircase formula"
+  ],
+  "endpoint_boundaries": "The even T theorem has a genuine T2 base using fixed E2, old CF2/S2 and two actual fixed conjugate replies. Its strict c-2 induction starts only at c>=4. The short L theorem has its actual old L1 base. CF/P at d+1 stay inside even>=4.",
+  "revision_history": {
+    "original_main_sha256": "4fa23877d3405fcb92d570249d731620e629b687fd238e6df83daa32afb12696",
+    "final_main_sha256": "1a9a1a23a74ad23bdc236e14f5f195ec6804eb0b337b092e7caa54ddd72d3d16",
+    "resolved_P2": "One non-premise naming cross-reference corrected from J4 ending in2 to actual J_d full tuple; all other bytes identical; original inputs and actual runs retained."
+  },
+  "verification_boundary": "Exact independent symbolic reconstruction relative to the pinned accepted Game/DFA results and precise old contracts; no SG evaluator, parameter sweep, old checker, CI or proof-assistant-kernel formalization. The D3 candidate inventory is not an extra mex or main dependency.",
+  "publication_replay": "The necessary unchanged fresh final-path replay is a separate subsequent publication gate; no future outcome is asserted by this acceptance record."
+}

@@ -1,0 +1,284 @@
+{
+  "role": "author bookkeeping; not independent acceptance",
+  "manuscript_sha256": "4524fce4387efacec804437093eaf8b45012af2f8389ed60ebb807b3ed27c9be",
+  "counts": {
+    "complete_tables": 3,
+    "raw_operations": 35,
+    "within_table_rows": 20,
+    "affine_pairs": 43,
+    "fixed_pairs": 15,
+    "child_EE_profiles": 14,
+    "fixed_child_words": 6,
+    "new_fixed_conjugacy_applications": 2,
+    "old_fixed_conjugacy_imports": 1,
+    "specified_edges": 14,
+    "support_reply_edges": 10,
+    "C_identification_edges": 2,
+    "C_application_edges": 2,
+    "distinct_old_positive_contracts": 11,
+    "complete_mex_proofs": 3
+  },
+  "Z_final_states": [
+    2,
+    2,
+    2,
+    9,
+    2,
+    2
+  ],
+  "E2_final_states": [
+    2,
+    2,
+    8,
+    9,
+    2,
+    2
+  ],
+  "T_final_states": [
+    5,
+    5,
+    5,
+    5,
+    12,
+    5,
+    5,
+    2
+  ],
+  "actual_T2_specialization": [
+    {
+      "operations": [
+        "D1"
+      ],
+      "actual_tuple": [
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1
+      ],
+      "certificate": "R3(2)=2 reply"
+    },
+    {
+      "operations": [
+        "D3"
+      ],
+      "actual_tuple": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1
+      ],
+      "certificate": "H1=2 reply"
+    },
+    {
+      "operations": [
+        "D7"
+      ],
+      "actual_tuple": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "certificate": "H2=2 reply"
+    },
+    {
+      "operations": [
+        "D9"
+      ],
+      "actual_tuple": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "certificate": "Z2=1"
+    },
+    {
+      "operations": [
+        "M12",
+        "M23"
+      ],
+      "actual_tuple": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1
+      ],
+      "certificate": "actual CF2=2 reply"
+    },
+    {
+      "operations": [
+        "M34",
+        "M45",
+        "M56",
+        "M67"
+      ],
+      "actual_tuple": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        2,
+        0,
+        1
+      ],
+      "certificate": "actual CF2=2 reply"
+    },
+    {
+      "operations": [
+        "M78",
+        "M89"
+      ],
+      "actual_tuple": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1
+      ],
+      "certificate": "actual E2=2 reply"
+    },
+    {
+      "operations": [
+        "drop"
+      ],
+      "actual_tuple": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "certificate": "DFA zero"
+    }
+  ],
+  "fixed_conjugacies": [
+    {
+      "name": "H1",
+      "source": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "word": "ENNNNNNEENN",
+      "conjugate": [
+        2,
+        0,
+        6
+      ],
+      "conjugate_word": "EENNEEEEEEN",
+      "old_value": 2,
+      "role": "new fixed application; old D-row at6"
+    },
+    {
+      "name": "H2",
+      "source": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "word": "ENNENNNNENN",
+      "conjugate": [
+        2,
+        4,
+        2
+      ],
+      "conjugate_word": "EENEEEENEEN",
+      "old_value": 2,
+      "role": "new fixed application; old Two-terminal-two at4"
+    },
+    {
+      "name": "old_S2",
+      "source": [
+        2,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "word": "EENNNNEENNN",
+      "conjugate": [
+        3,
+        0,
+        4,
+        0
+      ],
+      "conjugate_word": "EEENNEEEENN",
+      "old_value": 1,
+      "role": "old accepted fixed boundary, not a new result"
+    }
+  ],
+  "strict_induction": {
+    "source_domain": "c=4+2n, n>=0",
+    "source_rank": "(c-2)/2",
+    "target_rank": "(c-4)/2",
+    "rank_difference": 1,
+    "target_parameter": "c-2",
+    "target_minimum": 2,
+    "base": "actual T2 from the same complete table; no T0 or odd T premise"
+  },
+  "mex_certificates": [
+    {
+      "source": "Z_even>=2",
+      "zero_present": true,
+      "one_excluded_from_all_rows": true,
+      "mex": 1
+    },
+    {
+      "source": "actual E2",
+      "zero_present": true,
+      "one_present": true,
+      "two_excluded_from_all_rows": true,
+      "mex": 2
+    },
+    {
+      "source": "T_even>=2",
+      "actual_T2_base_closed_by_listed_prior_inputs": true,
+      "step_two_excluded_by_strict_rank_and_other_certificates": true,
+      "zero_row": "drop",
+      "one_row": "D9=Z",
+      "mex": 2
+    }
+  ]
+}

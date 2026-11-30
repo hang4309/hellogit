@@ -1,0 +1,56 @@
+from pathlib import Path
+import hashlib,json,datetime,difflib,re
+root=Path('/workspace/scratch/41e6a1a96562'); nav=root/'navigation_od2'
+m=json.loads((nav/'v2_check_001/manifest.json').read_bytes())
+result={'checked_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'kind':'Preview documentary/remote-record inspection; no mathematical execution'}
+archive=Path(m['revision']['initial_author_preview']['directory'])
+assert hashlib.sha256((archive/'navigation_manifest.json').read_bytes()).hexdigest()=='5d052c900a044308e77455c270c392ad781cbb9730f0e2e0c7deb015ccf4be96'
+deltas=[]
+for p in m['outputs']:
+ old=(nav/'preview_v1/preview'/p).read_bytes(); new=(nav/'v2_check_001/preview'/p).read_bytes()
+ assert (archive/p).read_bytes()==old
+ actual=''.join(difflib.unified_diff(old.decode().splitlines(True),new.decode().splitlines(True),fromfile='initial/'+p,tofile='revision_1/'+p,n=2))
+ declared=m['revision']['actual_deltas'][p]
+ assert actual==declared,p
+ deltas.append({'path':p,'old_sha256':hashlib.sha256(old).hexdigest(),'new_sha256':hashlib.sha256(new).hexdigest(),'declared_unified_diff_matches':True,'author_initial_archive_byte_equal':True})
+result['revision']=deltas
+main=(nav/'v2_check_001/frozen_math/CRIM4_Q_O_D2_REPLY_TWO.md').read_text()
+q=(nav/'v2_check_001/preview/research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md').read_text()
+def rows(s,start):
+ s=s[s.index(start):]
+ table=[]
+ for line in s.splitlines():
+  if line.startswith('|'):
+   cols=[x.strip() for x in line.strip('|').split('|')]
+   if re.search(r'\b(D\d+|M\d+|drop)\b',cols[0]):
+    ops=tuple(re.findall(r'\b(?:D\d+|M\d+|drop)\b',cols[0]))
+    tup=re.search(r'\([0-9d, +\-]+\)',cols[1]).group().replace(' ','')
+    table.append((ops,tup))
+  elif table:break
+ return table
+mr=rows(main,'## 2. Complete C table'); qr=rows(q,'### 36.1 The complete C mex')
+assert mr==qr and len(mr)==10
+result['main_table_navigation_binding']={'matched_rows':len(mr),'operation_groups_and_full_child_tuples_equal':True,'rows':mr}
+rb=(nav/'root_evidence_preview/od2_remote_prepublication.json').read_bytes(); final=json.loads(rb)
+ib=(root/'od2_remote_incremental.json').read_bytes()
+assert hashlib.sha256(ib).hexdigest()==final['previous_record']['sha256']
+initial=json.loads(ib)
+def parse_record(record):
+ return {k:json.loads(v['response_text']) if 'response_text' in v else v['response_structured_content'] for k,v in record['raw_responses'].items()}
+raw=parse_record(final);iraw=parse_record(initial)
+assert len(raw)==14
+assert raw['branch']['object']['sha']=='ad41ccec394051a4014da064dd8f3180041d728f'
+assert raw['main']['object']['sha']=='f82d7321cad795548e12c22adcfe503092250e91'
+assert raw['pr5']['state']=='open' and raw['pr5']['draft'] is True and raw['pr5']['merged'] is False
+assert raw['pr5']['head']['sha']==raw['branch']['object']['sha']
+assert len(raw['issues'])==17
+fields=['number','title','body','state','user','comments','updated_at','pull_request']
+base={i['number']:{k:i.get(k) for k in fields} for i in iraw['issues']}
+current={i['number']:{k:i.get(k) for k in fields} for i in raw['issues']}
+assert base==current
+for name in ['issue16_comments','issue17_comments','pr_issue_comments','pr_inline_comments','pr_reviews','incremental_repo_comments']:
+ assert raw[name]==[]
+assert raw['gmail']=={'emails':[],'unavailable_message_ids':[],'next_page_token':None}
+result['remote_record_reconstruction']={'final_record_sha256':hashlib.sha256(rb).hexdigest(),'initial_record_sha256':hashlib.sha256(ib).hexdigest(),'checkpoint_utc':final['checked_at_utc'],'checkpoint_utc8':final['checked_at_utc8'],'actual_raw_responses':len(raw),'issue_PR_records_compared':len(current),'issue_PR_records_equal':True,'PR_open_draft_unmerged':True,'branch_fixed_input':raw['branch']['object']['sha'],'main_unchanged':True,'all_six_comment_review_lists_empty':True,'gmail_accessible_zero_matches_no_unavailable_ids_no_next_page':True,'no_new_remote_calls_by_navigation_reviewer':True}
+p=Path(__file__).parent/'results.json';p.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+print(json.dumps(result,ensure_ascii=False,indent=2))

@@ -1,5 +1,44 @@
 # Q: exact residual conditions for an O value-two reply to original D4
 
+**Current update (O-D2 value-two reply):** [Q Section 36](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#36-a-complete-value-two-reply-closes-the-local-o-d2-row-1-december-2026)
+and the [complete C theorem](CRIM4_Q_O_D2_REPLY_TWO.md) establish
+G(C_d)=2 for C_d=(1,0,1,0,0,1,d,0,1), all odd d>=3.
+O's D2 child A_d=(1,0,1,0,0,1,d,1,1) has the actual D8
+reply to C. This closes exactly local O-D2. The sole universal
+noncentral residual is now M89=(1,1,1,0,0,1,d,2), still open.
+
+The new C must not be confused with this preserved note's old
+central C_d=(1,1,1,0,0,1,d-1,1,1); the new main note calls
+that old central child B_d. Keep its pointwise condition: there
+are two conditions in general, central B_d!=2 and M89!=2.
+At d=3 the actual B3 --D7--> O1=2 edge leaves one. At larger
+d the smaller O_(d-2)=2 premise must first be established.
+With the actual O1 base and strictly decreasing rank (d-1)/2,
+all-odd O=2 is equivalent to the whole-domain M89 exclusion.
+Neither side is proved, and no O3 or other d>=3 equality follows.
+
+The new even T_c=(1,0,1,0,0,0,c,0,1)=2 includes c=2 through
+its real T2 proof, fixed E2=(1,0,1,0,0,0,2)=2 and two actual
+fixed conjugacies. It is not obtained by extending a c>=4
+contract. The short L_d=(1,0,0,0,0,1,d)=1 includes its actual
+positive-odd d=1 base. The other new even P and old CF calls
+use d+1>=4. These exact domains and the eight replies are recorded
+in the main theorem and its companions.
+
+O=2, original D4, the original parent, general Q and staircase
+remain unproved. The original parent stays 13/18 for odd d>=5
+and 12/18 at d=3. All earlier headers and the complete old body
+below are preserved byte-for-byte historical checkpoints; their
+two/three/four/six/eight/nine-row current wording is superseded
+only as stated here. The six frozen manuscripts have completed
+separate Reviewer and fresh-context Verifier acceptance. The exact
+accepted scope belongs to the [O-D2 audit](../audit/CRIM4_Q_O_D2_REVIEW.md)
+and [acceptance_gate.json](../audit/q_od2_reply/acceptance_gate.json),
+with evidence in [q_od2_reply](../audit/q_od2_reply/). Author checks
+and this navigation entry do not replace independent acceptance. Continue only
+Q, next O-M89. Do not reopen O-D2/D8/M12. PR #5 remains Draft;
+no merge, main edit or baseline synchronization.
+
 **Current update (O-D8 value-two reply):** [Q Section 35](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#35-a-value-two-reply-closes-the-local-o-d8-row-1-december-2026)
 and the [complete E theorem](CRIM4_Q_O_D8_REPLY_TWO.md) prove
 G(2,1,0,0,1,d,0,1)=2 for every odd d>=3. O's D8 child

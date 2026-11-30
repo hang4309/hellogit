@@ -1,0 +1,315 @@
+#!/usr/bin/env python3
+"""Read-only structural audit of the frozen O-D2 publication navigation.
+
+Does not evaluate game values, run mathematical checkers, or edit the repository.
+"""
+from pathlib import Path
+import argparse
+import datetime
+import difflib
+import hashlib
+import json
+import math
+import posixpath
+import re
+import subprocess
+import sys
+import unicodedata
+from urllib.parse import unquote, urlsplit
+
+ROOT = Path('/workspace/scratch/41e6a1a96562')
+REPO = ROOT / 'open-math-research'
+FIXED = 'ad41ccec394051a4014da064dd8f3180041d728f'
+EXPECTED_PATHS = {
+    'HANDOFF.md',
+    'research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md',
+    'research/CRIM4_POSITIVE_NIMBER_PROOF_PLAN.md',
+    'research/CRIM4_Q_D4_O_TWO_REDUCTION.md',
+    'research/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md',
+}
+
+
+def utc():
+    return datetime.datetime.now(datetime.timezone.utc).isoformat()
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def info(data):
+    return {'bytes': len(data), 'sha256': sha(data)}
+
+
+def headings(text):
+    result, used = [], {}
+    in_fence = False
+    for i, line in enumerate(text.splitlines(), 1):
+        if re.match(r'^\s*(```|~~~)', line):
+            in_fence = not in_fence
+        if in_fence:
+            continue
+        match = re.match(r'^#{1,6}\s+(.*?)\s*#*$', line)
+        if not match:
+            continue
+        label = match.group(1)
+        label = re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', label)
+        label = re.sub(r'<[^>]+>', '', label)
+        label = label.replace('`', '').replace('*', '').lower()
+        # GitHub's simple heading slugs used by this navigation are ASCII.
+        base = ''.join(c for c in label if c in '-_' or not unicodedata.category(c).startswith(('P', 'S')))
+        base = base.replace(' ', '-')
+        count = used.get(base, 0)
+        used[base] = count + 1
+        slug = base + (f'-{count}' if count else '')
+        result.append({'line': i, 'heading': match.group(1), 'slug': slug})
+    return result
+
+
+def table_blocks(text):
+    blocks, current, start = [], [], None
+    for lineno, line in enumerate(text.splitlines(), 1):
+        if line.startswith('|'):
+            if start is None:
+                start = lineno
+            current.append(line)
+        elif current:
+            blocks.append((start, current))
+            current, start = [], None
+    if current:
+        blocks.append((start, current))
+    return blocks
+
+
+parser = argparse.ArgumentParser()
+parser.add_argument('--manifest', required=True)
+parser.add_argument('--preview-root')
+parser.add_argument('--expected-sha256', required=True)
+parser.add_argument('--run-dir', required=True)
+args = parser.parse_args()
+run = Path(args.run_dir)
+assert run.is_relative_to(ROOT / 'navigation_od2')
+assert not run.exists(), f'Run directory already exists: {run}'
+run.mkdir(parents=True)
+(run / 'executed_script.py').write_bytes(Path(__file__).read_bytes())
+started = utc()
+commands = []
+
+
+def command(argv):
+    index = len(commands) + 1
+    name = f'command_{index:03d}'
+    before = utc()
+    completed = subprocess.run(argv, cwd=REPO, capture_output=True)
+    after = utc()
+    (run / (name + '.stdout')).write_bytes(completed.stdout)
+    (run / (name + '.stderr')).write_bytes(completed.stderr)
+    record = {
+        'argv': argv, 'cwd': str(REPO), 'started_utc': before,
+        'ended_utc': after, 'exit_code': completed.returncode,
+        'stdout_path': name + '.stdout', 'stdout': info(completed.stdout),
+        'stderr_path': name + '.stderr', 'stderr': info(completed.stderr),
+    }
+    commands.append(record)
+    assert completed.returncode == 0, record
+    return completed.stdout
+
+
+manifest_path = Path(args.manifest)
+manifest_bytes = manifest_path.read_bytes()
+assert sha(manifest_bytes) == args.expected_sha256, 'Manifest handoff hash mismatch'
+manifest = json.loads(manifest_bytes)
+assert manifest['fixed_repository_input'] == FIXED
+assert set(manifest['outputs']) == EXPECTED_PATHS
+(run / 'manifest.json').write_bytes(manifest_bytes)
+snapshots = {}
+source_ledger = []
+for rel, expected in manifest['outputs'].items():
+    source = Path(args.preview_root or manifest_path.parent) / rel
+    data = source.read_bytes()
+    assert info(data) == expected, (rel, info(data), expected)
+    target = run / 'preview' / rel
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(data)
+    snapshots[rel] = data
+    source_ledger.append({'kind': 'preview', 'source': str(source), 'repository_path': rel, **info(data)})
+for name, expected in manifest['frozen_mathematical_inputs'].items():
+    source = ROOT / 'od2_frozen_math' / name
+    data = source.read_bytes()
+    assert info(data) == expected, (name, info(data), expected)
+    target = run / 'frozen_math' / name
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(data)
+    snapshots['research/' + name] = data
+    source_ledger.append({'kind': 'frozen_math', 'source': str(source), 'repository_path': 'research/' + name, **info(data)})
+frozen_hash_table = json.loads((ROOT / 'od2_frozen_input_hashes.json').read_bytes())
+assert frozen_hash_table == {name: entry['sha256'] for name, entry in manifest['frozen_mathematical_inputs'].items()}
+old = {}
+for rel, expected in manifest['old_sources'].items():
+    data = command(['git', 'show', FIXED + ':' + rel])
+    assert info(data) == expected, (rel, info(data), expected)
+    old[rel] = data
+    target = run / 'fixed_old' / rel
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(data)
+
+preservation = {}
+handoff = 'HANDOFF.md'
+marker = '## 以下完整保留原有总交接（历史快照）'.encode()
+assert old[handoff].count(marker) == snapshots[handoff].count(marker) == 1
+ob = old[handoff][old[handoff].index(marker):]
+nb = snapshots[handoff][snapshots[handoff].index(marker):]
+assert ob == nb
+assert len(nb) == 17004 and sha(nb) == 'a1fb38f4b519294662cc9fe6f68913616560211a24ce8fe3960247b454304b45'
+preservation['handoff_historical_suffix'] = {**info(nb), 'byte_equal': ob == nb}
+
+q = 'research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md'
+old_first = re.search(rb'^## 1\. ', old[q], re.M).start()
+new_first = re.search(rb'^## 1\. ', snapshots[q], re.M).start()
+old_hygiene = old[q].index(b'## 36. Research hygiene')
+new_section = snapshots[q].index(b'## 36. A complete')
+new_hygiene = snapshots[q].index(b'## 37. Research hygiene')
+ob = old[q][old_first:old_hygiene]
+nb = snapshots[q][new_first:new_section]
+assert ob == nb
+preservation['q_sections_1_to_35'] = {**info(nb), 'byte_equal': True}
+assert old[q][old_hygiene:].split(b'\n', 1)[1] == snapshots[q][new_hygiene:].split(b'\n', 1)[1]
+preservation['q_hygiene_body'] = {'byte_equal': True, **info(snapshots[q][new_hygiene:].split(b'\n', 1)[1])}
+
+plan = 'research/CRIM4_POSITIVE_NIMBER_PROOF_PLAN.md'
+pattern = rb'^### Current Q checkpoint'
+oi = re.search(pattern, old[plan], re.M).start()
+ni = re.search(pattern, snapshots[plan], re.M).start()
+assert old[plan][:oi] == snapshots[plan][:ni]
+preservation['plan_precheckpoint_prefix'] = {**info(snapshots[plan][:ni]), 'byte_equal': True}
+
+o = 'research/CRIM4_Q_D4_O_TWO_REDUCTION.md'
+title, rest = old[o].split(b'\n', 1)
+assert snapshots[o].startswith(title + b'\n')
+assert snapshots[o].endswith(rest)
+insertion = snapshots[o][len(title) + 1:len(snapshots[o]) - len(rest)]
+assert title + b'\n' + rest == old[o]
+preservation['o_original_title_and_entire_old_rest'] = {'byte_equal': True, 'old_rest': info(rest), 'inserted_bytes': len(insertion), 'reconstructed_old_sha256': sha(title + b'\n' + rest)}
+
+parent = 'research/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md'
+marker = b'**Status:**'
+ob = old[parent][old[parent].index(marker):]
+nb = snapshots[parent][snapshots[parent].index(marker):]
+assert ob == nb
+preservation['original_parent_status_to_eof'] = {**info(nb), 'byte_equal': True}
+
+diff = []
+for rel in sorted(EXPECTED_PATHS):
+    diff.extend(difflib.unified_diff(old[rel].decode().splitlines(True), snapshots[rel].decode().splitlines(True), 'fixed/' + rel, 'preview/' + rel))
+(run / 'five_file_diff.txt').write_text(''.join(diff))
+
+fixed_files = set(command(['git', 'ls-tree', '-r', '--name-only', FIXED]).decode().splitlines())
+cache = {}
+pending_targets = {'audit/CRIM4_Q_O_D2_REVIEW.md', 'audit/q_od2_reply/', 'audit/q_od2_reply/acceptance_gate.json'}
+links = []
+issues = []
+for rel in sorted(snapshots):
+    text = snapshots[rel].decode()
+    for match in re.finditer(r'(?<!!)\[[^\]\n]*\]\(([^\s)]+)(?:\s+"[^"]*")?\)', text):
+        url = match.group(1)
+        parsed = urlsplit(url)
+        if parsed.scheme or parsed.netloc:
+            continue
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(rel), unquote(parsed.path))) if parsed.path else rel
+        is_directory = parsed.path.endswith('/')
+        if is_directory:
+            target += '/'
+        entry = {'source': rel, 'line': text[:match.start()].count('\n') + 1, 'url': url, 'target': target, 'anchor': unquote(parsed.fragment)}
+        if rel == handoff:
+            current = match.start() < text.index('## 以下完整保留原有总交接（历史快照）')
+        elif rel == q:
+            first_section = re.search(r'^## 1\. ', text, re.M).start()
+            current = match.start() < first_section or text.index('## 36. A complete') <= match.start() < text.index('## 37. Research hygiene')
+        elif rel == plan:
+            current = match.start() >= text.index('### Current Q checkpoint')
+        elif rel == o:
+            current = match.start() < len(text) - len(rest.decode())
+        elif rel == parent:
+            current = match.start() < text.index('**Status:**')
+        else:
+            current = True
+        entry['source_region'] = 'current_publication' if current else 'preserved_history'
+        if target in pending_targets:
+            entry['resolution'] = 'pending_publication_assembly'
+        elif target in snapshots or target in fixed_files or (is_directory and any(p.startswith(target) for p in fixed_files)):
+            entry['resolution'] = 'exists_in_frozen_overlay' if target in snapshots else 'exists_in_fixed_repository'
+            if parsed.fragment:
+                if target in snapshots:
+                    data = snapshots[target]
+                else:
+                    if target not in cache:
+                        cache[target] = command(['git', 'show', FIXED + ':' + target])
+                    data = cache[target]
+                slugs = headings(data.decode())
+                explicit_ids = set(re.findall(r'<a\s+(?:name|id)=["\']([^"\']+)["\']', data.decode()))
+                entry['anchor_exists'] = unquote(parsed.fragment) in ({h['slug'] for h in slugs} | explicit_ids)
+                if not entry['anchor_exists']:
+                    issues.append(entry)
+        else:
+            entry['resolution'] = 'missing'
+            issues.append(entry)
+        links.append(entry)
+
+# Recount documentary proof objects from the manuscript operation/profile tables.
+# This checks the navigation counts; it does not establish correctness of the
+# listed moves, their values, or the underlying mathematical proof.
+counts = {}
+for name in manifest['frozen_mathematical_inputs']:
+    text = snapshots['research/' + name].decode()
+    blocks = table_blocks(text)
+    operation_tables = []
+    ee_profiles = 0
+    fixed_words = 0
+    for line, block in blocks:
+        header = [c.strip() for c in block[0].strip('|').split('|')]
+        rows = [[c.strip() for c in row.strip('|').split('|')] for row in block[2:]]
+        if any(('Child' in cell or 'child' in cell) for cell in header) and any('Operation' in cell or 'operation' in cell for cell in header):
+            if rows and all(re.search(r'\b(?:D\d+|M\d+|drop)\b', row[0]) for row in rows):
+                operations = sum(len(re.findall(r'\b(?:D\d+|M\d+|drop)\b', row[0])) for row in rows)
+                fixed = all('d' not in row[1].replace('drop', '') and 'c' not in row[1] for row in rows)
+                operation_tables.append({'start_line': line, 'header': header, 'rows': len(rows), 'raw_operations': operations, 'fixed_table': fixed, 'pairs': math.comb(len(rows), 2)})
+                if fixed and any('canonical word' in cell.lower() for cell in header):
+                    fixed_words += len(rows)
+        if 'u' in header and 'v' in header and any('EE' in cell for cell in header):
+            for row in rows:
+                if 'fixed' in ' '.join(row).lower():
+                    fixed_words += 1
+                else:
+                    ee_profiles += 1
+    counts[name] = {'operation_tables': operation_tables, 'tables': len(operation_tables), 'raw_operations': sum(t['raw_operations'] for t in operation_tables), 'within_table_rows': sum(t['rows'] for t in operation_tables), 'affine_pairs': sum(t['pairs'] for t in operation_tables if not t['fixed_table']), 'fixed_pairs': sum(t['pairs'] for t in operation_tables if t['fixed_table']), 'ee_profile_rows_parsed': ee_profiles, 'fixed_words_in_profile_tables': fixed_words}
+
+identity = {}
+for key, argv in [
+    ('head', ['git', 'rev-parse', 'HEAD']),
+    ('branch', ['git', 'branch', '--show-current']),
+    ('status', ['git', 'status', '--short']),
+    ('fixed_tree', ['git', 'rev-parse', FIXED + '^{tree}']),
+]:
+    identity[key] = command(argv).decode().strip()
+
+result = {
+    'role': 'Independent navigation/evidence reviewer; not mathematical acceptance',
+    'started_utc': started, 'ended_utc': utc(), 'argv': sys.argv,
+    'script_sha256': sha(Path(__file__).read_bytes()),
+    'manifest_source': str(manifest_path), 'manifest': info(manifest_bytes),
+    'fixed_repository_input': FIXED, 'input_hashes': source_ledger,
+    'preservation': preservation, 'relative_links': links,
+    'relative_link_summary': {
+        'checked': len(links),
+        'pending_assembly': sum(x['resolution'] == 'pending_publication_assembly' for x in links),
+        'defects': len(issues),
+        'current_publication_links': sum(x['source_region'] == 'current_publication' for x in links),
+        'current_publication_defects': sum(x['source_region'] == 'current_publication' for x in issues),
+        'preserved_history_defects': sum(x['source_region'] == 'preserved_history' for x in issues),
+    },
+    'link_defects': issues, 'documentary_counts': counts,
+    'repository_observation': identity, 'commands': commands,
+    'prohibited_math_or_ci_execution': False,
+}
+(run / 'results.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
+print(json.dumps({'run_dir': str(run), 'preservation': preservation, 'relative_links': result['relative_link_summary'], 'link_defects': issues, 'documentary_counts': counts, 'repository_observation': identity, 'results_sha256': sha((run / 'results.json').read_bytes())}, ensure_ascii=False, indent=2))

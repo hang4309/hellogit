@@ -1,0 +1,169 @@
+{
+  "counts": {
+    "complete_tables": 2,
+    "raw_operations": 21,
+    "within_table_rows": 14,
+    "affine_pairs": 43,
+    "EE_profiles": 12,
+    "fixed_child_words": 2,
+    "complete_mex": 2
+  },
+  "complete_mex": [
+    {
+      "table": "L",
+      "target": 1,
+      "basis": [
+        {
+          "exact": 0,
+          "kind": "DFA"
+        },
+        {
+          "exact": 3,
+          "kind": "Hook",
+          "k": 5,
+          "parameter": "d",
+          "minimum": 3
+        },
+        {
+          "exclude": 1,
+          "kind": "smaller odd L induction"
+        },
+        {
+          "exact": 2,
+          "kind": "old Short E",
+          "parameter": "d",
+          "minimum": 3
+        },
+        {
+          "exact": 3,
+          "kind": "Hook",
+          "k": 4,
+          "parameter": "d+1",
+          "minimum": 4
+        },
+        {
+          "exact": 0,
+          "kind": "fixed DFA word"
+        }
+      ],
+      "exact_lower_witness_values": [
+        0,
+        2,
+        3
+      ],
+      "complete_option_exclusion": true
+    },
+    {
+      "table": "K",
+      "target": 2,
+      "basis": [
+        {
+          "exact": 1,
+          "kind": "old H",
+          "parameter": "d",
+          "minimum": 3
+        },
+        {
+          "exact": 1,
+          "kind": "new L",
+          "parameter": "d",
+          "minimum": 3
+        },
+        {
+          "exclude": 2,
+          "kind": "M12 to old row L"
+        },
+        {
+          "exact": 0,
+          "kind": "DFA"
+        },
+        {
+          "exact": 0,
+          "kind": "DFA"
+        },
+        {
+          "exact": 0,
+          "kind": "DFA"
+        },
+        {
+          "exact": 0,
+          "kind": "DFA"
+        },
+        {
+          "exclude": 2,
+          "kind": "drop to old actual Q-star"
+        }
+      ],
+      "exact_lower_witness_values": [
+        0,
+        1
+      ],
+      "complete_option_exclusion": true
+    }
+  ],
+  "exact_edges": [
+    {
+      "name": "L central strict descent",
+      "source": "(1,0,0,0,0,1,d-1)",
+      "operation": "D7",
+      "target": "(1,0,0,0,0,1,d-2)",
+      "minimum_parameter": 3
+    },
+    {
+      "name": "K D6 child reply",
+      "source": "(1,0,1,0,0,0,d)",
+      "operation": "M12",
+      "target": "(1,1,0,0,0,d)",
+      "minimum_parameter": 3
+    },
+    {
+      "name": "K fixed drop child reply",
+      "source": "(1,0,1,0,0,1)",
+      "operation": "drop",
+      "target": "(1,0,1,0,0)",
+      "minimum_parameter": 3
+    },
+    {
+      "name": "H exclusion",
+      "source": "(1,0,1,0,0,1,d,1)",
+      "operation": "drop",
+      "target": "(1,0,1,0,0,1,d)",
+      "minimum_parameter": 3
+    },
+    {
+      "name": "even J exclusion",
+      "source": "(1,0,1,0,0,1,d,1)",
+      "operation": "M78",
+      "target": "(1,0,1,0,0,1,d+1)",
+      "minimum_parameter": 2
+    },
+    {
+      "name": "A drop candidate",
+      "source": "(1,0,1,0,0,1,d,1,1)",
+      "operation": "drop",
+      "target": "(1,0,1,0,0,1,d,1)",
+      "minimum_parameter": 3
+    },
+    {
+      "name": "A merge candidate",
+      "source": "(1,0,1,0,0,1,d,1,1)",
+      "operation": "M78",
+      "target": "(1,0,1,0,0,1,d+1,1)",
+      "minimum_parameter": 3
+    },
+    {
+      "name": "C terminal merge M78",
+      "source": "(1,0,1,0,0,1,d,0,1)",
+      "operation": "M78",
+      "target": "(1,0,1,0,0,1,d,1)",
+      "minimum_parameter": 3
+    },
+    {
+      "name": "C terminal merge M89",
+      "source": "(1,0,1,0,0,1,d,0,1)",
+      "operation": "M89",
+      "target": "(1,0,1,0,0,1,d,1)",
+      "minimum_parameter": 3
+    }
+  ]
+}

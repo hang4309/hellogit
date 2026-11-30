@@ -1,0 +1,669 @@
+--- fixed/HANDOFF.md
++++ preview/HANDOFF.md
+@@ -1,84 +1,98 @@
+ # Q 模块最新交接 — 2026-12-01（UTC+8）
+ 
+-**本轮推进：完整证明 E_d=(2,1,0,0,1,d,0,1) 在全部奇 d>=3 时恰为二。O 的局部 D8 子 S_d=(1,1,1,0,0,1,d,0,1) 经 M12 到 E_d，故 S_d!=2。这只关闭 O-local D8；全域非中央 O 排二义务由三项减为两项：D2、M89。**
+-
+-这里的 D8 是 O_d=(1,1,1,0,0,1,d,1,1) 的局部操作，原父 X_d(6,2) 的同号操作早已关闭。O=2、原父 D4、原父精确值和一般 Q 仍未证明；继续只攻 Q。
+-
+-## 1. 已核实远端断点
+-
+-- 本轮起始研究分支及 [PR #5](https://github.com/hang4309/open-math-research/pull/5) HEAD 均为 [e223fab2](https://github.com/hang4309/open-math-research/commit/e223fab2ac62853f5fba48fcc040e4f5ea14294a)，tree 为 b1ceb57b3eff7cbb459dce288dce5fc89cdf35d2。上一轮 O-M12 值一包已经实际发布，不重复提交。
+-- 研究分支为 crim4-staircase-sg-20261129。PR #5 保持 Open、Draft、未合并；不改 main、不合并、不做基线同步。
+-- 下一窗必须先核对实际远端 HEAD。本页不预填本次提交自己的 SHA；发布前最终审计及发布后回读以本轮审计的实际记录为准。
++**本轮 O-D2 已完成。六份冻结数学稿的主结果是：C_d=(1,0,1,0,0,1,d,0,1) 在全部奇 d>=3 时恰为二；O 的局部 D2 子 A_d=(1,0,1,0,0,1,d,1,1) 经 D8 到 C_d，故 A_d!=2。这只关闭 O-local D2；全域非中央 O 排二义务只剩 M89。** 六稿已完成独立 Reviewer 与 fresh-context Verifier 的接受；实际接受范围以[本轮审计](audit/CRIM4_Q_O_D2_REVIEW.md)及 [acceptance_gate.json](audit/q_od2_reply/acceptance_gate.json) 为准。作者检查与本导航自身不替代独立接受。
++
++这里 O_d=(1,1,1,0,0,1,d,1,1)。新值二回复 C_d 与旧中央子 (1,1,1,0,0,1,d-1,1,1) 是不同局面；本页把后者写成 B_d，旧文中仍保留其历史 C_d 名称。O=2、原父 D4、原父精确值、一般 Q=3 和阶梯公式仍未证明；继续只攻 Q。
++
++## 1. 已核实的远端与审计断点
++
++- 起始研究分支及 [PR #5](https://github.com/hang4309/open-math-research/pull/5) 的实际远端为 [ad41ccec](https://github.com/hang4309/open-math-research/commit/ad41ccec394051a4014da064dd8f3180041d728f)。上一轮 O-D8 值二回复包已经在该远端，不重复提交。
++- 研究分支 crim4-staircase-sg-20261129；PR #5 保持 Open、Draft、未合并。不改 main、不合并、不作基线同步。
++- 本轮发布前最终增量刷新已于 2026-12-01 07:09:48（UTC+8）完成：GitHub 的 17 条 issue/PR 记录相对 06:41:04 基线均无变化；Claude Duet #16/#17 的正文及评论无新增；个人 Gmail 可访问，GitHub 审计邮件重叠查询为零增量。14 次只读调用全部成功，邮箱状态为“已检查”。实际来源为 `od2_remote_prepublication.json`，SHA-256 `9aaa60b1fd3d44d95cfa298bcb0a54fcc370c975f63964417f1028d46cdebdeb`；归档定位见[本轮审计](audit/CRIM4_Q_O_D2_REVIEW.md)。
++- 发布前刷新记录上述时点的远端状态；发布后远端回读仍须使用实际记录。本页不预填本次提交自己的 SHA，也不预先假定本包已上传；下一窗先核 PR #5 的实际 HEAD，再判断是否需要提交。
+ 
+ ## 2. 当前入口
+ 
+ | 用途 | 文件 |
+ |---|---|
+-| 两项残差与准确量词 | [Q Section 35](research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#35-a-value-two-reply-closes-the-local-o-d8-row-1-december-2026) |
+-| E=2 与 O-local D8 闭合 | [主证明](research/CRIM4_Q_O_D8_REPLY_TWO.md) |
+-| T=1、奇 F=2 与实际 CF2 端点 | [奇中段支持](research/CRIM4_Q_O_D8_ODD_MIDDLE_SUPPORT.md) |
+-| 偶 R=2，仅 c>=4 | [偶左回复](research/CRIM4_Q_O_D8_EVEN_LEFT_REPLY.md) |
+-| 实际 R2 边界与奇 V=2 | [三零回复](research/CRIM4_Q_O_D8_THREE_ZERO_REPLY.md) |
+-| 独立审查、实际执行与哈希接受范围 | [本轮审计](audit/CRIM4_Q_O_D8_REVIEW.md) |
+-| 原始完整 O 表、真实 O1 与中央归纳 | [O 条件归约](research/CRIM4_Q_D4_O_TWO_REDUCTION.md) |
++| 唯一非中央残差、点态与全域量词 | [Q Section 36](research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#36-a-complete-value-two-reply-closes-the-local-o-d2-row-1-december-2026) |
++| 新 C=2、A 经 D8 排二、O-local D2 闭合 | [主证明](research/CRIM4_Q_O_D2_REPLY_TWO.md) |
++| L 的真实 d=1 基例、K=2、终端候选排除 | [短支持](research/CRIM4_Q_O_D2_SHORT_SUPPORT.md) |
++| A 的 D3 候选失败与末尾 2 的 J_d | [D3 回复障碍](research/CRIM4_Q_O_D2_D3_REPLY_OBSTRUCTION.md) |
++| 偶 T 从真实 T2 起归纳、固定 E2 与两个共轭 | [偶中央支持](research/CRIM4_Q_O_D2_EVEN_CENTRAL_SUPPORT.md) |
++| 偶 P=2，关闭 C 的共同零合并子 | [偶零隙回复](research/CRIM4_Q_O_D2_EVEN_ZERO_REPLY.md) |
++| T1=1、J0=2、末尾 0 的 J4=2 | [终端支持](research/CRIM4_Q_O_D2_C_TERMINAL_SUPPORTS.md) |
++| 独立审查、fresh 验证、实际运行与冻结接受范围 | [本轮审计](audit/CRIM4_Q_O_D2_REVIEW.md)、[证据目录](audit/q_od2_reply/) |
++| 原始完整 O 表、真实 O1 与中央回复 | [O 条件归约](research/CRIM4_Q_D4_O_TWO_REDUCTION.md) |
+ | 原父十八行台账 | [原父归约](research/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md) |
+ 
+-四份数学稿保留冻结原字节；稿内 author/pending 标记属于作者冻结阶段，接受范围以本轮审计为准。发布必须通过独立 Reviewer 与全新上下文 Verifier 的门，文档预览及作者自查不构成接受。各稿 T/F/R/V 等短名只指各自完整元组，跨稿必须写完整元组和参数域。
+-
+-## 3. 本轮完整 mex 与真实边界
+-
+-E_d 的完整表含 13 个原始操作、10 个不同后继。drop 到 (2,1,0,0,1,d,0) 是 P0；D8 到旧 U_d=(2,1,0,0,1,d,0,0)=1；其他八行各有一个实际值二回复，因此全部排二，完整 mex 为二。先前只知道 E!=1，本轮用完整表补成 E=2，没有把排一直接当成值二。
+-
+-三份支持稿给出以下精确族：
+-
+-| 完整局面 | 精确值与域 |
++六份数学稿保持冻结字节。短名只指所在稿的完整元组：D3 障碍稿的 J_d=(1,0,0,0,0,1,d,2) 与终端支持稿的 J4_d=(1,0,0,0,0,1,d,0) 不同，前者不是主 C 证明的输入。D3 候选障碍本身没有另关一条 O 义务。
++
++## 3. 主 C 的完整 mex 与必要边界
++
++C_d 的完整表有 14 个原始操作、10 个不同后继。drop 到 (1,0,1,0,0,1,d,0) 是 P0；D9 到 T1_d=(1,0,1,0,0,1,d,0,0)=1；其余八行各有实际值二回复，因此完整 mex 为二。回复从相应的 C 子出发，不能把两步 C -> 子 -> 值二目标当成 C 自己的值二选项。
++
++关键支持的精确域如下：
++
++| 完整局面 | 结果和端点 |
+ |---|---|
+-| (2,1,0,0,d,0,0) | 1，奇 d>=3 |
+-| (2,1,0,0,d,0,1) | 2，奇 d>=3；d=3 使用旧实际 CF2 边界 |
+-| (2,0,0,0,c,0,1) | 2，偶 c>=4 |
+-| (2,0,0,0,2,0,1) | 2，单独完整固定边界 R2 |
+-| (3,0,0,0,d,0,1) | 2，奇 d>=3；d=3 使用 R2，d>=5 使用偶 R_(d-1) |
+-
+-R2 的三个必要固定输入使用真实共轭：
+-
+-| 实际源 | 实际共轭及旧值 |
++| L_d=(1,0,0,0,0,1,d) | 1，正奇 d>=1；实际 L1 正是旧 F4(1)=(1,0,0,0,0,1,1)=1，从真实基例严格下降归纳 |
++| K_d=(1,0,1,0,0,1,d) | 2，奇 d>=3；不声称 K1 |
++| Z_c=(1,0,1,0,0,0,c,0,0) | 1，偶 c>=2；c=2 使用已接受的实际旧 S2 输入 |
++| T_c=(1,0,1,0,0,0,c,0,1) | 2，偶 c>=2；先证明实际 T2，再按 (c-2)/2 归纳 |
++| E2=(1,0,1,0,0,0,2) | 2，单独六行固定证明，不是把旧偶 c>=4 的 E 定理代入 2 |
++| P_c=(1,0,1,0,c,0,1) | 2，仅偶 c>=4；主证明调用 c=d+1>=4 |
++| T1_d=(1,0,1,0,0,1,d,0,0) | 1，奇 d>=3 |
++| J0_d=(1,0,0,1,d,0)、J4_d=(1,0,0,0,0,1,d,0) | 各为 2，奇 d>=3；J4 使用上述 L_d=1 |
++
++实际 T2 使用 Z2=1、固定 E2=2、旧实际 CF2、R3(2)，以及两个真实值二共轭目标：
++
++| T2 所需实际回复目标 | 实际共轭及旧值 |
+ |---|---|
+-| (2,0,0,0,1,0) | (2,4,0)=2 |
+-| (2,0,0,0,2) | (1,0,4,0)=2 |
+-| (2,0,0,0,2,0,0) | (3,0,4,0)=1 |
+-
+-这三个目标都在旧合同的 c=4 域内。R2 自己有完整六行 mex；没有将偶 c>=4 定理外推到 c=2。新证明没有 E/O 归纳，也没有较小 E 前提。O_D8 的实际单步回复是 S_d --M12--> E_d=2；两步 O -> S -> E 不能当成 O 自己的值二选项。
+-
+-## 4. 当前两项全域非中央 O 义务
+-
+-| O 局部操作 | 仍需证明不等于二的完整子局面 |
+-|---|---|
+-| D2 | (1,0,1,0,0,1,d,1,1) |
+-| M89 | (1,1,1,0,0,1,d,2) |
+-
+-一般固定奇 d>=3 仍须保留中央 C_d=(1,1,1,0,0,1,d-1,1,1)!=2，共三项点态条件。d=3 时 C3 的实际 D7 回复到已证明 O1=2，故只剩上面两项；更大 d 只有先证明较小 O_(d-2)=2，才能利用同一回复消去中央项。
+-
+-利用真实 O1 基例与严格下降的秩 n=(d-3)/2，“全部奇 d>=3 上 O_d=2”等价于“上面两项在全部奇 d>=3 上都排二”。这是条件等价，尚未证明其中任何一侧。
+-
+-原父 X_d(6,2) 仍是奇 d>=5 时 13/18：D3、D4、D5、M23、M45 开放；d=3 另留原父 D7，仍为 12/18。O=2、原父 D4、原父精确值、一般 Q=3 及阶梯公式均未证明。
+-
+-## 5. 保留的既有成果与路线边界
+-
+-O-M12 已由 (2,1,0,0,1,d,1,1)=1 关闭。共享 A_c=(1,2,0,0,c,1,1)=2、偶 Y_c=(1,1,0,0,0,c,1,1)=2 和偶 K_c=(1,1,1,0,0,0,c,1)=2 都保留各自偶 c>=4 的范围；O-M23/M67/D6/M78 与更早 O-D3 的闭合保留。Y 是 M67 的第二条证明，不多计闭合。原父已完成的 M12/M34/D6/D8，以及奇 d>=5 的 D7，均不重做。
+-
+-旧 Kshort、W/S、R=2、H=1、L^M45=2 的失败路线不重试；旧 R/S 与五左 I 的条件、d=3/c=2 例外继续保留。这些旧 R/S 是其原稿完整元组，不能与本轮 R_c=(2,0,0,0,c,0,1) 混同。未采用的 L=1 五表探索仅留作作者历史，不进入新证明依赖、表数或接受范围。
+-
+-## 6. 审计与下一断点
+-
+-本轮 remote_incremental 的 05:40:34（UTC+8）检查确认个人 Gmail 可访问，重叠查询零增量；Claude #16/#17 无新意见。本轮初始远端是上述 e223fab2，上一包已发布。之后的发布前最终增量与发布后回读另有实际记录，不能由这次初始检查代替；不预填本次提交 SHA。没有发送邮件或 GitHub 评论。
+-
+-四稿合计六张完整表、64 个原始操作、42 个表内不同后继、118 对全域仿射比较加 15 对固定比较、36 项 EE seed/后缀身份加 6 个固定子词、3 个真实共轭及 6 个完整 mex。这里的行数是表内累计，既非全局不同局面数，也非 SG 样本数；未采用 L=1 五表不计入。没有运行 SG 求值器、递归树、参数扫表、旧数学检查器或 CI，没有声称 Lean 形式化。
+-
+-下一步只攻 Q 的 O-D2=(1,0,1,0,0,1,d,1,1)，从这个明确命名族的完整一步表继续；M89 是另一尚未解决的非中央项。不重开已关闭 O-D8/M12，保留中央 O1 基例和较小 O 的真实前提。
+-
+-下一窗短提示：先读研究分支 HANDOFF.md，核对 PR #5 实际 HEAD、GitHub（含 Claude Duet issue）及个人邮箱增量；邮箱不可访问则标未检查。先确认本轮 O-D8 值二回复包是否已在远端，不重复提交。继续 Q 的两项 O 残差，优先 O-D2 完整一步表。PR #5 保持 Draft，不合并、不改 main。
+-
+-历史尾段原字节保留：17,004 字节，SHA-256
++| (1,0,0,0,0,0,2,0) | (2,0,6)=2 |
++| (1,0,1,0,0,0,1,0) | (2,4,2)=2 |
++
++两条共轭是边界词反转并交换 E/N 的真实等式，分别调用旧偶参数 6、4；不是移动零块的原则。T2 是同一完整 T 表的真实最小实例，不重复计作第四张表。主 C 的 d=3 两条中央回复调用的正是 T2；d+1 和其他 c>=4 合同保持各自下界。主 C 无较小 C 假设，也不预设 O=2。
++
++## 4. 唯一全域非中央 O 义务与仍保留的中央条件
++
++唯一尚未证明的非中央项是 O-M89：
++
++$$V_d=(1,1,1,0,0,1,d,2),\qquad G(V_d)\ne2\quad(d\ge3\text{ 奇}).$$
++
++一般固定奇 d>=3 仍须保留旧中央 B_d=(1,1,1,0,0,1,d-1,1,1)，故点态等价为
++
++$$G(O_d)=2\iff\bigl(G(B_d)\ne2\ \text{且}\ G(V_d)\ne2\bigr).$$
++
++一般有两项点态条件。d=3 时 B3 的实际 D7 回复到已证明的 O1=2，只剩 V3 一项；更大 d 只有先证明较小 O_(d-2)=2，才能用同一回复消去中央项。
++
++以真实 O1 为基例、秩 n=(d-1)/2 严格下降，“全部奇 d>=3 上 O_d=2”等价于“全部奇 d>=3 上 V_d!=2”。这只是条件等价，两侧均未证明，不能据此宣布 O3 或其他 d>=3 的 O 已解。
++
++原父 X_d(6,2) 的台账不变：奇 d>=5 为 13/18，D3、D4、D5、M23、M45 仍开；d=3 还保留原父 D7，故为 12/18。本轮只关 O-local D2，不关闭原父同号操作或原父 D4。
++
++## 5. 证明对象计数与接受边界
++
++| 数学稿 | 完整表 | 原始操作 | 表内累计行 | 仿射对 | 固定对 | EE 项 | 固定子词 | 完整 mex |
++|---|---:|---:|---:|---:|---:|---:|---:|---:|
++| 短支持 | 2 | 21 | 14 | 43 | 0 | 12 | 2 | 2 |
++| D3 候选障碍 | 2 | 26 | 18 | 73 | 0 | 18 | 0 | 1 |
++| 偶中央支持 | 3 | 35 | 20 | 43 | 15 | 14 | 6 | 3 |
++| 偶零隙回复 | 3 | 29 | 20 | 58 | 0 | 19 | 1 | 3 |
++| 终端支持 | 3 | 33 | 20 | 58 | 0 | 20 | 0 | 3 |
++| 主 C | 1 | 14 | 10 | 45 | 0 | 10 | 0 | 1 |
++| 合计 | 14 | 158 | 102 | 320 | 15 | 93 | 9 | 13 |
++
++另有两个新的固定共轭。102 是表内行数累计，335 对比较由 320 仿射对和 15 固定对组成；均非全局不同局面数或 SG 样本。D3 障碍的候选表没有精确 mex，不能把它计成第十四个 mex；实际 T2 不重复计数。旧 O1 和旧 S2 的已接受共轭不算本轮新共轭，未采用探索不计入。
++
++独立 Reviewer 与 fresh-context Verifier 均已封存六稿 ACCEPT，P0/P1/P2 均为零；精确接受哈希与范围以本轮[审计记录](audit/CRIM4_Q_O_D2_REVIEW.md)及 [acceptance_gate.json](audit/q_od2_reply/acceptance_gate.json) 为准。作者检查与本导航自身不构成独立接受。没有运行 SG 求值器、递归树、数值参数扫表、旧数学 checker/证书或 CI，也不声称 Lean 形式化。
++
++## 6. 下一断点
++
++下一步只攻 Q 的 O-M89=(1,1,1,0,0,1,d,2)，从这个明确命名族的完整一步表继续。保留旧中央回复的真实前提；不重新打开已完成 O-D2、O-D8、O-M12，也不重试已否定的 Kshort/W/S/R/H/L^M45 路线。更早 O-M23/M67/D6/M78/D3 的闭合和原父既有成果继续保留，旧偶族 A/Y/K 的 c>=4 范围不外推。
++
++下一窗短提示：先读研究分支 HANDOFF.md，再核 PR #5 实际 HEAD、GitHub（含 Claude Duet issues）及个人邮箱 GitHub 审计邮件；邮箱不可访问才标未检查。先确认本轮 O-D2 包是否已在远端，不假定已上传、不重复提交。继续唯一非中央残差 O-M89，不切模块。PR #5 保持 Draft，不合并、不改 main。
++
++历史尾段从以下 marker 起原字节保留：17,004 字节，SHA-256
+ a1fb38f4b519294662cc9fe6f68913616560211a24ce8fe3960247b454304b45。
+ 
+ ---
+--- fixed/research/CRIM4_POSITIVE_NIMBER_PROOF_PLAN.md
++++ preview/research/CRIM4_POSITIVE_NIMBER_PROOF_PLAN.md
+@@ -118,68 +118,85 @@
+ 
+ **Status:** Q remains open. The module has an exact finite N=5 base case and a complete symbolic first-level child closure, but the positive-Grundy lemmas above are still open. Do not switch to T/U/V/D until the Q module is either proved or its obstruction is explicitly isolated. PR #5 remains Draft.
+ 
+-### Current Q checkpoint: O-D8 closed; two global O conditions remain
+-
+-[Q Section 35](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#35-a-value-two-reply-closes-the-local-o-d8-row-1-december-2026)
+-is the current entry. The [new E theorem](CRIM4_Q_O_D8_REPLY_TWO.md)
+-proves G(2,1,0,0,1,d,0,1)=2 for odd d>=3 from a complete
+-thirteen-operation, ten-row table. Its drop row is zero, its
+-D8 row is the old value-one U, and the other eight rows each
+-have an actual value-two reply. The O-D8 child
+-(1,1,1,0,0,1,d,0,1) has M12 to E=2, so this one local O
+-row is closed. The previously known E!=1 is strengthened by a
+-complete proof, not promoted to two without its mex obligations.
+-
+-The [odd middle support](CRIM4_Q_O_D8_ODD_MIDDLE_SUPPORT.md)
+-proves (2,1,0,0,d,0,0)=1 and (2,1,0,0,d,0,1)=2 for odd
+-d>=3, using the exact old CF2 base where required. The
+-[even left support](CRIM4_Q_O_D8_EVEN_LEFT_REPLY.md) proves
+-(2,0,0,0,c,0,1)=2 only for even c>=4. The
+-[three-zero note](CRIM4_Q_O_D8_THREE_ZERO_REPLY.md) separately
+-proves actual R2=(2,0,0,0,2,0,1)=2, then
+-(3,0,0,0,d,0,1)=2 for odd d>=3. Its d=3 case uses R2;
+-larger d uses the even R theorem. The three fixed conjugate
+-targets are (2,4,0)=2, (1,0,4,0)=2 and (3,0,4,0)=1.
+-No c>=4 contract is extended to two.
+-
+-The remaining noncentral O exclusions are exactly:
+-
+-| Local operation | Complete unresolved child |
+-|---|---|
+-| D2 | (1,0,1,0,0,1,d,1,1) |
+-| M89 | (1,1,1,0,0,1,d,2) |
+-
+-The central C_d=(1,1,1,0,0,1,d-1,1,1) makes three pointwise
+-conditions in general. At d=3 its actual D7 reaches O1=2,
+-leaving two. At larger d the strictly smaller O_(d-2)=2
+-premise must already be established. Using the actual O1 base,
+-all-odd O=2 is equivalent to the two universal noncentral
+-exclusions; neither side has been proved.
+-
+-The original parent remains 13/18 for odd d>=5 and 12/18 at
+-d=3. Its open rows are D3,D4,D5,M23,M45, plus D7 at d=3.
+-O=2, original D4, parent equality, general Q=3 and staircase
+-remain open. All earlier O closures and completed original-parent
+-rows are retained; even A/Y/K remain restricted to c>=4.
+-
+-Across four frozen mathematical files, the six complete tables
+-have 64 raw operations, 42 within-table distinct rows, 118 affine
+-plus 15 fixed row comparisons, 36 EE profiles plus six fixed
+-child words, three actual conjugacies and six complete mex
+-arguments. The unused L=1 five-table exploration is outside the
+-proof, its dependencies and these counts. These are symbolic
+-proof objects, not globally unique positions or SG samples.
+-
+-**Next:** stay in Q and prioritize the complete one-step table
+-of O-D2=(1,0,1,0,0,1,d,1,1); M89 is the other noncentral
+-residual. Preserve the central hypothesis, exact lower endpoints
+-and qualified local names. Do not repeat failed Kshort/W/S/R/H/
+-L^M45 routes or reopen the completed O-D8 and O-M12 rows.
+-
+-See the [independent review and fresh-verification acceptance scope](../audit/CRIM4_Q_O_D8_REVIEW.md).
+-The four mathematical drafts retain their exact frozen bytes;
+-author checks and navigation previews alone do not establish
+-acceptance. No SG evaluator, recursive game tree, parameter sweep,
+-old mathematical checker/certificate or CI is run. Keep PR #5
+-Draft; no merge, main edit or baseline synchronization.
+-
++### Current Q checkpoint: O-D2 closed; one global noncentral O condition remains
++
++[Q Section 36](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#36-a-complete-value-two-reply-closes-the-local-o-d2-row-1-december-2026)
++is the current entry. The [complete C proof](CRIM4_Q_O_D2_REPLY_TWO.md)
++establishes G(1,0,1,0,0,1,d,0,1)=2 for every odd d>=3.
++Its table contains 14 raw operations and ten distinct children:
++drop is zero, D9 is the exact T1 value one, and each of the
++other eight children has an actual value-two reply. The O-D2
++child A_d=(1,0,1,0,0,1,d,1,1) has D8 to C, so exactly
++O-local D2 is closed. No exact A value is claimed.
++
++The new C value-two target is different from the old central
++B_d=(1,1,1,0,0,1,d-1,1,1), historically named C in earlier
++notes. The sole universal noncentral residual is O-M89:
++
++$$V_d=(1,1,1,0,0,1,d,2),\qquad G(V_d)\ne2
++\quad(d\ge3\text{ odd}).$$
++
++For a fixed odd d>=3, the exact O criterion still has both
++G(B_d)!=2 and G(V_d)!=2. At d=3 the actual B3 --D7--> O1=2
++reply leaves only V3. At larger d, O_(d-2)=2 must already be
++proved before the same central reply can be used. With the actual
++O1 base and decreasing rank (d-1)/2, all-odd O=2 is equivalent
++to the whole-domain M89 exclusion. Neither side is proved.
++
++The [short support](CRIM4_Q_O_D2_SHORT_SUPPORT.md) proves
++L_d=(1,0,0,0,0,1,d)=1 for positive odd d, starting at its
++actual L1=old F4(1), and K_d=(1,0,1,0,0,1,d)=2 only at
++odd d>=3. The [terminal support](CRIM4_Q_O_D2_C_TERMINAL_SUPPORTS.md)
++uses L to prove J4_d=(1,0,0,0,0,1,d,0)=2, alongside
++J0_d=(1,0,0,1,d,0)=2 and T1_d=(1,0,1,0,0,1,d,0,0)=1.
++The separate [D3 obstruction](CRIM4_Q_O_D2_D3_REPLY_OBSTRUCTION.md)
++concerns J_d=(1,0,0,0,0,1,d,2); it is not this J4 ending in
++zero and is not a dependency of the main C proof.
++
++The [even central support](CRIM4_Q_O_D2_EVEN_CENTRAL_SUPPORT.md)
++proves T_c=(1,0,1,0,0,0,c,0,1)=2 for even c>=2 from the
++actual T2 base, followed by induction on (c-2)/2. Its fixed
++E2=(1,0,1,0,0,0,2)=2 has a separate complete proof. The
++two new fixed conjugacies are
++(1,0,0,0,0,0,2,0) congruent to (2,0,6)=2 and
++(1,0,1,0,0,0,1,0) congruent to (2,4,2)=2. The base also
++uses its Z2=1, old actual CF2 and R3(2); old S2 is a separately
++accepted fixed input. It calls neither T0 nor a c>=4 theorem at
++two. The main d=3 case reaches exactly T2.
++
++The [even zero-gap support](CRIM4_Q_O_D2_EVEN_ZERO_REPLY.md)
++proves P_c=(1,0,1,0,c,0,1)=2 only for even c>=4. Its
++application uses c=d+1>=4. All other d+1 and c>=4 contracts
++keep their stated lower bounds; no arbitrary zero shift or OAE
++positive-value preservation is assumed.
++
++The original parent remains 13/18 at odd d>=5 and 12/18 at
++d=3. Its open rows are D3,D4,D5,M23,M45, plus original D7
++at d=3. O=2, original D4, parent equality, general Q=3 and the
++staircase formula remain unproved. Earlier O closures and completed
++original-parent rows remain in place; old even A/Y/K keep c>=4.
++
++The six frozen manuscripts contain 14 complete tables, 158 raw
++operations, 102 rows summed within tables, 320 affine plus 15
++fixed pair comparisons, 93 EE profiles plus nine fixed child
++words, two new fixed conjugacies and 13 complete mex arguments.
++The D3 candidate inventory has no exact mex; the actual T2
++specialization is not counted twice. These are symbolic proof
++objects, not globally unique positions or SG samples.
++
++**Next:** stay in Q and attack the complete one-layer table of
++O-M89=(1,1,1,0,0,1,d,2). Preserve the central hypothesis,
++the actual O1/T2 bases, exact domains and qualified local names.
++Do not reopen O-D2, O-D8 or O-M12, or repeat the failed
++Kshort/W/S/R/H/L^M45 routes.
++
++The six frozen mathematical manuscripts have completed separate
++Reviewer and fresh-context Verifier acceptance. The
++[O-D2 audit](../audit/CRIM4_Q_O_D2_REVIEW.md) and
++[acceptance_gate.json](../audit/q_od2_reply/acceptance_gate.json) define
++the exact accepted scope, with actual records in the
++[evidence directory](../audit/q_od2_reply/). Author bookkeeping and
++this navigation entry do not constitute independent acceptance. No SG evaluator,
++recursive game tree, parameter sweep, old mathematical checker or
++CI is run. Keep PR #5 Draft; no merge, main edit or baseline sync.
++
+--- fixed/research/CRIM4_Q_D4_O_TWO_REDUCTION.md
++++ preview/research/CRIM4_Q_D4_O_TWO_REDUCTION.md
+@@ -1,4 +1,43 @@
+ # Q: exact residual conditions for an O value-two reply to original D4
++
++**Current update (O-D2 value-two reply):** [Q Section 36](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#36-a-complete-value-two-reply-closes-the-local-o-d2-row-1-december-2026)
++and the [complete C theorem](CRIM4_Q_O_D2_REPLY_TWO.md) establish
++G(C_d)=2 for C_d=(1,0,1,0,0,1,d,0,1), all odd d>=3.
++O's D2 child A_d=(1,0,1,0,0,1,d,1,1) has the actual D8
++reply to C. This closes exactly local O-D2. The sole universal
++noncentral residual is now M89=(1,1,1,0,0,1,d,2), still open.
++
++The new C must not be confused with this preserved note's old
++central C_d=(1,1,1,0,0,1,d-1,1,1); the new main note calls
++that old central child B_d. Keep its pointwise condition: there
++are two conditions in general, central B_d!=2 and M89!=2.
++At d=3 the actual B3 --D7--> O1=2 edge leaves one. At larger
++d the smaller O_(d-2)=2 premise must first be established.
++With the actual O1 base and strictly decreasing rank (d-1)/2,
++all-odd O=2 is equivalent to the whole-domain M89 exclusion.
++Neither side is proved, and no O3 or other d>=3 equality follows.
++
++The new even T_c=(1,0,1,0,0,0,c,0,1)=2 includes c=2 through
++its real T2 proof, fixed E2=(1,0,1,0,0,0,2)=2 and two actual
++fixed conjugacies. It is not obtained by extending a c>=4
++contract. The short L_d=(1,0,0,0,0,1,d)=1 includes its actual
++positive-odd d=1 base. The other new even P and old CF calls
++use d+1>=4. These exact domains and the eight replies are recorded
++in the main theorem and its companions.
++
++O=2, original D4, the original parent, general Q and staircase
++remain unproved. The original parent stays 13/18 for odd d>=5
++and 12/18 at d=3. All earlier headers and the complete old body
++below are preserved byte-for-byte historical checkpoints; their
++two/three/four/six/eight/nine-row current wording is superseded
++only as stated here. The six frozen manuscripts have completed
++separate Reviewer and fresh-context Verifier acceptance. The exact
++accepted scope belongs to the [O-D2 audit](../audit/CRIM4_Q_O_D2_REVIEW.md)
++and [acceptance_gate.json](../audit/q_od2_reply/acceptance_gate.json),
++with evidence in [q_od2_reply](../audit/q_od2_reply/). Author checks
++and this navigation entry do not replace independent acceptance. Continue only
++Q, next O-M89. Do not reopen O-D2/D8/M12. PR #5 remains Draft;
++no merge, main edit or baseline synchronization.
+ 
+ **Current update (O-D8 value-two reply):** [Q Section 35](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#35-a-value-two-reply-closes-the-local-o-d8-row-1-december-2026)
+ and the [complete E theorem](CRIM4_Q_O_D8_REPLY_TWO.md) prove
+--- fixed/research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md
++++ preview/research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md
+@@ -1,25 +1,26 @@
+ # CRIM Q-family: symbolic response reduction
+ 
+-**Current checkpoint:** [Section 35](#35-a-value-two-reply-closes-the-local-o-d8-row-1-december-2026)
+-proves G(2,1,0,0,1,d,0,1)=2 for every odd d>=3. O's local
+-D8 child (1,1,1,0,0,1,d,0,1) has M12 to that value-two target,
+-so this one row is closed. The universal noncentral O residual
+-is now D2,M89, with the central pointwise premise retained.
+-O=2 and original D4 remain open. Sections 30-34 retain earlier
+-checkpoints; their nine/eight/six/four/three-row current wording
+-is superseded by Section 35.
++**Current checkpoint:** [Section 36](#36-a-complete-value-two-reply-closes-the-local-o-d2-row-1-december-2026)
++records the complete proof of G(1,0,1,0,0,1,d,0,1)=2 for odd d>=3.
++O's local D2 child A_d=(1,0,1,0,0,1,d,1,1) has D8 to that
++value-two target. Exactly this local row is closed; the sole universal
++noncentral residual is M89=(1,1,1,0,0,1,d,2). The old central
++condition remains pointwise. O=2 and original D4 are still unproved.
++Sections 1-35 are preserved historical mathematics; Section 36
++supersedes their current-status counts only as explicitly stated.
+ 
+ **Target:** prove `G(Q(a,b))=3` for `a,b>=0`, `a+b` odd, `a+b>=5`, where `Q(a,b)=(1^a,4,1^b)`.
+ 
+-**Status:** continue only Q. For X_d(6,2), odd d>=5, thirteen
+-no-two exclusions remain closed and D3,D4,D5,M23,M45 remain open;
+-at d=3 original D7 additionally remains open. No original-parent
+-obligation is removed by this update. Bgap=Cgap=1 and the original-D4 short candidate
+-(1,1,0,1,1,d,1) has G>=3 on odd d>=3. Sections 1-34 retain historical mathematics with
+-explicit superseding status notes and three qualified L symbols.
+-Accepted original M34, D6, D8, M12 and D7 within its domain are
+-not tasks to redo. No exact original H/R/parent or general Q value
+-is inferred from the new conditional reductions or external reports.
++**Status:** continue only Q. The original X_d(6,2) ledger is unchanged:
++13/18 at odd d>=5, with D3,D4,D5,M23,M45 open; 12/18 at d=3,
++which additionally retains original D7. The new C value-two reply
++must not be confused with the old central child formerly called C.
++The six frozen mathematical manuscripts have completed independent
++Reviewer and fresh-context Verifier acceptance. The exact accepted
++scope is governed by the [O-D2 audit](../audit/CRIM4_Q_O_D2_REVIEW.md)
++and [acceptance_gate.json](../audit/q_od2_reply/acceptance_gate.json).
++Author bookkeeping and this navigation entry do not substitute for
++independent acceptance.
+ 
+ ## 1. Single-spike notation and partition form
+ 
+@@ -3616,7 +3617,197 @@
+ Kshort/W/S/R/H/L^M45 routes. PR #5 stays Draft, with no merge,
+ main edit or baseline synchronization.
+ 
+-## 36. Research hygiene
++## 36. A complete value-two reply closes the local O-D2 row (1 December 2026)
++
++At accepted source input ad41ccec394051a4014da064dd8f3180041d728f,
++Section 35 leaves the two universal noncentral O obligations D2,M89.
++The [new main proof](CRIM4_Q_O_D2_REPLY_TWO.md) establishes
++
++$$G(C_d)=2,\quad C_d=(1,0,1,0,0,1,d,0,1),\quad d\ge3\text{ odd}.$$
++
++Its actual application is
++
++$$O_d=(1,1,1,0,0,1,d,1,1)
++\xrightarrow{D2}A_d=(1,0,1,0,0,1,d,1,1)
++\xrightarrow{D8}C_d.$$
++
++The second arrow is a single legal reply from A, so G(A_d)!=2.
++This closes exactly O-local D2, not an additional original-parent
++row. No exact A value is asserted. The two-edge path from O to C
++is not a direct value-two option of O.
++
++The new C is not the old central O child. In this section write
++B_d=(1,1,1,0,0,1,d-1,1,1) for that old child; earlier sections
++retain their historical C notation.
++
++### 36.1 The complete C mex
++
++C has five positive decrements, eight adjacent merges and drop:
++14 raw operations and ten distinct children.
++
++| C operations | Complete child | Exact value or actual reply excluding two |
++|---|---|---|
++| D1 and leading trim | (1,0,0,1,d,0,1) | drop -> J0_d=(1,0,0,1,d,0)=2 |
++| D3 | (1,0,0,0,0,1,d,0,1) | drop -> J4_d=(1,0,0,0,0,1,d,0)=2 |
++| D6 | (1,0,1,0,0,0,d,0,1) | D7 -> T_(d-1)=(1,0,1,0,0,0,d-1,0,1)=2 |
++| D7 | (1,0,1,0,0,1,d-1,0,1) | D6 -> the same T_(d-1)=2 |
++| D9 | (1,0,1,0,0,1,d,0,0) | Exactly 1 by the terminal-support T1 theorem |
++| M12,M23 | (1,1,0,0,1,d,0,1) | M56 -> (1,1,0,0,d+1,0,1)=2 by old CF |
++| M34,M45,M56 | (1,0,1,0,1,d,0,1) | M56 -> P_(d+1)=(1,0,1,0,d+1,0,1)=2 |
++| M67 | (1,0,1,0,0,d+1,0,1) | M12 -> (1,1,0,0,d+1,0,1)=2 by old CF |
++| M78,M89 | (1,0,1,0,0,1,d,1) | drop -> K_d=(1,0,1,0,0,1,d)=2 |
++| drop | (1,0,1,0,0,1,d,0) | P, value 0 |
++
++Every reply in the right column begins in that row's displayed
++child. The last row supplies zero, D9 supplies one, and the other
++eight children have value-two options and hence avoid two. Therefore
++the complete mex is two. Rejecting DFA states provide no positive
++values. Internal and terminal zeros remain exactly as written.
++
++All unchanged d calls use odd d>=3. The old CF and new P calls
++have even parameter d+1>=4. Both T calls use even d-1>=2 and
++at d=3 reach the actual T2 proved below. There is no C/O induction
++or smaller-C premise in this main argument.
++
++### 36.2 Six frozen manuscripts, precise domains and actual boundaries
++
++The [short-support note](CRIM4_Q_O_D2_SHORT_SUPPORT.md) proves
++G(L_d)=1 for L_d=(1,0,0,0,0,1,d) on every positive odd d.
++The actual L1 is exactly old F4(1)=(1,0,0,0,0,1,1)=1; its
++strict odd induction descends to that real base. It then proves
++G(K_d)=2 for K_d=(1,0,1,0,0,1,d), only at odd d>=3.
++The terminal H_d=(1,0,1,0,0,1,d,1) consequently avoids two,
++and the even (1,0,1,0,0,1,c,1), c>=2, has an actual merge
++to K_(c+1)=2. None of those candidate exclusions is counted as
++an additional O closure.
++
++The separate [D3 candidate obstruction](CRIM4_Q_O_D2_D3_REPLY_OBSTRUCTION.md)
++proves G(J_d)=2 for J_d=(1,0,0,0,0,1,d,2), odd d>=3.
++The A-D3 candidate (1,0,0,0,0,1,d,1,1) merges its last two
++ones to J_d and is therefore not two. The note also gives that
++candidate's complete inventory, but no exact mex for it. This
++obstruction is not a dependency of the main C proof. Its J_d
++ending in 2 is not the terminal-support J4_d ending in 0.
++
++The [even central support](CRIM4_Q_O_D2_EVEN_CENTRAL_SUPPORT.md)
++proves G(Z_c)=1 and G(T_c)=2 for
++
++$$Z_c=(1,0,1,0,0,0,c,0,0),\qquad
++T_c=(1,0,1,0,0,0,c,0,1),\qquad c\ge2\text{ even}.$$
++
++It separately proves the fixed E2=(1,0,1,0,0,0,2)=2 by a
++complete six-row table. This is not a c=2 application of the
++old even-row theorem restricted to c>=4. The actual E2 table
++uses old (1,1,0,0,0,1)=2 in its positive-odd domain including
++one, and old (1,1,0,0,0,2)=1 in its even domain including two.
++
++Two further fixed value-two targets have actual conjugacies:
++
++| Complete fixed target | Actual conjugate and old value |
++|---|---|
++| (1,0,0,0,0,0,2,0) | (2,0,6)=2 |
++| (1,0,1,0,0,0,1,0) | (2,4,2)=2 |
++
++These are literal reversal-and-E/N-exchange identities; the target
++old contracts are called at even 6 and even 4. Together with Z2=1,
++fixed E2=2, old R3(2) and the separately accepted actual CF2,
++they establish the genuine T2 base in the same eight-row T table.
++At c>=4 the central reply reaches T_(c-2), strictly reducing
++n=(c-2)/2. No T0 or odd-T value is presumed. The accepted old
++S2=(2,0,0,0,2,0,0)=1 used for Z2 is an old fixed input, not
++a third new conjugacy or a c>=4 extrapolation. The T2 specialization
++is not counted as another table or another mex beyond the T proof.
++
++The [even zero-gap note](CRIM4_Q_O_D2_EVEN_ZERO_REPLY.md) proves
++(1,0,1,0,c)=2, (1,0,1,0,c,0,0)=1 and P_c=(1,0,1,0,c,0,1)=2,
++only for even c>=4. Its actual M56 application at c=d+1 closes
++the common zero-merge child in the C table. The old S2-specific
++one witness (1,1,c,0,0)=1 is used on that exact domain; no
++arbitrary OAE positive-value preservation is asserted.
++
++The [terminal support](CRIM4_Q_O_D2_C_TERMINAL_SUPPORTS.md) proves
++T1_d=(1,0,1,0,0,1,d,0,0)=1, J0_d=(1,0,0,1,d,0)=2 and
++J4_d=(1,0,0,0,0,1,d,0)=2, all odd d>=3. Only its J4 proof
++uses the new short L theorem, at unchanged d>=3. The other two
++supports use old inputs. This order is acyclic, and the unused
++candidate inventories do not become positive-value premises.
++
++### 36.3 One noncentral obligation, two pointwise conditions
++
++The sole universal noncentral O obligation is now
++
++$$V_d=(1,1,1,0,0,1,d,2),\qquad
++G(V_d)\ne2\quad(d\ge3\text{ odd}).$$
++
++It is O's M89 child and remains unproved. For an arbitrary fixed
++odd d>=3 retain the old central B_d=(1,1,1,0,0,1,d-1,1,1).
++The complete O table and previously established zero/one witnesses
++give precisely
++
++$$G(O_d)=2\iff
++\bigl(G(B_d)\ne2\ \text{and}\ G(V_d)\ne2\bigr).$$
++
++Thus there are two pointwise conditions in general. At d=3 the
++actual B3 --D7--> O1=2 reply removes the central condition,
++leaving only G(V3)!=2. At larger d the reply reaches O_(d-2),
++whose value two must first have been established.
++
++Using the accepted actual O1 base and strictly decreasing rank
++n=(d-1)/2 gives the conditional equivalence
++
++$$[\forall d\ge3\text{ odd},\ G(O_d)=2]
++\iff[\forall d\ge3\text{ odd},\ G(V_d)\ne2].$$
++
++Neither side is proved. In particular this update establishes no
++O3 or other d>=3 O equality. The new C theorem is not a proof
++that the old central B already avoids two for every parameter.
++
++The original X_d(6,2) ledger remains 13/18 at odd d>=5, with
++D3,D4,D5,M23,M45 open; d=3 also retains original D7 and remains
++12/18. O=2, original D4, original-parent equality, general Q=3
++and the staircase formula remain unproved.
++
++### 36.4 Exact proof-object and acceptance boundaries
++
++| Manuscript | Tables | Raw operations | Within-table rows | Affine pairs | Fixed pairs | EE profiles | Fixed child words | Complete mexes |
++|---|---:|---:|---:|---:|---:|---:|---:|---:|
++| Short supports | 2 | 21 | 14 | 43 | 0 | 12 | 2 | 2 |
++| D3 candidate obstruction | 2 | 26 | 18 | 73 | 0 | 18 | 0 | 1 |
++| Even central support | 3 | 35 | 20 | 43 | 15 | 14 | 6 | 3 |
++| Even zero-gap reply | 3 | 29 | 20 | 58 | 0 | 19 | 1 | 3 |
++| Terminal supports | 3 | 33 | 20 | 58 | 0 | 20 | 0 | 3 |
++| Main C | 1 | 14 | 10 | 45 | 0 | 10 | 0 | 1 |
++| Total | 14 | 158 | 102 | 320 | 15 | 93 | 9 | 13 |
++
++There are two new fixed conjugacies. The 102 rows are summed
++within their tables, not globally unique positions; the 335 pair
++comparisons are 320 affine plus 15 fixed. These counts are exact
++proof objects, not SG samples. The D3 candidate inventory contributes
++no extra mex. T2 is not counted again, and the old O1/S2 conjugacies
++and unused explorations are outside the new counts.
++
++The six mathematical objects retain their frozen bytes and author-stage
++headings. Separate Reviewer and fresh-context Verifier packages have
++sealed ACCEPT for all six, with P0/P1/P2=0. The
++[audit record](../audit/CRIM4_Q_O_D2_REVIEW.md) and
++[acceptance_gate.json](../audit/q_od2_reply/acceptance_gate.json) define
++the exact accepted hashes and scope; the
++[evidence directory](../audit/q_od2_reply/) records actual executions.
++Author checks and this navigation entry do not constitute independent
++acceptance. No SG evaluator, recursive game tree, numeric parameter
++sweep, old mathematical checker/certificate or CI is run; no Lean
++formalization is claimed.
++
++### 36.5 Exact continuation
++
++Continue only Q, now prioritizing the complete named one-layer
++table for O-M89=(1,1,1,0,0,1,d,2). Preserve the old central
++premise and every exact endpoint. Do not reopen O-D2, O-D8 or
++O-M12, or the retired Kshort/W/S/R/H/L^M45 routes. Earlier O
++and original-parent closures retain their precise domains. Keep
++PR #5 Draft, with no merge, main edit or baseline synchronization.
++
++## 37. Research hygiene
+ 
+ - The P/N statement for odd-spike `X_d` is an application of Theorem 1 (OAE) and Theorem 2 (EAO, requiring more than one row and column and even Dyson rank), not a new result. Source: Bašić–Gottlieb–Krnc, [CRIM: A Natural Game on Integer Partitions](https://arxiv.org/abs/2606.16828v1), Sections 2.2 and 3.2.
+ - The 40-parent / 840-child T audit remains finite evidence only.
+--- fixed/research/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md
++++ preview/research/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md
+@@ -1,20 +1,37 @@
+ # Q: the exact eighteen-child reduction for X_d(6,2)
+ 
+-**Current update:** [Q Section 35](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#35-a-value-two-reply-closes-the-local-o-d8-row-1-december-2026)
+-proves G(2,1,0,0,1,d,0,1)=2 for odd d>=3. The actual
+-O-D8 child (1,1,1,0,0,1,d,0,1) has M12 to that value-two
+-target and therefore avoids two. This closes only local O-D8,
+-leaving the two noncentral O rows D2,M89. Keep the central
+-premise: three pointwise conditions in general, two at d=3 via
+-actual O1=2; larger d needs the smaller-O equality first.
+-This removes no original-parent row. The original ledger stays
+-13/18 for odd d>=5 with D3,D4,D5,M23,M45 open; d=3 also
+-keeps original D7 open, hence 12/18. O=2, original D4,
+-X5(6,2)=2, general Q=3 and staircase remain unproved.
+-The original body and its initial eight-row accounting below
+-remain byte-preserved history. Continue Q, prioritizing O-D2;
+-do not reopen O-D8/M12. See the [O-D8 audit](../audit/CRIM4_Q_O_D8_REVIEW.md).
++**Current update:** [Q Section 36](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#36-a-complete-value-two-reply-closes-the-local-o-d2-row-1-december-2026)
++records G(1,0,1,0,0,1,d,0,1)=2 for every odd d>=3.
++The actual O-D2 child A_d=(1,0,1,0,0,1,d,1,1) reaches this
++new C_d by D8 and therefore avoids two. Exactly O-local D2
++is closed, leaving only the noncentral O-M89 child
++(1,1,1,0,0,1,d,2). This does not close another row of the
++original parent represented in this note.
+ 
++The new C value-two target is distinct from the old central O
++child B_d=(1,1,1,0,0,1,d-1,1,1), called C in earlier notes.
++Its condition remains: two pointwise exclusions in general,
++one at d=3 through actual O1=2. At larger d, the reply to
++O_(d-2) requires that smaller equality first. All-odd O=2 is
++equivalent to the universal M89 exclusion; neither side is proved.
++
++The original ledger remains **13/18** for odd d>=5, with
++D3,D4,D5,M23,M45 open; at d=3 original D7 also remains open,
++so it is **12/18**. O=2, original D4, original-parent equality,
++X5(6,2)=2, general Q=3 and the staircase formula are unproved.
++The real T2/fixed E2 boundaries and exact lower domains are in
++the [main proof](CRIM4_Q_O_D2_REPLY_TWO.md) and its companions;
++no c>=4 result is extended to two.
++
++The body from the original Status marker below remains unchanged
++history, including its initial eight-row accounting. Continue Q
++with O-M89; do not reopen O-D2/D8/M12. The six frozen manuscripts
++have completed separate Reviewer and fresh-context Verifier acceptance.
++The [O-D2 audit](../audit/CRIM4_Q_O_D2_REVIEW.md) and
++[acceptance_gate.json](../audit/q_od2_reply/acceptance_gate.json) determine
++the exact accepted scope, with evidence in [q_od2_reply](../audit/q_od2_reply/).
++Author checks and this navigation entry do not constitute independent acceptance.
++PR #5 stays Draft, with no merge or main edit.
+ 
+ **Status:** independently reviewed for the stated auxiliary lemmas,
+ conditional reductions and certificate obstructions. The target

@@ -1,25 +1,26 @@
 # CRIM Q-family: symbolic response reduction
 
-**Current checkpoint:** [Section 35](#35-a-value-two-reply-closes-the-local-o-d8-row-1-december-2026)
-proves G(2,1,0,0,1,d,0,1)=2 for every odd d>=3. O's local
-D8 child (1,1,1,0,0,1,d,0,1) has M12 to that value-two target,
-so this one row is closed. The universal noncentral O residual
-is now D2,M89, with the central pointwise premise retained.
-O=2 and original D4 remain open. Sections 30-34 retain earlier
-checkpoints; their nine/eight/six/four/three-row current wording
-is superseded by Section 35.
+**Current checkpoint:** [Section 36](#36-a-complete-value-two-reply-closes-the-local-o-d2-row-1-december-2026)
+records the complete proof of G(1,0,1,0,0,1,d,0,1)=2 for odd d>=3.
+O's local D2 child A_d=(1,0,1,0,0,1,d,1,1) has D8 to that
+value-two target. Exactly this local row is closed; the sole universal
+noncentral residual is M89=(1,1,1,0,0,1,d,2). The old central
+condition remains pointwise. O=2 and original D4 are still unproved.
+Sections 1-35 are preserved historical mathematics; Section 36
+supersedes their current-status counts only as explicitly stated.
 
 **Target:** prove `G(Q(a,b))=3` for `a,b>=0`, `a+b` odd, `a+b>=5`, where `Q(a,b)=(1^a,4,1^b)`.
 
-**Status:** continue only Q. For X_d(6,2), odd d>=5, thirteen
-no-two exclusions remain closed and D3,D4,D5,M23,M45 remain open;
-at d=3 original D7 additionally remains open. No original-parent
-obligation is removed by this update. Bgap=Cgap=1 and the original-D4 short candidate
-(1,1,0,1,1,d,1) has G>=3 on odd d>=3. Sections 1-34 retain historical mathematics with
-explicit superseding status notes and three qualified L symbols.
-Accepted original M34, D6, D8, M12 and D7 within its domain are
-not tasks to redo. No exact original H/R/parent or general Q value
-is inferred from the new conditional reductions or external reports.
+**Status:** continue only Q. The original X_d(6,2) ledger is unchanged:
+13/18 at odd d>=5, with D3,D4,D5,M23,M45 open; 12/18 at d=3,
+which additionally retains original D7. The new C value-two reply
+must not be confused with the old central child formerly called C.
+The six frozen mathematical manuscripts have completed independent
+Reviewer and fresh-context Verifier acceptance. The exact accepted
+scope is governed by the [O-D2 audit](../audit/CRIM4_Q_O_D2_REVIEW.md)
+and [acceptance_gate.json](../audit/q_od2_reply/acceptance_gate.json).
+Author bookkeeping and this navigation entry do not substitute for
+independent acceptance.
 
 ## 1. Single-spike notation and partition form
 
@@ -3616,7 +3617,197 @@ Do not reopen the completed O-D8 or O-M12 rows or the retired
 Kshort/W/S/R/H/L^M45 routes. PR #5 stays Draft, with no merge,
 main edit or baseline synchronization.
 
-## 36. Research hygiene
+## 36. A complete value-two reply closes the local O-D2 row (1 December 2026)
+
+At accepted source input ad41ccec394051a4014da064dd8f3180041d728f,
+Section 35 leaves the two universal noncentral O obligations D2,M89.
+The [new main proof](CRIM4_Q_O_D2_REPLY_TWO.md) establishes
+
+$$G(C_d)=2,\quad C_d=(1,0,1,0,0,1,d,0,1),\quad d\ge3\text{ odd}.$$
+
+Its actual application is
+
+$$O_d=(1,1,1,0,0,1,d,1,1)
+\xrightarrow{D2}A_d=(1,0,1,0,0,1,d,1,1)
+\xrightarrow{D8}C_d.$$
+
+The second arrow is a single legal reply from A, so G(A_d)!=2.
+This closes exactly O-local D2, not an additional original-parent
+row. No exact A value is asserted. The two-edge path from O to C
+is not a direct value-two option of O.
+
+The new C is not the old central O child. In this section write
+B_d=(1,1,1,0,0,1,d-1,1,1) for that old child; earlier sections
+retain their historical C notation.
+
+### 36.1 The complete C mex
+
+C has five positive decrements, eight adjacent merges and drop:
+14 raw operations and ten distinct children.
+
+| C operations | Complete child | Exact value or actual reply excluding two |
+|---|---|---|
+| D1 and leading trim | (1,0,0,1,d,0,1) | drop -> J0_d=(1,0,0,1,d,0)=2 |
+| D3 | (1,0,0,0,0,1,d,0,1) | drop -> J4_d=(1,0,0,0,0,1,d,0)=2 |
+| D6 | (1,0,1,0,0,0,d,0,1) | D7 -> T_(d-1)=(1,0,1,0,0,0,d-1,0,1)=2 |
+| D7 | (1,0,1,0,0,1,d-1,0,1) | D6 -> the same T_(d-1)=2 |
+| D9 | (1,0,1,0,0,1,d,0,0) | Exactly 1 by the terminal-support T1 theorem |
+| M12,M23 | (1,1,0,0,1,d,0,1) | M56 -> (1,1,0,0,d+1,0,1)=2 by old CF |
+| M34,M45,M56 | (1,0,1,0,1,d,0,1) | M56 -> P_(d+1)=(1,0,1,0,d+1,0,1)=2 |
+| M67 | (1,0,1,0,0,d+1,0,1) | M12 -> (1,1,0,0,d+1,0,1)=2 by old CF |
+| M78,M89 | (1,0,1,0,0,1,d,1) | drop -> K_d=(1,0,1,0,0,1,d)=2 |
+| drop | (1,0,1,0,0,1,d,0) | P, value 0 |
+
+Every reply in the right column begins in that row's displayed
+child. The last row supplies zero, D9 supplies one, and the other
+eight children have value-two options and hence avoid two. Therefore
+the complete mex is two. Rejecting DFA states provide no positive
+values. Internal and terminal zeros remain exactly as written.
+
+All unchanged d calls use odd d>=3. The old CF and new P calls
+have even parameter d+1>=4. Both T calls use even d-1>=2 and
+at d=3 reach the actual T2 proved below. There is no C/O induction
+or smaller-C premise in this main argument.
+
+### 36.2 Six frozen manuscripts, precise domains and actual boundaries
+
+The [short-support note](CRIM4_Q_O_D2_SHORT_SUPPORT.md) proves
+G(L_d)=1 for L_d=(1,0,0,0,0,1,d) on every positive odd d.
+The actual L1 is exactly old F4(1)=(1,0,0,0,0,1,1)=1; its
+strict odd induction descends to that real base. It then proves
+G(K_d)=2 for K_d=(1,0,1,0,0,1,d), only at odd d>=3.
+The terminal H_d=(1,0,1,0,0,1,d,1) consequently avoids two,
+and the even (1,0,1,0,0,1,c,1), c>=2, has an actual merge
+to K_(c+1)=2. None of those candidate exclusions is counted as
+an additional O closure.
+
+The separate [D3 candidate obstruction](CRIM4_Q_O_D2_D3_REPLY_OBSTRUCTION.md)
+proves G(J_d)=2 for J_d=(1,0,0,0,0,1,d,2), odd d>=3.
+The A-D3 candidate (1,0,0,0,0,1,d,1,1) merges its last two
+ones to J_d and is therefore not two. The note also gives that
+candidate's complete inventory, but no exact mex for it. This
+obstruction is not a dependency of the main C proof. Its J_d
+ending in 2 is not the terminal-support J4_d ending in 0.
+
+The [even central support](CRIM4_Q_O_D2_EVEN_CENTRAL_SUPPORT.md)
+proves G(Z_c)=1 and G(T_c)=2 for
+
+$$Z_c=(1,0,1,0,0,0,c,0,0),\qquad
+T_c=(1,0,1,0,0,0,c,0,1),\qquad c\ge2\text{ even}.$$
+
+It separately proves the fixed E2=(1,0,1,0,0,0,2)=2 by a
+complete six-row table. This is not a c=2 application of the
+old even-row theorem restricted to c>=4. The actual E2 table
+uses old (1,1,0,0,0,1)=2 in its positive-odd domain including
+one, and old (1,1,0,0,0,2)=1 in its even domain including two.
+
+Two further fixed value-two targets have actual conjugacies:
+
+| Complete fixed target | Actual conjugate and old value |
+|---|---|
+| (1,0,0,0,0,0,2,0) | (2,0,6)=2 |
+| (1,0,1,0,0,0,1,0) | (2,4,2)=2 |
+
+These are literal reversal-and-E/N-exchange identities; the target
+old contracts are called at even 6 and even 4. Together with Z2=1,
+fixed E2=2, old R3(2) and the separately accepted actual CF2,
+they establish the genuine T2 base in the same eight-row T table.
+At c>=4 the central reply reaches T_(c-2), strictly reducing
+n=(c-2)/2. No T0 or odd-T value is presumed. The accepted old
+S2=(2,0,0,0,2,0,0)=1 used for Z2 is an old fixed input, not
+a third new conjugacy or a c>=4 extrapolation. The T2 specialization
+is not counted as another table or another mex beyond the T proof.
+
+The [even zero-gap note](CRIM4_Q_O_D2_EVEN_ZERO_REPLY.md) proves
+(1,0,1,0,c)=2, (1,0,1,0,c,0,0)=1 and P_c=(1,0,1,0,c,0,1)=2,
+only for even c>=4. Its actual M56 application at c=d+1 closes
+the common zero-merge child in the C table. The old S2-specific
+one witness (1,1,c,0,0)=1 is used on that exact domain; no
+arbitrary OAE positive-value preservation is asserted.
+
+The [terminal support](CRIM4_Q_O_D2_C_TERMINAL_SUPPORTS.md) proves
+T1_d=(1,0,1,0,0,1,d,0,0)=1, J0_d=(1,0,0,1,d,0)=2 and
+J4_d=(1,0,0,0,0,1,d,0)=2, all odd d>=3. Only its J4 proof
+uses the new short L theorem, at unchanged d>=3. The other two
+supports use old inputs. This order is acyclic, and the unused
+candidate inventories do not become positive-value premises.
+
+### 36.3 One noncentral obligation, two pointwise conditions
+
+The sole universal noncentral O obligation is now
+
+$$V_d=(1,1,1,0,0,1,d,2),\qquad
+G(V_d)\ne2\quad(d\ge3\text{ odd}).$$
+
+It is O's M89 child and remains unproved. For an arbitrary fixed
+odd d>=3 retain the old central B_d=(1,1,1,0,0,1,d-1,1,1).
+The complete O table and previously established zero/one witnesses
+give precisely
+
+$$G(O_d)=2\iff
+\bigl(G(B_d)\ne2\ \text{and}\ G(V_d)\ne2\bigr).$$
+
+Thus there are two pointwise conditions in general. At d=3 the
+actual B3 --D7--> O1=2 reply removes the central condition,
+leaving only G(V3)!=2. At larger d the reply reaches O_(d-2),
+whose value two must first have been established.
+
+Using the accepted actual O1 base and strictly decreasing rank
+n=(d-1)/2 gives the conditional equivalence
+
+$$[\forall d\ge3\text{ odd},\ G(O_d)=2]
+\iff[\forall d\ge3\text{ odd},\ G(V_d)\ne2].$$
+
+Neither side is proved. In particular this update establishes no
+O3 or other d>=3 O equality. The new C theorem is not a proof
+that the old central B already avoids two for every parameter.
+
+The original X_d(6,2) ledger remains 13/18 at odd d>=5, with
+D3,D4,D5,M23,M45 open; d=3 also retains original D7 and remains
+12/18. O=2, original D4, original-parent equality, general Q=3
+and the staircase formula remain unproved.
+
+### 36.4 Exact proof-object and acceptance boundaries
+
+| Manuscript | Tables | Raw operations | Within-table rows | Affine pairs | Fixed pairs | EE profiles | Fixed child words | Complete mexes |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Short supports | 2 | 21 | 14 | 43 | 0 | 12 | 2 | 2 |
+| D3 candidate obstruction | 2 | 26 | 18 | 73 | 0 | 18 | 0 | 1 |
+| Even central support | 3 | 35 | 20 | 43 | 15 | 14 | 6 | 3 |
+| Even zero-gap reply | 3 | 29 | 20 | 58 | 0 | 19 | 1 | 3 |
+| Terminal supports | 3 | 33 | 20 | 58 | 0 | 20 | 0 | 3 |
+| Main C | 1 | 14 | 10 | 45 | 0 | 10 | 0 | 1 |
+| Total | 14 | 158 | 102 | 320 | 15 | 93 | 9 | 13 |
+
+There are two new fixed conjugacies. The 102 rows are summed
+within their tables, not globally unique positions; the 335 pair
+comparisons are 320 affine plus 15 fixed. These counts are exact
+proof objects, not SG samples. The D3 candidate inventory contributes
+no extra mex. T2 is not counted again, and the old O1/S2 conjugacies
+and unused explorations are outside the new counts.
+
+The six mathematical objects retain their frozen bytes and author-stage
+headings. Separate Reviewer and fresh-context Verifier packages have
+sealed ACCEPT for all six, with P0/P1/P2=0. The
+[audit record](../audit/CRIM4_Q_O_D2_REVIEW.md) and
+[acceptance_gate.json](../audit/q_od2_reply/acceptance_gate.json) define
+the exact accepted hashes and scope; the
+[evidence directory](../audit/q_od2_reply/) records actual executions.
+Author checks and this navigation entry do not constitute independent
+acceptance. No SG evaluator, recursive game tree, numeric parameter
+sweep, old mathematical checker/certificate or CI is run; no Lean
+formalization is claimed.
+
+### 36.5 Exact continuation
+
+Continue only Q, now prioritizing the complete named one-layer
+table for O-M89=(1,1,1,0,0,1,d,2). Preserve the old central
+premise and every exact endpoint. Do not reopen O-D2, O-D8 or
+O-M12, or the retired Kshort/W/S/R/H/L^M45 routes. Earlier O
+and original-parent closures retain their precise domains. Keep
+PR #5 Draft, with no merge, main edit or baseline synchronization.
+
+## 37. Research hygiene
 
 - The P/N statement for odd-spike `X_d` is an application of Theorem 1 (OAE) and Theorem 2 (EAO, requiring more than one row and column and even Dyson rank), not a new result. Source: Bašić–Gottlieb–Krnc, [CRIM: A Natural Game on Integer Partitions](https://arxiv.org/abs/2606.16828v1), Sections 2.2 and 3.2.
 - The 40-parent / 840-child T audit remains finite evidence only.

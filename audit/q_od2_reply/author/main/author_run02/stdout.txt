@@ -1,0 +1,186 @@
+{
+  "counts": {
+    "complete_tables": 1,
+    "raw_operations": 14,
+    "within_table_rows": 10,
+    "affine_pairs": 45,
+    "EE_profiles": 10,
+    "fixed_child_words": 0,
+    "complete_mex": 1,
+    "support_reply_edges": 8,
+    "context_edges": 3
+  },
+  "exact_edges": [
+    {
+      "name": "C D1 reply",
+      "source": "(1,0,0,1,d,0,1)",
+      "operation": "drop",
+      "target": "(1,0,0,1,d,0)",
+      "kind": "support",
+      "contract": "new J0 odd>=3 =2"
+    },
+    {
+      "name": "C D3 reply",
+      "source": "(1,0,0,0,0,1,d,0,1)",
+      "operation": "drop",
+      "target": "(1,0,0,0,0,1,d,0)",
+      "kind": "support",
+      "contract": "new J4 terminal0 odd>=3 =2"
+    },
+    {
+      "name": "C D6 reply",
+      "source": "(1,0,1,0,0,0,d,0,1)",
+      "operation": "D7",
+      "target": "(1,0,1,0,0,0,d-1,0,1)",
+      "kind": "support",
+      "contract": "new T even>=2 =2; at d3 actual T2"
+    },
+    {
+      "name": "C D7 reply",
+      "source": "(1,0,1,0,0,1,d-1,0,1)",
+      "operation": "D6",
+      "target": "(1,0,1,0,0,0,d-1,0,1)",
+      "kind": "support",
+      "contract": "same exact T"
+    },
+    {
+      "name": "C M12/M23 reply",
+      "source": "(1,1,0,0,1,d,0,1)",
+      "operation": "M56",
+      "target": "(1,1,0,0,d+1,0,1)",
+      "kind": "support",
+      "contract": "old CF even>=4 =2"
+    },
+    {
+      "name": "C zero merge reply",
+      "source": "(1,0,1,0,1,d,0,1)",
+      "operation": "M56",
+      "target": "(1,0,1,0,d+1,0,1)",
+      "kind": "support",
+      "contract": "new P even>=4 =2"
+    },
+    {
+      "name": "C M67 reply",
+      "source": "(1,0,1,0,0,d+1,0,1)",
+      "operation": "M12",
+      "target": "(1,1,0,0,d+1,0,1)",
+      "kind": "support",
+      "contract": "old CF even>=4 =2"
+    },
+    {
+      "name": "C terminal merge reply",
+      "source": "(1,0,1,0,0,1,d,1)",
+      "operation": "drop",
+      "target": "(1,0,1,0,0,1,d)",
+      "kind": "support",
+      "contract": "new K odd>=3 =2"
+    },
+    {
+      "name": "O to A",
+      "source": "(1,1,1,0,0,1,d,1,1)",
+      "operation": "D2",
+      "target": "(1,0,1,0,0,1,d,1,1)",
+      "kind": "context",
+      "contract": "old O local D2 identity"
+    },
+    {
+      "name": "A to C",
+      "source": "(1,0,1,0,0,1,d,1,1)",
+      "operation": "D8",
+      "target": "(1,0,1,0,0,1,d,0,1)",
+      "kind": "context",
+      "contract": "new exact C2 excludes A2"
+    },
+    {
+      "name": "old central strict descent",
+      "source": "(1,1,1,0,0,1,d-1,1,1)",
+      "operation": "D7",
+      "target": "(1,1,1,0,0,1,d-2,1,1)",
+      "kind": "context",
+      "contract": "conditional old O; actual O1 base at d3"
+    }
+  ],
+  "parameter_maps": [
+    {
+      "parameter": "d",
+      "coefficients": [
+        1,
+        0
+      ],
+      "minimum": 3,
+      "parity": 1,
+      "contract": "J0/J4/K/T1"
+    },
+    {
+      "parameter": "d-1",
+      "coefficients": [
+        1,
+        -1
+      ],
+      "minimum": 2,
+      "parity": 0,
+      "contract": "T even including actual2"
+    },
+    {
+      "parameter": "d+1",
+      "coefficients": [
+        1,
+        1
+      ],
+      "minimum": 4,
+      "parity": 0,
+      "contract": "CF/P even>=4"
+    }
+  ],
+  "mex_basis": [
+    {
+      "exclude": 2,
+      "edge": "C D1 reply"
+    },
+    {
+      "exclude": 2,
+      "edge": "C D3 reply"
+    },
+    {
+      "exclude": 2,
+      "edge": "C D6 reply"
+    },
+    {
+      "exclude": 2,
+      "edge": "C D7 reply"
+    },
+    {
+      "exact": 1,
+      "contract": "new T1 odd>=3"
+    },
+    {
+      "exclude": 2,
+      "edge": "C M12/M23 reply"
+    },
+    {
+      "exclude": 2,
+      "edge": "C zero merge reply"
+    },
+    {
+      "exclude": 2,
+      "edge": "C M67 reply"
+    },
+    {
+      "exclude": 2,
+      "edge": "C terminal merge reply"
+    },
+    {
+      "exact": 0,
+      "contract": "literal accepted DFA"
+    }
+  ],
+  "residual": {
+    "noncentral": [
+      "M89"
+    ],
+    "general_pointwise_conditions": 2,
+    "d3_conditions": 1,
+    "original_parent_odd_ge5": "13/18",
+    "original_parent_d3": "12/18"
+  }
+}

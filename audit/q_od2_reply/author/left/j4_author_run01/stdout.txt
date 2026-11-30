@@ -1,0 +1,96 @@
+{
+  "role": "author bookkeeping; not independent acceptance",
+  "manuscript_sha256": "559f9a6d2c9c91f379cb48b38581c58a8b1b7b63e0e8e6128012b3601ffe0391",
+  "counts": {
+    "complete_tables": 2,
+    "raw_operations": 26,
+    "within_table_rows": 18,
+    "affine_pairs": 73,
+    "child_EE_profiles": 18,
+    "actual_edges": 5,
+    "distinct_old_positive_contracts": 3,
+    "old_positive_contract_uses": 4,
+    "complete_mex_arguments": 1
+  },
+  "proof_core_counts": {
+    "tables": 1,
+    "raw": 12,
+    "rows": 8,
+    "pairs": 28,
+    "profiles": 8
+  },
+  "candidate_inventory_counts": {
+    "tables": 1,
+    "raw": 14,
+    "rows": 10,
+    "pairs": 45,
+    "profiles": 10
+  },
+  "J_final_states": [
+    12,
+    2,
+    2,
+    2,
+    2,
+    9,
+    8,
+    8
+  ],
+  "C_final_states": [
+    14,
+    5,
+    5,
+    5,
+    5,
+    5,
+    12,
+    5,
+    5,
+    2
+  ],
+  "literal_edges": [
+    {
+      "source": "(1,d,2)",
+      "operation": "D1",
+      "target": "(d,2)",
+      "use": "J proof: BareTwo(d)=2"
+    },
+    {
+      "source": "(1,0,0,0,0,1,d+2)",
+      "operation": "M12",
+      "target": "(1,0,0,0,1,d+2)",
+      "use": "J proof: OldE(d+2)=2"
+    },
+    {
+      "source": "(1,0,0,0,0,1,d)",
+      "operation": "M12",
+      "target": "(1,0,0,0,1,d)",
+      "use": "J proof: OldE(d)=2"
+    },
+    {
+      "source": "(1,0,1,0,0,1,d,1,1)",
+      "operation": "D3",
+      "target": "(1,0,0,0,0,1,d,1,1)",
+      "use": "A-D3 source identification"
+    },
+    {
+      "source": "(1,0,0,0,0,1,d,1,1)",
+      "operation": "M89",
+      "target": "(1,0,0,0,0,1,d,2)",
+      "use": "C exclusion by new J=2"
+    }
+  ],
+  "mex_certificate": {
+    "source": "(1,0,0,0,0,1,d,2)",
+    "zero_rows": [
+      "D6",
+      "D7",
+      "D8",
+      "M12=M23=M34=M45=M56"
+    ],
+    "one_row": "M67 by old EvenA(d+1)",
+    "remaining_rows_exclude_two": true,
+    "mex": 2
+  },
+  "derived_claim": "C=(1,0,0,0,0,1,d,1,1)!=2 for odd d>=3"
+}

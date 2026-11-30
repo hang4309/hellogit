@@ -1,0 +1,40 @@
+{
+  "recorded_at_utc": "2026-11-30T23:24:08.562775+00:00",
+  "phase": "Prepublication local assembly recovery; no remote write occurred",
+  "input_commit": "ad41ccec394051a4014da064dd8f3180041d728f",
+  "actual_failed_commands": [
+    {
+      "argv": [
+        "python",
+        "/workspace/scratch/41e6a1a96562/complete_od2_evidence.py"
+      ],
+      "exit_code": 1,
+      "tool_chunk_id": "52e7a3",
+      "traceback_excerpt_transcribed_from_tool_result": "Traceback (most recent call last):\n  File \"/workspace/scratch/41e6a1a96562/complete_od2_evidence.py\", line 105, in <module>\n    assert modified == {i['path'] for i in nav_files}, modified\nAssertionError: {'research/CRIM4_POSITIVE_NIMBER_PROOF_PLAN.md', 'research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md', 'HANDOFF.md', 'research/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md', 'audit/CRIM4_Q_O_D8_REVIEW.md', 'research/CRIM4_Q_D4_O_TWO_REDUCTION.md'}\n"
+    },
+    {
+      "argv": [
+        "python",
+        "/workspace/scratch/41e6a1a96562/seal_od2_metadata.py",
+        "--phase",
+        "bootstrap"
+      ],
+      "exit_code": 1,
+      "tool_chunk_id": "2cd3c5",
+      "note": "This dependent staging attempt was mistakenly invoked after the preceding failed command. It stopped at the untracked-file guard; no remote publication was performed.",
+      "traceback_excerpt_transcribed_from_tool_result": "Traceback (most recent call last):\n  File \"/workspace/scratch/41e6a1a96562/seal_od2_metadata.py\", line 97, in <module>\n    assert not git('ls-files', '--others', '--exclude-standard')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    }
+  ],
+  "cause": "The administrative assembly template renamed lowercase od8 and hyphenated O-D8 but missed the uppercase underscored root-audit destination CRIM4_Q_O_D8_REVIEW.md.",
+  "recovery": "Restored the old audit staged/worktree bytes directly from the fixed accepted pin. Unstaged only the exactly enumerated owned publication paths. Installed the new audit at CRIM4_Q_O_D2_REVIEW.md, repaired its assembly binding and destination, and retained the provisional staging/map/manifest history. The subsequent completion pass will add the already-created replay/remote files using their actual hashes.",
+  "old_audit_restored_sha256": "883fa74dcda7a9d58324aee14c5171399644260c6cc15977b30dae3ba4453c86",
+  "new_audit_sha256": "fcac4a30c43e51a29eba24fc535922de28f46ba31cea9edf976095d951ff98de",
+  "archive_boundary": "These administrative script copies were archived after the failed executions and before correction, not labeled pre-execution snapshots. Per-command UTC start/end and raw streams were not separately captured for the two failed top-level commands and are not invented. The error details above are transcribed excerpts from the actual tool results, identified by their chunk IDs; actual Git formatting timestamps remain in initial_staging_checks.json.",
+  "mathematical_replay_unchanged": {
+    "exit_code": 0,
+    "run_record": "publication_replay/execution.json",
+    "script_sha256": "554b2f4e903690ea00d36774c89787564129066c43a33e3a7d3cc6b88975ea20"
+  },
+  "mathematical_manuscripts_changed": false,
+  "remote_written": false
+}

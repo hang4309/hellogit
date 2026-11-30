@@ -1,0 +1,37 @@
+IDENTITY pin ad41ccec394051a4014da064dd8f3180041d728f frozen_proofs 6 pinned_sources 21
+TABLE L (1,0,0,0,0,1,x) x>=3, x%2=1 {'raw_operations': 10, 'rows': 6, 'affine_pairs': 15, 'fixed_pairs': 0, 'EE_profiles': 5, 'fixed_words': 1}
+TABLE K (1,0,1,0,0,1,x) x>=3, x%2=1 {'raw_operations': 11, 'rows': 8, 'affine_pairs': 28, 'fixed_pairs': 0, 'EE_profiles': 7, 'fixed_words': 1}
+TABLE Jterminal2 (1,0,0,0,0,1,x,2) x>=3, x%2=1 {'raw_operations': 12, 'rows': 8, 'affine_pairs': 28, 'fixed_pairs': 0, 'EE_profiles': 8, 'fixed_words': 0}
+TABLE CandidateD3 (1,0,0,0,0,1,x,1,1) x>=3, x%2=1 {'raw_operations': 14, 'rows': 10, 'affine_pairs': 45, 'fixed_pairs': 0, 'EE_profiles': 10, 'fixed_words': 0}
+TABLE Zcentral (1,0,1,0,0,0,x,0,0) x>=2, x%2=0 {'raw_operations': 12, 'rows': 6, 'affine_pairs': 15, 'fixed_pairs': 0, 'EE_profiles': 6, 'fixed_words': 0}
+TABLE E2 (1,0,1,0,0,0,2) fixed tuple / no parameter {'raw_operations': 10, 'rows': 6, 'affine_pairs': 0, 'fixed_pairs': 15, 'EE_profiles': 0, 'fixed_words': 6}
+TABLE Tcentral (1,0,1,0,0,0,x,0,1) x>=2, x%2=0 {'raw_operations': 13, 'rows': 8, 'affine_pairs': 28, 'fixed_pairs': 0, 'EE_profiles': 8, 'fixed_words': 0}
+TABLE Neven (1,0,1,0,x) x>=4, x%2=0 {'raw_operations': 8, 'rows': 6, 'affine_pairs': 15, 'fixed_pairs': 0, 'EE_profiles': 5, 'fixed_words': 1}
+TABLE Teven (1,0,1,0,x,0,0) x>=4, x%2=0 {'raw_operations': 10, 'rows': 6, 'affine_pairs': 15, 'fixed_pairs': 0, 'EE_profiles': 6, 'fixed_words': 0}
+TABLE Peven (1,0,1,0,x,0,1) x>=4, x%2=0 {'raw_operations': 11, 'rows': 8, 'affine_pairs': 28, 'fixed_pairs': 0, 'EE_profiles': 8, 'fixed_words': 0}
+TABLE T1 (1,0,1,0,0,1,x,0,0) x>=3, x%2=1 {'raw_operations': 13, 'rows': 8, 'affine_pairs': 28, 'fixed_pairs': 0, 'EE_profiles': 8, 'fixed_words': 0}
+TABLE J0 (1,0,0,1,x,0) x>=3, x%2=1 {'raw_operations': 9, 'rows': 6, 'affine_pairs': 15, 'fixed_pairs': 0, 'EE_profiles': 6, 'fixed_words': 0}
+TABLE J4 (1,0,0,0,0,1,x,0) x>=3, x%2=1 {'raw_operations': 11, 'rows': 6, 'affine_pairs': 15, 'fixed_pairs': 0, 'EE_profiles': 6, 'fixed_words': 0}
+TABLE Cmain (1,0,1,0,0,1,x,0,1) x>=3, x%2=1 {'raw_operations': 14, 'rows': 10, 'affine_pairs': 45, 'fixed_pairs': 0, 'EE_profiles': 10, 'fixed_words': 0}
+MEX L 1 domain x>=1, x%2=1 contexts 1
+MEX K 2 domain x>=3, x%2=1 contexts 1
+MEX Jterminal2 2 domain x>=3, x%2=1 contexts 1
+MEX Zcentral 1 domain x>=2, x%2=0 contexts 2
+MEX E2 2 domain fixed tuple / no parameter contexts 1
+CONJUGATE central:H1 (1,0,0,0,0,0,2,0) (2,0,6) value 2 new True
+CONJUGATE central:H2 (1,0,1,0,0,0,1,0) (2,4,2) value 2 new True
+MEX Tcentral 2 domain x>=2, x%2=0 contexts 2
+MEX Neven 2 domain x>=4, x%2=0 contexts 1
+MEX Teven 1 domain x>=4, x%2=0 contexts 1
+MEX Peven 2 domain x>=4, x%2=0 contexts 1
+MEX T1 1 domain x>=3, x%2=1 contexts 1
+MEX J0 2 domain x>=3, x%2=1 contexts 1
+MEX J4 2 domain x>=3, x%2=1 contexts 1
+MEX Cmain 2 domain x>=3, x%2=1 contexts 1
+CONJUGATE old:L1 (1,0,0,0,0,1,1) (1,1,5) value 1 new False
+CONJUGATE old:Qstar (1,0,1,0,0) (3,2) value 2 new False
+CONJUGATE old:S2 (2,0,0,0,2,0,0) (3,0,4,0) value 1 new False
+TOTALS {"EE_profiles": 93, "affine_pairs": 320, "complete_mex_proofs": 13, "complete_tables": 14, "fixed_pairs": 15, "fixed_words": 9, "literal_edges": 52, "new_fixed_conjugate_applications": 2, "old_fixed_conjugates_audited": 4, "raw_operations": 158, "rows": 102}
+DEPENDENCY_ORDER E2,H1,H2,J0,Jterminal2,L,Neven,T1,Teven,Zcentral,J4,K,Peven,Tcentral,Cmain
+SCOPE {"O_d_for_d_ge_3_proved": false, "actual_d3_central_target": "(1,1,1,0,0,1,1,1,1)", "global_equivalence_is_conditional": true, "navigation_state": "not inspected or modified; this is mathematics against pinned source contracts", "new_closed": ["D2"], "old_noncentral_obligations": ["D2", "M89"], "parent_d3": {"closed": 12, "open": ["D3", "D4", "D5", "D7", "M23", "M45"], "total": 18}, "parent_odd_d_ge_5": {"closed": 13, "open": ["D3", "D4", "D5", "M23", "M45"], "total": 18}, "pointwise_conditions": ["G(1,1,1,0,0,1,d-1,1,1) != 2", "G(1,1,1,0,0,1,d,2) != 2"], "remaining_noncentral": ["M89"]}
+VERIFICATION_JSON_SHA256 ce1af98a34d89941591858e6025defc7106dd39808f291c0bb569a3f1905d38e

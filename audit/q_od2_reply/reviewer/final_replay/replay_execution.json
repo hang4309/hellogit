@@ -1,0 +1,169 @@
+{
+  "utc_started": "2026-11-30T23:07:16.227800+00:00",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/41e6a1a96562/reviewer_od2/review_all.py",
+    "--repo",
+    "/workspace/scratch/41e6a1a96562/open-math-research",
+    "--proof-dir",
+    "/workspace/scratch/41e6a1a96562/reviewer_od2/frozen_proofs_final",
+    "--output-dir",
+    "/workspace/scratch/41e6a1a96562/reviewer_od2/final_replay"
+  ],
+  "driver_sha256_before": "5f40807031572edd2d2d814279c7abeb1cb79ebfa6e86de476467a91279340a3",
+  "scope_order": [
+    "short",
+    "left",
+    "right",
+    "terminal",
+    "central",
+    "main"
+  ],
+  "utc_ended": "2026-11-30T23:07:17.021035+00:00",
+  "executions": [
+    {
+      "scope": "short",
+      "capture_command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/41e6a1a96562/reviewer_od2/capture_run.py",
+        "--repo",
+        "/workspace/scratch/41e6a1a96562/open-math-research",
+        "--proof-dir",
+        "/workspace/scratch/41e6a1a96562/reviewer_od2/frozen_proofs_final",
+        "--output-dir",
+        "/workspace/scratch/41e6a1a96562/reviewer_od2/final_replay",
+        "--script",
+        "/workspace/scratch/41e6a1a96562/reviewer_od2/review_od2.py",
+        "--name",
+        "short",
+        "--",
+        "--scope",
+        "short"
+      ],
+      "exit": 0
+    },
+    {
+      "scope": "left",
+      "capture_command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/41e6a1a96562/reviewer_od2/capture_run.py",
+        "--repo",
+        "/workspace/scratch/41e6a1a96562/open-math-research",
+        "--proof-dir",
+        "/workspace/scratch/41e6a1a96562/reviewer_od2/frozen_proofs_final",
+        "--output-dir",
+        "/workspace/scratch/41e6a1a96562/reviewer_od2/final_replay",
+        "--script",
+        "/workspace/scratch/41e6a1a96562/reviewer_od2/review_od2.py",
+        "--name",
+        "left",
+        "--",
+        "--scope",
+        "left"
+      ],
+      "exit": 0
+    },
+    {
+      "scope": "right",
+      "capture_command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/41e6a1a96562/reviewer_od2/capture_run.py",
+        "--repo",
+        "/workspace/scratch/41e6a1a96562/open-math-research",
+        "--proof-dir",
+        "/workspace/scratch/41e6a1a96562/reviewer_od2/frozen_proofs_final",
+        "--output-dir",
+        "/workspace/scratch/41e6a1a96562/reviewer_od2/final_replay",
+        "--script",
+        "/workspace/scratch/41e6a1a96562/reviewer_od2/review_od2.py",
+        "--name",
+        "right",
+        "--",
+        "--scope",
+        "right"
+      ],
+      "exit": 0
+    },
+    {
+      "scope": "terminal",
+      "capture_command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/41e6a1a96562/reviewer_od2/capture_run.py",
+        "--repo",
+        "/workspace/scratch/41e6a1a96562/open-math-research",
+        "--proof-dir",
+        "/workspace/scratch/41e6a1a96562/reviewer_od2/frozen_proofs_final",
+        "--output-dir",
+        "/workspace/scratch/41e6a1a96562/reviewer_od2/final_replay",
+        "--script",
+        "/workspace/scratch/41e6a1a96562/reviewer_od2/review_od2.py",
+        "--name",
+        "terminal",
+        "--",
+        "--scope",
+        "terminal"
+      ],
+      "exit": 0
+    },
+    {
+      "scope": "central",
+      "capture_command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/41e6a1a96562/reviewer_od2/capture_run.py",
+        "--repo",
+        "/workspace/scratch/41e6a1a96562/open-math-research",
+        "--proof-dir",
+        "/workspace/scratch/41e6a1a96562/reviewer_od2/frozen_proofs_final",
+        "--output-dir",
+        "/workspace/scratch/41e6a1a96562/reviewer_od2/final_replay",
+        "--script",
+        "/workspace/scratch/41e6a1a96562/reviewer_od2/review_od2.py",
+        "--name",
+        "central",
+        "--",
+        "--scope",
+        "central"
+      ],
+      "exit": 0
+    },
+    {
+      "scope": "main",
+      "capture_command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/41e6a1a96562/reviewer_od2/capture_run.py",
+        "--repo",
+        "/workspace/scratch/41e6a1a96562/open-math-research",
+        "--proof-dir",
+        "/workspace/scratch/41e6a1a96562/reviewer_od2/frozen_proofs_final",
+        "--output-dir",
+        "/workspace/scratch/41e6a1a96562/reviewer_od2/final_replay",
+        "--script",
+        "/workspace/scratch/41e6a1a96562/reviewer_od2/review_od2.py",
+        "--name",
+        "main",
+        "--",
+        "--scope",
+        "main"
+      ],
+      "exit": 0
+    }
+  ],
+  "exit": 0,
+  "driver_sha256_after": "5f40807031572edd2d2d814279c7abeb1cb79ebfa6e86de476467a91279340a3",
+  "proof_object_totals": {
+    "complete_tables": 14,
+    "raw_operations": 158,
+    "rows": 102,
+    "affine_pairs": 320,
+    "fixed_pairs": 15,
+    "EE_profiles": 93,
+    "fixed_words": 9
+  },
+  "mathematical_counts": {
+    "complete_mex_arguments": 13,
+    "parameterized_exact_value_families": 12,
+    "fixed_actual_E2_mex": 1,
+    "new_fixed_conjugate_applications": 2,
+    "inventory_without_additional_mex": "left.C"
+  }
+}

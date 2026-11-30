@@ -1,20 +1,37 @@
 # Q: the exact eighteen-child reduction for X_d(6,2)
 
-**Current update:** [Q Section 35](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#35-a-value-two-reply-closes-the-local-o-d8-row-1-december-2026)
-proves G(2,1,0,0,1,d,0,1)=2 for odd d>=3. The actual
-O-D8 child (1,1,1,0,0,1,d,0,1) has M12 to that value-two
-target and therefore avoids two. This closes only local O-D8,
-leaving the two noncentral O rows D2,M89. Keep the central
-premise: three pointwise conditions in general, two at d=3 via
-actual O1=2; larger d needs the smaller-O equality first.
-This removes no original-parent row. The original ledger stays
-13/18 for odd d>=5 with D3,D4,D5,M23,M45 open; d=3 also
-keeps original D7 open, hence 12/18. O=2, original D4,
-X5(6,2)=2, general Q=3 and staircase remain unproved.
-The original body and its initial eight-row accounting below
-remain byte-preserved history. Continue Q, prioritizing O-D2;
-do not reopen O-D8/M12. See the [O-D8 audit](../audit/CRIM4_Q_O_D8_REVIEW.md).
+**Current update:** [Q Section 36](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#36-a-complete-value-two-reply-closes-the-local-o-d2-row-1-december-2026)
+records G(1,0,1,0,0,1,d,0,1)=2 for every odd d>=3.
+The actual O-D2 child A_d=(1,0,1,0,0,1,d,1,1) reaches this
+new C_d by D8 and therefore avoids two. Exactly O-local D2
+is closed, leaving only the noncentral O-M89 child
+(1,1,1,0,0,1,d,2). This does not close another row of the
+original parent represented in this note.
 
+The new C value-two target is distinct from the old central O
+child B_d=(1,1,1,0,0,1,d-1,1,1), called C in earlier notes.
+Its condition remains: two pointwise exclusions in general,
+one at d=3 through actual O1=2. At larger d, the reply to
+O_(d-2) requires that smaller equality first. All-odd O=2 is
+equivalent to the universal M89 exclusion; neither side is proved.
+
+The original ledger remains **13/18** for odd d>=5, with
+D3,D4,D5,M23,M45 open; at d=3 original D7 also remains open,
+so it is **12/18**. O=2, original D4, original-parent equality,
+X5(6,2)=2, general Q=3 and the staircase formula are unproved.
+The real T2/fixed E2 boundaries and exact lower domains are in
+the [main proof](CRIM4_Q_O_D2_REPLY_TWO.md) and its companions;
+no c>=4 result is extended to two.
+
+The body from the original Status marker below remains unchanged
+history, including its initial eight-row accounting. Continue Q
+with O-M89; do not reopen O-D2/D8/M12. The six frozen manuscripts
+have completed separate Reviewer and fresh-context Verifier acceptance.
+The [O-D2 audit](../audit/CRIM4_Q_O_D2_REVIEW.md) and
+[acceptance_gate.json](../audit/q_od2_reply/acceptance_gate.json) determine
+the exact accepted scope, with evidence in [q_od2_reply](../audit/q_od2_reply/).
+Author checks and this navigation entry do not constitute independent acceptance.
+PR #5 stays Draft, with no merge or main edit.
 
 **Status:** independently reviewed for the stated auxiliary lemmas,
 conditional reductions and certificate obstructions. The target
