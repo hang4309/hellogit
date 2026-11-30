@@ -1,12 +1,12 @@
 # CRIM Q-family: symbolic response reduction
 
-**Current checkpoint:** Section 17 proves G(X_d(4,4))=2 for every odd
-d>=5. All eighteen children avoid 2. The next selected case is X5(4,6);
-the full four-left-one strip, general Q exclusion and exact Q=3 remain open.
+**Current checkpoint:** Section 18 proves G(X_d(4,n))=2 for every odd
+d>=5 and positive even n. The next selected parent is X5(6,0), whose
+SG-1 witness remains open. General Q exclusion and exact Q=3 remain open.
 
 **Target:** prove `G(Q(a,b))=3` for `a,b>=0`, `a+b` odd, `a+b>=5`, where `Q(a,b)=(1^a,4,1^b)`.
 
-**Status:** Section 17 closes the remaining three merge exclusions using new short R/A reply theorems. The two-gap, D/C-strip, v=2 endpoint and direct M6,7 results remain valid; Sections 7–16 are historical checkpoints.
+**Status:** Section 18 closes the full positive-even u=4 strip using new short replacements and R/A auxiliary strips. The v=2/v=4, two-gap, D/C and direct-merge results are reused unchanged; Sections 7–17 are historical checkpoints.
 
 ## 1. Single-spike notation and partition form
 
@@ -1370,6 +1370,8 @@ SG-1 witness gap remain open. No old proof or finite test is repeated.
 
 ## 17. The four-left-one v=4 theorem is closed (30 November 2026)
 
+**Historical checkpoint:** this section records the completed v=4 stage; the current full-strip result and next boundary are in Section 18.
+
 The complete [closure proof](CRIM4_Q_FOUR_LEFT_V4_CLOSURE.md) now establishes
 G(X_d(4,4))=2 for every odd d>=5. It imports the fifteen accepted exclusions
 from the fixed reduction at 064d7b7, then supplies the remaining three
@@ -1419,7 +1421,101 @@ source domains, new affine/DFA checks, boundary cases and exact artifacts.
 No SG recursion, parameter sweep, old certificate or CI run is used.
 
 
-## 18. Research hygiene
+## 18. The complete four-left-one positive-even strip (30 November 2026)
+
+The [general strip proof](CRIM4_Q_FOUR_LEFT_GENERAL_STRIP.md) establishes
+
+$$
+\boxed{G(X_d(4,n))=2\qquad(d\ge5\text{ odd},\ n\ge2\text{ even}).}
+$$
+
+The new part is every even n>=6. The accepted n=2 and n=4 proofs
+are fixed inputs, not repeated proofs or new results of this continuation.
+In particular, the former selected parent X5(4,6) is closed.
+
+### 18.1 The new chain and its exact domains
+
+Put R=(3,1), A=(1^4), B_c(q)=(c,1^q,0,2),
+M_c(q)=(c,1^q,0,3), E_c(p)=(c,1^p,2,1), and
+J_d(p,s)=(d,1^p,2,1^s,0,1). Every displayed run length is nonnegative.
+
+| New proof | Exact result |
+|---|---|
+| [R short replacement](CRIM4_Q_R_ZERO_THREE_REPLACEMENT.md) | G(3,0,d,0,2)=1 and G(3,0,d,0,3)=2 for odd d>=3 |
+| [R general strip](CRIM4_Q_R_GENERAL_STRIP.md) | R B=1 and R M/E=2 for even c>=4; R J=2 for odd d>=5; R meld(d,1^n)=2 for odd d>=5 and even n>=4, combining the fixed n=4 case |
+| [A short replacement](CRIM4_Q_A_ZERO_THREE_REPLACEMENT.md) | G(1,1,1,0,d,0,3)=2 for odd d>=5, via a complete ten-child mex |
+| [A general strip](CRIM4_Q_FOUR_LEFT_GENERAL_STRIP.md) | A B=1 and A M/E=2 for even c>=6; A J=2 for odd d>=5; X_d(4,n)=2 for odd d>=5 and even n>=6 |
+
+The new R and C^(3) proofs use the short replacement and fixed inputs,
+independently of the downstream A chain. R M(0) uses the short L/K
+replies. A M(0) instead decrements A's fourth left 1 to the new
+C^(3)_(c-1)=2, requiring even c>=6. The different lower bounds are
+intentional: no A M_4(q) or A E_4(p>0) theorem is asserted.
+
+For A J at s=0, the zero-removal child is A meld(d,1^p,2,1).
+At p=0 decrement d to the fixed E_(d-1)(0), which permits d-1=4.
+At p>0 merge d with the first following 1, reaching
+A E_(d+1)(p-1)=2 with even d+1>=6. This closes the whole J domain
+without crossing the new E theorem's lower bound.
+
+### 18.2 The former v=6 merge obstruction
+
+At X_d(4,6), the two first left merges now reply to the proved
+R meld(d,1^6)=2. The three remaining internal right merges have:
+
+| Child, with A retained | One legal SG-2 reply |
+|---|---|
+| (d,1,2,1,1,1) | Decrement the penultimate tail 1 to J_d(1,1) |
+| (d,1,1,2,1,1) | Decrement the penultimate tail 1 to J_d(2,0) |
+| (d,1,1,1,2,1) | Merge d and its first following 1 to E_(d+1)(2) |
+
+The endpoint right merges already reply to fixed n=4 values: merge
+d with the adjacent 2 at the first endpoint, or delete the final 2
+at the last endpoint. The former is precisely the user's direct
+central-merge idea applied at the next right-side length.
+
+For arbitrary even n>=6, the proof partitions each right pair-merge
+child A meld(d,1^p,2,1^r) into p=0, r=0, r=1, and p>=1/r>=2.
+The replies are respectively X_(d+2)(4,n-2), X_d(4,n-2),
+E_(d+1)(p-1), and J_d(p,r-2). Every recursive X call decreases n
+by two, simultaneously for all odd d>=5. The fixed zero-child and
+prefix exclusions handle all other moves, and the fixed final-deletion
+P option and final-decrement SG-1 option supply the mex witnesses.
+
+### 18.3 Consequence for Q and next boundary
+
+For every even c>=4 and every positive even n, the left-interface
+merge gives
+
+$$
+X_c(5,n)\longrightarrow X_{c+1}(4,n),\qquad
+\boxed{G(X_c(5,n))\ne2.}
+$$
+
+In particular G(Q(5,n))!=2 for every positive even n. This is an
+exclusion, not an exact Q value. The earlier n=2 and n=4 cases remain
+prior results; only n>=6 is new here.
+
+The next selected Q-route parent is X5(6,0)=(1^6,5). Its SG-1
+witness remains unproved, and the new positive-right strip does not
+address this v=0 boundary. Start with its complete one-step options
+and the existing exact zero-option lemma; do not assume X4(6,0)=1
+or transfer a positive-right terminal-zero witness to v=0.
+
+General even-even X5 beyond the proved u=0,2,4 domains, general
+Q!=2, exact Q=3 and the staircase conclusion remain open. The new
+strip requires odd d>=5: only the older n=2 theorem includes d=3.
+Arbitrary OAE positive-value preservation is still not an input.
+
+The [independent audit](../audit/CRIM4_Q_GENERAL_STRIP_REVIEW.md)
+records the four frozen proof objects, separate Reviewer and fresh
+Verifier checks, exact source domains, arbitrary-run identities,
+finite DFA closures, and final artifact bindings. No SG recursion,
+game-tree expansion, parameter sweep, old certificate/test or CI
+rerun is used. Sections 7--17 retain historical checkpoints.
+
+
+## 19. Research hygiene
 
 - The P/N statement for odd-spike `X_d` is an application of Theorem 1 (OAE) and Theorem 2 (EAO, requiring more than one row and column and even Dyson rank), not a new result. Source: Bašić–Gottlieb–Krnc, [CRIM: A Natural Game on Integer Partitions](https://arxiv.org/abs/2606.16828v1), Sections 2.2 and 3.2.
 - The 40-parent / 840-child T audit remains finite evidence only.

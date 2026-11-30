@@ -1,0 +1,127 @@
+--- audit/crim4_q_general_strip/frozen/l_author.md
++++ research/CRIM4_Q_R_ZERO_THREE_REPLACEMENT.md
+@@ -1,8 +1,8 @@
+ # Q module: a zero-three replacement for the R strip
+ 
+-**Status:** author proof draft, awaiting independent review.
++**Status:** proved on the stated domains; independently reviewed.
+ **Fixed input checkpoint:** 51e8d15167099ac50de40762d6ab717c0592960a.
+-**Planned repository path:** research/CRIM4_Q_R_ZERO_THREE_REPLACEMENT.md.
++**Audit:** [independent review and fresh verification](../audit/CRIM4_Q_GENERAL_STRIP_REVIEW.md).
+ 
+ All auxiliary names in this note are local. We prove
+ 
+--- audit/crim4_q_general_strip/frozen/r_author.md
++++ research/CRIM4_Q_R_GENERAL_STRIP.md
+@@ -1,8 +1,8 @@
+ # Q module: the R-prefix odd-spike strip beyond four right ones
+ 
+-**Status:** author proof draft; independent review pending.
++**Status:** proved on the stated domains; independently reviewed.
+ **Fixed repository input:** `51e8d15167099ac50de40762d6ab717c0592960a`.
+-**Planned repository path:** `research/CRIM4_Q_R_GENERAL_STRIP.md`.
++**Audit:** [independent review and fresh verification](../audit/CRIM4_Q_GENERAL_STRIP_REVIEW.md).
+ **New external dependency:** the separately authored L lemma in Section 1.2;
+ its exact frozen author bytes are bound there.
+ 
+@@ -100,12 +100,11 @@
+ B/M/E/J/X chain in this note. The only use of (L) here is at
+ d=c-1>=3 in the q=0 M base.
+ 
+-**External proof binding:** source author file
+-`/workspace/scratch/261f044369bd/q_v6_l_replacement_draft.md`,
+-planned publication path `research/CRIM4_Q_R_ZERO_THREE_REPLACEMENT.md`,
++**External proof binding:** [byte-frozen reviewed L draft](../audit/crim4_q_general_strip/frozen/l_author.md),
++with current proof at [the L note](CRIM4_Q_R_ZERO_THREE_REPLACEMENT.md),
+ SHA-256 `66ca70e33b3f8827f0c1a1bd68ac12c246e71de670360a294f78ce3744b2b36b`.
+ The source hash was read and matched before this binding was made.
+-This records an author-supplied dependency, not an independent verdict.
++The linked audit separately records the independent verdict on this dependency.
+ 
+ ## 2. The complete four-type R prefix reply table
+ 
+@@ -411,7 +410,7 @@
+ fixed finite-state identities and well-founded parameter inductions.
+ It does not run an SG evaluator, expand a game tree, enumerate a
+ parameter grid, rerun an old certificate or test, or execute CI.
+-No independent-review verdict is claimed by the author.
++Separate independent review and fresh verification are recorded in the audit linked above.
+ 
+ ## 10. Fixed-source hash manifest
+ 
+--- audit/crim4_q_general_strip/frozen/c3_author.md
++++ research/CRIM4_Q_A_ZERO_THREE_REPLACEMENT.md
+@@ -1,8 +1,8 @@
+ # Q module: a zero-three replacement for the four-left-one prefix
+ 
+-**Status:** author proof draft, awaiting independent review.
++**Status:** proved on the stated domains; independently reviewed.
+ **Fixed input checkpoint:** 51e8d15167099ac50de40762d6ab717c0592960a.
+-**Planned repository path:** research/CRIM4_Q_A_ZERO_THREE_REPLACEMENT.md.
++**Audit:** [independent review and fresh verification](../audit/CRIM4_Q_GENERAL_STRIP_REVIEW.md).
+ 
+ All auxiliary names in this note are local. We prove
+ 
+@@ -78,11 +78,11 @@
+ $$
+ 
+ Its frozen author file is
+-`/workspace/scratch/261f044369bd/q_v6_l_replacement_draft.md`, SHA-256
++[byte-frozen L draft](../audit/crim4_q_general_strip/frozen/l_author.md), SHA-256
+ `66ca70e33b3f8827f0c1a1bd68ac12c246e71de670360a294f78ce3744b2b36b`.
+ Section 2 proves V_d^L and Section 3 proves L_d independently of every
+-new result in the present note. These author inputs await the separate
+-review process; the present note does not label them independently verified.
++new result in the present note. These new inputs and the present note
++have separate independent review and fresh-verification evidence in the linked audit.
+ 
+ ## 2. Three short last-three families
+ 
+--- audit/crim4_q_general_strip/frozen/a_author.md
++++ research/CRIM4_Q_FOUR_LEFT_GENERAL_STRIP.md
+@@ -1,8 +1,8 @@
+ # Q module: the complete four-left-one positive-even strip
+ 
+-**Status:** frozen author proof draft, awaiting independent review.
++**Status:** proved on the stated domains; independently reviewed.
+ **Fixed old-input checkpoint:** 51e8d15167099ac50de40762d6ab717c0592960a.
+-**Planned repository path:** research/CRIM4_Q_FOUR_LEFT_GENERAL_STRIP.md.
++**Audit:** [independent review and fresh verification](../audit/CRIM4_Q_GENERAL_STRIP_REVIEW.md).
+ 
+ Put A=(1,1,1,1), R=(3,1), S=(1,1), C=(1,1,0,0), and
+ X_d(a,b)=(1^a,d,1^b). Meld denotes canonical-word concatenation.
+@@ -46,7 +46,7 @@
+ The new external R input proves R B=1, R M/E/W=2/2/1 on even
+ c>=4 with all displayed nonnegative runs, R J=2 on odd d>=5,
+ and R X=2 on odd d>=5/even n>=4. Its frozen author file is
+-/workspace/scratch/261f044369bd/v6_r_strip_author/CRIM4_Q_R_GENERAL_STRIP.md,
++[the byte-frozen R draft](../audit/crim4_q_general_strip/frozen/r_author.md),
+ SHA-256 c72cee21773b4e985ebb0dda19e3b12c5d081607a9ef3f2a6fe6faf21d43c8eb.
+ It in turn uses the separate L proof, not this A note.
+ 
+@@ -59,13 +59,13 @@
+ $$
+ 
+ Its frozen external author file is
+-/workspace/scratch/261f044369bd/v6_a_merge_author/CRIM4_Q_A_ZERO_THREE_REPLACEMENT.md,
++[the byte-frozen C3 draft](../audit/crim4_q_general_strip/frozen/c3_author.md),
+ SHA-256 17188c28dc388f320249b8ab850ddef6279e0afbafc788582a5f6a8093ee41d8.
+ It uses only the separate L/V replacement and fixed inputs; it does
+ not use A M/E/J/X established below.
+ 
+-All new inputs are author proof dependencies, not independent
+-approvals or results already present in the fixed checkpoint.
++These are new proof dependencies reviewed with the present note;
++they are not results already present in the fixed checkpoint.
+ 
+ ## 2. Finite A-prefix closure
+ 
+@@ -289,7 +289,7 @@
+ This author derivation uses complete new symbolic move classes and
+ well-founded inductions. No SG recursion/evaluator, game-tree
+ expansion, parameter grid, old certificate/test or CI is run.
+-Independent review is required; no author approval is claimed.
++Separate independent review and fresh verification are recorded in the audit linked above.
+ 
+ ## 8. Fixed source manifest
+ 

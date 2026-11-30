@@ -118,39 +118,41 @@ A reply to an SG-1 position proves only that the parent child is not SG 1. It do
 
 **Status:** Q remains open. The module has an exact finite N=5 base case and a complete symbolic first-level child closure, but the positive-Grundy lemmas above are still open. Do not switch to T/U/V/D until the Q module is either proved or its obstruction is explicitly isolated. PR #5 remains Draft.
 
-### Current Q checkpoint: the v=4 theorem is closed
+### Current Q checkpoint: the full positive-even u=4 strip is closed
 
-The current summary is [Q Section 17](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#17-the-four-left-one-v4-theorem-is-closed-30-november-2026).
-The [complete closure](CRIM4_Q_FOUR_LEFT_V4_CLOSURE.md) proves
-G(X_d(4,4))=2 for every odd d>=5. All eighteen options avoid SG 2;
-the existing final-deletion and final-decrement options supply 0 and 1.
+The current summary is [Q Section 18](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#18-the-complete-four-left-one-positive-even-strip-30-november-2026).
+The [complete strip proof](CRIM4_Q_FOUR_LEFT_GENERAL_STRIP.md) proves
+G(X_d(4,n))=2 for odd d>=5 and every positive even n. Its new
+induction covers even n>=6; the n=2 and n=4 theorems are reused
+unchanged. The former selected X5(4,6) obstruction is closed.
 
-The three formerly missing exclusions have legal SG-2 replies:
+The new dependency chain is the [short L replacement](CRIM4_Q_R_ZERO_THREE_REPLACEMENT.md),
+then the independent [R strip](CRIM4_Q_R_GENERAL_STRIP.md) and
+[C^(3) replacement](CRIM4_Q_A_ZERO_THREE_REPLACEMENT.md), then
+A B/M, NN support, E, J, and X. R M/E cover even c>=4. The new
+A M/E statements cover only even c>=6; the fixed A E_4(0) remains
+available, and A E_4(p>0) is not assumed.
 
-- Both first left-merge children reach R meld(d,1^4), with R=(3,1),
-  whose value 2 is proved in [the short R note](CRIM4_Q_R_FOUR_RIGHT_ONES.md).
-- The M7,8 child (1^4,d,1,2,1) merges d and its following 1 to
-  (1^4,d+1,2,1)=2 by the new A E(0) theorem, even d+1>=6.
+The boundary change that closes A J is explicit: if s=0,p>0,
+merge d with the first following 1 in (d,1^p,2,1), reaching
+E_(d+1)(p-1), whose central parameter is even and at least six.
+The separate p=0 case uses only fixed E_(d-1)(0). In the X
+induction, a distinguished 2 directly adjacent to d merges with
+it to X_(d+2)(4,n-2); this retains the user's direct-merge route.
 
-The [short H/K replacements](CRIM4_Q_R_SHORT_REPLACEMENTS.md) supply
-the missing replies in the R E/J proofs without using the desired X
-values. The A E(0) theorem covers even c>=4; only its c=4 case uses
-the old d=3 endpoint of the v=2 base. No d=3 v=4 theorem follows.
-The immediate left-interface reply gives G(X_c(5,4))!=2 for every
-even c>=4, including G(Q(5,4))!=2, without assigning an exact Q value.
+The left-interface consequence is G(X_c(5,n))!=2 for every even
+c>=4 and positive even n, hence G(Q(5,n))!=2 on that range.
+No exact value of Q follows. The odd d=3 endpoint remains proved
+only for n=2, and C meld(d,1,1) still is not 2.
 
-Reuse the completed v=2 theorem for all odd d>=3, the two-gap theorem
-for D/R/C/A with odd d>=5 and arbitrary nonnegative gap lengths,
-the D/C X strips for odd d>=5 and even n>=4, and the user's M6,7
-direct merge to X_(d+2)(4,2)=2. Do not reprove them or rerun their tests.
+The next selected parent is X5(6,0)=(1^6,5). Begin with the
+existing zero-option lemma and its complete one-step move list;
+the first missing mex condition remains an actual SG-1 child.
+In particular X4(6,0)=1 is not an available input. The positive
+right-side Y witness requires a nonempty right side and cannot
+be imported into this boundary by analogy.
 
-The next selected parent is X5(4,6). Determine its remaining merge
-replies using these fixed inputs. The new R X theorem has n=4 only;
-the new A E theorem has p=0 only. C meld(d,1,1) still is not 2,
-so the C strip threshold n>=4 cannot be lowered by analogy.
-Arbitrary OAE prefixes do not provide a positive-value preservation input.
-
-The full u=4 strip, general even-even X5, general Q!=2, exact Q=3
-and the staircase conclusion remain open. The even-u>=6,v=0 SG-1
-witness gap is unchanged. Continue only Q, keep PR #5 Draft, do not
-merge or change main, and do not run SG sweeps or old certificates.
+General even-even X5, general Q!=2, exact Q=3 and the staircase
+conclusion remain open. Reuse all existing proofs without SG
+sweeps or old test/certificate reruns. Continue only Q; preserve
+PR #5 as Draft, do not merge, and do not change main.

@@ -3,6 +3,8 @@
 **Status:** complete eighteen-child ledger; G(X_d(4,4))=2 for every odd d>=5 is now proved by the separate closure note.
 **Old input checkpoint:** ab45922aec042178ac06f29c9feb0e1c6838ca04.
 
+**Later scope:** the [general strip proof](CRIM4_Q_FOUR_LEFT_GENERAL_STRIP.md) now covers every positive even right-side length for odd d>=5. This page retains the accepted v=4 ledger unchanged.
+
 **Correction, 30 November 2026:** the user's direct central-merge reply
 closes M6,7 using the already-proved v=2 base; see the
 [one-step correction](CRIM4_Q_V4_CENTRAL_MERGE_REPLY.md).

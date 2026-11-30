@@ -1,0 +1,518 @@
+{
+  "verdict": "PASS",
+  "severity_findings": [],
+  "fixed_head": "51e8d15167099ac50de40762d6ab717c0592960a",
+  "proof_sha256": {
+    "L": "66ca70e33b3f8827f0c1a1bd68ac12c246e71de670360a294f78ce3744b2b36b",
+    "R": "c72cee21773b4e985ebb0dda19e3b12c5d081607a9ef3f2a6fe6faf21d43c8eb",
+    "C3": "17188c28dc388f320249b8ab850ddef6279e0afbafc788582a5f6a8093ee41d8",
+    "A": "64e67336cd400a1a92a5cc72fe11aa547d2c510b3412484b1dec62429db469b5"
+  },
+  "checker_sha256": "c8f41803ada3c5e810bc7ba0da25827c9591dd8eb531aaf01e1b8bf9ee9d03a4",
+  "fixed_git_sources": 18,
+  "symbolic_obligations_by_stage": {
+    "V": 8,
+    "L": 8,
+    "NN witness": 2,
+    "R B": 22,
+    "R M": 22,
+    "R E": 14,
+    "R J": 49,
+    "R X": 13,
+    "C3 two-coordinate odd": 1,
+    "C3 two-coordinate even": 4,
+    "C3 I": 13,
+    "C3 U": 7,
+    "C3 V": 6,
+    "C3 odd K": 7,
+    "C3 M": 9,
+    "C3 P lower bound": 2,
+    "C3 P": 9,
+    "C3 terminal two": 12,
+    "C3 terminal three": 12,
+    "A B": 30,
+    "A M": 30,
+    "A W": 30,
+    "A E": 18,
+    "A J": 76,
+    "A X": 18,
+    "positive-even corollary": 3
+  },
+  "symbolic_obligations_total": 425,
+  "L_V_distinct_children": {
+    "V": 6,
+    "L": 6
+  },
+  "C3_chain_child_counts": {
+    "C3 U": {
+      "raw": 7,
+      "distinct": 6
+    },
+    "C3 V": {
+      "raw": 6,
+      "distinct": 6
+    },
+    "C3 odd K": {
+      "raw": 7,
+      "distinct": 6
+    },
+    "C3 M": {
+      "raw": 9,
+      "distinct": 8
+    },
+    "C3 P": {
+      "raw": 9,
+      "distinct": 8
+    },
+    "C3 terminal two": {
+      "raw": 12,
+      "distinct": 10
+    },
+    "C3 terminal three": {
+      "raw": 12,
+      "distinct": 10
+    }
+  },
+  "induction_decrements": {
+    "I": "c -> c-1 with fixed I(1)",
+    "M": "q -> q-1",
+    "E": "p -> p-1",
+    "J": "p+s -> p+s-1",
+    "X": "n -> n-2, n>=6"
+  },
+  "dependency_edges": [
+    [
+      "A B",
+      "R B"
+    ],
+    [
+      "A B",
+      "fixed A F"
+    ],
+    [
+      "A B",
+      "fixed C B"
+    ],
+    [
+      "A B",
+      "fixed S B"
+    ],
+    [
+      "A E",
+      "A M"
+    ],
+    [
+      "A E",
+      "A W"
+    ],
+    [
+      "A E",
+      "R E"
+    ],
+    [
+      "A E",
+      "fixed A E(0)"
+    ],
+    [
+      "A E",
+      "fixed A even-spike exclusion"
+    ],
+    [
+      "A E",
+      "fixed C E"
+    ],
+    [
+      "A E",
+      "fixed S E"
+    ],
+    [
+      "A J",
+      "A E"
+    ],
+    [
+      "A J",
+      "R J"
+    ],
+    [
+      "A J",
+      "fixed A E(0)"
+    ],
+    [
+      "A J",
+      "fixed A F"
+    ],
+    [
+      "A J",
+      "fixed C J"
+    ],
+    [
+      "A J",
+      "fixed Four restricted NNN lift"
+    ],
+    [
+      "A J",
+      "fixed S J"
+    ],
+    [
+      "A M",
+      "A B"
+    ],
+    [
+      "A M",
+      "C3 terminal three"
+    ],
+    [
+      "A M",
+      "R M"
+    ],
+    [
+      "A M",
+      "fixed A even row"
+    ],
+    [
+      "A M",
+      "fixed C M"
+    ],
+    [
+      "A M",
+      "fixed S M"
+    ],
+    [
+      "A W",
+      "NN witness"
+    ],
+    [
+      "A W",
+      "fixed C W"
+    ],
+    [
+      "A W",
+      "fixed S W"
+    ],
+    [
+      "A X",
+      "A E"
+    ],
+    [
+      "A X",
+      "A J"
+    ],
+    [
+      "A X",
+      "R X"
+    ],
+    [
+      "A X",
+      "fixed A F"
+    ],
+    [
+      "A X",
+      "fixed A X(n=4)"
+    ],
+    [
+      "A X",
+      "fixed A Z"
+    ],
+    [
+      "A X",
+      "fixed A even-spike exclusion"
+    ],
+    [
+      "A X",
+      "fixed C X"
+    ],
+    [
+      "A X",
+      "fixed Old Theorem 3"
+    ],
+    [
+      "A X",
+      "fixed S X"
+    ],
+    [
+      "A three exclusion",
+      "A M"
+    ],
+    [
+      "A three exclusion",
+      "fixed A even row"
+    ],
+    [
+      "C3 I",
+      "C3 two-coordinate formula"
+    ],
+    [
+      "C3 I",
+      "fixed (1,c,2) parity"
+    ],
+    [
+      "C3 I",
+      "fixed (1,t) parity"
+    ],
+    [
+      "C3 I",
+      "fixed S2 odd row"
+    ],
+    [
+      "C3 M",
+      "C3 U"
+    ],
+    [
+      "C3 M",
+      "C3 V"
+    ],
+    [
+      "C3 M",
+      "C3 odd K"
+    ],
+    [
+      "C3 M",
+      "fixed D even row"
+    ],
+    [
+      "C3 M",
+      "fixed K"
+    ],
+    [
+      "C3 M",
+      "fixed Support >=3"
+    ],
+    [
+      "C3 P",
+      "C3 P lower bound"
+    ],
+    [
+      "C3 P lower bound",
+      "fixed First intermediate L=1"
+    ],
+    [
+      "C3 U",
+      "C3 I"
+    ],
+    [
+      "C3 U",
+      "fixed hook parity"
+    ],
+    [
+      "C3 V",
+      "C3 I"
+    ],
+    [
+      "C3 V",
+      "fixed (2,t) parity"
+    ],
+    [
+      "C3 odd K",
+      "fixed (3,0,d)=3"
+    ],
+    [
+      "C3 odd K",
+      "fixed (3,d,2)=1"
+    ],
+    [
+      "C3 odd K",
+      "fixed K"
+    ],
+    [
+      "C3 terminal three",
+      "C3 M"
+    ],
+    [
+      "C3 terminal three",
+      "C3 terminal two"
+    ],
+    [
+      "C3 terminal three",
+      "L"
+    ],
+    [
+      "C3 terminal three",
+      "fixed C M"
+    ],
+    [
+      "C3 terminal three",
+      "fixed C odd rectangle=2"
+    ],
+    [
+      "C3 terminal three",
+      "fixed C1 T=2"
+    ],
+    [
+      "C3 terminal three",
+      "fixed S M"
+    ],
+    [
+      "C3 terminal two",
+      "C3 P"
+    ],
+    [
+      "C3 terminal two",
+      "V"
+    ],
+    [
+      "C3 terminal two",
+      "fixed C1"
+    ],
+    [
+      "C3 terminal two",
+      "fixed Four N odd=1"
+    ],
+    [
+      "C3 two-coordinate even",
+      "fixed row parity"
+    ],
+    [
+      "Even exclusion",
+      "fixed R F"
+    ],
+    [
+      "Even exclusion",
+      "fixed U"
+    ],
+    [
+      "L",
+      "V"
+    ],
+    [
+      "L",
+      "fixed D rectangle"
+    ],
+    [
+      "L",
+      "fixed K"
+    ],
+    [
+      "L",
+      "fixed bare M"
+    ],
+    [
+      "Q(5,positive even) exclusion",
+      "A X"
+    ],
+    [
+      "Q(5,positive even) exclusion",
+      "fixed A X(n=2)"
+    ],
+    [
+      "Q(5,positive even) exclusion",
+      "fixed A X(n=4)"
+    ],
+    [
+      "R B",
+      "fixed R F"
+    ],
+    [
+      "R B",
+      "fixed bare/S/D B"
+    ],
+    [
+      "R E",
+      "NN witness"
+    ],
+    [
+      "R E",
+      "R M"
+    ],
+    [
+      "R E",
+      "fixed R E(0)"
+    ],
+    [
+      "R E",
+      "fixed R F"
+    ],
+    [
+      "R E",
+      "fixed bare/S/D E"
+    ],
+    [
+      "R J",
+      "R E"
+    ],
+    [
+      "R J",
+      "fixed R F"
+    ],
+    [
+      "R J",
+      "fixed R J(0,0)"
+    ],
+    [
+      "R J",
+      "fixed bare/S/D J"
+    ],
+    [
+      "R M",
+      "L"
+    ],
+    [
+      "R M",
+      "R B"
+    ],
+    [
+      "R M",
+      "fixed K"
+    ],
+    [
+      "R M",
+      "fixed bare/S/D M"
+    ],
+    [
+      "R X",
+      "R E"
+    ],
+    [
+      "R X",
+      "R J"
+    ],
+    [
+      "R X",
+      "fixed Old Theorem 3"
+    ],
+    [
+      "R X",
+      "fixed R F"
+    ],
+    [
+      "R X",
+      "fixed R X(n=4)"
+    ],
+    [
+      "R X",
+      "fixed R Z"
+    ],
+    [
+      "R X",
+      "fixed bare/S/D X"
+    ],
+    [
+      "Three exclusion",
+      "R M"
+    ],
+    [
+      "Three exclusion",
+      "fixed K"
+    ],
+    [
+      "V",
+      "fixed W"
+    ]
+  ],
+  "rejected_invalid_controls": [
+    "M(q-1) at q=0",
+    "E(c-2) at even c=4 loses its domain",
+    "NN word passed to NNN-only SG-1 corollary",
+    "source shift c+3 loses even parity",
+    "DFA accepting state incorrectly read as nonzero",
+    "A M at forbidden c=4",
+    "A E_4(p>0) cannot enter through J",
+    "C3 endpoint d=3 is outside the proved domain",
+    "same-n X induction call"
+  ],
+  "limitations": [
+    "Fixed old positive theorems, the n=2/n=4 theorems, and old automaton are inputs, not reproved.",
+    "Symbolic schemas and finite DFA closures cover unbounded parameters; counts are proof obligations, not parameter samples.",
+    "No SG recursion, game-tree traversal, numerical parameter grid, old test, old certificate, or CI was used.",
+    "Final publication status/link-only edits require a separate exact-diff binding."
+  ]
+}
