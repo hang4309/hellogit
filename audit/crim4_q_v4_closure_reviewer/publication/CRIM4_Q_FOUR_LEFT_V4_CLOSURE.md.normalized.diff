@@ -1,0 +1,123 @@
+--- normalized-reviewed-draft/CRIM4_Q_FOUR_LEFT_V4_CLOSURE.md
++++ normalized-publication/CRIM4_Q_FOUR_LEFT_V4_CLOSURE.md
+@@ -1,14 +1,7 @@
+ # Q module: closing the four-left-one v=4 case
+ 
+-**Status:** complete author proof draft from the fixed inputs and the separately
+-authored new R theorems specified below. Independent review remains pending;
+-this document does not claim approval of its own proof or either external draft.
+-
+-**Fixed repository checkpoint:** `064d7b7d2f1e389a07e329b8e4357ba1e5895bed`.
+-
+-**Planned repository filename:** `research/CRIM4_Q_FOUR_LEFT_V4_CLOSURE.md`.
+-This working file is outside the repository; no repository edit or publication
+-is performed by this draft.
++**Status:** proved symbolic family and corollaries on the stated domains.
++**Fixed input checkpoint:** `064d7b7d2f1e389a07e329b8e4357ba1e5895bed`.
+ 
+ ## 1. Statements, notation and new inputs
+ 
+@@ -26,7 +19,7 @@
+ E_c(0)=(c,2,1),\qquad W_c=(c,2,0).
+ $$
+ 
+-This draft proves
++This note proves
+ 
+ $$
+ \boxed{G(A\diamond E_c(0))=2\qquad(c\ge4\text{ even}),}
+@@ -54,7 +47,7 @@
+ 
+ ### 1.1 Explicit external NEW inputs
+ 
+-The separate **R proof**, planned as `CRIM4_Q_R_FOUR_RIGHT_ONES.md`, supplies
++The separate [R proof](CRIM4_Q_R_FOUR_RIGHT_ONES.md) supplies
+ exactly these two new theorems used in this document:
+ 
+ $$
+@@ -67,26 +60,16 @@
+ \tag{R.X4}
+ $$
+ 
+-They are Sections 6 and 4, respectively, of the frozen external author draft
+-
+-`/workspace/scratch/261f044369bd/r_strip_drafter_064d7b7/R_TARGET_PROOF_DRAFT.md`,
+-
+-SHA-256
+-`1556ace9bedab473081f2ef410f73a6212d313eeb8baae8567f1a65eb34dbb67`.
+-
+-These statements are new proof dependencies, not results already present at
+-the fixed repository HEAD. The R proof in turn binds the separate H/K input
+-
+-`/workspace/scratch/261f044369bd/q_r_replacement_draft.md`,
+-
+-SHA-256
+-`95c478316907b8741ecbb61469797549ae59ab86b692cec53825460513e2e668`,
+-
+-planned as `CRIM4_Q_R_SHORT_REPLACEMENTS.md`. That note supplies
+-G(3,0,d,2,1)=2 for odd d>=3 and G(3,0,c,3)=2 for even c>=2.
+-The present proof uses those H/K statements only through (R.E) and (R.X4).
+-It does not reprove, independently grade, or silently broaden either external
+-author draft. Independent review of the full chain remains a separate step.
++They are Sections 6 and 4, respectively, of the R proof, SHA-256
++`61a4b86341226b55961f5a11fa519b7424577c3a3bfcd22c3ea6f988b6b91e6d`.
++
++These are new proof dependencies, proved after the fixed repository HEAD.
++The R proof in turn uses the separate [H/K proof](CRIM4_Q_R_SHORT_REPLACEMENTS.md),
++SHA-256 `0dfd7590f0311656dbbdbfd155fad7b82177a350ecc77bfb89e5489b4599de91`,
++which supplies G(3,0,d,2,1)=2 for odd d>=3 and G(3,0,c,3)=2 for even c>=2.
++The present proof uses H/K only through (R.E) and (R.X4).
++The [closure audit](../audit/CRIM4_Q_V4_CLOSURE_REVIEW.md) records the separate
++authorship, independent verification and exact draft-to-publication bindings.
+ 
+ ### 1.2 Fixed inputs, with exact domains
+ 
+@@ -273,8 +256,7 @@
+ \boxed{G(X_d(4,4))=2\quad\text{for every odd }d\ge5.}
+ $$
+ 
+-In particular G(X_5(4,4))=2. This is the conclusion of the author proof chain,
+-not a statement that the independent review has already been completed.
++In particular G(X_5(4,4))=2.
+ 
+ For even c>=4, the legal left-interface merge in X_c(5,4) combines the fifth
+ left 1 with c:
+@@ -295,7 +277,7 @@
+ 1. Fixed repository inputs, including the completed v=2 base, DC E/W values,
+    prefix contractions, Closure F values, and the corrected V4 reduction.
+ 2. Separately authored H/K replacements, followed by the external R E(0),
+-   short R J and R X-at-v=4 proof; this draft imports only (R.E) and (R.X4).
++   short R J and R X-at-v=4 proof; this note imports only (R.E) and (R.X4).
+ 3. The restricted R/A NN value-one proof in Section 2, which itself needs
+    only fixed W inputs and prefix contractions.
+ 4. The complete A E(0) mex in Section 3, using (R.E) but neither (R.X4) nor
+@@ -320,9 +302,7 @@
+ 
+ ## 7. Frozen source manifest
+ 
+-Fixed sources below are relative to
+-`/workspace/scratch/261f044369bd/open-math-research`
+-at HEAD `064d7b7d2f1e389a07e329b8e4357ba1e5895bed`.
++Fixed source paths below are relative to the repository root at HEAD `064d7b7d2f1e389a07e329b8e4357ba1e5895bed`.
+ 
+ | Abbreviation | Fixed source | SHA-256 |
+ |---|---|---|
+@@ -336,12 +316,9 @@
+ | DC | research/CRIM4_Q_DC_PREFIX_X_STRIPS.md | e9971dfa4d6a519c3337f92ab5ca858f82d3c5a66ef0d40566271a808ce27ccf |
+ | Current V4 | research/CRIM4_Q_FOUR_LEFT_V4_REDUCTION.md | b3f15d725cbbe35bd3c2f9a1e04a28e5606a59d4f441735b301dfc106646000c |
+ 
+-The separately frozen NEW author sources are:
+-
+-| Input | Frozen scratch source | SHA-256 |
+-|---|---|---|
+-| R.E and R.X4 | /workspace/scratch/261f044369bd/r_strip_drafter_064d7b7/R_TARGET_PROOF_DRAFT.md | 1556ace9bedab473081f2ef410f73a6212d313eeb8baae8567f1a65eb34dbb67 |
+-| Transitive H/K input to the R proof | /workspace/scratch/261f044369bd/q_r_replacement_draft.md | 95c478316907b8741ecbb61469797549ae59ab86b692cec53825460513e2e668 |
+-
+-No statement of review acceptance is attached to these hashes. They identify
+-the exact author artifacts that the downstream derivation uses.
++The separate new proof inputs are:
++
++| Input | Published proof | SHA-256 |
++|---|---|---|
++| R.E and R.X4 | [CRIM4_Q_R_FOUR_RIGHT_ONES.md](CRIM4_Q_R_FOUR_RIGHT_ONES.md) | `61a4b86341226b55961f5a11fa519b7424577c3a3bfcd22c3ea6f988b6b91e6d` |
++| Transitive H/K input | [CRIM4_Q_R_SHORT_REPLACEMENTS.md](CRIM4_Q_R_SHORT_REPLACEMENTS.md) | `0dfd7590f0311656dbbdbfd155fad7b82177a350ecc77bfb89e5489b4599de91` |

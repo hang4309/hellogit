@@ -1,0 +1,28 @@
+Proof bytes: all three input SHA-256 values match their frozen independent-verification bindings
+Fixed sources: 14 byte hashes match Git objects at 064d7b7d2f1e389a07e329b8e4357ba1e5895bed; no old program executed
+DFA protected ends: complete reachable product states=[(2, 0), (4, 1), (5, 1), (8, 0)]; NN acceptance iff total length even; EE fixes 2,4,5,8
+OAE prefixes bare/S/D/R/C/A: their DFA states synchronize to 2 after EE
+R T-prefix children: d=5+2h, arbitrary (EN)^t; EE closure={8} before N, EN closure={5}, terminal EEN state={2}; all t>=0 covered
+V: c=2+2h, h>=0; raw operations=7, distinct children=6, exact witnesses=[0, 2], every child avoids 1; value=1
+T_fixed: fixed symbolic base; raw operations=6, distinct children=4, exact witnesses=[0, 2], every child avoids 1; value=1
+L_fixed: fixed symbolic base; raw operations=5, distinct children=4, exact witnesses=[0, 1, 2], every child avoids 3; value=3
+B_fixed: fixed symbolic base; raw operations=6, distinct children=4, exact witnesses=[0, 1, 3], every child avoids 2; value=2
+K_base: c=2; raw operations=7, distinct children=6, exact witnesses=[0, 1], every child avoids 2; value=2
+K_step: c=4+2h, h>=0; raw operations=7, distinct children=6, exact witnesses=[0, 1], every child avoids 2; value=2
+K induction: c=2 base plus c=4+2h step covers all even c>=2, with rank decrease 2
+HN: d=3+2h; whole word ends exactly NN; raw operations=8, distinct children=6, exact witnesses=[0], every child avoids 1; value=1
+H: d=3+2h, h>=0; K minimum c=2 included; raw operations=9, distinct children=8, exact witnesses=[0, 1], every child avoids 2; value=2
+R_L_lower2: d=5+2h; specified final deletion/decrement legally reach exact values 0 and 1; only lower bound >=2 used
+R_T1: d=5+2h, t=1; raw operations=10, distinct children=10, exact witnesses=[0], every child avoids 1; value=1
+R_T2: d=5+2h, t=2; raw operations=12, distinct children=12, exact witnesses=[0], every child avoids 1; value=1
+R_J: d=5+2h, h>=0; final decrement is NNN; raw operations=11, distinct children=10, exact witnesses=[0, 1], every child avoids 2; value=2
+R_W: c=4+2h, h>=0; whole word ends exactly NN; raw operations=9, distinct children=8, exact witnesses=[0], every child avoids 1; value=1
+R_E: c=4+2h, h>=0; H minimum d=3 included; raw operations=10, distinct children=10, exact witnesses=[0, 1], every child avoids 2; value=2
+R_X4: d=5+2h, h>=0; exactly four right ones; raw operations=14, distinct children=14, exact witnesses=[0, 1], every child avoids 2; value=2
+W suffix: exactly four distinct children from five operations; all begin EE and end in accepting DFA states for bare/R/A
+A_W: c=4+2h, h>=0; exact NN suffix, finite R-then-A contraction; raw operations=13, distinct children=12, exact witnesses=[0], every child avoids 1; value=1
+A_E: c=4+2h, h>=0; old X2 endpoint d=3 included; raw operations=14, distinct children=14, exact witnesses=[0, 1], every child avoids 2; value=2
+Accepted v4 ledger: imported 15 exclusions and 0/1 witnesses unchanged; checked only remaining M12/M23/M78 legal replies; X_d(4,4)=2 for d=5+2h
+Corollary: X_c(5,4) -> X_(c+1)(4,4) by the one left-interface merge; c=4+2h implies c+1>=5 odd; parent !=2
+Observed totals: 16 complete new-family certificates; 70 specified legal replies; 67 symbolic DFA identities; no sampled parameter grid
+VERDICT: all stated new-family proof obligations verified, relative to the accepted fixed mathematical inputs; no P0/P1/P2 mathematical finding

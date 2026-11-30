@@ -3,6 +3,11 @@
 Date: 30 November 2026 (UTC+8).
 Fixed input checkpoint: `58318f773fc9d1d340ce6a120122b224ab9d7089`.
 
+**Historical correction scope:** the fifteen/three ledger below was
+published before the later [complete v=4 closure](CRIM4_Q_V4_CLOSURE_REVIEW.md).
+The M6,7 reply remains valid; the new record supplies the other three
+exclusions. Original reviewer/verifier records remain byte-preserved.
+
 ## Corrected claim
 
 The user identified the missed one-step reply
@@ -36,7 +41,7 @@ the correction, and the fresh Verifier did not use the Reviewer's report.
 | Artifact | SHA-256 |
 |---|---|
 | [Final one-step proof](../research/CRIM4_Q_V4_CENTRAL_MERGE_REPLY.md) | `ea15228d5ef25c17dc8f8ffde8f9797dc8173fea3d9c8fb65db2ac6bdcc0fb9d` |
-| [Corrected eighteen-child table](../research/CRIM4_Q_FOUR_LEFT_V4_REDUCTION.md) | `b3f15d725cbbe35bd3c2f9a1e04a28e5606a59d4f441735b301dfc106646000c` |
+| [Corrected eighteen-child table at 064d7b7](https://github.com/hang4309/open-math-research/blob/064d7b7d2f1e389a07e329b8e4357ba1e5895bed/research/CRIM4_Q_FOUR_LEFT_V4_REDUCTION.md) | `b3f15d725cbbe35bd3c2f9a1e04a28e5606a59d4f441735b301dfc106646000c` |
 | [Reviewer record](CRIM4_Q_M67_DIRECT_MERGE_REVIEWER.md) | `1e7dc845be9ba0c0dbdf8d0a3ef4fa4eee9d2f57e807ee21d984bc4a562df25b` |
 | [Fresh Verifier and scope record](CRIM4_Q_M67_DIRECT_MERGE_VERIFIER.md) | `75c8705083fbe4ac8c52a1b98298525a88bfc50c491cf5126d2059574ece895b` |
 
@@ -53,13 +58,13 @@ tests, or reprove earlier lemmas. No new checker suite is needed to
 establish this one-step consequence. The complete option list and
 other seventeen row classifications are unchanged.
 
-## Current scope and historical records
+## Scope at the correction checkpoint and historical records
 
-The current summary is [Q Section 16](../research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#16-a-direct-central-merge-leaves-three-exclusions-30-november-2026).
-Section 15 is explicitly historical. The current proof plan, boundary
-pointer and HANDOFF all use the three-child ledger. The selected R
-candidate and remaining S4-prefixed E candidate are still unproved;
-general Q and the staircase claim remain open.
+The summary for this historical correction is [Q Section 16](../research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#16-a-direct-central-merge-leaves-three-exclusions-30-november-2026).
+At that checkpoint the proof plan, boundary pointer and HANDOFF used
+the three-child ledger, and the selected R and S4-prefixed E targets
+were unproved. The later closure now proves the R target and uses a
+different short E(0) reply. General Q and the staircase remain open.
 
 The older raw audit reports, scripts and observations retain their
 original bytes. The [prior audit index](CRIM4_Q_V4_PROGRESS_REVIEW.md)

@@ -6,8 +6,11 @@ Date: 30 November 2026 (UTC+8).
 in [ced35bb](https://github.com/hang4309/open-math-research/commit/ced35bb71c8fa1f4bea18d555b0611d37235afc1).
 Their fourteen-closed/four-open ledger was subsequently corrected when the
 user identified M6,7's direct merge to the already-proved v=2 base. The
-current count is fifteen/three; see the
+intermediate count became fifteen/three; see the
 [independent correction record](CRIM4_Q_M67_DIRECT_MERGE_REVIEW.md).
+The subsequent [v=4 closure audit](CRIM4_Q_V4_CLOSURE_REVIEW.md)
+records the final three replies and the proved parent value. This
+historical audit does not certify those later proofs.
 The original reports, scripts, observations, and recorded hashes are preserved.
 The current reduction note has changed; its archived hash below refers to
 the linked fixed-commit version. The other three mathematical notes are unchanged.
