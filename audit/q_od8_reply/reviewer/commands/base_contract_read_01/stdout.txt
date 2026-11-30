@@ -1,0 +1,168 @@
+# Q module: closing the four-left-one base and two restricted F families
+
+**Proof inputs:** the Q notes at
+[06c127f](https://github.com/hang4309/open-math-research/commit/06c127f867f866950712377ec5a25139c9a8f7f0).
+The preceding audit and documentation corrections are in
+[cfbce8c](https://github.com/hang4309/open-math-research/commit/cfbce8cdcc91f74368b9e0dc856d51dada21d583).
+
+**Result:** the explicit handoff condition `G(1,1,1,1,3,0,1)!=2`
+is proved below. It closes the existing four-left-one F induction and
+also gives both restricted F domains and the even-spike exclusion in
+Section 7. The full even-even X5 theorem and exact Q=3 remain open.
+
+The argument uses complete symbolic mex lists and unbounded inductions.
+It uses no recursive SG enumeration or finite parameter sweep. The
+previously established public P/N theorem remains an attributed input.
+No Lean formalization of these Q results is claimed.
+
+## Result and proof inputs
+
+Put
+$$
+ B=(1,1,1,1,3,0,1),\qquad C_*=(1,1,1,1,2,0,1).
+$$
+We prove $G(C_*)=2$. Since decrementing B's central 3 reaches
+C_*, the resulting exclusion is $G(B)\ne2$.
+
+The proof uses complete option lists, explicit single-move replies, and
+the already-proved Q inputs. Section 4A proves the last exceptional-child
+exclusion directly; the old finite one-domino certificate is not an input.
+
+Notation for those notes:
+
+- **Old:** [positive auxiliary lemmas](CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md).
+- **S2:** [two-left-one lemmas](CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md).
+- **Four:** [four-left-one reduction](CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md).
+
+Conjugation preserves G, reverses the boundary word, and swaps E and N.
+All positions use the increment encoding and its three legal move types.
+Repeated moves producing the same child are listed once.
+The P/N claims use precisely the already-adopted R07 DFA or its protected-end
+and OAE-prefix consequences from Old. No DFA reconstruction or SG recursion
+is used here.
+
+## 1. Existing values used repeatedly
+
+The following are established in Old, S2, and Four:
+
+1. $G(3,0,0,1)=2$, the bare $F_{3,2}(0)$ value from Old Theorem 4.
+2. $G(3,0,c,1)=2$ for positive even c (Four I.4.1), in particular c=2.
+3. $G(3,0,c)=0$ for positive even c, and $G(3,0,d)=3$ for odd
+   d>=3 (Four II.4 / elementary protected-end and complete option arguments).
+   Also $G(3,0,1)=3$, by conjugation to $(1,2,0,0)$ or by the
+   complete options $(2,0,1)=1,(3,0,0)=0,(3,1)=0,(3,0)=2$.
+4. $G(2,0,c)=1$ for positive odd c and 2 for positive even c
+   (Four I.2 / III.2).
+5. $G(2,0,d,0)=2$ for positive odd d, including d=1
+   (Four III.2); positive even d gives 0.
+6. $G(1,0,2,0)=2$, $G(1,0,0,2,0)=1$,
+   $G(1,1,1,0)=2$, and $G(3,1,1)\ge4$
+   (Four III.1--2 and I.3).
+7. $G(2,2,0)=2$ (Four I.4.2), and $G(3,3,0)=1$:
+   for the latter, all deletions except the final two Ns retain protected
+   EE/NN ends at even length, while those two Ns each give $(3,3)$,
+   which is P. Thus every option is P.
+8. $G(1,1,2)=G(1^4,2)=2$ by the row formulas in S2.2.2 and Four II.
+9. $G(1,1,4,0,1)=2$ by S2.3; its domain includes c=4, q=0.
+10. $G(1,1,0,0,c)=1$ for positive odd c and 2 for positive even c
+    (Four I.6).
+
+The 3-by-3 rectangle $3,0,0$ has value 0, by its even-length protected
+ends. Its value is not 1; the complete mex for $3,0,1$ in item 3 is
+therefore $\operatorname{mex}\{0,1,2\}=3$.
+
+## 2. Two SG-1 helpers
+## 6. Consequences of the existing reduction
+
+The exclusion (5.2), together with Four Part IV, immediately yields
+$G(1^4,4,1^q,0,1)=2$ for every q>=0, and therefore
+$G(Q(4,b))\ne2$ for every b>=1 (b=1 was already proved by the row formula).
+Those consequences use the prior complete equivalence and q-induction;
+their complete arguments remain in Four. The remaining general X5
+theorem and exact Q=3 are not implied.
+
+## 7. Two restricted-F families and the even-spike exclusion
+
+The already-proved prefix exclusions in Four I apply
+throughout the following domains; none is inferred from an arbitrary OAE
+positive-value preservation principle.
+
+### 7.1 Every positive even central c at least 4, one zero
+
+Write
+$$
+ A_c(q)=(1^4,c,1^q,0,1).
+$$
+The new base is $G(A_2(0))=2$, proved in Section 5. Induct on even c>=4
+to prove $G(A_c(0))=2$.
+
+Every prefix child is already not SG 2 by Four I.7. Dropping the final 1
+gives the P position $(1^4,c,0)$. Decrementing the final 1 gives
+$(1^4,c,0,0)$, SG 1 by Four I.1's protected-ends prefix argument.
+The remaining distinct suffix-child types are:
+
+| Child | SG-2 reply |
+|---|---|
+| $(1^4,c-1,0,1)$ | Decrement c-1 to c-2, giving $A_{c-2}(0)$ |
+| $(1^4,c,1)$ | Drop final 1 to $(1^4,c)$, SG 2 by Four II |
+
+At c=4 the first target is the newly proved A_2(0); for larger even c it
+is the earlier c-step. Thus the complete mex proves $G(A_c(0))=2$
+for every even c>=4.
+
+For each fixed such c, induct on q>=1. The prefix exclusions and the
+zero/one witnesses are unchanged. The entire q-induction repair table
+of Four Part IV is a word identity for any such c: central decrement
+is repaired by merging its first following 1; an internal decrement by
+merging away the new zero; central or internal merge by decrementing the
+new increment; and old-zero removal by decrementing the penultimate tail
+1. Every repair reaches $A_c(q-1)$, including q=1. Therefore
+$$
+ \boxed{G(1^4,c,1^q,0,1)=2
+ \quad(c\ge4\text{ even},\ q\ge0).}
+\tag{7.1}
+$$
+No q>=1 assertion at c=2 is made by this corollary.
+
+### 7.2 Every odd central d at least 5, two zeros
+
+Write
+$$
+ B_d(q)=(1^4,d,1^q,0,0,1).
+$$
+At q=0 its prefix children avoid 2 by Four I.7. Its final drop and
+final decrement are respectively SG 0 and SG 1 by the same protected-end
+OAE-prefix arguments. Its other distinct suffix children are:
+
+| Child | SG-2 reply |
+|---|---|
+| $(1^4,d-1,0,0,1)$ | Merge adjacent zeros to $A_{d-1}(0)$ |
+| $(1^4,d,0,1)$ | Decrement d to reach $A_{d-1}(0)$ |
+
+Because d-1>=4 is even, both targets belong to the proved domain (7.1).
+This proves $G(B_d(0))=2$.
+
+For q>=1 use the complete fixed-k=2 F repair table already proved in
+S2.3 / Four I.7: central and internal decrements or merges restore
+q-1, and merging away one old zero is repaired by decrementing the last
+preceding 1, creating a second zero. The prefix S4 remains fixed and
+every recursive reply is $B_d(q-1)$. Hence
+$$
+ \boxed{G(1^4,d,1^q,0,0,1)=2
+ \quad(d\ge5\text{ odd},\ q\ge0).}
+\tag{7.2}
+$$
+
+### 7.3 The resulting even-spike exclusion strip
+
+For every even c>=4 and b>=1,
+$$
+ \boxed{G(X_c(4,b))\ne2.}
+\tag{7.3}
+$$
+If b=1, drop the final 1 to $(1^4,c)$, SG 2 by Four II. If b>=2,
+decrement the penultimate right-side 1 to obtain
+$A_c(b-2)=(1^4,c,1^{b-2},0,1)$, SG 2 by (7.1).
+
+This is an exclusion, not an exact value for X_c(4,b), and it does not
+establish all other no-two conditions of the main even-even X5 target.

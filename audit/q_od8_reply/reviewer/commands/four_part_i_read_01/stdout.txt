@@ -1,0 +1,310 @@
+# Q module: the four-left-one reply lemma reduces to one explicit position
+
+**Parent checkpoint:** PR #5 at
+[23ad8b3](https://github.com/hang4309/open-math-research/commit/23ad8b37166d35e1f6aba6aaddc140eaa398dce0).
+
+**Current status:** the proposed equality
+$$
+G(1^4,4,1^q,0,1)=2\qquad(q\ge0\text{ even})
+$$
+remains **unproved**. This note proves that it is equivalent to the
+single explicit exclusion
+$$
+\boxed{G(1,1,1,1,3,0,1)\ne2.}
+$$
+If this exclusion holds, the F equality follows for every q>=0,
+including odd q. The exclusion itself is not claimed here.
+
+The proved new ingredients are:
+
+1. The complete paired-prefix reply closure for S4, with exact
+   restricted F values after the three required smaller prefixes.
+2. The unbounded row formula
+   $G(1^4,c)=1$ for positive odd c and $=2$ for positive even c.
+3. The unbounded exact value $G(1,2,1,d,0)=2$ for odd d>=3,
+   which disproves the proposed helper $G(1^4,d,0)=2$.
+4. The exact equivalence above, with every other mex condition and
+   the whole q-induction closed.
+
+Throughout, G is normal-play SG, $X_d(a,b)=(1^a,d,1^b)$, and
+meld is boundary-word concatenation. The legal increment moves are
+positive decrement with leading-zero trimming, adjacent merge,
+and final-increment deletion. All reasoning is symbolic; no recursive
+SG enumeration or finite parameter sweep is used.
+
+**Fixed positive-value inputs.** “Old” denotes
+[CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md at the parent](https://github.com/hang4309/open-math-research/blob/23ad8b37166d35e1f6aba6aaddc140eaa398dce0/research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md),
+and “S2 note” denotes
+[CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md at the parent](https://github.com/hang4309/open-math-research/blob/23ad8b37166d35e1f6aba6aaddc140eaa398dce0/research/CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md).
+The complete P/N input is the pinned public
+[R07 theorem](https://github.com/raghavs1729/Research-Math/blob/2fbe0ded702af68698f28916cbdf5a5f3521caef/2026-11-number-theory-q-series/07-other/conj-sweep/R07-crim.md).
+Ordinary hook values are the already published Theorem 19 of
+[Bašić–Gottlieb–Krnc, CRIM](https://arxiv.org/abs/2606.16828v1).
+These source results are inputs, not new claims of this project.
+
+**Reading convention.** Each of Parts I--III has local auxiliary
+names and local section/equation numbers. An unqualified reference
+to “Section 2”, for example, means Section 2 of that part. These
+auxiliary names do not import any formula from the earlier T/U/V
+research modules. Part IV combines the parts and states the exact
+remaining obligation.
+
+## Part I. The complete prefix reply closure
+
+This part supplies the symbolic prefix closure at parent 23ad8b3. It contains no finite
+SG recursion or parameter sweep. The claims below are auxiliary to
+F after S4; they do not assert that the remaining S4 q=0 base is proved.
+
+Let F_{d,k}(q)=(d,1^q,0^k,1). The only F domains lifted through
+the new prefixes are (c even >=4,k=1) and (d odd >=5,k=2),
+with q>=0. Bare F may use the full already proved Old Theorem 4
+domain; in particular the U_2 base below uses bare F_{3,2}(0). Write
+S=S2=(1,1), D=(2,0), R=(3,1), C=(1,1,0,0), and A=S4=(1,1,1,1).
+These are all OAE. Bare F and S meld F have already been proved SG 2
+on these domains in the two preceding proof notes.
+
+### 1. The exact prefix contraction closure
+
+Pair E letters by adjacent column indices and N letters by adjacent
+row indices. The following table gives every resulting prefix after
+a pair; a displayed leading E-run joins the first suffix increment.
+Here E_i and N_i are numbered by their occurrences from left to right
+in the boundary word. In particular N_i uses bottom-to-top row order,
+not the top-to-bottom row numbering sometimes used in the source.
+
+| Original prefix | Paired E deletions | Paired N deletions |
+|---|---|---|
+| D=EENN | empty (leading NN trimmed) | EE spill, so d becomes d+2 |
+| R=EEENEN | S after deleting E1,E2; D after deleting E3,E4 | EEEE spill, so d becomes d+4 |
+| C=ENENNN | empty (leading NNNN trimmed) | S after deleting N3,N4; D after deleting N1,N2 |
+| A=(EN)^4 | S after deleting E1,E2; C after deleting E3,E4 | S with EE spill after deleting N3,N4; R after deleting N1,N2 |
+
+Each deletion is legal in the whole meld. A remaining paired E has
+suffix N's to its right and cannot be lost by trailing-E trimming;
+leading-N trimming cannot remove it. A paired N remains after a first
+N deletion because an E remains to its left. This argument includes
+prefix/suffix interface merges.
+
+Thus D-prefix child exclusion uses only bare F; R and C use D,S and
+bare F; and A uses R,C,S. All spills are even, preserving the stated
+F parameter domains. The supporting class {empty,S,D,R,C,A} is closed
+under this pairing; arbitrary OAE prefixes are not being assumed neutral.
+
+For zero/one witnesses, every such prefix is OAE, so a P suffix beginning
+EE stays P. If a suffix begins EEE and ends NNN with odd length, all its
+options are P with initial EE. Its meld with D,R,C,A is SG 1, by the same
+prefix pairing and induction along the finite contraction table above
+(all bare and S values are already 1). This supplies the one witnesses
+for all F positions below. Alternatively the general OAE pair proof
+from Old Section 3 adapts verbatim to this protected-ends suffix class.
+
+### 2. D-prefix F is fully proved
+
+For positive c put A_c=(2,0,c). Its complete option list is
+(1,0,c), A_{c-1}, (2,c), (2,0). Both two nonrecursive long helpers have
+value 3 for odd c and 0 for even c by the preceding S2 note Section 2.2.
+The last is P. The boundary A_0=(2,0,0) is a width-two odd-height
+rectangle of SG 2. Hence A_1 has mex {0,2,3}=1, and parity induction gives
+
+G(2,0,c)=1 for odd c, and 2 for even c>=2.
+
+For positive even e, (2,0,e,0) is P by protected ends. For odd e>=3
+its complete options are
+(1,0,e,0), (2,0,e-1,0), (2,e,0), (2,0,e).
+The first three are P: the first by the known ENN E^odd NN DFA identity,
+the second and third by protected ends. The last is 1 by the preceding
+row identity. Thus
+
+G(2,0,e,0)=2 for odd e>=3.
+
+Now every D-prefix move in D meld F has a bare SG-2 reply by Section 1.
+For q=0, even c,k=1, the two other suffix children D meld (c-1,0,1)
+and D meld (c,1) can drop their final 1 to the two just-proved SG-2
+helpers. For odd d>=5,k=2, central decrement then merging one zero
+reaches the already proved D meld F_{d-1,1}(0), and the other suffix
+child drops its final 1 to D meld (d,0) of SG 2.
+For q>=1 the old complete F response list preserves D and replies to
+q-1. Along with the zero and one witnesses this proves
+
+G(D meld F_{c,1}(q))=2 (even c>=4),
+G(D meld F_{d,2}(q))=2 (odd d>=5), for every q>=0.
+
+### 3. Why the old R base replies fail
+
+Let A_c=(3,1,c). For even c>=2 all nonrecursive options
+(2,1,c), (3,0,c), (4,c), (3,c+1), and (3,1) are P, by the DFA.
+Therefore G(A_c)=mex{0,G(A_{c-1})}.
+
+For odd c>=1, A_c has explicit options of values 0,1,2,3:
+0 by dropping c to (3,1); 1 by decrementing c to A_{c-1};
+2 by merging the last two increments to (3,c+1);
+3 by merging the first two to (4,c).
+At c=1 the value-1 option is A_0=(3,1,0)=Y_3(1), already SG 1.
+The two-row assertions used here are elementary complete mexes:
+(3,positive even) has decrement children P and row children 1,
+so is 2; (4,positive odd) has decrement children P and row children
+1,2, so is 3. The P assertions follow from the fixed two-run DFA.
+Induction consequently gives
+
+G(3,1,c)=1 for even c>=2, and G(3,1,c)>=4 for odd c>=1.
+
+Moreover G(3,1,e,0)=1 for odd e>=3. Every deletion except the last
+two N's preserves EE and NN and gives even length, hence P; either
+exceptional deletion gives A_e>=4. Even e gives P by protected ends.
+Thus R meld even-row and R meld odd-width-two-row-rectangle both have
+value 1, not 2. The old q=0 proof cannot be copied. The next section
+supplies different SG-2 replies.
+
+### 4. Three replacement SG-2 families for R
+
+We use fresh auxiliary names only within this Q proof:
+U_c=(3,0,c,1), V_c=(3,c,0,1), for even c>=2;
+W_e=(3,0,e,0,1), for odd e>=3.
+
+#### 4.1 U_c has value 2
+
+Dropping its last 1 gives (3,0,c), P by the DFA. Decrementing its last
+1 gives (3,0,c,0) of SG 1: all nonterminal-N deletions give protected
+P words, and either terminal-N deletion returns (3,0,c), also P.
+The remaining complete suffix moves have SG-2 replies:
+
+| Child | Reply |
+|---|---|
+| (2,0,c,1) | Drop last 1 to (2,0,c), SG 2 by Section 2 |
+| (3,0,c-1,1), c>=4 | Decrement c-1 to c-2, reaching U_{c-2} |
+| (3,0,1,1), c=2 | Decrement penultimate 1 to F_{3,2}(0) |
+| (3,c,1), obtained by merging away zero | Drop last 1 to (3,c), SG 2 |
+| (3,0,c+1) | Drop c+1 to (3,0), SG 2 |
+
+Both merges adjacent to the zero give the same child. Induction on
+even c starting at 2 proves G(U_c)=2 without an assumed finite value.
+
+#### 4.2 V_c has value 2
+
+Zero and one witnesses are obtained by dropping or decrementing the
+final 1, using protected ends. For every even c>=2, (2,c,0) has SG 2:
+its first-increment decrement gives (1,c,0) of value 1 (proved in S2
+note Section 2.1); its other options (2,c-1,0), (c+2,0), and (2,c)
+are P. The remaining V children have the following SG-2 replies:
+
+| Child | Reply |
+|---|---|
+| (2,c,0,1) | Drop last 1 to (2,c,0) |
+| (3,c-1,0,1), c>=4 | Decrement c-1 to reach V_{c-2} |
+| (3,1,0,1), c=2 | Merge 3 and 1 to F_{4,1}(0) |
+| (c+3,0,1) | Drop last 1 to odd-width rectangle (c+3,0) |
+| (3,c,1), obtained by merging away zero | Drop last 1 to (3,c), SG 2 |
+
+This is again a closed induction on even c from the symbolic c=2 base.
+
+#### 4.3 W_e has value 2
+
+The last-1 drop and decrement give respectively protected SG 0 and 1.
+The remaining complete child types and SG-2 replies are:
+
+| Child | Reply |
+|---|---|
+| (2,0,e,0,1) | Drop last 1 to (2,0,e,0), Section 2 |
+| (3,0,e-1,0,1) | Merge the first zero away to V_{e-1} |
+| (3,e,0,1), obtained by merging the first zero | Decrement e to V_{e-1} |
+| (3,0,e,1), obtained by merging the second zero | Decrement e to U_{e-1} |
+
+Here e-1>=2 is even, so every U/V call is in its proved domain,
+including e=3. In particular the first reply for the middle-decrement
+child must NOT be replaced by a call to D meld F_{e-1,1}(0): that would
+be outside the proved domain at e=3. The displayed V reply avoids it.
+Thus G(W_e)=2 for every odd e>=3.
+
+### 5. R-prefix F is fully proved
+
+Prefix children avoid 2 by Section 1 and the established bare/S/D F
+values. Zero and one witnesses hold by protected ends (R itself
+starts EEE), or by the general prefix witness argument in Section 1.
+For q=0, even c>=4,k=1, the two other suffix children are
+(3,1,c-1,0,1) and (3,1,c,1). Decrement the R-increment 1 in each:
+this reaches W_{c-1} and U_c, respectively, both SG 2.
+For q=0, odd d>=5,k=2, the central-decrement child can merge away one
+zero to R meld F_{d-1,1}(0), already proved 2. The other suffix child
+(3,1,d,0,1) decrements the R-increment 1 to W_d of SG 2.
+For q>=1 the old complete F response list preserves R and replies to
+q-1. Hence both restricted R-prefix F families have value 2 for all q.
+
+### 6. C-prefix row and rectangle inputs
+
+The ordinary hook formula used here is the published elementary CRIM
+formula: a hook with both height and width greater than one has value
+0 when their parities agree and 3 when they differ. This is Theorem 19
+of the source paper, not a new research claim. It also follows directly
+by the usual height+width induction.
+
+Set M_c=(2,0,0,c) and N_c=(1,1,0,c), c>=1. M has options
+(1,0,0,c), M_{c-1}, (2,0,c), (2,0,0).
+The hook has value 0 for odd c and 3 for even c; the third option has
+value 1 for odd c and 2 for even c; the last is a width-two height-three
+rectangle of SG 2. M_0=(2,0,0,0) is P. Thus parity induction gives
+G(M_c)=3 for odd c and 0 for even c.
+
+The complete N options are
+(1,0,c), (1,0,0,c), N_{c-1}, (2,0,c), (1,1,c), (1,1,0).
+The first two hook values are respectively 3/0 and 0/3 (odd/even c).
+The next two nonrecursive helpers after N_{c-1} both have odd value 1
+and even value 2, and (1,1,0)=3. N_0=C is OAE, hence P. Therefore
+G(N_c)=2 for odd c and 1 for even c, by induction.
+
+Let A_c=C meld (c)=(1,1,0,0,c). Its complete options are
+(1,0,0,c), (1,0,0,0,c), M_c, N_c, A_{c-1}, C.
+The two hooks have values (0,3) for odd c and (3,0) for even c.
+Together with M,N and C, the nonrecursive values are {0,2,3} for odd c
+and {0,1,3} for even c. A_0=(1,1,0,0,0) is conjugate to (4,1),
+already proved SG 3. This closes the recurrence and proves
+
+G(C meld (c))=1 for odd c, and 2 for positive even c.
+
+Let B_e=C meld (e,0). For positive even e, it is P by OAE-prefix
+preservation of the EE-initial P suffix. For odd e>=3, all options
+and their exclusions are:
+
+| Child | Information |
+|---|---|
+| (1,0,0,e,0) | Has SG-2 reply: decrement leading 1 and trim to (e,0) |
+| (1,0,0,0,e,0) | P: ENNNN -> state 7, E^odd ->8, NN ->2 |
+| (2,0,0,e,0) | P by even-length protected ends |
+| (1,1,0,e,0) | Has SG-2 reply: merge first two 1s to (2,0,e,0) |
+| C meld (e-1,0) | P by the even case |
+| C meld (e) | SG 1 by the just-proved row formula |
+
+Thus 0 and 1 occur and all options avoid 2. Consequently
+G(C meld (e,0))=2 for odd e>=3.
+
+### 7. C-prefix F and the S4 prefix-move condition
+
+Every C-prefix child of C meld F avoids 2 by Section 1, using the
+bare/S/D F values. For q=0, even c,k=1, the two other suffix children
+can drop their last 1 to C meld (c-1,0) and C meld (c), both proved 2
+in Section 6. For q=0, odd d>=5,k=2, central decrement and a zero merge
+reach the proved C meld F_{d-1,1}(0); the other child drops its last 1
+to C meld (d,0), also 2. For q>=1 the old F response table preserves C
+and reduces q by one. Zero and one witnesses are given in Section 1.
+Hence both restricted C-prefix F families are SG 2 for every q>=0.
+
+The table in Section 1 now proves an unconditional statement about
+A=S4 meld F on either restricted domain: **every move in the S4 prefix
+has an SG-2 reply**. These replies are S meld F, C meld F,
+S meld F with first increment raised by 2, and R meld F. All are proved.
+
+The target S4-prefix theorem itself is not proved by this part.
+At q=0, even c>=4,k=1, after zero and one witnesses and the complete
+prefix exclusions, only two suffix children remain:
+
+S4 meld (c-1,0,1), and S4 meld (c,1).
+
+At c=4 these are exactly (1^4,3,0,1) and (1^4,4,1).
+Each still needs a no-SG-2 proof. The old responses dropping final 1
+would require SG 2 for S4 meld (3,0) and S4 meld (4), respectively;
+those values have not been assumed here. Part II proves the even-row value; Part III refutes the odd-rectangle value. If these two c=4 child
+exclusions are proved, the old q-induction plus the already closed
+prefix condition proves G(1^4,4,1^q,0,1)=2 for every q>=0, in particular
+for the even q required by the selected route.
+
+## Part II. Exact row values after S4
+

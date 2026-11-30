@@ -1,0 +1,53 @@
+### 3.2 The D base: $(2,0,2,0,1)$
+
+Its distinct options and exclusions are:
+
+| Child | Information / SG-2 reply |
+|---|---|
+| $(1,0,2,0,1)$ | Drop final 1 to $(1,0,2,0)$, SG 2 |
+| $(2,0,1,0,1)$ | Drop final 1 to $(2,0,1,0)$, SG 2 |
+| $(2,0,2,0,0)$ | SG 1, as justified below |
+| $(2,2,0,1)$ | Drop final 1 to $(2,2,0)$, SG 2 |
+| $(2,0,2,1)$ | Drop final 1 to $(2,0,2)$, SG 2 |
+| $(2,0,2,0)$ | P by protected ends |
+
+For its one option, $(2,0,2,0,0)$ is conjugate to $(3,0,2,0)$.
+Every deletion from the latter except its last two Ns retains EE/NN and
+makes even length. Each of those last two deletions gives $(3,0,2)$,
+also P. Thus all of its children are P, proving value 1.
+The displayed option list supplies 0 and 1 and excludes 2, proving
+$G(D\diamond W)=2$.
+
+### 3.5 Two minor K-boundary helpers
+
+First,
+$$
+ G(1,0,0,0,2,0)=2.
+\tag{3.1}
+$$
+Its distinct children are $(2,0)$, $(1,0,0,0,1,0)$,
+$(1,0,0,2,0)$, and $(1,0,0,0,2)$.
+Their values are respectively 0,0,1,0. The second is P from the DFA
+chain ENNNN to state 7, then E to 8, then NN to 2. The third is
+Four III.2's B_2 value 1, and the last is the published hook value 0.
+This proves (3.1).
+
+Second,
+$$
+ G(1,1,0,0,1,0)=2.
+\tag{3.2}
+$$
+Its complete options are listed here:
+
+| Child | Information / SG-2 reply |
+|---|---|
+| $(1,0,0,1,0)$ | Decrement first 1, trim, and reach $(1,0)$, SG 2 |
+| $(1,0,0,0,1,0)$ | P by the same DFA chain |
+| $(1,1,0,0,0,0)$ | OAE, hence P |
+| $(2,0,0,1,0)$ | Even-length protected-ends P |
+| $(1,1,0,1,0)$ | Merge the first two 1s to $(2,0,1,0)$, SG 2 |
+| $(1,1,0,0,1)$ | SG 1 by the K-prefix odd-row formula in Four I.6 |
+
+This proves (3.2). It is the missing e=1 rectangle boundary, proved here
+without extending Four I.6 beyond its stated range by assumption.
+

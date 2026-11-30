@@ -1,0 +1,22 @@
+## 2. A complete all-P support S
+
+For even c>=4 put
+
+$$S_c=(2,0,0,0,c,0,0).$$
+
+Its two positive coordinates, six adjacent pairs, and drop give nine
+operations and four distinct children.
+
+| Operation(s) | Complete child | Value |
+|---|---|---:|
+| D1 | (1,0,0,0,c,0,0) | 0, DFA state 2 |
+| D5 | (2,0,0,0,c-1,0,0) | 0, DFA state 2 |
+| M12,M23,M34,M45 | (2,0,0,c,0,0) | 0, DFA state 2 |
+| M56,M67,drop | (2,0,0,0,c,0) | 0, DFA state 2 |
+
+The full-domain word identities are given below. Every option is P
+and an option exists, so the option-value set is exactly {0} and
+
+$$\boxed{G(S_c)=1\quad(c\ge4\text{ even}).}\tag{2}$$
+
+## 3. A value-one witness R for the final mex

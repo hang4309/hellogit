@@ -1,0 +1,20 @@
+PROFILE D1 (1,1,0,0,1,d,0,1) {"EE": 11, "final": 12, "minimum_exponent": 3, "q": 3, "r": 11, "u": "ENENNNEN", "v": "NNEN", "zero": false}
+PROFILE D2 (2,0,0,0,1,d,0,1) {"EE": 5, "final": 5, "minimum_exponent": 3, "q": 8, "r": 5, "u": "EENNNNEN", "v": "NNEN", "zero": false}
+PROFILE D5 (2,1,0,0,0,d,0,1) {"EE": 4, "final": 5, "minimum_exponent": 3, "q": 2, "r": 4, "u": "EENENNNN", "v": "NNEN", "zero": false}
+PROFILE D6 (2,1,0,0,1,d-1,0,1) {"EE": 5, "final": 5, "minimum_exponent": 2, "q": 5, "r": 5, "u": "EENENNNEN", "v": "NNEN", "zero": false}
+PROFILE D8 (2,1,0,0,1,d,0,0) {"EE": 8, "final": 5, "minimum_exponent": 3, "q": 5, "r": 8, "u": "EENENNNEN", "v": "NNN", "zero": false}
+PROFILE M12 (3,0,0,1,d,0,1) {"EE": 5, "final": 5, "minimum_exponent": 3, "q": 8, "r": 5, "u": "EEENNNEN", "v": "NNEN", "zero": false}
+PROFILE M23,M34,M45 (2,1,0,1,d,0,1) {"EE": 5, "final": 5, "minimum_exponent": 3, "q": 8, "r": 5, "u": "EENENNEN", "v": "NNEN", "zero": false}
+PROFILE M56 (2,1,0,0,d+1,0,1) {"EE": 5, "final": 5, "minimum_exponent": 4, "q": 5, "r": 5, "u": "EENENNN", "v": "NNEN", "zero": false}
+PROFILE M67,M78 (2,1,0,0,1,d,1) {"EE": 8, "final": 5, "minimum_exponent": 3, "q": 5, "r": 8, "u": "EENENNNEN", "v": "NEN", "zero": false}
+PROFILE drop (2,1,0,0,1,d,0) {"EE": 8, "final": 2, "minimum_exponent": 3, "q": 5, "r": 8, "u": "EENENNNEN", "v": "NN", "zero": true}
+REPLY {"parent_row": "D1", "source": "(1,1,0,0,1,d,0,1)", "reply": "M56", "target": "(1,1,0,0,d+1,0,1)", "target_value": 2, "domain": "CF even d+1>=4"}
+REPLY {"parent_row": "D2", "source": "(2,0,0,0,1,d,0,1)", "reply": "M56", "target": "(2,0,0,0,d+1,0,1)", "target_value": 2, "domain": "R even d+1>=4"}
+REPLY {"parent_row": "D5", "source": "(2,1,0,0,0,d,0,1)", "reply": "M12", "target": "(3,0,0,0,d,0,1)", "target_value": 2, "domain": "V odd d>=3, separate R2 endpoint"}
+REPLY {"parent_row": "D6", "source": "(2,1,0,0,1,d-1,0,1)", "reply": "M56", "target": "(2,1,0,0,d,0,1)", "target_value": 2, "domain": "F odd d>=3, separate CF2 endpoint"}
+REPLY {"parent_row": "M12", "source": "(3,0,0,1,d,0,1)", "reply": "D4", "target": "(3,0,0,0,d,0,1)", "target_value": 2, "domain": "V odd d>=3"}
+REPLY {"parent_row": "M23", "source": "(2,1,0,1,d,0,1)", "reply": "D4", "target": "(2,1,0,0,d,0,1)", "target_value": 2, "domain": "F odd d>=3"}
+REPLY {"parent_row": "M56", "source": "(2,1,0,0,d+1,0,1)", "reply": "D1", "target": "(1,1,0,0,d+1,0,1)", "target_value": 2, "domain": "CF even d+1>=4"}
+REPLY {"parent_row": "M67", "source": "(2,1,0,0,1,d,1)", "reply": "drop", "target": "(2,1,0,0,1,d)", "target_value": 2, "domain": "old B odd d>=3"}
+MEX E=2; exact O-D8 reply; two noncentral residuals with central premise retained.
+COUNTS main 13 raw / 10 rows / 45 affine pairs / 10 EE profiles / 8 replies / 2 orientation edges.

@@ -1,14 +1,20 @@
 # Q: the exact eighteen-child reduction for X_d(6,2)
 
-**Current update:** [Q Section 34](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#34-the-local-o-m12-child-has-value-one-1-december-2026)
-proves O's local M12 child (2,1,0,0,1,d,1,1) equal to one
-for every odd d>=3. O now has three noncentral conditions
-D2,D8,M89, with its separate central premise retained.
-This removes no original-parent row. The original ledger remains
-13/18 for odd d>=5, with D3,D4,D5,M23,M45 open; at d=3 original
-D7 remains open as well, hence 12/18. Original D4 and X5(6,2)=2
-remain unproved. The original body and initial eight-row
-accounting below are historical.
+**Current update:** [Q Section 35](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#35-a-value-two-reply-closes-the-local-o-d8-row-1-december-2026)
+proves G(2,1,0,0,1,d,0,1)=2 for odd d>=3. The actual
+O-D8 child (1,1,1,0,0,1,d,0,1) has M12 to that value-two
+target and therefore avoids two. This closes only local O-D8,
+leaving the two noncentral O rows D2,M89. Keep the central
+premise: three pointwise conditions in general, two at d=3 via
+actual O1=2; larger d needs the smaller-O equality first.
+This removes no original-parent row. The original ledger stays
+13/18 for odd d>=5 with D3,D4,D5,M23,M45 open; d=3 also
+keeps original D7 open, hence 12/18. O=2, original D4,
+X5(6,2)=2, general Q=3 and staircase remain unproved.
+The original body and its initial eight-row accounting below
+remain byte-preserved history. Continue Q, prioritizing O-D2;
+do not reopen O-D8/M12. See the [O-D8 audit](../audit/CRIM4_Q_O_D8_REVIEW.md).
+
 
 **Status:** independently reviewed for the stated auxiliary lemmas,
 conditional reductions and certificate obstructions. The target

@@ -1,11 +1,13 @@
 # CRIM Q-family: symbolic response reduction
 
-**Current checkpoint:** [Section 34](#34-the-local-o-m12-child-has-value-one-1-december-2026)
-proves G(2,1,0,0,1,d,1,1)=1 for every odd d>=3, closing
-O's local M12. The universal noncentral O residual is now three
-rows: D2,D8,M89. O=2 and original D4 remain open. Sections 30-33
-retain earlier checkpoints; their nine/eight/six/four-row current
-wording is superseded by Section 34.
+**Current checkpoint:** [Section 35](#35-a-value-two-reply-closes-the-local-o-d8-row-1-december-2026)
+proves G(2,1,0,0,1,d,0,1)=2 for every odd d>=3. O's local
+D8 child (1,1,1,0,0,1,d,0,1) has M12 to that value-two target,
+so this one row is closed. The universal noncentral O residual
+is now D2,M89, with the central pointwise premise retained.
+O=2 and original D4 remain open. Sections 30-34 retain earlier
+checkpoints; their nine/eight/six/four/three-row current wording
+is superseded by Section 35.
 
 **Target:** prove `G(Q(a,b))=3` for `a,b>=0`, `a+b` odd, `a+b>=5`, where `Q(a,b)=(1^a,4,1^b)`.
 
@@ -13,7 +15,7 @@ wording is superseded by Section 34.
 no-two exclusions remain closed and D3,D4,D5,M23,M45 remain open;
 at d=3 original D7 additionally remains open. No original-parent
 obligation is removed by this update. Bgap=Cgap=1 and the original-D4 short candidate
-(1,1,0,1,1,d,1) has G>=3 on odd d>=3. Sections 1-33 retain historical mathematics with
+(1,1,0,1,1,d,1) has G>=3 on odd d>=3. Sections 1-34 retain historical mathematics with
 explicit superseding status notes and three qualified L symbols.
 Accepted original M34, D6, D8, M12 and D7 within its domain are
 not tasks to redo. No exact original H/R/parent or general Q value
@@ -3482,7 +3484,139 @@ to an exact value-two reply without a separate complete proof.
 Do not reopen the completed O-M12 or the previously excluded
 Kshort/W/S/R/H/L^M45 routes. PR #5 remains Draft.
 
-## 35. Research hygiene
+## 35. A value-two reply closes the local O-D8 row (1 December 2026)
+
+At accepted input e223fab2ac62853f5fba48fcc040e4f5ea14294a,
+Section 34 left the three noncentral O rows D2,D8,M89. The
+[new complete E proof](CRIM4_Q_O_D8_REPLY_TWO.md) establishes
+
+$$G(E_d)=2,\qquad E_d=(2,1,0,0,1,d,0,1),\qquad d\ge3\text{ odd}.$$
+
+The actual O-D8 child is S_d=(1,1,1,0,0,1,d,0,1), and its M12
+reaches E_d. Thus G(S_d)!=2 closes exactly O's local D8. No exact
+S value is asserted. This local index is distinct from the original
+parent's previously completed D8. The earlier proof E_d!=1 is
+strengthened by this complete mex; no inference from no-one to
+exact two is assumed.
+
+### 35.1 The complete E table and its actual replies
+
+E has thirteen raw operations and ten distinct children:
+
+| E operation(s) | Complete child | Exact value or actual reply excluding two |
+|---|---|---|
+| D1 | (1,1,0,0,1,d,0,1) | M56 -> (1,1,0,0,d+1,0,1)=2, old CF |
+| D2 | (2,0,0,0,1,d,0,1) | M56 -> (2,0,0,0,d+1,0,1)=2, new even R |
+| D5 | (2,1,0,0,0,d,0,1) | M12 -> (3,0,0,0,d,0,1)=2, new V |
+| D6 | (2,1,0,0,1,d-1,0,1) | M56 -> (2,1,0,0,d,0,1)=2, new F |
+| D8 | (2,1,0,0,1,d,0,0) | Exactly 1, old U |
+| M12 | (3,0,0,1,d,0,1) | D4 -> (3,0,0,0,d,0,1)=2, new V |
+| M23,M34,M45 | (2,1,0,1,d,0,1) | D4 -> (2,1,0,0,d,0,1)=2, new F |
+| M56 | (2,1,0,0,d+1,0,1) | D1 -> (1,1,0,0,d+1,0,1)=2, old CF |
+| M67,M78 | (2,1,0,0,1,d,1) | drop -> (2,1,0,0,1,d)=2, old B |
+| drop | (2,1,0,0,1,d,0) | P, value 0 |
+
+All eight displayed replies start in E's children. They are not
+value-two options of E itself. Zero and one occur, and every child
+avoids two, so the complete mex is two. Canonical words retain all
+internal and final zeros; rejecting DFA states do not supply any
+positive value.
+
+### 35.2 The supports and the independently handled R2 endpoint
+
+The [odd middle note](CRIM4_Q_O_D8_ODD_MIDDLE_SUPPORT.md) proves
+G(2,1,0,0,d,0,0)=1 and G(2,1,0,0,d,0,1)=2 for odd d>=3.
+Its F3 argument uses the separately accepted actual
+CF2=(1,1,0,0,2,0,1)=2 base; CF at even c>=4 is not extended to two.
+
+The [even left note](CRIM4_Q_O_D8_EVEN_LEFT_REPLY.md) proves
+G(R_c)=2, R_c=(2,0,0,0,c,0,1), only for even c>=4.
+The [three-zero note](CRIM4_Q_O_D8_THREE_ZERO_REPLY.md) separately
+proves the actual R2=(2,0,0,0,2,0,1)=2 boundary, then proves
+G(3,0,0,0,d,0,1)=2 for odd d>=3. Its central reply uses R2 at
+d=3 and the even R_(d-1) theorem at d>=5.
+
+Three fixed conjugacies provide the missing R2 inputs:
+
+| Actual source | Actual conjugate and old value |
+|---|---|
+| (2,0,0,0,1,0) | (2,4,0)=2 |
+| (2,0,0,0,2) | (1,0,4,0)=2 |
+| (2,0,0,0,2,0,0) | (3,0,4,0)=1 |
+
+The conjugate targets use their old contracts at c=4. The R2
+position itself has its own complete fixed table, with zero and
+one witnesses and every option excluded from two. It is not a
+claim obtained by extending a c>=4 family to c=2.
+
+The acyclic order is old inputs; independently F and even R; R2
+from old inputs and V from R2/even R; E from these supports and
+its exact old inputs; finally S --M12--> E. No E/O induction or
+smaller-E hypothesis is used. The unused five-table L=1 exploration
+is outside these dependencies and counts.
+
+### 35.3 Two noncentral residuals and the retained central condition
+
+Exactly two universal noncentral O exclusions remain:
+
+| O operation | Full child whose value must avoid two |
+|---|---|
+| D2 | (1,0,1,0,0,1,d,1,1) |
+| M89 | (1,1,1,0,0,1,d,2) |
+
+For any fixed odd d>=3, keep
+C_d=(1,1,1,0,0,1,d-1,1,1). The accepted O table gives
+
+$$G(O_d)=2\iff G(C_d)\ne2,\quad
+G(1,0,1,0,0,1,d,1,1)\ne2,\quad
+G(1,1,1,0,0,1,d,2)\ne2.$$
+
+These are three pointwise conditions in general. At d=3 the
+actual C3 --D7--> O1=2 reply removes the central condition,
+leaving two. At larger d, the same edge reaches O_(d-2), whose
+value two must first be established before that condition is removed.
+
+With the actual O1 base and strictly decreasing rank n=(d-3)/2,
+all-odd O=2 is equivalent to the two noncentral exclusions holding
+over the whole odd d>=3 domain. This remains a conditional
+equivalence; neither side has been proved.
+
+The original parent X_d(6,2) remains 13/18 closed for odd d>=5,
+with D3,D4,D5,M23,M45 open. At d=3 original D7 is also open,
+so it remains 12/18. O=2, original D4, original-parent equality,
+general Q=3 and the staircase formula remain unproved. All earlier
+local O closures and exact even A/Y/K domains remain intact.
+
+### 35.4 Proof objects, acceptance boundary and next task
+
+| Manuscript | Complete tables | Raw operations | Within-table distinct rows | Affine pairs | Fixed pairs | EE profiles | Fixed child words |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Odd T/F | 2 | 21 | 14 | 43 | 0 | 14 | 0 |
+| Even R, c>=4 | 1 | 10 | 6 | 15 | 0 | 6 | 0 |
+| Actual R2 and odd V | 2 | 20 | 12 | 15 | 15 | 6 | 6 |
+| Main E | 1 | 13 | 10 | 45 | 0 | 10 | 0 |
+| Total | 6 | 64 | 42 | 118 | 15 | 36 | 6 |
+
+There are also three actual fixed conjugacies and six complete mex
+arguments. The 42 rows are summed within tables, not globally unique
+positions; 133 pair comparisons mean 118 affine plus 15 fixed.
+These are symbolic proof-object counts, not numerical samples.
+
+The [audit record](../audit/CRIM4_Q_O_D8_REVIEW.md) defines the
+acceptance scope for the exact four frozen mathematical files,
+independent Reviewer and fresh-context Verifier evidence, and real
+execution records. Author checks and navigation previews alone do
+not establish acceptance. No SG evaluator, recursive game tree,
+parameter sweep, old mathematical checker/certificate or CI is run.
+
+Continue only Q, prioritizing O-D2=(1,0,1,0,0,1,d,1,1) from
+its complete named one-step table; M89 remains the other noncentral
+row. Preserve the true central premise and endpoint contracts.
+Do not reopen the completed O-D8 or O-M12 rows or the retired
+Kshort/W/S/R/H/L^M45 routes. PR #5 stays Draft, with no merge,
+main edit or baseline synchronization.
+
+## 36. Research hygiene
 
 - The P/N statement for odd-spike `X_d` is an application of Theorem 1 (OAE) and Theorem 2 (EAO, requiring more than one row and column and even Dyson rank), not a new result. Source: Bašić–Gottlieb–Krnc, [CRIM: A Natural Game on Integer Partitions](https://arxiv.org/abs/2606.16828v1), Sections 2.2 and 3.2.
 - The 40-parent / 840-child T audit remains finite evidence only.

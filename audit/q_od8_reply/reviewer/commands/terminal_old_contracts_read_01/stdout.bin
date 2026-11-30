@@ -1,0 +1,79 @@
+Three short new support families, displayed with the same arbitrary
+odd d>=3, are
+
+$$A_d=(2,0,0,0,d+1),\qquad
+E_d=(3,0,0,0,d-1,0),\qquad
+B_d=(3,0,0,0,d,1).$$
+
+We establish A=2 and E=1 independently from old contracts and P facts,
+then B=1 using E and Jold, then M=2 by a strictly decreasing induction.
+Only then is K^{O6} excluded. There is no dependency on U^{O6}, O,
+the original parent, or any unproved exact nimber. These A/B/E/M names
+are local and do not denote older families with the same letters.
+
+## 2. A short even terminal row has value two
+
+The central parameter in A is d+1, hence even and at least four.
+A has two positive coordinates, four adjacent pairs, and drop:
+seven raw operations, four distinct children.
+
+| A operation(s) | Complete child | DFA state | Exact value |
+|---|---|---:|---:|
+| D1 | (1,0,0,0,d+1) | 2 | 0 |
+| D5 | (2,0,0,0,d) | 8 | 1, Jold |
+| M12,M23,M34,M45 | (2,0,0,d+1) | 2 | 0 |
+| drop | (2,0,0,0) | 2 | 0 |
+
+Thus its entire option-value set is exactly `{0,1}`, and
+
+$$\boxed{G(A_d)=2\quad(d\ge3\text{ odd}).}\tag{2}$$
+
+Only the stated even row range d+1>=4 is claimed or needed. In
+particular this support is not substituted at d-1=2 later.
+
+## 3. The even terminal-zero support has value one, including c=2
+
+E's variable coordinate is d-1, hence every even c>=2 occurs exactly
+once in its stated domain. E has two positive coordinates, five adjacent
+pairs, and drop: eight raw operations, four distinct children.
+
+| E operation(s) | Complete child | DFA state | Exact value |
+|---|---|---:|---:|
+| D1 | (2,0,0,0,d-1,0) | 2 | 0 |
+| D5 | (3,0,0,0,d-2,0) | 2 | 0 |
+| M12,M23,M34,M45 | (3,0,0,d-1,0) | 2 | 0 |
+| M56,drop | (3,0,0,0,d-1) | 2 | 0 |
+
+All four whole-domain identities are recorded in Section 8. At d=3
+the D5 child contains the positive coordinate d-2=1, which is
+included explicitly in its seed. There is no hidden c>=4 hypothesis.
+The option-value set is `{0}`, so
+
+$$\boxed{G(E_d)=1\quad(d\ge3\text{ odd}).}\tag{3}$$
+
+## 4. The short odd B support has value one
+
+B has three positive coordinates, five adjacent pairs, and drop:
+nine raw operations, six distinct children.
+
+| B operation(s) | Complete child | DFA state | Complete exclusion of one |
+|---|---|---:|---|
+| D1 | (2,0,0,0,d,1) | 2 | P, value 0 |
+| D5 | (3,0,0,0,d-1,1) | 8 | Its D6 reaches E_d=1 by (3) |
+| D6 | (3,0,0,0,d,0) | 2 | P, value 0 |
+| M12,M23,M34,M45 | (3,0,0,d,1) | 2 | P, value 0 |
+| M56 | (3,0,0,0,d+1) | 2 | P, value 0 |
+| drop | (3,0,0,0,d) | 5 | Its D1 reaches (2,0,0,0,d)=1 by Jold |
+
+Both non-P rows have single-step replies to already proved value-one
+positions. The central child's reply decrements its final 1, producing
+an actual final zero; it does not delete that increment. At d=3 it
+reaches E with the included even coordinate 2.
+
+The complete option set contains zero and avoids one. Therefore
+
+$$\boxed{G(B_d)=1\quad(d\ge3\text{ odd}).}\tag{4}$$
+
+No induction on B or unproved base value is used.
+
+## 5. The M family equals two, with its actual d=1 base

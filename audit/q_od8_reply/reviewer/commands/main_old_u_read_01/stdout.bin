@@ -1,0 +1,36 @@
+## 3. The complete U table and its non-P first decrement
+
+For `U=(2,1,0,0,1,d,0,0)`, there are four positive decrements,
+seven adjacent merges and drop: twelve operations, eight children.
+
+| U operation(s) | Complete child | Final DFA state | Why it is not one |
+|---|---|---:|---|
+| D1 | Z_d=(1,1,0,0,1,d,0,0) | 9 | M12 reaches R_d=(2,0,0,1,d,0,0)=1 by (4) |
+| D2 | (2,0,0,0,1,d,0,0) | 2 | P, value 0 |
+| D5 | (2,1,0,0,0,d,0,0) | 2 | P, value 0 |
+| D6 | (2,1,0,0,1,d-1,0,0) | 2 | P, value 0 |
+| M12 | (3,0,0,1,d,0,0) | 2 | P, value 0 |
+| M23,M34,M45 | (2,1,0,1,d,0,0) | 2 | P, value 0 |
+| M56 | (2,1,0,0,d+1,0,0) | 2 | P, value 0 |
+| M67,M78,drop | (2,1,0,0,1,d,0) | 2 | P, value 0 |
+
+U is deliberately **not** claimed to have only P children: Z_d is the
+unique non-P row. Its actual first merge is
+
+\[
+(1,1,0,0,1,d,0,0)\xrightarrow{M12}(2,0,0,1,d,0,0).
+\tag{5}
+\]
+
+Since the target has value one by (4), Z_d cannot have value one.
+The seven other rows have value zero. Thus zero occurs and every option
+avoids one, proving
+
+\[
+\boxed{G(2,1,0,0,1,d,0,0)=1\quad(d\ge3\text{ odd}).}\tag{6}
+\]
+
+There is no induction here. The order is the complete R proof, then
+the single Z-to-R reply, then the complete U proof.
+
+## 4. Whole-domain word identities and row distinctness

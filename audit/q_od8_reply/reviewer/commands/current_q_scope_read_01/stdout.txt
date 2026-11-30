@@ -1,0 +1,87 @@
+## 34. The local O-M12 child has value one (1 December 2026)
+
+At accepted input 30f25b37b1f39a9080e8f2e5ce915bb01853c821,
+Section 33 left four noncentral O rows. The [new complete mex proof](CRIM4_Q_O_M12_VALUE_ONE.md)
+establishes
+
+$$G(V^{12}_d)=1,\qquad V^{12}_d=(2,1,0,0,1,d,1,1),
+\qquad d\ge3\text{ odd}.$$
+
+Since O_d=(1,1,1,0,0,1,d,1,1) has M12 to V12, this closes exactly
+O-M12. Its local index is distinct from the original parent's already
+completed M12.
+
+### 34.1 Complete mex and the four replies
+
+The V12 table has fourteen operations and twelve different children.
+Eight are DFA-zero over the whole odd domain. Each other child has
+an actual value-one reply:
+
+| V12 row | Complete child | Reply to an exact value-one target |
+|---|---|---|
+| D5 | (2,1,0,0,0,d,1,1) | D8 -> (2,1,0,0,0,d,1,0), new left support |
+| D7 | (2,1,0,0,1,d,0,1) | D8 -> (2,1,0,0,1,d,0,0), new right support |
+| M67 | (2,1,0,0,1,d+1,1) | M56 -> (2,1,0,0,d+2,1), old Wj |
+| drop | (2,1,0,0,1,d,1) | D1 -> (1,1,0,0,1,d,1), old Cgap |
+
+Thus zero occurs and every V12 option avoids one, proving mex one.
+The four responses are from V12's children, not value-one options
+of V12 itself. The original O option V12=1 therefore avoids two.
+
+### 34.2 The exact new supports and endpoints
+
+The [left support](CRIM4_Q_O_M12_LEFT_SUPPORT.md) proves
+G(2,1,0,0,0,d,1,0)=1 on odd d>=3. Its complete value set is {0,2};
+the unique value-two child is the accepted old (1,1,0,0,0,d,1,0).
+
+The [right support](CRIM4_Q_O_M12_RIGHT_SUPPORT.md) first proves
+G(2,0,0,1,d,0,0)=1 from all-P children, then proves
+G(2,1,0,0,1,d,0,0)=1. The latter has one non-P first child
+(1,1,0,0,1,d,0,0), whose M12 reaches the former value-one support.
+It is not an all-P table. All later zeros remain present.
+
+All three new short values and V12 include d=3 directly. The
+main proof's old positive calls are at least Cgap_3 and Wj_5;
+the central d-1=2 row is handled by its actual DFA seed identity.
+No new induction, d=1 value, or positive-contract extension is used.
+
+### 34.3 Three noncentral residuals, with the central condition retained
+
+The remaining noncentral O conditions are:
+
+| O operation | Full child whose value must avoid two |
+|---|---|
+| D2 | (1,0,1,0,0,1,d,1,1) |
+| D8 | (1,1,1,0,0,1,d,0,1) |
+| M89 | (1,1,1,0,0,1,d,2) |
+
+For an arbitrary fixed odd d>=3, the central
+C_d=(1,1,1,0,0,1,d-1,1,1) makes four pointwise no-two conditions.
+At d=3 the actual O1=2 reply removes it, leaving three. For larger
+d, that reply requires the smaller O_(d-2)=2 statement first.
+By the accepted O1 base and strict descent, all-odd O=2 is equivalent
+to the three universal noncentral exclusions; neither side is proved.
+
+The original parent X_d(6,2) remains 13/18 closed for odd d>=5,
+with D3,D4,D5,M23,M45 open, and 12/18 at d=3, with D7 also open.
+O=2, original D4, original-parent equality, general Q=3 and the
+staircase formula remain unproved. All previous even A/Y/K limits
+and completed local O rows remain intact.
+
+### 34.4 Evidence and continuation
+
+The [independent audit](../audit/CRIM4_Q_O_M12_REVIEW.md) binds the
+three frozen mathematical files, separate Reviewer and fresh-context
+Verifier, exact source contracts, actual executions and remote/mail
+checks. The four full table instances have 48 raw operations,
+34 within-table distinct rows and 137 exact row pairs; these are
+symbolic counts, not a parameter sweep or sampled success rate.
+
+Continue Q with D2,D8,M89, preferably the O-D8 child
+(1,1,1,0,0,1,d,0,1). The present right support gives only a
+no-one conclusion for (2,1,0,0,1,d,0,1); it must not be promoted
+to an exact value-two reply without a separate complete proof.
+Do not reopen the completed O-M12 or the previously excluded
+Kshort/W/S/R/H/L^M45 routes. PR #5 remains Draft.
+
+## 35. Research hygiene

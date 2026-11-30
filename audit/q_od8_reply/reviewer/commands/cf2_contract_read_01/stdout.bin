@@ -1,0 +1,29 @@
+## 3. Four small c=2 prefix bases
+
+Write $S=(1,1)$, $D=(2,0)$, $R=(3,1)$, $K=(1,1,0,0)$,
+and $W=(2,0,1)$. The goal of this section is only the four fixed values
+$$
+ G(S\diamond W)=G(D\diamond W)=G(R\diamond W)=G(K\diamond W)=2.
+\tag{3.0}
+$$
+These are **not** inferred from the old c>=4 F theorem.
+
+### 3.6 The K base: $(1,1,0,0,2,0,1)$
+
+Its complete distinct children are:
+
+| Child | Information / SG-2 reply |
+|---|---|
+| $(1,0,0,2,0,1)$ | P: ENNN EENN EN ends at accepting DFA state 14 |
+| $(1,0,0,0,2,0,1)$ | Drop final 1 to the SG-2 position (3.1) |
+| $(1,1,0,0,1,0,1)$ | Drop final 1 to the SG-2 position (3.2) |
+| $(1,1,0,0,2,0,0)$ | SG 1 by (2.2) and conjugation |
+| $(2,0,0,2,0,1)$ | Merge adjacent zeros to $(2,0,2,0,1)$, Section 3.2 |
+| $(1,1,0,2,0,1)$ | Merge away its first zero to $(1,1,2,0,1)$, Section 3.1 |
+| $(1,1,0,0,2,1)$ | Drop final 1 to $(1,1,0,0,2)$, SG 2 by Four I.6 |
+| $(1,1,0,0,2,0)$ | OAE-prefix preservation of the P rectangle $(2,0)$ |
+
+There is a zero option, a one option, and no two option. Thus the last
+identity of (3.0) follows.
+
+## 4. The remaining one witness for C_* is SG 1

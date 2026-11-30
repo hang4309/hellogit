@@ -1,0 +1,1023 @@
+{
+  "captured_command_count": 32,
+  "mathematical_runs": [
+    "initial_supports_01",
+    "three_zero_01",
+    "main_01"
+  ],
+  "failed_commands": [
+    "fixed_sources_01"
+  ],
+  "all_raw_stream_and_snapshot_hashes_verified": true,
+  "records": [
+    {
+      "tag": "additional_source_headings_01",
+      "record": "commands/additional_source_headings_01/execution.json",
+      "record_sha256": "567ebe749f1926ed68ddbb76faee29960007a8dd0df2c1715275e8386ff8ee62",
+      "argv": [
+        "rg",
+        "-n",
+        "^#|Theorem 4|a>=3|d>=3|tag\\{2\\}|tag\\{5\\}",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/sources/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/sources/CRIM4_Q_O_M67_EVEN_REPLY.md",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/sources/CRIM4_Q_O_D6_TERMINAL_REPLY_OBSTRUCTION.md",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/sources/CRIM4_Q_O_EVEN_GAP_REPLY.md"
+      ],
+      "cwd": "/workspace/scratch/41e6a1a96562/reviewer_od8",
+      "started_utc": "2026-11-30T21:52:33.043934+00:00",
+      "finished_utc": "2026-11-30T21:52:33.051909+00:00",
+      "exit_code": 0,
+      "pre_execution_snapshots": [
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/capture_command.py",
+          "snapshot": "snapshots/00_capture_command.py",
+          "sha256": "e7700e81697106cc17b381c85b1b288dcc2c569a6d77a7f3e90a7ecb7f64687c",
+          "bytes": 2927
+        }
+      ],
+      "stdout_sha256": "dc39705e43de4d6a78d2d16b76c020f68440f90780a4b199356a462f6639702b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 13337,
+      "stderr_bytes": 0
+    },
+    {
+      "tag": "additional_sources_01",
+      "record": "commands/additional_sources_01/execution.json",
+      "record_sha256": "d7633372f5c29c15c5c20c2bc5863764ae330507f8f2831c73514012f324e5ee",
+      "argv": [
+        "python",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/inspect_fixed_sources.py",
+        "--repo",
+        "/workspace/scratch/41e6a1a96562/open-math-research",
+        "--output-dir",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8"
+      ],
+      "cwd": "/workspace/scratch/41e6a1a96562/reviewer_od8",
+      "started_utc": "2026-11-30T21:51:38.767695+00:00",
+      "finished_utc": "2026-11-30T21:51:38.849762+00:00",
+      "exit_code": 0,
+      "pre_execution_snapshots": [
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/capture_command.py",
+          "snapshot": "snapshots/00_capture_command.py",
+          "sha256": "e7700e81697106cc17b381c85b1b288dcc2c569a6d77a7f3e90a7ecb7f64687c",
+          "bytes": 2927
+        },
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/inspect_fixed_sources.py",
+          "snapshot": "snapshots/01_inspect_fixed_sources.py",
+          "sha256": "3ec26735ca6edda098e06c0f8b30fa7aaefe68e6d46c4bde82ff562cd1f88dce",
+          "bytes": 4679
+        }
+      ],
+      "stdout_sha256": "7c127845b19e6d83abec3e06efbdbb3cae9914fed6b597295da51015bc92afa0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 12960,
+      "stderr_bytes": 0
+    },
+    {
+      "tag": "base_contract_read_01",
+      "record": "commands/base_contract_read_01/execution.json",
+      "record_sha256": "58ef8350059e8cf98c32a68284a64441473d33bb022d02e4a1470ceb2c3447c5",
+      "argv": [
+        "sed",
+        "-n",
+        "1,74p;440,540p",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/sources/CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md"
+      ],
+      "cwd": "/workspace/scratch/41e6a1a96562/reviewer_od8",
+      "started_utc": "2026-11-30T21:51:00.080645+00:00",
+      "finished_utc": "2026-11-30T21:51:00.082169+00:00",
+      "exit_code": 0,
+      "pre_execution_snapshots": [
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/capture_command.py",
+          "snapshot": "snapshots/00_capture_command.py",
+          "sha256": "e7700e81697106cc17b381c85b1b288dcc2c569a6d77a7f3e90a7ecb7f64687c",
+          "bytes": 2927
+        }
+      ],
+      "stdout_sha256": "c9428da56bb9f470adb1ae283604d18a2f30ca3ce3dfad5dc0ff3270b4b7e437",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 6765,
+      "stderr_bytes": 0
+    },
+    {
+      "tag": "cf2_contract_read_01",
+      "record": "commands/cf2_contract_read_01/execution.json",
+      "record_sha256": "845d69cbf45e2f282bd3c651d7ee73d7dd29954c8439b0d828384b564bf61d8d",
+      "argv": [
+        "sed",
+        "-n",
+        "119,128p;233,251p",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/sources/CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md"
+      ],
+      "cwd": "/workspace/scratch/41e6a1a96562/reviewer_od8",
+      "started_utc": "2026-11-30T21:52:33.046079+00:00",
+      "finished_utc": "2026-11-30T21:52:33.049031+00:00",
+      "exit_code": 0,
+      "pre_execution_snapshots": [
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/capture_command.py",
+          "snapshot": "snapshots/00_capture_command.py",
+          "sha256": "e7700e81697106cc17b381c85b1b288dcc2c569a6d77a7f3e90a7ecb7f64687c",
+          "bytes": 2927
+        }
+      ],
+      "stdout_sha256": "5b7d2ed27e8ef7954ffe63aec34e6beceb48429b5debad09f704b6f997fdacdb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1114,
+      "stderr_bytes": 0
+    },
+    {
+      "tag": "cgap_contract_read_01",
+      "record": "commands/cgap_contract_read_01/execution.json",
+      "record_sha256": "577223beba104a4fa6a672ae748097dab5fa733023f4a06b67654dc83e88ecea",
+      "argv": [
+        "sed",
+        "-n",
+        "1,244p",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/sources/CRIM4_Q_D4_CGAP_OBSTRUCTION.md"
+      ],
+      "cwd": "/workspace/scratch/41e6a1a96562/reviewer_od8",
+      "started_utc": "2026-11-30T21:50:59.948136+00:00",
+      "finished_utc": "2026-11-30T21:50:59.949565+00:00",
+      "exit_code": 0,
+      "pre_execution_snapshots": [
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/capture_command.py",
+          "snapshot": "snapshots/00_capture_command.py",
+          "sha256": "e7700e81697106cc17b381c85b1b288dcc2c569a6d77a7f3e90a7ecb7f64687c",
+          "bytes": 2927
+        }
+      ],
+      "stdout_sha256": "4b05bfc3853cb5711eeb36c2f4d05ab935a76dece8679678a89cfbaed2ef0968",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 10888,
+      "stderr_bytes": 0
+    },
+    {
+      "tag": "current_o_scope_read_01",
+      "record": "commands/current_o_scope_read_01/execution.json",
+      "record_sha256": "4edb7f8a7896e2ee53adc1eac49070ca10d27de1bf56d8308d8cb3fac2b26f9a",
+      "argv": [
+        "sed",
+        "-n",
+        "1,310p",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/sources/CRIM4_Q_D4_O_TWO_REDUCTION.md"
+      ],
+      "cwd": "/workspace/scratch/41e6a1a96562/reviewer_od8",
+      "started_utc": "2026-11-30T21:57:14.550800+00:00",
+      "finished_utc": "2026-11-30T21:57:14.552515+00:00",
+      "exit_code": 0,
+      "pre_execution_snapshots": [
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/capture_command.py",
+          "snapshot": "snapshots/00_capture_command.py",
+          "sha256": "e7700e81697106cc17b381c85b1b288dcc2c569a6d77a7f3e90a7ecb7f64687c",
+          "bytes": 2927
+        }
+      ],
+      "stdout_sha256": "8dbb20bf3367b466ff9fdf2947cb2c6bed3443576b9e7dde4d0fe75beb91a1f1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 14874,
+      "stderr_bytes": 0
+    },
+    {
+      "tag": "current_q_scope_read_01",
+      "record": "commands/current_q_scope_read_01/execution.json",
+      "record_sha256": "7cdc54bea72127f8d010423e63806cbc3b2dbbf496d83262036217cc20907383",
+      "argv": [
+        "sed",
+        "-n",
+        "/^## 34\\./,/^## 35\\./p",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/sources/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md"
+      ],
+      "cwd": "/workspace/scratch/41e6a1a96562/reviewer_od8",
+      "started_utc": "2026-11-30T21:57:14.571434+00:00",
+      "finished_utc": "2026-11-30T21:57:14.573695+00:00",
+      "exit_code": 0,
+      "pre_execution_snapshots": [
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/capture_command.py",
+          "snapshot": "snapshots/00_capture_command.py",
+          "sha256": "e7700e81697106cc17b381c85b1b288dcc2c569a6d77a7f3e90a7ecb7f64687c",
+          "bytes": 2927
+        }
+      ],
+      "stdout_sha256": "7676d78151a968c1b3a5ad7cf0305f53305d6bf0baaccd9959de113dc562b42c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 3779,
+      "stderr_bytes": 0
+    },
+    {
+      "tag": "even_left_read_01",
+      "record": "commands/even_left_read_01/execution.json",
+      "record_sha256": "5d730342cddb18a66a96f7c993ef4f4dae6ef438babee8ea01796ac5727e4ffb",
+      "argv": [
+        "python",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/read_frozen.py",
+        "--manuscript",
+        "/workspace/scratch/41e6a1a96562/draft_od8_left/CRIM4_Q_O_D8_EVEN_LEFT_REPLY.md",
+        "--sha256",
+        "a9c49488915c42e3d66319e1fc3bff1be0420aa71d73347bc853daf48eb0cbb4",
+        "--output-dir",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/frozen_inputs"
+      ],
+      "cwd": "/workspace/scratch/41e6a1a96562/reviewer_od8",
+      "started_utc": "2026-11-30T21:51:12.373141+00:00",
+      "finished_utc": "2026-11-30T21:51:12.409924+00:00",
+      "exit_code": 0,
+      "pre_execution_snapshots": [
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/capture_command.py",
+          "snapshot": "snapshots/00_capture_command.py",
+          "sha256": "e7700e81697106cc17b381c85b1b288dcc2c569a6d77a7f3e90a7ecb7f64687c",
+          "bytes": 2927
+        },
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/read_frozen.py",
+          "snapshot": "snapshots/01_read_frozen.py",
+          "sha256": "bb43d2a38666d1d58c302ecea4bc9592ea3577fdaa2ec60f315b99f29593a225",
+          "bytes": 1064
+        }
+      ],
+      "stdout_sha256": "d5e1f8b1560e718a637e2e7dd4909724b8de525d2c2fe3d54c9e67e5021fe2c3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 7947,
+      "stderr_bytes": 0
+    },
+    {
+      "tag": "even_old_contracts_read_01",
+      "record": "commands/even_old_contracts_read_01/execution.json",
+      "record_sha256": "91d5b7a9518e8a334ef97645cf1df230dc795e386f29f019bbcaf5176e7ccdd7",
+      "argv": [
+        "sed",
+        "-n",
+        "66,87p",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/sources/CRIM4_Q_O_M67_EVEN_REPLY.md"
+      ],
+      "cwd": "/workspace/scratch/41e6a1a96562/reviewer_od8",
+      "started_utc": "2026-11-30T21:52:57.126560+00:00",
+      "finished_utc": "2026-11-30T21:52:57.128176+00:00",
+      "exit_code": 0,
+      "pre_execution_snapshots": [
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/capture_command.py",
+          "snapshot": "snapshots/00_capture_command.py",
+          "sha256": "e7700e81697106cc17b381c85b1b288dcc2c569a6d77a7f3e90a7ecb7f64687c",
+          "bytes": 2927
+        }
+      ],
+      "stdout_sha256": "7e3978b83d3077546103e1d05885e8805dc3e5d4070dfb6004a6c39ba33a35bf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 668,
+      "stderr_bytes": 0
+    },
+    {
+      "tag": "fixed_helpers_read_01",
+      "record": "commands/fixed_helpers_read_01/execution.json",
+      "record_sha256": "a691a4fc5b6db35e995b2c069f69895e584f0675565a4bfb8abe358a84334b00",
+      "argv": [
+        "sed",
+        "-n",
+        "147,166p;200,232p",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/sources/CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md"
+      ],
+      "cwd": "/workspace/scratch/41e6a1a96562/reviewer_od8",
+      "started_utc": "2026-11-30T21:52:57.149286+00:00",
+      "finished_utc": "2026-11-30T21:52:57.150695+00:00",
+      "exit_code": 0,
+      "pre_execution_snapshots": [
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/capture_command.py",
+          "snapshot": "snapshots/00_capture_command.py",
+          "sha256": "e7700e81697106cc17b381c85b1b288dcc2c569a6d77a7f3e90a7ecb7f64687c",
+          "bytes": 2927
+        }
+      ],
+      "stdout_sha256": "533c588d40b77d523292ce85e174e0fbafcff71ed5cb4ae391eafc83f6f13cb1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1755,
+      "stderr_bytes": 0
+    },
+    {
+      "tag": "fixed_sources_01",
+      "record": "commands/fixed_sources_01/execution.json",
+      "record_sha256": "e232bb055077edd973c9430d6bc6aa2d3304f3c307360ec2e979610dcf1b4b5c",
+      "argv": [
+        "python",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/inspect_fixed_sources.py",
+        "--repo",
+        "/workspace/scratch/41e6a1a96562/open-math-research",
+        "--output-dir",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8"
+      ],
+      "cwd": "/workspace/scratch/41e6a1a96562/reviewer_od8",
+      "started_utc": "2026-11-30T21:50:09.826527+00:00",
+      "finished_utc": "2026-11-30T21:50:09.983207+00:00",
+      "exit_code": 1,
+      "pre_execution_snapshots": [
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/capture_command.py",
+          "snapshot": "snapshots/00_capture_command.py",
+          "sha256": "e7700e81697106cc17b381c85b1b288dcc2c569a6d77a7f3e90a7ecb7f64687c",
+          "bytes": 2927
+        },
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/inspect_fixed_sources.py",
+          "snapshot": "snapshots/01_inspect_fixed_sources.py",
+          "sha256": "c996e348be55ca86683d1983ff8224c43f3edeae663497656f62d9fd5554b7e3",
+          "bytes": 3765
+        }
+      ],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "9552c31aeacef30692c89f8dfb7c3ce540c29666ce0eb5f61b1fe36371ebf91a",
+      "stdout_bytes": 0,
+      "stderr_bytes": 3553
+    },
+    {
+      "tag": "fixed_sources_02",
+      "record": "commands/fixed_sources_02/execution.json",
+      "record_sha256": "8e2b1571e809d7198888fdc2d5dce91e71897ef09587b9b3942d73f0f1fc53f5",
+      "argv": [
+        "python",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/inspect_fixed_sources.py",
+        "--repo",
+        "/workspace/scratch/41e6a1a96562/open-math-research",
+        "--output-dir",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8"
+      ],
+      "cwd": "/workspace/scratch/41e6a1a96562/reviewer_od8",
+      "started_utc": "2026-11-30T21:50:21.941859+00:00",
+      "finished_utc": "2026-11-30T21:50:22.014980+00:00",
+      "exit_code": 0,
+      "pre_execution_snapshots": [
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/capture_command.py",
+          "snapshot": "snapshots/00_capture_command.py",
+          "sha256": "e7700e81697106cc17b381c85b1b288dcc2c569a6d77a7f3e90a7ecb7f64687c",
+          "bytes": 2927
+        },
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/inspect_fixed_sources.py",
+          "snapshot": "snapshots/01_inspect_fixed_sources.py",
+          "sha256": "6023c1a058f7c85772045e5031c42bdd99f7e467fb538b14da3f4065fb397d8b",
+          "bytes": 3744
+        }
+      ],
+      "stdout_sha256": "3576fe7d16f6891d05ef5aa2f84a41630c58099651ef414d78b7c108a2fb2966",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 7955,
+      "stderr_bytes": 0
+    },
+    {
+      "tag": "four_part_i_read_01",
+      "record": "commands/four_part_i_read_01/execution.json",
+      "record_sha256": "e279305fc8b92530b22a98a530af22e0d464e720eff1a79955c1de5071c82438",
+      "argv": [
+        "sed",
+        "-n",
+        "1,310p",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/sources/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md"
+      ],
+      "cwd": "/workspace/scratch/41e6a1a96562/reviewer_od8",
+      "started_utc": "2026-11-30T21:50:59.919853+00:00",
+      "finished_utc": "2026-11-30T21:50:59.921412+00:00",
+      "exit_code": 0,
+      "pre_execution_snapshots": [
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/capture_command.py",
+          "snapshot": "snapshots/00_capture_command.py",
+          "sha256": "e7700e81697106cc17b381c85b1b288dcc2c569a6d77a7f3e90a7ecb7f64687c",
+          "bytes": 2927
+        }
+      ],
+      "stdout_sha256": "7ef65b19c4c0e1858d574e8f584159200f714100f3d0275e0e92cd69a4271992",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 14752,
+      "stderr_bytes": 0
+    },
+    {
+      "tag": "four_short_and_base_read_01",
+      "record": "commands/four_short_and_base_read_01/execution.json",
+      "record_sha256": "3fab69d3c7ec2285f1567fa7a79b8ee34bfb0ec0f635daac9b551353cdb71a43",
+      "argv": [
+        "sed",
+        "-n",
+        "573,790p",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/sources/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md"
+      ],
+      "cwd": "/workspace/scratch/41e6a1a96562/reviewer_od8",
+      "started_utc": "2026-11-30T21:50:59.930537+00:00",
+      "finished_utc": "2026-11-30T21:50:59.931920+00:00",
+      "exit_code": 0,
+      "pre_execution_snapshots": [
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/capture_command.py",
+          "snapshot": "snapshots/00_capture_command.py",
+          "sha256": "e7700e81697106cc17b381c85b1b288dcc2c569a6d77a7f3e90a7ecb7f64687c",
+          "bytes": 2927
+        }
+      ],
+      "stdout_sha256": "98d99a05c349924860934cffbace01ab9e52cca9f132da7a9daae203163fb5c4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 7096,
+      "stderr_bytes": 0
+    },
+    {
+      "tag": "four_zero_gap_contract_read_01",
+      "record": "commands/four_zero_gap_contract_read_01/execution.json",
+      "record_sha256": "f89c22d5dd4427f48095fcdc3195e4dcb0a35949fcc71a3a18b30f38a034bf68",
+      "argv": [
+        "sed",
+        "-n",
+        "656,729p",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/sources/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md"
+      ],
+      "cwd": "/workspace/scratch/41e6a1a96562/reviewer_od8",
+      "started_utc": "2026-11-30T21:52:57.143081+00:00",
+      "finished_utc": "2026-11-30T21:52:57.144615+00:00",
+      "exit_code": 0,
+      "pre_execution_snapshots": [
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/capture_command.py",
+          "snapshot": "snapshots/00_capture_command.py",
+          "sha256": "e7700e81697106cc17b381c85b1b288dcc2c569a6d77a7f3e90a7ecb7f64687c",
+          "bytes": 2927
+        }
+      ],
+      "stdout_sha256": "5c2a2e7988f45af8f401468118cbae829b60f370e5202f9d44a5c8235982d2bd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 2246,
+      "stderr_bytes": 0
+    },
+    {
+      "tag": "game_read_01",
+      "record": "commands/game_read_01/execution.json",
+      "record_sha256": "39947c5ef7c77e776121048c0e4637d0b1caa2fbf63f120e5799e9588078e44c",
+      "argv": [
+        "cat",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/sources/CRIM4_COMPOSITION_GAME.md"
+      ],
+      "cwd": "/workspace/scratch/41e6a1a96562/reviewer_od8",
+      "started_utc": "2026-11-30T21:50:39.036414+00:00",
+      "finished_utc": "2026-11-30T21:50:39.037657+00:00",
+      "exit_code": 0,
+      "pre_execution_snapshots": [
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/capture_command.py",
+          "snapshot": "snapshots/00_capture_command.py",
+          "sha256": "e7700e81697106cc17b381c85b1b288dcc2c569a6d77a7f3e90a7ecb7f64687c",
+          "bytes": 2927
+        }
+      ],
+      "stdout_sha256": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 4677,
+      "stderr_bytes": 0
+    },
+    {
+      "tag": "initial_supports_01",
+      "record": "commands/initial_supports_01/execution.json",
+      "record_sha256": "9c85631621e28890d8f63f87be7514ec1e6835ffc582213929fcc8d66d56961b",
+      "argv": [
+        "python",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/review_initial_supports.py",
+        "--repo",
+        "/workspace/scratch/41e6a1a96562/open-math-research",
+        "--proof-dir",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/frozen_inputs",
+        "--output-dir",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/initial_supports"
+      ],
+      "cwd": "/workspace/scratch/41e6a1a96562/reviewer_od8",
+      "started_utc": "2026-11-30T21:55:29.972543+00:00",
+      "finished_utc": "2026-11-30T21:55:30.055715+00:00",
+      "exit_code": 0,
+      "pre_execution_snapshots": [
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/capture_command.py",
+          "snapshot": "snapshots/00_capture_command.py",
+          "sha256": "e7700e81697106cc17b381c85b1b288dcc2c569a6d77a7f3e90a7ecb7f64687c",
+          "bytes": 2927
+        },
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/review_core.py",
+          "snapshot": "snapshots/01_review_core.py",
+          "sha256": "a648336fe901c0a9669670b3eb11c8e76c4c68bffb973b7a7613cabf1ac380dd",
+          "bytes": 13727
+        },
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/contracts.py",
+          "snapshot": "snapshots/02_contracts.py",
+          "sha256": "f8cd2c1ee46a84e2010c59a54b5ede2102794ac73ec0b3a13f2b31c6457d8075",
+          "bytes": 3078
+        },
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/review_initial_supports.py",
+          "snapshot": "snapshots/03_review_initial_supports.py",
+          "sha256": "233bde92d9e32d628363e37ae760adc2e5684814198bd1bd45f9718cf6c55270",
+          "bytes": 5516
+        }
+      ],
+      "stdout_sha256": "d45e8840be8bd5e8b4002a80937d6e77e238457163ac74e412c0709587f8e9c5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 416,
+      "stderr_bytes": 0
+    },
+    {
+      "tag": "main_01",
+      "record": "commands/main_01/execution.json",
+      "record_sha256": "583c91a06f9a06c9c2bdce4ca18513d201253bb2f4cbe8451d919eeb5087cc6c",
+      "argv": [
+        "python",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/review_main.py",
+        "--repo",
+        "/workspace/scratch/41e6a1a96562/open-math-research",
+        "--proof-dir",
+        "/workspace/scratch/41e6a1a96562/od8_frozen_inputs",
+        "--output-dir",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/main"
+      ],
+      "cwd": "/workspace/scratch/41e6a1a96562/reviewer_od8",
+      "started_utc": "2026-11-30T21:59:12.185415+00:00",
+      "finished_utc": "2026-11-30T21:59:12.262690+00:00",
+      "exit_code": 0,
+      "pre_execution_snapshots": [
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/capture_command.py",
+          "snapshot": "snapshots/00_capture_command.py",
+          "sha256": "e7700e81697106cc17b381c85b1b288dcc2c569a6d77a7f3e90a7ecb7f64687c",
+          "bytes": 2927
+        },
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/review_core.py",
+          "snapshot": "snapshots/01_review_core.py",
+          "sha256": "a648336fe901c0a9669670b3eb11c8e76c4c68bffb973b7a7613cabf1ac380dd",
+          "bytes": 13727
+        },
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/contracts.py",
+          "snapshot": "snapshots/02_contracts.py",
+          "sha256": "f8cd2c1ee46a84e2010c59a54b5ede2102794ac73ec0b3a13f2b31c6457d8075",
+          "bytes": 3078
+        },
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/review_main.py",
+          "snapshot": "snapshots/03_review_main.py",
+          "sha256": "ac056d85020709bab785ee49f7161384328771c1319f9212f6d685173aa60a22",
+          "bytes": 10128
+        }
+      ],
+      "stdout_sha256": "9406569ce2a74f534958ca30cec526b9118474ed2ff4ae019a6aa5e25129dc06",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 521,
+      "stderr_bytes": 0
+    },
+    {
+      "tag": "main_old_b_read_01",
+      "record": "commands/main_old_b_read_01/execution.json",
+      "record_sha256": "16b3989049099a97633964881ec1bb12f54f8212574194d8e6c0c25aeba38301",
+      "argv": [
+        "sed",
+        "-n",
+        "1,85p;/^## 4\\./,/^## 5\\./p",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/sources/CRIM4_Q_D4_SHORT_K_OBSTRUCTION.md"
+      ],
+      "cwd": "/workspace/scratch/41e6a1a96562/reviewer_od8",
+      "started_utc": "2026-11-30T21:57:14.710700+00:00",
+      "finished_utc": "2026-11-30T21:57:14.712226+00:00",
+      "exit_code": 0,
+      "pre_execution_snapshots": [
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/capture_command.py",
+          "snapshot": "snapshots/00_capture_command.py",
+          "sha256": "e7700e81697106cc17b381c85b1b288dcc2c569a6d77a7f3e90a7ecb7f64687c",
+          "bytes": 2927
+        }
+      ],
+      "stdout_sha256": "ded8d2d5226384644c9584f3ef534b70dd99cfc7e1da35943a7e74451232e5b3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 4117,
+      "stderr_bytes": 0
+    },
+    {
+      "tag": "main_old_u_read_01",
+      "record": "commands/main_old_u_read_01/execution.json",
+      "record_sha256": "6047dfba16d01d5842c7b9a49c647770aac7a1c9b8aaff56fa5ce0f965b131e3",
+      "argv": [
+        "sed",
+        "-n",
+        "/^## 3\\./,/^## 4\\./p",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/sources/CRIM4_Q_O_M12_RIGHT_SUPPORT.md"
+      ],
+      "cwd": "/workspace/scratch/41e6a1a96562/reviewer_od8",
+      "started_utc": "2026-11-30T21:57:14.576978+00:00",
+      "finished_utc": "2026-11-30T21:57:14.578448+00:00",
+      "exit_code": 0,
+      "pre_execution_snapshots": [
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/capture_command.py",
+          "snapshot": "snapshots/00_capture_command.py",
+          "sha256": "e7700e81697106cc17b381c85b1b288dcc2c569a6d77a7f3e90a7ecb7f64687c",
+          "bytes": 2927
+        }
+      ],
+      "stdout_sha256": "6d2c7896c80c66b66f0bf293a4be5281f28a5ac4df0f3752ca1014f9e99f9f7f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1270,
+      "stderr_bytes": 0
+    },
+    {
+      "tag": "main_read_01",
+      "record": "commands/main_read_01/execution.json",
+      "record_sha256": "2ab0ec011daff2c70713408398ef5a2c589f3d630a40f972c97aa9fd62d275d4",
+      "argv": [
+        "python",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/read_frozen.py",
+        "--manuscript",
+        "/workspace/scratch/41e6a1a96562/od8_frozen_inputs/CRIM4_Q_O_D8_REPLY_TWO.md",
+        "--sha256",
+        "07d662aa4e973596554fe9011ad242e8074813f9da1aab58115c99d7d719b5db",
+        "--output-dir",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/frozen_inputs"
+      ],
+      "cwd": "/workspace/scratch/41e6a1a96562/reviewer_od8",
+      "started_utc": "2026-11-30T21:56:33.692524+00:00",
+      "finished_utc": "2026-11-30T21:56:33.731734+00:00",
+      "exit_code": 0,
+      "pre_execution_snapshots": [
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/capture_command.py",
+          "snapshot": "snapshots/00_capture_command.py",
+          "sha256": "e7700e81697106cc17b381c85b1b288dcc2c569a6d77a7f3e90a7ecb7f64687c",
+          "bytes": 2927
+        },
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/read_frozen.py",
+          "snapshot": "snapshots/01_read_frozen.py",
+          "sha256": "bb43d2a38666d1d58c302ecea4bc9592ea3577fdaa2ec60f315b99f29593a225",
+          "bytes": 1064
+        }
+      ],
+      "stdout_sha256": "e3b4d813a237e033fab3790d1e196d488eb43cd52af41f00da0302cce14755ae",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 11132,
+      "stderr_bytes": 0
+    },
+    {
+      "tag": "main_sources_01",
+      "record": "commands/main_sources_01/execution.json",
+      "record_sha256": "d052f78d5ea8917733a7b5cb95fe66058fb4f4d5d993dad40d70606e385bfe15",
+      "argv": [
+        "python",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/inspect_fixed_sources.py",
+        "--repo",
+        "/workspace/scratch/41e6a1a96562/open-math-research",
+        "--output-dir",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8"
+      ],
+      "cwd": "/workspace/scratch/41e6a1a96562/reviewer_od8",
+      "started_utc": "2026-11-30T21:56:57.118523+00:00",
+      "finished_utc": "2026-11-30T21:56:57.262352+00:00",
+      "exit_code": 0,
+      "pre_execution_snapshots": [
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/capture_command.py",
+          "snapshot": "snapshots/00_capture_command.py",
+          "sha256": "e7700e81697106cc17b381c85b1b288dcc2c569a6d77a7f3e90a7ecb7f64687c",
+          "bytes": 2927
+        },
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/inspect_fixed_sources.py",
+          "snapshot": "snapshots/01_inspect_fixed_sources.py",
+          "sha256": "3d06410b2f790b3284a19ca746f657d78897dc4a75317ba7c366d24b08c0b5b5",
+          "bytes": 5099
+        }
+      ],
+      "stdout_sha256": "2b5af93e12e6baf9fd1b74a323ea55233f77dad5dd88412a0451ddc063d2f371",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 24698,
+      "stderr_bytes": 0
+    },
+    {
+      "tag": "math_execution_metadata_read_01",
+      "record": "commands/math_execution_metadata_read_01/execution.json",
+      "record_sha256": "89809c025de99d9c31f358d9ecfbe2a59393c7bf06f5d8c661ade239edf07376",
+      "argv": [
+        "cat",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/commands/initial_supports_01/execution.json",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/commands/three_zero_01/execution.json",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/commands/main_01/execution.json",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/commands/fixed_sources_01/execution.json"
+      ],
+      "cwd": "/workspace/scratch/41e6a1a96562/reviewer_od8",
+      "started_utc": "2026-11-30T22:00:10.835225+00:00",
+      "finished_utc": "2026-11-30T22:00:10.836979+00:00",
+      "exit_code": 0,
+      "pre_execution_snapshots": [
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/capture_command.py",
+          "snapshot": "snapshots/00_capture_command.py",
+          "sha256": "e7700e81697106cc17b381c85b1b288dcc2c569a6d77a7f3e90a7ecb7f64687c",
+          "bytes": 2927
+        }
+      ],
+      "stdout_sha256": "92f094dabab97ff6986c5bb2352985a8414f7bbed900a1453b685ed8d21e6fd2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 6623,
+      "stderr_bytes": 0
+    },
+    {
+      "tag": "odd_middle_read_01",
+      "record": "commands/odd_middle_read_01/execution.json",
+      "record_sha256": "ab5138f3ceee72793d9a0006ad9f4475fdfe15ff96fa24ad434bfdc6a6a1b5da",
+      "argv": [
+        "python",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/read_frozen.py",
+        "--manuscript",
+        "/workspace/scratch/41e6a1a96562/draft_od8_root/CRIM4_Q_O_D8_ODD_MIDDLE_SUPPORT.md",
+        "--sha256",
+        "c814b13cd399d19d1f3e060ef6b2e1f550eac75857be837801fab0d0b1e06405",
+        "--output-dir",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/frozen_inputs"
+      ],
+      "cwd": "/workspace/scratch/41e6a1a96562/reviewer_od8",
+      "started_utc": "2026-11-30T21:51:12.367036+00:00",
+      "finished_utc": "2026-11-30T21:51:12.394484+00:00",
+      "exit_code": 0,
+      "pre_execution_snapshots": [
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/capture_command.py",
+          "snapshot": "snapshots/00_capture_command.py",
+          "sha256": "e7700e81697106cc17b381c85b1b288dcc2c569a6d77a7f3e90a7ecb7f64687c",
+          "bytes": 2927
+        },
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/read_frozen.py",
+          "snapshot": "snapshots/01_read_frozen.py",
+          "sha256": "bb43d2a38666d1d58c302ecea4bc9592ea3577fdaa2ec60f315b99f29593a225",
+          "bytes": 1064
+        }
+      ],
+      "stdout_sha256": "76f20022490f249cb6fe2389195a08416cc02d36ddce27489ca96bb99ea219ed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 8355,
+      "stderr_bytes": 0
+    },
+    {
+      "tag": "old_even_scope_read_01",
+      "record": "commands/old_even_scope_read_01/execution.json",
+      "record_sha256": "6f0b30032f1dee0c29bbd52a39fa7782f2095304d26ff9546e9adec4d9a363c5",
+      "argv": [
+        "sed",
+        "-n",
+        "1,90p",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/sources/CRIM4_Q_O_EVEN_GAP_REPLY.md"
+      ],
+      "cwd": "/workspace/scratch/41e6a1a96562/reviewer_od8",
+      "started_utc": "2026-11-30T21:55:29.433024+00:00",
+      "finished_utc": "2026-11-30T21:55:29.434660+00:00",
+      "exit_code": 0,
+      "pre_execution_snapshots": [
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/capture_command.py",
+          "snapshot": "snapshots/00_capture_command.py",
+          "sha256": "e7700e81697106cc17b381c85b1b288dcc2c569a6d77a7f3e90a7ecb7f64687c",
+          "bytes": 2927
+        }
+      ],
+      "stdout_sha256": "560f80be9967c7db6b2d702e57d0cfe7250af7c8b8754d5d3d5c57d45ddb4eef",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 4415,
+      "stderr_bytes": 0
+    },
+    {
+      "tag": "positive_contract_read_01",
+      "record": "commands/positive_contract_read_01/execution.json",
+      "record_sha256": "339795f0d5cb793dd006eacc8de2b6b4efcf908c3752436db897db161bc91f91",
+      "argv": [
+        "sed",
+        "-n",
+        "1,57p;224,239p",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/sources/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md"
+      ],
+      "cwd": "/workspace/scratch/41e6a1a96562/reviewer_od8",
+      "started_utc": "2026-11-30T21:52:57.421126+00:00",
+      "finished_utc": "2026-11-30T21:52:57.422569+00:00",
+      "exit_code": 0,
+      "pre_execution_snapshots": [
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/capture_command.py",
+          "snapshot": "snapshots/00_capture_command.py",
+          "sha256": "e7700e81697106cc17b381c85b1b288dcc2c569a6d77a7f3e90a7ecb7f64687c",
+          "bytes": 2927
+        }
+      ],
+      "stdout_sha256": "da0e2aedc2adb08a37b170bb22954f7c9bf09c6ba852387e43858bbe6dd46bb5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 2636,
+      "stderr_bytes": 0
+    },
+    {
+      "tag": "short_even_contract_read_01",
+      "record": "commands/short_even_contract_read_01/execution.json",
+      "record_sha256": "8c33daf26ace1151332a504274c12eecc4f1050da6fa560d3408b66d3786c682",
+      "argv": [
+        "sed",
+        "-n",
+        "90,150p",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/sources/CRIM4_Q_O_EVEN_GAP_REPLY.md"
+      ],
+      "cwd": "/workspace/scratch/41e6a1a96562/reviewer_od8",
+      "started_utc": "2026-11-30T21:52:57.417517+00:00",
+      "finished_utc": "2026-11-30T21:52:57.419002+00:00",
+      "exit_code": 0,
+      "pre_execution_snapshots": [
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/capture_command.py",
+          "snapshot": "snapshots/00_capture_command.py",
+          "sha256": "e7700e81697106cc17b381c85b1b288dcc2c569a6d77a7f3e90a7ecb7f64687c",
+          "bytes": 2927
+        }
+      ],
+      "stdout_sha256": "ae15475b1ba4e58022faea555e465e6b768ba60c89405f1b2d6ded716066bb10",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1911,
+      "stderr_bytes": 0
+    },
+    {
+      "tag": "six_contract_read_01",
+      "record": "commands/six_contract_read_01/execution.json",
+      "record_sha256": "7e91b7e16faea0b5eaba92be81d5a2a9023b16de2b78ccdf962ba232fb527ad6",
+      "argv": [
+        "sed",
+        "-n",
+        "1,101p;226,301p",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/sources/CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md"
+      ],
+      "cwd": "/workspace/scratch/41e6a1a96562/reviewer_od8",
+      "started_utc": "2026-11-30T21:51:00.080828+00:00",
+      "finished_utc": "2026-11-30T21:51:00.082184+00:00",
+      "exit_code": 0,
+      "pre_execution_snapshots": [
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/capture_command.py",
+          "snapshot": "snapshots/00_capture_command.py",
+          "sha256": "e7700e81697106cc17b381c85b1b288dcc2c569a6d77a7f3e90a7ecb7f64687c",
+          "bytes": 2927
+        }
+      ],
+      "stdout_sha256": "0b11ac6de015ab1acce4a16455bd5b1d1dcf17323e445f6c583ae26b92e7e1a6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 8230,
+      "stderr_bytes": 0
+    },
+    {
+      "tag": "source_headings_01",
+      "record": "commands/source_headings_01/execution.json",
+      "record_sha256": "5fbfbf0b655818b9eacd574d5a67acf97af86c6f989fb0efd235ce0b57cbc607",
+      "argv": [
+        "rg",
+        "-n",
+        "^#|ACCEPT|F_|F\\(|F\\^|A_c|A_d|W_j|Wj|Cgap|W_v|Wv",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/sources"
+      ],
+      "cwd": "/workspace/scratch/41e6a1a96562/reviewer_od8",
+      "started_utc": "2026-11-30T21:50:39.054584+00:00",
+      "finished_utc": "2026-11-30T21:50:39.059519+00:00",
+      "exit_code": 0,
+      "pre_execution_snapshots": [
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/capture_command.py",
+          "snapshot": "snapshots/00_capture_command.py",
+          "sha256": "e7700e81697106cc17b381c85b1b288dcc2c569a6d77a7f3e90a7ecb7f64687c",
+          "bytes": 2927
+        }
+      ],
+      "stdout_sha256": "c24003ad69c70a8575aaff3c1fa2631fe41e5d435de82d64342e3e39ef8017a3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 25221,
+      "stderr_bytes": 0
+    },
+    {
+      "tag": "terminal_old_contracts_read_01",
+      "record": "commands/terminal_old_contracts_read_01/execution.json",
+      "record_sha256": "889e885f0fa3f143ef7d5f9facc98c4ca2651675f91a3702d5dabdb54df2fcc2",
+      "argv": [
+        "sed",
+        "-n",
+        "56,134p",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/sources/CRIM4_Q_O_D6_TERMINAL_REPLY_OBSTRUCTION.md"
+      ],
+      "cwd": "/workspace/scratch/41e6a1a96562/reviewer_od8",
+      "started_utc": "2026-11-30T21:52:57.408476+00:00",
+      "finished_utc": "2026-11-30T21:52:57.410570+00:00",
+      "exit_code": 0,
+      "pre_execution_snapshots": [
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/capture_command.py",
+          "snapshot": "snapshots/00_capture_command.py",
+          "sha256": "e7700e81697106cc17b381c85b1b288dcc2c569a6d77a7f3e90a7ecb7f64687c",
+          "bytes": 2927
+        }
+      ],
+      "stdout_sha256": "ebd1d2fd2808c1148c5c3e13bb4721f169e10b998164f5f69e0396104028b469",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 3000,
+      "stderr_bytes": 0
+    },
+    {
+      "tag": "three_zero_01",
+      "record": "commands/three_zero_01/execution.json",
+      "record_sha256": "4334efb1ee00470883ac5e0fac3e895f190cd8299623acc6c82e86db5243bb29",
+      "argv": [
+        "python",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/review_three_zero.py",
+        "--repo",
+        "/workspace/scratch/41e6a1a96562/open-math-research",
+        "--proof-dir",
+        "/workspace/scratch/41e6a1a96562/od8_frozen_inputs",
+        "--output-dir",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/three_zero"
+      ],
+      "cwd": "/workspace/scratch/41e6a1a96562/reviewer_od8",
+      "started_utc": "2026-11-30T21:56:55.199686+00:00",
+      "finished_utc": "2026-11-30T21:56:55.264157+00:00",
+      "exit_code": 0,
+      "pre_execution_snapshots": [
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/capture_command.py",
+          "snapshot": "snapshots/00_capture_command.py",
+          "sha256": "e7700e81697106cc17b381c85b1b288dcc2c569a6d77a7f3e90a7ecb7f64687c",
+          "bytes": 2927
+        },
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/review_core.py",
+          "snapshot": "snapshots/01_review_core.py",
+          "sha256": "a648336fe901c0a9669670b3eb11c8e76c4c68bffb973b7a7613cabf1ac380dd",
+          "bytes": 13727
+        },
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/contracts.py",
+          "snapshot": "snapshots/02_contracts.py",
+          "sha256": "f8cd2c1ee46a84e2010c59a54b5ede2102794ac73ec0b3a13f2b31c6457d8075",
+          "bytes": 3078
+        },
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/review_three_zero.py",
+          "snapshot": "snapshots/03_review_three_zero.py",
+          "sha256": "fd2ea321363f8491f71c65fe06c70e25396691e98206c2ee7d1a076a04abb17d",
+          "bytes": 7604
+        }
+      ],
+      "stdout_sha256": "7a224a05ff148c8142def134007a390178ec63736d1c8888fb24e9d9bba4d99b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 488,
+      "stderr_bytes": 0
+    },
+    {
+      "tag": "three_zero_read_01",
+      "record": "commands/three_zero_read_01/execution.json",
+      "record_sha256": "fcf0956ffcfa787e766319c626af75fddbffbec19dbfbba54ca82bb7acc9159b",
+      "argv": [
+        "python",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/read_frozen.py",
+        "--manuscript",
+        "/workspace/scratch/41e6a1a96562/draft_od8_e/CRIM4_Q_O_D8_THREE_ZERO_REPLY.md",
+        "--sha256",
+        "742657471d4409ef2ef7f6284030e8d9b20270d0cbbb51de87df48aa74e825bd",
+        "--output-dir",
+        "/workspace/scratch/41e6a1a96562/reviewer_od8/frozen_inputs"
+      ],
+      "cwd": "/workspace/scratch/41e6a1a96562/reviewer_od8",
+      "started_utc": "2026-11-30T21:52:33.039614+00:00",
+      "finished_utc": "2026-11-30T21:52:33.072159+00:00",
+      "exit_code": 0,
+      "pre_execution_snapshots": [
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/capture_command.py",
+          "snapshot": "snapshots/00_capture_command.py",
+          "sha256": "e7700e81697106cc17b381c85b1b288dcc2c569a6d77a7f3e90a7ecb7f64687c",
+          "bytes": 2927
+        },
+        {
+          "original_path": "/workspace/scratch/41e6a1a96562/reviewer_od8/read_frozen.py",
+          "snapshot": "snapshots/01_read_frozen.py",
+          "sha256": "bb43d2a38666d1d58c302ecea4bc9592ea3577fdaa2ec60f315b99f29593a225",
+          "bytes": 1064
+        }
+      ],
+      "stdout_sha256": "9c25d9a112974e89acca4e9bd291e4098fad2a30460ff988afae8447243d072b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 11481,
+      "stderr_bytes": 0
+    }
+  ],
+  "administrative_sealing_not_a_mathematical_run": true,
+  "generated_non_evidence_bytecode_removed": [
+    "__pycache__"
+  ],
+  "indexed_utc": "2026-11-30T22:05:09.458793+00:00"
+}

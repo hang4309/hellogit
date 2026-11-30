@@ -1,5 +1,26 @@
 # Q: exact residual conditions for an O value-two reply to original D4
 
+**Current update (O-D8 value-two reply):** [Q Section 35](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#35-a-value-two-reply-closes-the-local-o-d8-row-1-december-2026)
+and the [complete E theorem](CRIM4_Q_O_D8_REPLY_TWO.md) prove
+G(2,1,0,0,1,d,0,1)=2 for every odd d>=3. O's D8 child
+S_d=(1,1,1,0,0,1,d,0,1) has M12 to that exact value-two
+target, closing this local row. The two remaining universal
+noncentral rows are D2=(1,0,1,0,0,1,d,1,1) and
+M89=(1,1,1,0,0,1,d,2). Keep C_d separately: three pointwise
+conditions in general, two at d=3 through actual O1=2; larger
+d requires the already proved smaller O_(d-2)=2 premise before
+removing C_d. The all-odd two-row condition and all-odd O=2 are
+equivalent, with neither side proved. The separate actual R2
+boundary does not extend the even c>=4 R theorem to two.
+O=2, original D4 and parent equality remain open; the original
+parent stays 13/18 for odd d>=5 and 12/18 at d=3. All earlier
+three/four/six/eight/nine-row current-status headers and the
+original mathematical body below are byte-preserved historical
+checkpoints, superseded only as stated here. Acceptance scope:
+[O-D8 audit](../audit/CRIM4_Q_O_D8_REVIEW.md). Next prioritize
+the complete O-D2 one-step table, staying in Q; do not reopen
+O-D8 or O-M12. PR #5 remains Draft; main is unchanged.
+
 **Current update (O-M12 value one):** [Q Section 34](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#34-the-local-o-m12-child-has-value-one-1-december-2026)
 and the [complete V12 theorem](CRIM4_Q_O_M12_VALUE_ONE.md) prove
 G(2,1,0,0,1,d,1,1)=1 for every odd d>=3. This closes O's

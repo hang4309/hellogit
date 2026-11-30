@@ -1,0 +1,25 @@
+TABLE T_odd {'raw': 10, 'rows': 6, 'pairs': 15, 'profiles': 6}
+PROFILE T_odd D1 (1,1,0,0,d,0,0) {"EE": 4, "final": 2, "minimum_exponent": 3, "q": 10, "r": 4, "u": "ENENNN", "v": "NNN", "zero": true}
+PROFILE T_odd D2 (2,0,0,0,d,0,0) {"EE": 4, "final": 2, "minimum_exponent": 3, "q": 2, "r": 4, "u": "EENNNN", "v": "NNN", "zero": true}
+PROFILE T_odd D5 (2,1,0,0,d-1,0,0) {"EE": 5, "final": 2, "minimum_exponent": 2, "q": 5, "r": 5, "u": "EENENNN", "v": "NNN", "zero": true}
+PROFILE T_odd M12 (3,0,0,d,0,0) {"EE": 4, "final": 2, "minimum_exponent": 3, "q": 2, "r": 4, "u": "EEENNN", "v": "NNN", "zero": true}
+PROFILE T_odd M23,M34,M45 (2,1,0,d,0,0) {"EE": 4, "final": 2, "minimum_exponent": 3, "q": 2, "r": 4, "u": "EENENN", "v": "NNN", "zero": true}
+PROFILE T_odd M56,M67,drop (2,1,0,0,d,0) {"EE": 8, "final": 2, "minimum_exponent": 3, "q": 5, "r": 8, "u": "EENENNN", "v": "NN", "zero": true}
+TABLE F_odd {'raw': 11, 'rows': 8, 'pairs': 28, 'profiles': 8}
+PROFILE F_odd D1 (1,1,0,0,d,0,1) {"EE": 4, "final": 5, "minimum_exponent": 3, "q": 10, "r": 4, "u": "ENENNN", "v": "NNEN", "zero": false}
+PROFILE F_odd D2 (2,0,0,0,d,0,1) {"EE": 4, "final": 5, "minimum_exponent": 3, "q": 2, "r": 4, "u": "EENNNN", "v": "NNEN", "zero": false}
+PROFILE F_odd D5 (2,1,0,0,d-1,0,1) {"EE": 5, "final": 5, "minimum_exponent": 2, "q": 5, "r": 5, "u": "EENENNN", "v": "NNEN", "zero": false}
+PROFILE F_odd D7 (2,1,0,0,d,0,0) {"EE": 8, "final": 5, "minimum_exponent": 3, "q": 5, "r": 8, "u": "EENENNN", "v": "NNN", "zero": false}
+PROFILE F_odd M12 (3,0,0,d,0,1) {"EE": 4, "final": 5, "minimum_exponent": 3, "q": 2, "r": 4, "u": "EEENNN", "v": "NNEN", "zero": false}
+PROFILE F_odd M23,M34,M45 (2,1,0,d,0,1) {"EE": 4, "final": 5, "minimum_exponent": 3, "q": 2, "r": 4, "u": "EENENN", "v": "NNEN", "zero": false}
+PROFILE F_odd M56,M67 (2,1,0,0,d,1) {"EE": 8, "final": 5, "minimum_exponent": 3, "q": 5, "r": 8, "u": "EENENNN", "v": "NEN", "zero": false}
+PROFILE F_odd drop (2,1,0,0,d,0) {"EE": 8, "final": 2, "minimum_exponent": 3, "q": 5, "r": 8, "u": "EENENNN", "v": "NN", "zero": true}
+REPLY {"source": "(1,1,0,0,d,0,1)", "operation": "drop", "target": "(1,1,0,0,d,0)", "contract": "Crect=2", "domain": "d odd >=3"}
+REPLY {"source": "(2,0,0,0,d,0,1)", "operation": "drop", "target": "(2,0,0,0,d,0)", "contract": "Kold=2", "domain": "d odd >=3"}
+REPLY {"source": "(2,1,0,0,d-1,0,1)", "operation": "D1", "target": "(1,1,0,0,d-1,0,1)", "contract": "CF=2", "domain": "d=3 -> exact CF2; odd d>=5 -> even d-1>=4"}
+REPLY {"source": "(3,0,0,d,0,1)", "operation": "M23", "target": "(3,0,d,0,1)", "contract": "W=2", "domain": "d odd >=3"}
+REPLY {"source": "(2,1,0,d,0,1)", "operation": "M12", "target": "(3,0,d,0,1)", "contract": "W=2", "domain": "d odd >=3"}
+REPLY {"source": "(2,1,0,0,1,d-1,0,1)", "operation": "M56", "target": "(2,1,0,0,d,0,1)", "contract": "new F=2", "domain": "d odd >=3"}
+REPLY {"source": "(2,1,0,0,d+1,0,1)", "operation": "D1", "target": "(1,1,0,0,d+1,0,1)", "contract": "CF=2", "domain": "even d+1 >=4"}
+MEX T=1 F=2; 2 complete tables, 21 raw, 14 rows, 43 pairs, 14 EE profiles, 7 actual replies.
+Author check only. Independent review and fresh verification remain separate.

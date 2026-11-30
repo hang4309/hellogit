@@ -1,0 +1,177 @@
+# Q: the original D6 child has value one for every odd d >= 3
+
+**Status:** independently reviewed for the stated scope. See the
+[D6 review record](../audit/CRIM4_Q_D6_REVIEW.md) for separate
+Reviewer and fresh-context Verifier judgments. Frozen author
+statements below are retained as historical provenance; the
+current result and remaining obligations are in
+[Q Section 26](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#26-complete-zero-gap-replies-close-original-d6-30-november-2026).
+
+**Fixed accepted input:**
+`6eacee8f915d56d170e84354bb65e81f395f6e90`, research branch
+`crim4-staircase-sg-20261129`, PR #5 Open and Draft.
+
+For an arbitrary odd integer d>=3, let
+
+\[
+H_d=(1,1,1,1,1,0,d,1,1).
+\]
+
+This is the original D6 child of X_d(6,2)=(1^6,d,1,1). We prove
+
+\[
+\boxed{G(H_d)=1\qquad(d\ge3\text{ odd}).}                 \tag{1}
+\]
+
+Its complete ledger has 17 raw composition operations and 16 distinct
+children. Seven children are P. Each of the other nine has one actual
+legal reply of value one. The new short interface
+
+\[
+A_d=(1,1,1,1,0,d,1),\qquad G(A_d)=1
+\]
+
+supplies the two endpoint replies. Its proof is included in full and
+does not assume the value of the literal common D5/D6 child defined in Section 6. The other
+seven replies use four separately proved terminal-zero supports, one
+exact old OAE suffix lift, the accepted D8 support C_d, and the even
+five-left interface at c=d+1>=4. No old theorem is extended to c=2.
+
+Only the original D6 exclusion of value two is concluded. This proof
+does not assign the parent X_d(6,2) a value or close another original
+parent row, general Q, or a staircase conjecture.
+
+## 1. Exact accepted inputs and the separate support manuscript
+
+All accepted files below are read at the fixed commit above. Names are
+local abbreviations; the displayed tuples and domains determine each use.
+
+| Name | Exact accepted statement and location | Domain used here |
+|---|---|---|
+| Game | [Composition game](CRIM4_COMPOSITION_GAME.md), Sections 1-2: positive decrement with leading-zero trimming, adjacent merge, final deletion | All displayed canonical increment tuples; internal and trailing zeros remain |
+| DFA | Literal transitions in `crim4_family_automaton_check.py`; accepting states {0,1,2,4,10,14,16} | P/N only; the old program is never run |
+| Old | [Positive auxiliary lemmas](CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md), Theorem 3: G(mu meld(d,1^n,0))=1 for OAE mu, odd d>=3 and odd n>=1 | n=1, same odd d>=3, precisely the prefixes specified below and in the separate support note |
+| OldT | [Four-left reduction](CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md), Part II Section 4 equation (4.3): G(2,1,0,d)=1 | Same odd d>=3 |
+| OldCRow | Four-left reduction, Part I Section 6 and Part II table (0.1): G(1,1,0,0,t)=1 for positive odd t | t=d>=3 |
+| ThreeOddInterface | [Three-left interface](CRIM4_Q_THREE_LEFT_ONES_INTERFACE.md), equation (1): G(1,1,1,t,1)=1 for positive odd t | t=d>=3 |
+| Ustar | [Five-left odd terminal zero](CRIM4_Q_FIVE_LEFT_ODD_TERMINAL_ZERO.md), Section 2 equation (3): G(2,1,1,0,d,0)=1 | Same odd d>=3 |
+| EvenU | [Six-left even row](CRIM4_Q_SIX_LEFT_EVEN_ROW.md), Section 2 equation (2): G(2,1,1,0,c)=1 for every even c>=0 | c=d+1>=4 |
+| FourOddRow | Four-left reduction, Part II statement: G(1,1,1,1,t)=1 for positive odd t | t=d>=3 |
+| D8C | [D8 support](CRIM4_Q_SIX_LEFT_D8_ODD_SUPPORT.md), Section 5, family C: G(1^5,0,d,0,0)=1 | Every odd d>=3, including its explicit support endpoint d=3 |
+| FiveEven | [Five-left even interface](CRIM4_Q_FIVE_LEFT_EVEN_INTERFACE.md), equation (1): G(1^5,c,1)=1 | c=d+1 even and >=4 |
+
+The four other reply targets are proved unconditionally in the separate
+frozen manuscript [D6 terminal supports](CRIM4_Q_SIX_LEFT_D6_TERMINAL_SUPPORTS.md):
+
+\[
+\begin{aligned}
+T1_d&=(1,0,1,1,1,0,d,1,0),\\
+T2_d&=(1,1,1,0,1,0,d,1,0),\\
+T3_d&=(2,1,1,1,0,d,1,0),\\
+T4_d&=(1,1,2,1,0,d,1,0),
+\end{aligned}
+\qquad G(Ti_d)=1\quad(d\ge3\text{ odd}).                 \tag{2}
+\]
+
+That manuscript gives every move, every collision, and every actual
+reply for these four families and four shorter supports. It uses only
+accepted Game/DFA and Old Theorem 3 with the exact prefixes (2,0) and
+S4. It has no dependency on A_d, H_d, or any new family in this note.
+The author read its complete proof and matched its frozen SHA-256:
+
+`45b163fbb4c7951a0822659eb09737f31e5b6044fcd5147b267747a67b3e21de`.
+
+The two manuscripts form the complete new proof package; acceptance of
+(1) requires independent checking of both frozen texts.
+
+### Move labels and the mex rule
+
+D_i decrements positive coordinate i. If the first coordinate becomes
+zero, all resulting leading zeros are trimmed in that same move.
+M_ij, j=i+1, merges those adjacent coordinates. `drop` deletes the
+final coordinate, including a retained final zero. Labels on a reply
+refer to its displayed child, never to an earlier ancestor.
+
+We use only this mex inference: a P child has value zero; a child with
+a legal option of value one cannot itself have value one. A complete
+child list containing a zero and containing no one therefore gives
+parent value one. A rejecting DFA state alone never supplies a positive
+value or an exclusion of value one.
+
+## 2. Complete-domain DFA identities and collision accounting
+## 4. Three short replies before the isolated zero
+
+Define
+
+\[
+\begin{aligned}
+Wv_d&=(2,0,1,0,d,1),\\
+Wj_d&=(2,1,0,0,d,1),\\
+Wp_d&=(3,1,0,d,1).
+\end{aligned}
+\]
+
+The complete tables below prove
+
+\[
+\boxed{G(Wv_d)=G(Wj_d)=G(Wp_d)=1\quad(d\ge3\text{ odd}).} \tag{4}
+\]
+
+Their central-decrement children are answered by decrementing the
+final 1 to the new even supports (3), using c=d-1>=2. The other
+needed old targets are exactly OldT_d and OldCRow_d. Wv has one
+additional non-P child; decrementing its final 1 reaches B_d.
+Every reply is one operation. No W family assumes an A or H value,
+and there is no induction on d.
+
+### 4.1 Wv: `(2,0,1,0,d,1)`
+
+Domain: odd d>=3. 10 raw operations, 8 distinct children: 5 P and 3 N.
+
+| Operation(s) | Exact child | State / profile | Exclusion of SG 1 |
+|---|---|---|---|
+| D1 | `(1,0,1,0,d,1)` | 2 / p9 | P, hence SG 0 |
+| D3 | `(2,0,0,0,d,1)` | 2 / p9 | P, hence SG 0 |
+| D5 | `(2,0,1,0,d-1,1)` | 8 / p10 | D6 to `(2,0,1,0,d-1,0)` = 1 (Ev_d = E^v_(d-1), equation (3)) |
+| D6 | `(2,0,1,0,d,0)` | 2 / p1 | P, hence SG 0 |
+| M12, M23 | `(2,1,0,d,1)` | 2 / p9 | P, hence SG 0 |
+| M34, M45 | `(2,0,1,d,1)` | 8 / p11 | D5 to `(2,0,1,d,0)` = 1 (B_d, equation (3)) |
+| M56 | `(2,0,1,0,d+1)` | 2 / p12 | P, hence SG 0 |
+| drop | `(2,0,1,0,d)` | 5 / p13 | M12 to `(2,1,0,d)` = 1 (OldT, Four Part II (4.3)) |
+
+The table supplies a zero option and excludes value one from every option. Its complete mex is one.
+
+### 4.2 Wj: `(2,1,0,0,d,1)`
+
+Domain: odd d>=3. 10 raw operations, 8 distinct children: 6 P and 2 N.
+
+| Operation(s) | Exact child | State / profile | Exclusion of SG 1 |
+|---|---|---|---|
+| D1 | `(1,1,0,0,d,1)` | 2 / p14 | P, hence SG 0 |
+| D2 | `(2,0,0,0,d,1)` | 2 / p9 | P, hence SG 0 |
+| D5 | `(2,1,0,0,d-1,1)` | 8 / p10 | D6 to `(2,1,0,0,d-1,0)` = 1 (Ej_d = E^j_(d-1), equation (3)) |
+| D6 | `(2,1,0,0,d,0)` | 2 / p1 | P, hence SG 0 |
+| M12 | `(3,0,0,d,1)` | 2 / p9 | P, hence SG 0 |
+| M23, M34, M45 | `(2,1,0,d,1)` | 2 / p9 | P, hence SG 0 |
+| M56 | `(2,1,0,0,d+1)` | 2 / p12 | P, hence SG 0 |
+| drop | `(2,1,0,0,d)` | 5 / p13 | D1 to `(1,1,0,0,d)` = 1 (OldCRow, Four Part I.6) |
+
+The table supplies a zero option and excludes value one from every option. Its complete mex is one.
+
+### 4.3 Wp: `(3,1,0,d,1)`
+
+Domain: odd d>=3. 9 raw operations, 8 distinct children: 6 P and 2 N.
+
+| Operation(s) | Exact child | State / profile | Exclusion of SG 1 |
+|---|---|---|---|
+| D1 | `(2,1,0,d,1)` | 2 / p9 | P, hence SG 0 |
+| D2 | `(3,0,0,d,1)` | 2 / p9 | P, hence SG 0 |
+| D4 | `(3,1,0,d-1,1)` | 8 / p10 | D5 to `(3,1,0,d-1,0)` = 1 (Ep_d = E^p_(d-1), equation (3)) |
+| D5 | `(3,1,0,d,0)` | 2 / p1 | P, hence SG 0 |
+| M12 | `(4,0,d,1)` | 2 / p9 | P, hence SG 0 |
+| M23, M34 | `(3,1,d,1)` | 2 / p9 | P, hence SG 0 |
+| M45 | `(3,1,0,d+1)` | 2 / p12 | P, hence SG 0 |
+| drop | `(3,1,0,d)` | 5 / p13 | D1 to `(2,1,0,d)` = 1 (OldT, Four Part II (4.3)) |
+
+The table supplies a zero option and excludes value one from every option. Its complete mex is one.
+

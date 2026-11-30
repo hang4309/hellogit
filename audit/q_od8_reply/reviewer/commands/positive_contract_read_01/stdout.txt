@@ -1,0 +1,73 @@
+# Q module: proved positive-nimber auxiliary lemmas
+
+**Parent checkpoint:** PR #5, commit
+[7777355](https://github.com/hang4309/open-math-research/commit/77773553f16f4bfda2ee189e4e6a5b1687235205).
+
+**Scope:** the Q module only. The results below supply actual positive
+Grundy values and an unconditional boundary exclusion for Q. They do not
+assert the full even-even X5 equality or exact Q=3. All arguments are
+symbolic inductions; no new finite SG enumeration is used.
+
+Write
+$$
+X_d(a,b)=(1^a,d,1^b),\qquad Q(a,b)=X_4(a,b),\qquad A=EN.
+$$
+Increment moves are: decrement a positive increment and trim leading
+zeros; merge two adjacent increments; or delete the final increment.
+A boundary-word move deletes one letter and then strips leading N's and
+trailing E's. Meld is boundary-word concatenation, not disjunctive sum.
+
+The P/N input is the already adopted complete automaton in
+[Raghav, R07, Theorem 1](https://github.com/raghavs1729/Research-Math/blob/2fbe0ded702af68698f28916cbdf5a5f3521caef/2026-11-number-theory-q-series/07-other/conj-sweep/R07-crim.md).
+Its accepting states are $\{0,1,2,4,10,14,16\}$.
+We also use the already proved application of the source OAE/EAO
+theorems: $X_d(a,b)$ is P when $d\ge3$ is odd and $a+b$ is odd.
+OAE means that every odd-indexed row length and every odd-indexed
+column height is even, with row indices counted from the top and
+column indices from the left.
+
+## 1. A P/N lemma for words with doubled ends
+
+**Lemma 1.** If a canonical boundary word begins with EE and ends with
+NN, it is P if and only if its length is even.
+
+**Proof.** Reading EE from the start state gives state 2. The following
+four-state set is closed under both letters:
+
+| State | E | N |
+|---|---:|---:|
+| 2 | 4 | 5 |
+| 4 | 2 | 8 |
+| 5 | 8 | 2 |
+| 8 | 5 | 5 |
+
+At even prefix lengths the state lies in $\{2,8\}$; at odd prefix
+lengths it lies in $\{4,5\}$. The final NN sends either 2 or 8 to
+accepting state 2, and either 4 or 5 to rejecting state 5.
+This proves the assertion for every middle word. $\square$
+
+**Corollary 1.1.** An odd-length canonical word beginning with EEE
+and ending with NNN has SG 1.
+
+Every one-letter deletion preserves at least EE at the start and NN
+at the end, involves no canonical trimming, and produces an even
+length. Lemma 1 makes every option P. The option-value set is therefore
+$\{0\}$, whose mex is 1.
+
+## 2. A terminal-zero SG-1 lemma
+## 4. An exact SG-2 family with a zero block and a final 1
+
+Define
+$$
+F_{d,k}(q)=(d,1^q,0^k,1).
+$$
+
+**Theorem 4.**
+$$
+\boxed{
+G(F_{d,k}(q))=2
+\quad(d\ge3,\ k\ge1,\ q\ge0,\ d+k\text{ odd}).
+}
+$$
+
+### 4.1 Zero and one options for every parameter

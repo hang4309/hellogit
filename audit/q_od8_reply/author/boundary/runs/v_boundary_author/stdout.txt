@@ -1,0 +1,969 @@
+{
+  "pin": "e223fab2ac62853f5fba48fcc040e4f5ea14294a",
+  "old_source_hashes": {
+    "research/CRIM4_COMPOSITION_GAME.md": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67",
+    "research/crim4_family_automaton_check.py": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66",
+    "research/CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md": "2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e",
+    "research/CRIM4_Q_FOUR_LEFT_ONES_BASE_CLOSURE.md": "ba5afa2100691d0b2dfd81afb7ab5f86425759957eac5b03fceb0bb3872d06e9",
+    "research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md": "9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415",
+    "research/CRIM4_Q_D4_CGAP_OBSTRUCTION.md": "b3edd323d86948e6348c0514bfbca93602bf8f3079595b08ceb1e8dbd8af1fb1",
+    "research/CRIM4_Q_O_D6_TERMINAL_REPLY_OBSTRUCTION.md": "55cdfee12fd9c613c4de6ef8cd02208289e789c380aac28c4bbba9ee753e4b9c"
+  },
+  "frozen_R_even_companion": {
+    "path": "/workspace/scratch/41e6a1a96562/draft_od8_left/CRIM4_Q_O_D8_EVEN_LEFT_REPLY.md",
+    "sha256": "a9c49488915c42e3d66319e1fc3bff1be0420aa71d73347bc853daf48eb0cbb4"
+  },
+  "summary": {
+    "author_only": true,
+    "nimbers_computed": false,
+    "complete_tables": 2,
+    "raw_operations": 20,
+    "distinct_rows_summed_within_tables": 12,
+    "fixed_row_pairs": 15,
+    "affine_row_pairs": 15,
+    "fixed_child_DFA_words": 6,
+    "variable_child_DFA_seed_EE_suffix_profiles": 6,
+    "actual_fixed_conjugacies": 3,
+    "literal_reply_edges": 9
+  },
+  "tables": [
+    {
+      "name": "R2_fixed",
+      "parent": "(2,0,0,0,2,0,1)",
+      "minimum": 0,
+      "step": 2,
+      "parent_profile": {
+        "word": "EENNNNEENNEN",
+        "states": [
+          8
+        ],
+        "P": false
+      },
+      "raw_operations": 10,
+      "distinct_rows": 6,
+      "pairs": [
+        {
+          "i": 0,
+          "j": 1,
+          "status": "impossible_constant"
+        },
+        {
+          "i": 0,
+          "j": 2,
+          "status": "impossible_constant"
+        },
+        {
+          "i": 0,
+          "j": 3,
+          "status": "impossible_length"
+        },
+        {
+          "i": 0,
+          "j": 4,
+          "status": "impossible_length"
+        },
+        {
+          "i": 0,
+          "j": 5,
+          "status": "impossible_length"
+        },
+        {
+          "i": 1,
+          "j": 2,
+          "status": "impossible_constant"
+        },
+        {
+          "i": 1,
+          "j": 3,
+          "status": "impossible_length"
+        },
+        {
+          "i": 1,
+          "j": 4,
+          "status": "impossible_length"
+        },
+        {
+          "i": 1,
+          "j": 5,
+          "status": "impossible_length"
+        },
+        {
+          "i": 2,
+          "j": 3,
+          "status": "impossible_length"
+        },
+        {
+          "i": 2,
+          "j": 4,
+          "status": "impossible_length"
+        },
+        {
+          "i": 2,
+          "j": 5,
+          "status": "impossible_length"
+        },
+        {
+          "i": 3,
+          "j": 4,
+          "status": "impossible_constant"
+        },
+        {
+          "i": 3,
+          "j": 5,
+          "status": "impossible_constant"
+        },
+        {
+          "i": 4,
+          "j": 5,
+          "status": "impossible_constant"
+        }
+      ],
+      "rows": [
+        {
+          "ops": [
+            "D1"
+          ],
+          "tuple": "(1,0,0,0,2,0,1)",
+          "affine": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "word": "ENNNNEENNEN",
+            "states": [
+              5
+            ],
+            "P": false
+          }
+        },
+        {
+          "ops": [
+            "D5"
+          ],
+          "tuple": "(2,0,0,0,1,0,1)",
+          "affine": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "word": "EENNNNENNEN",
+            "states": [
+              5
+            ],
+            "P": false
+          }
+        },
+        {
+          "ops": [
+            "D7"
+          ],
+          "tuple": "(2,0,0,0,2,0,0)",
+          "affine": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "word": "EENNNNEENNN",
+            "states": [
+              5
+            ],
+            "P": false
+          }
+        },
+        {
+          "ops": [
+            "M12",
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "tuple": "(2,0,0,2,0,1)",
+          "affine": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "word": "EENNNEENNEN",
+            "states": [
+              5
+            ],
+            "P": false
+          }
+        },
+        {
+          "ops": [
+            "M56",
+            "M67"
+          ],
+          "tuple": "(2,0,0,0,2,1)",
+          "affine": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "word": "EENNNNEENEN",
+            "states": [
+              5
+            ],
+            "P": false
+          }
+        },
+        {
+          "ops": [
+            "drop"
+          ],
+          "tuple": "(2,0,0,0,2,0)",
+          "affine": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "word": "EENNNNEENN",
+            "states": [
+              2
+            ],
+            "P": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "V_odd",
+      "parent": "(3,0,0,0,x,0,1)",
+      "minimum": 3,
+      "step": 2,
+      "parent_profile": {
+        "u": "EEENNNN",
+        "q": 5,
+        "exponent_offset": 0,
+        "minimum_exponent": 3,
+        "run_states": [
+          8
+        ],
+        "EE_images": [
+          8
+        ],
+        "repeat_index": 0,
+        "v": "NNEN",
+        "states": [
+          8
+        ],
+        "P": false,
+        "all_N": true
+      },
+      "raw_operations": 10,
+      "distinct_rows": 6,
+      "pairs": [
+        {
+          "i": 0,
+          "j": 1,
+          "status": "impossible_constant"
+        },
+        {
+          "i": 0,
+          "j": 2,
+          "status": "impossible_constant"
+        },
+        {
+          "i": 0,
+          "j": 3,
+          "status": "impossible_length"
+        },
+        {
+          "i": 0,
+          "j": 4,
+          "status": "impossible_length"
+        },
+        {
+          "i": 0,
+          "j": 5,
+          "status": "impossible_length"
+        },
+        {
+          "i": 1,
+          "j": 2,
+          "status": "impossible_constant"
+        },
+        {
+          "i": 1,
+          "j": 3,
+          "status": "impossible_length"
+        },
+        {
+          "i": 1,
+          "j": 4,
+          "status": "impossible_length"
+        },
+        {
+          "i": 1,
+          "j": 5,
+          "status": "impossible_length"
+        },
+        {
+          "i": 2,
+          "j": 3,
+          "status": "impossible_length"
+        },
+        {
+          "i": 2,
+          "j": 4,
+          "status": "impossible_length"
+        },
+        {
+          "i": 2,
+          "j": 5,
+          "status": "impossible_length"
+        },
+        {
+          "i": 3,
+          "j": 4,
+          "status": "outside_domain",
+          "solution": "0"
+        },
+        {
+          "i": 3,
+          "j": 5,
+          "status": "impossible_constant"
+        },
+        {
+          "i": 4,
+          "j": 5,
+          "status": "impossible_constant"
+        }
+      ],
+      "rows": [
+        {
+          "ops": [
+            "D1"
+          ],
+          "tuple": "(2,0,0,0,x,0,1)",
+          "affine": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "EENNNN",
+            "q": 2,
+            "exponent_offset": 0,
+            "minimum_exponent": 3,
+            "run_states": [
+              4
+            ],
+            "EE_images": [
+              4
+            ],
+            "repeat_index": 0,
+            "v": "NNEN",
+            "states": [
+              5
+            ],
+            "P": false,
+            "all_N": true
+          }
+        },
+        {
+          "ops": [
+            "D5"
+          ],
+          "tuple": "(3,0,0,0,x-1,0,1)",
+          "affine": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "EEENNNN",
+            "q": 5,
+            "exponent_offset": -1,
+            "minimum_exponent": 2,
+            "run_states": [
+              5
+            ],
+            "EE_images": [
+              5
+            ],
+            "repeat_index": 0,
+            "v": "NNEN",
+            "states": [
+              5
+            ],
+            "P": false,
+            "all_N": true
+          }
+        },
+        {
+          "ops": [
+            "D7"
+          ],
+          "tuple": "(3,0,0,0,x,0,0)",
+          "affine": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EEENNNN",
+            "q": 5,
+            "exponent_offset": 0,
+            "minimum_exponent": 3,
+            "run_states": [
+              8
+            ],
+            "EE_images": [
+              8
+            ],
+            "repeat_index": 0,
+            "v": "NNN",
+            "states": [
+              5
+            ],
+            "P": false,
+            "all_N": true
+          }
+        },
+        {
+          "ops": [
+            "M12",
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "tuple": "(3,0,0,x,0,1)",
+          "affine": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "EEENNN",
+            "q": 2,
+            "exponent_offset": 0,
+            "minimum_exponent": 3,
+            "run_states": [
+              4
+            ],
+            "EE_images": [
+              4
+            ],
+            "repeat_index": 0,
+            "v": "NNEN",
+            "states": [
+              5
+            ],
+            "P": false,
+            "all_N": true
+          }
+        },
+        {
+          "ops": [
+            "M56",
+            "M67"
+          ],
+          "tuple": "(3,0,0,0,x,1)",
+          "affine": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "profile": {
+            "u": "EEENNNN",
+            "q": 5,
+            "exponent_offset": 0,
+            "minimum_exponent": 3,
+            "run_states": [
+              8
+            ],
+            "EE_images": [
+              8
+            ],
+            "repeat_index": 0,
+            "v": "NEN",
+            "states": [
+              5
+            ],
+            "P": false,
+            "all_N": true
+          }
+        },
+        {
+          "ops": [
+            "drop"
+          ],
+          "tuple": "(3,0,0,0,x,0)",
+          "affine": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "profile": {
+            "u": "EEENNNN",
+            "q": 5,
+            "exponent_offset": 0,
+            "minimum_exponent": 3,
+            "run_states": [
+              8
+            ],
+            "EE_images": [
+              8
+            ],
+            "repeat_index": 0,
+            "v": "NN",
+            "states": [
+              2
+            ],
+            "P": true,
+            "all_N": false
+          }
+        }
+      ]
+    }
+  ],
+  "conjugacies": [
+    {
+      "name": "K1",
+      "source": [
+        2,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "target": [
+        2,
+        4,
+        0
+      ],
+      "source_word": "EENNNNENN",
+      "target_word": "EENEEEENN",
+      "reverse_swap_result": "EENEEEENN",
+      "imported_value": 2,
+      "exact_old_contract": "Four Part I Section 4.2: (2,c,0)=2, even c>=2, at c=4"
+    },
+    {
+      "name": "A2",
+      "source": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "target": [
+        1,
+        0,
+        4,
+        0
+      ],
+      "source_word": "EENNNNEEN",
+      "target_word": "ENNEEEENN",
+      "reverse_swap_result": "ENNEEEENN",
+      "imported_value": 2,
+      "exact_old_contract": "Four Part III Section 2: (1,0,c,0)=2, positive even c, at c=4"
+    },
+    {
+      "name": "S2",
+      "source": [
+        2,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "target": [
+        3,
+        0,
+        4,
+        0
+      ],
+      "source_word": "EENNNNEENNN",
+      "target_word": "EEENNEEEENN",
+      "reverse_swap_result": "EEENNEEEENN",
+      "imported_value": 1,
+      "exact_old_contract": "Four Part I Section 4.1: (3,0,c,0)=1, even c>=2, at c=4"
+    }
+  ],
+  "edges": [
+    {
+      "name": "R2_D1_reply",
+      "source": "(1,0,0,0,2,0,1)",
+      "operation": "drop",
+      "target": "(1,0,0,0,2,0)",
+      "minimum": 0,
+      "step": 2
+    },
+    {
+      "name": "R2_D5_reply",
+      "source": "(2,0,0,0,1,0,1)",
+      "operation": "drop",
+      "target": "(2,0,0,0,1,0)",
+      "minimum": 0,
+      "step": 2
+    },
+    {
+      "name": "R2_zero_merge_reply",
+      "source": "(2,0,0,2,0,1)",
+      "operation": "M12",
+      "target": "(2,0,2,0,1)",
+      "minimum": 0,
+      "step": 2
+    },
+    {
+      "name": "R2_terminal_merge_reply",
+      "source": "(2,0,0,0,2,1)",
+      "operation": "drop",
+      "target": "(2,0,0,0,2)",
+      "minimum": 0,
+      "step": 2
+    },
+    {
+      "name": "V_D1_reply",
+      "source": "(2,0,0,0,x,0,1)",
+      "operation": "drop",
+      "target": "(2,0,0,0,x,0)",
+      "minimum": 3,
+      "step": 2
+    },
+    {
+      "name": "V_D5_reply",
+      "source": "(3,0,0,0,x-1,0,1)",
+      "operation": "D1",
+      "target": "(2,0,0,0,x-1,0,1)",
+      "minimum": 3,
+      "step": 2
+    },
+    {
+      "name": "V_zero_merge_reply",
+      "source": "(3,0,0,x,0,1)",
+      "operation": "M23",
+      "target": "(3,0,x,0,1)",
+      "minimum": 3,
+      "step": 2
+    },
+    {
+      "name": "E_D5_to_V",
+      "source": "(2,1,0,0,0,x,0,1)",
+      "operation": "M12",
+      "target": "(3,0,0,0,x,0,1)",
+      "minimum": 3,
+      "step": 2
+    },
+    {
+      "name": "E_M12_to_V",
+      "source": "(3,0,0,1,x,0,1)",
+      "operation": "D4",
+      "target": "(3,0,0,0,x,0,1)",
+      "minimum": 3,
+      "step": 2
+    }
+  ],
+  "domain_checks": {
+    "V_parameter": "d=3+2n, n>=0",
+    "central_endpoint_at_d3": [
+      2,
+      0,
+      0,
+      0,
+      2,
+      0,
+      1
+    ],
+    "central_remaining_domain": "d>=5 odd implies c=d-1>=4 even",
+    "Kold_and_W_calls": "d>=3 odd exactly",
+    "three_fixed_conjugate_contract_calls": "c=4 inside every stated old domain"
+  },
+  "protected_terminal_one_contract": {
+    "tuple": "(3,0,0,0,x,0,0)",
+    "canonical_word": "EEENNNN E^d NNN",
+    "length": "d+10",
+    "initial_three_letters": "EEE",
+    "final_three_letters": "NNN",
+    "parity": "odd for every odd d>=3",
+    "exact_old_contract": "Positive Auxiliary Lemmas Corollary 1.1"
+  }
+}

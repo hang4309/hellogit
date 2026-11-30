@@ -1,0 +1,95 @@
+{
+  "kind": "independent_mathematical_acceptance",
+  "recorded_at_utc": "2026-11-30T22:10:57.849896+00:00",
+  "fixed_input_commit": "e223fab2ac62853f5fba48fcc040e4f5ea14294a",
+  "proof_sha256": {
+    "CRIM4_Q_O_D8_ODD_MIDDLE_SUPPORT.md": "c814b13cd399d19d1f3e060ef6b2e1f550eac75857be837801fab0d0b1e06405",
+    "CRIM4_Q_O_D8_EVEN_LEFT_REPLY.md": "a9c49488915c42e3d66319e1fc3bff1be0420aa71d73347bc853daf48eb0cbb4",
+    "CRIM4_Q_O_D8_THREE_ZERO_REPLY.md": "742657471d4409ef2ef7f6284030e8d9b20270d0cbbb51de87df48aa74e825bd",
+    "CRIM4_Q_O_D8_REPLY_TWO.md": "07d662aa4e973596554fe9011ad242e8074813f9da1aab58115c99d7d719b5db"
+  },
+  "reviewer": {
+    "decision": "ACCEPT all four frozen manuscripts",
+    "accepted_all_four": true,
+    "report_path": "audit/q_od8_reply/reviewer/REVIEW_SUMMARY.md",
+    "report_sha256": "7328d1c8ed316266f82de83909d0c7eba044a8a9bcfc83a85386e719422ae226",
+    "manifest_path": "audit/q_od8_reply/reviewer/SHA256SUMS.txt",
+    "manifest_sha256": "c9aa05f5cfa515a4fcf54873e325f8814a99d316e8bf4f0414540fd592aad73a",
+    "manifest_covered_files": 253,
+    "math_runs": 3,
+    "exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "p0": 0,
+    "p1": 0,
+    "initial_source_locator_failure": "Preserved; failed before mathematical decoding, followed by exact research-path correction."
+  },
+  "fresh_verifier": {
+    "decision": "ACCEPT all four frozen manuscripts",
+    "accepted_all_four": true,
+    "fork_turns": "none",
+    "report_path": "audit/q_od8_reply/verifier/VERIFIER_REPORT.md",
+    "report_sha256": "3f855ead5334e79da5004e30a78b601e026203a12365c8bb46a33fc67e7e97e4",
+    "manifest_path": "audit/q_od8_reply/verifier/SHA256SUMS",
+    "manifest_sha256": "d4aa07ea16aa098dfc666b1b2d5381480b6b3f4f8125894721b7ac565e53e2fb",
+    "manifest_covered_files": 45,
+    "script_sha256": "4c22c5153e300c18d0ec0a125ea784dee74181d375e5136007c9490efe4cd05b",
+    "math_runs": 1,
+    "exit_codes": [
+      0
+    ],
+    "p0": 0,
+    "p1": 0,
+    "p2": 0
+  },
+  "new_mathematical_objects": {
+    "complete_tables": 6,
+    "raw_operations": 64,
+    "sum_of_within_table_distinct_rows": 42,
+    "all_domain_affine_pairs": 118,
+    "fixed_pairs": 15,
+    "canonical_EE_profiles": 36,
+    "fixed_child_words": 6,
+    "actual_fixed_conjugacies": 3,
+    "complete_mex_proofs": 6
+  },
+  "exact_result": "G(2,1,0,0,1,d,0,1)=2 for every odd integer d>=3",
+  "actual_application": "O_d --D8--> S_d=(1,1,1,0,0,1,d,0,1) --M12--> E_d=2, hence S_d!=2",
+  "newly_closed_row": "O-local D8 only",
+  "noncentral_O_residuals": [
+    "D2",
+    "M89"
+  ],
+  "central_condition": {
+    "tuple": "(1,1,1,0,0,1,d-1,1,1)",
+    "required": "!=2",
+    "general_pointwise_conditions": 3,
+    "d3_conditions_after_actual_O1_reply": 2,
+    "larger_d_reply_requires": "previously proved O_(d-2)=2"
+  },
+  "original_parent": {
+    "odd_d_ge_5_closed": "13/18",
+    "d3_closed": "12/18",
+    "odd_d_ge_5_open": [
+      "D3",
+      "D4",
+      "D5",
+      "M23",
+      "M45"
+    ],
+    "d3_additionally_open": "D7"
+  },
+  "not_proved": [
+    "exact S value",
+    "O=2",
+    "original D4 closure",
+    "original-parent equality",
+    "general Q=3",
+    "staircase formula"
+  ],
+  "endpoint_boundaries": "F3 uses the distinct old CF2 proof; V3 uses the complete new R2 proof, while even R stays restricted to c>=4. Three fixed conjugate targets are inside exact old contracts at parameter 4.",
+  "verification_boundary": "Exact symbolic checks and independent reasoning relative to the fixed accepted Game/DFA results and precise old contracts; no audit of every transitive old proof or proof-assistant-kernel formalization.",
+  "publication_replay": "The necessary final-path replay is recorded separately; this gate binds completed independent mathematical acceptance."
+}

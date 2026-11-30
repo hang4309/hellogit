@@ -1,0 +1,84 @@
+{
+  "role": "author bookkeeping, not independent acceptance",
+  "manuscript_sha256": "a9c49488915c42e3d66319e1fc3bff1be0420aa71d73347bc853daf48eb0cbb4",
+  "counts": {
+    "complete_tables": 1,
+    "raw_operations": 10,
+    "distinct_rows": 6,
+    "exact_row_pairs": 15,
+    "child_DFA_profiles": 6,
+    "old_positive_contract_uses": 5,
+    "proof_reply_edges": 4,
+    "orientation_and_derived_edges": 2
+  },
+  "actual_final_states": [
+    5,
+    5,
+    5,
+    5,
+    5,
+    2
+  ],
+  "row_value_certificates": [
+    "not 2",
+    "not 2",
+    1,
+    "not 2",
+    "not 2",
+    0
+  ],
+  "mex_certificate": {
+    "zero_row": "drop",
+    "one_row": "D7",
+    "two_excluded_from_all_rows": true,
+    "mex": 2
+  },
+  "literal_edges": [
+    {
+      "source": "(1,0,0,0,c,0,1)",
+      "move": "D1",
+      "target": "(c,0,1)",
+      "target_value": 2,
+      "contract": "Bare F",
+      "role": "proof reply"
+    },
+    {
+      "source": "(2,0,0,0,c-1,0,1)",
+      "move": "drop",
+      "target": "(2,0,0,0,c-1,0)",
+      "target_value": 2,
+      "contract": "Old K",
+      "role": "proof reply"
+    },
+    {
+      "source": "(2,0,0,c,0,1)",
+      "move": "drop",
+      "target": "(2,0,0,c,0)",
+      "target_value": 2,
+      "contract": "Old F",
+      "role": "proof reply"
+    },
+    {
+      "source": "(2,0,0,0,c,1)",
+      "move": "drop",
+      "target": "(2,0,0,0,c)",
+      "target_value": 2,
+      "contract": "Old A",
+      "role": "proof reply"
+    },
+    {
+      "source": "(2,1,0,0,1,d,0,1)",
+      "move": "D2",
+      "target": "(2,0,0,0,1,d,0,1)",
+      "role": "orientation"
+    },
+    {
+      "source": "(2,0,0,0,1,d,0,1)",
+      "move": "M56",
+      "target": "(2,0,0,0,d+1,0,1)",
+      "target_value": 2,
+      "parameter_domain": "d=3+2n -> c=d+1=4+2n",
+      "role": "derived source exclusion"
+    }
+  ]
+}

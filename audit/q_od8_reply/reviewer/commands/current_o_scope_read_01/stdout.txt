@@ -1,0 +1,310 @@
+# Q: exact residual conditions for an O value-two reply to original D4
+
+**Current update (O-M12 value one):** [Q Section 34](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#34-the-local-o-m12-child-has-value-one-1-december-2026)
+and the [complete V12 theorem](CRIM4_Q_O_M12_VALUE_ONE.md) prove
+G(2,1,0,0,1,d,1,1)=1 for every odd d>=3. This closes O's
+local M12, leaving exactly three universal noncentral rows:
+D2,D8,M89. The central C_d condition remains separate: four
+pointwise conditions in general, three at d=3 via actual O1;
+larger d still requires the smaller-O premise. O=2 and original
+D4 remain open. All earlier four/six/eight/nine-row status
+headers and the original mathematical body below are preserved
+historical checkpoints, superseded only as stated here.
+
+**Current update (shared even replies):** [Q Section 33](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#33-shared-even-replies-close-o-m23-and-o-m67-1-december-2026)
+and the [shared A theorem](CRIM4_Q_O_M23_M67_SHARED_REPLY.md) close
+O's local M23 and M67 for all odd d>=3. The [even Y theorem](CRIM4_Q_O_M67_EVEN_REPLY.md)
+supplies a second reply for the same M67 row, not another closure.
+The remaining universal noncentral list is **four** rows:
+D2,D8,M12,M89. Pointwise there are five conditions including C_d,
+or four at d=3 using actual O1. Larger d still requires the smaller-O
+induction premise. O=2 and original D4 remain open. All earlier
+current-status headers below are preserved historical checkpoints;
+their six/eight/nine-row counts are superseded only as stated here.
+
+**Current update (even-gap continuation):** [Q Section 32](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#32-even-gap-replies-close-o-d6-and-o-m78-1-december-2026)
+and the [even K theorem](CRIM4_Q_O_EVEN_GAP_REPLY.md) now close
+local O-D6 and O-M78 for all odd d>=3 by single replies to
+K_(d+1)=(1,1,1,0,0,0,d+1,1)=2. The remaining universal
+noncentral list is **six** rows: D2,D8,M12,M23,M67,M89.
+Pointwise there are seven conditions including C_d, or six at
+d=3 using O1. O=2 and original D4 remain open. The earlier
+eight/nine-row updates and the frozen mathematical body below
+are historical checkpoints, superseded only where stated here.
+
+**Current update (1 December 2026):** [Q Section 31](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#31-o-local-d3-is-closed-and-three-reply-routes-are-excluded-1-december-2026)
+and the independently reviewed [local O-D3 proof](CRIM4_Q_D4_O_D3_REPLY.md)
+now exclude U3 from two for every odd d>=3. The full-domain
+noncentral residual is **eight** rows: D2,D6,D8,M12,M23,M67,M78,M89.
+Pointwise there are nine conditions including C_d, or eight at d=3
+where O1 closes C3. O=2 and original D4 remain open. The
+[short-K theorem](CRIM4_Q_D4_SHORT_K_OBSTRUCTION.md) now proves the
+Section 8 short K_d!=2 for all odd d>=3; its two proposed right-side
+replies are unavailable. The [W/S obstruction](CRIM4_Q_O_D2_FIRST_REPLY_OBSTRUCTION.md)
+excludes the stated left-side candidates without closing their source
+rows. The original nine-row mathematical reduction below remains a
+valid, byte-preserved earlier checkpoint; its claims that U3 or the
+all-odd short-K obstruction were then unproved are historical.
+
+
+**Status:** revision 1 independently reviewed and independently verified for O>=2, the actual O1=2 base, the precise pointwise/global residual equivalences, and the fixed K1!=2 obstruction. O=2 at any odd d>=3 and original D4 remain unproved. See the [review record](../audit/CRIM4_Q_D4_O_AND_ROUTES_REVIEW.md) and [current Q Section 30](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#30-o-has-a-proved-one-valued-reply-the-reported-false-routes-are-retired-1-december-2026). Earlier draft 09704 and all real runs are retained as author history; exploratory B/W/K inventories are outside independent mathematical acceptance. The frozen mathematical body below is preserved.
+
+**Fixed repository input:** `629f24039300527772a9952a8ee9517f85623701`.
+The separately accepted O terminal-reply manuscript is held fixed at
+SHA-256 `50760575ade89e4663358b1143f1291f8bf274f3b5c8b96e344b9ab88f41e206`.
+
+For every odd integer d>=3, define
+
+$$O_d=(1,1,1,0,0,1,d,1,1),\qquad
+T_d=(1,1,1,0,0,1,d,1,0).$$
+
+The accepted theorem is `G(T_d)=1`, so O already has a one-valued
+option. Its full table below also supplies zero. This note proves an
+additional no-two row, the actual starting value `G(O_1)=2`, and a
+precise conditional induction. It does **not** prove `G(O_d)=2` for
+d>=3, or supply an established SG-2 reply from original D4.
+
+The general symbolic pointwise criterion has ten no-two conditions
+after the fixed inputs are used. One is a central predecessor; at
+d=3 that central condition is already proved, leaving nine unresolved
+conditions. Using the actual O1 base and a strictly decreasing
+induction, the assertion `O_d=2 for
+all odd d>=3` is exactly equivalent to nine stated noncentral
+inequalities holding for all those parameters.
+
+## 1. Exact mathematical inputs
+
+All move indices are local to the displayed composition. The Game
+rules are a decrement of any positive coordinate, trimming only newly
+leading zeros; an adjacent merge; or deletion of the final coordinate.
+Internal and terminal zeros remain.
+
+| Contract | Exact source and domain |
+|---|---|
+| Game | `CRIM4_COMPOSITION_GAME.md`, Sections 1-2. |
+| DFA | The literal 17-state transition table and accepting set in `crim4_family_automaton_check.py`. Initial state 0, columns E,N; accepting states `{0,1,2,4,10,14,16}`. Used only for P, value zero, versus non-P. |
+| Four-left base | `CRIM4_Q_FOUR_LEFT_BASE_D3.md`, equation (1): G(1,1,1,1,t,1,1)=2 for every odd t>=3, including t=3. |
+| Terminal witness | The separately accepted `CRIM4_Q_D4_O_TERMINAL_REPLY.md`, equation (1): G(T_d)=1 for every odd d>=3. Its exact frozen hash is stated above. |
+| Short endpoint obstruction | `CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md`, Section 2.4: G(1,1,c,2)=2 for every odd c>=3. Used in Section 8 only at c=3. |
+| Original D4 identification | `CRIM4_Q_ORIGINAL_D4_REDUCTION.md`, Section 9: H_d=(1,1,1,0,1,1,d,1,1), with local D5 child O_d. |
+
+The repository files were retrieved with `git show` at the fixed input
+and compared byte-for-byte with the working files. The terminal witness
+file was copied read-only after its hash was checked. No old source
+program or certificate was executed. In particular an external report
+of small positive SG values is not an input to any assertion below.
+
+Conjugation preserves G because it exchanges legal row and column
+deletions. On canonical words it reverses the word and exchanges E,N.
+Section 5 uses this symmetry for one explicitly displayed fixed base.
+Section 8 uses a separate fixed conjugation to exclude a proposed
+base for an unproved shorter candidate family.
+
+## 2. Complete one-step O table
+
+O has seven positive coordinates, eight adjacent pairs and a final
+coordinate. These give sixteen raw operations. Exactly
+`M34=M45=M56` coincide, leaving fourteen distinct children.
+
+Let
+
+$$C_d=(1,1,1,0,0,1,d-1,1,1).$$
+
+The names `U2,U3,U6,U8,V12,V23,V67,V78,V89` below refer only to
+the exact nine rows in this table. They are not imported auxiliary
+families bearing similar names elsewhere in the repository.
+
+| O operation(s) | Complete child | Final state | Established information or exact remaining condition |
+|---|---|---:|---|
+| D1 and leading trim | (1,1,0,0,1,d,1,1) | 14 | P, value 0 |
+| D2 | U2(d)=(1,0,1,0,0,1,d,1,1) | 5 | OPEN: G(U2(d))!=2 |
+| D3 | U3(d)=(1,1,0,0,0,1,d,1,1) | 12 | OPEN: G(U3(d))!=2 |
+| D6 | U6(d)=(1,1,1,0,0,0,d,1,1) | 5 | OPEN: G(U6(d))!=2 |
+| D7 | C_d=(1,1,1,0,0,1,d-1,1,1) | 5 | C3!=2 proved in Section 5; for larger d, the decreasing reply requires O_(d-2)=2 |
+| D8 | U8(d)=(1,1,1,0,0,1,d,0,1) | 5 | OPEN: G(U8(d))!=2 |
+| D9 | T_d=(1,1,1,0,0,1,d,1,0) | 5 | Exactly 1 by the accepted terminal witness |
+| M12 | V12(d)=(2,1,0,0,1,d,1,1) | 5 | OPEN: G(V12(d))!=2 |
+| M23 | V23(d)=(1,2,0,0,1,d,1,1) | 12 | OPEN: G(V23(d))!=2 |
+| M34,M45,M56 | J^O_d=(1,1,1,0,1,d,1,1) | 5 | M34 reaches X_d(4,2)=2; hence J^O_d!=2 |
+| M67 | V67(d)=(1,1,1,0,0,d+1,1,1) | 12 | OPEN: G(V67(d))!=2 |
+| M78 | V78(d)=(1,1,1,0,0,1,d+1,1) | 5 | OPEN: G(V78(d))!=2 |
+| M89 | V89(d)=(1,1,1,0,0,1,d,2) | 5 | OPEN: G(V89(d))!=2 |
+| drop | (1,1,1,0,0,1,d,1) | 2 | P, value 0 |
+
+The first-coordinate decrement removes only the resulting leading
+zero. The two original internal zeros remain. The D9 row retains its
+last zero and is T, not the last-deletion child.
+
+The table has two P rows and twelve non-P rows. A rejecting final
+state in the table is never assigned a positive SG value merely from
+that state. T's exact value is the accepted theorem, and J^O's exclusion
+uses the actual edge proved next.
+
+## 3. One completed no-two row and both mex witnesses
+
+In the common zero-merge child, remove its remaining internal zero:
+
+$$J^O_d=(1,1,1,0,1,d,1,1)
+\xrightarrow{M34}(1,1,1,1,d,1,1)=X_d(4,2).$$
+
+The target has value two by the Four-left base contract at the same
+odd d>=3. The local move merges J^O's third 1 with its fourth coordinate
+zero, retaining the other fourth left 1. Thus
+
+$$\boxed{G(J^O_d)\ne2\quad(d\ge3\text{ odd}).}\tag{1}$$
+
+This is a one-step response **from J^O**, which is itself an O option.
+It proves that this O option avoids two. The two consecutive moves
+`O -> J^O -> X_d(4,2)` do not constitute an O option of value two.
+
+The superscript O scopes this symbol to the displayed tuple; it does
+not denote the separately studied five-left-ones family I_d.
+
+The D1 and drop rows give zero, and D9 gives the accepted value one.
+Consequently
+
+$$\boxed{G(O_d)\ge2\quad(d\ge3\text{ odd}).}\tag{2}$$
+
+This lower bound is not the equality sought. Equality requires every
+remaining option to avoid two.
+
+## 4. The exact pointwise residual
+
+Define the nine-element set of named positions
+
+$$\mathcal R_d=\{U2(d),U3(d),U6(d),U8(d),
+V12(d),V23(d),V67(d),V78(d),V89(d)\}.$$
+
+Every tuple is written in Section 2. Because the table is complete,
+zero and one already occur, and J^O has been excluded from two, its mex
+gives exactly
+
+$$\boxed{
+G(O_d)=2\iff
+G(C_d)\ne2\ \text{and}\ 
+\bigl(\forall Y\in\mathcal R_d,\ G(Y)\ne2\bigr).
+}\tag{3}$$
+
+There are **ten** pointwise inequalities in (3): the central C row
+plus nine noncentral rows. This is a necessary-and-sufficient
+condition at each fixed odd d>=3. Equivalently, O differs from two
+exactly when at least one of these ten rows has value two. No such
+alternative is asserted here.
+
+The value-one witness is already proved and is not an additional
+unknown in (3). Conversely, proving that some child avoids one does
+not discharge any of the no-two conditions in this section.
+
+## 5. Actual O1 base and the central decreasing reply
+
+Only for the induction base, define O by the same literal tuple at
+d=1:
+
+$$O_1=(1,1,1,0,0,1,1,1,1).$$
+
+Its boundary word is `ENENENNNENENENEN`. Reverse and exchange E,N to
+obtain `ENENENENEEENENEN`, the boundary word of
+
+$$O_1'=(1,1,1,1,3,1,1)=X_3(4,2).$$
+
+The accepted Four-left endpoint theorem includes this exact target,
+so the fixed conjugation proves
+
+$$\boxed{G(O_1)=2.}\tag{4}$$
+
+This is an accepted-theorem application to the actual base, not an
+SG lookup, finite-value extrapolation or assumption about O at d=3.
+
+For every odd d>=3 the seventh coordinate of C_d is d-1>=2. One
+legal decrement gives
+
+$$C_d=(1,1,1,0,0,1,d-1,1,1)
+\xrightarrow{D7}(1,1,1,0,0,1,d-2,1,1)=O_{d-2}.\tag{5}$$
+
+At d=3 the target is exactly O1. Therefore
+
+$$\boxed{G(C_3)\ne2.}\tag{6}$$
+
+At d>=5, (5) establishes the conditional implication
+
+$$G(O_{d-2})=2\quad\Longrightarrow\quad G(C_d)\ne2.\tag{7}$$
+
+It does **not** unconditionally remove C_d from (3) for all d, since
+the premise O_(d-2)=2 is still open except at the displayed base.
+In particular an argument that uses (7) at d=5 must first prove O3,
+including all nine noncentral conditions there.
+
+## 6. Exact full-domain equivalence with nine noncentral conditions
+
+The previous sections prove the following global, conditional reduction:
+
+$$\boxed{
+\begin{aligned}
+&\forall\ d\ge3\text{ odd},\ G(O_d)=2\\
+&\quad\Longleftrightarrow\quad
+\forall\ d\ge3\text{ odd},\ 
+\forall Y\in\mathcal R_d,\ G(Y)\ne2.
+\end{aligned}}
+\tag{8}$$
+
+For the forward implication, each Y in R_d is a legal O_d option,
+so it cannot share its parent's value two.
+
+For the reverse implication, assume **all nine inequalities over the
+whole stated domain**. Use induction on n in d=2n+1, beginning with
+the independently proved O1=2. At a step d>=3, the induction
+hypothesis supplies O_(d-2)=2, so (5) excludes C_d from two. The
+nine other exclusions are the assumed conditions. The two zero
+rows, accepted T=1 row, and independently excluded J^O row are already
+settled. The complete mex (3) therefore gives O_d=2. The rank falls
+by one at every induction call, including the d=3 call to O1.
+
+This establishes the equivalence (8), not either side of it. It does
+not say that the nine inequalities at a single d suffice without
+the required smaller O value. At the least parameter the special
+unconditional statement is
+
+$$G(O_3)=2\iff\forall Y\in\mathcal R_3,\ G(Y)\ne2,$$
+
+because C3 is excluded by (6). The nine remaining conditions at d=3
+are not discharged by the existence of the O1 base.
+
+## 7. Full-domain DFA identities and exact collisions
+
+For every variable child in Section 2, its canonical word is
+`u E^(d+b) v`. The following exact finite data give
+
+$$q=\delta(0,u),\quad r=\delta(q,E^{3+b}),\quad
+\delta(r,EE)=r,\quad s=\delta(r,v).$$
+
+Writing arbitrary odd d>=3 as d=3+2k, k>=0, the EE fixed point
+proves the state for the full domain. These are not sampled parameter
+values. In particular the two zero rows have their own accepting
+states 14 and 2.
+
+| O row | u | q | 3+b | r=delta(r,EE) | v | s |
+|---|---|---:|---:|---:|---|---:|
+| D1 | ENENNNEN | 3 | 3 | 11 | NENEN | 14 |
+| D2 | ENNENNNEN | 5 | 3 | 8 | NENEN | 5 |
+| D3 | ENENNNNEN | 12 | 3 | 15 | NENEN | 12 |
+| D6 | ENENENNNN | 7 | 3 | 8 | NENEN | 5 |
+| D7 | ENENENNNEN | 10 | 2 | 2 | NENEN | 5 |
+| D8 | ENENENNNEN | 10 | 3 | 4 | NNEN | 5 |
+| D9 | ENENENNNEN | 10 | 3 | 4 | NENN | 5 |
+| M12 | EENENNNEN | 5 | 3 | 8 | NENEN | 5 |
+| M23 | ENEENNNEN | 12 | 3 | 15 | NENEN | 12 |
+| M34,M45,M56 | ENENENNEN | 5 | 3 | 8 | NENEN | 5 |
+| M67 | ENENENNN | 3 | 4 | 9 | NENEN | 12 |
+| M78 | ENENENNNEN | 10 | 4 | 2 | NEN | 5 |
+| M89 | ENENENNNEN | 10 | 3 | 4 | NEEN | 5 |
+| drop | ENENENNNEN | 10 | 3 | 4 | NEN | 2 |
+
+The complete sixteen-operation list was reconstructed in new author
+code. All pairwise equality questions for the fourteen displayed
+affine tuples were solved exactly. Equal tuple lengths and all
+coordinate equations `(a_i-a'_i)d+(b_i-b'_i)=0` must hold at once.
+There are 91 distinct-row pairs; none has an odd solution d>=3.
+
+The M67/M78 equality would require d=0, outside the domain. Comparing
+M67 with M89 or with drop produces inconsistent requirements d=0
+and d=1. All other pairs are separated by tuple length or an unequal

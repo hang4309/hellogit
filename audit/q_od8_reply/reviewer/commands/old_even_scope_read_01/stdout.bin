@@ -1,0 +1,90 @@
+# Q: one even-spike value-two family closes two local O exclusions
+
+**Mathematical manuscript.** Fixed repository input:
+`72d33fcc7e748547fafff40c010b604be76cd7a2`.
+Independent acceptance belongs to the accompanying review and verification
+record; this author's bookkeeping is not an independent grade.
+
+For every even integer c>=4, define
+
+$$K_c=(1,1,1,0,0,0,c,1).$$
+
+We prove
+
+$$\boxed{G(K_c)=2\quad(c\ge4\text{ even}).}\tag{1}$$
+
+Consequently, for every odd d>=3 the two exact children of
+`O_d=(1,1,1,0,0,1,d,1,1)` satisfy
+
+$$\boxed{G(1,1,1,0,0,0,d,1,1)\ne2,\qquad
+G(1,1,1,0,0,1,d+1,1)\ne2.}\tag{2}$$
+
+These are **O's local D6 and M78 rows**, not the original parent's
+D6 or a differently numbered row. The replies are respectively
+M78 and D6 to the same K_(d+1). Both are actual single moves from
+their source child. No value at c=2 is asserted or needed.
+
+The proof uses seven explicitly named complete one-layer tables,
+four short lower bounds supplied by actual 0/1/2 options, and old
+positive values on their exact domains. It makes no induction call
+to K and does not assume any value of O or of the original parent.
+
+## 1. Rules and exact dependencies
+
+The composition game is `CRIM4_COMPOSITION_GAME.md`, Sections 1-2:
+decrement one positive coordinate, trimming only leading zeros;
+merge adjacent coordinates by summing them; or delete the final
+coordinate. Internal and final zeros stay. All move labels below
+refer to the tuple in the row where they are used.
+
+Let Four denote `CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md`.
+The following are fixed, already-published inputs at the pinned commit.
+
+| Contract | Exact positive statement and domain |
+|---|---|
+| Hooks | Four Part III, stated hook input: G(1,0^k,t)=3 if k+t is even and 0 otherwise, k>=0,t>=1. Used at k=3,5 and even t=c>=4. |
+| N-row | Four Part I Section 6: G(1,1,0,c)=1 for positive even c. |
+| M-row | Four Part I Section 6: G(2,0,0,c)=0 for positive even c. |
+| C-row | Four Part I Section 6: G(1,1,0,0,t)=1 for positive odd t and 2 for positive even t. |
+| R2 | Four Part III Section 2, (2.3): G(1,0,0,c,0)=1 for positive even c. |
+| Old T | Four Part II Section 4, (4.3): G(2,1,0,t)=1 for odd t>=3. |
+| F3/F4/R3/R4 | `CRIM4_Q_D4_U1_OBSTRUCTION.md`, (2)-(5): at positive even c, G(1,0^3,c,1)=1, G(1,0^4,c,1)=2, G(1,0^3,c,0)=2, G(1,0^4,c,0)=1. |
+| Old L | `CRIM4_Q_D4_CGAP_OBSTRUCTION.md`, Section 3, (6): G(1,1,0,0,0,t)=2 for every positive odd t. |
+| Old rectangle K | The same note, Section 4, (7): G(2,0,0,0,t,0)=2 for odd t>=3. |
+| Even short R/L | `CRIM4_Q_D4_SHORT_K_OBSTRUCTION.md`, Section 2, (2): G(2,0,0,0,c)=2 and G(1,1,0,0,0,c)=1 for even c>=2. |
+| Short V | The same note, Section 3, (3): G(2,1,0,0,0,c)=2 for even c>=2; G(2,1,0,0,0,t)=1 for odd t>=3. Its odd assertion is deliberately not extended to t=1. |
+| Wj and Ej | `CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md`, Section 4.2, (4): G(2,1,0,0,t,1)=1 for odd t>=3; Section 3.3, (3): G(2,1,0,0,c,0)=1 for even c>=2. |
+| Three-two-zero row | `CRIM4_Q_THREE_TWO_ZERO_ROW.md`, (1): G(3,0,0,t)=2 for every positive odd t. |
+| EvenL | `CRIM4_Q_ORIGINAL_D4_REDUCTION.md`, Section 7: G(2,0,0,c,1)=1 for even c>=4. This lower bound is retained exactly. |
+
+Two additional inputs are supplied by the separately frozen companion
+`CRIM4_Q_O_D6_TERMINAL_REPLY_OBSTRUCTION.md`, SHA-256
+
+`55cdfee12fd9c613c4de6ef8cd02208289e789c380aac28c4bbba9ee753e4b9c`.
+
+Its hash was checked before use. Acceptance of this note requires
+independent acceptance of that companion as well. Only these two
+precise results are imported:
+
+$$G(3,0,0,0,c,0)=1\quad(c\ge2\text{ even})\tag{C1}$$
+
+from its Section 3, (3), with its parameter d=c+1; and
+
+$$G(1,2,0,0,0,t,1)=2\quad(t\ge1\text{ odd})\tag{C2}$$
+
+from its Section 5, (6). We use C2 only at t=c-1>=3.
+The companion establishes C1 directly from all-P children and C2
+by a strict decreasing induction with an actual t=1 base. Neither
+proof uses any even K value, any theorem below, or O=2.
+
+The P/N input is the literal 17-state DFA in
+`crim4_family_automaton_check.py`, initial state 0, columns E,N,
+accepting states `{0,1,2,4,10,14,16}`. A rejecting state is never
+used to assign a positive nimber.
+
+Every new parameter below is even c>=4. The dependency order is
+old inputs and C1/C2 -> E,T,F -> J,N -> M -> K. The four lower
+bounds in Section 3 use only old inputs and DFA, so they precede
+all new exact families.
+
+## 2. Three short direct value-two supports
