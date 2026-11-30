@@ -118,43 +118,43 @@ A reply to an SG-1 position proves only that the parent child is not SG 1. It do
 
 **Status:** Q remains open. The module has an exact finite N=5 base case and a complete symbolic first-level child closure, but the positive-Grundy lemmas above are still open. Do not switch to T/U/V/D until the Q module is either proved or its obstruction is explicitly isolated. PR #5 remains Draft.
 
-### Current Q checkpoint: O-M23/M67 closed; four global O conditions remain
+### Current Q checkpoint: O-M12 closed; three global O conditions remain
 
-[Q Section 33](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#33-shared-even-replies-close-o-m23-and-o-m67-1-december-2026)
-is the current entry. The [shared A theorem](CRIM4_Q_O_M23_M67_SHARED_REPLY.md)
-proves G(1,2,0,0,c,1,1)=2 for even c>=4. O's M23 child has
-M56 to A_(d+1), and its M67 child has M23 to the same target.
-The [even Y theorem](CRIM4_Q_O_M67_EVEN_REPLY.md) additionally proves
-G(1,1,0,0,0,c,1,1)=2 and supplies the latter child's D3 reply.
-Three replies close exactly two different O rows.
+[Q Section 34](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#34-the-local-o-m12-child-has-value-one-1-december-2026)
+is the current entry. The [new V12 theorem](CRIM4_Q_O_M12_VALUE_ONE.md)
+proves G(2,1,0,0,1,d,1,1)=1 for odd d>=3. Its complete table
+has eight zero rows and four actual value-one replies from the
+remaining children. This closes exactly O's local M12.
 
-The four remaining noncentral O rows are D2,D8,M12,M89.
-Pointwise the central condition remains, giving five conditions
-in general and four at d=3 using the actual O1=2 base. The strict
-smaller-O premise is required at larger d. The global four-row
-condition is equivalent to all-odd O=2; neither side is proved.
+The [left support](CRIM4_Q_O_M12_LEFT_SUPPORT.md) has complete
+option-value set {0,2}. The [right supports](CRIM4_Q_O_M12_RIGHT_SUPPORT.md)
+first prove (2,0,0,1,d,0,0)=1, then handle the unique non-P first
+child of (2,1,0,0,1,d,0,0) by M12 to that first support.
+The latter table is not all-P. Domains are odd d>=3, including
+the true d=3 endpoint. Old Cgap and Wj calls stay in their exact
+domains; no new induction or d=1 assumption is used.
 
-The common [terminal support](CRIM4_Q_O_M67_TERMINAL_TWO_SUPPORT.md)
-has exact c>=2 domains. The shared A proof explicitly proves
-L2=(2,0,0,2,1)=1 via a true conjugate of its central child,
-then uses B2 -> B3 -> A4. A,Y themselves are only claimed at
-even c>=4. [Terminal candidate obstructions](CRIM4_Q_O_M67_TERMINAL_CANDIDATE_OBSTRUCTIONS.md)
-exclude two alternate V candidates; they add no O closure.
+The remaining noncentral O rows are D2,D8,M89. Pointwise, the
+central condition makes four obligations in general and three
+at d=3 using actual O1. At larger d the strict smaller-O premise
+remains required. The universal three-row condition is equivalent
+to all-odd O=2; neither side is proved.
 
-The original parent remains 13/18 closed for odd d>=5 and 12/18
-at d=3. Open original rows are D3,D4,D5,M23,M45, plus D7 at d=3.
-O=2, original D4, parent equality, exact Q=3 and the staircase
-formula remain open. Previous even K and O-D6/M78 closures remain
-available, as do the accepted original M12/M34/D6/D8 and d>=5 D7.
+The original parent stays 13/18 for odd d>=5 and 12/18 at d=3.
+Its open rows are D3,D4,D5,M23,M45, plus D7 at d=3. O=2,
+original D4, parent equality, general Q=3 and staircase remain open.
+Earlier O-D3/D6/M78/M23/M67 closures and the original parent's
+completed rows are retained. Even A/Y/K remain restricted to c>=4.
 
-**Next:** stay in Q, preferably O's remaining M12 child
-(2,1,0,0,1,d,1,1). Inspect its complete one-step table and actual
-positive replies without assuming its value. Preserve c=2 limits,
-central conditions and the distinctions among locally named families.
-Do not repeat failed Kshort, W/S, R=2, H=1 or L^M45=2 routes.
+**Next:** stay in Q with D2,D8,M89, preferably O-D8
+(1,1,1,0,0,1,d,0,1). Start with its complete one-step table.
+The new support only excludes one from (2,1,0,0,1,d,0,1);
+it does not prove that candidate is two. Preserve all central
+premises, endpoint domains and qualified local names. Do not
+repeat failed Kshort/W/S/R/H/L^M45 routes or reopen O-M12.
 
-See the [independent review and fresh verification](../audit/CRIM4_Q_O_M23_M67_REVIEW.md).
-Four mathematical drafts retain their exact reviewed bytes; internal
-pending labels record the author stage. Only symbolic one-layer,
-finite-state identity and theorem-domain checks were executed.
-Keep PR #5 Draft; no merge, main change or baseline synchronization.
+See the [independent review and fresh verification](../audit/CRIM4_Q_O_M12_REVIEW.md).
+The three mathematical drafts keep their exact accepted bytes.
+No SG evaluator, recursive game tree, numerical sweep, old
+mathematical checker or CI is run. Keep PR #5 Draft; no merge,
+main edit or baseline synchronization.

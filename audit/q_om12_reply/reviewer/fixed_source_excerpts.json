@@ -1,0 +1,90 @@
+{
+  "CRIM4_COMPOSITION_GAME.md": "# CRIM as a merge-and-decrement game on compositions\n\n**Purpose:** exact structural encoding for the staircase Grundy conjecture (Bašić–Gottlieb–Krnc, arXiv:2606.16828v1, Conjecture 4).  \n**Status:** the encoding is proved directly from the move definition; the Grundy formulas below are conjectured from finite data only.\n\n## 1. Increment encoding\n\nLet a partition have row lengths listed from bottom to top:\n`1 <= s_1 <= s_2 <= ... <= s_r`.\n\nDefine its increment sequence:\n- `c_1=s_1`;\n- `c_i=s_i-s_(i-1)` for `i>=2`.\n\nThen `c_1>0`, while `c_i>=0` for every later index. The partition is reconstructed from the cumulative sums `s_t=c_1+...+c_t`.\n\nIts canonical boundary word is exactly\n`E^(c_1) N E^(c_2) N ... E^(c_r) N`.\n\nZero increments are allowed: they encode repeated row lengths and hence consecutive N's in the boundary word.\n\n## 2. Exact translation of legal moves\n\n### Column deletion\n\nChoose a column j. There is a unique index t such that\n`s_(t-1) < j <= s_t`, with `s_0=0`.\n\nDeleting column j decreases every row length `s_t,...,s_r` by one and leaves all lower rows unchanged. In increment coordinates this changes only\n`c_t -> c_t-1`.\n\nIf t=1 and c_1 becomes zero, the bottom zero-length rows disappear; equivalently, trim all leading zero increments. If t>1, a newly created zero increment remains in the sequence because it represents equal adjacent row lengths.\n\n### Row deletion\n\nDelete the row with bottom-to-top index t.\n\n- If `t<r`, the cumulative sum `s_t` disappears. The two neighboring gaps combine, so replace adjacent increments `c_t,c_(t+1)` by their sum `c_t+c_(t+1)`.\n- If `t=r`, the top row disappears, so drop the last increment `c_r`.\n\nThese are all legal moves. Thus CRIM is exactly the following impartial game on finite increment sequences with `c_1>0` and `c_i>=0`:\n\n1. Decrease any positive increment by one, trimming leading zeros if the first increment becomes zero.\n2. Merge any adjacent pair of increments by replacing them with their sum.\n3. Delete the last increment.\n\nThis is a merge-and-decrement composition game. It is **not** a disjunctive sum of independent component games.\n\n",
+  "crim4_family_automaton_check.py": {
+    "TRANSITIONS": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        1,
+        13
+      ],
+      [
+        9,
+        14
+      ],
+      [
+        15,
+        9
+      ],
+      [
+        15,
+        10
+      ],
+      [
+        16,
+        12
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        14,
+        9
+      ]
+    ],
+    "ACCEPTING": [
+      0,
+      1,
+      2,
+      4,
+      10,
+      14,
+      16
+    ]
+  },
+  "CRIM4_Q_D4_CGAP_OBSTRUCTION.md": {
+    "statement": "\n\n$$C_d=(1,1,0,0,1,d,1),\\qquad C^0_d=(1,1,0,0,1,d,0).$$\n\nThe result is the opposite of the proposed Cgap exclusion:\n\n$$\\boxed{G(C_d)=1,\\qquad G(C^0_d)\\ne1\\quad(d\\ge3\\text{ odd}).}\\tag{1}$$\n\nThus the final-coordinate decrement from Cgap cannot provide a value-one\nreply. In fact Cgap itself is a value-one option of\n`A_d=(1,1,0,1,1,d,1)`. Its already established zero and two options give\n\n$$\\boxed{G(A_d)\\ge3\\quad(d\\ge3\\text{ odd}).}\\tag{2}$$\n\nNo exact value of A, original D4, H, R, the original parent, general Q,\nor a staircase is concluded. No U2 theorem is used.\n\n",
+    "proof": " Complete Cgap proof, with the actual d=1 induction base\n\nOnly for the induction base, define the same literal composition at\nd=1. It satisfies\n\n$$C_1=(1,1,0,0,1,1,1)\\cong(1,1,1,3,1),\\qquad G(C_1)=1.$$\n\nIts word is `ENENNNENENEN`; the reversed and exchanged word is\n`ENENENEEENEN`. This is precisely the accepted Three theorem at t=3,\nnot an extrapolation of C's still-to-be-proved odd-d statement.\n\nFor every odd d>=3, C has five positive coordinates, six adjacent\nmerges and drop: twelve raw operations and ten distinct children.\nThe sole duplicate group is M23=M34=M45.\n\n| Operation(s) | Exact child | State | Why its value is not one |\n|---|---|---:|---|\n| D1 | (1,0,0,1,d,1) | 2 | P, value 0 |\n| D2 | (1,0,0,0,1,d,1) | 5 | D1 and leading trimming reaches OldK=(1,d,1), value 1 |\n| D5 | (1,1,0,0,0,d,1) | 12 | D7 reaches N_d, value 1 by (8) |\n| D6 | (1,1,0,0,1,d-1,1) | 12 | D6 reaches C_(d-2), value 1 by induction |\n| D7 | C0_d=(1,1,0,0,1,d,0) | 12 | D5 reaches N_d, value 1 by (8) |\n| M12 | (2,0,0,1,d,1) | 5 | M45 reaches (2,0,0,d+1,1), value 1 by EvenL |\n| M23,M34,M45 | (1,1,0,1,d,1) | 12 | Exactly 2 by MergeTwo |\n| M56 | (1,1,0,0,d+1,1) | 5 | D2 reaches F3(d+1)=(1,0,0,0,d+1,1), value 1 by (4) |\n| M67 | (1,1,0,0,1,d+1) | 12 | M56 reaches (1,1,0,0,d+2), value 1 by Crow |\n| drop | (1,1,0,0,1,d) | 14 | P, value 0 |\n\nInduct on (d-1)/2 using the displayed d=1 base. All new supports in\nSections 2-5 are already proved and do not use C. The only C call is\nthe central row's one-step reply at parameter d-2. At d=3 the child\nhas central coordinate 2 and decrements to the actual C1. Thus every\ninduction call is legal and strictly smaller.\n\nThe EvenL parameter is d+1>=4; the F3 parameter is the same even\ninteger. The Crow parameter d+2 is positive odd. Each zero row has its\nown profile in Section 7. There are zero options and no one-valued\noptions, so the complete mex is one. This proves (1).\n\nIn particular, the formerly rejected candidate `X=(2,0,0,1,d,1)`\nand the merged value-two child are treated correctly: neither supplies\na value-one reply from C. They are rows to be excluded from one in\nC's own mex proof.\n\n"
+  },
+  "CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md": " Three short replies before the isolated zero\n\nDefine\n\n\\[\n\\begin{aligned}\nWv_d&=(2,0,1,0,d,1),\\\\\nWj_d&=(2,1,0,0,d,1),\\\\\nWp_d&=(3,1,0,d,1).\n\\end{aligned}\n\\]\n\nThe complete tables below prove\n\n\\[\n\\boxed{G(Wv_d)=G(Wj_d)=G(Wp_d)=1\\quad(d\\ge3\\text{ odd}).} \\tag{4}\n\\]\n\nTheir central-decrement children are answered by decrementing the\nfinal 1 to the new even supports (3), using c=d-1>=2. The other\nneeded old targets are exactly OldT_d and OldCRow_d. Wv has one\nadditional non-P child; decrementing its final 1 reaches B_d.\nEvery reply is one operation. No W family assumes an A or H value,\nand there is no induction on d.\n\n### 4.1 Wv: `(2,0,1,0,d,1)`\n\nDomain: odd d>=3. 10 raw operations, 8 distinct children: 5 P and 3 N.\n\n| Operation(s) | Exact child | State / profile | Exclusion of SG 1 |\n|---|---|---|---|\n| D1 | `(1,0,1,0,d,1)` | 2 / p9 | P, hence SG 0 |\n| D3 | `(2,0,0,0,d,1)` | 2 / p9 | P, hence SG 0 |\n| D5 | `(2,0,1,0,d-1,1)` | 8 / p10 | D6 to `(2,0,1,0,d-1,0)` = 1 (Ev_d = E^v_(d-1), equation (3)) |\n| D6 | `(2,0,1,0,d,0)` | 2 / p1 | P, hence SG 0 |\n| M12, M23 | `(2,1,0,d,1)` | 2 / p9 | P, hence SG 0 |\n| M34, M45 | `(2,0,1,d,1)` | 8 / p11 | D5 to `(2,0,1,d,0)` = 1 (B_d, equation (3)) |\n| M56 | `(2,0,1,0,d+1)` | 2 / p12 | P, hence SG 0 |\n| drop | `(2,0,1,0,d)` | 5 / p13 | M12 to `(2,1,0,d)` = 1 (OldT, Four Part II (4.3)) |\n\nThe table supplies a zero option and excludes value one from every option. Its complete mex is one.\n\n### 4.2 Wj: `(2,1,0,0,d,1)`\n\nDomain: odd d>=3. 10 raw operations, 8 distinct children: 6 P and 2 N.\n\n| Operation(s) | Exact child | State / profile | Exclusion of SG 1 |\n|---|---|---|---|\n| D1 | `(1,1,0,0,d,1)` | 2 / p14 | P, hence SG 0 |\n| D2 | `(2,0,0,0,d,1)` | 2 / p9 | P, hence SG 0 |\n| D5 | `(2,1,0,0,d-1,1)` | 8 / p10 | D6 to `(2,1,0,0,d-1,0)` = 1 (Ej_d = E^j_(d-1), equation (3)) |\n| D6 | `(2,1,0,0,d,0)` | 2 / p1 | P, hence SG 0 |\n| M12 | `(3,0,0,d,1)` | 2 / p9 | P, hence SG 0 |\n| M23, M34, M45 | `(2,1,0,d,1)` | 2 / p9 | P, hence SG 0 |\n| M56 | `(2,1,0,0,d+1)` | 2 / p12 | P, hence SG 0 |\n| drop | `(2,1,0,0,d)` | 5 / p13 | D1 to `(1,1,0,0,d)` = 1 (OldCRow, Four Part I.6) |\n\nThe table supplies a zero option and excludes value one from every option. Its complete mex is one.\n\n### 4.3 Wp: `(3,1,0,d,1)`\n\nDomain: odd d>=3. 9 raw operations, 8 distinct children: 6 P and 2 N.\n\n| Operation(s) | Exact child | State / profile | Exclusion of SG 1 |\n|---|---|---|---|\n| D1 | `(2,1,0,d,1)` | 2 / p9 | P, hence SG 0 |\n| D2 | `(3,0,0,d,1)` | 2 / p9 | P, hence SG 0 |\n| D4 | `(3,1,0,d-1,1)` | 8 / p10 | D5 to `(3,1,0,d-1,0)` = 1 (Ep_d = E^p_(d-1), equation (3)) |\n| D5 | `(3,1,0,d,0)` | 2 / p1 | P, hence SG 0 |\n| M12 | `(4,0,d,1)` | 2 / p9 | P, hence SG 0 |\n| M23, M34 | `(3,1,d,1)` | 2 / p9 | P, hence SG 0 |\n| M45 | `(3,1,0,d+1)` | 2 / p12 | P, hence SG 0 |\n| drop | `(3,1,0,d)` | 5 / p13 | D1 to `(2,1,0,d)` = 1 (OldT, Four Part II (4.3)) |\n\nThe table supplies a zero option and excludes value one from every option. Its complete mex is one.\n\n",
+  "CRIM4_Q_O_D6_FIRST_DECREMENT_OBSTRUCTION.md": " The complete T table has mex two\n\nReturn to T_d=(1,1,0,0,0,d,1,0), odd d>=3. There are four positive\ncoordinates, seven merges and drop: twelve raw operations and eight\ndistinct children. This is its entire one-layer table.\n\n| Operation(s) | Exact child | DFA state | Complete exclusion of two |\n|---|---|---:|---|\n| D1, with leading trim | (1,0,0,0,d,1,0) | 2 | P, value 0 |\n| D2 | A4,d=(1,0,0,0,0,d,1,0) | 12 | Its D7 reaches B_d=2 by (10) |\n| D6 | (1,1,0,0,0,d-1,1,0) | 12 | Its D1 with leading trim reaches A3,d-1=2 by (11) |\n| D7 | (1,1,0,0,0,d,0,0) | 12 | Its D2 reaches B_d=2 by (10) |\n| M12 | (2,0,0,0,d,1,0) | 5 | Exactly 1 by the specific OAE Y theorem below |\n| M23,M34,M45,M56 | (1,1,0,0,d,1,0) | 5 | Exactly 1 by the same specific OAE Y theorem |\n| M67 | (1,1,0,0,0,d+1,0) | 12 | Its D1 with leading trim reaches R3(d+1)=2 |\n| M78,drop | (1,1,0,0,0,d,1) | 12 | Its D1 with leading trim reaches F3(d)=2 |\n\nBoth value-one applications use exactly the accepted Theorem 3 with\nthe suffix `(d,1,0)=Y_d(1)`. Its hypotheses are odd d>=3 and n=1.\nThe two prefixes are genuinely OAE:\n\n| Prefix | Canonical word | Exact OAE tile decomposition |\n|---|---|---|\n| (2,0,0,0) | `EENNNN` | `EE` `NN` `NN` |\n| (1,1,0,0) | `ENENNN` | `ENEN` `NN` |\n\nTheir actual top-to-bottom partitions are (2,2,2,2) and (2,2,2,1).\nIn each, every odd-indexed row has even length 2, and the only\nodd-indexed column has even height 4. Thus OAE also follows directly\nfrom its definition, without needing a converse to the tile lemma.\n\nThe meld is literal concatenation of the displayed prefix and suffix.\nThis is the old theorem for its specified Y suffix; no assertion\nthat arbitrary positive nimbers survive an OAE prefix is used.\n\nEvery reply in the T table is one legal move from that child, not a\ntwo-move reply credited to the same child. The domains are explicit:\nB uses the original odd d>=3; A3 uses even d-1>=2; R3 uses even\nd+1>=4, within its positive-even contract; F3 uses odd d>=3.\n\nThere is a value-zero child and there are value-one children. Every\nother child has a proved value-two option, so avoids two. Complete mex\ntherefore gives\n\n$$\\boxed{G(T_d)=2\\quad(d\\ge3\\text{ odd}).}\\tag{12}$$\n\nThis proof does not recurse on T or assume a value for T1. Its only\ninductions are the strictly decreasing D2 and D4 inductions already\nfinished in Section 3.\n\n"
+}

@@ -1,0 +1,104 @@
+3303:## 33. Shared even replies close O-M23 and O-M67 (1 December 2026)
+3304-
+3305-This continuation starts at accepted input
+3306-`40ef6b9aef3663d4e1efbb1dd70541d7291ef0de`. It preserves Section 32's
+3307-even K theorem and its O-D6/M78 closures. The new
+3308-[shared reply theorem](CRIM4_Q_O_M23_M67_SHARED_REPLY.md) proves
+3309-
+3310-$$G(A_c)=2,\qquad A_c=(1,2,0,0,c,1,1),\qquad c\ge4\text{ even}.$$
+3311-
+3312-Separately, the [even Y theorem](CRIM4_Q_O_M67_EVEN_REPLY.md) proves
+3313-
+3314-$$G(Y_c)=2,\qquad Y_c=(1,1,0,0,0,c,1,1),\qquad c\ge4\text{ even}.$$
+3315-
+3316-The letters A,Y here name the complete tuples just displayed; they
+3317-do not rename earlier A/Y families elsewhere in this long note.
+3318-
+3319-### 33.1 Three actual replies close exactly two O rows
+3320-
+3321-For every odd d>=3 put c=d+1>=4. The complete local-child identities are:
+3322-
+3323-| O row | O child | Actual one-move value-two reply from that child |
+3324-|---|---|---|
+3325-| M23 | (1,2,0,0,1,d,1,1) | M56 -> A_c |
+3326-| M67 | V_c=(1,1,1,0,0,c,1,1) | M23 -> A_c |
+3327-| M67, alternative proof | the same V_c | D3 -> Y_c |
+3328-
+3329-Each source therefore avoids two. The last two rows concern the same
+3330-O child and are counted once. The shared A proof is independent of Y;
+3331-Y is independent of A. Neither assumes O=2 or an original-parent value.
+3332-
+3333-### 33.2 The common short support and the actual small boundary
+3334-
+3335-The [terminal-two support](CRIM4_Q_O_M67_TERMINAL_TWO_SUPPORT.md) proves
+3336-G(1,0,0,c,2)=1 and G(1,0,0,0,c,2)=2 for every even c>=2.
+3337-The shared A proof imports only the first; the Y proof imports only
+3338-the second. Their other positive inputs are the exact published
+3339-contracts at the fixed input.
+3340-
+3341-The shared proof separately establishes the fixed L2=(2,0,0,2,1)=1.
+3342-Its central child (2,0,0,1,1) is actually conjugate to
+3343-(1,1,3,0)=2. This supplies the precise endpoint in the chain
+3344-L2 -> even B2=(3,0,0,2,1,1)=1 -> odd B3=(3,0,0,3,1,1)=2 -> A4.
+3345-The old EvenL theorem remains an old c>=4 contract; the new actual
+3346-base is stated separately. No A2 or Y2 value is assumed.
+3347-
+3348-The terminal support preserves its real c=2 DFA transient, and the
+3349-shared proof preserves the t=1 zero-exponent row in its all-P support.
+3350-Neither boundary is replaced by a generic periodicity assertion.
+3351-
+3352-### 33.3 The current four-row global condition
+3353-
+3354-The remaining noncentral O conditions, for every odd d>=3, are:
+3355-
+3356-| O operation | Full child whose value must avoid two |
+3357-|---|---|
+3358-| D2 | (1,0,1,0,0,1,d,1,1) |
+3359-| D8 | (1,1,1,0,0,1,d,0,1) |
+3360-| M12 | (2,1,0,0,1,d,1,1) |
+3361-| M89 | (1,1,1,0,0,1,d,2) |
+3362-
+3363-For an arbitrary fixed d the separate central child is still
+3364-C_d=(1,1,1,0,0,1,d-1,1,1): five pointwise no-two conditions
+3365-remain in general. At d=3 its actual O1=2 reply removes it, leaving
+3366-four. For larger d the reply to O_(d-2) can be used only after
+3367-that smaller O value has been established.
+3368-
+3369-By the already proved actual O1 base and strict descent, all-odd
+3370-O_d=2 is equivalent to the four displayed noncentral exclusions
+3371-holding on the whole odd d>=3 domain. Neither side is proved yet.
+3372-
+3373-### 33.4 Candidate obstructions and scope limits
+3374-
+3375-The [terminal-candidate obstruction](CRIM4_Q_O_M67_TERMINAL_CANDIDATE_OBSTRUCTIONS.md)
+3376-proves G(1,0,1,0,0,t,1)=2 for positive odd t and
+3377-G(1,0,1,0,0,c,2)=2 for even c>=2. The actual odd base is
+3378-(1,0,1,0,0,1,1) conjugate to (1,1,3,2)=2; induction lowers
+3379-t by two. These values exclude V's M67 and M78 candidates through
+3380-their own D2 replies. Those two-edge chains from V are not counted
+3381-as V's direct value-two replies or as extra O closures.
+3382-
+3383-Original X_d(6,2) remains 13/18 closed for odd d>=5, with
+3384-D3,D4,D5,M23,M45 open; at d=3 D7 also remains open, hence 12/18.
+3385-Original D4, O=2, parent equality, general Q=3 and the staircase
+3386-formula remain open. The previous failed Kshort/W/S/R/H/L^M45
+3387-routes retain their exact recorded obstructions and boundaries.
+3388-
+3389-Continue only Q. Prefer the remaining O-M12 child
+3390-(2,1,0,0,1,d,1,1), starting from complete named one-step tables
+3391-and actual replies. Do not give a rejecting DFA state an exact
+3392-positive value or assume the next candidate's value.
+3393-
+3394-The [independent audit](../audit/CRIM4_Q_O_M23_M67_REVIEW.md) binds the
+3395-four frozen manuscripts, separate Reviewer and fresh Verifier,
+3396-real symbolic executions and the accessible Gmail/GitHub checks.
+3397-No SG evaluation, game-tree expansion, parameter sweep, old
+3398-mathematical test, CI, merge, main edit or baseline sync is included.
+3399-PR #5 remains Draft.
+3400-
+3401-## 34. Research hygiene
+3402-
+3403-- The P/N statement for odd-spike `X_d` is an application of Theorem 1 (OAE) and Theorem 2 (EAO, requiring more than one row and column and even Dyson rank), not a new result. Source: Bašić–Gottlieb–Krnc, [CRIM: A Natural Game on Integer Partitions](https://arxiv.org/abs/2606.16828v1), Sections 2.2 and 3.2.
+3404-- The 40-parent / 840-child T audit remains finite evidence only.
+3405-- No infinite Grundy formula for `X_4`, `X_5`, or the Q family is inferred from finite recursion. The explicit bounded values and total-five certificate in Section 6 remain finite results only.
+3406-- PR #5 must remain Draft.

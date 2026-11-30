@@ -1,5 +1,16 @@
 # Q: exact residual conditions for an O value-two reply to original D4
 
+**Current update (O-M12 value one):** [Q Section 34](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#34-the-local-o-m12-child-has-value-one-1-december-2026)
+and the [complete V12 theorem](CRIM4_Q_O_M12_VALUE_ONE.md) prove
+G(2,1,0,0,1,d,1,1)=1 for every odd d>=3. This closes O's
+local M12, leaving exactly three universal noncentral rows:
+D2,D8,M89. The central C_d condition remains separate: four
+pointwise conditions in general, three at d=3 via actual O1;
+larger d still requires the smaller-O premise. O=2 and original
+D4 remain open. All earlier four/six/eight/nine-row status
+headers and the original mathematical body below are preserved
+historical checkpoints, superseded only as stated here.
+
 **Current update (shared even replies):** [Q Section 33](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#33-shared-even-replies-close-o-m23-and-o-m67-1-december-2026)
 and the [shared A theorem](CRIM4_Q_O_M23_M67_SHARED_REPLY.md) close
 O's local M23 and M67 for all odd d>=3. The [even Y theorem](CRIM4_Q_O_M67_EVEN_REPLY.md)

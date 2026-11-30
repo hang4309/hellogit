@@ -1,0 +1,65 @@
+{
+  "role": "author bookkeeping; not independent acceptance",
+  "manuscript_sha256": "5a91b5675e8758fef64223ccd4702bf096c0dbb6323acbc88d7ad41bf2bd8f0c",
+  "counts": {
+    "complete_tables": 1,
+    "raw_operations": 12,
+    "distinct_rows": 8,
+    "exact_row_pairs": 28,
+    "DFA_profiles": 8,
+    "positive_contract_uses": 1,
+    "literal_edges": 2
+  },
+  "actual_option_values": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "actual_final_states": [
+    9,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "mex_certificate": {
+    "complete_option_values": [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "option_value_set": [
+      0,
+      2
+    ],
+    "mex": 1
+  },
+  "edges": [
+    {
+      "source": "(2,1,0,0,1,d,1,1)",
+      "move": "D5",
+      "target": "(2,1,0,0,0,d,1,1)",
+      "role": "orientation only"
+    },
+    {
+      "source": "(2,1,0,0,0,d,1,1)",
+      "move": "D8",
+      "target": "(2,1,0,0,0,d,1,0)",
+      "target_value": 1,
+      "conclusion": "J differs from one"
+    }
+  ]
+}

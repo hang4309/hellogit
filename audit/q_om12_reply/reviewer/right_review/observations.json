@@ -1,0 +1,853 @@
+{
+  "kind": "independent symbolic reconstruction, no SG evaluation",
+  "pin": "30f25b37b1f39a9080e8f2e5ce915bb01853c821",
+  "manuscript_sha256": "2f4b251fc9b079013973df963b32f37c3a8da6894d59528adf9608e74194ff8b",
+  "source_sha256": {
+    "CRIM4_COMPOSITION_GAME.md": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67",
+    "crim4_family_automaton_check.py": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66",
+    "CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md": "1e2e68e2d488a1183a94ac1542b317fb9a781aef5f7704d45fbe1549af036973"
+  },
+  "tables": {
+    "R": {
+      "parent": "(2,0,0,1,x,0,0)",
+      "domain": "odd d>=3",
+      "raw": 10,
+      "distinct": 6,
+      "rows": [
+        {
+          "child": "(1,0,0,1,x,0,0)",
+          "operations": [
+            "D1"
+          ],
+          "actual_d3_child": [
+            1,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0
+          ],
+          "DFA": {
+            "kind": "variable",
+            "u": "ENNNEN",
+            "q": 10,
+            "minimum_exponent": 3,
+            "seed": 4,
+            "EE_image": 4,
+            "v": "NNN",
+            "final_state": 2,
+            "zero": true
+          }
+        },
+        {
+          "child": "(2,0,0,0,x,0,0)",
+          "operations": [
+            "D4"
+          ],
+          "actual_d3_child": [
+            2,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          "DFA": {
+            "kind": "variable",
+            "u": "EENNNN",
+            "q": 2,
+            "minimum_exponent": 3,
+            "seed": 4,
+            "EE_image": 4,
+            "v": "NNN",
+            "final_state": 2,
+            "zero": true
+          }
+        },
+        {
+          "child": "(2,0,0,1,x-1,0,0)",
+          "operations": [
+            "D5"
+          ],
+          "actual_d3_child": [
+            2,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          "DFA": {
+            "kind": "variable",
+            "u": "EENNNEN",
+            "q": 5,
+            "minimum_exponent": 2,
+            "seed": 5,
+            "EE_image": 5,
+            "v": "NNN",
+            "final_state": 2,
+            "zero": true
+          }
+        },
+        {
+          "child": "(2,0,1,x,0,0)",
+          "operations": [
+            "M12",
+            "M23",
+            "M34"
+          ],
+          "actual_d3_child": [
+            2,
+            0,
+            1,
+            3,
+            0,
+            0
+          ],
+          "DFA": {
+            "kind": "variable",
+            "u": "EENNEN",
+            "q": 8,
+            "minimum_exponent": 3,
+            "seed": 5,
+            "EE_image": 5,
+            "v": "NNN",
+            "final_state": 2,
+            "zero": true
+          }
+        },
+        {
+          "child": "(2,0,0,x+1,0,0)",
+          "operations": [
+            "M45"
+          ],
+          "actual_d3_child": [
+            2,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          "DFA": {
+            "kind": "variable",
+            "u": "EENNN",
+            "q": 5,
+            "minimum_exponent": 4,
+            "seed": 5,
+            "EE_image": 5,
+            "v": "NNN",
+            "final_state": 2,
+            "zero": true
+          }
+        },
+        {
+          "child": "(2,0,0,1,x,0)",
+          "operations": [
+            "M56",
+            "M67",
+            "drop"
+          ],
+          "actual_d3_child": [
+            2,
+            0,
+            0,
+            1,
+            3,
+            0
+          ],
+          "DFA": {
+            "kind": "variable",
+            "u": "EENNNEN",
+            "q": 5,
+            "minimum_exponent": 3,
+            "seed": 8,
+            "EE_image": 8,
+            "v": "NN",
+            "final_state": 2,
+            "zero": true
+          }
+        }
+      ],
+      "exact_all_domain_collision_certificates": [
+        {
+          "left": "(1,0,0,1,x,0,0)",
+          "right": "(2,0,0,0,x,0,0)",
+          "impossible": "unequal constant coordinate",
+          "coordinate": 1,
+          "difference": -1
+        },
+        {
+          "left": "(1,0,0,1,x,0,0)",
+          "right": "(2,0,0,1,x-1,0,0)",
+          "impossible": "unequal constant coordinate",
+          "coordinate": 1,
+          "difference": -1
+        },
+        {
+          "left": "(1,0,0,1,x,0,0)",
+          "right": "(2,0,1,x,0,0)",
+          "impossible": "different lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(1,0,0,1,x,0,0)",
+          "right": "(2,0,0,x+1,0,0)",
+          "impossible": "different lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(1,0,0,1,x,0,0)",
+          "right": "(2,0,0,1,x,0)",
+          "impossible": "different lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(2,0,0,0,x,0,0)",
+          "right": "(2,0,0,1,x-1,0,0)",
+          "impossible": "unequal constant coordinate",
+          "coordinate": 4,
+          "difference": -1
+        },
+        {
+          "left": "(2,0,0,0,x,0,0)",
+          "right": "(2,0,1,x,0,0)",
+          "impossible": "different lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(2,0,0,0,x,0,0)",
+          "right": "(2,0,0,x+1,0,0)",
+          "impossible": "different lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(2,0,0,0,x,0,0)",
+          "right": "(2,0,0,1,x,0)",
+          "impossible": "different lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(2,0,0,1,x-1,0,0)",
+          "right": "(2,0,1,x,0,0)",
+          "impossible": "different lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(2,0,0,1,x-1,0,0)",
+          "right": "(2,0,0,x+1,0,0)",
+          "impossible": "different lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(2,0,0,1,x-1,0,0)",
+          "right": "(2,0,0,1,x,0)",
+          "impossible": "different lengths",
+          "lengths": [
+            7,
+            6
+          ]
+        },
+        {
+          "left": "(2,0,1,x,0,0)",
+          "right": "(2,0,0,x+1,0,0)",
+          "impossible": "unequal constant coordinate",
+          "coordinate": 3,
+          "difference": 1
+        },
+        {
+          "left": "(2,0,1,x,0,0)",
+          "right": "(2,0,0,1,x,0)",
+          "impossible": "unequal constant coordinate",
+          "coordinate": 3,
+          "difference": 1
+        },
+        {
+          "left": "(2,0,0,x+1,0,0)",
+          "right": "(2,0,0,1,x,0)",
+          "impossible": "unique solution outside domain",
+          "candidate": "0",
+          "minimum": 3,
+          "parity": 1
+        }
+      ]
+    },
+    "U": {
+      "parent": "(2,1,0,0,1,x,0,0)",
+      "domain": "odd d>=3",
+      "raw": 12,
+      "distinct": 8,
+      "rows": [
+        {
+          "child": "(1,1,0,0,1,x,0,0)",
+          "operations": [
+            "D1"
+          ],
+          "actual_d3_child": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0
+          ],
+          "DFA": {
+            "kind": "variable",
+            "u": "ENENNNEN",
+            "q": 3,
+            "minimum_exponent": 3,
+            "seed": 11,
+            "EE_image": 11,
+            "v": "NNN",
+            "final_state": 9,
+            "zero": false
+          }
+        },
+        {
+          "child": "(2,0,0,0,1,x,0,0)",
+          "operations": [
+            "D2"
+          ],
+          "actual_d3_child": [
+            2,
+            0,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0
+          ],
+          "DFA": {
+            "kind": "variable",
+            "u": "EENNNNEN",
+            "q": 8,
+            "minimum_exponent": 3,
+            "seed": 5,
+            "EE_image": 5,
+            "v": "NNN",
+            "final_state": 2,
+            "zero": true
+          }
+        },
+        {
+          "child": "(2,1,0,0,0,x,0,0)",
+          "operations": [
+            "D5"
+          ],
+          "actual_d3_child": [
+            2,
+            1,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          "DFA": {
+            "kind": "variable",
+            "u": "EENENNNN",
+            "q": 2,
+            "minimum_exponent": 3,
+            "seed": 4,
+            "EE_image": 4,
+            "v": "NNN",
+            "final_state": 2,
+            "zero": true
+          }
+        },
+        {
+          "child": "(2,1,0,0,1,x-1,0,0)",
+          "operations": [
+            "D6"
+          ],
+          "actual_d3_child": [
+            2,
+            1,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          "DFA": {
+            "kind": "variable",
+            "u": "EENENNNEN",
+            "q": 5,
+            "minimum_exponent": 2,
+            "seed": 5,
+            "EE_image": 5,
+            "v": "NNN",
+            "final_state": 2,
+            "zero": true
+          }
+        },
+        {
+          "child": "(3,0,0,1,x,0,0)",
+          "operations": [
+            "M12"
+          ],
+          "actual_d3_child": [
+            3,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0
+          ],
+          "DFA": {
+            "kind": "variable",
+            "u": "EEENNNEN",
+            "q": 8,
+            "minimum_exponent": 3,
+            "seed": 5,
+            "EE_image": 5,
+            "v": "NNN",
+            "final_state": 2,
+            "zero": true
+          }
+        },
+        {
+          "child": "(2,1,0,1,x,0,0)",
+          "operations": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "actual_d3_child": [
+            2,
+            1,
+            0,
+            1,
+            3,
+            0,
+            0
+          ],
+          "DFA": {
+            "kind": "variable",
+            "u": "EENENNEN",
+            "q": 8,
+            "minimum_exponent": 3,
+            "seed": 5,
+            "EE_image": 5,
+            "v": "NNN",
+            "final_state": 2,
+            "zero": true
+          }
+        },
+        {
+          "child": "(2,1,0,0,x+1,0,0)",
+          "operations": [
+            "M56"
+          ],
+          "actual_d3_child": [
+            2,
+            1,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          "DFA": {
+            "kind": "variable",
+            "u": "EENENNN",
+            "q": 5,
+            "minimum_exponent": 4,
+            "seed": 5,
+            "EE_image": 5,
+            "v": "NNN",
+            "final_state": 2,
+            "zero": true
+          }
+        },
+        {
+          "child": "(2,1,0,0,1,x,0)",
+          "operations": [
+            "M67",
+            "M78",
+            "drop"
+          ],
+          "actual_d3_child": [
+            2,
+            1,
+            0,
+            0,
+            1,
+            3,
+            0
+          ],
+          "DFA": {
+            "kind": "variable",
+            "u": "EENENNNEN",
+            "q": 5,
+            "minimum_exponent": 3,
+            "seed": 8,
+            "EE_image": 8,
+            "v": "NN",
+            "final_state": 2,
+            "zero": true
+          }
+        }
+      ],
+      "exact_all_domain_collision_certificates": [
+        {
+          "left": "(1,1,0,0,1,x,0,0)",
+          "right": "(2,0,0,0,1,x,0,0)",
+          "impossible": "unequal constant coordinate",
+          "coordinate": 1,
+          "difference": -1
+        },
+        {
+          "left": "(1,1,0,0,1,x,0,0)",
+          "right": "(2,1,0,0,0,x,0,0)",
+          "impossible": "unequal constant coordinate",
+          "coordinate": 1,
+          "difference": -1
+        },
+        {
+          "left": "(1,1,0,0,1,x,0,0)",
+          "right": "(2,1,0,0,1,x-1,0,0)",
+          "impossible": "unequal constant coordinate",
+          "coordinate": 1,
+          "difference": -1
+        },
+        {
+          "left": "(1,1,0,0,1,x,0,0)",
+          "right": "(3,0,0,1,x,0,0)",
+          "impossible": "different lengths",
+          "lengths": [
+            8,
+            7
+          ]
+        },
+        {
+          "left": "(1,1,0,0,1,x,0,0)",
+          "right": "(2,1,0,1,x,0,0)",
+          "impossible": "different lengths",
+          "lengths": [
+            8,
+            7
+          ]
+        },
+        {
+          "left": "(1,1,0,0,1,x,0,0)",
+          "right": "(2,1,0,0,x+1,0,0)",
+          "impossible": "different lengths",
+          "lengths": [
+            8,
+            7
+          ]
+        },
+        {
+          "left": "(1,1,0,0,1,x,0,0)",
+          "right": "(2,1,0,0,1,x,0)",
+          "impossible": "different lengths",
+          "lengths": [
+            8,
+            7
+          ]
+        },
+        {
+          "left": "(2,0,0,0,1,x,0,0)",
+          "right": "(2,1,0,0,0,x,0,0)",
+          "impossible": "unequal constant coordinate",
+          "coordinate": 2,
+          "difference": -1
+        },
+        {
+          "left": "(2,0,0,0,1,x,0,0)",
+          "right": "(2,1,0,0,1,x-1,0,0)",
+          "impossible": "unequal constant coordinate",
+          "coordinate": 2,
+          "difference": -1
+        },
+        {
+          "left": "(2,0,0,0,1,x,0,0)",
+          "right": "(3,0,0,1,x,0,0)",
+          "impossible": "different lengths",
+          "lengths": [
+            8,
+            7
+          ]
+        },
+        {
+          "left": "(2,0,0,0,1,x,0,0)",
+          "right": "(2,1,0,1,x,0,0)",
+          "impossible": "different lengths",
+          "lengths": [
+            8,
+            7
+          ]
+        },
+        {
+          "left": "(2,0,0,0,1,x,0,0)",
+          "right": "(2,1,0,0,x+1,0,0)",
+          "impossible": "different lengths",
+          "lengths": [
+            8,
+            7
+          ]
+        },
+        {
+          "left": "(2,0,0,0,1,x,0,0)",
+          "right": "(2,1,0,0,1,x,0)",
+          "impossible": "different lengths",
+          "lengths": [
+            8,
+            7
+          ]
+        },
+        {
+          "left": "(2,1,0,0,0,x,0,0)",
+          "right": "(2,1,0,0,1,x-1,0,0)",
+          "impossible": "unequal constant coordinate",
+          "coordinate": 5,
+          "difference": -1
+        },
+        {
+          "left": "(2,1,0,0,0,x,0,0)",
+          "right": "(3,0,0,1,x,0,0)",
+          "impossible": "different lengths",
+          "lengths": [
+            8,
+            7
+          ]
+        },
+        {
+          "left": "(2,1,0,0,0,x,0,0)",
+          "right": "(2,1,0,1,x,0,0)",
+          "impossible": "different lengths",
+          "lengths": [
+            8,
+            7
+          ]
+        },
+        {
+          "left": "(2,1,0,0,0,x,0,0)",
+          "right": "(2,1,0,0,x+1,0,0)",
+          "impossible": "different lengths",
+          "lengths": [
+            8,
+            7
+          ]
+        },
+        {
+          "left": "(2,1,0,0,0,x,0,0)",
+          "right": "(2,1,0,0,1,x,0)",
+          "impossible": "different lengths",
+          "lengths": [
+            8,
+            7
+          ]
+        },
+        {
+          "left": "(2,1,0,0,1,x-1,0,0)",
+          "right": "(3,0,0,1,x,0,0)",
+          "impossible": "different lengths",
+          "lengths": [
+            8,
+            7
+          ]
+        },
+        {
+          "left": "(2,1,0,0,1,x-1,0,0)",
+          "right": "(2,1,0,1,x,0,0)",
+          "impossible": "different lengths",
+          "lengths": [
+            8,
+            7
+          ]
+        },
+        {
+          "left": "(2,1,0,0,1,x-1,0,0)",
+          "right": "(2,1,0,0,x+1,0,0)",
+          "impossible": "different lengths",
+          "lengths": [
+            8,
+            7
+          ]
+        },
+        {
+          "left": "(2,1,0,0,1,x-1,0,0)",
+          "right": "(2,1,0,0,1,x,0)",
+          "impossible": "different lengths",
+          "lengths": [
+            8,
+            7
+          ]
+        },
+        {
+          "left": "(3,0,0,1,x,0,0)",
+          "right": "(2,1,0,1,x,0,0)",
+          "impossible": "unequal constant coordinate",
+          "coordinate": 1,
+          "difference": 1
+        },
+        {
+          "left": "(3,0,0,1,x,0,0)",
+          "right": "(2,1,0,0,x+1,0,0)",
+          "impossible": "unequal constant coordinate",
+          "coordinate": 1,
+          "difference": 1
+        },
+        {
+          "left": "(3,0,0,1,x,0,0)",
+          "right": "(2,1,0,0,1,x,0)",
+          "impossible": "unequal constant coordinate",
+          "coordinate": 1,
+          "difference": 1
+        },
+        {
+          "left": "(2,1,0,1,x,0,0)",
+          "right": "(2,1,0,0,x+1,0,0)",
+          "impossible": "unequal constant coordinate",
+          "coordinate": 4,
+          "difference": 1
+        },
+        {
+          "left": "(2,1,0,1,x,0,0)",
+          "right": "(2,1,0,0,1,x,0)",
+          "impossible": "unequal constant coordinate",
+          "coordinate": 4,
+          "difference": 1
+        },
+        {
+          "left": "(2,1,0,0,x+1,0,0)",
+          "right": "(2,1,0,0,1,x,0)",
+          "impossible": "unique solution outside domain",
+          "candidate": "0",
+          "minimum": 3,
+          "parity": 1
+        }
+      ]
+    }
+  },
+  "profiles": 14,
+  "raw_total": 22,
+  "summed_distinct_rows": 14,
+  "all_domain_pairs": 43,
+  "proof_reply_edges": [
+    {
+      "source": "(1,1,0,0,1,x,0,0)",
+      "move": "M12",
+      "target": "(2,0,0,1,x,0,0)",
+      "target_value": 1
+    },
+    {
+      "source": "(2,1,0,0,1,x,0,1)",
+      "domain": "odd d>=3",
+      "move": "D8",
+      "target": "(2,1,0,0,1,x,0,0)",
+      "target_value": 1
+    },
+    {
+      "source": "(2,1,0,0,1,x,1)",
+      "domain": "even c>=4",
+      "move": "M56",
+      "target": "(2,1,0,0,x+1,1)",
+      "target_value": 1
+    }
+  ],
+  "parent_identification_edges": [
+    {
+      "source": "(2,1,0,0,1,x,1,1)",
+      "move": "D7",
+      "target": "(2,1,0,0,1,x,0,1)"
+    },
+    {
+      "source": "(2,1,0,0,1,x,1,1)",
+      "move": "M67",
+      "target": "(2,1,0,0,1,x+1,1)",
+      "parameter": "c=d+1>=4 even"
+    }
+  ],
+  "Wj_application": {
+    "source_domain": "even c>=4",
+    "target_parameter": "c+1",
+    "minimum": 5,
+    "parity": "odd",
+    "old_required_minimum": 3,
+    "exact_target": "(2,1,0,0,x+1,1)"
+  },
+  "complete_mex_certificates": {
+    "R": {
+      "complete_child_certificates": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "conclusion": 1
+    },
+    "U": {
+      "complete_child_certificates": [
+        "!=1 via checked R reply",
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "conclusion": 1
+    }
+  },
+  "dependency_order": [
+    "Game and DFA",
+    "R=1",
+    "Z has R=1 option",
+    "U=1",
+    "E!=1"
+  ],
+  "separate_F_chain": [
+    "old Wj odd>=3 =1",
+    "F_c M56 to Wj_(c+1)",
+    "F_even>=4 !=1"
+  ],
+  "no_induction": true,
+  "SG_evaluations": 0,
+  "parameter_sweeps": 0,
+  "accepted_claims": [
+    "R odd>=3 =1",
+    "U odd>=3 =1",
+    "E odd>=3 !=1",
+    "F even>=4 !=1"
+  ],
+  "scope": "No exact P value, O-M12 closure, O equality or original-parent theorem from this support alone"
+}

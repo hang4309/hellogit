@@ -1,0 +1,80 @@
+{
+  "role": "author bookkeeping only; independent acceptance is separate",
+  "complete_tables": 1,
+  "raw_operations": 14,
+  "distinct_rows": 12,
+  "pair_equations": 66,
+  "profiles": 12,
+  "zero_rows": 8,
+  "one_excluding_replies": [
+    {
+      "V12_operation": "D5",
+      "source": "(2,1,0,0,0,d,1,1)",
+      "reply_operation": "D8",
+      "target": "(2,1,0,0,0,d,1,0)",
+      "value": 1,
+      "contract": "new left Z",
+      "parameter_minimum": 3,
+      "parameter_parity": 1
+    },
+    {
+      "V12_operation": "D7",
+      "source": "(2,1,0,0,1,d,0,1)",
+      "reply_operation": "D8",
+      "target": "(2,1,0,0,1,d,0,0)",
+      "value": 1,
+      "contract": "new right U",
+      "parameter_minimum": 3,
+      "parameter_parity": 1
+    },
+    {
+      "V12_operation": "M67",
+      "source": "(2,1,0,0,1,d+1,1)",
+      "reply_operation": "M56",
+      "target": "(2,1,0,0,d+2,1)",
+      "value": 1,
+      "contract": "old Wj at d+2",
+      "parameter_minimum": 5,
+      "parameter_parity": 1
+    },
+    {
+      "V12_operation": "drop",
+      "source": "(2,1,0,0,1,d,1)",
+      "reply_operation": "D1",
+      "target": "(1,1,0,0,1,d,1)",
+      "value": 1,
+      "contract": "old Cgap at d",
+      "parameter_minimum": 3,
+      "parameter_parity": 1
+    }
+  ],
+  "O_edge": {
+    "source": "(1,1,1,0,0,1,d,1,1)",
+    "operation": "M12",
+    "target": "(2,1,0,0,1,d,1,1)"
+  },
+  "mex_certificate": {
+    "zero_present": true,
+    "each_option_avoids_one": true,
+    "exact_value": 1
+  },
+  "scope": {
+    "closed_O_row": "M12",
+    "old_noncentral": [
+      "D2",
+      "D8",
+      "M12",
+      "M89"
+    ],
+    "new_noncentral": [
+      "D2",
+      "D8",
+      "M89"
+    ],
+    "general_pointwise_conditions": 4,
+    "d3_pointwise_conditions": 3,
+    "central_requires_actual_smaller_O_value": true,
+    "original_parent_odd_ge5": "13/18",
+    "original_parent_d3": "12/18"
+  }
+}

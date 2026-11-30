@@ -1,13 +1,11 @@
 # CRIM Q-family: symbolic response reduction
 
-**Current checkpoint:** [Section 33](#33-shared-even-replies-close-o-m23-and-o-m67-1-december-2026)
-proves two even value-two replies, A=(1,2,0,0,c,1,1) and
-Y=(1,1,0,0,0,c,1,1), for all even c>=4. A closes O's local
-M23 and M67; Y provides another proof for the same M67 row.
-The universal noncentral O residual is now four rows:
-D2,D8,M12,M89. O=2 and original D4 remain open. Sections 30-32
-retain earlier checkpoints; their nine/eight/six-row current wording
-is superseded by Section 33.
+**Current checkpoint:** [Section 34](#34-the-local-o-m12-child-has-value-one-1-december-2026)
+proves G(2,1,0,0,1,d,1,1)=1 for every odd d>=3, closing
+O's local M12. The universal noncentral O residual is now three
+rows: D2,D8,M89. O=2 and original D4 remain open. Sections 30-33
+retain earlier checkpoints; their nine/eight/six/four-row current
+wording is superseded by Section 34.
 
 **Target:** prove `G(Q(a,b))=3` for `a,b>=0`, `a+b` odd, `a+b>=5`, where `Q(a,b)=(1^a,4,1^b)`.
 
@@ -15,7 +13,7 @@ is superseded by Section 33.
 no-two exclusions remain closed and D3,D4,D5,M23,M45 remain open;
 at d=3 original D7 additionally remains open. No original-parent
 obligation is removed by this update. Bgap=Cgap=1 and the original-D4 short candidate
-(1,1,0,1,1,d,1) has G>=3 on odd d>=3. Sections 1-32 retain historical mathematics with
+(1,1,0,1,1,d,1) has G>=3 on odd d>=3. Sections 1-33 retain historical mathematics with
 explicit superseding status notes and three qualified L symbols.
 Accepted original M34, D6, D8, M12 and D7 within its domain are
 not tasks to redo. No exact original H/R/parent or general Q value
@@ -3398,7 +3396,93 @@ No SG evaluation, game-tree expansion, parameter sweep, old
 mathematical test, CI, merge, main edit or baseline sync is included.
 PR #5 remains Draft.
 
-## 34. Research hygiene
+## 34. The local O-M12 child has value one (1 December 2026)
+
+At accepted input 30f25b37b1f39a9080e8f2e5ce915bb01853c821,
+Section 33 left four noncentral O rows. The [new complete mex proof](CRIM4_Q_O_M12_VALUE_ONE.md)
+establishes
+
+$$G(V^{12}_d)=1,\qquad V^{12}_d=(2,1,0,0,1,d,1,1),
+\qquad d\ge3\text{ odd}.$$
+
+Since O_d=(1,1,1,0,0,1,d,1,1) has M12 to V12, this closes exactly
+O-M12. Its local index is distinct from the original parent's already
+completed M12.
+
+### 34.1 Complete mex and the four replies
+
+The V12 table has fourteen operations and twelve different children.
+Eight are DFA-zero over the whole odd domain. Each other child has
+an actual value-one reply:
+
+| V12 row | Complete child | Reply to an exact value-one target |
+|---|---|---|
+| D5 | (2,1,0,0,0,d,1,1) | D8 -> (2,1,0,0,0,d,1,0), new left support |
+| D7 | (2,1,0,0,1,d,0,1) | D8 -> (2,1,0,0,1,d,0,0), new right support |
+| M67 | (2,1,0,0,1,d+1,1) | M56 -> (2,1,0,0,d+2,1), old Wj |
+| drop | (2,1,0,0,1,d,1) | D1 -> (1,1,0,0,1,d,1), old Cgap |
+
+Thus zero occurs and every V12 option avoids one, proving mex one.
+The four responses are from V12's children, not value-one options
+of V12 itself. The original O option V12=1 therefore avoids two.
+
+### 34.2 The exact new supports and endpoints
+
+The [left support](CRIM4_Q_O_M12_LEFT_SUPPORT.md) proves
+G(2,1,0,0,0,d,1,0)=1 on odd d>=3. Its complete value set is {0,2};
+the unique value-two child is the accepted old (1,1,0,0,0,d,1,0).
+
+The [right support](CRIM4_Q_O_M12_RIGHT_SUPPORT.md) first proves
+G(2,0,0,1,d,0,0)=1 from all-P children, then proves
+G(2,1,0,0,1,d,0,0)=1. The latter has one non-P first child
+(1,1,0,0,1,d,0,0), whose M12 reaches the former value-one support.
+It is not an all-P table. All later zeros remain present.
+
+All three new short values and V12 include d=3 directly. The
+main proof's old positive calls are at least Cgap_3 and Wj_5;
+the central d-1=2 row is handled by its actual DFA seed identity.
+No new induction, d=1 value, or positive-contract extension is used.
+
+### 34.3 Three noncentral residuals, with the central condition retained
+
+The remaining noncentral O conditions are:
+
+| O operation | Full child whose value must avoid two |
+|---|---|
+| D2 | (1,0,1,0,0,1,d,1,1) |
+| D8 | (1,1,1,0,0,1,d,0,1) |
+| M89 | (1,1,1,0,0,1,d,2) |
+
+For an arbitrary fixed odd d>=3, the central
+C_d=(1,1,1,0,0,1,d-1,1,1) makes four pointwise no-two conditions.
+At d=3 the actual O1=2 reply removes it, leaving three. For larger
+d, that reply requires the smaller O_(d-2)=2 statement first.
+By the accepted O1 base and strict descent, all-odd O=2 is equivalent
+to the three universal noncentral exclusions; neither side is proved.
+
+The original parent X_d(6,2) remains 13/18 closed for odd d>=5,
+with D3,D4,D5,M23,M45 open, and 12/18 at d=3, with D7 also open.
+O=2, original D4, original-parent equality, general Q=3 and the
+staircase formula remain unproved. All previous even A/Y/K limits
+and completed local O rows remain intact.
+
+### 34.4 Evidence and continuation
+
+The [independent audit](../audit/CRIM4_Q_O_M12_REVIEW.md) binds the
+three frozen mathematical files, separate Reviewer and fresh-context
+Verifier, exact source contracts, actual executions and remote/mail
+checks. The four full table instances have 48 raw operations,
+34 within-table distinct rows and 137 exact row pairs; these are
+symbolic counts, not a parameter sweep or sampled success rate.
+
+Continue Q with D2,D8,M89, preferably the O-D8 child
+(1,1,1,0,0,1,d,0,1). The present right support gives only a
+no-one conclusion for (2,1,0,0,1,d,0,1); it must not be promoted
+to an exact value-two reply without a separate complete proof.
+Do not reopen the completed O-M12 or the previously excluded
+Kshort/W/S/R/H/L^M45 routes. PR #5 remains Draft.
+
+## 35. Research hygiene
 
 - The P/N statement for odd-spike `X_d` is an application of Theorem 1 (OAE) and Theorem 2 (EAO, requiring more than one row and column and even Dyson rank), not a new result. Source: Bašić–Gottlieb–Krnc, [CRIM: A Natural Game on Integer Partitions](https://arxiv.org/abs/2606.16828v1), Sections 2.2 and 3.2.
 - The 40-parent / 840-child T audit remains finite evidence only.

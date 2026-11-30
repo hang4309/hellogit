@@ -1,0 +1,62 @@
+{
+  "pin": "30f25b37b1f39a9080e8f2e5ce915bb01853c821",
+  "source_sha256": {
+    "CRIM4_COMPOSITION_GAME.md": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67",
+    "CRIM4_Q_D4_CGAP_OBSTRUCTION.md": "b3edd323d86948e6348c0514bfbca93602bf8f3079595b08ceb1e8dbd8af1fb1",
+    "CRIM4_Q_D4_O_TWO_REDUCTION.md": "55e4c50257f9207a2e55a88b04bd3267098439d2cb88cabc4208a9be5fdb2ce8",
+    "CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md": "211440b84b4be42336a7360ccadd6919f4d75b6151dff1b61e5c15fc4491003a",
+    "CRIM4_Q_O_D6_FIRST_DECREMENT_OBSTRUCTION.md": "c7e6df9c3f4b0cd2e80b2ffaea771cc7c443b62d37c3ff83205c4b7b66237055",
+    "CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md": "1e2e68e2d488a1183a94ac1542b317fb9a781aef5f7704d45fbe1549af036973",
+    "crim4_family_automaton_check.py": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66"
+  },
+  "positive_and_scope_contracts": [
+    {
+      "name": "Cgap",
+      "tuple": "(1,1,0,0,1,t,1)",
+      "domain": "odd integer t>=3",
+      "value": 1,
+      "source": "CRIM4_Q_D4_CGAP_OBSTRUCTION.md",
+      "section": "equation (1), full proof section 6",
+      "used_at": "t=d>=3"
+    },
+    {
+      "name": "Wj",
+      "tuple": "(2,1,0,0,t,1)",
+      "domain": "odd integer t>=3",
+      "value": 1,
+      "source": "CRIM4_Q_SIX_LEFT_D6_ODD_SUPPORT.md",
+      "section": "4.2 and equation (4)",
+      "used_at": "t=c+1>=5 or t=d+2>=5"
+    },
+    {
+      "name": "Told",
+      "tuple": "(1,1,0,0,0,d,1,0)",
+      "domain": "odd integer d>=3",
+      "value": 2,
+      "source": "CRIM4_Q_O_D6_FIRST_DECREMENT_OBSTRUCTION.md",
+      "section": "6, equation (12)",
+      "used_at": "same exact d>=3"
+    },
+    {
+      "name": "Old O1 and residual criterion",
+      "tuple": "O1=(1,1,1,0,0,1,1,1,1)",
+      "domain": "fixed base; scope criterion on odd d>=3",
+      "value": "O1=2, by exact conjugation to (1,1,1,1,3,1,1)",
+      "source": "CRIM4_Q_D4_O_TWO_REDUCTION.md",
+      "section": "4-6 plus current four-row header",
+      "qualification": "central condition at larger d requires smaller O_(d-2)=2"
+    }
+  ],
+  "final_script_sha256": {
+    "right_review.py": "c8447db8c61b96b54d77e1b80bc36932c1cb52a72e7dd232b3095f0e0d5cd0e2",
+    "left_review.py": "693c36248d85a07a0f738c201ed67ba9d7ae0faeafba6ff7d1e7100faa7434f9",
+    "main_review.py": "8df1068b63d956b8151d7c06fc3d9e0260f3cd845e7c011a20f5ebd70228cf19"
+  },
+  "bound_manuscript_sha256_by_script": {
+    "right_review.py": "2f4b251fc9b079013973df963b32f37c3a8da6894d59528adf9608e74194ff8b",
+    "left_review.py": "5a91b5675e8758fef64223ccd4702bf096c0dbb6323acbc88d7ad41bf2bd8f0c",
+    "main_review.py": "f4ce591e5120bd3e459fda8f9b11b67abee258d3b7e2d8f3d69ed441a5c8c76c"
+  },
+  "no_author_checker_or_observation_read": true,
+  "no_old_program_executed": true
+}

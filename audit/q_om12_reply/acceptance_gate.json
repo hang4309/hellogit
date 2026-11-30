@@ -1,0 +1,86 @@
+{
+  "kind": "independent_mathematical_acceptance",
+  "recorded_at_utc": "2026-11-30T21:25:13.496458+00:00",
+  "fixed_input_commit": "30f25b37b1f39a9080e8f2e5ce915bb01853c821",
+  "domain": "Every odd integer d >= 3",
+  "proof_sha256": {
+    "CRIM4_Q_O_M12_LEFT_SUPPORT.md": "5a91b5675e8758fef64223ccd4702bf096c0dbb6323acbc88d7ad41bf2bd8f0c",
+    "CRIM4_Q_O_M12_RIGHT_SUPPORT.md": "2f4b251fc9b079013973df963b32f37c3a8da6894d59528adf9608e74194ff8b",
+    "CRIM4_Q_O_M12_VALUE_ONE.md": "f4ce591e5120bd3e459fda8f9b11b67abee258d3b7e2d8f3d69ed441a5c8c76c"
+  },
+  "reviewer": {
+    "decision": "ACCEPT all three frozen manuscripts",
+    "report_path": "audit/q_om12_reply/reviewer/REVIEW_SUMMARY.md",
+    "report_sha256": "f2b6111e80eea327d0683db54d28bccf6a2fbffb0a65ce40213b3ff0d471c707",
+    "manifest_path": "audit/q_om12_reply/reviewer/SHA256SUMS.txt",
+    "manifest_sha256": "6a3420472a72aa0b8abd1b61f6e9241d23fb20bd526734d6ab833345fa7d3dbb",
+    "manifest_covered_files": 85,
+    "math_runs": 3,
+    "exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "p0": 0,
+    "p1": 0
+  },
+  "fresh_verifier": {
+    "decision": "APPROVE all three frozen manuscripts",
+    "fork_turns": "none",
+    "report_path": "audit/q_om12_reply/verifier/VERIFIER_REPORT.md",
+    "report_sha256": "800da9f22e745ad429de9ba9c222936683ef95c14eb7a54fa3d50cb831780a47",
+    "manifest_path": "audit/q_om12_reply/verifier/SHA256SUMS",
+    "manifest_sha256": "2eb06c72dbc3e4d98f15512c4ea32741786a7cdebb3b71e1750336dc374ef1ca",
+    "manifest_covered_files": 22,
+    "script_sha256": "bb4604147bc591d8f690f4119428686f063d765db7cb240d99bc34321ad070c6",
+    "math_runs": 1,
+    "exit_codes": [
+      0
+    ],
+    "p0": 0,
+    "p1": 0
+  },
+  "new_mathematical_objects": {
+    "complete_tables": 4,
+    "raw_operations": 48,
+    "sum_of_within_table_distinct_rows": 34,
+    "all_domain_row_pairs": 137,
+    "canonical_EE_profiles": 34,
+    "complete_mex_proofs": 4
+  },
+  "exact_result": "G(2,1,0,0,1,d,1,1)=1 for all odd d>=3",
+  "newly_closed_row": "O-local M12 only",
+  "noncentral_O_residuals": [
+    "D2",
+    "D8",
+    "M89"
+  ],
+  "central_condition": {
+    "tuple": "(1,1,1,0,0,1,d-1,1,1)",
+    "required": "!=2",
+    "general_pointwise_conditions": 4,
+    "d3_conditions_after_actual_O1_reply": 3,
+    "larger_d_reply_requires": "previously proved O_(d-2)=2"
+  },
+  "original_parent": {
+    "odd_d_ge_5_closed": "13/18",
+    "d3_closed": "12/18",
+    "odd_d_ge_5_open": [
+      "D3",
+      "D4",
+      "D5",
+      "M23",
+      "M45"
+    ],
+    "d3_additionally_open": "D7"
+  },
+  "not_proved": [
+    "O=2",
+    "original D4 closure",
+    "original-parent equality",
+    "general Q=3",
+    "staircase formula"
+  ],
+  "verification_boundary": "Exact symbolic checking relative to the fixed accepted Game, DFA classification and listed prior mathematical contracts; no universal proof-assistant-kernel formalization or audit of all transitive old proofs.",
+  "publication_replay": "Actual final-path replay is recorded separately in publication_checks.json; this gate asserts independent mathematical acceptance only."
+}

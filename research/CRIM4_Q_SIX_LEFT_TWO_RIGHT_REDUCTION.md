@@ -1,15 +1,14 @@
 # Q: the exact eighteen-child reduction for X_d(6,2)
 
-**Current update:** [Q Section 33](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#33-shared-even-replies-close-o-m23-and-o-m67-1-december-2026)
-closes two more internal O rows, local M23 and M67, through the
-proved shared even A=2 reply; a separate even Y proof gives another
-reply for the same M67 row. O now has four global noncentral
-conditions D2,D8,M12,M89, with its central condition qualified.
-This removes no original-parent row. For odd d>=5 the original
-ledger remains 13/18 with D3,D4,D5,M23,M45 open; at d=3 original
-D7 also remains open, hence 12/18. Original D4 and X5(6,2)=2
-remain unproved. The original body and initial eight-row accounting
-below are historical.
+**Current update:** [Q Section 34](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#34-the-local-o-m12-child-has-value-one-1-december-2026)
+proves O's local M12 child (2,1,0,0,1,d,1,1) equal to one
+for every odd d>=3. O now has three noncentral conditions
+D2,D8,M89, with its separate central premise retained.
+This removes no original-parent row. The original ledger remains
+13/18 for odd d>=5, with D3,D4,D5,M23,M45 open; at d=3 original
+D7 remains open as well, hence 12/18. Original D4 and X5(6,2)=2
+remain unproved. The original body and initial eight-row
+accounting below are historical.
 
 **Status:** independently reviewed for the stated auxiliary lemmas,
 conditional reductions and certificate obstructions. The target
