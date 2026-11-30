@@ -1,173 +1,101 @@
 # Q 模块最新交接 — 2026-11-30（北京时间，UTC+8）
 
-**当前断点：X5(4,4) 的十八个不同后继中，十四个已排除 SG 2，恰剩四个合并孩子。**
-全部左零与右侧内部零孩子已在相应无界参数域上闭合；父局面的完整 SG=2 等式仍待这四项。
+**当前断点：X5(4,4) 的十八个不同后继中，十五个已排除 SG 2，剩三个合并孩子。**
+用户指出的 M6,7 直接中央合并已核验成立。上一轮十四/四的台账漏看了这条旧基例回复；
+已修正原十八后继表，J 路线不再是关闭该孩子的义务。
 
-本轮还将已证的 v=2 基础补齐为
-$$
-G(X_d(4,2))=2\qquad(d\ge3\text{ 奇}),
-\qquad X_d(a,b)=(1^a,d,1^b).
-$$
-旧的奇 d>=5 证明保留原文；新的 d=3 端点只补两处固定基础回复。
+## 1. 固定版本与当前入口
 
-## 1. 固定版本与入口
-
-- 工作分支：crim4-staircase-sg-20261129。
+- 研究分支：crim4-staircase-sg-20261129。
 - [PR #5](https://github.com/hang4309/open-math-research/pull/5)：Open、Draft、未合并；不改 main，不同步基线。
-- 本轮起点：[ab45922](https://github.com/hang4309/open-math-research/commit/ab45922aec042178ac06f29c9feb0e1c6838ca04)。
-- 本轮数学提交：[ced35bb](https://github.com/hang4309/open-math-research/commit/ced35bb71c8fa1f4bea18d555b0611d37235afc1)；完整 SHA：ced35bb71c8fa1f4bea18d555b0611d37235afc1。
+- 本轮起点：[58318f7](https://github.com/hang4309/open-math-research/commit/58318f773fc9d1d340ce6a120122b224ab9d7089)。
+- 本轮修正提交：[4d801ff](https://github.com/hang4309/open-math-research/commit/4d801ff06b4176abca146a5ad8b8c0a87313c685)；完整 SHA：4d801ff06b4176abca146a5ad8b8c0a87313c685。
 - 本交接另作后续提交；最新 HEAD 以读取 PR 为准。
 
 | 用途 | 文件 |
 |---|---|
-| 当前结果、四个剩余条件 | [Q 总笔记 Section 15](research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#15-four-merge-exclusions-remain-at-x544-30-november-2026) |
-| 两零间隔族与全部右零排除 | [CRIM4_Q_FOUR_LEFT_TWO_GAPS.md](research/CRIM4_Q_FOUR_LEFT_TWO_GAPS.md) |
-| D/C 完整 X 条带及两条左零回复 | [CRIM4_Q_DC_PREFIX_X_STRIPS.md](research/CRIM4_Q_DC_PREFIX_X_STRIPS.md) |
-| d=3 的基础端点与直接推论 | [CRIM4_Q_FOUR_LEFT_BASE_D3.md](research/CRIM4_Q_FOUR_LEFT_BASE_D3.md) |
-| 十八后继表与完整左前缀表 | [CRIM4_Q_FOUR_LEFT_V4_REDUCTION.md](research/CRIM4_Q_FOUR_LEFT_V4_REDUCTION.md) |
-| 独立审阅与实际符号核验证据 | [CRIM4_Q_V4_PROGRESS_REVIEW.md](audit/CRIM4_Q_V4_PROGRESS_REVIEW.md) |
-| 当前计划 | [正值证明计划](research/CRIM4_POSITIVE_NIMBER_PROOF_PLAN.md#current-q-checkpoint-four-merge-exclusions-remain-at-x544) |
+| 当前三项断点 | [Q 总笔记 Section 16](research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#16-a-direct-central-merge-leaves-three-exclusions-30-november-2026) |
+| M6,7 直接回复及精确参数域 | [中央合并修正](research/CRIM4_Q_V4_CENTRAL_MERGE_REPLY.md) |
+| 已修正的完整十八后继表 | [v=4 reduction](research/CRIM4_Q_FOUR_LEFT_V4_REDUCTION.md) |
+| 独立审阅及核验 | [M6,7 修正记录](audit/CRIM4_Q_M67_DIRECT_MERGE_REVIEW.md) |
+| 当前计划 | [正值证明计划](research/CRIM4_POSITIVE_NIMBER_PROOF_PLAN.md#current-q-checkpoint-three-merge-exclusions-remain-at-x544) |
 
-原总交接历史段保持上轮版本，包含
-[58c5a5c](https://github.com/hang4309/open-math-research/commit/58c5a5cbb7adf9173e71f47709b0449a51d23286)
-已完成的三处反引号修正；本轮没有改动该历史段。
-上一轮交接见 [ab45922/HANDOFF.md](https://github.com/hang4309/open-math-research/blob/ab45922aec042178ac06f29c9feb0e1c6838ca04/HANDOFF.md)，不搬运旧聊天。
+## 2. 已核实的直接回复
 
-## 2. 本轮已证的无界参数结果
+记 X_d(a,b)=(1^a,d,1^b)。在 M6,7 孩子中合并相邻的 d 与 2，恰好一步得到
+$$
+(1,1,1,1,d,2,1,1)
+\longrightarrow
+(1,1,1,1,d+2,1,1)=X_{d+2}(4,2).
+$$
+当前十八后继表要求 d>=5 为奇数，所以 d+2>=7 为奇数，已在旧 v=2 基例的证明域中。
+目标 SG=2，故 M6,7 的 SG 不等于 2；不需要先证 S4-prefixed J_d(0,0)。
+旧 J 候选仍未赋值，这条直接回复也不给 M6,7 本身指定精确 SG 值。
 
-### 2.1 两零间隔与所有内部右零
+单独这个孩子的排二结论实际上覆盖全部奇 d>=1：使用已补齐的
+G(X_e(4,2))=2（奇 e>=3），代入 e=d+2 即可。
+其中只有 d=1 需要端点补充；奇 d>=3 已能使用更早的奇 e>=5 基例。
+这不把整个 v=4 表、Z 族或 D/C 条带的 d 下界降到 1 或 3。
 
-令
-$$
-Z_d(p,q)=(d,1^p,0,1^q,0,1),
-$$
-并在本交接中记
-$$
-D=(2,0),\quad R=(3,1),\quad C=(1,1,0,0),\quad A=S_4=(1,1,1,1).
-$$
-已证
-$$
-G(P\diamond Z_d(p,q))=2
-\quad(P\in\{D,R,C,A\},\ d\ge5\text{ 奇},\ p,q\ge0).
-$$
-外层依照空/S2、D、R/C、A 的有限前缀顺序，内层对 p+q 归纳。
-基底和唯一外部后缀回复均为旧的 restricted F；没有假定任意 OAE 保持正 SG。
+修正后的归属是十二项旧输入排除（包括 M6,7），加上一项既有 Z 结果和两项既有 C 结果，
+合计十五项。没有重新证明旧基例或重新运行旧测试。
 
-因此
-$$
-G(1^4,d,1^p,0,1^r)\ne2
-\quad(d\ge5\text{ 奇},\ p\ge0,\ r\ge1).
-$$
-r=1 时减 d 回复到旧偶中央 F；r>=2 时将倒数第二个尾 1 减零，回复到新 Z。
-末 1 减零的孩子仍使用旧 SG-1 见证，与上述内部零分开处理。
+## 3. 当前三个剩余孩子
 
-### 2.2 D 与 C 的完整 X 条带
+对 X5(4,4)，研究台账尚需：
 
-已证
-$$
-G(P\diamond(d,1^n))=2
-\quad(P\in\{D,C\},\ d\ge5\text{ 奇},\ n\ge4\text{ 偶}).
-$$
-先完成整个 D 系列，再完成 C；每一层依次使用或证明
-F/Z、B/M、受限 NN 终零 SG-1、E/J、两个 terminal-two SG-1 基础，最后作 X 的 n 归纳。
-M 的零参数基底用的是 D/C 的真实偶数行与奇宽矩形 SG-2 值；
-E 的零参数基底用的是旧 D/C-prefixed odd terminal-two 值，包括 c=4 对应的 d=3。
-NN 终零后缀单独处理，未混入只适用于 NNN 的引理。
-
-两个孩子
-$$
-(1,1,0,1,d,1^n),\qquad(1,1,1,0,d,1^n)
-$$
-分别减去相应左 1，均到 C meld(d,1^n)=2，故均不取 2。
-结合直接 S2 回复，X_d(4,n) 在奇 d>=5、偶 n>=4 时的全部左 1 递减孩子已闭合。
-
-### 2.3 v=2 基础的 d=3 端点
-
-旧 Closure Section 5 已证固定 C_*=(1^4,2,0,1)=2。
-X3(4,2) 的中央递减孩子 X2(4,2) 可将倒数第二个 1 减零到 C_*；
-右零孩子 (1^4,3,0,1) 可减中央 3 到 C_*。
-其余十二行的旧输入均已覆盖 d=3，故十四后继 mex 完整闭合。
-
-直接推论为
-$$
-G(X_c(5,2))\ne2\quad(c\ge2\text{ 偶}),\qquad
-G(1^4,d,2,1)\ne2\quad(d\ge3\text{ 奇}).
-$$
-后一条回复是减 distinguished 2 到 X_d(4,2)，仅补一个 E 中央孩子的排除，
-没有因此证明整个 S4-prefixed E 族。
-
-## 3. 当前恰剩四个合并孩子
-
-对 X5(4,4)，剩余条件及合法候选回复为：
-
-| 仍需排除 SG 2 的孩子 | 一个充分的候选 SG-2 回复目标，目标值尚未证明 |
+| 仍需排除 SG 2 的孩子 | 一个充分的 SG-2 回复候选，值尚未证明 |
 |---|---|
-| (2,1,1,5,1,1,1,1) | 合并开头 2 与 1，到 (3,1,5,1,1,1,1) |
-| (1,2,1,5,1,1,1,1) | 合并开头 1 与 2，到同一目标 |
-| (1,1,1,1,5,2,1,1) | 倒数第二个 1 减零，到 (1,1,1,1,5,2,0,1) |
+| (2,1,1,5,1,1,1,1) | 合并开头 2、1，到 (3,1,5,1,1,1,1) |
+| (1,2,1,5,1,1,1,1) | 合并开头 1、2，到同一目标 |
 | (1,1,1,1,5,1,2,1) | 中央 5 减一，到 (1,1,1,1,4,1,2,1) |
 
-因为其余十四个孩子已排除 2，且父局面已有 0、1 见证，
+其余十五个孩子已排除 2，父局面已有 0、1 见证，所以
 $$
 G(X_5(4,4))=2
 \iff
-\text{上表四个孩子全部不取 2}.
+\text{上表三个孩子全部不取 2}.
 $$
-等价式针对孩子的排除条件；表中具体目标为 SG 2 只是充分路线，不能写成必要条件。
-任何其他合法且已证的 SG-2 回复同样可以完成对应排除。
+等价式针对孩子排除条件；具体候选回复只是充分路线。
+完整父值尚未证明。下一选定候选仍是 G(3,1,5,1,1,1,1)=2，若成立可同时关闭两个左合并。
+剩余右合并的候选是 S4 meld E_4(1)。这些值均不得预设。
 
-计数经过纠正：固定旧输入加直接回复本来已闭合十一项；
-(1^4,d,1,0,0,1) 是旧 F_{d,2}(1)，不能算成新 Z 带来的进展。
-本轮 Z 新增一项右零排除，C strip 新增两项左零排除，得到十四项。
+## 4. 保留的已证输入与边界
 
-## 4. 下一断点与禁止误用的路线
+- [v=2 基础](research/CRIM4_Q_FOUR_LEFT_BASE_D3.md)：G(X_d(4,2))=2，全部奇 d>=3。
+- [双零间隔族](research/CRIM4_Q_FOUR_LEFT_TWO_GAPS.md)：D/R/C/S4 前缀，奇 d>=5，任意两个非负段长；所述内部右零孩子已闭合。
+- [D/C X 条带](research/CRIM4_Q_DC_PREFIX_X_STRIPS.md)：奇 d>=5、偶 n>=4；剩余左零孩子已闭合。
+- 用户先前指定的 [C_d=(1,1,1,0,d,0,1)=2](research/CRIM4_Q_LEFT_ZERO_C_REPLY.md) 继续有效，奇 d>=3；不重做十后继证明。
 
-**下一选定候选：先核验 G(3,1,5,1,1,1,1)=2。**
-若能证明，它同时关闭前两个左合并孩子。现在不为它预设 SG 值。
-也可直接给两个孩子寻找其他回复，但不要重做已闭合的零孩子或 v=2 基础。
+C meld(d,1,1) 仍不取 2，D/C 的 n>=4 不能下放至 n=2。
+R 的偶行、奇宽矩形输入与 D/C 不同，不能照抄 D/C 的 E/J/X 正值证明。
+一般 OAE 正值保持不是输入。全 u=4 条带、一般偶偶 X5、一般 Q 排二、精确 Q=3、阶梯结论，
+以及偶 u>=6、v=0 的 SG-1 见证缺口均仍开放。只继续 Q。
 
-两条右合并路线分别需要 S4 meld J_5(0,0) 与 S4 meld E_4(1) 的 SG-2 值。
-它们仍未证明。新 D/C 的 E/J 定理不涵盖 R 或 S4；
-特别是 R 的偶数行及奇宽矩形旧值为 1，不能照抄 D/C 的 SG-2 基底。
+## 5. 审计与历史记录
 
-几个精确边界必须保留：
+本轮复查 PR、公开 Claude issue 和已连接的个人 Gmail；公开最新审计仍为
+[#15](https://github.com/hang4309/open-math-research/issues/15)，其研究分支反引号修复已完成。
+个人邮箱仍只见旧 run 46286014849 的失败通知；没有访问工作邮箱或发送消息。
+本轮修正来源为用户指出的遗漏回复，已由独立 Reviewer 与全新上下文 Verifier 核对。
+核验内容是一步符号身份和旧定理的参数代入，没有 SG 递归、扫表或旧证明重跑。
 
-- v=2 基础现在覆盖奇 d>=3；新 Z 和 D/C strip 仍要求奇 d>=5。
-- C meld(d,1,1) 仍不取 2，故 C strip 的偶 n>=4 不能下放至 n=2。
-- S4 meld(d,2) 是 X_d(4,2)=2 的孩子，不能当成 SG-2 回复。
-- 用户先前指定的 (1,1,1,0,d,0,1)=2 继续有效；其他零位置不得类推。
-- 旧的错误 P 标签及任意 OAE 正值保持假设不得恢复。
-
-完整 u=4 条带、一般偶偶 X5、一般 Q 排二、精确 Q=3 和原阶梯结论仍开放。
-对偶 u>=6、v=0，SG-1 见证缺口不变。只继续 Q，不切其他模块。
-
-## 5. 审计与验证边界
-
-本轮起点 PR HEAD 为 ab45922；重新检查公开 Claude 审计与已连接的个人 Gmail。
-没有发现新增公开审计，最新仍是已在研究分支修正的
-[#15](https://github.com/hang4309/open-math-research/issues/15)。
-个人邮箱仍只见旧 run 46286014849 的失败通知。没有访问工作邮箱、重新连接授权、
-发送邮件、发布评论或关闭 issue；未处理 main 和其他研究模块。
-
-新证明由起草者之外的 Reviewer 审阅，再由全新上下文 Verifier 独立核验。
-实际证据使用符号块身份、合法单步回复、有限前缀配对、生存与规范化检查、
-参数域及固定 DFA 恒等式。任意非负块变量覆盖 p/q/n 的无界性，
-没有把少量参数样例当证明，没有 SG 求值、游戏树递归、扫表或旧测试复跑。
-旧输入均绑定固定提交与内容哈希；审稿和执行记录保留原文。
-
-提交使用 [skip ci]，不声称新增 CI、Lean 形式化或全球原创性认证。
-PR #5 继续保持 Draft，不合并、不改 main。
+旧审阅报告、脚本和观察保持原字节；[旧审计索引](audit/CRIM4_Q_V4_PROGRESS_REVIEW.md)
+已注明十四/四计数被本次修正取代，并为历史复现指定原 ced35bb 版本的 reduction。
+Q Section 15 明确标为历史断点；当前范围看 Section 16。
+下方总交接历史段逐字节保持不变。上一轮交接可读
+[58318f7/HANDOFF.md](https://github.com/hang4309/open-math-research/blob/58318f773fc9d1d340ce6a120122b224ab9d7089/HANDOFF.md)。
+提交使用 [skip ci]；PR #5 保持 Draft，不合并、不改 main。
 
 ## 6. 下一窗短提示
 
-> 读 PR #5 研究分支最新 HANDOFF.md 和 Q 总笔记 Section 15，只继续 Q。
-> v=2 已证全部奇 d>=3；新 Z 和 D/C 条带分别闭合全部内部右零和剩余左零，勿重做。
-> X5(4,4) 十八孩子现有十四个排除 2，剩四个合并孩子见交接表。
-> 先核验候选 (3,1,5,1,1,1,1) 的 SG=2，若成立可同时关闭前两个左合并；不要预设它成立。
-> 两条右合并候选是 S4 meld J_5(0,0) 与 S4 meld E_4(1)，不能借用 D/C 的值。
-> 先核对新增公开审计与个人邮箱 GitHub 通知，不访问工作邮箱；先修属实缺口，再推进这些合并孩子。
-> 不扩大有限 SG 扫表。新符号证明经独立核验后提交同一研究分支并更新交接。
-> PR #5 保持 Draft，不合并、不改 main、不切模块、不全文搬运旧聊天。
+> 读 PR #5 最新 HANDOFF.md 和 Q Section 16，只继续 Q。
+> M6,7 已由用户指出的相邻 d 与 2 合并关闭：到旧 SG-2 基例 X_(d+2)(4,2)，无需 J。
+> X5(4,4) 十八孩子现有十五项排二、剩三项；原表已修正。
+> 下一候选 G(3,1,5,1,1,1,1)=2 可同时关闭两个左合并；剩余右合并候选为 S4 meld E_4(1)，均未证明。
+> 先核对新增公开审计及个人邮箱 GitHub 通知；不访问工作邮箱，先修属实缺口。
+> 不重做已证的 v=2、Z、D/C、C_d 结果，不跑 SG 扫表或旧测试，不全文搬运旧聊天。
+> 成果独立核验后提交现有研究分支并更新交接；PR #5 保持 Draft，不合并、不改 main。
 
 ---
 
