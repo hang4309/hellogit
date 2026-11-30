@@ -2,6 +2,16 @@
 
 Date: 30 November 2026 (UTC+8).
 
+**Historical audit scope:** the records below certify the artifacts published
+in [ced35bb](https://github.com/hang4309/open-math-research/commit/ced35bb71c8fa1f4bea18d555b0611d37235afc1).
+Their fourteen-closed/four-open ledger was subsequently corrected when the
+user identified M6,7's direct merge to the already-proved v=2 base. The
+current count is fifteen/three; see the
+[independent correction record](CRIM4_Q_M67_DIRECT_MERGE_REVIEW.md).
+The original reports, scripts, observations, and recorded hashes are preserved.
+The current reduction note has changed; its archived hash below refers to
+the linked fixed-commit version. The other three mathematical notes are unchanged.
+
 ## Mathematical scope
 
 This record accompanies four new Q notes on the existing research branch.
@@ -126,7 +136,7 @@ and domains. PR #5 must remain open, Draft, and unmerged.
 | [CRIM4_Q_FOUR_LEFT_TWO_GAPS.md](../research/CRIM4_Q_FOUR_LEFT_TWO_GAPS.md) | `123ec6148083ada4af4b1b15d160027b31175b3b7eeca7fcdd7c4456d9e55a96` |
 | [CRIM4_Q_FOUR_LEFT_BASE_D3.md](../research/CRIM4_Q_FOUR_LEFT_BASE_D3.md) | `d022cb39249eaa4eabd3fe6b9f61cad00b40f9397a0bc2be5121738e9cfcfefd` |
 | [CRIM4_Q_DC_PREFIX_X_STRIPS.md](../research/CRIM4_Q_DC_PREFIX_X_STRIPS.md) | `e9971dfa4d6a519c3337f92ab5ca858f82d3c5a66ef0d40566271a808ce27ccf` |
-| [CRIM4_Q_FOUR_LEFT_V4_REDUCTION.md](../research/CRIM4_Q_FOUR_LEFT_V4_REDUCTION.md) | `813a86f610cd37b8ef7ecb968beb4ba39832e982ebba06f8c17486bf4453d6fd` |
+| [CRIM4_Q_FOUR_LEFT_V4_REDUCTION.md at ced35bb](https://github.com/hang4309/open-math-research/blob/ced35bb71c8fa1f4bea18d555b0611d37235afc1/research/CRIM4_Q_FOUR_LEFT_V4_REDUCTION.md) | `813a86f610cd37b8ef7ecb968beb4ba39832e982ebba06f8c17486bf4453d6fd` |
 
 ## Byte-preserved review and execution records
 
@@ -162,16 +172,23 @@ The linked filenames are publication copies of the original artifacts. Their com
 
 ## Portable reproduction of the new symbolic checks
 
-Run the following from the repository root. They read fixed Git objects and the four frozen new notes; outputs go to temporary paths. The original reviewer scripts preserve their original execution paths for audit purposes, so use these portable fresh-verifier entry points for reproduction.
+For historical reproduction, use the following from the repository root.
+The reduction checker must read its original frozen reduction, extracted
+from ced35bb below, rather than the now-corrected working-tree note.
+The other three mathematical inputs retain their frozen bytes. Outputs go
+to temporary paths. These commands were not rerun to make the M6,7 correction.
+The original reviewer scripts retain their original execution paths;
+these are the portable fresh-verifier entry points.
 
 ```bash
 python audit/crim4_q_v4_fresh_verifier_check.py --repo . --out /tmp/q_v4_fresh_observations.json
 python audit/crim4_q_v4_dc_fresh_verifier_check.py --repo . --out /tmp/q_v4_dc_fresh_observations.json
-python audit/crim4_q_v4_reduction_fresh_verifier_check.py --repo . --out /tmp/q_v4_reduction_fresh_observations.json
+git show ced35bb71c8fa1f4bea18d555b0611d37235afc1:research/CRIM4_Q_FOUR_LEFT_V4_REDUCTION.md > /tmp/crim4_q_v4_reduction_at_ced35bb.md
+python audit/crim4_q_v4_reduction_fresh_verifier_check.py --repo . --reduction /tmp/crim4_q_v4_reduction_at_ced35bb.md --out /tmp/q_v4_reduction_fresh_observations.json
 ```
 
 The saved observations contain the original execution paths. A reproduction
-using the default published paths may therefore differ in path metadata
+using the published or extracted paths may therefore differ in path metadata
 while checking the same frozen mathematical bytes. Preserve the archived
 observations; do not overwrite them just to reproduce a check. These are
 new symbolic checks, not commands to rerun any older finite SG evaluation.

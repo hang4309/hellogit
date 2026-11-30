@@ -1,12 +1,12 @@
 # CRIM Q-family: symbolic response reduction
 
-**Current checkpoint:** Section 15 proves new two-gap and D/C-prefix
-strips, leaving exactly four merge-child exclusions at X5(4,4).
+**Current checkpoint:** Section 16 closes M6,7 by a direct merge to
+the old v=2 base, leaving three merge-child exclusions at X5(4,4).
 The v=2 base now includes odd d=3. The full X5 and exact Q=3 remain open.
 
 **Target:** prove `G(Q(a,b))=3` for `a,b>=0`, `a+b` odd, `a+b>=5`, where `Q(a,b)=(1^a,4,1^b)`.
 
-**Status:** Section 15 records all right-zero exclusions, the new D/C X strips, and the complete eighteen-child reduction with fourteen exclusions proved and four open. Earlier positive lemmas remain valid; Sections 7–14 are historical checkpoints.
+**Status:** Section 16 corrects the eighteen-child ledger to fifteen exclusions proved and three open. The two-gap, D/C-strip and endpoint results remain valid; Sections 7–15 are historical checkpoints.
 
 ## 1. Single-spike notation and partition form
 
@@ -1213,7 +1213,11 @@ not an SG parameter sweep or a new CI/Lean certificate.
 
 ## 15. Four merge exclusions remain at X5(4,4) (30 November 2026)
 
-The current four-left-one frontier is an explicit four-child obstruction
+**Historical checkpoint at 58318f7:** the four-child ledger below
+missed a direct reply for M6,7. Section 16 supplies that reply and
+supersedes the count; the new theorems in Sections 15.1--15.3 remain valid.
+
+The then-recorded four-left-one frontier was an explicit four-child obstruction
 at X5(4,4). New uniform two-gap and D/C-prefix theorems close all left
 and internal-right zero children on the stated strip. The full parent
 value and the R/S4 merge-family values are still unproved.
@@ -1282,10 +1286,10 @@ this closes every left-1 decrement of X_d(4,n) for odd d>=5 and
 even n>=4. The older failed C contraction at n=2 remains outside
 the new strip's domain.
 
-### 15.4 Exact current obstruction
+### 15.4 Historical four-child checkpoint
 
-The [complete eighteen-child reduction](CRIM4_Q_FOUR_LEFT_V4_REDUCTION.md)
-has fourteen exclusions proved and exactly four remaining:
+The [then-published eighteen-child reduction](https://github.com/hang4309/open-math-research/blob/ced35bb71c8fa1f4bea18d555b0611d37235afc1/research/CRIM4_Q_FOUR_LEFT_V4_REDUCTION.md)
+recorded fourteen exclusions proved and four remaining:
 
 | Child of X_d(4,4), odd d>=5 | A sufficient candidate reply of value 2, still unproved |
 |---|---|
@@ -1313,7 +1317,55 @@ No SG parameter sweep, old finite-certificate rerun or new Lean/CI
 certification is part of these results.
 
 
-## 16. Research hygiene
+## 16. A direct central merge leaves three exclusions (30 November 2026)
+
+The user identified a direct reply for the formerly open M6,7 child.
+The [one-step correction](CRIM4_Q_V4_CENTRAL_MERGE_REPLY.md) verifies
+$$
+(1,1,1,1,d,2,1,1)
+\longrightarrow
+(1,1,1,1,d+2,1,1)=X_{d+2}(4,2).
+$$
+It merges the adjacent d and 2. For every odd d>=5 in the current
+v=4 table, d+2 is odd and at least seven, so the target has SG 2 by
+the old v=2 base. The child therefore avoids 2. An S4-prefixed J
+theorem is not needed for this row, and its candidate value remains
+unproved.
+
+The exclusion itself holds for every odd d>=1 using the endpoint-completed
+base X_e(4,2)=2 for odd e>=3. Only the d=1 instance needs that endpoint;
+the earlier odd-e>=5 base suffices for odd d>=3. The eighteen-child
+reduction continues to use odd d>=5, matching its other inputs.
+
+The [corrected full table](CRIM4_Q_FOUR_LEFT_V4_REDUCTION.md) now has
+fifteen exclusions proved and exactly three remaining:
+
+| Remaining child, odd d>=5 | A sufficient SG-2 reply target, still unproved |
+|---|---|
+| (2,1,1,d,1,1,1,1) | (3,1,d,1,1,1,1) |
+| (1,2,1,d,1,1,1,1) | The same (3,1,d,1,1,1,1) |
+| (1,1,1,1,d,1,2,1) | (1,1,1,1,d-1,1,2,1) |
+
+With the existing zero and one witnesses, G(X_d(4,4))=2 is equivalent
+to these three children all avoiding 2. The proposed target values
+remain sufficient routes, not necessary conditions. The parent value
+has not been completed.
+
+The corrected accounting is twelve old-input exclusions, including
+M6,7, plus the previously established one Z and two C exclusions.
+The earlier fourteen/four record overlooked an available old-base reply;
+it did not reveal a false v=2 theorem or require a new J proof.
+The [independent correction record](../audit/CRIM4_Q_M67_DIRECT_MERGE_REVIEW.md)
+documents the move, source domains, and updated ledger.
+
+At d=5, the next selected candidate remains G(3,1,5,1,1,1,1)=2,
+which would close both left-merge children. The other remaining route
+is the S4-prefixed E_4(1) candidate. Both are unproved. General Q,
+the full u=4 strip, the staircase conclusion, and the even-u>=6,v=0
+SG-1 witness gap remain open. No old proof or finite test is repeated.
+
+
+## 17. Research hygiene
 
 - The P/N statement for odd-spike `X_d` is an application of Theorem 1 (OAE) and Theorem 2 (EAO, requiring more than one row and column and even Dyson rank), not a new result. Source: Bašić–Gottlieb–Krnc, [CRIM: A Natural Game on Integer Partitions](https://arxiv.org/abs/2606.16828v1), Sections 2.2 and 3.2.
 - The 40-parent / 840-child T audit remains finite evidence only.

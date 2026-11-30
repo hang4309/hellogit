@@ -3,14 +3,19 @@
 **Status:** proved symbolic reduction on the stated domain; the full X_d(4,4) value remains open.
 **Old input checkpoint:** ab45922aec042178ac06f29c9feb0e1c6838ca04.
 
+**Correction, 30 November 2026:** the user's direct central-merge reply
+closes M6,7 using the already-proved v=2 base. The current ledger is
+fifteen exclusions proved and three remaining; see the
+[one-step correction](CRIM4_Q_V4_CENTRAL_MERGE_REPLY.md).
+
 For odd d>=5 set X_d(a,b)=(1^a,d,1^b), and write
 $$
 S=(1,1),\quad C=(1,1,0,0),\quad R=(3,1),\quad A=(1,1,1,1).
 $$
 Meld denotes boundary-word concatenation. This note combines two new
 independent inputs with the existing Q lemmas, enumerates the eighteen
-children of X_d(4,4), and identifies exactly four remaining exclusions.
-It does not assign SG values to the proposed R/J/E response targets.
+children of X_d(4,4), and identifies exactly three remaining exclusions.
+It does not assign SG values to the proposed R/E response targets.
 
 ## 1. Inputs and their exact domains
 
@@ -89,10 +94,11 @@ The parent (1,1,1,1,d,1,1,1,1) has nine positive coordinates,
 eight adjacent merge sites, and one final deletion. For every odd
 d>=5 these eighteen operations give eighteen distinct children.
 
-In the two unclosed right-merge rows, J_d(p,s)=(d,1^p,2,1^s,0,1)
-and E_c(p)=(c,1^p,2,1) are local suffix names. Their A-prefixed
-values below are unproved; bare, S2, D or C values cannot be
-transferred to A without a separate argument.
+In the remaining unclosed right-merge row, E_c(p)=(c,1^p,2,1)
+is a local suffix name. Its A-prefixed value below is unproved;
+bare, S2, D or C values cannot be transferred to A without a separate
+argument. M6,7 now uses a direct merge to the old v=2 base and has
+no dependency on an A-prefixed J value.
 
 | Move | Child | Established exclusion or outstanding reply |
 |---|---|---|
@@ -110,32 +116,38 @@ transferred to A without a separate argument.
 | M3,4 | (1,1,2,d,1,1,1,1) | Merge 2 with d to X_(d+2)(2,4)=2 |
 | M4,5 | (1,1,1,d+1,1,1,1,1) | Merge last left 1 with d+1 to X_(d+2)(2,4)=2 |
 | M5,6 | (1,1,1,1,d+1,1,1,1) | Closure: X_(d+1)(4,3)!=2, even d+1>=6 |
-| M6,7 | (1,1,1,1,d,2,1,1) | Candidate: decrement penultimate tail 1 to A meld J_d(0,0); target value 2 unproved |
+| M6,7 | (1,1,1,1,d,2,1,1) | Merge adjacent d and 2 to X_(d+2)(4,2)=2 by the old v=2 base; d+2 is odd and at least 7 |
 | M7,8 | (1,1,1,1,d,1,2,1) | Candidate: decrement d to A meld E_{d-1}(1); target value 2 unproved |
 | M8,9 | (1,1,1,1,d,1,1,2) | Delete final 2 to the proved X_d(4,2)=2 |
 | Delete final 1 | (1,1,1,1,d,1,1,1) | P by odd outer total 4+3 |
 
-Fourteen children now avoid 2. Exactly these four exclusions remain:
+Fifteen children now avoid 2. Exactly these three exclusions remain:
 $$
 \begin{aligned}
 G(2,1,1,d,1,1,1,1)&\ne2,\\
 G(1,2,1,d,1,1,1,1)&\ne2,\\
-G(1,1,1,1,d,2,1,1)&\ne2,\\
 G(1,1,1,1,d,1,2,1)&\ne2.
 \end{aligned}
 \tag{2}
 $$
 Since the parent has zero and one witnesses, for each odd d>=5,
-G(X_d(4,4))=2 if and only if all four exclusions (2) hold.
-At d=5 this is the exact current four-child obstruction. The R/J/E
+G(X_d(4,4))=2 if and only if all three exclusions (2) hold.
+At d=5 this is the exact current three-child obstruction. The R/E
 candidate target values are sufficient replies, not necessary
 conditions or already-proved assertions.
 
 The progress count is precise. The fixed old inputs and elementary
-reply edges already close eleven children. D7 is the old restricted
+reply edges close twelve children, including the direct M6,7 merge.
+D7 is the old restricted
 F_{d,2}(1) consequence and is not counted as new progress. The new
 Z lift closes D6; the new C strip closes D3 and D4. This gives
-fourteen closed children. No exact value for an unclosed child is
+fifteen closed children. The former eleven-old/fourteen-total ledger
+overlooked M6,7's elementary reply to an input already available at
+that checkpoint. The earlier J candidate was legal but unnecessary.
+The archived review records retain their original fourteen/four count;
+the [correction record](../audit/CRIM4_Q_M67_DIRECT_MERGE_REVIEW.md)
+supersedes that count without redoing the other seventeen rows.
+No exact value for an unclosed child is
 inferred from its P/N status or from the completed v=2 base.
 
 ## 4. Remaining research boundary

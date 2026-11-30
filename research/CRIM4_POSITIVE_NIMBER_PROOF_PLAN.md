@@ -118,10 +118,10 @@ A reply to an SG-1 position proves only that the parent child is not SG 1. It do
 
 **Status:** Q remains open. The module has an exact finite N=5 base case and a complete symbolic first-level child closure, but the positive-Grundy lemmas above are still open. Do not switch to T/U/V/D until the Q module is either proved or its obstruction is explicitly isolated. PR #5 remains Draft.
 
-### Current Q checkpoint: four merge exclusions remain at X5(4,4)
+### Current Q checkpoint: three merge exclusions remain at X5(4,4)
 
 The current summary is
-[Q Section 15](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#15-four-merge-exclusions-remain-at-x544-30-november-2026).
+[Q Section 16](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#16-a-direct-central-merge-leaves-three-exclusions-30-november-2026).
 The v=2 base is complete and now includes its d=3 endpoint:
 G(X_d(4,2))=2 for every odd d>=3. Reuse that proof and its three
 terminal-reply lemmas; do not repeat them.
@@ -138,21 +138,25 @@ and the last left/interface merges of X_d(4,n) on that domain.
 It does not include R=(3,1) or S4 as an X prefix.
 
 The [eighteen-child table](CRIM4_Q_FOUR_LEFT_V4_REDUCTION.md) at X_d(4,4)
-now has fourteen proved exclusions. At d=5, the remaining four are:
+now has fifteen proved exclusions. The user's
+[direct central merge](CRIM4_Q_V4_CENTRAL_MERGE_REPLY.md)
+closes M6,7: (1^4,d,2,1,1) -> X_(d+2)(4,2)=2. This target is
+already in the old base domain for every odd d>=5; no J lift is
+needed. At d=5, the remaining three are:
 
 - G(2,1,1,5,1,1,1,1)!=2;
 - G(1,2,1,5,1,1,1,1)!=2;
-- G(1,1,1,1,5,2,1,1)!=2;
 - G(1,1,1,1,5,1,2,1)!=2.
 
 The parent has 0 and 1 witnesses, so its desired value 2 is equivalent
-to these four exclusions together. The next selected route is to
+to these three exclusions together. The next selected route is to
 test G(3,1,5,1,1,1,1)=2: both first left-merge children can reach it.
 This target is a candidate, not an established fact or a necessary route.
 
-The other two sufficient candidates are S4 meld J_5(0,0) and
-S4 meld E_4(1). Their S4-prefixed values remain unproved even though
-the D/C versions are now known. The E p=0 central-child obstruction
+The remaining right-merge candidate is S4 meld E_4(1). Its value is
+unproved even though the D/C version is known. The former J_5(0,0)
+route is unnecessary for M6,7 and does not acquire a proved value.
+The E p=0 central-child obstruction
 has a new exclusion via X_(c-1)(4,2), but that single reply does not
 complete the whole S4 E mex or fix every other prefix child.
 
