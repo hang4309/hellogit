@@ -1,0 +1,176 @@
+Narayanan round 5: actual public-command execution, one run per README command.
+Started UTC: 2026-12-01T23:45:17.781896+00:00
+Repository root: /workspace/scratch/narayanan-round3-20261201/open-math-research
+Pre-read manifest verified: 4b8d367ca56847ff11fa6fbd628b591825f7b7cea145a77cf0b616f3b864ece2; all 21 entries matched.
+
+===== COMMAND 1 =====
+python3 audit/narayanan01/round5/review_split/check.py \
+  --draft research/NARAYANAN_01_ODD_SPLIT.md \
+  --baseline research/NARAYANAN_01_EVEN_SKELETON_HALL.md
+Exit code: 0
+Stdout bytes: 4149
+Stdout SHA256: ba261ae360a631c55b5d0c910d8a71439b5a81a593ff6d3e6919086ca59b5a8c
+Archived stdout SHA256: ba261ae360a631c55b5d0c910d8a71439b5a81a593ff6d3e6919086ca59b5a8c
+Byte-equal to archived stdout: True
+--- BEGIN STDOUT ---
+Independent reviewer checks: fixed templates and exact arithmetic; no graph enumeration, author code, Lean, or CI.
+HASH NARAYANAN_01_ODD_SPLIT.md: 70eeb3ecc09261f56efe1497397b7e506eaa21e5320f991a6194a28cfd9c536c
+HASH NARAYANAN_01_EVEN_SKELETON_HALL.md: 8ce1b62665642bc131c0044257aae50c7158f4fa88cfeaebbca95c2866c45fa4
+FORWARD L=7: 7 distinct actual targets; every source recovered once; directed arcs retained
+FORWARD L=11: 33 distinct actual targets; every source recovered once; directed arcs retained
+FORWARD L=13: 52 distinct actual targets; every source recovered once; directed arcs retained
+INVERSE a=3, b=3: split=18, insertion=6, triangle-pairing=6, union=30=D*; no source duplicates
+INVERSE a=3, b=5: split=30, insertion=8, triangle-pairing=3, union=41=D*; no source duplicates
+INVERSE a=5, b=5: split=50, insertion=10, triangle-pairing=0, union=60=D*; no source duplicates
+INVERSE a=5, b=7: split=70, insertion=12, triangle-pairing=0, union=82=D*; no source duplicates
+INVERSE a=3, b=9: split=54, insertion=12, triangle-pairing=3, union=69=D*; no source duplicates
+INVERSE DELETIONS a=3,b=5: per-edge blocked=[2, 6, 10], union=14, survivors=16 of 30
+DELETION single outer chord: L=11, missing=1, delta=1, q={3: 1}, d={3: 10, 5: 11, 7: 10}
+  overlap/lost by a=[(3, 0, 1), (5, 0, 0), (7, 0, 1)]; W=361/660 (~0.546969696970); clipped=361/660; h=1, retained=11/60, relaxed loss=2/5
+DELETION unequal pair overlapping at one release: L=11, missing=2, delta=1, q={3: 1, 7: 1}, d={3: 10, 5: 11, 7: 9}
+  overlap/lost by a=[(3, 1, 1), (5, 0, 0), (7, 0, 2)]; W=349/660 (~0.528787878788); clipped=337/660; h=1, retained=11/60, relaxed loss=2/5
+DELETION single central chord: L=11, missing=1, delta=1, q={5: 1}, d={3: 11, 5: 9, 7: 11}
+  overlap/lost by a=[(3, 0, 0), (5, 0, 2), (7, 0, 0)]; W=11/20 (~0.550000000000); clipped=11/20; h=1, retained=11/60, relaxed loss=2/5
+DELETION equal pair overlapping at one release: L=11, missing=2, delta=1, q={5: 2}, d={3: 11, 5: 8, 7: 11}
+  overlap/lost by a=[(3, 0, 0), (5, 1, 3), (7, 0, 0)]; W=8/15 (~0.533333333333); clipped=31/60; h=1, retained=11/60, relaxed loss=2/5
+DELETION full central class exceeds half capacity: L=11, missing=11, delta=2, q={5: 11}, d={3: 11, 7: 11}
+  overlap/lost by a=[(3, 0, 0), (5, 11, 11), (7, 0, 0)]; W=2/5 (~0.400000000000); clipped=2/5; h=1, retained=11/60, relaxed loss=2/5
+DELETION full outer class consumes one pair: L=11, missing=11, delta=2, q={3: 11}, d={5: 11}
+  overlap/lost by a=[(3, 0, 11), (5, 0, 0), (7, 0, 11)]; W=11/60 (~0.183333333333); clipped=11/60; h=1, retained=11/60, relaxed loss=2/5
+DELETION unused even-distance class: L=11, missing=1, delta=1, q={}, d={3: 11, 5: 11, 7: 11}
+  overlap/lost by a=[(3, 0, 0), (5, 0, 0), (7, 0, 0)]; W=7/12 (~0.583333333333); clipped=7/12; h=1, retained=11/60, relaxed loss=2/5
+DELETION two outer classes, h=2: L=19, missing=38, delta=4, q={3: 19, 5: 19}, d={7: 19, 9: 19, 11: 19}
+  overlap/lost by a=[(3, 0, 19), (5, 0, 19), (7, 0, 0), (9, 0, 0), (11, 0, 0), (13, 0, 19), (15, 0, 19)]; W=2527/7740 (~0.326485788114); clipped=2527/7740; h=2, retained=2527/7740, relaxed loss=133/222
+ARITH first nine terms=380816990/366134769; endpoint loss at 23=69/9452; final lower=3574218890419/3460705836588 (~1.032800549712)
+ARITH actual complete W(23)=5877719/5675648 (~1.035603159322)
+ARITH endpoint correction and partial fractions checked on fixed L=9,11,23,51 templates
+ARITH derivative numerator coefficients=(550, 0, -49); strict threshold comparison exceeds 28/27
+ARITH universal arguments remain symbolic: outer denominator increase, budget exchange, integral comparison, and monotonic endpoint correction
+OBSTRUCTION L=7: split degree=0; existing even contractions all require absent chords; no transpositions
+OBSTRUCTION L=11: split degree=0; existing even contractions all require absent chords; no transpositions
+OBSTRUCTION L=23: split degree=0; existing even contractions all require absent chords; no transpositions
+RESULT: all independently written checks completed without assertion failures.
+LIMIT: these execution checks are witnesses for vulnerable bookkeeping, not a finite verification of an unbounded theorem.
+--- END STDOUT ---
+--- BEGIN STDERR ---
+--- END STDERR ---
+
+===== COMMAND 2 =====
+python3 audit/narayanan01/round5/review_joint/check.py
+Exit code: 0
+Stdout bytes: 3164
+Stdout SHA256: e4c7a83727ff9a084d56f3681515dcb24292751f82bb7b939e3c176d24416a26
+Archived stdout SHA256: e4c7a83727ff9a084d56f3681515dcb24292751f82bb7b939e3c176d24416a26
+Byte-equal to archived stdout: True
+--- BEGIN STDOUT ---
+Independent round-5 JOINT fixed local checks; Python stdlib; no graph-order search.
+Canonical objects: cycle rotations identified, reversals retained, cycle families unordered.
+target T44_equal_old_new_complete: I:16,S:0,C:0,P:0; load=1; inverse_to_forward=16
+target T44_equal_old_new_missing_root_edges: I:8,S:0,C:0,P:0; load=1/2; inverse_to_forward=8
+target T46_different_odd_sources_complete: I:20,S:0,C:0,P:0; load=1; inverse_to_forward=20
+I competition at T46: old-odd-length 3 has 8 sources; old-odd-length 5 has 12 sources; common A=19/15.
+target T46_different_odd_sources_missing_root_edges: I:12,S:0,C:0,P:0; load=11/19; inverse_to_forward=12
+target T0_pairs_only_complete: I:0,S:0,C:0,P:0; load=0; inverse_to_forward=0
+target T33_equal_identities_plus_two_old_fours_complete: I:0,S:18,C:6,P:6; load=1; inverse_to_forward=30
+target T33_equal_identities_plus_two_old_fours_missing_three_reconnections: I:0,S:6,C:2,P:4; load=2/5; inverse_to_forward=12
+target T35_all_three_source_types_complete: I:0,S:30,C:8,P:3; load=1; inverse_to_forward=41
+target T35_all_three_source_types_missing_three_reconnections: I:0,S:14,C:4,P:2; load=20/41; inverse_to_forward=20
+target T55_equal_without_triangle_complete: I:0,S:50,C:10,P:0; load=1; inverse_to_forward=60
+target T55_equal_without_triangle_missing_three_reconnections: I:0,S:30,C:6,P:0; load=3/5; inverse_to_forward=36
+source Q9_E44_M2_complete: I:72,S:18,C:8,P:8; r=0; u=0; Gamma=83188/48093; row=83188/48093; forward_to_inverse=106
+source Q9_E44_M2_missing_five_edges: I:64,S:16,C:6,P:4; r=2; u=1; Gamma=71002/48093; row=71002/48093; forward_to_inverse=90
+source Q3_E4_M2_complete: I:24,S:0,C:4,P:8; r=0; u=0; Gamma=19/10; row=19/10; forward_to_inverse=36
+source Q3_E4_M2_one_Q_M_edge: I:20,S:0,C:4,P:8; r=1; u=0; Gamma=33/20; row=33/20; forward_to_inverse=32
+source Q3_E4_M2_one_M_M_edge: I:24,S:0,C:4,P:4; r=0; u=1; Gamma=53/30; row=53/30; forward_to_inverse=32
+source Q3_E4_M2_two_overlapping_M_M_edges: I:24,S:0,C:4,P:2; r=0; u=2; Gamma=49/30; row=17/10; forward_to_inverse=30
+source Q3_E4_M2_both_old_four_diagonals: I:24,S:0,C:0,P:8; r=0; u=0; Gamma=53/30; row=53/30; forward_to_inverse=32
+source Q3_E4_M2_clipped_I_P_bounds: I:0,S:0,C:4,P:0; r=12; u=4; Gamma=2/15; row=2/15; forward_to_inverse=4
+source C7_disjoint_K10_pairing_only: I:0,S:0,C:0,P:80; r=70; u=0; Gamma=16/11; row=16/11; forward_to_inverse=80
+source chordless_C7_zero_relation: I:0,S:0,C:0,P:0; r=0; u=0; Gamma=0; row=0; forward_to_inverse=0
+chordless C7: the tested relation is empty; an all-even singleton-root target exists.
+S0 merge exact preimage patterns: T4<-(3, ()); T6<-(5, ()); T44<-(3, (4,))
+T35 labeled counts at m=0: target=24192; sources=(40320, 20160, 18144, 9072); ratios=('5/3', '5/6', '3/4', '3/8'); total=29/8.
+General P/T35 ratio retained symbolically: 3/[4(m+1)(m+2)], including the matching factorials.
+source complete_Q3_E6_short_odd_frontier: I:0,S:0,C:6,P:0; r=0; u=0; Gamma=6/41; row=6/41; forward_to_inverse=6
+Contraction family arithmetic: q=8 four-cycles with L=3 gives 16/15; frontier r=3 gives 6/41.
+All assertions passed. These are fixed local recovery/capacity checks, not a proof by finite enumeration.
+--- END STDOUT ---
+--- BEGIN STDERR ---
+--- END STDERR ---
+
+===== COMMAND 3 =====
+python3 audit/narayanan01/round5/review_capacity/check.py \
+  --draft research/NARAYANAN_01_TWO_ODD_TOTAL_CAPACITY.md
+Exit code: 0
+Stdout bytes: 2021
+Stdout SHA256: a7532a1ece63f641d339aed76968c804c74a76d79da150c5929ec15bdc506c3b
+Archived stdout SHA256: a7532a1ece63f641d339aed76968c804c74a76d79da150c5929ec15bdc506c3b
+Byte-equal to archived stdout: True
+--- BEGIN STDOUT ---
+INPUT_SHA256 5b3094911bfbaa6fa9a1b6720dad1a9f5815016a2831fa077a77b933cc3924cd
+Method: exact rationals, independent cycle-type counts, permutation-map oracle, recursive ranks.
+SYMBOLIC_NUMERATORS delta-r=0 delta-constant=0 threshold-cross-product=2*k+4
+FORMAL_SERIES_CHECK differential identity: r=0..21, coefficient degrees=0..64
+NORMALIZED_VALUES k | r_k | t_k | D_k
+0 | 0 | 0 | 1
+1 | 2/3 | 0 | 1/3
+2 | 44/45 | 0 | 1/45
+3 | 206/175 | 8/45 | 1/1575
+4 | 14584/11025 | 544/1575 | 83/3675
+5 | 62746/43659 | 5456/11025 | 62969/1091475
+6 | 1062148/693693 | 685984/1091475 | 15193337/156080925
+7 | 889358/552123 | 116919512/156080925 | 280615031/2029052025
+RECURRENCE_CHECK exact series versus normalized recurrences, k=0..32; D_k>0, and D_k>D_(k-1) for k=4..32
+COUNT_ORACLES agree for n=0..22 and every possible odd-cycle count: cycle types, EGF, first-cycle recurrence
+ACTUAL_COUNTS n | S1 | T0 | T2 | T0+T2-S1 | Sodd | allT-Sodd | T0+T2-Sodd
+1 | 0 | 1 | 0 | 1 | 0 | 1 | 1
+3 | 2 | 3 | 0 | 1 | 2 | 1 | 1
+5 | 44 | 45 | 0 | 1 | 44 | 1 | 1
+7 | 1854 | 1575 | 280 | 1 | 1854 | 1 | 1
+9 | 131256 | 99225 | 34272 | 2241 | 133496 | 1 | 1
+11 | 14117850 | 9823275 | 4861296 | 566721 | 14684570 | 1 | 1
+13 | 2150849700 | 1404728325 | 882861408 | 136740033 | 2290792932 | 1 | -3203199
+15 | 441232737750 | 273922023375 | 205193743560 | 37883029185 | 481066515734 | 1 | -1950748799
+CUTOFF_CHECK odd n=1..65, r=0..10; exact boundary 6*r+7, including the n=1 formal singleton convention
+RANK_ORACLE exhaustive permutation-map cross-check: n=0..7, 2176 actual covers, all ranks and both inverse identities
+ORIENTATION_CHECK two-cycle count=1; directed triangle count=2; reversed triangle ranks differ
+INJECTION_CHECK exhaustive odd n=1..7: sources=1900, targets=1904, correctly unused targets=4
+INJECTION_BOUNDARIES n=9,13,21,41,65: 378 source ranks, including block boundaries and nonconsecutive labels
+RESULT: no finite arithmetic or rank counterexample found. Unbounded conclusions depend on the audited mathematical proof, not these tests.
+--- END STDOUT ---
+--- BEGIN STDERR ---
+--- END STDERR ---
+
+===== MECHANICAL VERIFICATION SUMMARY =====
+{
+  "tracked_baseline_file_count": 208,
+  "changed_old_files": [
+    "HANDOFF.md",
+    "research/NARAYANAN_01_STATUS.md"
+  ],
+  "unexpected_additions": [],
+  "handoff_tail_bytes": 16619,
+  "handoff_tail_sha256": "1791c4e6d0f0ef09ceffb5e297e3a596acf4c97ae1da5e2e76565fcfc43641b4",
+  "lean_sha256": "7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9",
+  "readme_proof_hashes_all_match": true,
+  "reviewer_provenance_hash_checks": 16,
+  "reviewer_provenance_hashes_all_match": true,
+  "relative_link_count": 41,
+  "inherited_missing_links": 3,
+  "expected_future_targets": 2,
+  "new_missing_relative_targets": 0,
+  "manifest_final_sha256": "4b8d367ca56847ff11fa6fbd628b591825f7b7cea145a77cf0b616f3b864ece2",
+  "final_frozen_entry_count": 21,
+  "all_final_frozen_inputs_match": true,
+  "new_bundle_defect_counts": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0
+  },
+  "pre_existing_advisory_finding_counts": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 2
+  },
+  "finished_utc": "2026-12-01T23:49:38.924109+00:00"
+}

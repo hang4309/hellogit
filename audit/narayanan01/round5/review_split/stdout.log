@@ -1,0 +1,38 @@
+Independent reviewer checks: fixed templates and exact arithmetic; no graph enumeration, author code, Lean, or CI.
+HASH NARAYANAN_01_ODD_SPLIT.md: 70eeb3ecc09261f56efe1497397b7e506eaa21e5320f991a6194a28cfd9c536c
+HASH NARAYANAN_01_EVEN_SKELETON_HALL.md: 8ce1b62665642bc131c0044257aae50c7158f4fa88cfeaebbca95c2866c45fa4
+FORWARD L=7: 7 distinct actual targets; every source recovered once; directed arcs retained
+FORWARD L=11: 33 distinct actual targets; every source recovered once; directed arcs retained
+FORWARD L=13: 52 distinct actual targets; every source recovered once; directed arcs retained
+INVERSE a=3, b=3: split=18, insertion=6, triangle-pairing=6, union=30=D*; no source duplicates
+INVERSE a=3, b=5: split=30, insertion=8, triangle-pairing=3, union=41=D*; no source duplicates
+INVERSE a=5, b=5: split=50, insertion=10, triangle-pairing=0, union=60=D*; no source duplicates
+INVERSE a=5, b=7: split=70, insertion=12, triangle-pairing=0, union=82=D*; no source duplicates
+INVERSE a=3, b=9: split=54, insertion=12, triangle-pairing=3, union=69=D*; no source duplicates
+INVERSE DELETIONS a=3,b=5: per-edge blocked=[2, 6, 10], union=14, survivors=16 of 30
+DELETION single outer chord: L=11, missing=1, delta=1, q={3: 1}, d={3: 10, 5: 11, 7: 10}
+  overlap/lost by a=[(3, 0, 1), (5, 0, 0), (7, 0, 1)]; W=361/660 (~0.546969696970); clipped=361/660; h=1, retained=11/60, relaxed loss=2/5
+DELETION unequal pair overlapping at one release: L=11, missing=2, delta=1, q={3: 1, 7: 1}, d={3: 10, 5: 11, 7: 9}
+  overlap/lost by a=[(3, 1, 1), (5, 0, 0), (7, 0, 2)]; W=349/660 (~0.528787878788); clipped=337/660; h=1, retained=11/60, relaxed loss=2/5
+DELETION single central chord: L=11, missing=1, delta=1, q={5: 1}, d={3: 11, 5: 9, 7: 11}
+  overlap/lost by a=[(3, 0, 0), (5, 0, 2), (7, 0, 0)]; W=11/20 (~0.550000000000); clipped=11/20; h=1, retained=11/60, relaxed loss=2/5
+DELETION equal pair overlapping at one release: L=11, missing=2, delta=1, q={5: 2}, d={3: 11, 5: 8, 7: 11}
+  overlap/lost by a=[(3, 0, 0), (5, 1, 3), (7, 0, 0)]; W=8/15 (~0.533333333333); clipped=31/60; h=1, retained=11/60, relaxed loss=2/5
+DELETION full central class exceeds half capacity: L=11, missing=11, delta=2, q={5: 11}, d={3: 11, 7: 11}
+  overlap/lost by a=[(3, 0, 0), (5, 11, 11), (7, 0, 0)]; W=2/5 (~0.400000000000); clipped=2/5; h=1, retained=11/60, relaxed loss=2/5
+DELETION full outer class consumes one pair: L=11, missing=11, delta=2, q={3: 11}, d={5: 11}
+  overlap/lost by a=[(3, 0, 11), (5, 0, 0), (7, 0, 11)]; W=11/60 (~0.183333333333); clipped=11/60; h=1, retained=11/60, relaxed loss=2/5
+DELETION unused even-distance class: L=11, missing=1, delta=1, q={}, d={3: 11, 5: 11, 7: 11}
+  overlap/lost by a=[(3, 0, 0), (5, 0, 0), (7, 0, 0)]; W=7/12 (~0.583333333333); clipped=7/12; h=1, retained=11/60, relaxed loss=2/5
+DELETION two outer classes, h=2: L=19, missing=38, delta=4, q={3: 19, 5: 19}, d={7: 19, 9: 19, 11: 19}
+  overlap/lost by a=[(3, 0, 19), (5, 0, 19), (7, 0, 0), (9, 0, 0), (11, 0, 0), (13, 0, 19), (15, 0, 19)]; W=2527/7740 (~0.326485788114); clipped=2527/7740; h=2, retained=2527/7740, relaxed loss=133/222
+ARITH first nine terms=380816990/366134769; endpoint loss at 23=69/9452; final lower=3574218890419/3460705836588 (~1.032800549712)
+ARITH actual complete W(23)=5877719/5675648 (~1.035603159322)
+ARITH endpoint correction and partial fractions checked on fixed L=9,11,23,51 templates
+ARITH derivative numerator coefficients=(550, 0, -49); strict threshold comparison exceeds 28/27
+ARITH universal arguments remain symbolic: outer denominator increase, budget exchange, integral comparison, and monotonic endpoint correction
+OBSTRUCTION L=7: split degree=0; existing even contractions all require absent chords; no transpositions
+OBSTRUCTION L=11: split degree=0; existing even contractions all require absent chords; no transpositions
+OBSTRUCTION L=23: split degree=0; existing even contractions all require absent chords; no transpositions
+RESULT: all independently written checks completed without assertion failures.
+LIMIT: these execution checks are witnesses for vulnerable bookkeeping, not a finite verification of an unbounded theorem.

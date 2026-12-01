@@ -1,0 +1,30 @@
+INPUT_SHA256 5b3094911bfbaa6fa9a1b6720dad1a9f5815016a2831fa077a77b933cc3924cd
+Method: exact rationals, independent cycle-type counts, permutation-map oracle, recursive ranks.
+SYMBOLIC_NUMERATORS delta-r=0 delta-constant=0 threshold-cross-product=2*k+4
+FORMAL_SERIES_CHECK differential identity: r=0..21, coefficient degrees=0..64
+NORMALIZED_VALUES k | r_k | t_k | D_k
+0 | 0 | 0 | 1
+1 | 2/3 | 0 | 1/3
+2 | 44/45 | 0 | 1/45
+3 | 206/175 | 8/45 | 1/1575
+4 | 14584/11025 | 544/1575 | 83/3675
+5 | 62746/43659 | 5456/11025 | 62969/1091475
+6 | 1062148/693693 | 685984/1091475 | 15193337/156080925
+7 | 889358/552123 | 116919512/156080925 | 280615031/2029052025
+RECURRENCE_CHECK exact series versus normalized recurrences, k=0..32; D_k>0, and D_k>D_(k-1) for k=4..32
+COUNT_ORACLES agree for n=0..22 and every possible odd-cycle count: cycle types, EGF, first-cycle recurrence
+ACTUAL_COUNTS n | S1 | T0 | T2 | T0+T2-S1 | Sodd | allT-Sodd | T0+T2-Sodd
+1 | 0 | 1 | 0 | 1 | 0 | 1 | 1
+3 | 2 | 3 | 0 | 1 | 2 | 1 | 1
+5 | 44 | 45 | 0 | 1 | 44 | 1 | 1
+7 | 1854 | 1575 | 280 | 1 | 1854 | 1 | 1
+9 | 131256 | 99225 | 34272 | 2241 | 133496 | 1 | 1
+11 | 14117850 | 9823275 | 4861296 | 566721 | 14684570 | 1 | 1
+13 | 2150849700 | 1404728325 | 882861408 | 136740033 | 2290792932 | 1 | -3203199
+15 | 441232737750 | 273922023375 | 205193743560 | 37883029185 | 481066515734 | 1 | -1950748799
+CUTOFF_CHECK odd n=1..65, r=0..10; exact boundary 6*r+7, including the n=1 formal singleton convention
+RANK_ORACLE exhaustive permutation-map cross-check: n=0..7, 2176 actual covers, all ranks and both inverse identities
+ORIENTATION_CHECK two-cycle count=1; directed triangle count=2; reversed triangle ranks differ
+INJECTION_CHECK exhaustive odd n=1..7: sources=1900, targets=1904, correctly unused targets=4
+INJECTION_BOUNDARIES n=9,13,21,41,65: 378 source ranks, including block boundaries and nonconsecutive labels
+RESULT: no finite arithmetic or rank counterexample found. Unbounded conclusions depend on the audited mathematical proof, not these tests.

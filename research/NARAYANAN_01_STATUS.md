@@ -1,9 +1,9 @@
-# Narayanan 0/1 inequality — round 4 checkpoint
+# Narayanan 0/1 inequality — round 5 checkpoint
 
 Date: 2026-12-02 (UTC+8). Branch: `narayanan-01-20261201`.
-Continuation baseline: `1fe7efee57076d13514481855fd788df165677ed`.
+Continuation baseline: `f0b4e7074e90e1d1d0e66e43ea56c4e147850555`.
 
-**The original all-graph target remains unfinished.** Round 4 verifies the user’s pentagon A/B lemma, proves a joint allocation including the 3+4 source type, and proves a general even-cycle spectrum certificate. These are explicitly restricted source-domain results, not the original inequality for every graph satisfying a degree assumption. The new all-even-target obstruction is a counterexample to a target restriction, not to Narayanan. No new Lean/CI or priority claim.
+**The original all-n, all-graph target remains unfinished.** Round 5 admits positive targets containing exactly two odd cycles, with a common inverse budget for splitting, contracting an existing even cycle, and combining two transpositions. It proves unbounded qualifying source unions, includes the entire old spectrum domain, and preserves the fourth-round main allocation under its original hypotheses. It also settles the complete-F one-odd pressure in total capacity at every odd size and proves when further positive odd-cycle layers are necessary. These are explicitly partial results, not a replacement of the original symmetric 0/1 goal. No new Lean, CI, external-review or originality claim.
 
 ## 1. Exact fixed target
 
@@ -29,151 +29,119 @@ Original sources: [MFO Report 1/2022, problem 12, printed pp.69–70](https://pu
 
 | Item | Exact scope | Current status |
 |---|---|---|
-| Original target | All n>=1 and all simple undirected G | **Unfinished** |
-| User pentagon A/B lemma | S5 to T6, Δ>=3 and k>=Δ+2; q=0 and q>0 mixed at each inverse slot | Proved by a single weighted Hall certificate; includes the original density boundary |
-| Main three-family allocation | S3 union S5 union S34, Δ>=5 and k>=Δ+2 | Every mixed subset satisfies Hall into actual T4/T6/T44, with shared capacities explicitly deducted |
-| Further three-family range | Δ=4, k>=7 | Complete S3/S5/S34 joint certificate |
-| Remaining Δ=4 boundary | Δ=4,k=6 | With T33, all S3/S5 and S34 with at least one F diagonal in its 4-cycle are covered; chordless-in-F 4-cycle sources remain open |
-| General existing-even-cycle spectrum | One odd cycle Q, any long even family E and m transpositions; m−Δ >= Φ(E)+(j+1)/(2j+1) | Joint Hall over all eligible source spectra; all possible modified target cycles contribute to the same load |
-| All-even singleton target restriction | All one-odd-cycle sources with arbitrary even companions, G empty | Impossible for every odd n>=7; exact source/target ratio grows without bound |
-| Older three-round results | Original hypotheses of their source files | Retained unchanged, not rerun; old A-only failures do not refute the new A/B relation |
-| Old K4–bridge–triangle benchmark | Includes three S3, six S34 and a nonempty-path source | **Still not covered by the new joint theorem** |
-| Lean and CI | Historical round-1 interpretation and n=1 compilation only | Source unchanged; no round-4 Lean/CI; #20 evidence gap remains open |
+| Original target | All n>=1, every simple undirected G, symmetric 0/1 | **Unfinished** |
+| New shared two-odd target budget | Split one odd cycle; contract an existing even cycle; turn two transpositions into a triangle | One inverse-slot denominator counts every origin, both concrete odd-cycle identities and their directions |
+| New joint source domain U | Empty residual path, exactly one odd cycle; K+S+C+P>=1 as defined below | Every mixed source subset satisfies Hall into actual T0 union T2 |
+| Old spectrum domain | m−Δ>=Φ(E)+(L+1)/(2L) | Entirely included in U by the new common normalization of all-even targets |
+| Long odd cycle with missing chords | L>=17(2 ceil(δ/2)+3), δ>=maximum degree of G on the odd support | New two-odd row exceeds one; arbitrary even skeleton and zero transpositions allowed |
+| Complete odd support | F[V(Q)] complete and odd L>=23 | Same common inverse budget suffices; no global density assumption |
+| Many contractible existing even cycles | At least 2L+2 old even cycles with every predecessor/successor shortcut present | Their contraction weights alone reach one, including all split/pair competition |
+| Chordless odd support with pair reservoir | F=C_L disjoint union K_(2m), L>=7 odd, 4m(m−1)>=7L+6 | Pair-to-triangle channel covers these sources even though split and old lift have degree zero |
+| Retain round-4 main and spectrum results together | Δ>=5,k>=Δ+2 | S0 union U has joint Hall; exact inverse-preimage exclusion protects old T4/T6/T44 capacity |
+| Complete-F pressure: all one-odd sources | Every odd n>=7 | T0 union T2 has strictly sufficient total capacity; exact global rank injection with recovery, distinct from local Hall |
+| Complete-F pressure: all negative sources | Positives truncated at at most 2r odd cycles | Insufficient for every odd n>=6r+7; with zero/two odd targets, failure begins at n=13 |
+| Uniform-budget frontier even with complete F | One triangle plus one 2r-cycle, m=0, every r>=3 | Current row is 2r/(14r−1)<1; unbounded family remains outside U |
+| Chordless single odd cycle | F=C_L, odd L>=7, no other source cycles | All four current channels have zero degree and T2 is empty; other all-even operations are necessary |
+| Old bridge benchmark | K4–bridge–triangle, including nonempty-path competitor | **Still unpassed** |
+| Lean/CI | Historical round-1 interpretation and n=1 only | Source unchanged; no round-5 Lean, Lake or CI; #20 remains an evidence gap |
 
-The complete new manuscripts are [pentagon A/B](NARAYANAN_01_PENTAGON_AB.md), [mixed 3+4 allocation](NARAYANAN_01_MIXED_34_HALL.md), and [general even spectrum / target obstruction](NARAYANAN_01_EVEN_SKELETON_HALL.md). The [round-4 evidence index](../audit/narayanan01/round4/README.md) binds their final bytes and role-separated internal reviews. Historical manifests remain bound to their original commits.
+The complete new manuscripts are [odd splitting](NARAYANAN_01_ODD_SPLIT.md), [the joint two-odd capacity certificate](NARAYANAN_01_TWO_ODD_JOINT_HALL.md), and [complete-F total capacity and layer obstruction](NARAYANAN_01_TWO_ODD_TOTAL_CAPACITY.md). Their exact reviewed bytes, independent local diagnostics and actual executions are indexed in [round-5 evidence](../audit/narayanan01/round5/README.md). These are internal role-separated checks, not external peer review or formal verification.
 
-## 3. Fourth-round hard point: include existing long even cycles
+Earlier results remain in the unchanged manuscripts: [pentagon A/B](NARAYANAN_01_PENTAGON_AB.md), [round-4 mixed 3+4](NARAYANAN_01_MIXED_34_HALL.md), and [even spectrum](NARAYANAN_01_EVEN_SKELETON_HALL.md). They were not rerun. Historical manifests bind their original commits, not this updated HANDOFF/STATUS.
+
+## 3. Fifth-round hard point: admit two odd cycles as real new capacity
 
 Reuse the established signed identity
 \[
-\operatorname{per}(I+\operatorname{Adj}G)-H(G)=|\mathcal P_+|-|\mathcal P_-|.
+\operatorname{per}(I+\operatorname{Adj}G)-H(G)
+=|\mathcal P_+|-|\mathcal P_-|.
 \]
-All auxiliary cycles use F=complement(G), directed cycles are modulo rotation only, and transpositions are counted once. Each source below has empty residual path and odd full coverage. Each target has a singleton residual path and even nonempty coverage. Thus the inequalities concern genuine subsets of the original signed objects. Fractional edge weights below belong only to the auxiliary Hall certificates; the original graph and permanent remain symmetric 0/1.
+All auxiliary cycles lie in F=complement(G). Directed cycles are modulo rotation only; transpositions occur once. The new negative source is s=(Q,E,M): odd Q has length L, E is an unordered family of long even cycles, M contains m transpositions, and the residual path is empty. A positive target has a singleton residual path and either zero or exactly two odd cycles. The fractional weights below are weights of an auxiliary relation, not changes to the original symmetric 0/1 problem.
 
-### 3.1 The candidate pentagon lemma, including mixed q cases
+### 3.1 Direction-preserving splitting and complete inverse recovery
 
-Let a source have directed pentagon Q and m=k−2 transpositions. A releases a Q vertex and inserts one external pair consecutively into the gap. B releases one endpoint of the external pair and inserts its partner into a directed Q edge. Directions are preserved for the chosen auxiliary Q.
+Write Q=(v,p1,...,p_(L−1)) in its directed order. Choose odd a,b>=3 with a+b=L−1. Close the two consecutive paths on p1,...,p_a and p_(a+1),...,p_(L−1) only when both required F chords exist. Their orientations are inherited. No chord is assumed to exist.
 
-For one pair ab, marking its two neighborhood sets on Q produces C10 squared. The cyclic-gap argument and the 4-regular complement identity prove
+For a fixed source, the output root determines v; the output support containing p1 is the first segment, determining a. This proves no repeated outputs, including a=b. Conversely, a target with two concrete directed odd cycles A,B of lengths a,b permits at most 2ab split inverse slots: order A,B, cut one directed edge in each, and append the two resulting directed paths after v. Checking the three reconnection edges recovers the unique candidate Q and all unmodified cycles.
+
+The same target may also arise by contracting an old even cycle, or by replacing two old transpositions with a triangle. The complete inverse budget is
 \[
-e(S)\ge2|S|-7.
-\]
-Let q=|E(G[V(Q)])|. For q>0, retain the actual Q and give each relation edge base weight one. For q=0, F[V(Q)]=K5: allow all 24 directed Hamilton pentagons on that vertex set and give each actual source-target edge weight 1/24. “24” includes changes of cyclic order, not merely reversal.
-
-If s=|A|+|B|, the q=0 output union for one external pair has exactly
-\[
-D(A,B)=6[s(s-1)-2|A\cap B|]\ge48s-144
-\]
-distinct targets. Direction and auxiliary-cycle duplicates are explicitly resolved in the manuscript.
-
-With 2q+r<=5Δ and Σs=10m−r, the base source weights satisfy
-\[
-d_w^+(s)\ge
-\begin{cases}
-14m-10\Delta,&q=0,\\
-13m-10\Delta+4q,&q>0.
-\end{cases}
-\]
-A T6 target has six consecutive-pair inverse slots and six single-insertion slots. Each slot uniquely determines the recovered five-set U. Its q_U is therefore fixed: the slot contains either at most one weight-one source, or at most 24 sources of weight 1/24. The two cases cannot both consume the same slot. Thus
-\[
-d_w^-(t)\le12.
-\]
-At m>=Δ, Δ>=3, both row bounds are at least 12. This proves Hall for every mixed q=0/q>0 source subset; S3 can simultaneously retain its separate T4 layer.
-
-The stated Hamiltonian stress family works for every d>=8: old A has no output, B has exactly 5d direction-preserving outputs, and the manuscript supplies an explicit Hamilton ordering of G. This verifies the strengthened operation on a nontrivial Hamiltonian pressure example.
-
-### 3.2 Three source types, shared T4 and T6 capacities
-
-S34 has one triangle Q, one directed 4-cycle R, and k−3 transpositions M. Let
-\[
-u=e_G(Q,V(M)),\qquad r=e_G(Q,R),\qquad u+r\le3\Delta.
+\boxed{D_*(a,b)=2ab+a+b+3\mathbf1_{a=3}+3\mathbf1_{b=3}.}
 \]
 
-The new triangle-plus-pair A/B relation keeps R and produces T44. For a fixed external pair, with neighborhood counts f_a,f_b and common-neighbor count c, its exact number of outputs is
-\[
-\binom{f_a+f_b}{2}-c\ge2(f_a+f_b)-4.
-\]
-Hence
-\[
-d_{44}\ge8(k-3)-2u,\qquad d_{44}^-\le16.
-\]
-The reverse bound includes both choices of which output 4-cycle was created. Every actual edge receives weight 1/16.
+| Channel into the same actual two-odd target | Inverse slots | Recovery |
+|---|---:|---|
+| Split one odd cycle | 2ab | Order the two concrete cycles, cut one directed edge in each, reconnect through the root |
+| Contract an old even cycle | a+b | Choose which target odd cycle was created; insert the root into one directed edge |
+| Two transpositions create a triangle | 3 per triangular target odd cycle | Choose the triangle vertex paired with the root; the other two vertices form the second pair |
 
-A direction-preserving merge of Q and R produces T6, with
-\[
-d_6\ge\max(0,24-4r),\qquad d_6^-\le12.
-\]
+Two equal-length odd cycles remain different concrete supports, so both identities are counted. A triangle's target orientation does not create another factor two in the pair inverse. All three actual edge types receive weight 1/D_*. Their combined column load, across every source type and spectrum, is at most one. These are recovery rules given an inverse slot; an unlabelled local output is not falsely claimed to have just one original source.
+
+### 3.2 The joint row criterion, including the previous all-even capacity
+
 Set
 \[
-\delta_5=\min(4\Delta,3\Delta+4),\qquad
-b_\Delta=\frac1{12}-\frac1{\delta_5}.
+\Phi(E)=\sum_{R\in E}\frac{|R|}{2(|R|-1)},
+\qquad A_s=\Phi(E)+\frac{L+1}{2L}.
 \]
-Normalize S5's base weights by δ5, and assign each S34 merge edge weight bΔ. At each actual T6 target,
+Let r_s=e_G(Q,V(M)), u_s=e_G(V(M)), and h(R) be the number of vertices of R whose predecessor and successor are F-adjacent. Define
 \[
-\operatorname{load}_{S5}+\operatorname{load}_{S34}
-\le12/\delta_5+12b_\Delta=1.
+\begin{aligned}
+K(s)&=\frac{\max(0,m-r_s/L)}{A_s},\\
+S(s)&=\sum_{\text{legal splits }(v,a)}\frac1{D_*(a,L-1-a)},\\
+C(s)&=\sum_{R\in E}\frac{h(R)}{D_*(L,|R|-1)},\\
+P(s)&=\frac{\max(0,4m(m-1)-4u_s)}{D_*(L,3)}.
+\end{aligned}
 \]
 
-The crucial extra channel releases a triangle vertex directly and leaves R plus the opposite triangle edge and M. Its output is T4, already used by S3. For that target let h be the number of 4-cycle edges whose two endpoints are F-neighbors of its root, and a the number of matching edges with the same property. S3 edges have weight 1/12, giving total load at most h/6. Every S34 direct-release edge receives
-\[
-w_D=\frac{1-h/6}{2a}.
-\]
-If a=0, there is no such S34 edge. Its reverse degree is at most 2a, so the two source types together load T4 by at most one.
+The last numerator follows because a pair of transpositions has eight root/orientation candidates, while one missing cross edge destroys at most four. This provides a cross-cycle channel even if the old odd cycle has no closure chords at all.
 
-For a fixed S34 source, Cauchy applied to its three actual output denominators gives
+For the old lift I, retain its actual degree bound d_I>=max(0,4Lm−4r_s), but give each edge the new weight 1/(4LA_s). At any actual all-even target, every possible new long cycle has A_s equal to the same target value Φ(E_t). Summing its inverse slots across all concrete long cycles gives column load at most one. Its row is at least K(s). In particular the entire old spectrum domain m−Δ>=A_s is retained because r_s<=LΔ.
+
+Let U be **all** sources satisfying
 \[
-W_D\ge\frac{3}{6(k-2)-u}.
+\boxed{K(s)+S(s)+C(s)+P(s)\ge1.}
+\]
+Each source row is at least one. Each all-even target has combined I load at most one; each two-odd target has combined S/C/P load at most one. The target sectors are disjoint. Summing once over an arbitrary mixed X subset U proves |N(X)|>=|X|. This is a common Hall certificate, not several potentially conflicting family matchings.
+
+A deterministic augmenting-path algorithm on this finite relation fixes one matching table. Given an output in its image, recomputing that table recovers its unique original source. No local decoder or polynomial running-time bound is claimed.
+
+### 3.3 Structural guarantees that include sources failing the old spectrum condition
+
+The source qualification above has unbounded, explicitly proved sufficient conditions:
+
+- **Long odd cycle:** for δ>=maximum degree of G[V(Q)],
+  \[
+  L\ge17(2\lceil\delta/2\rceil+3)\implies S(s)>1.
+  \]
+  Missing chords are grouped by their unique even directed distance on the odd cycle. Total loss budget is at most Lδ/2. Sorting the per-unit loss weights and handling the equal-length central half-pair leaves a harmonic-sum lower bound. If F[V(Q)] is complete, every odd L>=23 suffices at the same D_* weights. Other cycles are arbitrary and m can be zero.
+- **Many existing even cycles:** if at least 2L+2 old even cycles have every predecessor/successor shortcut, then h(R)=|R| and each contributes at least 1/(2L+2). Thus C(s)>=1. Cross-cycle edges and all other chords need not be present.
+- **A chordless odd support with a pair reservoir:** in F=C_L disjoint union K_(2m), choose Q to be the chordless odd L-cycle and M any perfect matching on the complete component. If L>=7 and 4m(m−1)>=7L+6, the pair channel has weight at least one. Old lift and split have degree zero, while pair-to-triangle degree is exactly 4m(m−1). Here Δ(G)=L+2m−3, so the old spectrum condition fails.
+
+These results concern source-domain cancellation, not a newly proved whole-graph Narayanan class. They all use the same combined inverse budget; none adds a hidden marker to the target.
+
+### 3.4 Preserve the fourth-round main certificate without spending its targets twice
+
+In the fourth-round main range Δ>=5,k>=Δ+2, let S0=S3 union S5 union S34. Keep its established T4/T6/T44 allocation on S0, and use the new certificate only on U minus S0.
+
+For an I output, the long-even spectrum is precisely E plus the new (L+1)-cycle. Having only one 4-cycle implies source S3; only one 6-cycle implies S5; exactly two 4-cycles implies S34. Thus after removing S0, no new I output lies in T4/T6/T44. The remaining new targets have two odd cycles and were not used by the old main certificate. This proves joint Hall for
+\[
+\boxed{S0\cup U.}
 \]
 
-These are capacities of the ordinary output objects, without extra source-type labels:
+The conclusion retains the old three-family domain, every old Φ-qualified source, and the new qualifying sources. It does not include the separate Δ=4,k=6 supplement that already reserved T33; that occupied two-odd layer needs its own new accounting.
 
-| Target | Combined load |
-|---|---|
-| T4 | S3: <=h/6; S34 direct release: <=1−h/6 |
-| T6 | S5: <=12/δ5; S34 merge: <=12bΔ |
-| T44 | All S34 A/B origins, including both 4-cycle identities: <=16/16 |
+### 3.5 The complete-F pressure for every odd size
 
-For Δ>=6, k=Δ+2, the T44/T6 source bounds already give weight at least (Δ+2)/8>=1. For Δ=5,k=7, all three channels give
+For G empty, write E(z)=(1−z²)^(-1/2), O(z)=atanh(z)−z. All one-odd sources have EGF EO; all singleton zero/two-odd targets have EGF zE(1+O²/2). The new analytic proof shows
 \[
-W\ge\frac{32-2u}{16}+\frac3{30-u}
-+\frac7{228}\max(0,24-4r),\qquad u+r\le15.
+|T_0(2k+1)|+|T_2(2k+1)|>|S_1(2k+1)|
+\quad(k\ge3).
 \]
-The first two terms decrease in u on the allowed interval. Substituting u=15−r reduces this to
-\[
-g(r)=\frac{1+r}{8}+\frac3{15+r}
-+\frac7{228}\max(0,24-4r),
-\]
-whose global minimum is
-\[
-g(6)=\frac78+\frac17=\frac{57}{56}>1.
-\]
-Larger k only improves the relevant row estimates. Thus, for Δ>=5,k>=Δ+2, all three source families emit at least unit weight while every shared target receives at most unit weight. Summing over any mixed source subset proves the joint Hall inequality.
 
-The same proof also covers Δ=4,k>=7. At Δ=4,k=6, adding the disjoint T33 layer covers S34 whose original 4-cycle has at least one F diagonal: releasing a 4-cycle vertex and closing the remaining triangle has degree 4−2q_R and reverse degree at most 6. The chordless-in-F 4-cycle case is not closed.
+With a_k=[z^(2k)]E, r_k=[z^(2k+1)]EO/a_k and t_k=[z^(2k)]EO²/(2a_k), the normalized difference D_k=1+t_k−r_k has D_3=1/1575>0. Its exact increment for k>=4 is a positive factor times r_(k−1)−h_k, where h_k<=26/25<206/175=r_3<=r_(k−1). Hence the inequality holds at every larger odd size, not by finite extrapolation.
 
-### 3.3 Arbitrarily many existing even cycles: sum all source spectra
-
-For a source with one (2j+1)-cycle, existing long even cycles E, and m transpositions, define
-\[
-\Phi(E)=\sum_{C\in E}\frac{|C|}{2(|C|-1)}.
-\]
-Include all source spectra satisfying
-\[
-m-\Delta\ge\Phi(E)+\frac{j+1}{2j+1}.
-\]
-Release an odd-cycle vertex and borrow one transposition, leaving E unchanged. A source has at least 4(2j+1)(m−Δ) neighbors. A target with t transpositions and a_r cycles of length 2r may have been created from any one of its long cycles; all identities are counted. With per-edge source weight
-\[
-\frac1{4(2r-1)(m-\Delta)},
-\]
-their combined load is at most
-\[
-\frac{\sum_{r\ge2}a_r\,r/(2r-1)}{t+1-\Delta}.
-\]
-Every possible source qualification becomes the same target inequality, so this load is at most one. This is a joint Hall certificate over the full declared spectrum domain, including repeated lengths and different source spectra sharing one target.
-
-For example, a 4+6 target receives both 3+6 and 5+4 source types, with combined load 19/[15(t+1−Δ)]. The condition t+1−Δ>=2 closes that capacity block.
-
-This spectrum certificate and the three-family certificate are alternatives on their respective declared domains. Their matching tables cannot simply be superimposed. A fixed deterministic augmenting-path algorithm gives a finite global matching and inverse lookup for either certificate; no local decoder or polynomial-time bound is claimed.
+An exact first-cycle counting recurrence gives a deterministic global rank/unrank injection for this complete-F pressure domain, with recovery of every original directed cycle. It is not direction-preserving, is not a proof of local Hall for the four-channel relation, and does not extend to arbitrary missing-chord graphs. The original inequality for the empty G was already immediate; the new result verifies the required signed-cancellation capacity, not that trivial graph case.
 
 ## 4. Join closure and cographs
 
@@ -225,54 +193,45 @@ Therefore `det(M[S])<=1` for every principal submatrix is sufficient. It follows
 
 This is a sufficient condition, **not** a property of all graphs. For `G=C_5`, `det(M)=3`, whereas `C(G)=13` and `H(G)=10`. The termwise shortcut fails; the original inequality does not.
 
-## 6. Strict obstructions and the current frontier
+## 6. Strict obstructions and the first unclosed obligations
 
-### 6.1 What the new pentagon relation changes
+### 6.1 The common inverse budget is sufficient, not exhaustive
 
-The former zero-degree example applied to A alone. It is not a counterexample to the new A/B relation. The user’s strengthened Hamiltonian stress family explicitly has zero A outputs and 5d B outputs for every d>=8.
-
-The former uniform common-base budget is still false; it is not used in the new state-dependent T4 allocation. Its failure did not disprove global Hall.
-
-### 6.2 Exact capacity of a fixed all-even spectrum
-
-For G empty, if a target has t transpositions and long even spectrum a, the total number of all possible source spectra obtained by replacing one 2r-cycle by a (2r−1)-cycle and adding one transposition has exact ratio
+Even with F complete, let the source have a triangle Q, one directed even cycle of length 2r, no transpositions and an empty residual path, with any r>=3. Then K=S=P=0 and
 \[
-\frac{\#\text{sources}}{\#\text{targets}}
-=\frac{\sum_r a_r r/(2r-1)}{t+1}.
+C=\frac{2r}{D_*(3,2r-1)}=\frac{2r}{14r-1}<1.
 \]
-This equals the spectrum certificate's complete-graph load. Above one, even a perfect choice of labels or a local inverse cannot overcome the target count.
+This is an unbounded family outside the current criterion. It disproves sufficiency of these particular uniform weights for the entire source domain, not existence of another common Hall allocation. The complete-F total count and global rank injection remain valid.
 
-In particular S34 at n=9 has 15120 objects, while T44 has 11340, ratio 4/3. This rules out restricting that entire source family to T44; it does not rule out the new certificate using additional target types.
+At fixed n=9+2m, with only the number of transpositions fixed, the complete-F source spectra S9, S36 and S54 have ratios to the same T35 target spectrum 5/3, 5/6 and 3/4. Their sum is 13/4>1. The S5 source with m+2 transpositions adds another 3/[4(m+1)(m+2)]. These count all labelled objects, without freezing a particular matching. Consequently a T35-only scheme cannot cover the full block, regardless of how source identity is encoded.
 
-### 6.3 A global all-even-target restriction is impossible at unbounded size
+### 6.2 Missing chords can eliminate the entire new target sector
 
-Take G empty, F complete. Let S_k be all full covers having exactly one odd cycle of length >=3 and arbitrary even cycles. Let T_k be all singleton residual paths with only even cycles. Their exponential generating functions are
+For F a chordless odd cycle C_L, L>=7, and the source consisting of that one directed cycle, every new split fails, there is no even cycle to contract, and there are no transpositions to borrow or combine. All four current channels have degree zero. More strongly, F has no two vertex-disjoint odd cycles, so its entire T2 target sector is empty. The same target obstruction holds for the disjoint union with chordless even cycle/edge components.
+
+All-even positive targets still exist: release one odd-cycle vertex and pair successive vertices along the remaining path. A universal argument must include additional relations that can create these smaller even components and recover the lost source information while respecting already allocated T0 capacity. This is a channel/target-space obstruction for the unrestricted all-graph goal, not a counterexample to the original inequality. These graphs need not satisfy old restricted density assumptions.
+
+### 6.3 Why a fixed number of positive odd-cycle layers cannot be the final answer
+
+For complete F, let S_odd contain all full negative covers with any odd number of odd cycles. The exact formal identity
 \[
-E(z)=(1-z^2)^{-1/2},\quad T(z)=zE(z),\quad
-S(z)=(\operatorname{atanh}z-z)E(z).
+zE\cosh O-E\sinh O=\sinh z
 \]
-The exact ratio R_k=|S_k|/|T_k| satisfies
+shows that at every odd size, all singleton positive covers outnumber all negative covers by exactly one. If positives are restricted to at most 2r odd cycles, the difference becomes
 \[
-R_0=0,\qquad
-R_k=\frac{4k^2R_{k-1}+2k}{4k^2-1}.
+1-\sum_{h\ge r+1}|T_{2h}(n)|.
 \]
-Since R_3=206/175>1 and R_k−R_(k−1)>1/(2k), the ratio is greater than one for every k>=3 and is unbounded. This is an analytic infinite family, not graph-order enumeration.
+The first omitted sector contains 2r+2 triangles and a root, so is absent through odd n<=6r+5 and has more than one actual object for every odd n>=6r+7 (add transpositions for the remaining vertices). Thus every fixed layer cutoff fails eventually. In particular zero/two-odd positives fail for ALL negative sources at every odd n>=13; four-odd positives are necessary additional capacity there.
 
-At n=7, these sources total 1854, versus only 1575 all-even singleton targets. Singleton plus two directed triangles supplies another 280 positive objects, giving 1855. For G empty there is no legal residual path of length greater than one. Thus a full proof must admit suitable positive configurations containing two odd cycles; excluding all of them cannot be the endpoint of this research.
+The distinction is essential: T0 union T2 suffices in total for the complete-F ONE-odd source family at every odd n>=7. It does not suffice for the enlarged ALL-negative family from n=13 onward. Neither statement proves the corresponding arbitrary-F local Hall theorem.
 
-The restriction is disproved, **not Narayanan's inequality**.
+### 6.4 The old bridge benchmark is still independent and unresolved
 
-### 6.4 The old bridge benchmark remains independent and unresolved
+Let F consist of K4 on 0123, triangle 456, and bridge 34. Then k=3,Δ=4. The historical nine A_D have six directed-4-cycle and three double-transposition choices for D on 0123, together with triangle (456) and an empty residual path. Their competitor B has cycles (123),(46) and residual path [0,5].
 
-Let F consist of K4 on 0123, triangle 456, and bridge 34. Then k=3,Δ=4. The nine A_D=(D union {(456)},empty) have six S34 cases (directed 4-cycle D) and three S3 cases (double-transposition D). The old B has cycles (123),(46) and residual path [0,5].
+The nonempty-path B is outside the new source domain, and the old density main theorem does not apply. Some contraction outputs exist, but this does not establish common capacity for the original mixed collision. No round-5 result is described as passing this benchmark.
 
-The S3 lift remains zero-degree. The six S34 cases have no external transposition for T44 and cannot merge across the bridge into T6. Direct release and T33 contraction may produce some outputs, but neither the parameter hypotheses nor the source domain cover this whole collision including B. No result here is described as having repaired that benchmark.
-
-### 6.5 First unclosed obligations
-
-Within the three-family density boundary, the remaining cases include Δ=4,k=6 with a chordless-in-F original 4-cycle, and the Δ<=3 original boundary. S5 alone has been covered at Δ=3; the unresolved statement there is the larger mixed source family.
-
-For an unbounded extension, source spectra below the Φ condition need new target types and an updated common budget. The new total-count obstruction shows that positive pairs of odd cycles must enter. Further long-cycle combinations, multiple-odd-cycle negative sources, nonempty residual paths and their competition with already used targets remain outside the present proof.
+The old Δ=4,k=6 chordless-four-cycle S34 boundary, the low-Δ three-family boundary, multiple-odd negative sources and nonempty residual paths remain separate open obligations. They are not replaced by a finite boundary task in this round.
 
 ## 7. Lean correspondence and compiled scope
 
@@ -291,17 +250,19 @@ The file proves `loopedAdjacency G = 1 + G.adjMatrix ℕ`, both indicator/count 
 - All 11 audited interpretation/boundary lemmas use only `propext`, `Classical.choice`, `Quot.sound`.
 - [Actual command/output log](../audit/narayanan01/lean_compile.log), [environment and reproduction](../audit/narayanan01/lean_environment.md), and [audit source](../audit/narayanan01/lean_axioms.lean).
 - The complement cancellation, join closure, spectral corollaries, rooted block recovery and K4 certificate have **not** been formalized in Lean.
-- Rounds 2, 3 and 4 did not alter or recompile `Narayanan01.lean`; its SHA256 still matches the actually compiled round-1 source: `7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9`.
+- Rounds 2, 3, 4 and 5 did not alter or recompile `Narayanan01.lean`; its SHA256 still matches the actually compiled round-1 source: `7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9`.
 - No existing Main/CRIM target or CI workflow was changed or run by this checkpoint.
 - Relevant [issue #20](https://github.com/hang4309/open-math-research/issues/20) was read and its configuration findings confirmed: the Lake file defines only Main, and the workflow neither triggers on this branch push nor builds/audits Narayanan01. The retained Narayanan evidence is local compilation, with no new Narayanan CI success claim. This issue remains open.
-- None of the round-3 or round-4 joint Hall proofs, the user pentagon lemma, or the obstruction proofs is Lean formalized. No new Lean/Lake compilation or CI run was performed in round 4.
+- None of the round-3/4/5 structural Hall proofs, split/capacity proofs, the user pentagon lemma, or the obstruction proofs is Lean formalized. No new Lean/Lake compilation or CI run was performed in round 5.
 
 ## 8. Next directly executable research step
 
-Read the latest remote HANDOFF and issues and continue the same branch from its actual head. Keep the original all-n symmetric 0/1 target; do not rerun the four completed rounds, enlarge finite graph tables, or turn the CI gap into the research task.
+Read the latest remote HANDOFF and new relevant issues, and continue the same branch from its actual head. Keep the original all-n symmetric 0/1 target; do not repeat the five completed checkpoints, enlarge finite graph tables, or replace mathematical progress with the #20 CI configuration issue.
 
-A concrete unbounded next step is to treat 3+6 and 5+4 sources together (all other cycles transpositions, empty residual path) using the same T35 positive layer. Contracting the even cycle by releasing a vertex makes one of T35's two odd cycles; in reverse, the two source types use the five insertion positions in the 5-cycle and the three insertion positions in the 3-cycle. Those loads must be added at the same actual target and coordinated with T46/T8 and any existing shared layers. No Hall bound for this enlarged domain is currently asserted.
+The first unbounded allocation task is the triangle plus a 2r-cycle family, m=0, r>=3. At the same T_(3,2r−1) target, jointly reallocate contraction of the 2r-cycle, splitting a (2r+3)-cycle, contraction of a 4-cycle while retaining a (2r−1)-cycle, and the two-transposition source. The present combined weight gives only 2r/(14r−1) to the first family. Explore a direction-preserving merge of the old odd and even cycles into all-even output as well, but charge its incoming sources against the actual old and new T0 loads. A new joint Hall inequality or an alternating-path rule with recovery is required; separate family matchings are insufficient.
 
-Keep the low-degree three-family boundary and the old seven-point bridge benchmark explicit as separate outstanding obligations. Record rigorous partial results, failed routes and the first missing condition. The fourth-round handoff does not mean the research objective is complete.
+Independently, when F has no pair of disjoint odd cycles, T2 cannot supply capacity at all. A concrete operation to investigate is releasing an odd-cycle vertex and pairing alternate edges of the remaining path into transpositions. The missing obligation is unique recovery/common capacity against every source already using those all-even targets, not merely existence of a legal output.
 
-Main, CRIM and Draft PR #5 remain unchanged. Only actually compiled Lean content may be marked compiled; all new structural proofs remain unformalized.
+The complete-F total-capacity pressure for all one-odd sources is closed by the new analytic result, while the full local Hall relation is not. Extending to all negative odd-cycle counts requires unbounded even positive odd-cycle layers; the exact cutoff obstruction must be respected. Keep the old bridge example, nonempty residual paths and low-degree boundaries explicit.
+
+The original mathematical objective remains unfinished. This handoff is a continuation point for the user, not a declaration that the conjecture or research is concluded. Main, CRIM, Draft PR #5, issue states/comments, Lean source, Lake and workflows remain outside this round's mutations. Only actually compiled historical Lean content retains that status.

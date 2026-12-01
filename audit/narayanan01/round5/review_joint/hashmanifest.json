@@ -1,0 +1,64 @@
+{
+  "format": "round5-joint-independent-review-v1",
+  "review_type": "independent internal review; not external or formal certification",
+  "inputs": [
+    {
+      "role": "joint_draft",
+      "snapshot_path": "/workspace/scratch/narayanan-round5-20261202/cross/NARAYANAN_01_TWO_ODD_JOINT_HALL.md",
+      "published_logical_path": "research/NARAYANAN_01_TWO_ODD_JOINT_HALL.md",
+      "sha256": "c2b55f3dfabdabb49eabf9631075bb30bb257e85d38402ca01642938010b87c2",
+      "expected_sha256": "c2b55f3dfabdabb49eabf9631075bb30bb257e85d38402ca01642938010b87c2",
+      "match": true
+    },
+    {
+      "role": "split_row_dependency",
+      "snapshot_path": "/workspace/scratch/narayanan-round5-20261202/split/NARAYANAN_01_ODD_SPLIT.md",
+      "published_logical_path": "research/NARAYANAN_01_ODD_SPLIT.md",
+      "sha256": "70eeb3ecc09261f56efe1497397b7e506eaa21e5320f991a6194a28cfd9c536c",
+      "expected_sha256": "70eeb3ecc09261f56efe1497397b7e506eaa21e5320f991a6194a28cfd9c536c",
+      "match": true
+    },
+    {
+      "role": "old_main_dependency",
+      "snapshot_path": "/workspace/scratch/narayanan-round3-20261201/open-math-research/research/NARAYANAN_01_MIXED_34_HALL.md",
+      "published_logical_path": "research/NARAYANAN_01_MIXED_34_HALL.md",
+      "sha256": "db6c18d4eda0cd7d9929fe6610bc5d438df2a3b5e897c54edbaabd65b3a7c4dc",
+      "expected_sha256": "db6c18d4eda0cd7d9929fe6610bc5d438df2a3b5e897c54edbaabd65b3a7c4dc",
+      "match": true
+    },
+    {
+      "role": "old_spectrum_dependency",
+      "snapshot_path": "/workspace/scratch/narayanan-round3-20261201/open-math-research/research/NARAYANAN_01_EVEN_SKELETON_HALL.md",
+      "published_logical_path": "research/NARAYANAN_01_EVEN_SKELETON_HALL.md",
+      "sha256": "8ce1b62665642bc131c0044257aae50c7158f4fa88cfeaebbca95c2866c45fa4",
+      "expected_sha256": "8ce1b62665642bc131c0044257aae50c7158f4fa88cfeaebbca95c2866c45fa4",
+      "match": true
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "review.md",
+      "sha256": "24a5e82c0d3422c0e3d8a00fed72e6726b95263d97ae2d924c60d0dcd4cd4a5c"
+    },
+    {
+      "path": "check.py",
+      "sha256": "144a09b8863e6f7edd1700f45126620f0549885666bbb418a8b7ac476712d258"
+    },
+    {
+      "path": "actualstdout.log",
+      "sha256": "e4c7a83727ff9a084d56f3681515dcb24292751f82bb7b939e3c176d24416a26"
+    }
+  ],
+  "execution": {
+    "actual_command": "python3 /workspace/scratch/narayanan-round5-20261202/review_joint/check.py > /workspace/scratch/narayanan-round5-20261202/review_joint/actualstdout.log 2>&1",
+    "portable_command": "python3 check.py",
+    "exit_code": 0,
+    "python_version": "3.12.16",
+    "inverse_to_forward_obligations": 255,
+    "forward_to_inverse_obligations": 448,
+    "author_code_used": false,
+    "graph_order_search": false,
+    "lean_or_ci": false
+  },
+  "manifest_self_hash": "Not embedded; SHA-256 is supplied in the handoff message."
+}

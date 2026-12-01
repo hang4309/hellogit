@@ -1,0 +1,31 @@
+Independent round-5 JOINT fixed local checks; Python stdlib; no graph-order search.
+Canonical objects: cycle rotations identified, reversals retained, cycle families unordered.
+target T44_equal_old_new_complete: I:16,S:0,C:0,P:0; load=1; inverse_to_forward=16
+target T44_equal_old_new_missing_root_edges: I:8,S:0,C:0,P:0; load=1/2; inverse_to_forward=8
+target T46_different_odd_sources_complete: I:20,S:0,C:0,P:0; load=1; inverse_to_forward=20
+I competition at T46: old-odd-length 3 has 8 sources; old-odd-length 5 has 12 sources; common A=19/15.
+target T46_different_odd_sources_missing_root_edges: I:12,S:0,C:0,P:0; load=11/19; inverse_to_forward=12
+target T0_pairs_only_complete: I:0,S:0,C:0,P:0; load=0; inverse_to_forward=0
+target T33_equal_identities_plus_two_old_fours_complete: I:0,S:18,C:6,P:6; load=1; inverse_to_forward=30
+target T33_equal_identities_plus_two_old_fours_missing_three_reconnections: I:0,S:6,C:2,P:4; load=2/5; inverse_to_forward=12
+target T35_all_three_source_types_complete: I:0,S:30,C:8,P:3; load=1; inverse_to_forward=41
+target T35_all_three_source_types_missing_three_reconnections: I:0,S:14,C:4,P:2; load=20/41; inverse_to_forward=20
+target T55_equal_without_triangle_complete: I:0,S:50,C:10,P:0; load=1; inverse_to_forward=60
+target T55_equal_without_triangle_missing_three_reconnections: I:0,S:30,C:6,P:0; load=3/5; inverse_to_forward=36
+source Q9_E44_M2_complete: I:72,S:18,C:8,P:8; r=0; u=0; Gamma=83188/48093; row=83188/48093; forward_to_inverse=106
+source Q9_E44_M2_missing_five_edges: I:64,S:16,C:6,P:4; r=2; u=1; Gamma=71002/48093; row=71002/48093; forward_to_inverse=90
+source Q3_E4_M2_complete: I:24,S:0,C:4,P:8; r=0; u=0; Gamma=19/10; row=19/10; forward_to_inverse=36
+source Q3_E4_M2_one_Q_M_edge: I:20,S:0,C:4,P:8; r=1; u=0; Gamma=33/20; row=33/20; forward_to_inverse=32
+source Q3_E4_M2_one_M_M_edge: I:24,S:0,C:4,P:4; r=0; u=1; Gamma=53/30; row=53/30; forward_to_inverse=32
+source Q3_E4_M2_two_overlapping_M_M_edges: I:24,S:0,C:4,P:2; r=0; u=2; Gamma=49/30; row=17/10; forward_to_inverse=30
+source Q3_E4_M2_both_old_four_diagonals: I:24,S:0,C:0,P:8; r=0; u=0; Gamma=53/30; row=53/30; forward_to_inverse=32
+source Q3_E4_M2_clipped_I_P_bounds: I:0,S:0,C:4,P:0; r=12; u=4; Gamma=2/15; row=2/15; forward_to_inverse=4
+source C7_disjoint_K10_pairing_only: I:0,S:0,C:0,P:80; r=70; u=0; Gamma=16/11; row=16/11; forward_to_inverse=80
+source chordless_C7_zero_relation: I:0,S:0,C:0,P:0; r=0; u=0; Gamma=0; row=0; forward_to_inverse=0
+chordless C7: the tested relation is empty; an all-even singleton-root target exists.
+S0 merge exact preimage patterns: T4<-(3, ()); T6<-(5, ()); T44<-(3, (4,))
+T35 labeled counts at m=0: target=24192; sources=(40320, 20160, 18144, 9072); ratios=('5/3', '5/6', '3/4', '3/8'); total=29/8.
+General P/T35 ratio retained symbolically: 3/[4(m+1)(m+2)], including the matching factorials.
+source complete_Q3_E6_short_odd_frontier: I:0,S:0,C:6,P:0; r=0; u=0; Gamma=6/41; row=6/41; forward_to_inverse=6
+Contraction family arithmetic: q=8 four-cycles with L=3 gives 16/15; frontier r=3 gives 6/41.
+All assertions passed. These are fixed local recovery/capacity checks, not a proof by finite enumeration.
