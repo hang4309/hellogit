@@ -1,0 +1,32 @@
+SHA256 joint_hall_switching_initial_e806dab5.md: {"expected": "e806dab514c29a2f41ae6cbe27b953e37d9a42e57e00b92faf6d5d55afc8b06f", "observed": "e806dab514c29a2f41ae6cbe27b953e37d9a42e57e00b92faf6d5d55afc8b06f"}
+SHA256 joint_hall_switching.md: {"expected": "48e16b14c1ad97263cc5407b7d57c4396481cdb32b966bb580ae369500c88a40", "observed": "48e16b14c1ad97263cc5407b7d57c4396481cdb32b966bb580ae369500c88a40"}
+review_scope: {"author_tests_used": false, "draft_sha256_at_handoff": "e806dab514c29a2f41ae6cbe27b953e37d9a42e57e00b92faf6d5d55afc8b06f", "graph_family_sweep": false, "independent_code": true, "revised_draft_sha256_at_handoff": "48e16b14c1ad97263cc5407b7d57c4396481cdb32b966bb580ae369500c88a40"}
+S3 raw/distinct targets: {"expected": [24, 24], "observed": [24, 24]}
+S5 D raw/distinct targets: {"expected": [5, 5], "observed": [5, 5]}
+S5 E raw/distinct targets: {"expected": [40, 40], "observed": [40, 40]}
+S5 L raw/distinct targets: {"expected": [20, 20], "observed": [20, 20]}
+S5 T2 raw/distinct targets: {"expected": [5, 5], "observed": [5, 5]}
+D/E same-source overlap: {"expected": 0, "observed": 0}
+L/E same-source overlap: {"expected": 0, "observed": 0}
+S3 single cross-edge deletion losses: {"(0, 3)": 4, "(0, 4)": 4, "(0, 5)": 4, "(0, 6)": 4, "(1, 3)": 4, "(1, 4)": 4, "(1, 5)": 4, "(1, 6)": 4, "(2, 3)": 4, "(2, 4)": 4, "(2, 5)": 4, "(2, 6)": 4}
+E single cross-edge deletion losses: {"(0, 5)": 8, "(0, 6)": 8, "(1, 5)": 8, "(1, 6)": 8, "(2, 5)": 8, "(2, 6)": 8, "(3, 5)": 8, "(3, 6)": 8, "(4, 5)": 8, "(4, 6)": 8}
+D single chord deletion losses: {"(0, 2)": 1, "(0, 3)": 1, "(1, 3)": 1, "(1, 4)": 1, "(2, 4)": 1}
+L single chord deletion losses: {"(0, 2)": 6, "(0, 3)": 6, "(1, 3)": 6, "(1, 4)": 6, "(2, 4)": 6}
+overlapping missing-edge patterns: [{"5Delta": 20, "D": 3, "Delta": 4, "E": 24, "L": 8, "degree_budget": 6, "m_Q": 2, "m_out": 2, "missing": [[0, 2], [0, 3], [0, 5], [0, 6]], "union_bound": 72, "weighted_degree": 72}, {"5Delta": 10, "D": 0, "Delta": 2, "E": 40, "L": 0, "degree_budget": 10, "m_Q": 5, "m_out": 0, "missing": [[0, 2], [0, 3], [1, 3], [1, 4], [2, 4]], "union_bound": 40, "weighted_degree": 40}, {"5Delta": 15, "D": 5, "Delta": 3, "E": 8, "L": 20, "degree_budget": 6, "m_Q": 0, "m_out": 6, "missing": [[0, 5], [0, 6], [1, 5], [1, 6], [2, 5], [4, 6]], "union_bound": 72, "weighted_degree": 88}]
+fixed T4 distinct S3 inverse degree: {"expected": 8, "observed": 8}
+fixed target distinct D inverse degree: {"expected": 4, "observed": 4}
+fixed target distinct E inverse degree: {"expected": 32, "observed": 32}
+fixed target distinct L inverse degree: {"expected": 16, "observed": 16}
+fixed target distinct T2 inverse degree: {"expected": 24, "observed": 24}
+fixed T4 D/E source overlap: {"expected": 0, "observed": 0}
+fixed T4 weighted S5 column load before normalization: {"expected": 96, "observed": 96}
+D inverse directed cycles: [[0, 1, 2, 3, 4], [0, 2, 3, 4, 1], [0, 3, 4, 1, 2], [0, 4, 1, 2, 3]]
+joint Hall exact threshold spot checks: [{"Delta": 0, "points": [{"k": 4, "load": "46/45", "satisfies": false}, {"k": 5, "load": "29/30", "satisfies": true}]}, {"Delta": 1, "points": [{"k": 8, "load": "323/315", "satisfies": false}, {"k": 9, "load": "209/210", "satisfies": true}]}, {"Delta": 2, "points": [{"k": 13, "load": "167/165", "satisfies": false}, {"k": 14, "load": "164/165", "satisfies": true}]}, {"Delta": 7, "points": [{"k": 38, "load": "1399/1395", "satisfies": false}, {"k": 39, "load": "3707/3720", "satisfies": true}]}]
+unweighted baseline exact threshold spot checks: [{"Delta": 0, "points": [{"k": 4, "load": "46/45", "satisfies": false}, {"k": 5, "load": "29/30", "satisfies": true}]}, {"Delta": 1, "points": [{"k": 9, "load": "278/273", "satisfies": false}, {"k": 10, "load": "99/100", "satisfies": true}]}, {"Delta": 2, "points": [{"k": 14, "load": "78/77", "satisfies": false}, {"k": 15, "load": "2059/2070", "satisfies": true}]}, {"Delta": 7, "points": [{"k": 39, "load": "5702/5673", "satisfies": false}, {"k": 40, "load": "719/720", "satisfies": true}]}]
+complete F small capacity ratios: {"expected": ["22/15", "17/15", "46/45"], "observed": ["22/15", "17/15", "46/45"]}
+Delta zero T2 split: [{"T4_load_after_T2_split": "29/30", "T4_only_source_ratio": "22/15", "beta": "5/8", "k": 2}, {"T4_load_after_T2_split": "29/30", "T4_only_source_ratio": "17/15", "beta": "5/24", "k": 3}, {"T4_load_after_T2_split": "169/180", "T4_only_source_ratio": "46/45", "beta": "5/48", "k": 4}]
+user-named C9 capacity instance: {"Delta": 2, "G": "C9", "S3": 462, "S3_plus_S5": 1668, "S5": 1206, "T2": 324, "T4": 1944, "k": 4, "n": 9}
+user C9 462/324 belongs to S3/T2: {"expected": [462, 324], "observed": [462, 324]}
+K4 even covers by cycle type: {"expected": [6, 3], "observed": [6, 3]}
+bridge graph S3 inputs and actual forward degrees: {"expected": [4, [0, 0, 0]], "observed": [4, [0, 0, 0]]}
+completion: "All stated targeted assertions completed; see observed values above."

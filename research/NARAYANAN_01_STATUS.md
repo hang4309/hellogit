@@ -1,9 +1,9 @@
-# Narayanan 0/1 inequality — research checkpoint
+# Narayanan 0/1 inequality — round 3 checkpoint
 
-**Date:** 2026-12-01 (UTC+8).  
-**Branch:** `narayanan-01-20261201`, based on main `f82d7321cad795548e12c22adcfe503092250e91`.  
-**Round 2 continuation baseline:** `62f27e2956b7d030751cbc0ae9c78a2b880706aa`.  
-**Overall status:** no proof of the unrestricted conjecture in this project. Complete arguments for the specified arbitrary-size subclasses; the exact Lean target and basic interpretations were compiled in round 1. No new Lean proof or priority claim.
+Date: 2026-12-01 (UTC+8). Branch: `narayanan-01-20261201`.
+Continuation baseline: `bf3eb6569ac547a6edd97c0913a21c1c2dc9cc8a`.
+
+**The unrestricted target remains unproved here.** Round 3 proves joint Hall bounds for explicitly specified negative source families. It does not prove the original inequality for every graph satisfying the new degree assumptions. No new Lean or CI run, and no priority claim.
 
 ## 1. Exact fixed target
 
@@ -27,65 +27,104 @@ Original sources: [MFO Report 1/2022, problem 12, printed pp.69–70](https://pu
 
 ## 2. Status ledger
 
-| Item | Mathematical scope | Status |
+| Item | Exact scope | Status |
 |---|---|---|
-| Full target | All finite simple undirected graphs, all `n>=1` | **Unproved here** |
-| Rooted block recovery, round 2 | Every block of `F=complement(G)` is bipartite or a single simple odd cycle; includes all cactus complements | Complete negative-to-nonempty-positive injection with explicit recovery; arbitrary `n` |
-| Single K4 block certificate, round 2 | One nonbipartite block, equal to K3 or K4, with arbitrary bipartite blocks; hereditary join closure permits one such block per F-component | Complete grouped count proof for arbitrary external size; **not** a unified release/absorb decoder |
-| K4 external-endpoint release, round 2 | Selected triangle lies in a K4 block B, and the residual path is empty or starts outside B | Complete local injection and recovery; **not** a theorem for all K4-block graphs |
-| Pure absorption no-go, round 2 | Even `m>=4`, F=K_m, only a single m-cycle allowed as output | Exact capacity obstruction `m(m-2)!>(m-1)!`; not a counterexample to the target |
-| Release/absorb composition no-go, round 2 | K4 and triangle joined by a bridge; fixed external state | All nine local full-cover absorption outputs already occur as release images; explicit seven-vertex mechanism counterexample |
-| First-round signed identity | Every finite simple graph, including auxiliary empty graph | Reused, not re-derived; credited to existing Irving–Omar machinery with an elementary proof in the branch |
-| First-round restricted results | Pairwise vertex-disjoint complement odd cycles; join/union closure; cographs; spectral criterion | Retained with their original hypotheses; odd-cycle-disjoint class is contained in the new block class |
-| Lean target and basic interpretations | Exact full target as a `Prop`, count/weight equivalences, `n=1` | Round-1 source and compilation evidence unchanged; **none of the round-2 structural proofs is formalized** |
-| Targeted programs | Explicit boundary, direction, recovery, and failed-rule controls | Diagnostic checks only, not arbitrary-size proof or graph enumeration |
-| Originality | All partial consequences and constructions | **Unconfirmed**; no claim of priority |
+| Original target | All finite simple undirected G, all n>=1 | **Unproved here** |
+| Shared T4 capacity, round 3 | S3 union S5; k>=5 when Δ=0, or k>=5Δ+4 when Δ>=1 | Complete joint weighted Hall proof for every mixed source subset; not a theorem for the entire graph class |
+| Layered allocation, round 3 | All single odd-cycle-plus-transpositions source types indexed by 1<=j<=k−Δ−1 | One relation with disjoint observable target layers; every mixed subset expands by at least 3/2 |
+| Triangle and pentagon together, round 3 | k>=Δ+3, targets T4 union T6 | Corollary of the preceding joint theorem; explicitly reserved target layers within this source domain |
+| Uniform common-base route | Claimed pointwise capacity under k>=Δ+2 | Disproved on an unbounded family; global Hall is **not** disproved |
+| Original boundary k=Δ+2 | S3 union S5 with a sufficiently rich shared target relation | Still open in this work; prescribed S5-to-T6 relation can have degree zero |
+| Rooted-block graph-class theorem, round 2 | Every F-block bipartite or a single odd cycle | Retained complete partial proof and explicit inverse |
+| Single K4 graph-class theorem, round 2 | Each F-component has at most one K3/K4 nonbipartite block; others bipartite | Retained grouped-count theorem, not a general block-tree decoder |
+| Earlier identity, closures, cographs, spectral criterion | Exactly the hypotheses in their original notes | Retained; not rerun or enlarged in this round |
+| Lean | Exact target as Prop, basic count/weight interpretation, n=1 | Historical local compilation only; no new structural theorem formalized; CI gap #20 remains open |
+| Diagnostic scripts | Local degree/orientation controls, specified C9, structural obstruction examples | Actually executed error checks; no graph-order sweep or proof by extrapolation |
 
-The [round-2 audit](../audit/narayanan01/round2/README.md) binds the frozen drafts, separate fresh-context reviews, publication edits and checks. These are same-model, role-separated checks, not human or external peer review. The [first-round audit](../audit/narayanan01/REVIEW.md) and its manifest are historical records bound to commit `62f27e2`, not new validation of files changed in this round.
+The [round-3 audit](../audit/narayanan01/round3/README.md) binds the published bytes, separate mathematical reviews, corrected scope statement, and actual logs. Reviews are fresh-context checks within the same model family, not external peer review. First- and second-round manifests are historical records at their stated commits; they are not current HANDOFF/status hashes.
 
-## 3. The hard point now closed at cut vertices
+## 3. Third-round hard point: prove capacity for mixed source subsets
 
-Use the established signed identity, with `F=complement(G)`:
-
-\[
-C(G)-H(G)=|\mathcal P_+|-|\mathcal P_-|.
-\tag{1}
-\]
-
-A configuration consists of disjoint directed F-cycles of length at least two and an ordered G-path on the remaining vertices. The positive class requires a **nonempty even** covered set; the negative class has an odd covered set. The empty-cycle term is already H(G) and cannot be used as an output.
-
-### 3.1 Rooted block ownership preserves the missing information
-
-Assume every F-block is bipartite or a single simple odd cycle. A selected odd cycle Q in a negative configuration is therefore an entire odd-cycle block. Use the incidence forest whose nodes are all vertices and all blocks, with each block joined to its vertices. Fix a total order once and for all.
-
-If the original residual path P starts at r, root its F-component at r; root all other components at their smallest vertex. If P is empty, use the smallest-vertex root in every component. Let a_P(Q) be the unique parent vertex of the block Q. All vertices of Q except a_P(Q) are children of Q. If P is nonempty, all of them are G-neighbors of r: an F-edge rv would make v the rootward entry into Q, forcing v=a_P(Q).
-
-Choose the first two vertices of Q minus its parent vertex and use the direction of Q to choose v. Replace Q by the unique perfect matching of the path Q-v, interpreted as 2-cycles, and prepend v to P. The covered count decreases by one and at least two vertices remain covered.
-
-**Recovery is in this order:** read v from the output path; delete v to recover the entire original ordered P; rebuild the roots from P; read the unique parent block of v, which is Q; recompute the two candidates to recover the direction; replace the matching on Q-v by that directed Q. No extra annotation is stored in the output. A released cut vertex may have arbitrarily many child blocks and still has only one parent block.
-
-This supplies a left inverse and hence an injection for every n. It includes arbitrary odd cycles meeting at cut vertices, arbitrary block-tree depth, and arbitrary bipartite blocks. [Full proof and inverse](NARAYANAN_01_BLOCK_RECOVERY.md).
-
-The old butterfly collision is explicitly removed. For triangles 012 and 034 sharing 0, with P empty and root 0, the four oriented inputs release 1, 2, 3, 4 respectively. None releases 0. The corresponding outputs are `(02),(34);[1]`, `(01),(34);[2]`, `(04),(12);[3]`, and `(03),(12);[4]`.
-
-### 3.2 K4: a separate unbounded count certificate
-
-The same rooted-cycle-block theorem does **not** include K4. For Q a triangle and r its remaining vertex, no Q-vertex can be prepended to r in G.
-
-A separate theorem handles a distinguished K4 block B when every other F-block is bipartite. Fix the outside cycle family D, which then has even sign, and the outside word sigma obtained by deleting B-vertices from P. The word is allowed to have bad G-adjacencies: those internal slots must receive B-vertices. Let t<=4 be the available B-vertices and R_j the number of ways to insert j distinct available vertices in distinct eligible slots while filling every bad slot. At most one B-vertex goes in a slot, since B is a clique in F.
-
-The signed differences using a nonempty internal cycle family are
+Write F=complement(G), n=2k+1, Δ(G)<=Δ and k>=Δ+2. Reuse the established signed identity
 
 \[
-L_2=R_0,\qquad L_3=R_1-2R_0,\qquad
-L_4=9R_0+R_2-2R_1.
+\operatorname{per}(I+\operatorname{Adj}G)-H(G)
+=|\mathcal P_+|-|\mathcal P_-|.
 \]
 
-Every outside vertex has at most one F-neighbor in B. This makes each endpoint slot eligible for at least three vertices when t=4, and each internal slot for at least two. The slot inequalities prove L_t>=0 for **every length and ordering of sigma**, including words that are not paths before insertion. The nine full B-covers are six directed 4-cycles and three double transpositions; the matching states supply the missing capacity at bare K4, where the comparison is 9>=8.
+Cycles in these auxiliary configurations use F. Every source below covers all vertices and has an empty residual path; every target has a singleton residual path and nonempty even cycle coverage. Directed cycles are taken modulo rotation, with reversal distinct for length at least three. A transposition is counted once.
 
-All negative configurations appear in these groups. Every positive term used has an internal cycle and thus nonempty coverage. Additional empty-internal-cycle states have even external sign and can be discarded. This proves the arbitrary-size subclass without claiming a reversible block-tree composition. [Complete certificate, including mandatory slots and nonempty coverage](NARAYANAN_01_K4_BLOCK_CERTIFICATE.md).
+S3 has one directed triangle and k−1 transpositions; S5 has one directed pentagon and k−2 transpositions. T4 has a unique directed 4-cycle, k−2 transpositions and one residual vertex. T2 has a perfect matching and one residual vertex.
 
-For a selected K4 triangle whose path starts **outside** its block, a local extension of the parent-block map is reversible: the parent block of the output head identifies B, and the unique 2-cycle entirely in B identifies the other two vertices of Q. This is a local lemma only. [Proof and limits](NARAYANAN_01_LOCAL_SWITCHING_OBSTRUCTIONS.md).
+### 3.1 Shared T4: add both source loads at every target
+
+For S3, release v and merge the surviving triangle edge with an external transposition, preserving both edges in the resulting 4-cycle. Distinct outputs give
+
+\[
+d_3(s)\ge12(k-1-\Delta),\qquad b_3(t)\le8.
+\]
+
+The upper bound is 8, not merely 12: the surviving triangle edge must be one of the four cycle edges, and the original triangle has two directions. The target's diagonal matching is not part of this retained-edge relation.
+
+For S5, use two relations. D deletes a vertex and closes the remaining four vertices **in the original direction**. E deletes a vertex, takes the unique perfect matching of the remaining path, and merges one of these two edges with an external transposition while leaving the other edge as a transposition. Assign D base weight 16 and E base weight 1.
+
+Let q count G-chords within the pentagon and r count G-edges from it to the outside. Then 2q+r<=5Δ. The weighted source degree is at least
+
+\[
+16(5-q)+40(k-2)-8r\ge40(k-\Delta),
+\]
+
+while the weighted target indegree is at most 16·4+32(k−2)=32k. Normalizing gives, at **every common target**,
+
+\[
+\operatorname{load}(t)
+\le \frac{2}{3(k-\Delta-1)}+\frac{4k}{5(k-\Delta)}.
+\tag{J}
+\]
+
+When (J)<=1, every source emits weight at least one and every target receives total weight at most one. For every mixed X⊆S3 union S5,
+
+\[
+|X|\le\sum_{s\in X,t}w(s,t)
+\le\sum_{t\in N(X)}1=|N(X)|.
+\]
+
+This is a joint Hall proof on the same target set. The displayed certificate has integer threshold k>=5 for Δ=0, and k>=5Δ+4 for Δ>=1. This threshold is not asserted to be optimal for existence of some injection. For Δ=0, allocating part of the S5 demand to T2 gives a joint certificate for every k>=2.
+
+[Full switching counts, direction controls, weighted proof and canonical matching recovery](NARAYANAN_01_JOINT_SHARED_HALL.md).
+
+### 3.2 A joint theorem for an unbounded number of odd-cycle types
+
+Let \(\mathcal S_j\) contain one directed (2j+1)-cycle and k−j transpositions, with empty residual path. For all 1<=j<=k−Δ−1, use one relation: release v, retain the entire path Q−v, and join it to an external transposition ab, using either cross attachment and either final direction.
+
+The target layer \(\mathcal T_j\) has one singleton residual vertex, a unique directed (2j+2)-cycle and k−j−1 transpositions. The cycle length identifies the source type reservation, so distinct layers are genuinely disjoint.
+
+The actual distinct-neighbor and reverse bounds are
+
+\[
+\delta_j=4(2j+1)(k-j-\Delta),\qquad \rho_j=4j+4.
+\]
+
+For every mixed X in the union of all these source types,
+
+\[
+|N(X)|\ge
+\sum_j\frac{2j+1}{j+1}(k-j-\Delta)|X\cap\mathcal S_j|
+\ge\frac32|X|.
+\tag{L}
+\]
+
+This proves Hall for the entire declared union, including an unbounded number of possible odd-cycle lengths as k grows. In particular, k>=Δ+3 includes S3 and S5 at once, with T4 and T6 explicitly reserved for their respective types.
+
+The reservation is proved only inside this stated source union. Targets have not been shown to remain available to unrelated source families or prior cancellation stages. [Full proof, exact inverse candidates, and zero-degree boundary family](NARAYANAN_01_JOINT_LAYER_HALL.md).
+
+### 3.3 Recovery supplied by the joint matching
+
+Fix a canonical ordering of directed cycles and configurations. Process all sources in a fixed order, using a deterministic breadth-first augmenting-path search in the common relation. Hall prevents failure: a failed search would expose a source set with fewer target neighbors. Every augmentation increases the number of matched sources by one, so the procedure terminates after exactly the number of sources.
+
+The resulting matching table is injective. Its inverse is the reverse lookup; without a saved table, regenerate it from G and the fixed order. This is an explicit global matching and recovery procedure, not a local decoder or a polynomial-time claim in n. The reverse-degree reconstructions in the proof enumerate candidate sources; only the selected global matching chooses which candidate owns a target.
+
+The earlier graph-class partial results remain in [the rooted-block note](NARAYANAN_01_BLOCK_RECOVERY.md), [the K4 certificate](NARAYANAN_01_K4_BLOCK_CERTIFICATE.md), and the original complement note. They are distinct from the source-family conclusions above.
 
 ## 4. Join closure and cographs
 
@@ -137,19 +176,47 @@ Therefore `det(M[S])<=1` for every principal submatrix is sufficient. It follows
 
 This is a sufficient condition, **not** a property of all graphs. For `G=C_5`, `det(M)=3`, whereas `C(G)=13` and `H(G)=10`. The termwise shortcut fails; the original inequality does not.
 
-## 6. The first unclosed obligation: compose the moves without losing the acted-on block
+## 6. Failed allocations and the first remaining obligation
 
-Overlap at cut vertices is now resolved for the block class in Section 3.1. Overlap inside a general nonbipartite block is not resolved. In particular, neither the K4 certificate nor its local decoder has been combined with the release map into a collision-free global map.
+### 6.1 The specified one-cycle baseline
 
-Three exact obstructions delimit the next step:
+Releasing a triangle vertex and otherwise changing only that triangle gives three S3-to-T2 outputs per source. Every T2 target has at least 2(k−Δ)>=4 incoming sources: all but at most Δ of its matching edges can close a triangle through the residual vertex, each in two directions. Thus this restricted operation lacks capacity.
 
-1. **Pure single-cycle absorption is impossible on an unbounded family.** For even m>=4 and F=K_m, an (m-1)-cycle plus its remaining singleton path gives m(m-2)! negative inputs, but only (m-1)! directed m-cycle outputs. The first case is K4: 8>6. The original inequality holds on these graphs; the specified operation cannot be injective.
-2. **Adding all matching codes still does not compose with existing release images.** Let F have K4 block 0123, triangle 456, and bridge 3–4. For each of the nine even full covers D of 0123, the negative input `A_D=(D,(456);empty)` releases 5 by the parent-block rule and produces `Y_D=(D,(46);[5])`. The other negative input `B_in=((123),(46);[0,5])` has no front-release option in its K4. Any absorption that leaves `(46)` and the suffix `[5]` unchanged and fully covers 0123 must land at one of these nine Y_D, all already occupied. Both inputs have only one odd cycle, so merely changing the priority of odd-cycle selection does not fix the problem.
-3. **Unsigned local certificates do not automatically iterate.** For two K4 blocks sharing a cut vertex, fix an outside directed triangle in the second block and an empty outside word. The first block's local surplus is 9-8=1, but the odd outside cycle reverses its sign: the fixed group has 9 negative states and 8 positive states. It is not a counterexample to the total inequality, but it refutes an unqualified blockwise multiplication argument.
+The named C9 control was independently checked: S3=462, T2=324. Its other recorded counts are S5=1206 and T4=1944. These distinguish the target families: 462/324 is not a T4 obstruction, and 1668<1944 does not prove Hall for arbitrary mixed subsets.
 
-The next constructive obligation is a **signed boundary invariant or a reversible chain of reassignments** that distinguishes “this block absorbed the old path head” from “this block was already evenly covered while another block released a vertex.” It must recover the affected block, original cycle and orientation, original ordered path, and all other cycles, while keeping the target coverage nonempty. It must also survive the seven-vertex collision above and odd external cycle families. No such general invariant or termination argument has been proved.
+### 6.2 Shared T4 cannot cover the entire original parameter range
 
-The separate first-round path-edge-only no-go and the full-cross-edge requirement for join closure remain unchanged. Do not infer a result for arbitrary directed matrices, zero diagonals, or real weights from any of these constructions.
+For G empty, the exact symbolic ratio is
+
+\[
+\frac{|S3|+|S5|}{|T4|}=\frac{2}{3(k-1)}+\frac45.
+\]
+
+It exceeds one for k=2,3,4, giving 22/15, 17/15, 46/45. A universal joint matching under only k>=Δ+2 therefore needs additional targets or a different scope. This is a capacity obstruction to that restricted target set, not to Narayanan.
+
+### 6.3 The lifted layer has an actual zero-degree boundary
+
+For any Δ>=5, let G be K_(5,Δ) plus Δ isolated vertices. Then n=2(Δ+2)+1, so k=Δ+2. Put the pentagon on the five-vertex part, and pair each vertex of the Δ-part with one isolated vertex to obtain the external transpositions in F. Each external pair has only one endpoint F-adjacent to the pentagon. Consequently none can close Q−v into a 6-cycle: the prescribed S5-to-T6 relation has degree zero at this source.
+
+Thus the layer proof cannot simply replace k>=Δ+3 by k>=Δ+2. This graph does not refute a richer joint matching or the original inequality.
+
+### 6.4 Uniform common-base budgets fail on an unbounded family
+
+If all triangle and pentagon sources are uniformly released to their three/five T2 matching bases, while each T4 target gives half its capacity to each of its two matching resolutions, a base B would need
+
+\[
+\frac{2t(B)}3+\frac{p(B)}5\le1+\frac{q(B)}2.
+\]
+
+[The common-base note](NARAYANAN_01_COMMON_BASE_OBSTRUCTION.md) constructs graphs with k=4m+1, Δ=k−2, for every m>=1. At its designated base, t=k, p=2k² and q=2k. Demand is 2k/3+2k²/5, capacity is 1+k, and their ratio grows without bound. This disproves the specified pointwise certificate. It is not a Hall-deficient subset for the full relation and does not rule out nonuniform redistribution.
+
+### 6.5 The old bridge collision remains a separate failure
+
+For F consisting of K4(0123), K3(456) and bridge34, k=3 and Δ(G)=4, outside the density regime. Among the old nine A_D, six have type3+4 and three have type3+2+2. The latter **are S3 sources**, but the new merge relation gives them degree zero because the proposed 4-cycle would cross a bridge. The old B input has a two-vertex residual path, outside the present source domain. No new theorem claims to recover or vacate those old targets.
+
+This distinction corrects a P1 scope error in the initial shared-Hall draft; the corrected draft, superseded initial bytes and exact diff are retained in the round-3 audit.
+
+**First unclosed obligation:** under the original boundary k=Δ+2, find a common relation and state-dependent capacity assignment for S3 union S5 across T2/T4/T6 or other explicitly defined targets that handles the actual zero-degree family and the failed uniform-base budget. Then include longer odd cycles, source types such as3+4, multiple odd cycles, and nonempty residual paths in the same allocation. The current target reservations have not been justified against these omitted sources.
 
 ## 7. Lean correspondence and compiled scope
 
@@ -168,13 +235,15 @@ The file proves `loopedAdjacency G = 1 + G.adjMatrix ℕ`, both indicator/count 
 - All 11 audited interpretation/boundary lemmas use only `propext`, `Classical.choice`, `Quot.sound`.
 - [Actual command/output log](../audit/narayanan01/lean_compile.log), [environment and reproduction](../audit/narayanan01/lean_environment.md), and [audit source](../audit/narayanan01/lean_axioms.lean).
 - The complement cancellation, join closure, spectral corollaries, rooted block recovery and K4 certificate have **not** been formalized in Lean.
-- Round 2 did not alter or recompile `Narayanan01.lean`; its SHA256 still matches the actually compiled round-1 source: `7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9`.
+- Rounds 2 and 3 did not alter or recompile `Narayanan01.lean`; its SHA256 still matches the actually compiled round-1 source: `7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9`.
 - No existing Main/CRIM target or CI workflow was changed or run by this checkpoint.
+- New [issue #20](https://github.com/hang4309/open-math-research/issues/20) was read and its configuration findings confirmed: the Lake file defines only Main, and the workflow neither triggers on this branch push nor builds/audits Narayanan01. The retained Narayanan evidence is local compilation, with no new Narayanan CI success claim. This issue remains open.
+- None of the third-round joint Hall proofs or obstruction proofs is Lean formalized.
 
 ## 8. Next task
 
-Remain on `narayanan-01-20261201` and the exact arbitrary-size symmetric 0/1 target. Start from the seven-vertex bridge collision in Section 6, not from the now-closed butterfly problem. Seek an operation that can reassign some existing release images or retain a signed boundary state. A proof of local capacity without recoverable block selection is insufficient.
+Continue this same branch and the exact symmetric 0/1 target. Start with joint allocation at k=Δ+2: the pentagon lift can have degree zero, and the uniform matching-base budget fails by an unbounded factor. Any replacement must handle mixed source subsets, not merely show that each source type separately matches or that total target count is large enough.
 
-Read the latest HANDOFF and new issues first. Do not repeat first-round source checks or expand finite graph tables. Keep main, Draft PR #5, existing Lean modules and workflows unchanged. Publish only statements with their exact scope, actual verification status, and first unclosed obligation.
+The old bridge collision remains unresolved by the new relation. Other cycle types and nonempty residual paths are still outside the current joint domain. Read the latest HANDOFF and issues first; do not rerun prior rounds or expand finite tables. Keep main, CRIM, PR #5, Lean statements and existing CI unchanged for this research continuation.
 
-The original all-graph statement remains unproved in this checkpoint. No direct Hamilton-order-to-legal-permutation injection for arbitrary graphs has been constructed.
+The full all-graph inequality remains unproved here.
