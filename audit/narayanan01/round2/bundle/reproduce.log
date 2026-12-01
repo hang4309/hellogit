@@ -1,0 +1,118 @@
+{
+  "cwd": "/workspace/scratch/3db789d8a59e/open-math-research",
+  "argv": [
+    "python3",
+    "audit/narayanan01/round2/reproduce.py"
+  ],
+  "started_utc": "2026-12-01T05:13:56.548943+00:00",
+  "finished_utc": "2026-12-01T05:13:56.622683+00:00",
+  "exit_code": 0
+}
+
+STDOUT
+RUN author_block original_script_sha256 ffacaf9f75d7448c13585670ce1e50578acef60af12da2457428fa657c54128e
+butterfly_empty_path: 4 selected configurations, valid outputs, distinct images, exact inverses
+endpoint_changes_root_attachment: 2 selected configurations, valid outputs, distinct images, exact inverses
+endpoint_in_other_component: 2 selected configurations, valid outputs, distinct images, exact inverses
+all_triangle_vertices_have_branches_empty_path: 2 selected configurations, valid outputs, distinct images, exact inverses
+all_triangle_vertices_have_branches_nonempty_path: 2 selected configurations, valid outputs, distinct images, exact inverses
+arbitrary_bipartite_block_K23: 2 selected configurations, valid outputs, distinct images, exact inverses
+TOTAL: 14 selected configurations; no whole-graph configuration enumeration.
+COMPLETED author_block
+RUN review_block original_script_sha256 3ef9e55144ec4bc303bd81a13601b847be2ea518a1919b0b661258509c526ba6
+INPUT_SHA256 ae463c30741fa49f427baeae58511419ffd51591ebc3c64eac58957e5e3ea563 MATCH True
+
+GRAPH butterfly_four_directions_empty_path n 5 blocks [[0, 1, 2], [0, 3, 4]] incidence_components 1
+CASE Q012_forward INPUT (((0, 1, 2), (3, 4)), ()) OUTPUT (((0, 2), (3, 4)), (1,)) FACTS {'Q': [0, 1, 2], 'attachment': 0, 'candidates': [1, 2], 'direction': 0, 'roots': (0,), 'covered_out': 4, 'released_child_blocks': 0} recovery=exact output-path-root-parent=None
+CASE Q012_reverse INPUT (((0, 2, 1), (3, 4)), ()) OUTPUT (((0, 1), (3, 4)), (2,)) FACTS {'Q': [0, 1, 2], 'attachment': 0, 'candidates': [1, 2], 'direction': 1, 'roots': (0,), 'covered_out': 4, 'released_child_blocks': 0} recovery=exact output-path-root-parent=None
+CASE Q034_forward INPUT (((0, 3, 4), (1, 2)), ()) OUTPUT (((0, 4), (1, 2)), (3,)) FACTS {'Q': [0, 3, 4], 'attachment': 0, 'candidates': [3, 4], 'direction': 0, 'roots': (0,), 'covered_out': 4, 'released_child_blocks': 0} recovery=exact output-path-root-parent=None
+CASE Q034_reverse INPUT (((0, 4, 3), (1, 2)), ()) OUTPUT (((0, 3), (1, 2)), (4,)) FACTS {'Q': [0, 3, 4], 'attachment': 0, 'candidates': [3, 4], 'direction': 1, 'roots': (0,), 'covered_out': 4, 'released_child_blocks': 0} recovery=exact output-path-root-parent=None
+DISTINCT_OUTPUTS 4 / 4
+
+GRAPH endpoint_changes_attachment_away_from_minimum n 4 blocks [[0, 1, 2], [1, 3]] incidence_components 1
+CASE forward INPUT (((0, 1, 2),), (3,)) OUTPUT (((1, 2),), (0, 3)) FACTS {'Q': [0, 1, 2], 'attachment': 1, 'candidates': [0, 2], 'direction': 0, 'roots': (3,), 'covered_out': 2, 'released_child_blocks': 0} recovery=exact output-path-root-parent=None
+CASE reverse INPUT (((0, 2, 1),), (3,)) OUTPUT (((0, 1),), (2, 3)) FACTS {'Q': [0, 1, 2], 'attachment': 1, 'candidates': [0, 2], 'direction': 1, 'roots': (3,), 'covered_out': 2, 'released_child_blocks': 0} recovery=exact output-path-root-parent=None
+DISTINCT_OUTPUTS 2 / 2
+
+GRAPH other_component_and_different_path_tails n 5 blocks [[2, 3, 4]] incidence_components 3
+CASE tail01_forward INPUT (((2, 3, 4),), (0, 1)) OUTPUT (((2, 4),), (3, 0, 1)) FACTS {'Q': [2, 3, 4], 'attachment': 2, 'candidates': [3, 4], 'direction': 0, 'roots': (0, 1, 2), 'covered_out': 2, 'released_child_blocks': 0} recovery=exact output-path-root-parent=None
+CASE tail01_reverse INPUT (((2, 4, 3),), (0, 1)) OUTPUT (((2, 3),), (4, 0, 1)) FACTS {'Q': [2, 3, 4], 'attachment': 2, 'candidates': [3, 4], 'direction': 1, 'roots': (0, 1, 2), 'covered_out': 2, 'released_child_blocks': 0} recovery=exact output-path-root-parent=None
+CASE tail10_forward INPUT (((2, 3, 4),), (1, 0)) OUTPUT (((2, 4),), (3, 1, 0)) FACTS {'Q': [2, 3, 4], 'attachment': 2, 'candidates': [3, 4], 'direction': 0, 'roots': (0, 1, 2), 'covered_out': 2, 'released_child_blocks': 0} recovery=exact output-path-root-parent=None
+CASE tail10_reverse INPUT (((2, 4, 3),), (1, 0)) OUTPUT (((2, 3),), (4, 1, 0)) FACTS {'Q': [2, 3, 4], 'attachment': 2, 'candidates': [3, 4], 'direction': 1, 'roots': (0, 1, 2), 'covered_out': 2, 'released_child_blocks': 0} recovery=exact output-path-root-parent=None
+DISTINCT_OUTPUTS 4 / 4
+
+GRAPH every_Q_vertex_is_a_cut_vertex_and_v_has_two_children n 11 blocks [[0, 1, 2], [0, 3, 4], [1, 5, 6], [1, 9, 10], [2, 7, 8]] incidence_components 1
+CASE forward INPUT (((0, 1, 2), (3, 4), (5, 6), (7, 8), (9, 10)), ()) OUTPUT (((0, 2), (3, 4), (5, 6), (7, 8), (9, 10)), (1,)) FACTS {'Q': [0, 1, 2], 'attachment': 0, 'candidates': [1, 2], 'direction': 0, 'roots': (0,), 'covered_out': 10, 'released_child_blocks': 2} recovery=exact output-path-root-parent=None
+CASE reverse INPUT (((0, 2, 1), (3, 4), (5, 6), (7, 8), (9, 10)), ()) OUTPUT (((0, 1), (3, 4), (5, 6), (7, 8), (9, 10)), (2,)) FACTS {'Q': [0, 1, 2], 'attachment': 0, 'candidates': [1, 2], 'direction': 1, 'roots': (0,), 'covered_out': 10, 'released_child_blocks': 1} recovery=exact output-path-root-parent=None
+DISTINCT_OUTPUTS 2 / 2
+
+GRAPH noncactus_bipartite_block_with_preserved_directed_even_cycle n 8 blocks [[0, 1, 2, 3, 4, 5], [0, 6, 7]] incidence_components 1
+CASE forward INPUT (((0, 6, 7), (1, 3, 2, 4)), (5,)) OUTPUT (((0, 7), (1, 3, 2, 4)), (6, 5)) FACTS {'Q': [0, 6, 7], 'attachment': 0, 'candidates': [6, 7], 'direction': 0, 'roots': (5,), 'covered_out': 6, 'released_child_blocks': 0} recovery=exact output-path-root-parent=None
+CASE reverse INPUT (((0, 7, 6), (1, 3, 2, 4)), (5,)) OUTPUT (((0, 6), (1, 3, 2, 4)), (7, 5)) FACTS {'Q': [0, 6, 7], 'attachment': 0, 'candidates': [6, 7], 'direction': 1, 'roots': (5,), 'covered_out': 6, 'released_child_blocks': 0} recovery=exact output-path-root-parent=None
+DISTINCT_OUTPUTS 2 / 2
+
+GRAPH three_selected_odd_cycles_and_changed_unselected_orientation n 9 blocks [[0, 1, 2], [2, 3], [3, 4, 5], [5, 6], [6, 7, 8]] incidence_components 1
+CASE remaining_orientation0 INPUT (((0, 1, 2), (3, 4, 5), (6, 7, 8)), ()) OUTPUT (((0, 2), (3, 4, 5), (6, 7, 8)), (1,)) FACTS {'Q': [0, 1, 2], 'attachment': 0, 'candidates': [1, 2], 'direction': 0, 'roots': (0,), 'covered_out': 8, 'released_child_blocks': 0} recovery=exact output-path-root-parent=None
+CASE remaining_orientation1 INPUT (((0, 1, 2), (3, 5, 4), (6, 7, 8)), ()) OUTPUT (((0, 2), (3, 5, 4), (6, 7, 8)), (1,)) FACTS {'Q': [0, 1, 2], 'attachment': 0, 'candidates': [1, 2], 'direction': 0, 'roots': (0,), 'covered_out': 8, 'released_child_blocks': 0} recovery=exact output-path-root-parent=None
+DISTINCT_OUTPUTS 2 / 2
+
+BOUNDARY n=1 incidence_isolated_vertex=True negative_domain_empty=True
+EXCLUDED diamond blocks [[0, 1, 2, 3]] triangle_Q_is_block=False G_neighbors_of_r_on_Q [0]
+EXCLUDED K4 blocks [[0, 1, 2, 3]] triangle_Q_is_block=False G_neighbors_of_r_on_Q []
+
+OBSERVED_COUNTS {'configurations': 16, 'graphs_with_configurations': 6}
+SCOPE targeted configurations only; no all-graph or all-n enumeration; no Lean run.
+COMPLETED review_block
+RUN review_k4 original_script_sha256 900a3b4b2a27ad280e0e172581d8969fd70d9abceb3e4a533afbe09bb40232fc
+HASH audit/narayanan01/round2/frozen/k4_certificate.author.md be517e9a051fe75602c5b4a9628940753c1f82779822fa218e6996e856d8147c
+HASH audit/narayanan01/round2/frozen/local_switching.author.md b08be0bc6a270201dab28070a068099c9399d15148f85b8aacaada9ff69408ae
+HASH audit/narayanan01/round2/frozen/block_recovery.author.md ae463c30741fa49f427baeae58511419ffd51591ebc3c64eac58957e5e3ea563
+GROUP K4_empty_word t= 4 mandatory= [] R= [1, 4, 0, 0, 0] local_pos= 9 local_neg= 8 L= 1 discarded_positive= 0 empty_cycle_terms= 0
+GROUP K4_one_outside_vertex_two_endpoints t= 4 mandatory= [] R= [1, 8, 12, 0, 0] local_pos= 21 local_neg= 16 L= 5 discarded_positive= 0 empty_cycle_terms= 0
+GROUP K4_one_mandatory_gap t= 4 mandatory= [1] R= [0, 3, 15, 12, 0] local_pos= 15 local_neg= 6 L= 9 discarded_positive= 0 empty_cycle_terms= 0
+GROUP K4_two_mandatory_gaps t= 4 mandatory= [1, 2] R= [0, 0, 9, 30, 12] local_pos= 9 local_neg= 0 L= 9 discarded_positive= 0 empty_cycle_terms= 12
+GROUP K4_no_mandatory_three_different_exclusions t= 4 mandatory= [] R= [1, 10, 28, 24, 4] local_pos= 37 local_neg= 20 L= 17 discarded_positive= 0 empty_cycle_terms= 4
+GROUP K4_D_covers_cut_vertex_t3_empty_word t= 3 mandatory= [] R= [1, 3, 0, 0] local_pos= 3 local_neg= 2 L= 1 discarded_positive= 0 empty_cycle_terms= 0
+GROUP K4_D_covers_cut_vertex_t3_one_outside t= 3 mandatory= [] R= [1, 4, 2, 0] local_pos= 4 local_neg= 2 L= 2 discarded_positive= 0 empty_cycle_terms= 0
+GROUP K4_D_covers_two_cuts_t2 t= 2 mandatory= [] R= [1, 2, 0] local_pos= 1 local_neg= 0 L= 1 discarded_positive= 0 empty_cycle_terms= 0
+GROUP K4_D_covers_three_cuts_t1 t= 1 mandatory= [] R= [1, 1] local_pos= 0 local_neg= 0 L= 0 discarded_positive= 1 empty_cycle_terms= 0
+GROUP K4_D_covers_all_cuts_t0 t= 0 mandatory= [] R= [1] local_pos= 0 local_neg= 0 L= 0 discarded_positive= 1 empty_cycle_terms= 0
+GROUP K4_external_C4_covers_cut t= 3 mandatory= [] R= [1, 4, 2, 0] local_pos= 4 local_neg= 2 L= 2 discarded_positive= 0 empty_cycle_terms= 0
+GROUP K3_one_mandatory_gap t= 3 mandatory= [1] R= [0, 2, 6, 2] local_pos= 2 local_neg= 0 L= 2 discarded_positive= 0 empty_cycle_terms= 2
+ODD_OUTSIDE_GROUP positive= 8 negative= 9 signed= -1
+KNOWN_BLOCK_8_TO_9 reference= 0 unique= 8 unused= {((0, 3), (1, 2))}
+KNOWN_BLOCK_8_TO_9 reference= 1 unique= 8 unused= {((0, 2), (1, 3))}
+KNOWN_BLOCK_8_TO_9 reference= 2 unique= 8 unused= {((0, 1), (2, 3))}
+KNOWN_BLOCK_8_TO_9 reference= 3 unique= 8 unused= {((0, 1), (2, 3))}
+NINE_CODE_COLLISION 1 D= ((0, 1), (2, 3)) Y= (((0, 1), (2, 3), (4, 6)), (5,))
+NINE_CODE_COLLISION 2 D= ((0, 1, 2, 3),) Y= (((0, 1, 2, 3), (4, 6)), (5,))
+NINE_CODE_COLLISION 3 D= ((0, 1, 3, 2),) Y= (((0, 1, 3, 2), (4, 6)), (5,))
+NINE_CODE_COLLISION 4 D= ((0, 2), (1, 3)) Y= (((0, 2), (1, 3), (4, 6)), (5,))
+NINE_CODE_COLLISION 5 D= ((0, 2, 1, 3),) Y= (((0, 2, 1, 3), (4, 6)), (5,))
+NINE_CODE_COLLISION 6 D= ((0, 2, 3, 1),) Y= (((0, 2, 3, 1), (4, 6)), (5,))
+NINE_CODE_COLLISION 7 D= ((0, 3), (1, 2)) Y= (((0, 3), (1, 2), (4, 6)), (5,))
+NINE_CODE_COLLISION 8 D= ((0, 3, 1, 2),) Y= (((0, 3, 1, 2), (4, 6)), (5,))
+NINE_CODE_COLLISION 9 D= ((0, 3, 2, 1),) Y= (((0, 3, 2, 1), (4, 6)), (5,))
+SPECIFIC_8_CODE_COLLISION ((0, 1, 3, 2),)
+K4_RELEASE_FOURTH_EXTERNALLY_COVERED Q= (0, 1, 2) released= 1 recovered_block= [0, 1, 2, 3]
+K4_RELEASE_FOURTH_EXTERNALLY_COVERED Q= (4, 5, 6) released= 4 recovered_block= [3, 4, 5, 6]
+K4_RELEASE_FOURTH_EXTERNALLY_COVERED Q= (0, 1, 2) released= 1 recovered_block= [0, 1, 2, 3]
+K4_RELEASE_FOURTH_EXTERNALLY_COVERED Q= (4, 6, 5) released= 5 recovered_block= [3, 4, 5, 6]
+K4_RELEASE_FOURTH_EXTERNALLY_COVERED Q= (0, 2, 1) released= 2 recovered_block= [0, 1, 2, 3]
+K4_RELEASE_FOURTH_EXTERNALLY_COVERED Q= (4, 5, 6) released= 4 recovered_block= [3, 4, 5, 6]
+K4_RELEASE_FOURTH_EXTERNALLY_COVERED Q= (0, 2, 1) released= 2 recovered_block= [0, 1, 2, 3]
+K4_RELEASE_FOURTH_EXTERNALLY_COVERED Q= (4, 6, 5) released= 5 recovered_block= [3, 4, 5, 6]
+K4_RELEASE_CUT_VERTEX orientation= 0 released= 1 recovered_block= [0, 1, 2, 3]
+K4_RELEASE_CUT_VERTEX orientation= 1 released= 2 recovered_block= [0, 1, 2, 3]
+K4_RELEASE_PARENT_OUTSIDE_Q orientation= 0 released= 0 tail= (4, 5, 3)
+K4_RELEASE_PARENT_OUTSIDE_Q orientation= 1 released= 1 tail= (4, 5, 3)
+K4_RELEASE_OTHER_COMPONENT orientation= 0 released= 1 tail= (5, 3, 4)
+K4_RELEASE_OTHER_COMPONENT orientation= 1 released= 2 tail= (5, 3, 4)
+EVEN_COMPLETE_CAPACITY m= 4 negative_inputs= 8 single_cycle_targets= 6 deficit= 2
+EVEN_COMPLETE_CAPACITY m= 6 negative_inputs= 144 single_cycle_targets= 120 deficit= 24
+EVEN_COMPLETE_CAPACITY m= 8 negative_inputs= 5760 single_cycle_targets= 5040 deficit= 720
+EVEN_COMPLETE_CAPACITY m= 10 negative_inputs= 403200 single_cycle_targets= 362880 deficit= 40320
+RESULT: all specified targeted assertions completed; no graph-family enumeration performed.
+COMPLETED review_k4
+
+STDERR

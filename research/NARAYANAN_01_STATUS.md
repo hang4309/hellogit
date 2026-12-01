@@ -2,7 +2,8 @@
 
 **Date:** 2026-12-01 (UTC+8).  
 **Branch:** `narayanan-01-20261201`, based on main `f82d7321cad795548e12c22adcfe503092250e91`.  
-**Overall status:** arbitrary-size unrestricted conjecture **OPEN**. Complete arguments for specified graph classes; exact Lean statement and counting interpretations compiled. No priority claim.
+**Round 2 continuation baseline:** `62f27e2956b7d030751cbc0ae9c78a2b880706aa`.  
+**Overall status:** no proof of the unrestricted conjecture in this project. Complete arguments for the specified arbitrary-size subclasses; the exact Lean target and basic interpretations were compiled in round 1. No new Lean proof or priority claim.
 
 ## 1. Exact fixed target
 
@@ -28,45 +29,63 @@ Original sources: [MFO Report 1/2022, problem 12, printed pp.69–70](https://pu
 
 | Item | Mathematical scope | Status |
 |---|---|---|
-| Full target | All finite simple undirected graphs, all `n>=1` | **Unproved** |
-| Complement signed identity | Every finite simple graph, including auxiliary empty graph | Complete inclusion–exclusion derivation; also a corollary of existing Irving–Omar machinery |
-| Complement with pairwise vertex-disjoint odd cycles | Every `n`; condition is on **all simple odd cycles**, not a cycle basis | Complete signed-count injection and explicit recovery algorithm; partial theorem |
-| Co-bipartite graphs | Complement bipartite | Direct nonnegative specialization; strict unless `G` is complete |
-| Join and disjoint-union closure | The target holds on **every induced subgraph** of each input | Complete coefficientwise defect formulas; partial structural theorem |
-| Cographs | Constructed from single vertices by join/disjoint union, arbitrary size | Consequence of closure; equality exactly for complete nonempty graphs |
-| Spectral sufficient condition | `I+Adj(complement G)` has at most one strictly negative eigenvalue | Application of published identity, interlacing and Hadamard; partial theorem |
-| Lean statement and basic interpretations | Exact target as a `Prop`, count/weight equivalences, `n=1` | Actual Lean 4.36 compilation exit 0; no proof of the full target or the structural partial theorems |
-| Finite scripts | Explicit orientation/rotation/recovery/empty-set tests | Error-detection evidence only |
-| Originality | Identities and restricted-class consequences | **Unconfirmed**; no priority claim |
+| Full target | All finite simple undirected graphs, all `n>=1` | **Unproved here** |
+| Rooted block recovery, round 2 | Every block of `F=complement(G)` is bipartite or a single simple odd cycle; includes all cactus complements | Complete negative-to-nonempty-positive injection with explicit recovery; arbitrary `n` |
+| Single K4 block certificate, round 2 | One nonbipartite block, equal to K3 or K4, with arbitrary bipartite blocks; hereditary join closure permits one such block per F-component | Complete grouped count proof for arbitrary external size; **not** a unified release/absorb decoder |
+| K4 external-endpoint release, round 2 | Selected triangle lies in a K4 block B, and the residual path is empty or starts outside B | Complete local injection and recovery; **not** a theorem for all K4-block graphs |
+| Pure absorption no-go, round 2 | Even `m>=4`, F=K_m, only a single m-cycle allowed as output | Exact capacity obstruction `m(m-2)!>(m-1)!`; not a counterexample to the target |
+| Release/absorb composition no-go, round 2 | K4 and triangle joined by a bridge; fixed external state | All nine local full-cover absorption outputs already occur as release images; explicit seven-vertex mechanism counterexample |
+| First-round signed identity | Every finite simple graph, including auxiliary empty graph | Reused, not re-derived; credited to existing Irving–Omar machinery with an elementary proof in the branch |
+| First-round restricted results | Pairwise vertex-disjoint complement odd cycles; join/union closure; cographs; spectral criterion | Retained with their original hypotheses; odd-cycle-disjoint class is contained in the new block class |
+| Lean target and basic interpretations | Exact full target as a `Prop`, count/weight equivalences, `n=1` | Round-1 source and compilation evidence unchanged; **none of the round-2 structural proofs is formalized** |
+| Targeted programs | Explicit boundary, direction, recovery, and failed-rule controls | Diagnostic checks only, not arbitrary-size proof or graph enumeration |
+| Originality | All partial consequences and constructions | **Unconfirmed**; no claim of priority |
 
-The frozen mathematical drafts and their acceptance boundaries are reviewed separately in [the audit summary](../audit/narayanan01/REVIEW.md). These are fresh-context checks by the same model family, not human or external peer review. The argument itself, not the examples, is what supports the arbitrary-size partial results.
+The [round-2 audit](../audit/narayanan01/round2/README.md) binds the frozen drafts, separate fresh-context reviews, publication edits and checks. These are same-model, role-separated checks, not human or external peer review. The [first-round audit](../audit/narayanan01/REVIEW.md) and its manifest are historical records bound to commit `62f27e2`, not new validation of files changed in this round.
 
-## 3. Main structural result: a recoverable cancellation
+## 3. The hard point now closed at cut vertices
 
-Write `F=complement(G)` and `A_F=Adj(F)`. The exact identity is
+Use the established signed identity, with `F=complement(G)`:
 
 \[
-C(G)=\sum_{S\subseteq V}(-1)^{|S|}\operatorname{per}(A_F[S])H(G[V\setminus S]).
+C(G)-H(G)=|\mathcal P_+|-|\mathcal P_-|.
 \tag{1}
 \]
 
-The empty-set summand is `H(G)`. Regard every remaining summand as a configuration consisting of disjoint directed `F`-cycles (including 2-cycles) on `S`, and a Hamilton ordering of `G[V\S]`. Then
+A configuration consists of disjoint directed F-cycles of length at least two and an ordered G-path on the remaining vertices. The positive class requires a **nonempty even** covered set; the negative class has an odd covered set. The empty-cycle term is already H(G) and cannot be used as an output.
+
+### 3.1 Rooted block ownership preserves the missing information
+
+Assume every F-block is bipartite or a single simple odd cycle. A selected odd cycle Q in a negative configuration is therefore an entire odd-cycle block. Use the incidence forest whose nodes are all vertices and all blocks, with each block joined to its vertices. Fix a total order once and for all.
+
+If the original residual path P starts at r, root its F-component at r; root all other components at their smallest vertex. If P is empty, use the smallest-vertex root in every component. Let a_P(Q) be the unique parent vertex of the block Q. All vertices of Q except a_P(Q) are children of Q. If P is nonempty, all of them are G-neighbors of r: an F-edge rv would make v the rootward entry into Q, forcing v=a_P(Q).
+
+Choose the first two vertices of Q minus its parent vertex and use the direction of Q to choose v. Replace Q by the unique perfect matching of the path Q-v, interpreted as 2-cycles, and prepend v to P. The covered count decreases by one and at least two vertices remain covered.
+
+**Recovery is in this order:** read v from the output path; delete v to recover the entire original ordered P; rebuild the roots from P; read the unique parent block of v, which is Q; recompute the two candidates to recover the direction; replace the matching on Q-v by that directed Q. No extra annotation is stored in the output. A released cut vertex may have arbitrarily many child blocks and still has only one parent block.
+
+This supplies a left inverse and hence an injection for every n. It includes arbitrary odd cycles meeting at cut vertices, arbitrary block-tree depth, and arbitrary bipartite blocks. [Full proof and inverse](NARAYANAN_01_BLOCK_RECOVERY.md).
+
+The old butterfly collision is explicitly removed. For triangles 012 and 034 sharing 0, with P empty and root 0, the four oriented inputs release 1, 2, 3, 4 respectively. None releases 0. The corresponding outputs are `(02),(34);[1]`, `(01),(34);[2]`, `(04),(12);[3]`, and `(03),(12);[4]`.
+
+### 3.2 K4: a separate unbounded count certificate
+
+The same rooted-cycle-block theorem does **not** include K4. For Q a triangle and r its remaining vertex, no Q-vertex can be prepended to r in G.
+
+A separate theorem handles a distinguished K4 block B when every other F-block is bipartite. Fix the outside cycle family D, which then has even sign, and the outside word sigma obtained by deleting B-vertices from P. The word is allowed to have bad G-adjacencies: those internal slots must receive B-vertices. Let t<=4 be the available B-vertices and R_j the number of ways to insert j distinct available vertices in distinct eligible slots while filling every bad slot. At most one B-vertex goes in a slot, since B is a clique in F.
+
+The signed differences using a nonempty internal cycle family are
 
 \[
-C(G)-H(G)=|\mathcal P_+|-|\mathcal P_-|,
+L_2=R_0,\qquad L_3=R_1-2R_0,\qquad
+L_4=9R_0+R_2-2R_1.
 \]
 
-where positive configurations cover a **nonempty even** number of vertices and negative ones cover an odd number. An injection into the empty-cycle contribution would not suffice; that term has already been subtracted.
+Every outside vertex has at most one F-neighbor in B. This makes each endpoint slot eligible for at least three vertices when t=4, and each internal slot for at least two. The slot inequalities prove L_t>=0 for **every length and ordering of sigma**, including words that are not paths before insertion. The nine full B-covers are six directed 4-cycles and three double transpositions; the matching states supply the missing capacity at bare K4, where the comparison is 9>=8.
 
-Assume all simple odd cycles of `F` are pairwise vertex-disjoint. In a negative configuration choose its first odd cycle `Q` in a fixed label order. Encode its two directions as 0 and 1. Every vertex `r` outside `Q` has at most one `F`-neighbor on `Q`: two such neighbors and the odd-length arc of `Q` would create a second odd cycle intersecting `Q`.
+All negative configurations appear in these groups. Every positive term used has an internal cycle and thus nonempty coverage. Additional empty-internal-cycle states have even external sign and can be discarded. This proves the arbitrary-size subclass without claiming a reversible block-tree composition. [Complete certificate, including mandatory slots and nonempty coverage](NARAYANAN_01_K4_BLOCK_CERTIFICATE.md).
 
-Consequently, for a nonempty residual path with first vertex `r`, at least two vertices of `Q` are `G`-neighbors of `r`. Choose the first two by label, and use the cycle direction to pick one vertex `v`. If the path is empty, choose the first two vertices of `Q` directly. Prepend `v` to the path and replace `Q-v` by the consecutive-edge perfect matching of its even-length path, interpreted as 2-cycles. The covered set loses one vertex and remains nonempty.
-
-**Recovery:** the new path's first vertex `v` lies in a unique odd cycle of the fixed graph `F`, which identifies `Q`. Delete `v`, recompute the two candidates, recover the direction from which candidate `v` was, and replace the matching on `Q-v` by that directed cycle. All other cycles remain unchanged. This recovers the whole input, proving injectivity for every `n`.
-
-[Full proof, conventions, and provenance](NARAYANAN_01_COMPLEMENT_CANCELLATION.md).
-
-Equation (1) is credited to a specialization/inversion of [Irving–Omar, arXiv:2412.10572v3, Lemma 1](https://arxiv.org/html/2412.10572v3); the branch also supplies a direct inclusion–exclusion proof. It is not advertised as a newly discovered identity.
+For a selected K4 triangle whose path starts **outside** its block, a local extension of the parent-block map is reversible: the parent block of the output head identifies B, and the unique 2-cycle entirely in B identifies the other two vertices of Q. This is a local lemma only. [Proof and limits](NARAYANAN_01_LOCAL_SWITCHING_OBSTRUCTIONS.md).
 
 ## 4. Join closure and cographs
 
@@ -118,26 +137,19 @@ Therefore `det(M[S])<=1` for every principal submatrix is sufficient. It follows
 
 This is a sufficient condition, **not** a property of all graphs. For `G=C_5`, `det(M)=3`, whereas `C(G)=13` and `H(G)=10`. The termwise shortcut fails; the original inequality does not.
 
-## 6. Exact open frontier and failed extensions
+## 6. The first unclosed obligation: compose the moves without losing the acted-on block
 
-The full target would follow from an injection `P_- -> P_+` in (1) for arbitrary `F`. The present construction leaves two unresolved cases when odd cycles intersect:
+Overlap at cut vertices is now resolved for the block class in Section 3.1. Overlap inside a general nonbipartite block is not resolved. In particular, neither the K4 certificate nor its local decoder has been combined with the release map into a collision-free global map.
 
-1. **No legal released vertex:** `F=K_4`, a directed triangle `Q`, and the fourth vertex as the residual singleton path. The path endpoint has no `G`-neighbor in `Q`, so prepending a cycle vertex is impossible.
-2. **Lost cycle identity / an actual collision:** let `F` have triangles `012` and `034` sharing only vertex 0. The two negative configurations `((012),(34); empty path)` and `((034),(12); empty path)` both map under the unmodified rule to `((12),(34); [0])`. Thus the first path vertex no longer identifies the removed cycle. This collision is recorded by the fresh-context review; it is outside the theorem's hypotheses.
+Three exact obstructions delimit the next step:
 
-Neither example refutes the original inequality. They refute attempts to remove the current construction's hypotheses without adding information.
+1. **Pure single-cycle absorption is impossible on an unbounded family.** For even m>=4 and F=K_m, an (m-1)-cycle plus its remaining singleton path gives m(m-2)! negative inputs, but only (m-1)! directed m-cycle outputs. The first case is K4: 8>6. The original inequality holds on these graphs; the specified operation cannot be injective.
+2. **Adding all matching codes still does not compose with existing release images.** Let F have K4 block 0123, triangle 456, and bridge 3–4. For each of the nine even full covers D of 0123, the negative input `A_D=(D,(456);empty)` releases 5 by the parent-block rule and produces `Y_D=(D,(46);[5])`. The other negative input `B_in=((123),(46);[0,5])` has no front-release option in its K4. Any absorption that leaves `(46)` and the suffix `[5]` unchanged and fully covers 0123 must land at one of these nine Y_D, all already occupied. Both inputs have only one odd cycle, so merely changing the priority of odd-cycle selection does not fix the problem.
+3. **Unsigned local certificates do not automatically iterate.** For two K4 blocks sharing a cut vertex, fix an outside directed triangle in the second block and an empty outside word. The first block's local surplus is 9-8=1, but the odd outside cycle reverses its sign: the fixed group has 9 negative states and 8 positive states. It is not a counterexample to the total inequality, but it refutes an unqualified blockwise multiplication argument.
 
-One candidate operation is to absorb the first residual-path vertex into an odd cycle, producing an even cycle instead of releasing a vertex. Its sign changes correctly, but no invariant currently recovers the absorbed vertex, original odd cycle, insertion edge, and path order while also avoiding collisions with the release operation. **This is the first unclosed constructive condition.**
+The next constructive obligation is a **signed boundary invariant or a reversible chain of reassignments** that distinguishes “this block absorbed the old path head” from “this block was already evenly covered while another block released a vertex.” It must recover the affected block, original cycle and orientation, original ordered path, and all other cycles, while keeping the target coverage nonempty. It must also survive the seven-vertex collision above and odd external cycle families. No such general invariant or termination argument has been proved.
 
-A separate impossible shortcut is to require the output permutation to use only the edges of its input Hamilton path. All such outputs are involutions; on `K_3` there are 6 input orders but only 4 involutions. A successful full injection must sometimes use graph edges outside the input path.
-
-Consequences for any minimum-size counterexample, if one exists:
-
-- `G` and its complement are both connected;
-- the complement has two intersecting simple odd cycles;
-- `I+Adj(complement G)` has at least two strictly negative eigenvalues.
-
-These necessary conditions follow from the accepted partial results; they are not an existence claim or a finite-search result.
+The separate first-round path-edge-only no-go and the full-cross-edge requirement for join closure remain unchanged. Do not infer a result for arbitrary directed matrices, zero diagonals, or real weights from any of these constructions.
 
 ## 7. Lean correspondence and compiled scope
 
@@ -155,11 +167,14 @@ The file proves `loopedAdjacency G = 1 + G.adjMatrix ℕ`, both indicator/count 
 - Actual author source compilation and axiom audit both exited 0.
 - All 11 audited interpretation/boundary lemmas use only `propext`, `Classical.choice`, `Quot.sound`.
 - [Actual command/output log](../audit/narayanan01/lean_compile.log), [environment and reproduction](../audit/narayanan01/lean_environment.md), and [audit source](../audit/narayanan01/lean_axioms.lean).
-- The complement cancellation, join closure, and spectral corollaries have **not** been formalized in Lean.
+- The complement cancellation, join closure, spectral corollaries, rooted block recovery and K4 certificate have **not** been formalized in Lean.
+- Round 2 did not alter or recompile `Narayanan01.lean`; its SHA256 still matches the actually compiled round-1 source: `7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9`.
 - No existing Main/CRIM target or CI workflow was changed or run by this checkpoint.
 
 ## 8. Next task
 
-Remain on this branch and this exact 0/1 target. First develop and disprove/test candidate recovery invariants for the release/absorb operations in the two explicit overlapping-cycle obstructions above. Use the signed identity and join reductions already proved. Do not repeat the co-bipartite argument, replace the theorem by a finite bound, or expand enumeration tables as a substitute for an invariant.
+Remain on `narayanan-01-20261201` and the exact arbitrary-size symmetric 0/1 target. Start from the seven-vertex bridge collision in Section 6, not from the now-closed butterfly problem. Seek an operation that can reassign some existing release images or retain a signed boundary state. A proof of local capacity without recoverable block selection is insufficient.
 
-The original all-graph statement remains open in this checkpoint even if all scripts and the statement module compile. No direct Hamilton-order-to-legal-permutation injection for arbitrary graphs has been constructed.
+Read the latest HANDOFF and new issues first. Do not repeat first-round source checks or expand finite graph tables. Keep main, Draft PR #5, existing Lean modules and workflows unchanged. Publish only statements with their exact scope, actual verification status, and first unclosed obligation.
+
+The original all-graph statement remains unproved in this checkpoint. No direct Hamilton-order-to-legal-permutation injection for arbitrary graphs has been constructed.

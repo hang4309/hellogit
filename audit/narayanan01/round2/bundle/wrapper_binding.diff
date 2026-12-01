@@ -1,0 +1,29 @@
+--- review_block/independent_checks.py (raw)
++++ review_block/independent_checks.py (in-memory)
+@@ -8,7 +8,7 @@
+ from hashlib import sha256
+ from pathlib import Path
+ 
+-SOURCE = Path('/workspace/scratch/3db789d8a59e/round2_cactus/CACTUS_BLOCK_INJECTION.md')
++SOURCE = Path('/workspace/scratch/3db789d8a59e/open-math-research/audit/narayanan01/round2/frozen/block_recovery.author.md')
+ EXPECTED = 'ae463c30741fa49f427baeae58511419ffd51591ebc3c64eac58957e5e3ea563'
+ 
+ 
+--- review_k4/targeted_review.py (raw)
++++ review_k4/targeted_review.py (in-memory)
+@@ -6,11 +6,11 @@
+ import hashlib
+ from pathlib import Path
+ 
+-ROOT = Path('/workspace/scratch/3db789d8a59e')
++ROOT = Path('/workspace/scratch/3db789d8a59e/open-math-research')
+ EXPECTED = {
+-    'round2_encoding/K4_BLOCK_CERTIFICATE.md': 'be517e9a051fe75602c5b4a9628940753c1f82779822fa218e6996e856d8147c',
+-    'round2_switching/LOCAL_SWITCHING_REPORT.md': 'b08be0bc6a270201dab28070a068099c9399d15148f85b8aacaada9ff69408ae',
+-    'round2_cactus/CACTUS_BLOCK_INJECTION.md': 'ae463c30741fa49f427baeae58511419ffd51591ebc3c64eac58957e5e3ea563',
++    'audit/narayanan01/round2/frozen/k4_certificate.author.md': 'be517e9a051fe75602c5b4a9628940753c1f82779822fa218e6996e856d8147c',
++    'audit/narayanan01/round2/frozen/local_switching.author.md': 'b08be0bc6a270201dab28070a068099c9399d15148f85b8aacaada9ff69408ae',
++    'audit/narayanan01/round2/frozen/block_recovery.author.md': 'ae463c30741fa49f427baeae58511419ffd51591ebc3c64eac58957e5e3ea563',
+ }
+ 
+ def edge(a, b):

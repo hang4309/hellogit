@@ -1,0 +1,55 @@
+--- audit/narayanan01/round2/frozen/block_recovery.author.md
++++ research/NARAYANAN_01_BLOCK_RECOVERY.md
+@@ -1,6 +1,8 @@
+-# Round 2: root the block tree at the remaining path endpoint
++# Narayanan 0/1: recovering intersecting odd-cycle blocks
+ 
+-Status: proposed proof with an explicit inverse, not an independent review or a formal verification. All files in this directory are temporary research artifacts. This is a partial theorem for arbitrary vertex count, not a proof of the full Narayanan 0/1 claim.
++Status: complete partial mathematical proof for arbitrary vertex count, with an explicit inverse. A fresh-context reviewer found no P0/P1 defect within the stated scope; see the [round-2 audit](../audit/narayanan01/round2/README.md). This is not a proof for all graphs and is not Lean formalized. No originality claim.
++
++Continuation from `narayanan-01-20261201@62f27e2956b7d030751cbc0ae9c78a2b880706aa`. The signed identity is reused from the [first-round complement note](NARAYANAN_01_COMPLEMENT_CANCELLATION.md), not re-derived here.
+ 
+ ## Result
+ 
+@@ -97,7 +99,7 @@
+ 
+ ## Targeted checks and boundary review
+ 
+-The companion script `targeted_checks.py` tests 14 deliberately selected configurations from six graph constructions; it does not enumerate all configurations or graph orders. For each selected input, it derives the block decomposition, constructs the rooted forest, checks both output validity and exact recovery, and checks that the selected inputs for the same graph have different outputs. The checked constructions are: the four directed butterfly inputs with empty path; a triangle with an endpoint attached at a vertex different from its fixed minimum root; an endpoint in another F-component; a triangle with child triangles attached at all three vertices, for both empty and nonempty paths; and a triangle attached to a K2,3 bipartite block. The observed output is in `targeted_results.txt`.
++The [companion script](../audit/narayanan01/round2/author_block/targeted_checks.py) tests 14 deliberately selected configurations from six graph constructions; it does not enumerate all configurations or graph orders. For each selected input, it derives the block decomposition, constructs the rooted forest, checks both output validity and exact recovery, and checks that the selected inputs for the same graph have different outputs. The checked constructions are: the four directed butterfly inputs with empty path; a triangle with an endpoint attached at a vertex different from its fixed minimum root; an endpoint in another F-component; a triangle with child triangles attached at all three vertices, for both empty and nonempty paths; and a triangle attached to a K2,3 bipartite block. The observed output is in [targeted_results.txt](../audit/narayanan01/round2/author_block/targeted_results.txt).
+ 
+ The requested boundary conditions are covered by the proof as follows:
+ 
+--- audit/narayanan01/round2/frozen/k4_certificate.author.md
++++ research/NARAYANAN_01_K4_BLOCK_CERTIFICATE.md
+@@ -1,8 +1,8 @@
+ # A single K4 block with arbitrary bipartite attachments
+ 
+-Status: a mathematical proof proposal for an arbitrary-size subclass, not a proof of the full Narayanan inequality. The argument below is a grouped signed-count proof. It does **not** supply a local reversible map that composes over an arbitrary tree of nonbipartite blocks. No novelty claim or new literature search is made.
+-
+-The signed configuration identity and cycle conventions are those in `open-math-research/research/NARAYANAN_01_COMPLEMENT_CANCELLATION.md`.
++Status: a complete grouped signed-count proof for the stated arbitrary-size subclass; a separate fresh-context mathematical review found no P0/P1 defect within this scope. This is not a proof of the full Narayanan inequality. It does **not** supply a local reversible map that composes over an arbitrary tree of nonbipartite blocks. No novelty claim or new literature search is made.
++
++The signed configuration identity and cycle conventions are those in the [first-round complement note](NARAYANAN_01_COMPLEMENT_CANCELLATION.md). Publication/review scope is recorded in the [round-2 audit](../audit/narayanan01/round2/README.md).
+ 
+ ## 1. Theorem and scope
+ 
+@@ -182,7 +182,7 @@
+ 
+ The theorem above and the earlier bipartite-complement result prove the inequality on every induced subgraph of each connected component's complement. Distinct connected components of F correspond to a graph join in G. The previously proved hereditary join closure therefore yields the inequality for this whole class, with no bound on the number of components.
+ 
+-This conclusion uses the exact join closure in `open-math-research/research/NARAYANAN_01_JOIN_CLOSURE.md`. It does **not** allow several K4 blocks in the same connected component merely from the present certificate.
++This conclusion uses the exact join closure in [the first-round join note](NARAYANAN_01_JOIN_CLOSURE.md). It does **not** allow several K4 blocks in the same connected component merely from the present certificate.
+ 
+ ## 6. Why the certificate does not automatically compose over a block tree
+ 
+--- audit/narayanan01/round2/frozen/local_switching.author.md
++++ research/NARAYANAN_01_LOCAL_SWITCHING_OBSTRUCTIONS.md
+@@ -1,6 +1,6 @@
+ # 第二轮局部交换报告
+ 
+-状态：数学提案者的局部论证与路线反例；未声称外部独立验证，未作 Lean 形式化。没有证明一般猜想，也没有证明所有含 K4 块的补图都满足猜想。本文件只写入指定临时目录。
++状态：局部恢复引理与严格路线反例；新上下文审阅未发现限定范围内的 P0/P1 阻塞，未作 Lean 形式化，也不声称外部同行评审。没有证明一般猜想，也没有证明所有含 K4 块的补图都满足猜想。审查范围与原稿哈希见[第二轮复核记录](../audit/narayanan01/round2/README.md)。
+ 
+ ## 0. 固定模型
+ 

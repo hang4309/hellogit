@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/3db789d8a59e/round2_verify_bundle/verify_bundle.py", line 73, in <module>
+    run(['git', 'diff', '--check', BASE])
+  File "/workspace/scratch/3db789d8a59e/round2_verify_bundle/verify_bundle.py", line 45, in run
+    assert p.returncode == 0, commands[-1]
+           ^^^^^^^^^^^^^^^^^
+AssertionError: {'cwd': '/workspace/scratch/3db789d8a59e/open-math-research', 'argv': ['git', 'diff', '--check', '62f27e2956b7d030751cbc0ae9c78a2b880706aa'], 'exit_code': 2, 'stdout': 'research/NARAYANAN_01_STATUS.md:5: trailing whitespace.\n+**Round 2 continuation baseline:** `62f27e2956b7d030751cbc0ae9c78a2b880706aa`.  \n', 'stderr': ''}

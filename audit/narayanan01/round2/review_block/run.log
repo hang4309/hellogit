@@ -1,0 +1,42 @@
+INPUT_SHA256 ae463c30741fa49f427baeae58511419ffd51591ebc3c64eac58957e5e3ea563 MATCH True
+
+GRAPH butterfly_four_directions_empty_path n 5 blocks [[0, 1, 2], [0, 3, 4]] incidence_components 1
+CASE Q012_forward INPUT (((0, 1, 2), (3, 4)), ()) OUTPUT (((0, 2), (3, 4)), (1,)) FACTS {'Q': [0, 1, 2], 'attachment': 0, 'candidates': [1, 2], 'direction': 0, 'roots': (0,), 'covered_out': 4, 'released_child_blocks': 0} recovery=exact output-path-root-parent=None
+CASE Q012_reverse INPUT (((0, 2, 1), (3, 4)), ()) OUTPUT (((0, 1), (3, 4)), (2,)) FACTS {'Q': [0, 1, 2], 'attachment': 0, 'candidates': [1, 2], 'direction': 1, 'roots': (0,), 'covered_out': 4, 'released_child_blocks': 0} recovery=exact output-path-root-parent=None
+CASE Q034_forward INPUT (((0, 3, 4), (1, 2)), ()) OUTPUT (((0, 4), (1, 2)), (3,)) FACTS {'Q': [0, 3, 4], 'attachment': 0, 'candidates': [3, 4], 'direction': 0, 'roots': (0,), 'covered_out': 4, 'released_child_blocks': 0} recovery=exact output-path-root-parent=None
+CASE Q034_reverse INPUT (((0, 4, 3), (1, 2)), ()) OUTPUT (((0, 3), (1, 2)), (4,)) FACTS {'Q': [0, 3, 4], 'attachment': 0, 'candidates': [3, 4], 'direction': 1, 'roots': (0,), 'covered_out': 4, 'released_child_blocks': 0} recovery=exact output-path-root-parent=None
+DISTINCT_OUTPUTS 4 / 4
+
+GRAPH endpoint_changes_attachment_away_from_minimum n 4 blocks [[0, 1, 2], [1, 3]] incidence_components 1
+CASE forward INPUT (((0, 1, 2),), (3,)) OUTPUT (((1, 2),), (0, 3)) FACTS {'Q': [0, 1, 2], 'attachment': 1, 'candidates': [0, 2], 'direction': 0, 'roots': (3,), 'covered_out': 2, 'released_child_blocks': 0} recovery=exact output-path-root-parent=None
+CASE reverse INPUT (((0, 2, 1),), (3,)) OUTPUT (((0, 1),), (2, 3)) FACTS {'Q': [0, 1, 2], 'attachment': 1, 'candidates': [0, 2], 'direction': 1, 'roots': (3,), 'covered_out': 2, 'released_child_blocks': 0} recovery=exact output-path-root-parent=None
+DISTINCT_OUTPUTS 2 / 2
+
+GRAPH other_component_and_different_path_tails n 5 blocks [[2, 3, 4]] incidence_components 3
+CASE tail01_forward INPUT (((2, 3, 4),), (0, 1)) OUTPUT (((2, 4),), (3, 0, 1)) FACTS {'Q': [2, 3, 4], 'attachment': 2, 'candidates': [3, 4], 'direction': 0, 'roots': (0, 1, 2), 'covered_out': 2, 'released_child_blocks': 0} recovery=exact output-path-root-parent=None
+CASE tail01_reverse INPUT (((2, 4, 3),), (0, 1)) OUTPUT (((2, 3),), (4, 0, 1)) FACTS {'Q': [2, 3, 4], 'attachment': 2, 'candidates': [3, 4], 'direction': 1, 'roots': (0, 1, 2), 'covered_out': 2, 'released_child_blocks': 0} recovery=exact output-path-root-parent=None
+CASE tail10_forward INPUT (((2, 3, 4),), (1, 0)) OUTPUT (((2, 4),), (3, 1, 0)) FACTS {'Q': [2, 3, 4], 'attachment': 2, 'candidates': [3, 4], 'direction': 0, 'roots': (0, 1, 2), 'covered_out': 2, 'released_child_blocks': 0} recovery=exact output-path-root-parent=None
+CASE tail10_reverse INPUT (((2, 4, 3),), (1, 0)) OUTPUT (((2, 3),), (4, 1, 0)) FACTS {'Q': [2, 3, 4], 'attachment': 2, 'candidates': [3, 4], 'direction': 1, 'roots': (0, 1, 2), 'covered_out': 2, 'released_child_blocks': 0} recovery=exact output-path-root-parent=None
+DISTINCT_OUTPUTS 4 / 4
+
+GRAPH every_Q_vertex_is_a_cut_vertex_and_v_has_two_children n 11 blocks [[0, 1, 2], [0, 3, 4], [1, 5, 6], [1, 9, 10], [2, 7, 8]] incidence_components 1
+CASE forward INPUT (((0, 1, 2), (3, 4), (5, 6), (7, 8), (9, 10)), ()) OUTPUT (((0, 2), (3, 4), (5, 6), (7, 8), (9, 10)), (1,)) FACTS {'Q': [0, 1, 2], 'attachment': 0, 'candidates': [1, 2], 'direction': 0, 'roots': (0,), 'covered_out': 10, 'released_child_blocks': 2} recovery=exact output-path-root-parent=None
+CASE reverse INPUT (((0, 2, 1), (3, 4), (5, 6), (7, 8), (9, 10)), ()) OUTPUT (((0, 1), (3, 4), (5, 6), (7, 8), (9, 10)), (2,)) FACTS {'Q': [0, 1, 2], 'attachment': 0, 'candidates': [1, 2], 'direction': 1, 'roots': (0,), 'covered_out': 10, 'released_child_blocks': 1} recovery=exact output-path-root-parent=None
+DISTINCT_OUTPUTS 2 / 2
+
+GRAPH noncactus_bipartite_block_with_preserved_directed_even_cycle n 8 blocks [[0, 1, 2, 3, 4, 5], [0, 6, 7]] incidence_components 1
+CASE forward INPUT (((0, 6, 7), (1, 3, 2, 4)), (5,)) OUTPUT (((0, 7), (1, 3, 2, 4)), (6, 5)) FACTS {'Q': [0, 6, 7], 'attachment': 0, 'candidates': [6, 7], 'direction': 0, 'roots': (5,), 'covered_out': 6, 'released_child_blocks': 0} recovery=exact output-path-root-parent=None
+CASE reverse INPUT (((0, 7, 6), (1, 3, 2, 4)), (5,)) OUTPUT (((0, 6), (1, 3, 2, 4)), (7, 5)) FACTS {'Q': [0, 6, 7], 'attachment': 0, 'candidates': [6, 7], 'direction': 1, 'roots': (5,), 'covered_out': 6, 'released_child_blocks': 0} recovery=exact output-path-root-parent=None
+DISTINCT_OUTPUTS 2 / 2
+
+GRAPH three_selected_odd_cycles_and_changed_unselected_orientation n 9 blocks [[0, 1, 2], [2, 3], [3, 4, 5], [5, 6], [6, 7, 8]] incidence_components 1
+CASE remaining_orientation0 INPUT (((0, 1, 2), (3, 4, 5), (6, 7, 8)), ()) OUTPUT (((0, 2), (3, 4, 5), (6, 7, 8)), (1,)) FACTS {'Q': [0, 1, 2], 'attachment': 0, 'candidates': [1, 2], 'direction': 0, 'roots': (0,), 'covered_out': 8, 'released_child_blocks': 0} recovery=exact output-path-root-parent=None
+CASE remaining_orientation1 INPUT (((0, 1, 2), (3, 5, 4), (6, 7, 8)), ()) OUTPUT (((0, 2), (3, 5, 4), (6, 7, 8)), (1,)) FACTS {'Q': [0, 1, 2], 'attachment': 0, 'candidates': [1, 2], 'direction': 0, 'roots': (0,), 'covered_out': 8, 'released_child_blocks': 0} recovery=exact output-path-root-parent=None
+DISTINCT_OUTPUTS 2 / 2
+
+BOUNDARY n=1 incidence_isolated_vertex=True negative_domain_empty=True
+EXCLUDED diamond blocks [[0, 1, 2, 3]] triangle_Q_is_block=False G_neighbors_of_r_on_Q [0]
+EXCLUDED K4 blocks [[0, 1, 2, 3]] triangle_Q_is_block=False G_neighbors_of_r_on_Q []
+
+OBSERVED_COUNTS {'configurations': 16, 'graphs_with_configurations': 6}
+SCOPE targeted configurations only; no all-graph or all-n enumeration; no Lean run.

@@ -1,0 +1,213 @@
+{
+  "scope": "mechanical artifact verification only",
+  "started_utc": "2026-12-01T05:16:54.644388+00:00",
+  "input_manifest": {
+    "path": "audit/narayanan01/round2/VERIFY_INPUT_SHA256SUMS.txt",
+    "sha256": "dd6544684bf6e367257af016886be067f88fde5aec2936541dfb022dc0de6f94",
+    "entry_count": 25,
+    "all_ok": true
+  },
+  "nonblocking_whitespace_check": {
+    "cwd": "/workspace/scratch/3db789d8a59e/open-math-research",
+    "argv": [
+      "git",
+      "diff",
+      "--check",
+      "62f27e2956b7d030751cbc0ae9c78a2b880706aa"
+    ],
+    "exit_code": 2,
+    "stdout": "research/NARAYANAN_01_STATUS.md:5: trailing whitespace.\n+**Round 2 continuation baseline:** `62f27e2956b7d030751cbc0ae9c78a2b880706aa`.  \n",
+    "stderr": ""
+  },
+  "local_git_scope": {
+    "head": "62f27e2956b7d030751cbc0ae9c78a2b880706aa",
+    "branch": "narayanan-01-20261201",
+    "main_ref": "f82d7321cad795548e12c22adcfe503092250e91",
+    "tracked_changed": [
+      "HANDOFF.md",
+      "research/NARAYANAN_01_STATUS.md"
+    ],
+    "untracked_allowed_paths": [
+      "audit/narayanan01/round2/README.md",
+      "audit/narayanan01/round2/VERIFY_INPUT_SHA256SUMS.txt",
+      "audit/narayanan01/round2/author_block/targeted_checks.py",
+      "audit/narayanan01/round2/author_block/targeted_results.txt",
+      "audit/narayanan01/round2/frozen/block_recovery.author.md",
+      "audit/narayanan01/round2/frozen/k4_certificate.author.md",
+      "audit/narayanan01/round2/frozen/local_switching.author.md",
+      "audit/narayanan01/round2/initial_state.json",
+      "audit/narayanan01/round2/publication_edits.diff",
+      "audit/narayanan01/round2/reproduce.py",
+      "audit/narayanan01/round2/review_block/REVIEW.md",
+      "audit/narayanan01/round2/review_block/independent_checks.py",
+      "audit/narayanan01/round2/review_block/publication_addendum.md",
+      "audit/narayanan01/round2/review_block/run.log",
+      "audit/narayanan01/round2/review_k4/REVIEW.md",
+      "audit/narayanan01/round2/review_k4/publication_addendum.md",
+      "audit/narayanan01/round2/review_k4/targeted_review.log",
+      "audit/narayanan01/round2/review_k4/targeted_review.py",
+      "research/NARAYANAN_01_BLOCK_RECOVERY.md",
+      "research/NARAYANAN_01_K4_BLOCK_CERTIFICATE.md",
+      "research/NARAYANAN_01_LOCAL_SWITCHING_OBSTRUCTIONS.md"
+    ],
+    "protected_lean_and_workflow_files": [
+      {
+        "path": ".github/workflows/gupta-d10-s5.yml",
+        "sha256": "775fcf4c8c4474aa9bc8899b9310fe0032499a5d0bd63276051af93e689c9f23",
+        "identical_to_round1_baseline": true
+      },
+      {
+        "path": ".github/workflows/lean.yml",
+        "sha256": "79b973756b4b12df5b07e2bda18330440ac1bb76feef71c6aa373c057062a030",
+        "identical_to_round1_baseline": true
+      },
+      {
+        "path": "Audit.lean",
+        "sha256": "8fa0f0edd3b28803edeeabd7eecd3c97398809664ca43f70e3296aa6a4964c2d",
+        "identical_to_round1_baseline": true
+      },
+      {
+        "path": "Main.lean",
+        "sha256": "97c41d8e7796901625fdc3861a4ef481d466f51ad61a018db3839b51938bc6f7",
+        "identical_to_round1_baseline": true
+      },
+      {
+        "path": "Narayanan01.lean",
+        "sha256": "7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9",
+        "identical_to_round1_baseline": true
+      },
+      {
+        "path": "audit/full_statement/remote_frozen/Audit.lean",
+        "sha256": "7077fe65f2e0c0b3c98958d0d8a3e607e48b8ec071c8929973aa555257a6c5a2",
+        "identical_to_round1_baseline": true
+      },
+      {
+        "path": "audit/full_statement/remote_frozen/Main.lean",
+        "sha256": "ca10d889038dcf706f96684791765b38e1e7ce755cf7f55d827df2ea2d8420ed",
+        "identical_to_round1_baseline": true
+      },
+      {
+        "path": "audit/full_statement/remote_frozen/lakefile.lean",
+        "sha256": "dc03a97b1f9d3c8519e572c9c0b064880bbfaa64fef436718c4fa4930c02be79",
+        "identical_to_round1_baseline": true
+      },
+      {
+        "path": "audit/full_statement/revision2_frozen/Audit.lean",
+        "sha256": "8fa0f0edd3b28803edeeabd7eecd3c97398809664ca43f70e3296aa6a4964c2d",
+        "identical_to_round1_baseline": true
+      },
+      {
+        "path": "audit/full_statement/revision2_frozen/Main.lean",
+        "sha256": "a2dae84c0632e6ea9fdf3a144d64c5e91d94eae63cdda8de6a380a0cf5dfad4d",
+        "identical_to_round1_baseline": true
+      },
+      {
+        "path": "audit/full_statement/revision3_frozen/Audit.lean",
+        "sha256": "8fa0f0edd3b28803edeeabd7eecd3c97398809664ca43f70e3296aa6a4964c2d",
+        "identical_to_round1_baseline": true
+      },
+      {
+        "path": "audit/full_statement/revision3_frozen/Main.lean",
+        "sha256": "97c41d8e7796901625fdc3861a4ef481d466f51ad61a018db3839b51938bc6f7",
+        "identical_to_round1_baseline": true
+      },
+      {
+        "path": "audit/full_statement/revision3_frozen/lakefile.lean",
+        "sha256": "dc03a97b1f9d3c8519e572c9c0b064880bbfaa64fef436718c4fa4930c02be79",
+        "identical_to_round1_baseline": true
+      },
+      {
+        "path": "audit/narayanan01/lean_axioms.lean",
+        "sha256": "b231a5f7ff293215590c3edb323f75a7fab2c336bbcb7471d8edcb8f773b9712",
+        "identical_to_round1_baseline": true
+      },
+      {
+        "path": "audit/narayanan01/verify_lean_scope/AllDeclarations.lean",
+        "sha256": "3da77dbcba123be041ca389e956b7c08e00fecb8844ad71fc25197c6f1b2f2b4",
+        "identical_to_round1_baseline": true
+      },
+      {
+        "path": "audit/narayanan01/verify_lean_scope/ScopeChecks.lean",
+        "sha256": "bcc6c6167c1f864b416c5d6cf98c1b12d0f8c5b49a96d25abf7265bfa78e5ff2",
+        "identical_to_round1_baseline": true
+      },
+      {
+        "path": "lakefile.lean",
+        "sha256": "dc03a97b1f9d3c8519e572c9c0b064880bbfaa64fef436718c4fa4930c02be79",
+        "identical_to_round1_baseline": true
+      }
+    ],
+    "remote_pr_and_remote_heads": "not inspected by this verifier"
+  },
+  "historical_handoff": {
+    "bytes": 16619,
+    "sha256": "1791c4e6d0f0ef09ceffb5e297e3a596acf4c97ae1da5e2e76565fcfc43641b4",
+    "is_exact_suffix_of_current_handoff": true
+  },
+  "wrapper_rebinding": [
+    {
+      "suite": "author_block",
+      "source_sha256": "ffacaf9f75d7448c13585670ce1e50578acef60af12da2457428fa657c54128e",
+      "only_allowed_locator_string_changes": true,
+      "normalized_ast_identical": true,
+      "changed_string_literals": 0
+    },
+    {
+      "suite": "review_block",
+      "source_sha256": "3ef9e55144ec4bc303bd81a13601b847be2ea518a1919b0b661258509c526ba6",
+      "only_allowed_locator_string_changes": true,
+      "normalized_ast_identical": true,
+      "changed_string_literals": 1
+    },
+    {
+      "suite": "review_k4",
+      "source_sha256": "900a3b4b2a27ad280e0e172581d8969fd70d9abceb3e4a533afbe09bb40232fc",
+      "only_allowed_locator_string_changes": true,
+      "normalized_ast_identical": true,
+      "changed_string_literals": 4
+    }
+  ],
+  "relative_links": {
+    "documents_scanned": [
+      "HANDOFF.md",
+      "research/NARAYANAN_01_STATUS.md",
+      "research/NARAYANAN_01_BLOCK_RECOVERY.md",
+      "research/NARAYANAN_01_K4_BLOCK_CERTIFICATE.md",
+      "research/NARAYANAN_01_LOCAL_SWITCHING_OBSTRUCTIONS.md",
+      "audit/narayanan01/round2/README.md",
+      "audit/narayanan01/round2/frozen/block_recovery.author.md",
+      "audit/narayanan01/round2/frozen/k4_certificate.author.md",
+      "audit/narayanan01/round2/frozen/local_switching.author.md",
+      "audit/narayanan01/round2/review_block/REVIEW.md",
+      "audit/narayanan01/round2/review_block/publication_addendum.md",
+      "audit/narayanan01/round2/review_k4/REVIEW.md",
+      "audit/narayanan01/round2/review_k4/publication_addendum.md"
+    ],
+    "relative_link_count": 45,
+    "existing_count": 44,
+    "explicitly_deferred_count": 1,
+    "external_links_not_checked": 2,
+    "round2_readme_present": true,
+    "all_three_publication_audit_links_resolve": true
+  },
+  "publication_hash_references": [
+    {
+      "document": "audit/narayanan01/round2/README.md",
+      "sha256_references": 9,
+      "all_match_verified_input_files": true
+    },
+    {
+      "document": "audit/narayanan01/round2/review_block/publication_addendum.md",
+      "sha256_references": 5,
+      "all_match_verified_input_files": true
+    },
+    {
+      "document": "audit/narayanan01/round2/review_k4/publication_addendum.md",
+      "sha256_references": 7,
+      "all_match_verified_input_files": true
+    }
+  ],
+  "frozen_inputs_unchanged_after_checks": true,
+  "finished_utc": "2026-12-01T05:16:54.760482+00:00",
+  "result": "all bounded mechanical assertions completed"
+}
