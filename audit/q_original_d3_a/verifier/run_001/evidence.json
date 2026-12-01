@@ -1,0 +1,3428 @@
+{
+  "start_utc": "2026-12-01T00:30:55.692351+00:00",
+  "argv": [
+    "/workspace/scratch/bd9537b63cd9/d3_a_fresh/run_001/script.before.py",
+    "--repo",
+    "/workspace/scratch/41e6a1a96562/open-math-research",
+    "--proof-dir",
+    "/workspace/scratch/bd9537b63cd9/d3_a_followup",
+    "--output",
+    "/workspace/scratch/bd9537b63cd9/d3_a_fresh/run_001/evidence.json"
+  ],
+  "source_pin": "ee122279bf7c7bce1fcaefb3719df269100e0562",
+  "program_path": "/workspace/scratch/bd9537b63cd9/d3_a_fresh/run_001/script.before.py",
+  "program_sha256": "bab8b03feee61d7283ee271094111f6746f40522378f4f6af2aefead7ad86ffb",
+  "program_source": "#!/usr/bin/env python3\n\"\"\"Independent, bounded symbolic verification of the frozen original-D3 A note.\n\nReads the frozen mathematical note and git-show source contracts only.  It never\nimports or executes an old checker, computes an SG value, searches a game tree,\nor samples a parameter range.  Old exact-value theorems remain accepted inputs.\n\"\"\"\nimport argparse\nimport ast\nimport hashlib\nimport itertools\nimport json\nfrom pathlib import Path\nimport re\nimport subprocess\nimport sys\nimport traceback\nfrom datetime import datetime, timezone\nfrom fractions import Fraction\n\nPIN = \"ee122279bf7c7bce1fcaefb3719df269100e0562\"\nPROOF_NAME = \"CRIM4_Q_ORIGINAL_D3_A_REDUCTION.md\"\nPROOF_SHA = \"033187404c5da243c7f966877d5ed0c2080d2bc12e65c69a8a60c2a47f3d3876\"\nSOURCES = {\n    \"CRIM4_COMPOSITION_GAME.md\": \"4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67\",\n    \"crim4_family_automaton_check.py\": \"74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66\",\n    \"CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md\": \"9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415\",\n    \"CRIM4_Q_ORIGINAL_D4_REDUCTION.md\": \"4d6772fd03b26fefc29dfd0e04d8a343071adc7e9c65780b1f1e4c74e1a6c7f8\",\n    \"CRIM4_Q_D4_O_D3_REPLY.md\": \"cf205ab8428ce7408a48771235175858750c9a32f306db5f232b0445df622806\",\n    \"CRIM4_Q_FOUR_LEFT_BASE_D3.md\": \"d022cb39249eaa4eabd3fe6b9f61cad00b40f9397a0bc2be5121738e9cfcfefd\",\n    \"CRIM4_Q_FIVE_LEFT_ODD_I_TWO_REDUCTION.md\": \"e6877709bc1a9375f060bace5948c084d076a6ff908dcd7494ab291996b0e86b\",\n    \"CRIM4_Q_O_M89_REPLY_TWO.md\": \"e1226d68188656651ff6f6c11dfb147c45410340b1533a86d041a72cecfe210c\",\n    \"CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md\": \"75a0fd27aed04f1a5e29475d3c447eb7737306546963f5161821dfd39c3730e2\",\n}\n\n\ndef now():\n    return datetime.now(timezone.utc).isoformat()\n\n\ndef sha(data):\n    return hashlib.sha256(data).hexdigest()\n\n\ndef require(condition, message):\n    if not condition:\n        raise AssertionError(message)\n\n\ndef aexpr(text):\n    \"\"\"Parse only an integer affine expression in d, as (coefficient, constant).\"\"\"\n    def visit(node):\n        if isinstance(node, ast.Constant) and type(node.value) is int:\n            return (0, node.value)\n        if isinstance(node, ast.Name) and node.id == \"d\":\n            return (1, 0)\n        if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):\n            x = visit(node.operand)\n            return (-x[0], -x[1])\n        if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Add, ast.Sub)):\n            left, right = visit(node.left), visit(node.right)\n            sign = 1 if isinstance(node.op, ast.Add) else -1\n            return (left[0] + sign * right[0], left[1] + sign * right[1])\n        raise ValueError(\"Not an allowed affine expression: \" + text)\n    return visit(ast.parse(text.strip(), mode=\"eval\").body)\n\n\ndef tup(text):\n    return tuple(aexpr(item) for item in text.strip(\"() \").split(\",\"))\n\n\ndef plus(x, y):\n    return (x[0] + y[0], x[1] + y[1])\n\n\ndef at(x, d):\n    return x[0] * d + x[1]\n\n\ndef min_on_ray(x, low):\n    require(x[0] >= 0, \"Unbounded-negative coordinate cannot use this domain check\")\n    return at(x, low)\n\n\ndef substitute(t, d):\n    return tuple((0, at(x, d)) for x in t)\n\n\ndef fmt(x):\n    k, b = x\n    if not k:\n        return str(b)\n    head = \"d\" if k == 1 else \"-d\" if k == -1 else str(k) + \"*d\"\n    return head + (\"+\" + str(b) if b > 0 else str(b) if b < 0 else \"\")\n\n\ndef show(t):\n    return \"(\" + \",\".join(fmt(x) for x in t) + \")\"\n\n\ndef move(source, operation, low=3):\n    \"\"\"Apply exactly one specified literal operation, with uniform legality.\"\"\"\n    require(min_on_ray(source[0], low) > 0, \"Noncanonical source\")\n    require(all(min_on_ray(x, low) >= 0 for x in source), \"Negative source coordinate\")\n    answer = list(source)\n    if operation.startswith(\"D\"):\n        i = int(operation[1:]) - 1\n        require(min_on_ray(answer[i], low) > 0, \"Illegal decrement \" + operation)\n        answer[i] = plus(answer[i], (0, -1))\n        while answer and answer[0] == (0, 0):\n            answer.pop(0)\n        require(not answer or min_on_ray(answer[0], low) > 0,\n                \"Unsplit boundary-dependent leading trim\")\n    elif operation.startswith(\"M\"):\n        m = re.fullmatch(r\"M([1-9])([1-9])\", operation)\n        require(m is not None, \"Bad merge name\")\n        i, j = int(m[1]) - 1, int(m[2]) - 1\n        require(j == i + 1 and j < len(answer), \"Nonadjacent merge\")\n        answer[i:j + 1] = [plus(answer[i], answer[j])]\n    elif operation == \"drop\":\n        answer.pop()\n    else:\n        raise ValueError(operation)\n    return tuple(answer)\n\n\ndef build_a_table(source):\n    \"\"\"The only complete game option table constructed by this program.\"\"\"\n    result = []\n    for i, x in enumerate(source, 1):\n        minimum = min_on_ray(x, 3)\n        if minimum > 0:\n            op = \"D\" + str(i)\n            result.append((op, move(source, op)))\n        else:\n            require(x == (0, 0), \"Parameter-dependent move legality not admitted\")\n    for i in range(1, len(source)):\n        op = \"M\" + str(i) + str(i + 1)\n        result.append((op, move(source, op)))\n    result.append((\"drop\", move(source, \"drop\")))\n    return result\n\n\ndef operations(text):\n    return tuple(re.findall(r\"D[1-9]|M[1-9][1-9]|drop\", text))\n\n\ndef section(text, start, end):\n    return text.split(start, 1)[1].split(end, 1)[0]\n\n\ndef md_rows(text):\n    for line in text.splitlines():\n        if line.startswith(\"|\"):\n            yield [part.strip() for part in line.strip(\"|\").split(\"|\")]\n\n\ndef pair_solution(left, right):\n    if len(left) != len(right):\n        return {\"solution\": \"empty\", \"reason\": \"different tuple lengths\"}\n    equations = [(a[0] - b[0], a[1] - b[1]) for a, b in zip(left, right)]\n    roots = set()\n    contradiction = False\n    for k, b in equations:\n        if not k:\n            contradiction |= bool(b)\n        else:\n            roots.add(Fraction(-b, k))\n    detail = {\"coordinate_equations_kd_plus_b\": equations,\n              \"candidate_roots\": [str(q) for q in sorted(roots)]}\n    if contradiction or len(roots) > 1:\n        return dict(detail, solution=\"empty\", reason=\"inconsistent coordinate equations\")\n    if not roots:\n        raise AssertionError(\"Two supposedly distinct rows are identical affine tuples\")\n    q = next(iter(roots))\n    admitted = q.denominator == 1 and q >= 3 and q.numerator % 2 == 1\n    require(not admitted, \"Hidden collision at d=\" + str(q))\n    return dict(detail, solution=\"singleton outside odd d>=3\", root=str(q),\n                domain_intersection=\"empty\")\n\n\ndef literal_dfa(source):\n    transitions = accepting = None\n    for node in ast.parse(source).body:\n        if not isinstance(node, ast.Assign):\n            continue\n        names = [t.id for t in node.targets if isinstance(t, ast.Name)]\n        if \"TRANSITIONS\" in names:\n            transitions = ast.literal_eval(node.value)\n        elif \"ACCEPTING\" in names:\n            v = node.value\n            require(isinstance(v, ast.Call) and isinstance(v.func, ast.Name)\n                    and v.func.id == \"frozenset\" and len(v.args) == 1,\n                    \"Unexpected accepting-data syntax\")\n            accepting = frozenset(ast.literal_eval(v.args[0]))\n    require(len(transitions) == 17 and all(len(row) == 2 for row in transitions), \"DFA dimensions\")\n    require(all(0 <= q < 17 for row in transitions for q in row), \"DFA range\")\n    require(accepting == {0, 1, 2, 4, 10, 14, 16}, \"Accepted-state mismatch\")\n    return transitions, accepting\n\n\ndef run_word(transitions, q, word):\n    require(set(word) <= {\"E\", \"N\"}, \"Nonword character\")\n    for ch in word:\n        q = transitions[q][0 if ch == \"E\" else 1]\n    return q\n\n\ndef fixed_word(t):\n    require(all(k == 0 and b >= 0 for k, b in t), \"Not a fixed nonnegative tuple\")\n    return \"\".join(\"E\" * b + \"N\" for k, b in t)\n\n\ndef profile(t, transitions):\n    variable = [i for i, (k, _) in enumerate(t) if k]\n    require(len(variable) == 1 and t[variable[0]][0] == 1, \"Not one d-run\")\n    i = variable[0]\n    u, v = fixed_word(t[:i]), \"N\" + fixed_word(t[i + 1:])\n    seed = 3 + t[i][1]\n    require(seed >= 1, \"Invalid E-run seed\")\n    q = run_word(transitions, 0, u)\n    r = run_word(transitions, q, \"E\" * seed)\n    ee = run_word(transitions, r, \"EE\")\n    require(r == ee, \"EE identity fails\")\n    final = run_word(transitions, r, v)\n    return dict(u=u, q=q, seed_exponent=seed, r=r, ee=ee, v=v, final=final,\n                all_domain_reason=\"d=3+2n, n>=0; each additional EE fixes r\")\n\n\ndef source_excerpt(text, needle, label):\n    require(needle in text, \"Missing exact old-contract text: \" + label)\n    begin = text.index(needle)\n    line = text.count(\"\\n\", 0, begin) + 1\n    return {\"label\": label, \"start_line\": line, \"exact_text\": needle}\n\n\ndef verify(args, record):\n    proof_bytes = (args.proof_dir / PROOF_NAME).read_bytes()\n    require(sha(proof_bytes) == PROOF_SHA, \"Frozen proof hash mismatch before decoding\")\n    proof = proof_bytes.decode()\n    record[\"proof\"] = {\"path\": str(args.proof_dir / PROOF_NAME), \"sha256\": sha(proof_bytes)}\n    sources = {}\n    record[\"source_bindings\"] = []\n    for name, expected in SOURCES.items():\n        argv = [\"git\", \"-C\", str(args.repo), \"show\", PIN + \":research/\" + name]\n        p = subprocess.run(argv, capture_output=True)\n        require(p.returncode == 0, \"git show failed: \" + name)\n        require(sha(p.stdout) == expected, \"Old-source hash mismatch: \" + name)\n        sources[name] = p.stdout.decode()\n        record[\"source_bindings\"].append(dict(name=name, argv=argv, exit_code=p.returncode,\n                                            stderr=p.stderr.decode(), sha256=sha(p.stdout)))\n    tr, accepting = literal_dfa(sources[\"crim4_family_automaton_check.py\"])\n    record[\"dfa_literal\"] = dict(initial=0, columns=[\"E\", \"N\"], transitions=tr,\n                                 accepting=sorted(accepting), old_program_executed=False)\n\n    A = tup(\"1,1,0,0,1,1,d,1,1\")\n    raw = build_a_table(A)\n    grouped = {}\n    for op, child in raw:\n        grouped.setdefault(child, []).append(op)\n    generated = {tuple(ops): child for child, ops in grouped.items()}\n    claimed = {}\n    for cells in md_rows(section(proof, \"## 2.\", \"## 3.\")):\n        ops = operations(cells[0])\n        if not ops:\n            continue\n        candidates = [s for s in re.findall(r\"\\(([^()]*)\\)\", cells[1]) if \",\" in s]\n        require(len(candidates) == 1, \"Ambiguous table child tuple\")\n        require(ops not in claimed, \"Duplicate manuscript row\")\n        claimed[ops] = {\"tuple\": tup(candidates[0]), \"state\": int(cells[2])}\n    require(set(generated) == set(claimed), \"Operation-group coverage mismatch\")\n    for ops, child in generated.items():\n        require(child == claimed[ops][\"tuple\"], \"Wrong tuple for \" + str(ops))\n    require(len(raw) == 16 and len(generated) == 14, \"16/14 counts fail\")\n    require([ops for ops in generated if len(ops) > 1] == [(\"M23\", \"M34\", \"M45\")],\n            \"Unexpected identically equal operation group\")\n    record[\"raw_operations\"] = [{\"operation\": op, \"tuple\": show(t)} for op, t in raw]\n    record[\"pairwise_affine_checks\"] = []\n    for (oa, ta), (ob, tb) in itertools.combinations(generated.items(), 2):\n        detail = pair_solution(ta, tb)\n        record[\"pairwise_affine_checks\"].append(dict(left=oa, right=ob, **detail))\n    require(len(record[\"pairwise_affine_checks\"]) == 91, \"91 pair count\")\n\n    printed_profiles = {}\n    for cells in md_rows(section(proof, \"## 7.\", \"## 8.\")):\n        ops = operations(cells[0])\n        if not ops:\n            continue\n        printed_profiles[ops] = dict(u=cells[1].strip(\"`\"), q=int(cells[2]),\n                                    seed_exponent=int(cells[3]), r=int(cells[4]),\n                                    ee=int(cells[5]), v=cells[6].strip(\"`\"), final=int(cells[7]))\n    require(set(printed_profiles) == set(generated), \"Profile coverage\")\n    record[\"rows_and_profiles\"] = []\n    zero_rows = []\n    for ops, child in generated.items():\n        pr = profile(child, tr)\n        require(all(pr[k] == v for k, v in printed_profiles[ops].items()), \"Profile mismatch \" + str(ops))\n        require(pr[\"final\"] == claimed[ops][\"state\"], \"Table/profile state mismatch\")\n        if pr[\"final\"] in accepting:\n            zero_rows.append(ops)\n        record[\"rows_and_profiles\"].append(dict(operations=ops, tuple=show(child),\n                                                is_P=pr[\"final\"] in accepting, **pr))\n    require(zero_rows == [(\"D1\",), (\"drop\",)], \"Wrong zero rows\")\n\n    def child(op):\n        return next(t for ops, t in generated.items() if op in ops)\n\n    edges = [\n        (\"original D3 source to A\", tup(\"1,1,0,1,1,1,d,1,1\"), \"D4\", A, 3, \"odd d>=3\"),\n        (\"A-D5 child to old K\", child(\"D5\"), \"drop\", tup(\"1,1,0,0,0,1,d,1\"), 3, \"odd d>=3\"),\n        (\"common zero-merge child to old four-left\", child(\"M23\"), \"M23\", tup(\"1,1,1,1,d,1,1\"), 3, \"odd d>=3\"),\n        (\"central to smaller A\", child(\"D7\"), \"D7\", tup(\"1,1,0,0,1,1,d-2,1,1\"), 5, \"odd d>=5\"),\n        (\"actual C2 to actual A1\", substitute(child(\"D7\"), 3), \"D7\", substitute(A, 1), 3, \"fixed tuples\"),\n    ]\n    record[\"specified_edges\"] = []\n    for label, source, op, target, low, domain in edges:\n        result = move(source, op, low)\n        require(result == target, \"Edge mismatch: \" + label)\n        record[\"specified_edges\"].append(dict(label=label, source=show(source), operation=op,\n                                               actual_result=show(result), expected_target=show(target),\n                                               domain=domain, coordinate_minimum=(min_on_ray(source[int(op[1:])-1], low) if op.startswith(\"D\") else None)))\n\n    mu = tup(\"1,1,0,0,1,1\")\n    increments = [b for k, b in mu]\n    running, bottom_rows = 0, []\n    for value in increments:\n        running += value\n        bottom_rows.append(running)\n    rows = bottom_rows[::-1]\n    columns = [sum(r >= j for r in rows) for j in range(1, max(rows) + 1)]\n    require(rows == [4, 3, 2, 2, 2, 1] and columns == [6, 5, 2, 1], \"Incorrect OAE geometry\")\n    require(all(x % 2 == 0 for x in rows[::2] + columns[::2]), \"Prefix is not OAE\")\n    suffix = tup(\"d,1,0\")\n    require(mu + suffix == child(\"D9\"), \"Specific OAE suffix target does not match\")\n    record[\"specified_oae_prefix\"] = dict(tuple=show(mu), word=fixed_word(mu), rows_top_to_bottom=rows,\n                                          columns_left_to_right=columns, odd_rows=rows[::2],\n                                          odd_columns=columns[::2], suffix=show(suffix), n=1,\n                                          target=show(child(\"D9\")), domain=\"odd d>=3; odd n=1\")\n\n    A1 = substitute(A, 1)\n    I3 = tup(\"1,1,1,1,1,3,1\")\n    w1, wi = fixed_word(A1), fixed_word(I3)\n    conjugate = w1[::-1].translate(str.maketrans(\"EN\", \"NE\"))\n    require(w1 == \"ENENNNENENENENEN\" and wi == \"ENENENENENEEENEN\", \"Displayed fixed words\")\n    require(conjugate == wi, \"A1 conjugacy fails\")\n    require(\"`\" + w1 + \"`\" in proof and \"`\" + wi + \"`\" in proof, \"Proof word binding\")\n    old_O1_target = tup(\"1,1,1,1,3,1,1\")\n    require(I3 != old_O1_target, \"Improper identification of the old O1 target with I3\")\n    record[\"one_new_fixed_conjugacy\"] = dict(source=show(A1), target=show(I3), word_source=w1,\n                                             word_target=wi, reversed_swapped=conjugate,\n                                             old_O1_conjugate_input=show(old_O1_target), distinct=True)\n\n    # Check exact textual source contracts; their proofs are accepted inputs,\n    # not reexecuted, expanded, or certified by this program.\n    contract_texts = [\n        (\"CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md\", \"**Theorem 3.** If $\\\\mu$ is OAE, including the empty partition, then\\n$$\\n\\\\boxed{\\nG\\\\bigl(\\\\mu\\\\diamond Y_d(n)\\\\bigr)=1\\n\\\\quad(d\\\\ge3\\\\text{ odd},\\\\ n\\\\ge1\\\\text{ odd}).\\n}\", \"specific suffix lift\"),\n        (\"CRIM4_Q_ORIGINAL_D4_REDUCTION.md\", \"Its exact prefix mu=(1,1,0,0,1,1) has word ENEN|NN|ENEN, top-to-bottom rows (4,3,2,2,2,1) and column heights (6,5,2,1).\", \"same exact OAE prefix\"),\n        (\"CRIM4_Q_D4_O_D3_REPLY.md\", \"K^{O3}_d=(1,1,0,0,0,1,d,1).$$\", \"K full tuple\"),\n        (\"CRIM4_Q_D4_O_D3_REPLY.md\", \"$$\\\\boxed{G(K^{O3}_d)=2,\\\\qquad G(U^{O3}_d)\\\\ne2\\n\\\\quad(d\\\\ge3\\\\text{ odd}).}\\\\tag{1}$$\", \"K exact value and d=3 included\"),\n        (\"CRIM4_Q_FOUR_LEFT_BASE_D3.md\", \"\\\\boxed{G(X_3(4,2))=2,\\\\qquad\\nG(X_d(4,2))=2\\\\quad(d\\\\ge3\\\\text{ odd}).}\", \"four-left actual endpoint and full domain\"),\n        (\"CRIM4_Q_FIVE_LEFT_ODD_I_TWO_REDUCTION.md\", \"$$\\\\boxed{G(I_d)\\\\ge2\\\\quad(d\\\\ge3\\\\text{ odd}),}\\\\tag{1}$$\", \"I lower bound only\"),\n        (\"CRIM4_Q_FIVE_LEFT_ODD_I_TWO_REDUCTION.md\", \"$$\\\\boxed{G(I_3)=2\\\\iff\\nG(U_3)\\\\ne2,\\\\ G(V_3)\\\\ne2,\\\\ G(W_3)\\\\ne2,\\\\ G(K_*)\\\\ne2.}\\\\tag{3}$$\", \"I3 equality remains conditional\"),\n        (\"CRIM4_Q_O_M89_REPLY_TWO.md\", \"O_1=(1,1,1,0,0,1,1,1,1)\\\\cong(1,1,1,1,3,1,1)=X_3(4,2),\\n\\\\qquad G(O_1)=2.\", \"accepted O1 base is different\"),\n        (\"CRIM4_Q_O_M89_REPLY_TWO.md\", \"\\\\boxed{G(O_d)=2\\\\quad\\\\text{for every odd }d\\\\ge3.}\\n\\\\tag{9}\", \"accepted O theorem\"),\n        (\"CRIM4_Q_O_M89_REPLY_TWO.md\", \"| odd d>=5 | 15 of 18 | D3, M23, M45 |\\n| d=3 | 14 of 18 | D3, D7, M23, M45 |\", \"unchanged accepted parent ledger\"),\n    ]\n    record[\"accepted_contract_excerpts\"] = [dict(source=name, **source_excerpt(sources[name], needle, label))\n                                              for name, needle, label in contract_texts]\n    record[\"exact_positive_calls\"] = [\n        dict(target=show(child(\"D9\")), value=1, domain=\"odd d>=3; n=1 odd\", source=\"Theorem 3; exact OAE prefix checked\"),\n        dict(target=show(edges[1][3]), value=2, domain=\"odd d>=3, including actual d=3\", source=\"K^(O3) equation (1)\"),\n        dict(target=show(edges[2][3]), value=2, domain=\"odd d>=3, including separately proved d=3\", source=\"FourLeftBase equation (1)\"),\n    ]\n\n    settled = {( \"D1\",), (\"D5\",), (\"D9\",), (\"M23\", \"M34\", \"M45\"), (\"drop\",)}\n    residual = set(generated) - settled\n    central = (\"D7\",)\n    expected_noncentral = {(\"D2\",), (\"D6\",), (\"D8\",), (\"M12\",), (\"M56\",),\n                           (\"M67\",), (\"M78\",), (\"M89\",)}\n    require(len(settled) == 5 and len(residual) == 9, \"5 settled/9 residual counts\")\n    require(residual - {central} == expected_noncentral, \"Eight noncentral residual conditions\")\n    require(substitute(child(\"D7\"), 3) == tup(\"1,1,0,0,1,1,2,1,1\"), \"Actual C2 boundary\")\n    rank = (Fraction(1, 2), Fraction(-3, 2))\n    smaller_rank = (rank[0], rank[1] - 2 * rank[0])\n    require(rank[0] - smaller_rank[0] == 0 and rank[1] - smaller_rank[1] == 1, \"Rank descent\")\n    require(at((1, -2), 5) == 3 and at((1, -1), 5) == 4, \"Central induction domain\")\n    record[\"conditional_structure\"] = dict(\n        settled_rows=[list(x) for x in generated if x in settled],\n        pointwise_residual_rows=[list(x) for x in generated if x in residual],\n        noncentral_rows=[list(x) for x in generated if x in expected_noncentral],\n        rank=\"n=(d-3)/2\", rank_of_smaller_A=\"n-1\", induction_domain=\"odd d>=5\",\n        actual_base_A=\"A3\", assumed_fixed_boundary=show(tup(\"1,1,0,0,1,1,2,1,1\")),\n        global_forward=\"Every noncentral Y is an A option; C2 is an A3 option.\",\n        global_reverse=\"Assume all eight exclusions and C2!=2; base by pointwise criterion; induct via central D7 to smaller A.\",\n        no_conditions_discharged=True, no_exact_A_value_asserted=True)\n\n    shape_rows = []\n    for ops, t in generated.items():\n        require(len(t) in (8, 9), \"Unexpected option length\")\n        if len(t) == 9:\n            require(t[2] == (0, 0), \"Nine-coordinate child lacks third-coordinate zero\")\n        shape_rows.append(dict(operations=ops, arity=len(t), third_coordinate=fmt(t[2])))\n    record[\"literal_O_obstruction\"] = dict(\n        O_arity=9, O_third_coordinate=1, checked_A_rows=shape_rows,\n        move_invariant=\"No move increases tuple length. A merge/drop shortens it. A nine-coordinate-preserving move is an untrimmed decrement and cannot increase coordinate 3 from 0 to 1.\",\n        scope=\"No literal A child, or single literal reply from an A child, equals any O_t; conjugate or deeper uses are not ruled out.\",\n        successor_tables_constructed=0)\n    record[\"counts\"] = dict(complete_tables=1, raw_operations=len(raw), distinct_rows=len(generated),\n                              affine_pairs=len(record[\"pairwise_affine_checks\"]), ee_profiles=len(generated),\n                              specified_edges=len(edges), exact_oae_checks=1, new_fixed_conjugacies=1,\n                              settled_rows=5, pointwise_conditions=9, universal_noncentral_conditions=8,\n                              fixed_global_boundary_conditions=1, new_original_parent_closures=0)\n    print(\"BOUND proof_sha256=\" + PROOF_SHA + \" pinned_sources=\" + str(len(sources)))\n    print(\"OBSERVED \" + json.dumps(record[\"counts\"], sort_keys=True))\n    print(\"DFA_FINALS \" + json.dumps({','.join(r['operations']): r['final'] for r in record['rows_and_profiles']}, sort_keys=True))\n    print(\"SOURCE_DOMAINS odd_d_ge_3: exact_one, K_two, FourLeft_two; I3_lower_bound_only\")\n    print(\"SCOPE no_SG_evaluation no_game_tree no_parameter_sweep no_old_checker no_parent_closure\")\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=__doc__)\n    parser.add_argument(\"--repo\", type=Path, required=True)\n    parser.add_argument(\"--proof-dir\", type=Path, required=True)\n    parser.add_argument(\"--output\", type=Path, required=True)\n    args = parser.parse_args()\n    if args.output.exists():\n        parser.error(\"Refusing to overwrite existing output\")\n    program = Path(__file__).read_bytes()\n    record = dict(start_utc=now(), argv=sys.argv, source_pin=PIN,\n                  program_path=str(Path(__file__).resolve()), program_sha256=sha(program),\n                  program_source=program.decode(), role=\"fresh independent verifier\")\n    exit_code = 0\n    try:\n        verify(args, record)\n        record[\"structural_checks_completed\"] = True\n    except Exception:\n        exit_code = 1\n        record[\"structural_checks_completed\"] = False\n        record[\"exception_traceback\"] = traceback.format_exc()\n        traceback.print_exc()\n    record.update(end_utc=now(), exit_code=exit_code)\n    args.output.parent.mkdir(parents=True, exist_ok=True)\n    with args.output.open(\"x\", encoding=\"utf-8\") as f:\n        json.dump(record, f, indent=2)\n        f.write(\"\\n\")\n    print(\"RESULT \" + str(args.output) + \" sha256=\" + sha(args.output.read_bytes()) + \" exit_code=\" + str(exit_code))\n    return exit_code\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+  "role": "fresh independent verifier",
+  "proof": {
+    "path": "/workspace/scratch/bd9537b63cd9/d3_a_followup/CRIM4_Q_ORIGINAL_D3_A_REDUCTION.md",
+    "sha256": "033187404c5da243c7f966877d5ed0c2080d2bc12e65c69a8a60c2a47f3d3876"
+  },
+  "source_bindings": [
+    {
+      "name": "CRIM4_COMPOSITION_GAME.md",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/41e6a1a96562/open-math-research",
+        "show",
+        "ee122279bf7c7bce1fcaefb3719df269100e0562:research/CRIM4_COMPOSITION_GAME.md"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "sha256": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67"
+    },
+    {
+      "name": "crim4_family_automaton_check.py",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/41e6a1a96562/open-math-research",
+        "show",
+        "ee122279bf7c7bce1fcaefb3719df269100e0562:research/crim4_family_automaton_check.py"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "sha256": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66"
+    },
+    {
+      "name": "CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/41e6a1a96562/open-math-research",
+        "show",
+        "ee122279bf7c7bce1fcaefb3719df269100e0562:research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "sha256": "9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415"
+    },
+    {
+      "name": "CRIM4_Q_ORIGINAL_D4_REDUCTION.md",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/41e6a1a96562/open-math-research",
+        "show",
+        "ee122279bf7c7bce1fcaefb3719df269100e0562:research/CRIM4_Q_ORIGINAL_D4_REDUCTION.md"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "sha256": "4d6772fd03b26fefc29dfd0e04d8a343071adc7e9c65780b1f1e4c74e1a6c7f8"
+    },
+    {
+      "name": "CRIM4_Q_D4_O_D3_REPLY.md",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/41e6a1a96562/open-math-research",
+        "show",
+        "ee122279bf7c7bce1fcaefb3719df269100e0562:research/CRIM4_Q_D4_O_D3_REPLY.md"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "sha256": "cf205ab8428ce7408a48771235175858750c9a32f306db5f232b0445df622806"
+    },
+    {
+      "name": "CRIM4_Q_FOUR_LEFT_BASE_D3.md",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/41e6a1a96562/open-math-research",
+        "show",
+        "ee122279bf7c7bce1fcaefb3719df269100e0562:research/CRIM4_Q_FOUR_LEFT_BASE_D3.md"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "sha256": "d022cb39249eaa4eabd3fe6b9f61cad00b40f9397a0bc2be5121738e9cfcfefd"
+    },
+    {
+      "name": "CRIM4_Q_FIVE_LEFT_ODD_I_TWO_REDUCTION.md",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/41e6a1a96562/open-math-research",
+        "show",
+        "ee122279bf7c7bce1fcaefb3719df269100e0562:research/CRIM4_Q_FIVE_LEFT_ODD_I_TWO_REDUCTION.md"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "sha256": "e6877709bc1a9375f060bace5948c084d076a6ff908dcd7494ab291996b0e86b"
+    },
+    {
+      "name": "CRIM4_Q_O_M89_REPLY_TWO.md",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/41e6a1a96562/open-math-research",
+        "show",
+        "ee122279bf7c7bce1fcaefb3719df269100e0562:research/CRIM4_Q_O_M89_REPLY_TWO.md"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "sha256": "e1226d68188656651ff6f6c11dfb147c45410340b1533a86d041a72cecfe210c"
+    },
+    {
+      "name": "CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/41e6a1a96562/open-math-research",
+        "show",
+        "ee122279bf7c7bce1fcaefb3719df269100e0562:research/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "sha256": "75a0fd27aed04f1a5e29475d3c447eb7737306546963f5161821dfd39c3730e2"
+    }
+  ],
+  "dfa_literal": {
+    "initial": 0,
+    "columns": [
+      "E",
+      "N"
+    ],
+    "transitions": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        1,
+        13
+      ],
+      [
+        9,
+        14
+      ],
+      [
+        15,
+        9
+      ],
+      [
+        15,
+        10
+      ],
+      [
+        16,
+        12
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        14,
+        9
+      ]
+    ],
+    "accepting": [
+      0,
+      1,
+      2,
+      4,
+      10,
+      14,
+      16
+    ],
+    "old_program_executed": false
+  },
+  "raw_operations": [
+    {
+      "operation": "D1",
+      "tuple": "(1,0,0,1,1,d,1,1)"
+    },
+    {
+      "operation": "D2",
+      "tuple": "(1,0,0,0,1,1,d,1,1)"
+    },
+    {
+      "operation": "D5",
+      "tuple": "(1,1,0,0,0,1,d,1,1)"
+    },
+    {
+      "operation": "D6",
+      "tuple": "(1,1,0,0,1,0,d,1,1)"
+    },
+    {
+      "operation": "D7",
+      "tuple": "(1,1,0,0,1,1,d-1,1,1)"
+    },
+    {
+      "operation": "D8",
+      "tuple": "(1,1,0,0,1,1,d,0,1)"
+    },
+    {
+      "operation": "D9",
+      "tuple": "(1,1,0,0,1,1,d,1,0)"
+    },
+    {
+      "operation": "M12",
+      "tuple": "(2,0,0,1,1,d,1,1)"
+    },
+    {
+      "operation": "M23",
+      "tuple": "(1,1,0,1,1,d,1,1)"
+    },
+    {
+      "operation": "M34",
+      "tuple": "(1,1,0,1,1,d,1,1)"
+    },
+    {
+      "operation": "M45",
+      "tuple": "(1,1,0,1,1,d,1,1)"
+    },
+    {
+      "operation": "M56",
+      "tuple": "(1,1,0,0,2,d,1,1)"
+    },
+    {
+      "operation": "M67",
+      "tuple": "(1,1,0,0,1,d+1,1,1)"
+    },
+    {
+      "operation": "M78",
+      "tuple": "(1,1,0,0,1,1,d+1,1)"
+    },
+    {
+      "operation": "M89",
+      "tuple": "(1,1,0,0,1,1,d,2)"
+    },
+    {
+      "operation": "drop",
+      "tuple": "(1,1,0,0,1,1,d,1)"
+    }
+  ],
+  "pairwise_affine_checks": [
+    {
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "D2"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "D5"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "D6"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "D7"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "D8"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "D9"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "M12"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_roots": [],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "M23",
+        "M34",
+        "M45"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_roots": [],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "M56"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_roots": [],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "M67"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_roots": [],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "M78"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_roots": [
+        "0",
+        "1"
+      ],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "M89"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "candidate_roots": [
+        "1"
+      ],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "drop"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_roots": [
+        "1"
+      ],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "D2"
+      ],
+      "right": [
+        "D5"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_roots": [],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "D2"
+      ],
+      "right": [
+        "D6"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_roots": [],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "D2"
+      ],
+      "right": [
+        "D7"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_roots": [],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "D2"
+      ],
+      "right": [
+        "D8"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_roots": [],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "D2"
+      ],
+      "right": [
+        "D9"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "candidate_roots": [],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "D2"
+      ],
+      "right": [
+        "M12"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D2"
+      ],
+      "right": [
+        "M23",
+        "M34",
+        "M45"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D2"
+      ],
+      "right": [
+        "M56"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D2"
+      ],
+      "right": [
+        "M67"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D2"
+      ],
+      "right": [
+        "M78"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D2"
+      ],
+      "right": [
+        "M89"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D2"
+      ],
+      "right": [
+        "drop"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D5"
+      ],
+      "right": [
+        "D6"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_roots": [],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "D5"
+      ],
+      "right": [
+        "D7"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_roots": [],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "D5"
+      ],
+      "right": [
+        "D8"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_roots": [],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "D5"
+      ],
+      "right": [
+        "D9"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "candidate_roots": [],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "D5"
+      ],
+      "right": [
+        "M12"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D5"
+      ],
+      "right": [
+        "M23",
+        "M34",
+        "M45"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D5"
+      ],
+      "right": [
+        "M56"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D5"
+      ],
+      "right": [
+        "M67"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D5"
+      ],
+      "right": [
+        "M78"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D5"
+      ],
+      "right": [
+        "M89"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D5"
+      ],
+      "right": [
+        "drop"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D6"
+      ],
+      "right": [
+        "D7"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_roots": [],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "D6"
+      ],
+      "right": [
+        "D8"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_roots": [],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "D6"
+      ],
+      "right": [
+        "D9"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "candidate_roots": [],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "D6"
+      ],
+      "right": [
+        "M12"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D6"
+      ],
+      "right": [
+        "M23",
+        "M34",
+        "M45"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D6"
+      ],
+      "right": [
+        "M56"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D6"
+      ],
+      "right": [
+        "M67"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D6"
+      ],
+      "right": [
+        "M78"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D6"
+      ],
+      "right": [
+        "M89"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D6"
+      ],
+      "right": [
+        "drop"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D7"
+      ],
+      "right": [
+        "D8"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_roots": [],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "D7"
+      ],
+      "right": [
+        "D9"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "candidate_roots": [],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "D7"
+      ],
+      "right": [
+        "M12"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D7"
+      ],
+      "right": [
+        "M23",
+        "M34",
+        "M45"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D7"
+      ],
+      "right": [
+        "M56"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D7"
+      ],
+      "right": [
+        "M67"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D7"
+      ],
+      "right": [
+        "M78"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D7"
+      ],
+      "right": [
+        "M89"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D7"
+      ],
+      "right": [
+        "drop"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D8"
+      ],
+      "right": [
+        "D9"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "candidate_roots": [],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "D8"
+      ],
+      "right": [
+        "M12"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D8"
+      ],
+      "right": [
+        "M23",
+        "M34",
+        "M45"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D8"
+      ],
+      "right": [
+        "M56"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D8"
+      ],
+      "right": [
+        "M67"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D8"
+      ],
+      "right": [
+        "M78"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D8"
+      ],
+      "right": [
+        "M89"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D8"
+      ],
+      "right": [
+        "drop"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D9"
+      ],
+      "right": [
+        "M12"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D9"
+      ],
+      "right": [
+        "M23",
+        "M34",
+        "M45"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D9"
+      ],
+      "right": [
+        "M56"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D9"
+      ],
+      "right": [
+        "M67"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D9"
+      ],
+      "right": [
+        "M78"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D9"
+      ],
+      "right": [
+        "M89"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "D9"
+      ],
+      "right": [
+        "drop"
+      ],
+      "solution": "empty",
+      "reason": "different tuple lengths"
+    },
+    {
+      "left": [
+        "M12"
+      ],
+      "right": [
+        "M23",
+        "M34",
+        "M45"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_roots": [],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "M12"
+      ],
+      "right": [
+        "M56"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_roots": [],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "M12"
+      ],
+      "right": [
+        "M67"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_roots": [],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "M12"
+      ],
+      "right": [
+        "M78"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_roots": [
+        "0",
+        "1"
+      ],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "M12"
+      ],
+      "right": [
+        "M89"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "candidate_roots": [
+        "1"
+      ],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "M12"
+      ],
+      "right": [
+        "drop"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_roots": [
+        "1"
+      ],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "M23",
+        "M34",
+        "M45"
+      ],
+      "right": [
+        "M56"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_roots": [],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "M23",
+        "M34",
+        "M45"
+      ],
+      "right": [
+        "M67"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_roots": [],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "M23",
+        "M34",
+        "M45"
+      ],
+      "right": [
+        "M78"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_roots": [
+        "0",
+        "1"
+      ],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "M23",
+        "M34",
+        "M45"
+      ],
+      "right": [
+        "M89"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "candidate_roots": [
+        "1"
+      ],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "M23",
+        "M34",
+        "M45"
+      ],
+      "right": [
+        "drop"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_roots": [
+        "1"
+      ],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "M56"
+      ],
+      "right": [
+        "M67"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_roots": [],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "M56"
+      ],
+      "right": [
+        "M78"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_roots": [
+        "0",
+        "1"
+      ],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "M56"
+      ],
+      "right": [
+        "M89"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "candidate_roots": [
+        "1"
+      ],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "M56"
+      ],
+      "right": [
+        "drop"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_roots": [
+        "1"
+      ],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "M67"
+      ],
+      "right": [
+        "M78"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_roots": [
+        "0"
+      ],
+      "solution": "singleton outside odd d>=3",
+      "root": "0",
+      "domain_intersection": "empty"
+    },
+    {
+      "left": [
+        "M67"
+      ],
+      "right": [
+        "M89"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "candidate_roots": [
+        "0",
+        "1"
+      ],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "M67"
+      ],
+      "right": [
+        "drop"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_roots": [
+        "0",
+        "1"
+      ],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "M78"
+      ],
+      "right": [
+        "M89"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "candidate_roots": [],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "M78"
+      ],
+      "right": [
+        "drop"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_roots": [],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    },
+    {
+      "left": [
+        "M89"
+      ],
+      "right": [
+        "drop"
+      ],
+      "coordinate_equations_kd_plus_b": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "candidate_roots": [],
+      "solution": "empty",
+      "reason": "inconsistent coordinate equations"
+    }
+  ],
+  "rows_and_profiles": [
+    {
+      "operations": [
+        "D1"
+      ],
+      "tuple": "(1,0,0,1,1,d,1,1)",
+      "is_P": true,
+      "u": "ENNNENEN",
+      "q": 3,
+      "seed_exponent": 3,
+      "r": 11,
+      "ee": 11,
+      "v": "NENEN",
+      "final": 14,
+      "all_domain_reason": "d=3+2n, n>=0; each additional EE fixes r"
+    },
+    {
+      "operations": [
+        "D2"
+      ],
+      "tuple": "(1,0,0,0,1,1,d,1,1)",
+      "is_P": false,
+      "u": "ENNNNENEN",
+      "q": 5,
+      "seed_exponent": 3,
+      "r": 8,
+      "ee": 8,
+      "v": "NENEN",
+      "final": 5,
+      "all_domain_reason": "d=3+2n, n>=0; each additional EE fixes r"
+    },
+    {
+      "operations": [
+        "D5"
+      ],
+      "tuple": "(1,1,0,0,0,1,d,1,1)",
+      "is_P": false,
+      "u": "ENENNNNEN",
+      "q": 12,
+      "seed_exponent": 3,
+      "r": 15,
+      "ee": 15,
+      "v": "NENEN",
+      "final": 12,
+      "all_domain_reason": "d=3+2n, n>=0; each additional EE fixes r"
+    },
+    {
+      "operations": [
+        "D6"
+      ],
+      "tuple": "(1,1,0,0,1,0,d,1,1)",
+      "is_P": false,
+      "u": "ENENNNENN",
+      "q": 7,
+      "seed_exponent": 3,
+      "r": 8,
+      "ee": 8,
+      "v": "NENEN",
+      "final": 5,
+      "all_domain_reason": "d=3+2n, n>=0; each additional EE fixes r"
+    },
+    {
+      "operations": [
+        "D7"
+      ],
+      "tuple": "(1,1,0,0,1,1,d-1,1,1)",
+      "is_P": false,
+      "u": "ENENNNENEN",
+      "q": 10,
+      "seed_exponent": 2,
+      "r": 2,
+      "ee": 2,
+      "v": "NENEN",
+      "final": 5,
+      "all_domain_reason": "d=3+2n, n>=0; each additional EE fixes r"
+    },
+    {
+      "operations": [
+        "D8"
+      ],
+      "tuple": "(1,1,0,0,1,1,d,0,1)",
+      "is_P": false,
+      "u": "ENENNNENEN",
+      "q": 10,
+      "seed_exponent": 3,
+      "r": 4,
+      "ee": 4,
+      "v": "NNEN",
+      "final": 5,
+      "all_domain_reason": "d=3+2n, n>=0; each additional EE fixes r"
+    },
+    {
+      "operations": [
+        "D9"
+      ],
+      "tuple": "(1,1,0,0,1,1,d,1,0)",
+      "is_P": false,
+      "u": "ENENNNENEN",
+      "q": 10,
+      "seed_exponent": 3,
+      "r": 4,
+      "ee": 4,
+      "v": "NENN",
+      "final": 5,
+      "all_domain_reason": "d=3+2n, n>=0; each additional EE fixes r"
+    },
+    {
+      "operations": [
+        "M12"
+      ],
+      "tuple": "(2,0,0,1,1,d,1,1)",
+      "is_P": false,
+      "u": "EENNNENEN",
+      "q": 5,
+      "seed_exponent": 3,
+      "r": 8,
+      "ee": 8,
+      "v": "NENEN",
+      "final": 5,
+      "all_domain_reason": "d=3+2n, n>=0; each additional EE fixes r"
+    },
+    {
+      "operations": [
+        "M23",
+        "M34",
+        "M45"
+      ],
+      "tuple": "(1,1,0,1,1,d,1,1)",
+      "is_P": false,
+      "u": "ENENNENEN",
+      "q": 12,
+      "seed_exponent": 3,
+      "r": 15,
+      "ee": 15,
+      "v": "NENEN",
+      "final": 12,
+      "all_domain_reason": "d=3+2n, n>=0; each additional EE fixes r"
+    },
+    {
+      "operations": [
+        "M56"
+      ],
+      "tuple": "(1,1,0,0,2,d,1,1)",
+      "is_P": false,
+      "u": "ENENNNEEN",
+      "q": 5,
+      "seed_exponent": 3,
+      "r": 8,
+      "ee": 8,
+      "v": "NENEN",
+      "final": 5,
+      "all_domain_reason": "d=3+2n, n>=0; each additional EE fixes r"
+    },
+    {
+      "operations": [
+        "M67"
+      ],
+      "tuple": "(1,1,0,0,1,d+1,1,1)",
+      "is_P": false,
+      "u": "ENENNNEN",
+      "q": 3,
+      "seed_exponent": 4,
+      "r": 9,
+      "ee": 9,
+      "v": "NENEN",
+      "final": 12,
+      "all_domain_reason": "d=3+2n, n>=0; each additional EE fixes r"
+    },
+    {
+      "operations": [
+        "M78"
+      ],
+      "tuple": "(1,1,0,0,1,1,d+1,1)",
+      "is_P": false,
+      "u": "ENENNNENEN",
+      "q": 10,
+      "seed_exponent": 4,
+      "r": 2,
+      "ee": 2,
+      "v": "NEN",
+      "final": 5,
+      "all_domain_reason": "d=3+2n, n>=0; each additional EE fixes r"
+    },
+    {
+      "operations": [
+        "M89"
+      ],
+      "tuple": "(1,1,0,0,1,1,d,2)",
+      "is_P": false,
+      "u": "ENENNNENEN",
+      "q": 10,
+      "seed_exponent": 3,
+      "r": 4,
+      "ee": 4,
+      "v": "NEEN",
+      "final": 5,
+      "all_domain_reason": "d=3+2n, n>=0; each additional EE fixes r"
+    },
+    {
+      "operations": [
+        "drop"
+      ],
+      "tuple": "(1,1,0,0,1,1,d,1)",
+      "is_P": true,
+      "u": "ENENNNENEN",
+      "q": 10,
+      "seed_exponent": 3,
+      "r": 4,
+      "ee": 4,
+      "v": "NEN",
+      "final": 2,
+      "all_domain_reason": "d=3+2n, n>=0; each additional EE fixes r"
+    }
+  ],
+  "specified_edges": [
+    {
+      "label": "original D3 source to A",
+      "source": "(1,1,0,1,1,1,d,1,1)",
+      "operation": "D4",
+      "actual_result": "(1,1,0,0,1,1,d,1,1)",
+      "expected_target": "(1,1,0,0,1,1,d,1,1)",
+      "domain": "odd d>=3",
+      "coordinate_minimum": 1
+    },
+    {
+      "label": "A-D5 child to old K",
+      "source": "(1,1,0,0,0,1,d,1,1)",
+      "operation": "drop",
+      "actual_result": "(1,1,0,0,0,1,d,1)",
+      "expected_target": "(1,1,0,0,0,1,d,1)",
+      "domain": "odd d>=3",
+      "coordinate_minimum": null
+    },
+    {
+      "label": "common zero-merge child to old four-left",
+      "source": "(1,1,0,1,1,d,1,1)",
+      "operation": "M23",
+      "actual_result": "(1,1,1,1,d,1,1)",
+      "expected_target": "(1,1,1,1,d,1,1)",
+      "domain": "odd d>=3",
+      "coordinate_minimum": null
+    },
+    {
+      "label": "central to smaller A",
+      "source": "(1,1,0,0,1,1,d-1,1,1)",
+      "operation": "D7",
+      "actual_result": "(1,1,0,0,1,1,d-2,1,1)",
+      "expected_target": "(1,1,0,0,1,1,d-2,1,1)",
+      "domain": "odd d>=5",
+      "coordinate_minimum": 4
+    },
+    {
+      "label": "actual C2 to actual A1",
+      "source": "(1,1,0,0,1,1,2,1,1)",
+      "operation": "D7",
+      "actual_result": "(1,1,0,0,1,1,1,1,1)",
+      "expected_target": "(1,1,0,0,1,1,1,1,1)",
+      "domain": "fixed tuples",
+      "coordinate_minimum": 2
+    }
+  ],
+  "specified_oae_prefix": {
+    "tuple": "(1,1,0,0,1,1)",
+    "word": "ENENNNENEN",
+    "rows_top_to_bottom": [
+      4,
+      3,
+      2,
+      2,
+      2,
+      1
+    ],
+    "columns_left_to_right": [
+      6,
+      5,
+      2,
+      1
+    ],
+    "odd_rows": [
+      4,
+      2,
+      2
+    ],
+    "odd_columns": [
+      6,
+      2
+    ],
+    "suffix": "(d,1,0)",
+    "n": 1,
+    "target": "(1,1,0,0,1,1,d,1,0)",
+    "domain": "odd d>=3; odd n=1"
+  },
+  "one_new_fixed_conjugacy": {
+    "source": "(1,1,0,0,1,1,1,1,1)",
+    "target": "(1,1,1,1,1,3,1)",
+    "word_source": "ENENNNENENENENEN",
+    "word_target": "ENENENENENEEENEN",
+    "reversed_swapped": "ENENENENENEEENEN",
+    "old_O1_conjugate_input": "(1,1,1,1,3,1,1)",
+    "distinct": true
+  },
+  "accepted_contract_excerpts": [
+    {
+      "source": "CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md",
+      "label": "specific suffix lift",
+      "start_line": 167,
+      "exact_text": "**Theorem 3.** If $\\mu$ is OAE, including the empty partition, then\n$$\n\\boxed{\nG\\bigl(\\mu\\diamond Y_d(n)\\bigr)=1\n\\quad(d\\ge3\\text{ odd},\\ n\\ge1\\text{ odd}).\n}"
+    },
+    {
+      "source": "CRIM4_Q_ORIGINAL_D4_REDUCTION.md",
+      "label": "same exact OAE prefix",
+      "start_line": 318,
+      "exact_text": "Its exact prefix mu=(1,1,0,0,1,1) has word ENEN|NN|ENEN, top-to-bottom rows (4,3,2,2,2,1) and column heights (6,5,2,1)."
+    },
+    {
+      "source": "CRIM4_Q_D4_O_D3_REPLY.md",
+      "label": "K full tuple",
+      "start_line": 13,
+      "exact_text": "K^{O3}_d=(1,1,0,0,0,1,d,1).$$"
+    },
+    {
+      "source": "CRIM4_Q_D4_O_D3_REPLY.md",
+      "label": "K exact value and d=3 included",
+      "start_line": 17,
+      "exact_text": "$$\\boxed{G(K^{O3}_d)=2,\\qquad G(U^{O3}_d)\\ne2\n\\quad(d\\ge3\\text{ odd}).}\\tag{1}$$"
+    },
+    {
+      "source": "CRIM4_Q_FOUR_LEFT_BASE_D3.md",
+      "label": "four-left actual endpoint and full domain",
+      "start_line": 14,
+      "exact_text": "\\boxed{G(X_3(4,2))=2,\\qquad\nG(X_d(4,2))=2\\quad(d\\ge3\\text{ odd}).}"
+    },
+    {
+      "source": "CRIM4_Q_FIVE_LEFT_ODD_I_TWO_REDUCTION.md",
+      "label": "I lower bound only",
+      "start_line": 28,
+      "exact_text": "$$\\boxed{G(I_d)\\ge2\\quad(d\\ge3\\text{ odd}),}\\tag{1}$$"
+    },
+    {
+      "source": "CRIM4_Q_FIVE_LEFT_ODD_I_TWO_REDUCTION.md",
+      "label": "I3 equality remains conditional",
+      "start_line": 36,
+      "exact_text": "$$\\boxed{G(I_3)=2\\iff\nG(U_3)\\ne2,\\ G(V_3)\\ne2,\\ G(W_3)\\ne2,\\ G(K_*)\\ne2.}\\tag{3}$$"
+    },
+    {
+      "source": "CRIM4_Q_O_M89_REPLY_TWO.md",
+      "label": "accepted O1 base is different",
+      "start_line": 241,
+      "exact_text": "O_1=(1,1,1,0,0,1,1,1,1)\\cong(1,1,1,1,3,1,1)=X_3(4,2),\n\\qquad G(O_1)=2."
+    },
+    {
+      "source": "CRIM4_Q_O_M89_REPLY_TWO.md",
+      "label": "accepted O theorem",
+      "start_line": 261,
+      "exact_text": "\\boxed{G(O_d)=2\\quad\\text{for every odd }d\\ge3.}\n\\tag{9}"
+    },
+    {
+      "source": "CRIM4_Q_O_M89_REPLY_TWO.md",
+      "label": "unchanged accepted parent ledger",
+      "start_line": 295,
+      "exact_text": "| odd d>=5 | 15 of 18 | D3, M23, M45 |\n| d=3 | 14 of 18 | D3, D7, M23, M45 |"
+    }
+  ],
+  "exact_positive_calls": [
+    {
+      "target": "(1,1,0,0,1,1,d,1,0)",
+      "value": 1,
+      "domain": "odd d>=3; n=1 odd",
+      "source": "Theorem 3; exact OAE prefix checked"
+    },
+    {
+      "target": "(1,1,0,0,0,1,d,1)",
+      "value": 2,
+      "domain": "odd d>=3, including actual d=3",
+      "source": "K^(O3) equation (1)"
+    },
+    {
+      "target": "(1,1,1,1,d,1,1)",
+      "value": 2,
+      "domain": "odd d>=3, including separately proved d=3",
+      "source": "FourLeftBase equation (1)"
+    }
+  ],
+  "conditional_structure": {
+    "settled_rows": [
+      [
+        "D1"
+      ],
+      [
+        "D5"
+      ],
+      [
+        "D9"
+      ],
+      [
+        "M23",
+        "M34",
+        "M45"
+      ],
+      [
+        "drop"
+      ]
+    ],
+    "pointwise_residual_rows": [
+      [
+        "D2"
+      ],
+      [
+        "D6"
+      ],
+      [
+        "D7"
+      ],
+      [
+        "D8"
+      ],
+      [
+        "M12"
+      ],
+      [
+        "M56"
+      ],
+      [
+        "M67"
+      ],
+      [
+        "M78"
+      ],
+      [
+        "M89"
+      ]
+    ],
+    "noncentral_rows": [
+      [
+        "D2"
+      ],
+      [
+        "D6"
+      ],
+      [
+        "D8"
+      ],
+      [
+        "M12"
+      ],
+      [
+        "M56"
+      ],
+      [
+        "M67"
+      ],
+      [
+        "M78"
+      ],
+      [
+        "M89"
+      ]
+    ],
+    "rank": "n=(d-3)/2",
+    "rank_of_smaller_A": "n-1",
+    "induction_domain": "odd d>=5",
+    "actual_base_A": "A3",
+    "assumed_fixed_boundary": "(1,1,0,0,1,1,2,1,1)",
+    "global_forward": "Every noncentral Y is an A option; C2 is an A3 option.",
+    "global_reverse": "Assume all eight exclusions and C2!=2; base by pointwise criterion; induct via central D7 to smaller A.",
+    "no_conditions_discharged": true,
+    "no_exact_A_value_asserted": true
+  },
+  "literal_O_obstruction": {
+    "O_arity": 9,
+    "O_third_coordinate": 1,
+    "checked_A_rows": [
+      {
+        "operations": [
+          "D1"
+        ],
+        "arity": 8,
+        "third_coordinate": "0"
+      },
+      {
+        "operations": [
+          "D2"
+        ],
+        "arity": 9,
+        "third_coordinate": "0"
+      },
+      {
+        "operations": [
+          "D5"
+        ],
+        "arity": 9,
+        "third_coordinate": "0"
+      },
+      {
+        "operations": [
+          "D6"
+        ],
+        "arity": 9,
+        "third_coordinate": "0"
+      },
+      {
+        "operations": [
+          "D7"
+        ],
+        "arity": 9,
+        "third_coordinate": "0"
+      },
+      {
+        "operations": [
+          "D8"
+        ],
+        "arity": 9,
+        "third_coordinate": "0"
+      },
+      {
+        "operations": [
+          "D9"
+        ],
+        "arity": 9,
+        "third_coordinate": "0"
+      },
+      {
+        "operations": [
+          "M12"
+        ],
+        "arity": 8,
+        "third_coordinate": "0"
+      },
+      {
+        "operations": [
+          "M23",
+          "M34",
+          "M45"
+        ],
+        "arity": 8,
+        "third_coordinate": "0"
+      },
+      {
+        "operations": [
+          "M56"
+        ],
+        "arity": 8,
+        "third_coordinate": "0"
+      },
+      {
+        "operations": [
+          "M67"
+        ],
+        "arity": 8,
+        "third_coordinate": "0"
+      },
+      {
+        "operations": [
+          "M78"
+        ],
+        "arity": 8,
+        "third_coordinate": "0"
+      },
+      {
+        "operations": [
+          "M89"
+        ],
+        "arity": 8,
+        "third_coordinate": "0"
+      },
+      {
+        "operations": [
+          "drop"
+        ],
+        "arity": 8,
+        "third_coordinate": "0"
+      }
+    ],
+    "move_invariant": "No move increases tuple length. A merge/drop shortens it. A nine-coordinate-preserving move is an untrimmed decrement and cannot increase coordinate 3 from 0 to 1.",
+    "scope": "No literal A child, or single literal reply from an A child, equals any O_t; conjugate or deeper uses are not ruled out.",
+    "successor_tables_constructed": 0
+  },
+  "counts": {
+    "complete_tables": 1,
+    "raw_operations": 16,
+    "distinct_rows": 14,
+    "affine_pairs": 91,
+    "ee_profiles": 14,
+    "specified_edges": 5,
+    "exact_oae_checks": 1,
+    "new_fixed_conjugacies": 1,
+    "settled_rows": 5,
+    "pointwise_conditions": 9,
+    "universal_noncentral_conditions": 8,
+    "fixed_global_boundary_conditions": 1,
+    "new_original_parent_closures": 0
+  },
+  "structural_checks_completed": true,
+  "end_utc": "2026-12-01T00:30:55.716238+00:00",
+  "exit_code": 0
+}

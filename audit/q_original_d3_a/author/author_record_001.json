@@ -1,0 +1,1953 @@
+{
+  "scope": "Author structural record only; not an independent verdict.",
+  "source_pin": "ee122279bf7c7bce1fcaefb3719df269100e0562",
+  "started_at_utc": "2026-12-01T00:24:00.967283+00:00",
+  "command_argv": [
+    "/workspace/scratch/bd9537b63cd9/d3_a_followup/author_inventory.py",
+    "--repo",
+    "/workspace/scratch/41e6a1a96562/open-math-research",
+    "--proof-dir",
+    "/workspace/scratch/bd9537b63cd9/d3_a_followup",
+    "--output",
+    "/workspace/scratch/bd9537b63cd9/d3_a_followup/author_record_001.json"
+  ],
+  "author_program_sha256": "b18f6b50e13542febdfc1790a8ab0477058e036c05c97714a8043eeb8f7c9740",
+  "author_program_source": "#!/usr/bin/env python3\n\"\"\"Narrow author inventory for one A table; no SG evaluation or recursive traversal.\"\"\"\nfrom __future__ import annotations\nimport argparse, ast, datetime, hashlib, itertools, json, pathlib, subprocess, sys, time, traceback\nfrom fractions import Fraction\n\nPIN='ee122279bf7c7bce1fcaefb3719df269100e0562'\nPROOF='CRIM4_Q_ORIGINAL_D3_A_REDUCTION.md'\nSOURCES=('CRIM4_COMPOSITION_GAME.md','crim4_family_automaton_check.py',\n 'CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md','CRIM4_Q_ORIGINAL_D4_REDUCTION.md',\n 'CRIM4_Q_D4_O_D3_REPLY.md','CRIM4_Q_FOUR_LEFT_BASE_D3.md',\n 'CRIM4_Q_FIVE_LEFT_ODD_I_TWO_REDUCTION.md','CRIM4_Q_O_M89_REPLY_TWO.md',\n 'CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md')\ndef utc():return datetime.datetime.now(datetime.timezone.utc).isoformat()\ndef h(x):return hashlib.sha256(x).hexdigest()\ndef coord(x):\n if isinstance(x,int):return (0,x)\n return {'d':(1,0),'d-1':(1,-1),'d-2':(1,-2),'d+1':(1,1)}[x]\ndef pos(xs):return tuple(coord(x) for x in xs)\ndef add(x,y):return (x[0]+y[0],x[1]+y[1])\ndef dec(x):return (x[0],x[1]-1)\ndef val(x,m):return x[0]*m+x[1]\ndef trim(xs):\n x=list(xs)\n while x and x[0]==(0,0):x.pop(0)\n return tuple(x)\ndef move(xs,label,minimum=3):\n x=list(xs)\n if label=='drop':return tuple(x[:-1])\n if label[0]=='D':\n  i=int(label[1:])-1;assert x[i][0]>=0 and val(x[i],minimum)>0\n  x[i]=dec(x[i]);return trim(x)\n i=int(label[1])-1;j=int(label[2])-1;assert j==i+1\n return tuple(x[:i]+[add(x[i],x[j])]+x[j+1:])\ndef options(xs):\n groups={}\n for i,x in enumerate(xs):\n  assert x[0]>=0 and val(x,3)>=0\n  if val(x,3)>0:groups.setdefault(move(xs,'D'+str(i+1)),[]).append('D'+str(i+1))\n for i in range(len(xs)-1):\n  label='M'+str(i+1)+str(i+2);groups.setdefault(move(xs,label),[]).append(label)\n groups.setdefault(xs[:-1],[]).append('drop')\n return [(tuple(labels),p) for p,labels in groups.items()]\ndef collision(x,y):\n if len(x)!=len(y):return {'reason':'different lengths'}\n root=None;eq=[]\n for (a,b),(c,e) in zip(x,y):\n  k=a-c;n=b-e;eq.append([k,n])\n  if not k:\n   if n:return {'reason':'nonzero constant equation','equations':eq}\n  else:\n   q=Fraction(-n,k)\n   if root is not None and root!=q:return {'reason':'inconsistent roots','equations':eq}\n   root=q\n assert root is not None,'unreported identical rows'\n assert not(root.denominator==1 and root>=3 and root.numerator%2==1),'domain collision'\n return {'reason':'root outside odd d>=3','root':str(root),'equations':eq}\ndef show(xs):\n out=[]\n for a,b in xs:\n  out.append(str(b) if not a else 'd'+('+'+str(b) if b>0 else str(b) if b<0 else ''))\n return '('+','.join(out)+')'\ndef word(xs):return ''.join('E'*n+'N' for n in xs)\ndef conjugate(xs):return tuple(len(b) for b in word(xs)[::-1].translate(str.maketrans('EN','NE')).split('N')[:-1])\n\ndef run_checks(args,report):\n source_bytes={}\n for name in SOURCES:\n  p=subprocess.run(['git','show',PIN+':research/'+name],cwd=args.repo,capture_output=True)\n  if p.returncode:raise RuntimeError('git show failed for '+name+': '+p.stderr.decode())\n  source_bytes[name]=p.stdout\n report['source_sha256']={n:h(b) for n,b in source_bytes.items()}\n tree=ast.parse(source_bytes['crim4_family_automaton_check.py'])\n trans=None\n for node in tree.body:\n  if isinstance(node,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='TRANSITIONS' for t in node.targets):trans=ast.literal_eval(node.value)\n assert trans is not None and len(trans)==17\n accepting={0,1,2,4,10,14,16}\n def run(w,q=0):\n  for ch in w:q=trans[q][int(ch=='N')]\n  return q\n def profile(xs):\n  variable=[i for i,x in enumerate(xs) if x[0]];assert len(variable)==1\n  i=variable[0];a,b=xs[i];assert a==1\n  u=''.join('E'*x[1]+'N' for x in xs[:i]);v='N'+''.join('E'*x[1]+'N' for x in xs[i+1:])\n  q=run(u);seed=3+b;r=run('E'*seed,q);ee=run('EE',r);s=run(v,r);assert r==ee\n  return {'u':u,'q':q,'seed_exponent':seed,'r':r,'EE_r':ee,'v':v,'final_state':s}\n parent=pos([1,1,0,0,1,1,'d',1,1])\n expected=[\n  (('D1',),[1,0,0,1,1,'d',1,1],14),\n  (('D2',),[1,0,0,0,1,1,'d',1,1],5),\n  (('D5',),[1,1,0,0,0,1,'d',1,1],12),\n  (('D6',),[1,1,0,0,1,0,'d',1,1],5),\n  (('D7',),[1,1,0,0,1,1,'d-1',1,1],5),\n  (('D8',),[1,1,0,0,1,1,'d',0,1],5),\n  (('D9',),[1,1,0,0,1,1,'d',1,0],5),\n  (('M12',),[2,0,0,1,1,'d',1,1],5),\n  (('M23','M34','M45'),[1,1,0,1,1,'d',1,1],12),\n  (('M56',),[1,1,0,0,2,'d',1,1],5),\n  (('M67',),[1,1,0,0,1,'d+1',1,1],12),\n  (('M78',),[1,1,0,0,1,1,'d+1',1],5),\n  (('M89',),[1,1,0,0,1,1,'d',2],5),\n  (('drop',),[1,1,0,0,1,1,'d',1],2)]\n rows=options(parent)\n assert [(l,p) for l,p in rows]==[(l,pos(p)) for l,p,_ in expected]\n report['table']={'source':show(parent),'domain':'odd d>=3','raw_operations':sum(len(l) for l,p in rows),'row_count':len(rows),'rows':[]}\n for (labels,p),(_,_,state) in zip(rows,expected):\n  pr=profile(p);assert pr['final_state']==state\n  report['table']['rows'].append({'operations':labels,'tuple':show(p),**pr})\n assert report['table']['raw_operations']==16 and len(rows)==14\n report['pair_equations']=[{'left':ll,'right':rr,**collision(x,y)} for (ll,x),(rr,y) in itertools.combinations(rows,2)]\n assert len(report['pair_equations'])==91\n edges=[\n  ('original D3 child local D4',[1,1,0,1,1,1,'d',1,1],'D4',[1,1,0,0,1,1,'d',1,1],3),\n  ('A D5 child reply',[1,1,0,0,0,1,'d',1,1],'drop',[1,1,0,0,0,1,'d',1],3),\n  ('A zero-merge child reply',[1,1,0,1,1,'d',1,1],'M23',[1,1,1,1,'d',1,1],3),\n  ('central induction reply for odd d>=5',[1,1,0,0,1,1,'d-1',1,1],'D7',[1,1,0,0,1,1,'d-2',1,1],5),\n  ('actual C2 reply to A1',[1,1,0,0,1,1,2,1,1],'D7',[1,1,0,0,1,1,1,1,1],3)]\n report['specified_edges']=[]\n for name,source,label,target,minimum in edges:\n  assert move(pos(source),label,minimum)==pos(target)\n  report['specified_edges'].append({'name':name,'source':show(pos(source)),'operation':label,'target':show(pos(target)),'minimum_d_if_variable':minimum})\n mu=(1,1,0,0,1,1);cum=[];n=0\n for x in mu:n+=x;cum.append(n)\n rows_top=cum[::-1];cols=[sum(r>=j for r in rows_top) for j in range(1,max(rows_top)+1)]\n assert rows_top==[4,3,2,2,2,1] and cols==[6,5,2,1]\n assert all(x%2==0 for x in rows_top[::2]+cols[::2])\n report['exact_OAE_prefix']={'increments':mu,'rows_top_to_bottom':rows_top,'columns_left_to_right':cols}\n a1=(1,1,0,0,1,1,1,1,1);i3=(1,1,1,1,1,3,1)\n assert conjugate(a1)==i3\n assert word(a1)=='ENENNNENENENENEN' and word(i3)=='ENENENENENEEENEN'\n report['actual_A1_conjugacy']={'source':a1,'target':i3,'source_word':word(a1),'target_word':word(i3),'positive_contract':'Only old G(I3)>=2; no exact value imported.'}\n report['quantifier_scope']={'pointwise_conditions':9,'global_noncentral_families':8,'global_fixed_boundary':'G(1,1,0,0,1,1,2,1,1)!=2','global_rank':'(d-3)/2; base A3 uses actual C2; step starts at d=5'}\n report['proof_sha256']=h((args.proof_dir/PROOF).read_bytes())\n report['counts']={'complete_tables':1,'raw_operations':16,'within_table_rows':14,'affine_pairs':91,'EE_profiles':14,'specified_edges':5,'fixed_conjugacies':1,'literal_OAE_prefix_checks':1,'new_exact_positive_values':0}\n\nif __name__=='__main__':\n parser=argparse.ArgumentParser();parser.add_argument('--repo',type=pathlib.Path,required=True);parser.add_argument('--proof-dir',type=pathlib.Path,required=True);parser.add_argument('--output',type=pathlib.Path,required=True);args=parser.parse_args()\n if args.output.exists():raise SystemExit('Refusing to overwrite an existing author execution record.')\n started=time.monotonic();report={'scope':'Author structural record only; not an independent verdict.','source_pin':PIN,'started_at_utc':utc(),'command_argv':sys.argv,'author_program_sha256':h(pathlib.Path(__file__).read_bytes()),'author_program_source':pathlib.Path(__file__).read_text(),'errors':[]}\n code=0\n try:run_checks(args,report)\n except Exception:\n  code=1;report['errors'].append(traceback.format_exc())\n report['completed_at_utc']=utc();report['wall_seconds']=time.monotonic()-started;report['exit_code']=code\n args.output.parent.mkdir(parents=True,exist_ok=True);args.output.write_text(json.dumps(report,indent=2)+'\\n')\n print(json.dumps({'exit_code':code,'counts':report.get('counts'),'errors':report['errors'],'record':str(args.output)}))\n sys.exit(code)\n",
+  "errors": [],
+  "source_sha256": {
+    "CRIM4_COMPOSITION_GAME.md": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67",
+    "crim4_family_automaton_check.py": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66",
+    "CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md": "9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415",
+    "CRIM4_Q_ORIGINAL_D4_REDUCTION.md": "4d6772fd03b26fefc29dfd0e04d8a343071adc7e9c65780b1f1e4c74e1a6c7f8",
+    "CRIM4_Q_D4_O_D3_REPLY.md": "cf205ab8428ce7408a48771235175858750c9a32f306db5f232b0445df622806",
+    "CRIM4_Q_FOUR_LEFT_BASE_D3.md": "d022cb39249eaa4eabd3fe6b9f61cad00b40f9397a0bc2be5121738e9cfcfefd",
+    "CRIM4_Q_FIVE_LEFT_ODD_I_TWO_REDUCTION.md": "e6877709bc1a9375f060bace5948c084d076a6ff908dcd7494ab291996b0e86b",
+    "CRIM4_Q_O_M89_REPLY_TWO.md": "e1226d68188656651ff6f6c11dfb147c45410340b1533a86d041a72cecfe210c",
+    "CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md": "75a0fd27aed04f1a5e29475d3c447eb7737306546963f5161821dfd39c3730e2"
+  },
+  "table": {
+    "source": "(1,1,0,0,1,1,d,1,1)",
+    "domain": "odd d>=3",
+    "raw_operations": 16,
+    "row_count": 14,
+    "rows": [
+      {
+        "operations": [
+          "D1"
+        ],
+        "tuple": "(1,0,0,1,1,d,1,1)",
+        "u": "ENNNENEN",
+        "q": 3,
+        "seed_exponent": 3,
+        "r": 11,
+        "EE_r": 11,
+        "v": "NENEN",
+        "final_state": 14
+      },
+      {
+        "operations": [
+          "D2"
+        ],
+        "tuple": "(1,0,0,0,1,1,d,1,1)",
+        "u": "ENNNNENEN",
+        "q": 5,
+        "seed_exponent": 3,
+        "r": 8,
+        "EE_r": 8,
+        "v": "NENEN",
+        "final_state": 5
+      },
+      {
+        "operations": [
+          "D5"
+        ],
+        "tuple": "(1,1,0,0,0,1,d,1,1)",
+        "u": "ENENNNNEN",
+        "q": 12,
+        "seed_exponent": 3,
+        "r": 15,
+        "EE_r": 15,
+        "v": "NENEN",
+        "final_state": 12
+      },
+      {
+        "operations": [
+          "D6"
+        ],
+        "tuple": "(1,1,0,0,1,0,d,1,1)",
+        "u": "ENENNNENN",
+        "q": 7,
+        "seed_exponent": 3,
+        "r": 8,
+        "EE_r": 8,
+        "v": "NENEN",
+        "final_state": 5
+      },
+      {
+        "operations": [
+          "D7"
+        ],
+        "tuple": "(1,1,0,0,1,1,d-1,1,1)",
+        "u": "ENENNNENEN",
+        "q": 10,
+        "seed_exponent": 2,
+        "r": 2,
+        "EE_r": 2,
+        "v": "NENEN",
+        "final_state": 5
+      },
+      {
+        "operations": [
+          "D8"
+        ],
+        "tuple": "(1,1,0,0,1,1,d,0,1)",
+        "u": "ENENNNENEN",
+        "q": 10,
+        "seed_exponent": 3,
+        "r": 4,
+        "EE_r": 4,
+        "v": "NNEN",
+        "final_state": 5
+      },
+      {
+        "operations": [
+          "D9"
+        ],
+        "tuple": "(1,1,0,0,1,1,d,1,0)",
+        "u": "ENENNNENEN",
+        "q": 10,
+        "seed_exponent": 3,
+        "r": 4,
+        "EE_r": 4,
+        "v": "NENN",
+        "final_state": 5
+      },
+      {
+        "operations": [
+          "M12"
+        ],
+        "tuple": "(2,0,0,1,1,d,1,1)",
+        "u": "EENNNENEN",
+        "q": 5,
+        "seed_exponent": 3,
+        "r": 8,
+        "EE_r": 8,
+        "v": "NENEN",
+        "final_state": 5
+      },
+      {
+        "operations": [
+          "M23",
+          "M34",
+          "M45"
+        ],
+        "tuple": "(1,1,0,1,1,d,1,1)",
+        "u": "ENENNENEN",
+        "q": 12,
+        "seed_exponent": 3,
+        "r": 15,
+        "EE_r": 15,
+        "v": "NENEN",
+        "final_state": 12
+      },
+      {
+        "operations": [
+          "M56"
+        ],
+        "tuple": "(1,1,0,0,2,d,1,1)",
+        "u": "ENENNNEEN",
+        "q": 5,
+        "seed_exponent": 3,
+        "r": 8,
+        "EE_r": 8,
+        "v": "NENEN",
+        "final_state": 5
+      },
+      {
+        "operations": [
+          "M67"
+        ],
+        "tuple": "(1,1,0,0,1,d+1,1,1)",
+        "u": "ENENNNEN",
+        "q": 3,
+        "seed_exponent": 4,
+        "r": 9,
+        "EE_r": 9,
+        "v": "NENEN",
+        "final_state": 12
+      },
+      {
+        "operations": [
+          "M78"
+        ],
+        "tuple": "(1,1,0,0,1,1,d+1,1)",
+        "u": "ENENNNENEN",
+        "q": 10,
+        "seed_exponent": 4,
+        "r": 2,
+        "EE_r": 2,
+        "v": "NEN",
+        "final_state": 5
+      },
+      {
+        "operations": [
+          "M89"
+        ],
+        "tuple": "(1,1,0,0,1,1,d,2)",
+        "u": "ENENNNENEN",
+        "q": 10,
+        "seed_exponent": 3,
+        "r": 4,
+        "EE_r": 4,
+        "v": "NEEN",
+        "final_state": 5
+      },
+      {
+        "operations": [
+          "drop"
+        ],
+        "tuple": "(1,1,0,0,1,1,d,1)",
+        "u": "ENENNNENEN",
+        "q": 10,
+        "seed_exponent": 3,
+        "r": 4,
+        "EE_r": 4,
+        "v": "NEN",
+        "final_state": 2
+      }
+    ]
+  },
+  "pair_equations": [
+    {
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "D2"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "D5"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "D6"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "D7"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "D8"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "D9"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "M12"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "M23",
+        "M34",
+        "M45"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "M56"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "M67"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "M78"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "M89"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "D1"
+      ],
+      "right": [
+        "drop"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "D2"
+      ],
+      "right": [
+        "D5"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "D2"
+      ],
+      "right": [
+        "D6"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "D2"
+      ],
+      "right": [
+        "D7"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "D2"
+      ],
+      "right": [
+        "D8"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "D2"
+      ],
+      "right": [
+        "D9"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "D2"
+      ],
+      "right": [
+        "M12"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D2"
+      ],
+      "right": [
+        "M23",
+        "M34",
+        "M45"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D2"
+      ],
+      "right": [
+        "M56"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D2"
+      ],
+      "right": [
+        "M67"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D2"
+      ],
+      "right": [
+        "M78"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D2"
+      ],
+      "right": [
+        "M89"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D2"
+      ],
+      "right": [
+        "drop"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D5"
+      ],
+      "right": [
+        "D6"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "D5"
+      ],
+      "right": [
+        "D7"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "D5"
+      ],
+      "right": [
+        "D8"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "D5"
+      ],
+      "right": [
+        "D9"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "D5"
+      ],
+      "right": [
+        "M12"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D5"
+      ],
+      "right": [
+        "M23",
+        "M34",
+        "M45"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D5"
+      ],
+      "right": [
+        "M56"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D5"
+      ],
+      "right": [
+        "M67"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D5"
+      ],
+      "right": [
+        "M78"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D5"
+      ],
+      "right": [
+        "M89"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D5"
+      ],
+      "right": [
+        "drop"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D6"
+      ],
+      "right": [
+        "D7"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "D6"
+      ],
+      "right": [
+        "D8"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "D6"
+      ],
+      "right": [
+        "D9"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "D6"
+      ],
+      "right": [
+        "M12"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D6"
+      ],
+      "right": [
+        "M23",
+        "M34",
+        "M45"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D6"
+      ],
+      "right": [
+        "M56"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D6"
+      ],
+      "right": [
+        "M67"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D6"
+      ],
+      "right": [
+        "M78"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D6"
+      ],
+      "right": [
+        "M89"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D6"
+      ],
+      "right": [
+        "drop"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D7"
+      ],
+      "right": [
+        "D8"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "D7"
+      ],
+      "right": [
+        "D9"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "D7"
+      ],
+      "right": [
+        "M12"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D7"
+      ],
+      "right": [
+        "M23",
+        "M34",
+        "M45"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D7"
+      ],
+      "right": [
+        "M56"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D7"
+      ],
+      "right": [
+        "M67"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D7"
+      ],
+      "right": [
+        "M78"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D7"
+      ],
+      "right": [
+        "M89"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D7"
+      ],
+      "right": [
+        "drop"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D8"
+      ],
+      "right": [
+        "D9"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "D8"
+      ],
+      "right": [
+        "M12"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D8"
+      ],
+      "right": [
+        "M23",
+        "M34",
+        "M45"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D8"
+      ],
+      "right": [
+        "M56"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D8"
+      ],
+      "right": [
+        "M67"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D8"
+      ],
+      "right": [
+        "M78"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D8"
+      ],
+      "right": [
+        "M89"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D8"
+      ],
+      "right": [
+        "drop"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D9"
+      ],
+      "right": [
+        "M12"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D9"
+      ],
+      "right": [
+        "M23",
+        "M34",
+        "M45"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D9"
+      ],
+      "right": [
+        "M56"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D9"
+      ],
+      "right": [
+        "M67"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D9"
+      ],
+      "right": [
+        "M78"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D9"
+      ],
+      "right": [
+        "M89"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "D9"
+      ],
+      "right": [
+        "drop"
+      ],
+      "reason": "different lengths"
+    },
+    {
+      "left": [
+        "M12"
+      ],
+      "right": [
+        "M23",
+        "M34",
+        "M45"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "M12"
+      ],
+      "right": [
+        "M56"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "M12"
+      ],
+      "right": [
+        "M67"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "M12"
+      ],
+      "right": [
+        "M78"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "M12"
+      ],
+      "right": [
+        "M89"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "M12"
+      ],
+      "right": [
+        "drop"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "M23",
+        "M34",
+        "M45"
+      ],
+      "right": [
+        "M56"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "M23",
+        "M34",
+        "M45"
+      ],
+      "right": [
+        "M67"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "M23",
+        "M34",
+        "M45"
+      ],
+      "right": [
+        "M78"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "M23",
+        "M34",
+        "M45"
+      ],
+      "right": [
+        "M89"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "M23",
+        "M34",
+        "M45"
+      ],
+      "right": [
+        "drop"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "M56"
+      ],
+      "right": [
+        "M67"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "M56"
+      ],
+      "right": [
+        "M78"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "M56"
+      ],
+      "right": [
+        "M89"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "M56"
+      ],
+      "right": [
+        "drop"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "M67"
+      ],
+      "right": [
+        "M78"
+      ],
+      "reason": "root outside odd d>=3",
+      "root": "0",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "left": [
+        "M67"
+      ],
+      "right": [
+        "M89"
+      ],
+      "reason": "inconsistent roots",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "M67"
+      ],
+      "right": [
+        "drop"
+      ],
+      "reason": "inconsistent roots",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "M78"
+      ],
+      "right": [
+        "M89"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "M78"
+      ],
+      "right": [
+        "drop"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "left": [
+        "M89"
+      ],
+      "right": [
+        "drop"
+      ],
+      "reason": "nonzero constant equation",
+      "equations": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  ],
+  "specified_edges": [
+    {
+      "name": "original D3 child local D4",
+      "source": "(1,1,0,1,1,1,d,1,1)",
+      "operation": "D4",
+      "target": "(1,1,0,0,1,1,d,1,1)",
+      "minimum_d_if_variable": 3
+    },
+    {
+      "name": "A D5 child reply",
+      "source": "(1,1,0,0,0,1,d,1,1)",
+      "operation": "drop",
+      "target": "(1,1,0,0,0,1,d,1)",
+      "minimum_d_if_variable": 3
+    },
+    {
+      "name": "A zero-merge child reply",
+      "source": "(1,1,0,1,1,d,1,1)",
+      "operation": "M23",
+      "target": "(1,1,1,1,d,1,1)",
+      "minimum_d_if_variable": 3
+    },
+    {
+      "name": "central induction reply for odd d>=5",
+      "source": "(1,1,0,0,1,1,d-1,1,1)",
+      "operation": "D7",
+      "target": "(1,1,0,0,1,1,d-2,1,1)",
+      "minimum_d_if_variable": 5
+    },
+    {
+      "name": "actual C2 reply to A1",
+      "source": "(1,1,0,0,1,1,2,1,1)",
+      "operation": "D7",
+      "target": "(1,1,0,0,1,1,1,1,1)",
+      "minimum_d_if_variable": 3
+    }
+  ],
+  "exact_OAE_prefix": {
+    "increments": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1
+    ],
+    "rows_top_to_bottom": [
+      4,
+      3,
+      2,
+      2,
+      2,
+      1
+    ],
+    "columns_left_to_right": [
+      6,
+      5,
+      2,
+      1
+    ]
+  },
+  "actual_A1_conjugacy": {
+    "source": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "target": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      3,
+      1
+    ],
+    "source_word": "ENENNNENENENENEN",
+    "target_word": "ENENENENENEEENEN",
+    "positive_contract": "Only old G(I3)>=2; no exact value imported."
+  },
+  "quantifier_scope": {
+    "pointwise_conditions": 9,
+    "global_noncentral_families": 8,
+    "global_fixed_boundary": "G(1,1,0,0,1,1,2,1,1)!=2",
+    "global_rank": "(d-3)/2; base A3 uses actual C2; step starts at d=5"
+  },
+  "proof_sha256": "033187404c5da243c7f966877d5ed0c2080d2bc12e65c69a8a60c2a47f3d3876",
+  "counts": {
+    "complete_tables": 1,
+    "raw_operations": 16,
+    "within_table_rows": 14,
+    "affine_pairs": 91,
+    "EE_profiles": 14,
+    "specified_edges": 5,
+    "fixed_conjugacies": 1,
+    "literal_OAE_prefix_checks": 1,
+    "new_exact_positive_values": 0
+  },
+  "completed_at_utc": "2026-12-01T00:24:00.986010+00:00",
+  "wall_seconds": 0.018759426995529793,
+  "exit_code": 0
+}

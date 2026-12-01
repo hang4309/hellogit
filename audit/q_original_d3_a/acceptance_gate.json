@@ -1,0 +1,132 @@
+{
+  "status": "ACCEPTED conditional reduction; assembled and replayed, not a remote publication receipt",
+  "fixed_source_commit": "ee122279bf7c7bce1fcaefb3719df269100e0562",
+  "proof": {
+    "path": "research/CRIM4_Q_ORIGINAL_D3_A_REDUCTION.md",
+    "sha256": "033187404c5da243c7f966877d5ed0c2080d2bc12e65c69a8a60c2a47f3d3876"
+  },
+  "independent_reports": [
+    {
+      "path": "reviewer/REVIEW_REPORT.md",
+      "sha256": "4f909937080b3f7471f6371bb0d400d23abcc19c5ad72a214521eed113d25586",
+      "decision": "ACCEPT conditional scope only",
+      "P0": 0,
+      "P1": 0,
+      "P2": 0
+    },
+    {
+      "path": "verifier/VERIFIER_REPORT.md",
+      "sha256": "f015ce031c56675c614adcae8720424db3ecb53bfdc50f605f270d5a4d2bf976",
+      "decision": "ACCEPT conditional scope only",
+      "P0": 0,
+      "P1": 0,
+      "P2": "Declared scope limitations retained; no additional defect in accepted conditional claims"
+    }
+  ],
+  "navigation": {
+    "fixed_input": "ee122279bf7c7bce1fcaefb3719df269100e0562",
+    "status": "navigation preview, not a publication receipt",
+    "files": [
+      {
+        "path": "HANDOFF.md",
+        "bytes": 34909,
+        "sha256": "fab5ade71e86e1915f616f36bd2e4ab8f24070b5650c8881b55a26e10de28377"
+      }
+    ],
+    "preserved_handoff_bytes": 31560,
+    "preserved_handoff_sha256": "a2da35a419ae4ca6f5f06887ece9cc33a78ab4d3c3c0d94f6c71e7782416411c"
+  },
+  "additional_reviewed_documents": [
+    {
+      "path": "reviewer/NAVIGATION_REVIEW.md",
+      "sha256": "4bc3666807ceb3f82adecde78c4f20bf71e290f4f015e0c51ce684b78ccc136d"
+    }
+  ],
+  "accepted_counts": {
+    "complete_tables": 1,
+    "raw_operations": 16,
+    "rows": 14,
+    "affine_pairs": 91,
+    "EE_profiles": 14,
+    "specified_edges": 5,
+    "fixed_conjugacies": 1,
+    "OAE_prefixes": 1,
+    "new_exact_positive_values": 0,
+    "new_original_parent_closures": 0
+  },
+  "accepted_mathematics": [
+    "A_d>=2 for odd d>=3",
+    "exact nine-condition pointwise iff",
+    "eight universal noncentral exclusions plus actual C2 boundary iff A_d=2 for all odd d>=3"
+  ],
+  "unproved": [
+    "the nine residual exclusions",
+    "A_d=2",
+    "original D3 closure",
+    "I3=2 or A1=2",
+    "original parent equality",
+    "general Q",
+    "staircase formula"
+  ],
+  "next_obligation": {
+    "tuple": "(1,0,0,0,1,1,d,1,1)",
+    "domain": "odd d>=3",
+    "claim_needed": "G!=2",
+    "table_expanded": false
+  },
+  "ledger": {
+    "odd_d_ge_5": "15/18",
+    "d_3": "14/18"
+  },
+  "publication_replay": {
+    "receipt": "publication_replay/execution.json",
+    "sha256": "3930d235f65e68d8c5a8a6ac209cc01b9b068e707b61a623c94b16ff06341cf2",
+    "purpose": "Publication-path replay only; not another independent mathematical review",
+    "started_utc": "2026-12-01T00:34:29.651394+00:00",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/workspace/scratch/41e6a1a96562/open-math-research/audit/q_original_d3_a/verifier/verify_a.py",
+      "--repo",
+      "/workspace/scratch/41e6a1a96562/open-math-research",
+      "--proof-dir",
+      "/workspace/scratch/41e6a1a96562/open-math-research/research",
+      "--output",
+      "/workspace/scratch/bd9537b63cd9/d3_a_publication_replay/evidence.json"
+    ],
+    "program_sha256_before": "bab8b03feee61d7283ee271094111f6746f40522378f4f6af2aefead7ad86ffb",
+    "ended_utc": "2026-12-01T00:34:29.743830+00:00",
+    "exit_code": 0,
+    "program_sha256_after": "bab8b03feee61d7283ee271094111f6746f40522378f4f6af2aefead7ad86ffb",
+    "stdout_sha256": "fd4feef7debe23795180e2b3ed5758a09d3c4f239c56b0e0b1c1a1c719aafbf2",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "accepted_evidence_sha256": "a9bf6f9e9396b7625b849433fd70735c42b657303fbae1c16c2b3387df217dbb",
+    "replay_evidence_sha256": "8f8fc0d44d258cc47ee74b110e289074189e2527a8de5e0c596d5e1ad0e5efa2",
+    "changed_top_level_fields": [
+      "argv",
+      "end_utc",
+      "program_path",
+      "proof",
+      "start_utc"
+    ],
+    "permitted_execution_metadata_fields": [
+      "argv",
+      "end_utc",
+      "program_path",
+      "proof",
+      "start_utc"
+    ],
+    "all_stable_fields_equal": true,
+    "proof_sha256_matches": true,
+    "script_unchanged": true
+  },
+  "publication_constraints": {
+    "branch": "crim4-staircase-sg-20261129",
+    "PR": 5,
+    "draft": true,
+    "no_merge": true,
+    "main_unchanged": "f82d7321cad795548e12c22adcfe503092250e91",
+    "skip_ci": true,
+    "expected_parent": "ee122279bf7c7bce1fcaefb3719df269100e0562"
+  }
+}
