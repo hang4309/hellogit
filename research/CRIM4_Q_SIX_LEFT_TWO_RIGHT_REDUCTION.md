@@ -1,37 +1,29 @@
 # Q: the exact eighteen-child reduction for X_d(6,2)
 
-**Current update:** [Q Section 36](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#36-a-complete-value-two-reply-closes-the-local-o-d2-row-1-december-2026)
-records G(1,0,1,0,0,1,d,0,1)=2 for every odd d>=3.
-The actual O-D2 child A_d=(1,0,1,0,0,1,d,1,1) reaches this
-new C_d by D8 and therefore avoids two. Exactly O-local D2
-is closed, leaving only the noncentral O-M89 child
-(1,1,1,0,0,1,d,2). This does not close another row of the
-original parent represented in this note.
+**Current checkpoint:** [Q Section 38](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#38-the-o-m89-reply-closes-o-and-two-original-parent-rows-1-december-2026)
+and the [O-M89 proof](CRIM4_Q_O_M89_REPLY_TWO.md) prove
+O_d=(1,1,1,0,0,1,d,1,1)=2 for all odd d>=3. The proof
+first closes O-M89 by W=(1,2,0,0,1,d,2)=2, then uses the
+actual O1 base and strict central descent; all c=2 boundaries
+are separate complete proofs, not domain extrapolations.
 
-The new C value-two target is distinct from the old central O
-child B_d=(1,1,1,0,0,1,d-1,1,1), called C in earlier notes.
-Its condition remains: two pointwise exclusions in general,
-one at d=3 through actual O1=2. At larger d, the reply to
-O_(d-2) requires that smaller equality first. All-odd O=2 is
-equivalent to the universal M89 exclusion; neither side is proved.
+The original D4 child (1,1,1,0,1,1,d,1,1) has local D5 to O.
+The original D5 child (1,1,1,1,0,1,d,1,1) has local D4 to O.
+These are two different rows, each now proved to avoid two.
 
-The original ledger remains **13/18** for odd d>=5, with
-D3,D4,D5,M23,M45 open; at d=3 original D7 also remains open,
-so it is **12/18**. O=2, original D4, original-parent equality,
-X5(6,2)=2, general Q=3 and the staircase formula are unproved.
-The real T2/fixed E2 boundaries and exact lower domains are in
-the [main proof](CRIM4_Q_O_D2_REPLY_TWO.md) and its companions;
-no c>=4 result is extended to two.
+| Parameter | Closed rows | Remaining original operations |
+|---|---:|---|
+| odd d>=5 | 15/18 | D3,M23,M45 |
+| d=3 | 14/18 | D3,D7,M23,M45 |
 
-The body from the original Status marker below remains unchanged
-history, including its initial eight-row accounting. Continue Q
-with O-M89; do not reopen O-D2/D8/M12. The six frozen manuscripts
-have completed separate Reviewer and fresh-context Verifier acceptance.
-The [O-D2 audit](../audit/CRIM4_Q_O_D2_REVIEW.md) and
-[acceptance_gate.json](../audit/q_od2_reply/acceptance_gate.json) determine
-the exact accepted scope, with evidence in [q_od2_reply](../audit/q_od2_reply/).
-Author checks and this navigation entry do not constitute independent acceptance.
-PR #5 stays Draft, with no merge or main edit.
+The open tuples are D3=(1,1,0,1,1,1,d,1,1),
+M23=(1,2,1,1,1,d,1,1), M45=(1,1,1,2,1,d,1,1), plus
+D7=(1,1,1,1,1,1,2,1,1) only at d=3. Parent equality,
+X5(6,2)=2, general Q=3 and the staircase formula remain open.
+See the [independent audit](../audit/CRIM4_Q_O_M89_REVIEW.md).
+The body from the original Status marker below is preserved byte-for-byte
+history, including its initial counts. Continue only Q, next original D3.
+PR #5 remains Draft; no merge, main edit or baseline synchronization.
 
 **Status:** independently reviewed for the stated auxiliary lemmas,
 conditional reductions and certificate obstructions. The target

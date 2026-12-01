@@ -1,5 +1,8 @@
 # CRIM Conjecture 4: positive-nimber proof plan after the unrestricted P/N reduction
 
+
+**Current continuation:** [Section 8](#8-current-q-family-checkpoint-1-december-2026) supersedes the historical open-O status and next-step directions below. Earlier proof ingredients and logic cautions are preserved. Continue only Q; original D3 is next.
+
 **Status:** research plan, not a proof.  
 **Source:** Bašić–Gottlieb–Krnc, arXiv:2606.16828v1, Conjecture 4.  
 **Prerequisite now proved:** [unrestricted family P/N classification](https://github.com/hang4309/open-math-research/blob/main/research/CRIM4_AUTOMATON_FAMILY_REDUCTION.md), obtained by applying Raghav's public 17-state automaton.
@@ -200,3 +203,47 @@ this navigation entry do not constitute independent acceptance. No SG evaluator,
 recursive game tree, parameter sweep, old mathematical checker or
 CI is run. Keep PR #5 Draft; no merge, main edit or baseline sync.
 
+
+
+## 8. Current Q-family checkpoint (1 December 2026)
+
+The accepted [O-M89 proof](CRIM4_Q_O_M89_REPLY_TWO.md) and
+[Q Section 38](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#38-the-o-m89-reply-closes-o-and-two-original-parent-rows-1-december-2026)
+prove W_d=(1,2,0,0,1,d,2)=2 and exclude V_d=(1,1,1,0,0,1,d,2)
+from two for every odd d>=3. The W proof is direct. Its central
+reply uses the [even support](CRIM4_Q_O_M89_EVEN_SUPPORT.md)
+at c=d-1>=2, with the actual [Q2 and R1 endpoint proofs](CRIM4_Q_O_M89_FIXED_ENDPOINTS.md).
+No W1 or smaller W value is assumed; old c>=4 contracts keep their ranges.
+
+The old pointwise O criterion is now fulfilled by the new V exclusion
+and a strict induction from actual O1=2. Its central child B_d has
+D7 to O_(d-2), decreasing n=(d-1)/2. Thus O_d=(1,1,1,0,0,1,d,1,1)=2
+for every odd d>=3. The original D4 and D5 children have local
+D5 and D4 respectively to O, so both original rows close.
+
+| Original-parent domain | Closed | Still open |
+|---|---:|---|
+| odd d>=5 | 15/18 | D3,M23,M45 |
+| d=3 | 14/18 | D3,D7,M23,M45 |
+
+The exact remaining tuples are D3=(1,1,0,1,1,1,d,1,1),
+M23=(1,2,1,1,1,d,1,1), M45=(1,1,1,2,1,d,1,1), and the
+separate d=3 D7=(1,1,1,1,1,1,2,1,1). Their exclusions remain
+unproved. The original-parent exact value, X5(6,2)=2, general
+Q=3 and staircase formula remain open.
+
+**Next:** continue only Q from the original D3 complete legal
+one-step table. Keep the three universal residuals and the d=3
+extra boundary distinct. Do not reopen proved O rows or the
+retired Kshort/W/S/R/H/L^M45 candidate routes; local short names
+must always be tied to full tuples. The broader routes in earlier
+sections do not change this continuation order.
+
+The [audit](../audit/CRIM4_Q_O_M89_REVIEW.md) binds separate
+Reviewer and fresh-context Verifier decisions to three frozen
+mathematical files. Seven new complete tables, 73 operations,
+56 table-local rows and six direct mexes are symbolic proof objects,
+not numerical samples. O uses its inherited table in a new induction;
+the old table is not counted again. No SG evaluator, recursive game
+tree, parameter sweep or CI is run; no Lean formalization is claimed.
+Keep PR #5 Draft, without merge, main edit or baseline synchronization.

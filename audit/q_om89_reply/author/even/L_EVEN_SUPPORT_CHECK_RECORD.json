@@ -1,0 +1,755 @@
+{
+  "source": "from dataclasses import dataclass\nfrom fractions import Fraction\nfrom itertools import combinations\nfrom pathlib import Path\nimport hashlib\nTRANSITIONS=((1,0),(2,3),(4,5),(6,7),(2,8),(8,2),(9,10),(8,3),(5,5),(11,12),(1,13),(9,14),(15,9),(15,10),(16,12),(12,12),(14,9))\nACCEPTING={0,1,2,4,10,14,16}\n@dataclass(frozen=True)\nclass A:\n    a:int=0\n    b:int=0\n    def __add__(self,o):\n        o=aff(o);return A(self.a+o.a,self.b+o.b)\n    def __sub__(self,o):\n        o=aff(o);return A(self.a-o.a,self.b-o.b)\n    def val(self,t):return self.a*t+self.b\n    def __str__(self):\n        if not self.a:return str(self.b)\n        return (str(self.a)+'*' if self.a!=1 else '')+'c'+('+'+str(self.b) if self.b>0 else str(self.b) if self.b<0 else '')\ndef aff(x):return x if isinstance(x,A) else A(0,x)\ndef pos(xs):return tuple(map(aff,xs))\ndef fmt(xs):return '('+','.join(map(str,xs))+')'\ndef run(word,q=0):\n    for ch in word:q=TRANSITIONS[q][ch=='N']\n    return q\ndef trim(xs):\n    xs=list(xs)\n    while xs and xs[0]==A():xs.pop(0)\n    return tuple(xs)\ndef raw_options(xs,lo):\n    out=[]\n    for i,x in enumerate(xs):\n        assert x.a>=0\n        if x.val(lo)>0:\n            z=list(xs);z[i]-=1;out.append((f'D{i+1}',trim(z)))\n    for i in range(len(xs)-1):out.append((f'M{i+1}{i+2}',xs[:i]+(xs[i]+xs[i+1],)+xs[i+2:]))\n    out.append(('drop',xs[:-1]))\n    return out\ndef rows(xs,lo):\n    out={}\n    for label,z in raw_options(xs,lo):out.setdefault(z,[]).append(label)\n    return [(tuple(ls),z) for z,ls in out.items()]\ndef profile(xs,lo):\n    indices=[i for i,x in enumerate(xs) if x.a]\n    assert len(indices)==1\n    k=indices[0];x=xs[k];assert x.a==1\n    u=''.join('E'*y.b+'N' for y in xs[:k]);v='N'+''.join('E'*y.b+'N' for y in xs[k+1:])\n    q=run(u);seed=lo+x.b;r=run('E'*seed,q);ee=run('EE',r);s=run(v,r)\n    assert seed>=0 and r==ee\n    return dict(u=u,q=q,seed=seed,r=r,ee=ee,v=v,s=s,p=s in ACCEPTING)\ndef collision(x,y,lo,parity):\n    if len(x)!=len(y):return {'type':'different_lengths'}\n    root=None\n    for i,(u,v) in enumerate(zip(x,y),1):\n        a=u.a-v.a;b=u.b-v.b\n        if a==0 and b!=0:return {'type':'constant_mismatch','coordinate':i,'difference':b}\n        if a:\n            r=Fraction(-b,a)\n            if root is not None and root!=r:return {'type':'inconsistent_roots','roots':[str(root),str(r)]}\n            root=r\n    assert root is not None, 'Rows are identical'\n    legal=root.denominator==1 and root>=lo and int(root)%2==parity\n    assert not legal, f'Unrecorded in-domain collision at {root}'\n    return {'type':'only_outside_domain','root':str(root)}\ndef edge(source,label,target):\n    actual=dict(raw_options(pos(source),2))[label]\n    assert actual==pos(target),(fmt(pos(source)),label,fmt(actual),fmt(pos(target)))\n    return {'source':fmt(pos(source)),'operation':label,'target':fmt(pos(target)),'domain':'even c>=2'}\ndef domain_call(name,expression,c_min,target_min,target_parity):\n    expression=aff(expression)\n    assert expression.a>0 and c_min>=2 and c_min%2==0\n    lower=expression.val(c_min)\n    assert lower>=target_min and lower%2==target_parity and (2*expression.a)%2==0\n    return {'name':name,'expression':str(expression),'source_domain':f'even c>={c_min}','target_minimum_proved':lower,'required_minimum':target_min,'target_parity':target_parity}\nc=A(1,0)\nresult={'tables':{}}\nfor name,x in [('H_even',[3,0,0,0,c,2]),('L_even',[1,2,0,0,0,c,2])]:\n    x=pos(x);rs=rows(x,2)\n    profiles=[profile(z,2) for _,z in rs]\n    pairs=[{'rows':['/'.join(rs[i][0]),'/'.join(rs[j][0])],**collision(rs[i][1],rs[j][1],2,0)} for i,j in combinations(range(len(rs)),2)]\n    result['tables'][name]={'source':fmt(x),'domain':'even c>=2','raw_operations':len(raw_options(x,2)),'distinct_rows':len(rs),'pairs':pairs,'rows':[{'operations':list(ls),'tuple':fmt(z),'profile':pf} for (ls,z),pf in zip(rs,profiles)]}\nassert [r['profile']['p'] for r in result['tables']['H_even']['rows']]==[True,True,False,True,True,True]\nassert result['tables']['L_even']['rows'][0]['profile']['p']\nresult['edges']=[\n edge([3,0,0,0,c,1],'D6',[3,0,0,0,c,0]),\n edge([1,1,0,0,0,c,2],'D1',[1,0,0,0,c,2]),\n edge([1,2,0,0,0,c-1,2],'D1',[2,0,0,0,c-1,2]),\n edge([1,2,0,0,0,c,1],'D6',[1,2,0,0,0,c-1,1]),\n edge([1,2,0,0,c,2],'D1',[2,0,0,c,2]),\n edge([1,2,0,0,0,c+2],'D1',[2,0,0,0,c+2]),\n edge([1,2,0,0,0,c],'D1',[2,0,0,0,c]),\n edge([1,2,0,0,1,c,2],'D5',[1,2,0,0,0,c,2]),\n]\nresult['domain_calls']=[\n domain_call('Old terminal zero',c,2,2,0),\n domain_call('Old T3 terminal two',c,2,2,0),\n domain_call('Old R odd branch',c-1,4,3,1),\n domain_call('Assembled R',c-1,2,1,1),\n domain_call('Old M odd',c-1,2,1,1),\n domain_call('Old Q even branch',c,4,4,0),\n domain_call('Assembled Q',c,2,2,0),\n domain_call('Old short R at c+2',c+2,2,2,0),\n domain_call('Old short R at c',c,2,2,0),\n]\nroot=Path('/workspace/scratch/41e6a1a96562/open-math-research/research')\nsource_names=['CRIM4_COMPOSITION_GAME.md','crim4_family_automaton_check.py','CRIM4_Q_O_D6_TERMINAL_REPLY_OBSTRUCTION.md','CRIM4_Q_O_M67_TERMINAL_TWO_SUPPORT.md','CRIM4_Q_O_D6_FOUR_ZERO_REPLY_OBSTRUCTION.md','CRIM4_Q_O_M23_M67_SHARED_REPLY.md','CRIM4_Q_D4_SHORT_K_OBSTRUCTION.md']\nresult['source_hashes']={name:hashlib.sha256((root/name).read_bytes()).hexdigest() for name in source_names}\nendpoint=Path('/workspace/scratch/bd9537b63cd9/om89_fixed_endpoints/CRIM4_Q_O_M89_FIXED_ENDPOINTS.md')\nendpoint_hash=hashlib.sha256(endpoint.read_bytes()).hexdigest()\nassert endpoint_hash=='e9950546eed561a6ff9838c2d78a4953838003666ec15dc7029f351d50e3ae8b'\nresult['new_companion']={'path':str(endpoint),'sha256':endpoint_hash,'imports':['Section 4 (4): G(2,0,0,c,2)=2, even c>=2','Section 4 (5): G(2,0,0,0,t,2)=2, positive odd t']}\nresult['counts']={'tables':2,'raw_operations':20,'within_table_rows':14,'affine_pairs':43,'EE_profiles':14,'specified_edges':8,'domain_calls':9,'complete_mexes_in_manuscript':2}\nresult['scope']='Author-only structural bookkeeping. No SG evaluator, recursion, game-tree expansion, numerical parameter sweep, old checker, or CI is executed; no independent acceptance is asserted.'\n",
+  "source_sha256": "122b08d56c46120702bb0726e99e6331f3ac17dd2c52f66a07933dbf9469c23a",
+  "observations": {
+    "tables": {
+      "H_even": {
+        "source": "(3,0,0,0,c,2)",
+        "domain": "even c>=2",
+        "raw_operations": 9,
+        "distinct_rows": 6,
+        "pairs": [
+          {
+            "rows": [
+              "D1",
+              "D5"
+            ],
+            "type": "constant_mismatch",
+            "coordinate": 1,
+            "difference": -1
+          },
+          {
+            "rows": [
+              "D1",
+              "D6"
+            ],
+            "type": "constant_mismatch",
+            "coordinate": 1,
+            "difference": -1
+          },
+          {
+            "rows": [
+              "D1",
+              "M12/M23/M34/M45"
+            ],
+            "type": "different_lengths"
+          },
+          {
+            "rows": [
+              "D1",
+              "M56"
+            ],
+            "type": "different_lengths"
+          },
+          {
+            "rows": [
+              "D1",
+              "drop"
+            ],
+            "type": "different_lengths"
+          },
+          {
+            "rows": [
+              "D5",
+              "D6"
+            ],
+            "type": "constant_mismatch",
+            "coordinate": 5,
+            "difference": -1
+          },
+          {
+            "rows": [
+              "D5",
+              "M12/M23/M34/M45"
+            ],
+            "type": "different_lengths"
+          },
+          {
+            "rows": [
+              "D5",
+              "M56"
+            ],
+            "type": "different_lengths"
+          },
+          {
+            "rows": [
+              "D5",
+              "drop"
+            ],
+            "type": "different_lengths"
+          },
+          {
+            "rows": [
+              "D6",
+              "M12/M23/M34/M45"
+            ],
+            "type": "different_lengths"
+          },
+          {
+            "rows": [
+              "D6",
+              "M56"
+            ],
+            "type": "different_lengths"
+          },
+          {
+            "rows": [
+              "D6",
+              "drop"
+            ],
+            "type": "different_lengths"
+          },
+          {
+            "rows": [
+              "M12/M23/M34/M45",
+              "M56"
+            ],
+            "type": "only_outside_domain",
+            "root": "0"
+          },
+          {
+            "rows": [
+              "M12/M23/M34/M45",
+              "drop"
+            ],
+            "type": "inconsistent_roots",
+            "roots": [
+              "0",
+              "2"
+            ]
+          },
+          {
+            "rows": [
+              "M56",
+              "drop"
+            ],
+            "type": "constant_mismatch",
+            "coordinate": 5,
+            "difference": 2
+          }
+        ],
+        "rows": [
+          {
+            "operations": [
+              "D1"
+            ],
+            "tuple": "(2,0,0,0,c,2)",
+            "profile": {
+              "u": "EENNNN",
+              "q": 2,
+              "seed": 2,
+              "r": 2,
+              "ee": 2,
+              "v": "NEEN",
+              "s": 2,
+              "p": true
+            }
+          },
+          {
+            "operations": [
+              "D5"
+            ],
+            "tuple": "(3,0,0,0,c-1,2)",
+            "profile": {
+              "u": "EEENNNN",
+              "q": 5,
+              "seed": 1,
+              "r": 8,
+              "ee": 8,
+              "v": "NEEN",
+              "s": 2,
+              "p": true
+            }
+          },
+          {
+            "operations": [
+              "D6"
+            ],
+            "tuple": "(3,0,0,0,c,1)",
+            "profile": {
+              "u": "EEENNNN",
+              "q": 5,
+              "seed": 2,
+              "r": 5,
+              "ee": 5,
+              "v": "NEN",
+              "s": 8,
+              "p": false
+            }
+          },
+          {
+            "operations": [
+              "M12",
+              "M23",
+              "M34",
+              "M45"
+            ],
+            "tuple": "(3,0,0,c,2)",
+            "profile": {
+              "u": "EEENNN",
+              "q": 2,
+              "seed": 2,
+              "r": 2,
+              "ee": 2,
+              "v": "NEEN",
+              "s": 2,
+              "p": true
+            }
+          },
+          {
+            "operations": [
+              "M56"
+            ],
+            "tuple": "(3,0,0,0,c+2)",
+            "profile": {
+              "u": "EEENNNN",
+              "q": 5,
+              "seed": 4,
+              "r": 5,
+              "ee": 5,
+              "v": "N",
+              "s": 2,
+              "p": true
+            }
+          },
+          {
+            "operations": [
+              "drop"
+            ],
+            "tuple": "(3,0,0,0,c)",
+            "profile": {
+              "u": "EEENNNN",
+              "q": 5,
+              "seed": 2,
+              "r": 5,
+              "ee": 5,
+              "v": "N",
+              "s": 2,
+              "p": true
+            }
+          }
+        ]
+      },
+      "L_even": {
+        "source": "(1,2,0,0,0,c,2)",
+        "domain": "even c>=2",
+        "raw_operations": 11,
+        "distinct_rows": 8,
+        "pairs": [
+          {
+            "rows": [
+              "D1",
+              "D2"
+            ],
+            "type": "different_lengths"
+          },
+          {
+            "rows": [
+              "D1",
+              "D6"
+            ],
+            "type": "different_lengths"
+          },
+          {
+            "rows": [
+              "D1",
+              "D7"
+            ],
+            "type": "different_lengths"
+          },
+          {
+            "rows": [
+              "D1",
+              "M12"
+            ],
+            "type": "constant_mismatch",
+            "coordinate": 1,
+            "difference": -1
+          },
+          {
+            "rows": [
+              "D1",
+              "M23/M34/M45/M56"
+            ],
+            "type": "constant_mismatch",
+            "coordinate": 1,
+            "difference": 1
+          },
+          {
+            "rows": [
+              "D1",
+              "M67"
+            ],
+            "type": "constant_mismatch",
+            "coordinate": 1,
+            "difference": 1
+          },
+          {
+            "rows": [
+              "D1",
+              "drop"
+            ],
+            "type": "constant_mismatch",
+            "coordinate": 1,
+            "difference": 1
+          },
+          {
+            "rows": [
+              "D2",
+              "D6"
+            ],
+            "type": "constant_mismatch",
+            "coordinate": 2,
+            "difference": -1
+          },
+          {
+            "rows": [
+              "D2",
+              "D7"
+            ],
+            "type": "constant_mismatch",
+            "coordinate": 2,
+            "difference": -1
+          },
+          {
+            "rows": [
+              "D2",
+              "M12"
+            ],
+            "type": "different_lengths"
+          },
+          {
+            "rows": [
+              "D2",
+              "M23/M34/M45/M56"
+            ],
+            "type": "different_lengths"
+          },
+          {
+            "rows": [
+              "D2",
+              "M67"
+            ],
+            "type": "different_lengths"
+          },
+          {
+            "rows": [
+              "D2",
+              "drop"
+            ],
+            "type": "different_lengths"
+          },
+          {
+            "rows": [
+              "D6",
+              "D7"
+            ],
+            "type": "constant_mismatch",
+            "coordinate": 6,
+            "difference": -1
+          },
+          {
+            "rows": [
+              "D6",
+              "M12"
+            ],
+            "type": "different_lengths"
+          },
+          {
+            "rows": [
+              "D6",
+              "M23/M34/M45/M56"
+            ],
+            "type": "different_lengths"
+          },
+          {
+            "rows": [
+              "D6",
+              "M67"
+            ],
+            "type": "different_lengths"
+          },
+          {
+            "rows": [
+              "D6",
+              "drop"
+            ],
+            "type": "different_lengths"
+          },
+          {
+            "rows": [
+              "D7",
+              "M12"
+            ],
+            "type": "different_lengths"
+          },
+          {
+            "rows": [
+              "D7",
+              "M23/M34/M45/M56"
+            ],
+            "type": "different_lengths"
+          },
+          {
+            "rows": [
+              "D7",
+              "M67"
+            ],
+            "type": "different_lengths"
+          },
+          {
+            "rows": [
+              "D7",
+              "drop"
+            ],
+            "type": "different_lengths"
+          },
+          {
+            "rows": [
+              "M12",
+              "M23/M34/M45/M56"
+            ],
+            "type": "constant_mismatch",
+            "coordinate": 1,
+            "difference": 2
+          },
+          {
+            "rows": [
+              "M12",
+              "M67"
+            ],
+            "type": "constant_mismatch",
+            "coordinate": 1,
+            "difference": 2
+          },
+          {
+            "rows": [
+              "M12",
+              "drop"
+            ],
+            "type": "constant_mismatch",
+            "coordinate": 1,
+            "difference": 2
+          },
+          {
+            "rows": [
+              "M23/M34/M45/M56",
+              "M67"
+            ],
+            "type": "only_outside_domain",
+            "root": "0"
+          },
+          {
+            "rows": [
+              "M23/M34/M45/M56",
+              "drop"
+            ],
+            "type": "inconsistent_roots",
+            "roots": [
+              "0",
+              "2"
+            ]
+          },
+          {
+            "rows": [
+              "M67",
+              "drop"
+            ],
+            "type": "constant_mismatch",
+            "coordinate": 6,
+            "difference": 2
+          }
+        ],
+        "rows": [
+          {
+            "operations": [
+              "D1"
+            ],
+            "tuple": "(2,0,0,0,c,2)",
+            "profile": {
+              "u": "EENNNN",
+              "q": 2,
+              "seed": 2,
+              "r": 2,
+              "ee": 2,
+              "v": "NEEN",
+              "s": 2,
+              "p": true
+            }
+          },
+          {
+            "operations": [
+              "D2"
+            ],
+            "tuple": "(1,1,0,0,0,c,2)",
+            "profile": {
+              "u": "ENENNNN",
+              "q": 13,
+              "seed": 2,
+              "r": 12,
+              "ee": 12,
+              "v": "NEEN",
+              "s": 12,
+              "p": false
+            }
+          },
+          {
+            "operations": [
+              "D6"
+            ],
+            "tuple": "(1,2,0,0,0,c-1,2)",
+            "profile": {
+              "u": "ENEENNNN",
+              "q": 9,
+              "seed": 1,
+              "r": 11,
+              "ee": 11,
+              "v": "NEEN",
+              "s": 12,
+              "p": false
+            }
+          },
+          {
+            "operations": [
+              "D7"
+            ],
+            "tuple": "(1,2,0,0,0,c,1)",
+            "profile": {
+              "u": "ENEENNNN",
+              "q": 9,
+              "seed": 2,
+              "r": 9,
+              "ee": 9,
+              "v": "NEN",
+              "s": 12,
+              "p": false
+            }
+          },
+          {
+            "operations": [
+              "M12"
+            ],
+            "tuple": "(3,0,0,0,c,2)",
+            "profile": {
+              "u": "EEENNNN",
+              "q": 5,
+              "seed": 2,
+              "r": 5,
+              "ee": 5,
+              "v": "NEEN",
+              "s": 5,
+              "p": false
+            }
+          },
+          {
+            "operations": [
+              "M23",
+              "M34",
+              "M45",
+              "M56"
+            ],
+            "tuple": "(1,2,0,0,c,2)",
+            "profile": {
+              "u": "ENEENNN",
+              "q": 12,
+              "seed": 2,
+              "r": 12,
+              "ee": 12,
+              "v": "NEEN",
+              "s": 12,
+              "p": false
+            }
+          },
+          {
+            "operations": [
+              "M67"
+            ],
+            "tuple": "(1,2,0,0,0,c+2)",
+            "profile": {
+              "u": "ENEENNNN",
+              "q": 9,
+              "seed": 4,
+              "r": 9,
+              "ee": 9,
+              "v": "N",
+              "s": 12,
+              "p": false
+            }
+          },
+          {
+            "operations": [
+              "drop"
+            ],
+            "tuple": "(1,2,0,0,0,c)",
+            "profile": {
+              "u": "ENEENNNN",
+              "q": 9,
+              "seed": 2,
+              "r": 9,
+              "ee": 9,
+              "v": "N",
+              "s": 12,
+              "p": false
+            }
+          }
+        ]
+      }
+    },
+    "edges": [
+      {
+        "source": "(3,0,0,0,c,1)",
+        "operation": "D6",
+        "target": "(3,0,0,0,c,0)",
+        "domain": "even c>=2"
+      },
+      {
+        "source": "(1,1,0,0,0,c,2)",
+        "operation": "D1",
+        "target": "(1,0,0,0,c,2)",
+        "domain": "even c>=2"
+      },
+      {
+        "source": "(1,2,0,0,0,c-1,2)",
+        "operation": "D1",
+        "target": "(2,0,0,0,c-1,2)",
+        "domain": "even c>=2"
+      },
+      {
+        "source": "(1,2,0,0,0,c,1)",
+        "operation": "D6",
+        "target": "(1,2,0,0,0,c-1,1)",
+        "domain": "even c>=2"
+      },
+      {
+        "source": "(1,2,0,0,c,2)",
+        "operation": "D1",
+        "target": "(2,0,0,c,2)",
+        "domain": "even c>=2"
+      },
+      {
+        "source": "(1,2,0,0,0,c+2)",
+        "operation": "D1",
+        "target": "(2,0,0,0,c+2)",
+        "domain": "even c>=2"
+      },
+      {
+        "source": "(1,2,0,0,0,c)",
+        "operation": "D1",
+        "target": "(2,0,0,0,c)",
+        "domain": "even c>=2"
+      },
+      {
+        "source": "(1,2,0,0,1,c,2)",
+        "operation": "D5",
+        "target": "(1,2,0,0,0,c,2)",
+        "domain": "even c>=2"
+      }
+    ],
+    "domain_calls": [
+      {
+        "name": "Old terminal zero",
+        "expression": "c",
+        "source_domain": "even c>=2",
+        "target_minimum_proved": 2,
+        "required_minimum": 2,
+        "target_parity": 0
+      },
+      {
+        "name": "Old T3 terminal two",
+        "expression": "c",
+        "source_domain": "even c>=2",
+        "target_minimum_proved": 2,
+        "required_minimum": 2,
+        "target_parity": 0
+      },
+      {
+        "name": "Old R odd branch",
+        "expression": "c-1",
+        "source_domain": "even c>=4",
+        "target_minimum_proved": 3,
+        "required_minimum": 3,
+        "target_parity": 1
+      },
+      {
+        "name": "Assembled R",
+        "expression": "c-1",
+        "source_domain": "even c>=2",
+        "target_minimum_proved": 1,
+        "required_minimum": 1,
+        "target_parity": 1
+      },
+      {
+        "name": "Old M odd",
+        "expression": "c-1",
+        "source_domain": "even c>=2",
+        "target_minimum_proved": 1,
+        "required_minimum": 1,
+        "target_parity": 1
+      },
+      {
+        "name": "Old Q even branch",
+        "expression": "c",
+        "source_domain": "even c>=4",
+        "target_minimum_proved": 4,
+        "required_minimum": 4,
+        "target_parity": 0
+      },
+      {
+        "name": "Assembled Q",
+        "expression": "c",
+        "source_domain": "even c>=2",
+        "target_minimum_proved": 2,
+        "required_minimum": 2,
+        "target_parity": 0
+      },
+      {
+        "name": "Old short R at c+2",
+        "expression": "c+2",
+        "source_domain": "even c>=2",
+        "target_minimum_proved": 4,
+        "required_minimum": 2,
+        "target_parity": 0
+      },
+      {
+        "name": "Old short R at c",
+        "expression": "c",
+        "source_domain": "even c>=2",
+        "target_minimum_proved": 2,
+        "required_minimum": 2,
+        "target_parity": 0
+      }
+    ],
+    "source_hashes": {
+      "CRIM4_COMPOSITION_GAME.md": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67",
+      "crim4_family_automaton_check.py": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66",
+      "CRIM4_Q_O_D6_TERMINAL_REPLY_OBSTRUCTION.md": "55cdfee12fd9c613c4de6ef8cd02208289e789c380aac28c4bbba9ee753e4b9c",
+      "CRIM4_Q_O_M67_TERMINAL_TWO_SUPPORT.md": "e5a45d2d15167d7a0f9f2c43b22585b1f406eca9427b7a6f0f4a8c87ab70789e",
+      "CRIM4_Q_O_D6_FOUR_ZERO_REPLY_OBSTRUCTION.md": "dbdfed564be02cba2d3a76dbc65a400fb249ea1b4c5c0666a880e9924f87143d",
+      "CRIM4_Q_O_M23_M67_SHARED_REPLY.md": "aa1a7a34c60b18a2374353782ce93969ca635db159008fb215ca12152978e155",
+      "CRIM4_Q_D4_SHORT_K_OBSTRUCTION.md": "75333c4d70e74372b119adac680fef6c2a1173ad9a48351a5b22f847e082275a"
+    },
+    "new_companion": {
+      "path": "/workspace/scratch/bd9537b63cd9/om89_fixed_endpoints/CRIM4_Q_O_M89_FIXED_ENDPOINTS.md",
+      "sha256": "e9950546eed561a6ff9838c2d78a4953838003666ec15dc7029f351d50e3ae8b",
+      "imports": [
+        "Section 4 (4): G(2,0,0,c,2)=2, even c>=2",
+        "Section 4 (5): G(2,0,0,0,t,2)=2, positive odd t"
+      ]
+    },
+    "counts": {
+      "tables": 2,
+      "raw_operations": 20,
+      "within_table_rows": 14,
+      "affine_pairs": 43,
+      "EE_profiles": 14,
+      "specified_edges": 8,
+      "domain_calls": 9,
+      "complete_mexes_in_manuscript": 2
+    },
+    "scope": "Author-only structural bookkeeping. No SG evaluator, recursion, game-tree expansion, numerical parameter sweep, old checker, or CI is executed; no independent acceptance is asserted."
+  },
+  "execution": {
+    "method": "Python exec of embedded source in a fresh namespace",
+    "normal_completion": true
+  }
+}

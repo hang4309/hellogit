@@ -1,0 +1,266 @@
+{
+  "fixed_commit": "714b1451054e5e84dd2c3aa5712091d54ca929b8",
+  "source_hashes": {
+    "CRIM4_COMPOSITION_GAME.md": {
+      "sha256": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67",
+      "git_commit": "714b1451054e5e84dd2c3aa5712091d54ca929b8",
+      "bytes": 4677
+    },
+    "crim4_family_automaton_check.py": {
+      "sha256": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66",
+      "git_commit": "714b1451054e5e84dd2c3aa5712091d54ca929b8",
+      "bytes": 3490
+    },
+    "CRIM4_Q_O_M67_TERMINAL_TWO_SUPPORT.md": {
+      "sha256": "e5a45d2d15167d7a0f9f2c43b22585b1f406eca9427b7a6f0f4a8c87ab70789e",
+      "git_commit": "714b1451054e5e84dd2c3aa5712091d54ca929b8",
+      "bytes": 8194
+    },
+    "CRIM4_Q_O_M23_M67_SHARED_REPLY.md": {
+      "sha256": "aa1a7a34c60b18a2374353782ce93969ca635db159008fb215ca12152978e155",
+      "git_commit": "714b1451054e5e84dd2c3aa5712091d54ca929b8",
+      "bytes": 19810
+    },
+    "CRIM4_Q_D4_CGAP_OBSTRUCTION.md": {
+      "sha256": "b3edd323d86948e6348c0514bfbca93602bf8f3079595b08ceb1e8dbd8af1fb1",
+      "git_commit": "714b1451054e5e84dd2c3aa5712091d54ca929b8",
+      "bytes": 17016
+    },
+    "CRIM4_Q_O_D6_FOUR_ZERO_REPLY_OBSTRUCTION.md": {
+      "sha256": "dbdfed564be02cba2d3a76dbc65a400fb249ea1b4c5c0666a880e9924f87143d",
+      "git_commit": "714b1451054e5e84dd2c3aa5712091d54ca929b8",
+      "bytes": 12919
+    }
+  },
+  "proof_sha256": "e9950546eed561a6ff9838c2d78a4953838003666ec15dc7029f351d50e3ae8b",
+  "script_sha256": "320bc20944e623cc978f2f828b1aab6d73d39714be6c8875bba1e066aa90af08",
+  "tables": {
+    "Q2": {
+      "source": [
+        2,
+        0,
+        0,
+        2,
+        2
+      ],
+      "raw_operations": 8,
+      "distinct_rows": 6,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "child": [
+            1,
+            0,
+            0,
+            2,
+            2
+          ],
+          "word": "ENNNEENEEN",
+          "state": 9,
+          "declared_value": 1,
+          "mathematical_contract": "old T2(c=2)"
+        },
+        {
+          "operations": [
+            "D4"
+          ],
+          "child": [
+            2,
+            0,
+            0,
+            1,
+            2
+          ],
+          "word": "EENNNENEEN",
+          "state": 2,
+          "declared_value": 0,
+          "mathematical_contract": "DFA"
+        },
+        {
+          "operations": [
+            "D5"
+          ],
+          "child": [
+            2,
+            0,
+            0,
+            2,
+            1
+          ],
+          "word": "EENNNEENEN",
+          "state": 8,
+          "declared_value": 1,
+          "mathematical_contract": "old actual L2"
+        },
+        {
+          "operations": [
+            "M12",
+            "M23",
+            "M34"
+          ],
+          "child": [
+            2,
+            0,
+            2,
+            2
+          ],
+          "word": "EENNEENEEN",
+          "state": 2,
+          "declared_value": 0,
+          "mathematical_contract": "DFA"
+        },
+        {
+          "operations": [
+            "M45"
+          ],
+          "child": [
+            2,
+            0,
+            0,
+            4
+          ],
+          "word": "EENNNEEEEN",
+          "state": 2,
+          "declared_value": 0,
+          "mathematical_contract": "DFA"
+        },
+        {
+          "operations": [
+            "drop"
+          ],
+          "child": [
+            2,
+            0,
+            0,
+            2
+          ],
+          "word": "EENNNEEN",
+          "state": 2,
+          "declared_value": 0,
+          "mathematical_contract": "DFA"
+        }
+      ],
+      "mex_from_declared_exact_values": 2
+    },
+    "R1": {
+      "source": [
+        2,
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "raw_operations": 9,
+      "distinct_rows": 6,
+      "rows": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "child": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "word": "ENNNNENEEN",
+          "state": 2,
+          "declared_value": 0,
+          "mathematical_contract": "DFA"
+        },
+        {
+          "operations": [
+            "D5"
+          ],
+          "child": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "word": "EENNNNNEEN",
+          "state": 2,
+          "declared_value": 0,
+          "mathematical_contract": "DFA"
+        },
+        {
+          "operations": [
+            "D6"
+          ],
+          "child": [
+            2,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "word": "EENNNNENEN",
+          "state": 2,
+          "declared_value": 0,
+          "mathematical_contract": "DFA"
+        },
+        {
+          "operations": [
+            "M12",
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "child": [
+            2,
+            0,
+            0,
+            1,
+            2
+          ],
+          "word": "EENNNENEEN",
+          "state": 2,
+          "declared_value": 0,
+          "mathematical_contract": "DFA"
+        },
+        {
+          "operations": [
+            "M56"
+          ],
+          "child": [
+            2,
+            0,
+            0,
+            0,
+            3
+          ],
+          "word": "EENNNNEEEN",
+          "state": 8,
+          "declared_value": 1,
+          "mathematical_contract": "old J(3)"
+        },
+        {
+          "operations": [
+            "drop"
+          ],
+          "child": [
+            2,
+            0,
+            0,
+            0,
+            1
+          ],
+          "word": "EENNNNEN",
+          "state": 8,
+          "declared_value": 1,
+          "mathematical_contract": "old actual J(1)"
+        }
+      ],
+      "mex_from_declared_exact_values": 2
+    }
+  },
+  "scope": "Author one-layer and DFA inventory. Old positive values remain explicit theorem inputs. Not an independent acceptance or SG computation."
+}

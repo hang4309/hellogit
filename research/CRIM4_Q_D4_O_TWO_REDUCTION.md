@@ -1,5 +1,29 @@
 # Q: exact residual conditions for an O value-two reply to original D4
 
+
+**Current checkpoint — O-M89 closed and O proved:**
+[Q Section 38](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#38-the-o-m89-reply-closes-o-and-two-original-parent-rows-1-december-2026)
+and the [new complete proof](CRIM4_Q_O_M89_REPLY_TWO.md) establish
+G(O_d)=2 for all odd d>=3. The actual O-M89 child
+V_d=(1,1,1,0,0,1,d,2) has M23 to W_d=(1,2,0,0,1,d,2)=2.
+W is proved directly, including d=3 through the actual even-c=2
+support and two fixed endpoint proofs; it assumes no smaller W or O.
+
+The old central premise is discharged by induction, not dropped:
+B_d=(1,1,1,0,0,1,d-1,1,1) has D7 to O_(d-2). Starting
+at this note's actual O1=2 and decreasing (d-1)/2 gives B_d!=2
+at each step. The old complete O table then has no value-two
+child and retains its zero/one witnesses.
+
+Both original-parent D4 and D5 have single replies to O_d=2.
+The original-parent count is therefore 15/18 for odd d>=5
+(D3,M23,M45 remain) and 14/18 at d=3 (D7 also remains).
+The original-parent exact value, general Q and staircase remain open.
+Independent acceptance is recorded in the [O-M89 audit](../audit/CRIM4_Q_O_M89_REVIEW.md).
+All earlier status blocks and the mathematical body below are preserved
+historical checkpoints. Their open-O and old-count wording is superseded
+only by this update; their conditional formulas remain valid.
+
 **Current update (O-D2 value-two reply):** [Q Section 36](CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md#36-a-complete-value-two-reply-closes-the-local-o-d2-row-1-december-2026)
 and the [complete C theorem](CRIM4_Q_O_D2_REPLY_TWO.md) establish
 G(C_d)=2 for C_d=(1,0,1,0,0,1,d,0,1), all odd d>=3.

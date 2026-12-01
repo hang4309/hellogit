@@ -1,26 +1,21 @@
 # CRIM Q-family: symbolic response reduction
 
-**Current checkpoint:** [Section 36](#36-a-complete-value-two-reply-closes-the-local-o-d2-row-1-december-2026)
-records the complete proof of G(1,0,1,0,0,1,d,0,1)=2 for odd d>=3.
-O's local D2 child A_d=(1,0,1,0,0,1,d,1,1) has D8 to that
-value-two target. Exactly this local row is closed; the sole universal
-noncentral residual is M89=(1,1,1,0,0,1,d,2). The old central
-condition remains pointwise. O=2 and original D4 are still unproved.
-Sections 1-35 are preserved historical mathematics; Section 36
-supersedes their current-status counts only as explicitly stated.
+**Current checkpoint:** [Section 38](#38-the-o-m89-reply-closes-o-and-two-original-parent-rows-1-december-2026)
+proves W_d=(1,2,0,0,1,d,2)=2 and excludes O's local M89 child
+V_d=(1,1,1,0,0,1,d,2) from two for every odd d>=3. The actual
+O1 base and strictly decreasing central reply then prove O_d=2.
+Original D4 and D5 both have literal replies to O, so both close.
 
-**Target:** prove `G(Q(a,b))=3` for `a,b>=0`, `a+b` odd, `a+b>=5`, where `Q(a,b)=(1^a,4,1^b)`.
+**Target:** prove G(Q(a,b))=3 for a,b>=0 and odd a+b>=5,
+where Q(a,b)=(1^a,4,1^b). This general target remains open.
 
-**Status:** continue only Q. The original X_d(6,2) ledger is unchanged:
-13/18 at odd d>=5, with D3,D4,D5,M23,M45 open; 12/18 at d=3,
-which additionally retains original D7. The new C value-two reply
-must not be confused with the old central child formerly called C.
-The six frozen mathematical manuscripts have completed independent
-Reviewer and fresh-context Verifier acceptance. The exact accepted
-scope is governed by the [O-D2 audit](../audit/CRIM4_Q_O_D2_REVIEW.md)
-and [acceptance_gate.json](../audit/q_od2_reply/acceptance_gate.json).
-Author bookkeeping and this navigation entry do not substitute for
-independent acceptance.
+**Current original-parent ledger:** 15/18 for odd d>=5, with
+D3,M23,M45 open; 14/18 at d=3, which additionally retains D7.
+No original-parent equality is claimed. The exact new proof and
+independent acceptance are in the [O-M89 manuscript](CRIM4_Q_O_M89_REPLY_TWO.md)
+and [audit](../audit/CRIM4_Q_O_M89_REVIEW.md). Sections 1–37 retain
+their mathematical bytes and historical status wording; Section 38
+supersedes only the explicitly changed statuses and counts. Continue only Q.
 
 ## 1. Single-spike notation and partition form
 
@@ -3813,3 +3808,60 @@ PR #5 Draft, with no merge, main edit or baseline synchronization.
 - The 40-parent / 840-child T audit remains finite evidence only.
 - No infinite Grundy formula for `X_4`, `X_5`, or the Q family is inferred from finite recursion. The explicit bounded values and total-five certificate in Section 6 remain finite results only.
 - PR #5 must remain Draft.
+
+
+## 38. The O-M89 reply closes O and two original-parent rows (1 December 2026)
+
+The [main proof](CRIM4_Q_O_M89_REPLY_TWO.md), [even support](CRIM4_Q_O_M89_EVEN_SUPPORT.md)
+and [actual fixed endpoints](CRIM4_Q_O_M89_FIXED_ENDPOINTS.md) establish
+
+$$G(1,2,0,0,1,d,2)=2,\qquad G(1,1,1,0,0,1,d,2)\ne2
+\quad(d\ge3\text{ odd}).$$
+
+The second tuple is O's M89 child V_d. Its single M23 move reaches
+the first tuple W_d. W has twelve raw operations and ten different
+children; zero and one occur, and the other eight rows have literal
+value-two replies. The central reply uses
+L_c=(1,2,0,0,0,c,2)=2 at even c=d-1>=2. Its actual c=2 proof
+uses Q2=(2,0,0,2,2)=2 and R1=(2,0,0,0,1,2)=2, each proved
+by a complete fixed table. The older even c>=4 and odd t>=3
+contracts retain their ranges; there is no assumed W1 or smaller W.
+
+The inherited O criterion in Section 36.3 has two pointwise conditions:
+B_d=(1,1,1,0,0,1,d-1,1,1)!=2 and V_d!=2. The new direct
+proof establishes V_d!=2 independently. Starting at the actual old
+O1=(1,1,1,0,0,1,1,1,1)=2, induct on n=(d-1)/2. The legal
+edge B_d --D7--> O_(d-2) uses rank n-1 and excludes B_d from
+two. The complete inherited O table and its zero/one witnesses yield
+
+$$\boxed{G(O_d)=2,\qquad O_d=(1,1,1,0,0,1,d,1,1),
+\quad d\ge3\text{ odd}.}$$
+
+The original X_d(6,2) table has two distinct children with actual replies:
+
+| Original move | Complete child | Reply |
+|---|---|---|
+| D4 | (1,1,1,0,1,1,d,1,1) | D5 to O_d=2 |
+| D5 | (1,1,1,1,0,1,d,1,1) | D4 to O_d=2 |
+
+Thus both original rows now avoid two. The ledger is 15/18 for
+odd d>=5, leaving D3,M23,M45; at d=3 it is 14/18, leaving
+D3,D7,M23,M45. These counts add exactly two to the previous
+13/18 and 12/18; they do not add the local O rows again.
+
+The remaining complete tuples are D3=(1,1,0,1,1,1,d,1,1),
+M23=(1,2,1,1,1,d,1,1), M45=(1,1,1,2,1,d,1,1), and the
+separate d=3 D7=(1,1,1,1,1,1,2,1,1). Their no-two claims,
+the original-parent exact value, X5(6,2)=2, general Q=3, and
+the staircase formula remain open. Continue only Q, prioritizing
+the original D3 complete one-layer table.
+
+The three frozen manuscripts contain seven new complete tables,
+73 raw operations, 56 rows summed within tables and six direct
+mex deductions. O uses the old complete table in a new strict induction;
+that old table and the original eighteen-row table are not counted
+as new inventories. Independent acceptance, exact hashes and actual
+execution records are in [the audit](../audit/CRIM4_Q_O_M89_REVIEW.md).
+Author bookkeeping is not independent acceptance; no SG recursion,
+numerical parameter sweep, CI or Lean formalization is claimed.
+PR #5 remains Draft, without merge or main changes.

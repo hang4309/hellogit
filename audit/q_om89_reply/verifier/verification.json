@@ -1,0 +1,2278 @@
+{
+  "O_induction": {
+    "base_d": 1,
+    "conjugate": "(1,1,1,1,3,1,1)",
+    "criterion": "O_d=2 iff B_d!=2 and V_d!=2, fixed source Q §36.3",
+    "independent_noncentral_exclusion": "V != 2 via W=2",
+    "old_O1": "(1,1,1,0,0,1,1,1,1)",
+    "rank": "(d-1)/2",
+    "rank_decrease": 1,
+    "rank_difference_affine": [
+      "0",
+      "1"
+    ],
+    "reply_target_parameter": "d-2=1+2n",
+    "source": "CRIM4_Q_D4_O_TWO_REDUCTION.md §5 (4)",
+    "step_domain": "d=3+2n, n>=0"
+  },
+  "assembled_domains": [
+    {
+      "coverage": "x=first+2n: n=0 or integer n>=1",
+      "endpoint": 2,
+      "endpoint_contract": "Q2",
+      "name": "Qeven",
+      "old_contract": "oldQ",
+      "old_range_minimum": 4
+    },
+    {
+      "coverage": "x=first+2n: n=0 or integer n>=1",
+      "endpoint": 1,
+      "endpoint_contract": "R1",
+      "name": "Rodd",
+      "old_contract": "oldR",
+      "old_range_minimum": 3
+    }
+  ],
+  "complete_mexes": [
+    {
+      "all_options_exclude": 2,
+      "exact_witness_values": [
+        0,
+        1
+      ],
+      "family": "Q2",
+      "value": 2
+    },
+    {
+      "all_options_exclude": 2,
+      "exact_witness_values": [
+        0,
+        1
+      ],
+      "family": "R1",
+      "value": 2
+    },
+    {
+      "all_options_exclude": 1,
+      "exact_witness_values": [
+        0
+      ],
+      "family": "H",
+      "value": 1
+    },
+    {
+      "all_options_exclude": 2,
+      "exact_witness_values": [
+        0,
+        1
+      ],
+      "family": "L",
+      "value": 2
+    },
+    {
+      "all_options_exclude": 1,
+      "exact_witness_values": [
+        0
+      ],
+      "family": "S",
+      "value": 1
+    },
+    {
+      "all_options_exclude": 2,
+      "exact_witness_values": [
+        0,
+        1
+      ],
+      "family": "W",
+      "value": 2
+    }
+  ],
+  "exact_domain_applications": [
+    {
+      "context": "Q2 D1",
+      "contract": "T2",
+      "image_minimum": 2,
+      "image_step": 0,
+      "parameter": [
+        0,
+        2
+      ],
+      "required_minimum": 2,
+      "required_parity": 0,
+      "source_minimum": 0
+    },
+    {
+      "context": "R1 M56",
+      "contract": "Jodd",
+      "image_minimum": 3,
+      "image_step": 0,
+      "parameter": [
+        0,
+        3
+      ],
+      "required_minimum": 1,
+      "required_parity": 1,
+      "source_minimum": 0
+    },
+    {
+      "context": "R1 drop",
+      "contract": "Jodd",
+      "image_minimum": 1,
+      "image_step": 0,
+      "parameter": [
+        0,
+        1
+      ],
+      "required_minimum": 1,
+      "required_parity": 1,
+      "source_minimum": 0
+    },
+    {
+      "context": "H D6",
+      "contract": "Ezero",
+      "image_minimum": 2,
+      "image_step": 2,
+      "parameter": [
+        1,
+        0
+      ],
+      "required_minimum": 2,
+      "required_parity": 0,
+      "source_minimum": 2
+    },
+    {
+      "context": "L D2",
+      "contract": "T3",
+      "image_minimum": 2,
+      "image_step": 2,
+      "parameter": [
+        1,
+        0
+      ],
+      "required_minimum": 2,
+      "required_parity": 0,
+      "source_minimum": 2
+    },
+    {
+      "context": "L D6",
+      "contract": "Rodd",
+      "image_minimum": 1,
+      "image_step": 2,
+      "parameter": [
+        1,
+        -1
+      ],
+      "required_minimum": 1,
+      "required_parity": 1,
+      "source_minimum": 2
+    },
+    {
+      "context": "L D7",
+      "contract": "Modd",
+      "image_minimum": 1,
+      "image_step": 2,
+      "parameter": [
+        1,
+        -1
+      ],
+      "required_minimum": 1,
+      "required_parity": 1,
+      "source_minimum": 2
+    },
+    {
+      "context": "L M12",
+      "contract": "H",
+      "image_minimum": 2,
+      "image_step": 2,
+      "parameter": [
+        1,
+        0
+      ],
+      "required_minimum": 2,
+      "required_parity": 0,
+      "source_minimum": 2
+    },
+    {
+      "context": "L M23",
+      "contract": "Qeven",
+      "image_minimum": 2,
+      "image_step": 2,
+      "parameter": [
+        1,
+        0
+      ],
+      "required_minimum": 2,
+      "required_parity": 0,
+      "source_minimum": 2
+    },
+    {
+      "context": "L M67",
+      "contract": "shortR",
+      "image_minimum": 4,
+      "image_step": 2,
+      "parameter": [
+        1,
+        2
+      ],
+      "required_minimum": 2,
+      "required_parity": 0,
+      "source_minimum": 2
+    },
+    {
+      "context": "L drop",
+      "contract": "shortR",
+      "image_minimum": 2,
+      "image_step": 2,
+      "parameter": [
+        1,
+        0
+      ],
+      "required_minimum": 2,
+      "required_parity": 0,
+      "source_minimum": 2
+    },
+    {
+      "context": "C_even application",
+      "contract": "L",
+      "image_minimum": 2,
+      "image_step": 2,
+      "parameter": [
+        1,
+        0
+      ],
+      "required_minimum": 2,
+      "required_parity": 0,
+      "source_minimum": 2
+    },
+    {
+      "context": "S D6",
+      "contract": "Zone",
+      "image_minimum": 3,
+      "image_step": 2,
+      "parameter": [
+        1,
+        0
+      ],
+      "required_minimum": 3,
+      "required_parity": 1,
+      "source_minimum": 3
+    },
+    {
+      "context": "W D2",
+      "contract": "Jtwo",
+      "image_minimum": 3,
+      "image_step": 2,
+      "parameter": [
+        1,
+        0
+      ],
+      "required_minimum": 3,
+      "required_parity": 1,
+      "source_minimum": 3
+    },
+    {
+      "context": "W D5",
+      "contract": "oldR",
+      "image_minimum": 3,
+      "image_step": 2,
+      "parameter": [
+        1,
+        0
+      ],
+      "required_minimum": 3,
+      "required_parity": 1,
+      "source_minimum": 3
+    },
+    {
+      "context": "W D6",
+      "contract": "L",
+      "image_minimum": 2,
+      "image_step": 2,
+      "parameter": [
+        1,
+        -1
+      ],
+      "required_minimum": 2,
+      "required_parity": 0,
+      "source_minimum": 3
+    },
+    {
+      "context": "W D7",
+      "contract": "Modd",
+      "image_minimum": 3,
+      "image_step": 2,
+      "parameter": [
+        1,
+        0
+      ],
+      "required_minimum": 1,
+      "required_parity": 1,
+      "source_minimum": 3
+    },
+    {
+      "context": "W M12",
+      "contract": "S",
+      "image_minimum": 3,
+      "image_step": 2,
+      "parameter": [
+        1,
+        0
+      ],
+      "required_minimum": 3,
+      "required_parity": 1,
+      "source_minimum": 3
+    },
+    {
+      "context": "W M23",
+      "contract": "Ftwo",
+      "image_minimum": 3,
+      "image_step": 2,
+      "parameter": [
+        1,
+        0
+      ],
+      "required_minimum": 3,
+      "required_parity": 1,
+      "source_minimum": 3
+    },
+    {
+      "context": "W M56",
+      "contract": "oldQ",
+      "image_minimum": 4,
+      "image_step": 2,
+      "parameter": [
+        1,
+        1
+      ],
+      "required_minimum": 4,
+      "required_parity": 0,
+      "source_minimum": 3
+    },
+    {
+      "context": "W M67",
+      "contract": "Ftwo",
+      "image_minimum": 5,
+      "image_step": 2,
+      "parameter": [
+        1,
+        2
+      ],
+      "required_minimum": 3,
+      "required_parity": 1,
+      "source_minimum": 3
+    },
+    {
+      "context": "W drop",
+      "contract": "Ftwo",
+      "image_minimum": 3,
+      "image_step": 2,
+      "parameter": [
+        1,
+        0
+      ],
+      "required_minimum": 3,
+      "required_parity": 1,
+      "source_minimum": 3
+    },
+    {
+      "context": "V D1",
+      "contract": "Jtwo",
+      "image_minimum": 3,
+      "image_step": 2,
+      "parameter": [
+        1,
+        0
+      ],
+      "required_minimum": 3,
+      "required_parity": 1,
+      "source_minimum": 3
+    },
+    {
+      "context": "V D3",
+      "contract": "Ktwo",
+      "image_minimum": 3,
+      "image_step": 2,
+      "parameter": [
+        1,
+        0
+      ],
+      "required_minimum": 3,
+      "required_parity": 1,
+      "source_minimum": 3
+    },
+    {
+      "context": "V M23",
+      "contract": "W",
+      "image_minimum": 3,
+      "image_step": 2,
+      "parameter": [
+        1,
+        0
+      ],
+      "required_minimum": 3,
+      "required_parity": 1,
+      "source_minimum": 3
+    },
+    {
+      "context": "V M67",
+      "contract": "Bterm",
+      "image_minimum": 4,
+      "image_step": 2,
+      "parameter": [
+        1,
+        1
+      ],
+      "required_minimum": 2,
+      "required_parity": 0,
+      "source_minimum": 3
+    },
+    {
+      "context": "V M78",
+      "contract": "Bshort",
+      "image_minimum": 5,
+      "image_step": 2,
+      "parameter": [
+        1,
+        2
+      ],
+      "required_minimum": 3,
+      "required_parity": 1,
+      "source_minimum": 3
+    },
+    {
+      "context": "V drop",
+      "contract": "Bshort",
+      "image_minimum": 3,
+      "image_step": 2,
+      "parameter": [
+        1,
+        0
+      ],
+      "required_minimum": 3,
+      "required_parity": 1,
+      "source_minimum": 3
+    }
+  ],
+  "frozen_input_hashes": {
+    "CRIM4_Q_O_M89_EVEN_SUPPORT.md": "c8a7961843868d179741bf0babf7267cf0da5e8b30c50125defb3a97b8918be0",
+    "CRIM4_Q_O_M89_FIXED_ENDPOINTS.md": "e9950546eed561a6ff9838c2d78a4953838003666ec15dc7029f351d50e3ae8b",
+    "CRIM4_Q_O_M89_REPLY_TWO.md": "e1226d68188656651ff6f6c11dfb147c45410340b1533a86d041a72cecfe210c",
+    "research/CRIM4_COMPOSITION_GAME.md": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67",
+    "research/CRIM4_Q_D4_CGAP_OBSTRUCTION.md": "b3edd323d86948e6348c0514bfbca93602bf8f3079595b08ceb1e8dbd8af1fb1",
+    "research/CRIM4_Q_D4_O_D3_REPLY.md": "cf205ab8428ce7408a48771235175858750c9a32f306db5f232b0445df622806",
+    "research/CRIM4_Q_D4_O_TERMINAL_REPLY.md": "ed14a885ddf22fa95110ae30090cef35efcd51c7f27f572bf36b67375d7f85be",
+    "research/CRIM4_Q_D4_O_TWO_REDUCTION.md": "677b7b115756bb0030b0b85274245712b0b8a8e4fa3093a42daf6afe7e41723f",
+    "research/CRIM4_Q_D4_SHORT_K_OBSTRUCTION.md": "75333c4d70e74372b119adac680fef6c2a1173ad9a48351a5b22f847e082275a",
+    "research/CRIM4_Q_FAMILY_SYMBOLIC_REDUCTION.md": "9aa3e389dd27f6f5a28d270a2f99e4c7bd8d3c42d37be908f1ee88e628a82f50",
+    "research/CRIM4_Q_O_D2_FIRST_REPLY_OBSTRUCTION.md": "c58f029904a4273b02b73f19ad64a0c8dc6e7c36f4b8edcca884a40c03225440",
+    "research/CRIM4_Q_O_D6_FOUR_ZERO_REPLY_OBSTRUCTION.md": "dbdfed564be02cba2d3a76dbc65a400fb249ea1b4c5c0666a880e9924f87143d",
+    "research/CRIM4_Q_O_D6_TERMINAL_REPLY_OBSTRUCTION.md": "55cdfee12fd9c613c4de6ef8cd02208289e789c380aac28c4bbba9ee753e4b9c",
+    "research/CRIM4_Q_O_M23_M67_SHARED_REPLY.md": "aa1a7a34c60b18a2374353782ce93969ca635db159008fb215ca12152978e155",
+    "research/CRIM4_Q_O_M67_TERMINAL_CANDIDATE_OBSTRUCTIONS.md": "ddb094e50841ac84e5438e7b5b6831f7afdec4f5c57c2919f15314f6ccb873f3",
+    "research/CRIM4_Q_O_M67_TERMINAL_TWO_SUPPORT.md": "e5a45d2d15167d7a0f9f2c43b22585b1f406eca9427b7a6f0f4a8c87ab70789e",
+    "research/CRIM4_Q_SIX_LEFT_D5_M23_REPLY.md": "3c63d9276a74f053d163947fcc8d65c0947c6c1414685396b6ac4750c5995048",
+    "research/CRIM4_Q_SIX_LEFT_TWO_RIGHT_REDUCTION.md": "b701958f85d7bbf4980d3ef35658f7e1e9bedf7ec72fb4bf3d88021795ea53da",
+    "research/crim4_family_automaton_check.py": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66"
+  },
+  "inherited_tables_separately_checked": {
+    "O": {
+      "not_new_table": true,
+      "raw_operations": 16,
+      "rows": 14
+    },
+    "parent": {
+      "not_new_table": true,
+      "raw_operations": 18,
+      "rows": 18
+    }
+  },
+  "limitations": [
+    "Old accepted theorems and the P/N theorem are inputs, not reproved here.",
+    "No exact V value, original-parent equality, general Q, staircase formula, or Lean result is certified.",
+    "No author/reviewer implementation or result was an input; repository programs were not run."
+  ],
+  "literal_edges": [
+    {
+      "context": "H D6",
+      "group": "even",
+      "minimum": 2,
+      "operation": "D6",
+      "source": "(3,0,0,0,x,1)",
+      "target": "(3,0,0,0,x,0)"
+    },
+    {
+      "context": "L D2",
+      "group": "even",
+      "minimum": 2,
+      "operation": "D1",
+      "source": "(1,1,0,0,0,x,2)",
+      "target": "(1,0,0,0,x,2)"
+    },
+    {
+      "context": "L D6",
+      "group": "even",
+      "minimum": 2,
+      "operation": "D1",
+      "source": "(1,2,0,0,0,x-1,2)",
+      "target": "(2,0,0,0,x-1,2)"
+    },
+    {
+      "context": "L D7",
+      "group": "even",
+      "minimum": 2,
+      "operation": "D6",
+      "source": "(1,2,0,0,0,x,1)",
+      "target": "(1,2,0,0,0,x-1,1)"
+    },
+    {
+      "context": "L M23",
+      "group": "even",
+      "minimum": 2,
+      "operation": "D1",
+      "source": "(1,2,0,0,x,2)",
+      "target": "(2,0,0,x,2)"
+    },
+    {
+      "context": "L M67",
+      "group": "even",
+      "minimum": 2,
+      "operation": "D1",
+      "source": "(1,2,0,0,0,x+2)",
+      "target": "(2,0,0,0,x+2)"
+    },
+    {
+      "context": "L drop",
+      "group": "even",
+      "minimum": 2,
+      "operation": "D1",
+      "source": "(1,2,0,0,0,x)",
+      "target": "(2,0,0,0,x)"
+    },
+    {
+      "context": "C_even -> L",
+      "group": "even",
+      "minimum": 2,
+      "operation": "D5",
+      "source": "(1,2,0,0,1,x,2)",
+      "target": "(1,2,0,0,0,x,2)"
+    },
+    {
+      "context": "S D6",
+      "group": "main",
+      "minimum": 3,
+      "operation": "D6",
+      "source": "(3,0,0,1,x,1)",
+      "target": "(3,0,0,1,x,0)"
+    },
+    {
+      "context": "W D2",
+      "group": "main",
+      "minimum": 3,
+      "operation": "D1",
+      "source": "(1,1,0,0,1,x,2)",
+      "target": "(1,0,0,1,x,2)"
+    },
+    {
+      "context": "W D5",
+      "group": "main",
+      "minimum": 3,
+      "operation": "D1",
+      "source": "(1,2,0,0,0,x,2)",
+      "target": "(2,0,0,0,x,2)"
+    },
+    {
+      "context": "W D6",
+      "group": "main",
+      "minimum": 3,
+      "operation": "D5",
+      "source": "(1,2,0,0,1,x-1,2)",
+      "target": "(1,2,0,0,0,x-1,2)"
+    },
+    {
+      "context": "W D7",
+      "group": "main",
+      "minimum": 3,
+      "operation": "D5",
+      "source": "(1,2,0,0,1,x,1)",
+      "target": "(1,2,0,0,0,x,1)"
+    },
+    {
+      "context": "W M23",
+      "group": "main",
+      "minimum": 3,
+      "operation": "drop",
+      "source": "(1,2,0,1,x,2)",
+      "target": "(1,2,0,1,x)"
+    },
+    {
+      "context": "W M56",
+      "group": "main",
+      "minimum": 3,
+      "operation": "D1",
+      "source": "(1,2,0,0,x+1,2)",
+      "target": "(2,0,0,x+1,2)"
+    },
+    {
+      "context": "W M67",
+      "group": "main",
+      "minimum": 3,
+      "operation": "M34",
+      "source": "(1,2,0,0,1,x+2)",
+      "target": "(1,2,0,1,x+2)"
+    },
+    {
+      "context": "W drop",
+      "group": "main",
+      "minimum": 3,
+      "operation": "M34",
+      "source": "(1,2,0,0,1,x)",
+      "target": "(1,2,0,1,x)"
+    },
+    {
+      "context": "V D1",
+      "group": "main",
+      "minimum": 3,
+      "operation": "D1",
+      "source": "(1,1,0,0,1,x,2)",
+      "target": "(1,0,0,1,x,2)"
+    },
+    {
+      "context": "V D3",
+      "group": "main",
+      "minimum": 3,
+      "operation": "D8",
+      "source": "(1,1,0,0,0,1,x,2)",
+      "target": "(1,1,0,0,0,1,x,1)"
+    },
+    {
+      "context": "V M67",
+      "group": "main",
+      "minimum": 3,
+      "operation": "D2",
+      "source": "(1,1,1,0,0,x+1,2)",
+      "target": "(1,0,1,0,0,x+1,2)"
+    },
+    {
+      "context": "V M78",
+      "group": "main",
+      "minimum": 3,
+      "operation": "M12",
+      "source": "(1,1,1,0,0,1,x+2)",
+      "target": "(2,1,0,0,1,x+2)"
+    },
+    {
+      "context": "V drop",
+      "group": "main",
+      "minimum": 3,
+      "operation": "M12",
+      "source": "(1,1,1,0,0,1,x)",
+      "target": "(2,1,0,0,1,x)"
+    },
+    {
+      "context": "V -> W",
+      "group": "main",
+      "minimum": 3,
+      "operation": "M23",
+      "source": "(1,1,1,0,0,1,x,2)",
+      "target": "(1,2,0,0,1,x,2)"
+    },
+    {
+      "context": "central B -> O_(d-2)",
+      "group": "main",
+      "minimum": 3,
+      "operation": "D7",
+      "source": "(1,1,1,0,0,1,x-1,1,1)",
+      "target": "(1,1,1,0,0,1,x-2,1,1)"
+    },
+    {
+      "context": "O -> V",
+      "group": "main",
+      "minimum": 3,
+      "operation": "M89",
+      "source": "(1,1,1,0,0,1,x,1,1)",
+      "target": "(1,1,1,0,0,1,x,2)"
+    },
+    {
+      "context": "parent -> D4",
+      "group": "main",
+      "minimum": 3,
+      "operation": "D4",
+      "source": "(1,1,1,1,1,1,x,1,1)",
+      "target": "(1,1,1,0,1,1,x,1,1)"
+    },
+    {
+      "context": "parent D4 -> O",
+      "group": "main",
+      "minimum": 3,
+      "operation": "D5",
+      "source": "(1,1,1,0,1,1,x,1,1)",
+      "target": "(1,1,1,0,0,1,x,1,1)"
+    },
+    {
+      "context": "parent -> D5",
+      "group": "main",
+      "minimum": 3,
+      "operation": "D5",
+      "source": "(1,1,1,1,1,1,x,1,1)",
+      "target": "(1,1,1,1,0,1,x,1,1)"
+    },
+    {
+      "context": "parent D5 -> O",
+      "group": "main",
+      "minimum": 3,
+      "operation": "D4",
+      "source": "(1,1,1,1,0,1,x,1,1)",
+      "target": "(1,1,1,0,0,1,x,1,1)"
+    }
+  ],
+  "new_tables": {
+    "H": {
+      "affine_pairs": 15,
+      "children": [
+        {
+          "child": "(2,0,0,0,x,2)",
+          "dfa": {
+            "EE(r)": "2",
+            "final": "2",
+            "q": "2",
+            "r": "2",
+            "seed": "2",
+            "u": "EENNNN",
+            "v": "NEEN"
+          },
+          "operations": [
+            "D1"
+          ],
+          "proof": {
+            "exact_value": 0,
+            "kind": "DFA_zero"
+          }
+        },
+        {
+          "child": "(3,0,0,0,x-1,2)",
+          "dfa": {
+            "EE(r)": "8",
+            "final": "2",
+            "q": "5",
+            "r": "8",
+            "seed": "1",
+            "u": "EEENNNN",
+            "v": "NEEN"
+          },
+          "operations": [
+            "D5"
+          ],
+          "proof": {
+            "exact_value": 0,
+            "kind": "DFA_zero"
+          }
+        },
+        {
+          "child": "(3,0,0,0,x,1)",
+          "dfa": {
+            "EE(r)": "5",
+            "final": "8",
+            "q": "5",
+            "r": "5",
+            "seed": "2",
+            "u": "EEENNNN",
+            "v": "NEN"
+          },
+          "operations": [
+            "D6"
+          ],
+          "proof": {
+            "contract": "Ezero",
+            "excluded_value": 1,
+            "kind": "legal_reply",
+            "parameter": [
+              1,
+              0
+            ],
+            "reply": "D6",
+            "target": "(3,0,0,0,x,0)"
+          }
+        },
+        {
+          "child": "(3,0,0,x,2)",
+          "dfa": {
+            "EE(r)": "2",
+            "final": "2",
+            "q": "2",
+            "r": "2",
+            "seed": "2",
+            "u": "EEENNN",
+            "v": "NEEN"
+          },
+          "operations": [
+            "M12",
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "proof": {
+            "exact_value": 0,
+            "kind": "DFA_zero"
+          }
+        },
+        {
+          "child": "(3,0,0,0,x+2)",
+          "dfa": {
+            "EE(r)": "5",
+            "final": "2",
+            "q": "5",
+            "r": "5",
+            "seed": "4",
+            "u": "EEENNNN",
+            "v": "N"
+          },
+          "operations": [
+            "M56"
+          ],
+          "proof": {
+            "exact_value": 0,
+            "kind": "DFA_zero"
+          }
+        },
+        {
+          "child": "(3,0,0,0,x)",
+          "dfa": {
+            "EE(r)": "5",
+            "final": "2",
+            "q": "5",
+            "r": "5",
+            "seed": "2",
+            "u": "EEENNNN",
+            "v": "N"
+          },
+          "operations": [
+            "drop"
+          ],
+          "proof": {
+            "exact_value": 0,
+            "kind": "DFA_zero"
+          }
+        }
+      ],
+      "extra_collisions": [],
+      "minimum": 2,
+      "parent": "(3,0,0,0,x,2)",
+      "raw_operations": 9,
+      "rows": 6,
+      "step": 2
+    },
+    "L": {
+      "affine_pairs": 28,
+      "children": [
+        {
+          "child": "(2,0,0,0,x,2)",
+          "dfa": {
+            "EE(r)": "2",
+            "final": "2",
+            "q": "2",
+            "r": "2",
+            "seed": "2",
+            "u": "EENNNN",
+            "v": "NEEN"
+          },
+          "operations": [
+            "D1"
+          ],
+          "proof": {
+            "exact_value": 0,
+            "kind": "DFA_zero"
+          }
+        },
+        {
+          "child": "(1,1,0,0,0,x,2)",
+          "dfa": {
+            "EE(r)": "12",
+            "final": "12",
+            "q": "13",
+            "r": "12",
+            "seed": "2",
+            "u": "ENENNNN",
+            "v": "NEEN"
+          },
+          "operations": [
+            "D2"
+          ],
+          "proof": {
+            "contract": "T3",
+            "excluded_value": 2,
+            "kind": "legal_reply",
+            "parameter": [
+              1,
+              0
+            ],
+            "reply": "D1",
+            "target": "(1,0,0,0,x,2)"
+          }
+        },
+        {
+          "child": "(1,2,0,0,0,x-1,2)",
+          "dfa": {
+            "EE(r)": "11",
+            "final": "12",
+            "q": "9",
+            "r": "11",
+            "seed": "1",
+            "u": "ENEENNNN",
+            "v": "NEEN"
+          },
+          "operations": [
+            "D6"
+          ],
+          "proof": {
+            "contract": "Rodd",
+            "excluded_value": 2,
+            "kind": "legal_reply",
+            "parameter": [
+              1,
+              -1
+            ],
+            "reply": "D1",
+            "target": "(2,0,0,0,x-1,2)"
+          }
+        },
+        {
+          "child": "(1,2,0,0,0,x,1)",
+          "dfa": {
+            "EE(r)": "9",
+            "final": "12",
+            "q": "9",
+            "r": "9",
+            "seed": "2",
+            "u": "ENEENNNN",
+            "v": "NEN"
+          },
+          "operations": [
+            "D7"
+          ],
+          "proof": {
+            "contract": "Modd",
+            "excluded_value": 2,
+            "kind": "legal_reply",
+            "parameter": [
+              1,
+              -1
+            ],
+            "reply": "D6",
+            "target": "(1,2,0,0,0,x-1,1)"
+          }
+        },
+        {
+          "child": "(3,0,0,0,x,2)",
+          "dfa": {
+            "EE(r)": "5",
+            "final": "5",
+            "q": "5",
+            "r": "5",
+            "seed": "2",
+            "u": "EEENNNN",
+            "v": "NEEN"
+          },
+          "operations": [
+            "M12"
+          ],
+          "proof": {
+            "contract": "H",
+            "exact_value": 1,
+            "kind": "exact_contract",
+            "parameter": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "child": "(1,2,0,0,x,2)",
+          "dfa": {
+            "EE(r)": "12",
+            "final": "12",
+            "q": "12",
+            "r": "12",
+            "seed": "2",
+            "u": "ENEENNN",
+            "v": "NEEN"
+          },
+          "operations": [
+            "M23",
+            "M34",
+            "M45",
+            "M56"
+          ],
+          "proof": {
+            "contract": "Qeven",
+            "excluded_value": 2,
+            "kind": "legal_reply",
+            "parameter": [
+              1,
+              0
+            ],
+            "reply": "D1",
+            "target": "(2,0,0,x,2)"
+          }
+        },
+        {
+          "child": "(1,2,0,0,0,x+2)",
+          "dfa": {
+            "EE(r)": "9",
+            "final": "12",
+            "q": "9",
+            "r": "9",
+            "seed": "4",
+            "u": "ENEENNNN",
+            "v": "N"
+          },
+          "operations": [
+            "M67"
+          ],
+          "proof": {
+            "contract": "shortR",
+            "excluded_value": 2,
+            "kind": "legal_reply",
+            "parameter": [
+              1,
+              2
+            ],
+            "reply": "D1",
+            "target": "(2,0,0,0,x+2)"
+          }
+        },
+        {
+          "child": "(1,2,0,0,0,x)",
+          "dfa": {
+            "EE(r)": "9",
+            "final": "12",
+            "q": "9",
+            "r": "9",
+            "seed": "2",
+            "u": "ENEENNNN",
+            "v": "N"
+          },
+          "operations": [
+            "drop"
+          ],
+          "proof": {
+            "contract": "shortR",
+            "excluded_value": 2,
+            "kind": "legal_reply",
+            "parameter": [
+              1,
+              0
+            ],
+            "reply": "D1",
+            "target": "(2,0,0,0,x)"
+          }
+        }
+      ],
+      "extra_collisions": [],
+      "minimum": 2,
+      "parent": "(1,2,0,0,0,x,2)",
+      "raw_operations": 11,
+      "rows": 8,
+      "step": 2
+    },
+    "Q2": {
+      "affine_pairs": 15,
+      "children": [
+        {
+          "child": "(1,0,0,2,2)",
+          "dfa": {
+            "final": 9,
+            "word": "ENNNEENEEN"
+          },
+          "operations": [
+            "D1"
+          ],
+          "proof": {
+            "contract": "T2",
+            "exact_value": 1,
+            "kind": "exact_contract",
+            "parameter": [
+              0,
+              2
+            ]
+          }
+        },
+        {
+          "child": "(2,0,0,1,2)",
+          "dfa": {
+            "final": 2,
+            "word": "EENNNENEEN"
+          },
+          "operations": [
+            "D4"
+          ],
+          "proof": {
+            "exact_value": 0,
+            "kind": "DFA_zero"
+          }
+        },
+        {
+          "child": "(2,0,0,2,1)",
+          "dfa": {
+            "final": 8,
+            "word": "EENNNEENEN"
+          },
+          "operations": [
+            "D5"
+          ],
+          "proof": {
+            "contract": "oldL2",
+            "exact_value": 1,
+            "kind": "exact_contract",
+            "parameter": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "child": "(2,0,2,2)",
+          "dfa": {
+            "final": 2,
+            "word": "EENNEENEEN"
+          },
+          "operations": [
+            "M12",
+            "M23",
+            "M34"
+          ],
+          "proof": {
+            "exact_value": 0,
+            "kind": "DFA_zero"
+          }
+        },
+        {
+          "child": "(2,0,0,4)",
+          "dfa": {
+            "final": 2,
+            "word": "EENNNEEEEN"
+          },
+          "operations": [
+            "M45"
+          ],
+          "proof": {
+            "exact_value": 0,
+            "kind": "DFA_zero"
+          }
+        },
+        {
+          "child": "(2,0,0,2)",
+          "dfa": {
+            "final": 2,
+            "word": "EENNNEEN"
+          },
+          "operations": [
+            "drop"
+          ],
+          "proof": {
+            "exact_value": 0,
+            "kind": "DFA_zero"
+          }
+        }
+      ],
+      "extra_collisions": [],
+      "minimum": 0,
+      "parent": "(2,0,0,2,2)",
+      "raw_operations": 8,
+      "rows": 6,
+      "step": 0
+    },
+    "R1": {
+      "affine_pairs": 15,
+      "children": [
+        {
+          "child": "(1,0,0,0,1,2)",
+          "dfa": {
+            "final": 2,
+            "word": "ENNNNENEEN"
+          },
+          "operations": [
+            "D1"
+          ],
+          "proof": {
+            "exact_value": 0,
+            "kind": "DFA_zero"
+          }
+        },
+        {
+          "child": "(2,0,0,0,0,2)",
+          "dfa": {
+            "final": 2,
+            "word": "EENNNNNEEN"
+          },
+          "operations": [
+            "D5"
+          ],
+          "proof": {
+            "exact_value": 0,
+            "kind": "DFA_zero"
+          }
+        },
+        {
+          "child": "(2,0,0,0,1,1)",
+          "dfa": {
+            "final": 2,
+            "word": "EENNNNENEN"
+          },
+          "operations": [
+            "D6"
+          ],
+          "proof": {
+            "exact_value": 0,
+            "kind": "DFA_zero"
+          }
+        },
+        {
+          "child": "(2,0,0,1,2)",
+          "dfa": {
+            "final": 2,
+            "word": "EENNNENEEN"
+          },
+          "operations": [
+            "M12",
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "proof": {
+            "exact_value": 0,
+            "kind": "DFA_zero"
+          }
+        },
+        {
+          "child": "(2,0,0,0,3)",
+          "dfa": {
+            "final": 8,
+            "word": "EENNNNEEEN"
+          },
+          "operations": [
+            "M56"
+          ],
+          "proof": {
+            "contract": "Jodd",
+            "exact_value": 1,
+            "kind": "exact_contract",
+            "parameter": [
+              0,
+              3
+            ]
+          }
+        },
+        {
+          "child": "(2,0,0,0,1)",
+          "dfa": {
+            "final": 8,
+            "word": "EENNNNEN"
+          },
+          "operations": [
+            "drop"
+          ],
+          "proof": {
+            "contract": "Jodd",
+            "exact_value": 1,
+            "kind": "exact_contract",
+            "parameter": [
+              0,
+              1
+            ]
+          }
+        }
+      ],
+      "extra_collisions": [],
+      "minimum": 0,
+      "parent": "(2,0,0,0,1,2)",
+      "raw_operations": 9,
+      "rows": 6,
+      "step": 0
+    },
+    "S": {
+      "affine_pairs": 28,
+      "children": [
+        {
+          "child": "(2,0,0,1,x,2)",
+          "dfa": {
+            "EE(r)": "8",
+            "final": "2",
+            "q": "5",
+            "r": "8",
+            "seed": "3",
+            "u": "EENNNEN",
+            "v": "NEEN"
+          },
+          "operations": [
+            "D1"
+          ],
+          "proof": {
+            "exact_value": 0,
+            "kind": "DFA_zero"
+          }
+        },
+        {
+          "child": "(3,0,0,0,x,2)",
+          "dfa": {
+            "EE(r)": "8",
+            "final": "2",
+            "q": "5",
+            "r": "8",
+            "seed": "3",
+            "u": "EEENNNN",
+            "v": "NEEN"
+          },
+          "operations": [
+            "D4"
+          ],
+          "proof": {
+            "exact_value": 0,
+            "kind": "DFA_zero"
+          }
+        },
+        {
+          "child": "(3,0,0,1,x-1,2)",
+          "dfa": {
+            "EE(r)": "8",
+            "final": "2",
+            "q": "8",
+            "r": "8",
+            "seed": "2",
+            "u": "EEENNNEN",
+            "v": "NEEN"
+          },
+          "operations": [
+            "D5"
+          ],
+          "proof": {
+            "exact_value": 0,
+            "kind": "DFA_zero"
+          }
+        },
+        {
+          "child": "(3,0,0,1,x,1)",
+          "dfa": {
+            "EE(r)": "5",
+            "final": "8",
+            "q": "8",
+            "r": "5",
+            "seed": "3",
+            "u": "EEENNNEN",
+            "v": "NEN"
+          },
+          "operations": [
+            "D6"
+          ],
+          "proof": {
+            "contract": "Zone",
+            "excluded_value": 1,
+            "kind": "legal_reply",
+            "parameter": [
+              1,
+              0
+            ],
+            "reply": "D6",
+            "target": "(3,0,0,1,x,0)"
+          }
+        },
+        {
+          "child": "(3,0,1,x,2)",
+          "dfa": {
+            "EE(r)": "8",
+            "final": "2",
+            "q": "5",
+            "r": "8",
+            "seed": "3",
+            "u": "EEENNEN",
+            "v": "NEEN"
+          },
+          "operations": [
+            "M12",
+            "M23",
+            "M34"
+          ],
+          "proof": {
+            "exact_value": 0,
+            "kind": "DFA_zero"
+          }
+        },
+        {
+          "child": "(3,0,0,x+1,2)",
+          "dfa": {
+            "EE(r)": "2",
+            "final": "2",
+            "q": "2",
+            "r": "2",
+            "seed": "4",
+            "u": "EEENNN",
+            "v": "NEEN"
+          },
+          "operations": [
+            "M45"
+          ],
+          "proof": {
+            "exact_value": 0,
+            "kind": "DFA_zero"
+          }
+        },
+        {
+          "child": "(3,0,0,1,x+2)",
+          "dfa": {
+            "EE(r)": "5",
+            "final": "2",
+            "q": "8",
+            "r": "5",
+            "seed": "5",
+            "u": "EEENNNEN",
+            "v": "N"
+          },
+          "operations": [
+            "M56"
+          ],
+          "proof": {
+            "exact_value": 0,
+            "kind": "DFA_zero"
+          }
+        },
+        {
+          "child": "(3,0,0,1,x)",
+          "dfa": {
+            "EE(r)": "5",
+            "final": "2",
+            "q": "8",
+            "r": "5",
+            "seed": "3",
+            "u": "EEENNNEN",
+            "v": "N"
+          },
+          "operations": [
+            "drop"
+          ],
+          "proof": {
+            "exact_value": 0,
+            "kind": "DFA_zero"
+          }
+        }
+      ],
+      "extra_collisions": [],
+      "minimum": 3,
+      "parent": "(3,0,0,1,x,2)",
+      "raw_operations": 10,
+      "rows": 8,
+      "step": 2
+    },
+    "V": {
+      "affine_pairs": 66,
+      "children": [
+        {
+          "child": "(1,1,0,0,1,x,2)",
+          "dfa": {
+            "EE(r)": "11",
+            "final": "12",
+            "q": "3",
+            "r": "11",
+            "seed": "3",
+            "u": "ENENNNEN",
+            "v": "NEEN"
+          },
+          "operations": [
+            "D1"
+          ],
+          "proof": {
+            "contract": "Jtwo",
+            "excluded_value": 2,
+            "kind": "legal_reply",
+            "parameter": [
+              1,
+              0
+            ],
+            "reply": "D1",
+            "target": "(1,0,0,1,x,2)"
+          }
+        },
+        {
+          "child": "(1,0,1,0,0,1,x,2)",
+          "dfa": {
+            "EE(r)": "8",
+            "final": "2",
+            "q": "5",
+            "r": "8",
+            "seed": "3",
+            "u": "ENNENNNEN",
+            "v": "NEEN"
+          },
+          "operations": [
+            "D2"
+          ],
+          "proof": {
+            "exact_value": 0,
+            "kind": "DFA_zero"
+          }
+        },
+        {
+          "child": "(1,1,0,0,0,1,x,2)",
+          "dfa": {
+            "EE(r)": "15",
+            "final": "9",
+            "q": "12",
+            "r": "15",
+            "seed": "3",
+            "u": "ENENNNNEN",
+            "v": "NEEN"
+          },
+          "operations": [
+            "D3"
+          ],
+          "proof": {
+            "contract": "Ktwo",
+            "excluded_value": 2,
+            "kind": "legal_reply",
+            "parameter": [
+              1,
+              0
+            ],
+            "reply": "D8",
+            "target": "(1,1,0,0,0,1,x,1)"
+          }
+        },
+        {
+          "child": "(1,1,1,0,0,0,x,2)",
+          "dfa": {
+            "EE(r)": "8",
+            "final": "2",
+            "q": "7",
+            "r": "8",
+            "seed": "3",
+            "u": "ENENENNNN",
+            "v": "NEEN"
+          },
+          "operations": [
+            "D6"
+          ],
+          "proof": {
+            "exact_value": 0,
+            "kind": "DFA_zero"
+          }
+        },
+        {
+          "child": "(1,1,1,0,0,1,x-1,2)",
+          "dfa": {
+            "EE(r)": "2",
+            "final": "2",
+            "q": "10",
+            "r": "2",
+            "seed": "2",
+            "u": "ENENENNNEN",
+            "v": "NEEN"
+          },
+          "operations": [
+            "D7"
+          ],
+          "proof": {
+            "exact_value": 0,
+            "kind": "DFA_zero"
+          }
+        },
+        {
+          "child": "(1,1,1,0,0,1,x,1)",
+          "dfa": {
+            "EE(r)": "4",
+            "final": "2",
+            "q": "10",
+            "r": "4",
+            "seed": "3",
+            "u": "ENENENNNEN",
+            "v": "NEN"
+          },
+          "operations": [
+            "D8"
+          ],
+          "proof": {
+            "exact_value": 0,
+            "kind": "DFA_zero"
+          }
+        },
+        {
+          "child": "(2,1,0,0,1,x,2)",
+          "dfa": {
+            "EE(r)": "8",
+            "final": "2",
+            "q": "5",
+            "r": "8",
+            "seed": "3",
+            "u": "EENENNNEN",
+            "v": "NEEN"
+          },
+          "operations": [
+            "M12"
+          ],
+          "proof": {
+            "exact_value": 0,
+            "kind": "DFA_zero"
+          }
+        },
+        {
+          "child": "(1,2,0,0,1,x,2)",
+          "dfa": {
+            "EE(r)": "15",
+            "final": "9",
+            "q": "12",
+            "r": "15",
+            "seed": "3",
+            "u": "ENEENNNEN",
+            "v": "NEEN"
+          },
+          "operations": [
+            "M23"
+          ],
+          "proof": {
+            "contract": "W",
+            "exact_value": 2,
+            "kind": "exact_contract",
+            "parameter": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "child": "(1,1,1,0,1,x,2)",
+          "dfa": {
+            "EE(r)": "8",
+            "final": "2",
+            "q": "5",
+            "r": "8",
+            "seed": "3",
+            "u": "ENENENNEN",
+            "v": "NEEN"
+          },
+          "operations": [
+            "M34",
+            "M45",
+            "M56"
+          ],
+          "proof": {
+            "exact_value": 0,
+            "kind": "DFA_zero"
+          }
+        },
+        {
+          "child": "(1,1,1,0,0,x+1,2)",
+          "dfa": {
+            "EE(r)": "9",
+            "final": "9",
+            "q": "3",
+            "r": "9",
+            "seed": "4",
+            "u": "ENENENNN",
+            "v": "NEEN"
+          },
+          "operations": [
+            "M67"
+          ],
+          "proof": {
+            "contract": "Bterm",
+            "excluded_value": 2,
+            "kind": "legal_reply",
+            "parameter": [
+              1,
+              1
+            ],
+            "reply": "D2",
+            "target": "(1,0,1,0,0,x+1,2)"
+          }
+        },
+        {
+          "child": "(1,1,1,0,0,1,x+2)",
+          "dfa": {
+            "EE(r)": "4",
+            "final": "8",
+            "q": "10",
+            "r": "4",
+            "seed": "5",
+            "u": "ENENENNNEN",
+            "v": "N"
+          },
+          "operations": [
+            "M78"
+          ],
+          "proof": {
+            "contract": "Bshort",
+            "excluded_value": 2,
+            "kind": "legal_reply",
+            "parameter": [
+              1,
+              2
+            ],
+            "reply": "M12",
+            "target": "(2,1,0,0,1,x+2)"
+          }
+        },
+        {
+          "child": "(1,1,1,0,0,1,x)",
+          "dfa": {
+            "EE(r)": "4",
+            "final": "8",
+            "q": "10",
+            "r": "4",
+            "seed": "3",
+            "u": "ENENENNNEN",
+            "v": "N"
+          },
+          "operations": [
+            "drop"
+          ],
+          "proof": {
+            "contract": "Bshort",
+            "excluded_value": 2,
+            "kind": "legal_reply",
+            "parameter": [
+              1,
+              0
+            ],
+            "reply": "M12",
+            "target": "(2,1,0,0,1,x)"
+          }
+        }
+      ],
+      "extra_collisions": [],
+      "minimum": 3,
+      "parent": "(1,1,1,0,0,1,x,2)",
+      "raw_operations": 14,
+      "rows": 12,
+      "step": 2
+    },
+    "W": {
+      "affine_pairs": 45,
+      "children": [
+        {
+          "child": "(2,0,0,1,x,2)",
+          "dfa": {
+            "EE(r)": "8",
+            "final": "2",
+            "q": "5",
+            "r": "8",
+            "seed": "3",
+            "u": "EENNNEN",
+            "v": "NEEN"
+          },
+          "operations": [
+            "D1"
+          ],
+          "proof": {
+            "exact_value": 0,
+            "kind": "DFA_zero"
+          }
+        },
+        {
+          "child": "(1,1,0,0,1,x,2)",
+          "dfa": {
+            "EE(r)": "11",
+            "final": "12",
+            "q": "3",
+            "r": "11",
+            "seed": "3",
+            "u": "ENENNNEN",
+            "v": "NEEN"
+          },
+          "operations": [
+            "D2"
+          ],
+          "proof": {
+            "contract": "Jtwo",
+            "excluded_value": 2,
+            "kind": "legal_reply",
+            "parameter": [
+              1,
+              0
+            ],
+            "reply": "D1",
+            "target": "(1,0,0,1,x,2)"
+          }
+        },
+        {
+          "child": "(1,2,0,0,0,x,2)",
+          "dfa": {
+            "EE(r)": "11",
+            "final": "12",
+            "q": "9",
+            "r": "11",
+            "seed": "3",
+            "u": "ENEENNNN",
+            "v": "NEEN"
+          },
+          "operations": [
+            "D5"
+          ],
+          "proof": {
+            "contract": "oldR",
+            "excluded_value": 2,
+            "kind": "legal_reply",
+            "parameter": [
+              1,
+              0
+            ],
+            "reply": "D1",
+            "target": "(2,0,0,0,x,2)"
+          }
+        },
+        {
+          "child": "(1,2,0,0,1,x-1,2)",
+          "dfa": {
+            "EE(r)": "12",
+            "final": "12",
+            "q": "12",
+            "r": "12",
+            "seed": "2",
+            "u": "ENEENNNEN",
+            "v": "NEEN"
+          },
+          "operations": [
+            "D6"
+          ],
+          "proof": {
+            "contract": "L",
+            "excluded_value": 2,
+            "kind": "legal_reply",
+            "parameter": [
+              1,
+              -1
+            ],
+            "reply": "D5",
+            "target": "(1,2,0,0,0,x-1,2)"
+          }
+        },
+        {
+          "child": "(1,2,0,0,1,x,1)",
+          "dfa": {
+            "EE(r)": "15",
+            "final": "12",
+            "q": "12",
+            "r": "15",
+            "seed": "3",
+            "u": "ENEENNNEN",
+            "v": "NEN"
+          },
+          "operations": [
+            "D7"
+          ],
+          "proof": {
+            "contract": "Modd",
+            "excluded_value": 2,
+            "kind": "legal_reply",
+            "parameter": [
+              1,
+              0
+            ],
+            "reply": "D5",
+            "target": "(1,2,0,0,0,x,1)"
+          }
+        },
+        {
+          "child": "(3,0,0,1,x,2)",
+          "dfa": {
+            "EE(r)": "5",
+            "final": "5",
+            "q": "8",
+            "r": "5",
+            "seed": "3",
+            "u": "EEENNNEN",
+            "v": "NEEN"
+          },
+          "operations": [
+            "M12"
+          ],
+          "proof": {
+            "contract": "S",
+            "exact_value": 1,
+            "kind": "exact_contract",
+            "parameter": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "child": "(1,2,0,1,x,2)",
+          "dfa": {
+            "EE(r)": "16",
+            "final": "12",
+            "q": "14",
+            "r": "16",
+            "seed": "3",
+            "u": "ENEENNEN",
+            "v": "NEEN"
+          },
+          "operations": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "proof": {
+            "contract": "Ftwo",
+            "excluded_value": 2,
+            "kind": "legal_reply",
+            "parameter": [
+              1,
+              0
+            ],
+            "reply": "drop",
+            "target": "(1,2,0,1,x)"
+          }
+        },
+        {
+          "child": "(1,2,0,0,x+1,2)",
+          "dfa": {
+            "EE(r)": "12",
+            "final": "12",
+            "q": "12",
+            "r": "12",
+            "seed": "4",
+            "u": "ENEENNN",
+            "v": "NEEN"
+          },
+          "operations": [
+            "M56"
+          ],
+          "proof": {
+            "contract": "oldQ",
+            "excluded_value": 2,
+            "kind": "legal_reply",
+            "parameter": [
+              1,
+              1
+            ],
+            "reply": "D1",
+            "target": "(2,0,0,x+1,2)"
+          }
+        },
+        {
+          "child": "(1,2,0,0,1,x+2)",
+          "dfa": {
+            "EE(r)": "15",
+            "final": "12",
+            "q": "12",
+            "r": "15",
+            "seed": "5",
+            "u": "ENEENNNEN",
+            "v": "N"
+          },
+          "operations": [
+            "M67"
+          ],
+          "proof": {
+            "contract": "Ftwo",
+            "excluded_value": 2,
+            "kind": "legal_reply",
+            "parameter": [
+              1,
+              2
+            ],
+            "reply": "M34",
+            "target": "(1,2,0,1,x+2)"
+          }
+        },
+        {
+          "child": "(1,2,0,0,1,x)",
+          "dfa": {
+            "EE(r)": "15",
+            "final": "12",
+            "q": "12",
+            "r": "15",
+            "seed": "3",
+            "u": "ENEENNNEN",
+            "v": "N"
+          },
+          "operations": [
+            "drop"
+          ],
+          "proof": {
+            "contract": "Ftwo",
+            "excluded_value": 2,
+            "kind": "legal_reply",
+            "parameter": [
+              1,
+              0
+            ],
+            "reply": "M34",
+            "target": "(1,2,0,1,x)"
+          }
+        }
+      ],
+      "extra_collisions": [],
+      "minimum": 3,
+      "parent": "(1,2,0,0,1,x,2)",
+      "raw_operations": 12,
+      "rows": 10,
+      "step": 2
+    }
+  },
+  "old_contracts_and_new_proved_contracts": [
+    {
+      "location": "§2 (2)",
+      "minimum": 2,
+      "name": "T2",
+      "parity": 0,
+      "source": "CRIM4_Q_O_M67_TERMINAL_TWO_SUPPORT.md",
+      "tuple": "(1,0,0,x,2)",
+      "value": 1
+    },
+    {
+      "location": "§2 (4)",
+      "minimum": null,
+      "name": "oldL2",
+      "parity": null,
+      "source": "CRIM4_Q_O_M23_M67_SHARED_REPLY.md",
+      "tuple": "(2,0,0,2,1)",
+      "value": 1
+    },
+    {
+      "location": "§2 (5)",
+      "minimum": 1,
+      "name": "Jodd",
+      "parity": 1,
+      "source": "CRIM4_Q_D4_CGAP_OBSTRUCTION.md",
+      "tuple": "(2,0,0,0,x)",
+      "value": 1
+    },
+    {
+      "location": "§6.2 (12)",
+      "minimum": 4,
+      "name": "oldQ",
+      "parity": 0,
+      "source": "CRIM4_Q_O_M23_M67_SHARED_REPLY.md",
+      "tuple": "(2,0,0,x,2)",
+      "value": 2
+    },
+    {
+      "location": "§2 (2)",
+      "minimum": 3,
+      "name": "oldR",
+      "parity": 1,
+      "source": "CRIM4_Q_O_D6_FOUR_ZERO_REPLY_OBSTRUCTION.md",
+      "tuple": "(2,0,0,0,x,2)",
+      "value": 2
+    },
+    {
+      "location": "§3 (3), c=d-1",
+      "minimum": 2,
+      "name": "Ezero",
+      "parity": 0,
+      "source": "CRIM4_Q_O_D6_TERMINAL_REPLY_OBSTRUCTION.md",
+      "tuple": "(3,0,0,0,x,0)",
+      "value": 1
+    },
+    {
+      "location": "§3 (3)",
+      "minimum": 2,
+      "name": "T3",
+      "parity": 0,
+      "source": "CRIM4_Q_O_M67_TERMINAL_TWO_SUPPORT.md",
+      "tuple": "(1,0,0,0,x,2)",
+      "value": 2
+    },
+    {
+      "location": "§5 (5)-(6)",
+      "minimum": 1,
+      "name": "Modd",
+      "parity": 1,
+      "source": "CRIM4_Q_O_D6_TERMINAL_REPLY_OBSTRUCTION.md",
+      "tuple": "(1,2,0,0,0,x,1)",
+      "value": 2
+    },
+    {
+      "location": "§2 (2)",
+      "minimum": 2,
+      "name": "shortR",
+      "parity": 0,
+      "source": "CRIM4_Q_D4_SHORT_K_OBSTRUCTION.md",
+      "tuple": "(2,0,0,0,x)",
+      "value": 2
+    },
+    {
+      "location": "§2 (2)",
+      "minimum": 3,
+      "name": "Jtwo",
+      "parity": 1,
+      "source": "CRIM4_Q_O_D2_FIRST_REPLY_OBSTRUCTION.md",
+      "tuple": "(1,0,0,1,x,2)",
+      "value": 2
+    },
+    {
+      "location": "§4.2 (7)",
+      "minimum": 3,
+      "name": "Ftwo",
+      "parity": 1,
+      "source": "CRIM4_Q_SIX_LEFT_D5_M23_REPLY.md",
+      "tuple": "(1,2,0,1,x)",
+      "value": 2
+    },
+    {
+      "location": "§2.2 (3)",
+      "minimum": 3,
+      "name": "Zone",
+      "parity": 1,
+      "source": "CRIM4_Q_D4_O_TERMINAL_REPLY.md",
+      "tuple": "(3,0,0,1,x,0)",
+      "value": 1
+    },
+    {
+      "location": "§5 and (1)",
+      "minimum": 3,
+      "name": "Ktwo",
+      "parity": 1,
+      "source": "CRIM4_Q_D4_O_D3_REPLY.md",
+      "tuple": "(1,1,0,0,0,1,x,1)",
+      "value": 2
+    },
+    {
+      "location": "§4 (5)",
+      "minimum": 2,
+      "name": "Bterm",
+      "parity": 0,
+      "source": "CRIM4_Q_O_M67_TERMINAL_CANDIDATE_OBSTRUCTIONS.md",
+      "tuple": "(1,0,1,0,0,x,2)",
+      "value": 2
+    },
+    {
+      "location": "§4 and (1)",
+      "minimum": 3,
+      "name": "Bshort",
+      "parity": 1,
+      "source": "CRIM4_Q_D4_SHORT_K_OBSTRUCTION.md",
+      "tuple": "(2,1,0,0,1,x)",
+      "value": 2
+    },
+    {
+      "location": "new complete mex",
+      "minimum": null,
+      "name": "Q2",
+      "parity": null,
+      "source": null,
+      "tuple": "(2,0,0,2,2)",
+      "value": 2
+    },
+    {
+      "location": "new complete mex",
+      "minimum": null,
+      "name": "R1",
+      "parity": null,
+      "source": null,
+      "tuple": "(2,0,0,0,1,2)",
+      "value": 2
+    },
+    {
+      "location": "disjoint actual endpoint / unchanged old range",
+      "minimum": 2,
+      "name": "Qeven",
+      "parity": 0,
+      "source": null,
+      "tuple": "(2,0,0,x,2)",
+      "value": 2
+    },
+    {
+      "location": "disjoint actual endpoint / unchanged old range",
+      "minimum": 1,
+      "name": "Rodd",
+      "parity": 1,
+      "source": null,
+      "tuple": "(2,0,0,0,x,2)",
+      "value": 2
+    },
+    {
+      "location": "new complete mex",
+      "minimum": 2,
+      "name": "H",
+      "parity": 0,
+      "source": null,
+      "tuple": "(3,0,0,0,x,2)",
+      "value": 1
+    },
+    {
+      "location": "new complete mex",
+      "minimum": 2,
+      "name": "L",
+      "parity": 0,
+      "source": null,
+      "tuple": "(1,2,0,0,0,x,2)",
+      "value": 2
+    },
+    {
+      "location": "new complete mex",
+      "minimum": 3,
+      "name": "S",
+      "parity": 1,
+      "source": null,
+      "tuple": "(3,0,0,1,x,2)",
+      "value": 1
+    },
+    {
+      "location": "new complete mex",
+      "minimum": 3,
+      "name": "W",
+      "parity": 1,
+      "source": null,
+      "tuple": "(1,2,0,0,1,x,2)",
+      "value": 2
+    }
+  ],
+  "parent_ledger": {
+    "d=3": {
+      "closed": 14,
+      "complete_remaining_tuples": {
+        "D3": "(1,1,0,1,1,1,3,1,1)",
+        "D7": "(1,1,1,1,1,1,2,1,1)",
+        "M23": "(1,2,1,1,1,3,1,1)",
+        "M45": "(1,1,1,2,1,3,1,1)"
+      },
+      "denominator": 18,
+      "newly_closed": [
+        "D4",
+        "D5"
+      ],
+      "old_closed": 12,
+      "remaining": [
+        "D3",
+        "D7",
+        "M23",
+        "M45"
+      ]
+    },
+    "odd d>=5": {
+      "closed": 15,
+      "complete_remaining_tuples": {
+        "D3": "(1,1,0,1,1,1,x,1,1)",
+        "M23": "(1,2,1,1,1,x,1,1)",
+        "M45": "(1,1,1,2,1,x,1,1)"
+      },
+      "denominator": 18,
+      "newly_closed": [
+        "D4",
+        "D5"
+      ],
+      "old_closed": 13,
+      "remaining": [
+        "D3",
+        "M23",
+        "M45"
+      ]
+    }
+  },
+  "script_sha256": "a311aa5924810684c0e59ecfb55a564c92c9f79aec085b43892c290f4a933757",
+  "source_commit": "714b1451054e5e84dd2c3aa5712091d54ca929b8",
+  "totals": {
+    "domain_applications": 28,
+    "even_support_domain_inclusions": 9,
+    "fixed_word_profiles": 12,
+    "new_direct_mexes": 6,
+    "new_table_row_pairs": 212,
+    "new_tables": 7,
+    "public_hash_claims": 23,
+    "raw_operations": 73,
+    "specified_even_edges": 8,
+    "specified_main_edges": 21,
+    "variable_EE_profiles": 44,
+    "within_table_rows": 56
+  },
+  "verdict": "PASS within the explicitly stated mathematical scope, relative to fixed old inputs"
+}
