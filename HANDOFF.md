@@ -1,3 +1,23 @@
+# CRIM 阶梯 Grundy 猜想：阶段收尾，暂停（2026-12-01，北京时间）
+
+**状态：暂停，未解决。** 本段是当前入口，优先于下方全部历史记录；历史中的“继续只做 Q”、启动词和 Q→U→V→T 顺序均不再是执行指令。自动接力已暂停，不扩大有限表、不添分情况讨论、不切换模块。仅在用户明确要求时恢复。本次只更新 PR #5 的研究分支交接，不合并、不改 main、不改 PR Draft 状态。数学状态以已确认的 [e727e730](https://github.com/hang4309/open-math-research/commit/e727e730dff082aebbe8941ba16d16b429247efe) 为界。
+
+## 已证明（含来源边界）
+
+- **结构与零值分类。** [增量编码](research/CRIM4_COMPOSITION_GAME.md) 把合法操作化为减一、相邻合并和末项删除；[自动机归约](research/CRIM4_AUTOMATON_FAMILY_REDUCTION.md) 用既有公开 P/N 定理推出零间隔、双 2、单 3 各族的无界 P/N 分类。这里不主张公开自动机本身是原创，也不把非 P 读成某个精确正值。
+- **正值局部结果。** 原父 (X_d(6,2)) 排二账本：奇 (dge5) 为 **15/18**，(d=3) 为 **14/18**。[O 定理](research/CRIM4_Q_O_M89_REPLY_TWO.md) 证奇 (dge3) 的 (G(O_d)=2)，闭合原父 D4、D5；较早独立结果按各自参数域保留。账本不是原父精确 SG 值。
+- **D3 两条路线中可复用的结果。** [F 定理](research/CRIM4_Q_ORIGINAL_D3_A_D2_REPLY_TWO.md) 仍成立，不依赖 A=2；[终端 M12 支持](research/CRIM4_Q_ORIGINAL_D3_TERMINAL_M12_SUPPORT.md) 证明了 Z 有值一后继；[终端 D2 归约](research/CRIM4_Q_ORIGINAL_D3_TERMINAL_D2_ONE_REDUCTION.md) 只证明 (G(U_d)=1) 当且仅当 J、E 均不取一，未证明该合取。此处 U 指局部后继，不是待攻的 U 模块。
+
+## 未证明、计算证据与失败路线
+
+- **未证明。** 原父 D3、M23、M45，且 (d=3) 另有 D7；原父精确值、(X_5(6,2)=2)、一般 Q 的精确值、其余 U/V/T 正值闭合和阶梯总猜想均未完成。Z=2 未证，上述 J/E 在已发布截止点都是开放条件。暂停前对话提到 J/E 支持候选，但未完成该轮复核或落库，不计作证明。
+- **计算证据。** 历史 CI 中的有限核验只覆盖所列范围；不会推出无界正值公式。CRIM 尚未 Lean 形式化；仓库其他 Lean 目标的绿灯不是 CRIM 的形式证明。
+- **失败路线。** [#18](https://github.com/hang4309/open-math-research/issues/18) 的有限计算线索已在 [A-M89 障碍证明](research/CRIM4_Q_ORIGINAL_D3_A_M89_OBSTRUCTION.md) 中升级为全域结论：奇 (dge3) 的 A 实际有值二后继 M89，故 (G(A_d)ge3)，A=2 不能作为原父 D3 的回复。这不反驳 Q 或阶梯猜想，也不撤销 F=2。旧 [#16](https://github.com/hang4309/open-math-research/issues/16)/[#17](https://github.com/hang4309/open-math-research/issues/17) 指出的 R=2、H=1、L^M45=2 等旧候选按各自元组记载，维持退役；与同字母的新支撑族无关。[本轮审计与证据边界](audit/CRIM4_Q_ORIGINAL_D3_A_RETIREMENT_REVIEW.md)。
+
+---
+
+以下保留原 HANDOFF 作为**历史快照**。其中“当前”“下一步”和启动提示均已被上方暂停状态取代；其他研究线的历史交接保留。
+
 # 当前断点：A=2 路线已被全域否定，回到原父 D3（2026-12-01，北京时间）
 
 **新增严格结论：** 对所有奇 d>=3，A 的实际 M89 子
