@@ -1,0 +1,145 @@
+{
+  "status": "ACCEPTED F=2 theorem and A-local D2 exclusion; assembled and replayed, not a remote publication receipt",
+  "fixed_source_commit": "6154612f14970fc488489487e0212fc006cff3ec",
+  "proof": {
+    "path": "research/CRIM4_Q_ORIGINAL_D3_A_D2_REPLY_TWO.md",
+    "sha256": "47116e5f112176bca88926ba468ab972e66340105c1f9c7c4caf4bf795e97f49"
+  },
+  "independent_reports": [
+    {
+      "path": "reviewer/REVIEW_REPORT.md",
+      "decision": "ACCEPT exact F theorem and A-local D2 consequence",
+      "P0": 0,
+      "P1": 0,
+      "P2_mathematical_gaps": 0,
+      "sha256": "a4611bd78e05f6c46f976d6009f4cef53be570e7f4c67a6977c8a0b1295f839e"
+    },
+    {
+      "path": "verifier/FRESH_VERIFIER_REPORT.md",
+      "decision": "ACCEPT exact F theorem and A-local D2 consequence relative to named accepted inputs",
+      "P0": 0,
+      "P1": 0,
+      "P2_scope_limitations": [
+        "Accepted old mathematical inputs are not all re-proved",
+        "Independent mathematics and symbolic corroboration, not proof-assistant formalization"
+      ],
+      "sha256": "1b89d24bcb3daa785910339698fcac0cc72d7a60517f081ed15b7bea02c70633"
+    }
+  ],
+  "navigation": {
+    "status": "navigation preview, not a publication receipt",
+    "fixed_input": "6154612f14970fc488489487e0212fc006cff3ec",
+    "files": [
+      {
+        "path": "HANDOFF.md",
+        "bytes": 38245,
+        "sha256": "386982a088c707e76aadafebcf5d56259d1dd31b9dfd0b213f085770d4f65173"
+      }
+    ],
+    "preserved_handoff_bytes": 34909,
+    "preserved_handoff_sha256": "fab5ade71e86e1915f616f36bd2e4ab8f24070b5650c8881b55a26e10de28377"
+  },
+  "additional_reviewed_documents": [
+    {
+      "path": "reviewer/NAVIGATION_REVIEW.md",
+      "sha256": "7f8d31dca0d630cc18ecf253c7870e6ea185b82d99f1204c09ceb5e7780697e7"
+    }
+  ],
+  "accepted_counts": {
+    "complete_tables": 1,
+    "raw_operations": 13,
+    "rows": 10,
+    "affine_pairs": 45,
+    "EE_profiles": 10,
+    "specified_edges": 4,
+    "fixed_conjugacies": 1,
+    "new_exact_positive_families_by_mex_induction": 1,
+    "new_direct_noninductive_mex_families": 0,
+    "new_original_parent_closures": 0
+  },
+  "accepted_mathematics": [
+    "G(F_d)=2 for every positive odd d, where F_d=(1,0,0,0,1,1,d,1)",
+    "G(U_d)!=2 for every odd d>=3 via its actual drop reply F_d",
+    "A-local D2 closed",
+    "Eight-condition pointwise A criterion; seven universal noncentral exclusions plus unchanged actual C2 boundary criterion"
+  ],
+  "unproved": [
+    "the eight remaining A residual exclusions",
+    "exact A value",
+    "original D3 closure",
+    "exact U value",
+    "I3=2 or A1=2",
+    "original parent equality",
+    "general Q",
+    "staircase formula"
+  ],
+  "next_obligation": {
+    "tuple": "(1,1,0,0,1,0,d,1,1)",
+    "domain": "odd d>=3",
+    "claim_needed": "G!=2",
+    "table_expanded": false
+  },
+  "ledger": {
+    "odd_d_ge_5": "15/18",
+    "d_3": "14/18"
+  },
+  "publication_replay": {
+    "receipt": "publication_replay/execution.json",
+    "sha256": "591dbd7c5a1c612e721ea2999c42c251d98669ef4efc1c82b66d3358adcf2301",
+    "purpose": "Publication-path replay only; not another independent mathematical review",
+    "started_utc": "2026-12-01T01:02:21.739369+00:00",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/workspace/scratch/41e6a1a96562/open-math-research/audit/q_original_d3_a_d2/verifier/verify_f.py",
+      "--repo",
+      "/workspace/scratch/41e6a1a96562/open-math-research",
+      "--proof-dir",
+      "/workspace/scratch/41e6a1a96562/open-math-research/research",
+      "--output",
+      "/workspace/scratch/bd9537b63cd9/u2_publication_replay/evidence.json"
+    ],
+    "program_sha256_before": "b149e85d7d6cc1e8fb00c3b81ee45b2ba14f2d55db089bd176c9605131cb8a17",
+    "ended_utc": "2026-12-01T01:02:21.836870+00:00",
+    "exit_code": 0,
+    "program_sha256_after": "b149e85d7d6cc1e8fb00c3b81ee45b2ba14f2d55db089bd176c9605131cb8a17",
+    "stdout_sha256": "be894da39a1a2587e326b79da91503166dee32e2c2dc9561ac0c1286c61fb78c",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "script_unchanged": true,
+    "proof_sha256_matches": true,
+    "accepted_evidence_sha256": "b56c260d559aa7ed489edbc68c2e98fa23f69e86c0ea25accb08014af864184e",
+    "replay_evidence_sha256": "028f56206251f96a19773214ca73acb55d6e0382af8526ffab7f62a33133a0f3",
+    "changed_json_paths": [
+      "$.argv[0]",
+      "$.argv[1]",
+      "$.argv[5]",
+      "$.argv[7]",
+      "$.finished_utc",
+      "$.locations.output",
+      "$.locations.proof_dir",
+      "$.program.path",
+      "$.started_utc"
+    ],
+    "permitted_execution_metadata_paths": [
+      "$.started_utc",
+      "$.finished_utc",
+      "$.argv[0]",
+      "$.argv[1]",
+      "$.argv[5]",
+      "$.argv[7]",
+      "$.program.path",
+      "$.locations.proof_dir",
+      "$.locations.output"
+    ],
+    "all_stable_fields_equal": true
+  },
+  "publication_constraints": {
+    "branch": "crim4-staircase-sg-20261129",
+    "PR": 5,
+    "draft": true,
+    "no_merge": true,
+    "main_unchanged": "f82d7321cad795548e12c22adcfe503092250e91",
+    "skip_ci": true,
+    "expected_parent": "6154612f14970fc488489487e0212fc006cff3ec"
+  }
+}
