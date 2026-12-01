@@ -1,3 +1,29 @@
+# Current status: F=2 retained; the A=2 application is retired
+
+The theorem in the historical proof below remains valid:
+`F_d=(1,0,0,0,1,1,d,1)` has value two for every positive odd d.
+Its actual drop-reply consequence
+`G(1,0,0,0,1,1,d,1,1)!=2` for odd d>=3 also remains valid.
+
+The [new whole-domain M89 obstruction](CRIM4_Q_ORIGINAL_D3_A_M89_OBSTRUCTION.md)
+instead proves that `A_d=(1,1,0,0,1,1,d,1,1)` has value at least three
+for every odd d>=3. Thus the eight-condition A=2 route described below is
+retired. Its historical next obligation A-D6 is withdrawn as a route to
+original-D3 closure. The valid F theorem does not depend on exact A=2.
+Research continues at a different actual reply from original D3; see
+[HANDOFF](../HANDOFF.md).
+
+The following original proof is preserved byte for byte from
+afde3ffa4f9a7a2ece4b8443ca409950665c5148. Its theorem and conditional
+consequences remain evidence; its goal-selection paragraphs are historical.
+The [exact original proof bytes](../audit/q_original_d3_a_retirement/provenance/historical_proofs/CRIM4_Q_ORIGINAL_D3_A_D2_REPLY_TWO.md)
+are retained for the original hash-bound verification programs. This status
+prefix is not a modification of their frozen mathematical input.
+
+---
+
+<!-- Frozen historical manuscript follows. -->
+
 # Q: a value-two reply closes the original-D3 A candidate's D2 row
 
 **Author proof manuscript; independent review and fresh verification are

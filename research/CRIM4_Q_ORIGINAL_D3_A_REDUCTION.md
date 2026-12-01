@@ -1,3 +1,35 @@
+# Current status: the A=2 route is refuted
+
+For every odd d>=3, the actual M89 child
+`V_d=(1,1,0,0,1,1,d,2)` has value two by the
+[new whole-domain obstruction](CRIM4_Q_ORIGINAL_D3_A_M89_OBSTRUCTION.md).
+Consequently `A_d=(1,1,0,0,1,1,d,1,1)` has `G(A_d)>=3`.
+The displayed A=2 route and its remaining no-two tasks are retired.
+The historical M89 row marked OPEN below is now settled in the opposite
+direction: its value is exactly two, so its proposed exclusion is false.
+
+The original lower bound G(A)>=2 and both conditional equivalences below
+remain valid mathematical statements. Their conjunctions are false on
+the stated domain; they are no longer goals to establish. The independently
+proved [A-D2 exclusion and F=2 theorem](CRIM4_Q_ORIGINAL_D3_A_D2_REPLY_TWO.md)
+also remain valid, but do not repair this route. Neither A=4 nor an exact
+value for the original D3 child is asserted.
+
+Resume at original D3, whose complete tuple is
+`Y_d=(1,1,0,1,1,1,d,1,1)`. A different actual value-two reply is required.
+The current candidate and limits are recorded in [HANDOFF](../HANDOFF.md).
+
+The following is the complete historical manuscript, preserved byte for
+byte from afde3ffa4f9a7a2ece4b8443ca409950665c5148. Its OPEN labels and
+next-step paragraphs describe that earlier checkpoint, not current tasks.
+The [exact original proof bytes](../audit/q_original_d3_a_retirement/provenance/historical_proofs/CRIM4_Q_ORIGINAL_D3_A_REDUCTION.md)
+are retained for hash-bound historical replays; the new prefix is not part
+of those original proof objects.
+
+---
+
+<!-- Frozen historical manuscript follows. -->
+
 # Q: exact residual conditions for the original-D3 A candidate
 
 **Author conditional-reduction manuscript. Independent review and fresh verification

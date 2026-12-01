@@ -1,0 +1,107 @@
+{
+  "verdict": "ACCEPT_WITH_EXPLICIT_SCOPE",
+  "counts": {
+    "complete_one_layer_tables": 2,
+    "raw_operations": 28,
+    "distinct_rows": 20,
+    "pair_systems": 94,
+    "EE_profiles": 20,
+    "prescribed_responses": 4,
+    "orientation_edges": 1,
+    "new_positive_mex_proofs": 1,
+    "conditional_mex_reductions": 1
+  },
+  "table_counts": {
+    "H": {
+      "raw_operations": 13,
+      "distinct_rows": 8,
+      "pair_systems": 28,
+      "zero_rows": 6,
+      "one_excluded_rows": 2,
+      "residual_rows": 0
+    },
+    "U": {
+      "raw_operations": 15,
+      "distinct_rows": 12,
+      "pair_systems": 66,
+      "zero_rows": 8,
+      "one_excluded_rows": 2,
+      "residual_rows": 2
+    }
+  },
+  "boundary": [
+    {
+      "family": "H",
+      "row": "D7",
+      "tuple": "(1,0,0,1,0,0,d-1,1,0)",
+      "q": 10,
+      "seed_E_exponent": 2,
+      "r": 2,
+      "EE": 2,
+      "tail": "NENN",
+      "s": 2,
+      "exact_zero": true
+    },
+    {
+      "family": "U",
+      "row": "D7",
+      "tuple": "(1,0,0,1,1,1,d-1,1,0)",
+      "q": 10,
+      "seed_E_exponent": 2,
+      "r": 2,
+      "EE": 2,
+      "tail": "NENN",
+      "s": 2,
+      "exact_zero": true
+    }
+  ],
+  "responses": [
+    {
+      "family": "H",
+      "first_operation": "D1",
+      "source_child": "(1,0,0,d,1,0)",
+      "reply": "D1",
+      "target_name": "BareY",
+      "target_tuple": "(d,1,0)",
+      "target_value": 1,
+      "basis": "fixed_old_contract",
+      "parameter": "unchanged odd d>=3"
+    },
+    {
+      "family": "H",
+      "first_operation": "M45",
+      "source_child": "(1,0,0,1,0,d,1,0)",
+      "reply": "M12",
+      "target_name": "V",
+      "target_tuple": "(1,0,1,0,d,1,0)",
+      "target_value": 1,
+      "basis": "fixed_old_contract",
+      "parameter": "unchanged odd d>=3"
+    },
+    {
+      "family": "U",
+      "first_operation": "D1",
+      "source_child": "(1,1,1,d,1,0)",
+      "reply": "D1",
+      "target_name": "S2Y",
+      "target_tuple": "(1,1,d,1,0)",
+      "target_value": 1,
+      "basis": "fixed_old_contract",
+      "parameter": "unchanged odd d>=3"
+    },
+    {
+      "family": "U",
+      "first_operation": "D5",
+      "source_child": "(1,0,0,1,0,1,d,1,0)",
+      "reply": "D6",
+      "target_name": "H",
+      "target_tuple": "(1,0,0,1,0,0,d,1,0)",
+      "target_value": 1,
+      "basis": "previously_verified_H",
+      "parameter": "unchanged odd d>=3"
+    }
+  ],
+  "mathematical_payload_sha256": "b960df716424654f5c5b2dc924890c7124a4d2f590a0fca9625b9bae4aa2932a",
+  "accepted": "H=1 and pointwise U=1 iff J!=1 and E!=1",
+  "not_accepted": "J!=1, E!=1, U=1, U!=2, R=2, original D3 closure"
+}

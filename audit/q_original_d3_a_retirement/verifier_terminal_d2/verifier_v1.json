@@ -1,0 +1,3962 @@
+{
+  "verdict": "ACCEPT_WITH_EXPLICIT_SCOPE",
+  "mathematical_payload_sha256": "b960df716424654f5c5b2dc924890c7124a4d2f590a0fca9625b9bae4aa2932a",
+  "mathematics": {
+    "schema": "fresh-terminal-d2-affine-dfa-v1",
+    "domain": "all odd integers d>=3",
+    "fixed_pin": "afde3ffa4f9a7a2ece4b8443ca409950665c5148",
+    "manuscript_sha256": "90938081c567fd7e56dc7a329d634bb79154fb6f6cecd4256b75351198abf05f",
+    "source_hashes": {
+      "research/CRIM4_COMPOSITION_GAME.md": {
+        "sha256": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67",
+        "bytes": 4677
+      },
+      "research/crim4_family_automaton_check.py": {
+        "sha256": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66",
+        "bytes": 3490
+      },
+      "research/CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md": {
+        "sha256": "9e0a8aa504a3b20c3f900f8f4f246e5d5aec85c7ed8afc242ec65d561c19a415",
+        "bytes": 24557
+      },
+      "research/CRIM4_Q_SIX_LEFT_D6_TERMINAL_SUPPORTS.md": {
+        "sha256": "0b17e2660d89c2273a60a7b4dcda1410dc9707442ef96568c3658e851c992583",
+        "bytes": 14977
+      }
+    },
+    "dfa": {
+      "start": 0,
+      "transitions": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          9,
+          14
+        ],
+        [
+          15,
+          9
+        ],
+        [
+          15,
+          10
+        ],
+        [
+          16,
+          12
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          14,
+          9
+        ]
+      ],
+      "accepting": [
+        0,
+        1,
+        2,
+        4,
+        10,
+        14,
+        16
+      ]
+    },
+    "old_contracts": {
+      "BareY": {
+        "tuple": "(d,1,0)",
+        "value": 1,
+        "domain": "odd d>=3; n=1",
+        "source": "CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md, Lemma 2"
+      },
+      "S2Y": {
+        "tuple": "(1,1,d,1,0)",
+        "value": 1,
+        "domain": "odd d>=3; n=1",
+        "source": "CRIM4_Q_POSITIVE_AUXILIARY_LEMMAS.md, Theorem 3",
+        "prefix": {
+          "increments": "(1,1)",
+          "word": "ENEN",
+          "rows_top_to_bottom": [
+            2,
+            1
+          ],
+          "columns_left_to_right": [
+            2,
+            1
+          ],
+          "OAE": true
+        },
+        "suffix": "(d,1,0)"
+      },
+      "V": {
+        "tuple": "(1,0,1,0,d,1,0)",
+        "value": 1,
+        "domain": "odd d>=3",
+        "source": "CRIM4_Q_SIX_LEFT_D6_TERMINAL_SUPPORTS.md, equation (1) and Section 3"
+      }
+    },
+    "tables": {
+      "H": {
+        "parent": "(1,0,0,1,0,0,d,1,0)",
+        "raw_operations": [
+          {
+            "op": "D1",
+            "child": "(1,0,0,d,1,0)"
+          },
+          {
+            "op": "D4",
+            "child": "(1,0,0,0,0,0,d,1,0)"
+          },
+          {
+            "op": "D7",
+            "child": "(1,0,0,1,0,0,d-1,1,0)"
+          },
+          {
+            "op": "D8",
+            "child": "(1,0,0,1,0,0,d,0,0)"
+          },
+          {
+            "op": "M12",
+            "child": "(1,0,1,0,0,d,1,0)"
+          },
+          {
+            "op": "M23",
+            "child": "(1,0,1,0,0,d,1,0)"
+          },
+          {
+            "op": "M34",
+            "child": "(1,0,1,0,0,d,1,0)"
+          },
+          {
+            "op": "M45",
+            "child": "(1,0,0,1,0,d,1,0)"
+          },
+          {
+            "op": "M56",
+            "child": "(1,0,0,1,0,d,1,0)"
+          },
+          {
+            "op": "M67",
+            "child": "(1,0,0,1,0,d,1,0)"
+          },
+          {
+            "op": "M78",
+            "child": "(1,0,0,1,0,0,d+1,0)"
+          },
+          {
+            "op": "M89",
+            "child": "(1,0,0,1,0,0,d,1)"
+          },
+          {
+            "op": "drop",
+            "child": "(1,0,0,1,0,0,d,1)"
+          }
+        ],
+        "rows": [
+          {
+            "operations": [
+              "D1"
+            ],
+            "tuple": "(1,0,0,d,1,0)",
+            "affine_coordinates": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "dfa_profile": {
+              "u": "ENNN",
+              "q": 3,
+              "e": 3,
+              "r": 11,
+              "EE": 11,
+              "v": "NENN",
+              "s": 12,
+              "accepted": false,
+              "variable_offset": 0,
+              "domain_identity": "d=3+2n, n>=0; delta(r,EE)=r"
+            },
+            "classification": "excludes_one_by_legal_reply"
+          },
+          {
+            "operations": [
+              "D4"
+            ],
+            "tuple": "(1,0,0,0,0,0,d,1,0)",
+            "affine_coordinates": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "dfa_profile": {
+              "u": "ENNNNNN",
+              "q": 7,
+              "e": 3,
+              "r": 8,
+              "EE": 8,
+              "v": "NENN",
+              "s": 2,
+              "accepted": true,
+              "variable_offset": 0,
+              "domain_identity": "d=3+2n, n>=0; delta(r,EE)=r"
+            },
+            "classification": "exact_zero"
+          },
+          {
+            "operations": [
+              "D7"
+            ],
+            "tuple": "(1,0,0,1,0,0,d-1,1,0)",
+            "affine_coordinates": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                -1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "dfa_profile": {
+              "u": "ENNNENNN",
+              "q": 10,
+              "e": 2,
+              "r": 2,
+              "EE": 2,
+              "v": "NENN",
+              "s": 2,
+              "accepted": true,
+              "variable_offset": -1,
+              "domain_identity": "d=3+2n, n>=0; delta(r,EE)=r"
+            },
+            "classification": "exact_zero"
+          },
+          {
+            "operations": [
+              "D8"
+            ],
+            "tuple": "(1,0,0,1,0,0,d,0,0)",
+            "affine_coordinates": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "dfa_profile": {
+              "u": "ENNNENNN",
+              "q": 10,
+              "e": 3,
+              "r": 4,
+              "EE": 4,
+              "v": "NNN",
+              "s": 2,
+              "accepted": true,
+              "variable_offset": 0,
+              "domain_identity": "d=3+2n, n>=0; delta(r,EE)=r"
+            },
+            "classification": "exact_zero"
+          },
+          {
+            "operations": [
+              "M12",
+              "M23",
+              "M34"
+            ],
+            "tuple": "(1,0,1,0,0,d,1,0)",
+            "affine_coordinates": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "dfa_profile": {
+              "u": "ENNENNN",
+              "q": 5,
+              "e": 3,
+              "r": 8,
+              "EE": 8,
+              "v": "NENN",
+              "s": 2,
+              "accepted": true,
+              "variable_offset": 0,
+              "domain_identity": "d=3+2n, n>=0; delta(r,EE)=r"
+            },
+            "classification": "exact_zero"
+          },
+          {
+            "operations": [
+              "M45",
+              "M56",
+              "M67"
+            ],
+            "tuple": "(1,0,0,1,0,d,1,0)",
+            "affine_coordinates": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "dfa_profile": {
+              "u": "ENNNENN",
+              "q": 13,
+              "e": 3,
+              "r": 15,
+              "EE": 15,
+              "v": "NENN",
+              "s": 9,
+              "accepted": false,
+              "variable_offset": 0,
+              "domain_identity": "d=3+2n, n>=0; delta(r,EE)=r"
+            },
+            "classification": "excludes_one_by_legal_reply"
+          },
+          {
+            "operations": [
+              "M78"
+            ],
+            "tuple": "(1,0,0,1,0,0,d+1,0)",
+            "affine_coordinates": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "dfa_profile": {
+              "u": "ENNNENNN",
+              "q": 10,
+              "e": 4,
+              "r": 2,
+              "EE": 2,
+              "v": "NN",
+              "s": 2,
+              "accepted": true,
+              "variable_offset": 1,
+              "domain_identity": "d=3+2n, n>=0; delta(r,EE)=r"
+            },
+            "classification": "exact_zero"
+          },
+          {
+            "operations": [
+              "M89",
+              "drop"
+            ],
+            "tuple": "(1,0,0,1,0,0,d,1)",
+            "affine_coordinates": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "dfa_profile": {
+              "u": "ENNNENNN",
+              "q": 10,
+              "e": 3,
+              "r": 4,
+              "EE": 4,
+              "v": "NEN",
+              "s": 2,
+              "accepted": true,
+              "variable_offset": 0,
+              "domain_identity": "d=3+2n, n>=0; delta(r,EE)=r"
+            },
+            "classification": "exact_zero"
+          }
+        ],
+        "pair_systems": [
+          {
+            "left_row": 1,
+            "right_row": 2,
+            "left": "(1,0,0,d,1,0)",
+            "right": "(1,0,0,0,0,0,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              6,
+              9
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 1,
+            "right_row": 3,
+            "left": "(1,0,0,d,1,0)",
+            "right": "(1,0,0,1,0,0,d-1,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              6,
+              9
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 1,
+            "right_row": 4,
+            "left": "(1,0,0,d,1,0)",
+            "right": "(1,0,0,1,0,0,d,0,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              6,
+              9
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 1,
+            "right_row": 5,
+            "left": "(1,0,0,d,1,0)",
+            "right": "(1,0,1,0,0,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              6,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 1,
+            "right_row": 6,
+            "left": "(1,0,0,d,1,0)",
+            "right": "(1,0,0,1,0,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              6,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 1,
+            "right_row": 7,
+            "left": "(1,0,0,d,1,0)",
+            "right": "(1,0,0,1,0,0,d+1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              6,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 1,
+            "right_row": 8,
+            "left": "(1,0,0,d,1,0)",
+            "right": "(1,0,0,1,0,0,d,1)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              6,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 2,
+            "right_row": 3,
+            "left": "(1,0,0,0,0,0,d,1,0)",
+            "right": "(1,0,0,1,0,0,d-1,1,0)",
+            "collision_in_domain": false,
+            "reason": "inconsistent_constant",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "witness": [
+              0,
+              -1
+            ]
+          },
+          {
+            "left_row": 2,
+            "right_row": 4,
+            "left": "(1,0,0,0,0,0,d,1,0)",
+            "right": "(1,0,0,1,0,0,d,0,0)",
+            "collision_in_domain": false,
+            "reason": "inconsistent_constant",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "witness": [
+              0,
+              -1
+            ]
+          },
+          {
+            "left_row": 2,
+            "right_row": 5,
+            "left": "(1,0,0,0,0,0,d,1,0)",
+            "right": "(1,0,1,0,0,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 2,
+            "right_row": 6,
+            "left": "(1,0,0,0,0,0,d,1,0)",
+            "right": "(1,0,0,1,0,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 2,
+            "right_row": 7,
+            "left": "(1,0,0,0,0,0,d,1,0)",
+            "right": "(1,0,0,1,0,0,d+1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 2,
+            "right_row": 8,
+            "left": "(1,0,0,0,0,0,d,1,0)",
+            "right": "(1,0,0,1,0,0,d,1)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 3,
+            "right_row": 4,
+            "left": "(1,0,0,1,0,0,d-1,1,0)",
+            "right": "(1,0,0,1,0,0,d,0,0)",
+            "collision_in_domain": false,
+            "reason": "inconsistent_constant",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "witness": [
+              0,
+              -1
+            ]
+          },
+          {
+            "left_row": 3,
+            "right_row": 5,
+            "left": "(1,0,0,1,0,0,d-1,1,0)",
+            "right": "(1,0,1,0,0,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 3,
+            "right_row": 6,
+            "left": "(1,0,0,1,0,0,d-1,1,0)",
+            "right": "(1,0,0,1,0,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 3,
+            "right_row": 7,
+            "left": "(1,0,0,1,0,0,d-1,1,0)",
+            "right": "(1,0,0,1,0,0,d+1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 3,
+            "right_row": 8,
+            "left": "(1,0,0,1,0,0,d-1,1,0)",
+            "right": "(1,0,0,1,0,0,d,1)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 4,
+            "right_row": 5,
+            "left": "(1,0,0,1,0,0,d,0,0)",
+            "right": "(1,0,1,0,0,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 4,
+            "right_row": 6,
+            "left": "(1,0,0,1,0,0,d,0,0)",
+            "right": "(1,0,0,1,0,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 4,
+            "right_row": 7,
+            "left": "(1,0,0,1,0,0,d,0,0)",
+            "right": "(1,0,0,1,0,0,d+1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 4,
+            "right_row": 8,
+            "left": "(1,0,0,1,0,0,d,0,0)",
+            "right": "(1,0,0,1,0,0,d,1)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 5,
+            "right_row": 6,
+            "left": "(1,0,1,0,0,d,1,0)",
+            "right": "(1,0,0,1,0,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "inconsistent_constant",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "witness": [
+              0,
+              1
+            ]
+          },
+          {
+            "left_row": 5,
+            "right_row": 7,
+            "left": "(1,0,1,0,0,d,1,0)",
+            "right": "(1,0,0,1,0,0,d+1,0)",
+            "collision_in_domain": false,
+            "reason": "inconsistent_constant",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                -1,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "witness": [
+              0,
+              1
+            ]
+          },
+          {
+            "left_row": 5,
+            "right_row": 8,
+            "left": "(1,0,1,0,0,d,1,0)",
+            "right": "(1,0,0,1,0,0,d,1)",
+            "collision_in_domain": false,
+            "reason": "inconsistent_constant",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                -1,
+                1
+              ],
+              [
+                0,
+                -1
+              ]
+            ],
+            "witness": [
+              0,
+              1
+            ]
+          },
+          {
+            "left_row": 6,
+            "right_row": 7,
+            "left": "(1,0,0,1,0,d,1,0)",
+            "right": "(1,0,0,1,0,0,d+1,0)",
+            "collision_in_domain": false,
+            "reason": "single_candidate",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                -1,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "candidate": "0",
+            "is_integer": true,
+            "is_at_least_3": false,
+            "is_odd_integer": false
+          },
+          {
+            "left_row": 6,
+            "right_row": 8,
+            "left": "(1,0,0,1,0,d,1,0)",
+            "right": "(1,0,0,1,0,0,d,1)",
+            "collision_in_domain": false,
+            "reason": "inconsistent_constant",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                -1,
+                1
+              ],
+              [
+                0,
+                -1
+              ]
+            ],
+            "witness": [
+              0,
+              -1
+            ]
+          },
+          {
+            "left_row": 7,
+            "right_row": 8,
+            "left": "(1,0,0,1,0,0,d+1,0)",
+            "right": "(1,0,0,1,0,0,d,1)",
+            "collision_in_domain": false,
+            "reason": "inconsistent_constant",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                -1
+              ]
+            ],
+            "witness": [
+              0,
+              1
+            ]
+          }
+        ],
+        "counts": {
+          "raw_operations": 13,
+          "distinct_rows": 8,
+          "pair_systems": 28,
+          "zero_rows": 6,
+          "one_excluded_rows": 2,
+          "residual_rows": 0
+        }
+      },
+      "U": {
+        "parent": "(1,0,0,1,1,1,d,1,0)",
+        "raw_operations": [
+          {
+            "op": "D1",
+            "child": "(1,1,1,d,1,0)"
+          },
+          {
+            "op": "D4",
+            "child": "(1,0,0,0,1,1,d,1,0)"
+          },
+          {
+            "op": "D5",
+            "child": "(1,0,0,1,0,1,d,1,0)"
+          },
+          {
+            "op": "D6",
+            "child": "(1,0,0,1,1,0,d,1,0)"
+          },
+          {
+            "op": "D7",
+            "child": "(1,0,0,1,1,1,d-1,1,0)"
+          },
+          {
+            "op": "D8",
+            "child": "(1,0,0,1,1,1,d,0,0)"
+          },
+          {
+            "op": "M12",
+            "child": "(1,0,1,1,1,d,1,0)"
+          },
+          {
+            "op": "M23",
+            "child": "(1,0,1,1,1,d,1,0)"
+          },
+          {
+            "op": "M34",
+            "child": "(1,0,1,1,1,d,1,0)"
+          },
+          {
+            "op": "M45",
+            "child": "(1,0,0,2,1,d,1,0)"
+          },
+          {
+            "op": "M56",
+            "child": "(1,0,0,1,2,d,1,0)"
+          },
+          {
+            "op": "M67",
+            "child": "(1,0,0,1,1,d+1,1,0)"
+          },
+          {
+            "op": "M78",
+            "child": "(1,0,0,1,1,1,d+1,0)"
+          },
+          {
+            "op": "M89",
+            "child": "(1,0,0,1,1,1,d,1)"
+          },
+          {
+            "op": "drop",
+            "child": "(1,0,0,1,1,1,d,1)"
+          }
+        ],
+        "rows": [
+          {
+            "operations": [
+              "D1"
+            ],
+            "tuple": "(1,1,1,d,1,0)",
+            "affine_coordinates": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "dfa_profile": {
+              "u": "ENENEN",
+              "q": 3,
+              "e": 3,
+              "r": 11,
+              "EE": 11,
+              "v": "NENN",
+              "s": 12,
+              "accepted": false,
+              "variable_offset": 0,
+              "domain_identity": "d=3+2n, n>=0; delta(r,EE)=r"
+            },
+            "classification": "excludes_one_by_legal_reply"
+          },
+          {
+            "operations": [
+              "D4"
+            ],
+            "tuple": "(1,0,0,0,1,1,d,1,0)",
+            "affine_coordinates": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "dfa_profile": {
+              "u": "ENNNNENEN",
+              "q": 5,
+              "e": 3,
+              "r": 8,
+              "EE": 8,
+              "v": "NENN",
+              "s": 2,
+              "accepted": true,
+              "variable_offset": 0,
+              "domain_identity": "d=3+2n, n>=0; delta(r,EE)=r"
+            },
+            "classification": "exact_zero"
+          },
+          {
+            "operations": [
+              "D5"
+            ],
+            "tuple": "(1,0,0,1,0,1,d,1,0)",
+            "affine_coordinates": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "dfa_profile": {
+              "u": "ENNNENNEN",
+              "q": 12,
+              "e": 3,
+              "r": 15,
+              "EE": 15,
+              "v": "NENN",
+              "s": 9,
+              "accepted": false,
+              "variable_offset": 0,
+              "domain_identity": "d=3+2n, n>=0; delta(r,EE)=r"
+            },
+            "classification": "excludes_one_by_legal_reply"
+          },
+          {
+            "operations": [
+              "D6"
+            ],
+            "tuple": "(1,0,0,1,1,0,d,1,0)",
+            "affine_coordinates": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "dfa_profile": {
+              "u": "ENNNENENN",
+              "q": 7,
+              "e": 3,
+              "r": 8,
+              "EE": 8,
+              "v": "NENN",
+              "s": 2,
+              "accepted": true,
+              "variable_offset": 0,
+              "domain_identity": "d=3+2n, n>=0; delta(r,EE)=r"
+            },
+            "classification": "exact_zero"
+          },
+          {
+            "operations": [
+              "D7"
+            ],
+            "tuple": "(1,0,0,1,1,1,d-1,1,0)",
+            "affine_coordinates": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                -1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "dfa_profile": {
+              "u": "ENNNENENEN",
+              "q": 10,
+              "e": 2,
+              "r": 2,
+              "EE": 2,
+              "v": "NENN",
+              "s": 2,
+              "accepted": true,
+              "variable_offset": -1,
+              "domain_identity": "d=3+2n, n>=0; delta(r,EE)=r"
+            },
+            "classification": "exact_zero"
+          },
+          {
+            "operations": [
+              "D8"
+            ],
+            "tuple": "(1,0,0,1,1,1,d,0,0)",
+            "affine_coordinates": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "dfa_profile": {
+              "u": "ENNNENENEN",
+              "q": 10,
+              "e": 3,
+              "r": 4,
+              "EE": 4,
+              "v": "NNN",
+              "s": 2,
+              "accepted": true,
+              "variable_offset": 0,
+              "domain_identity": "d=3+2n, n>=0; delta(r,EE)=r"
+            },
+            "classification": "exact_zero"
+          },
+          {
+            "operations": [
+              "M12",
+              "M23",
+              "M34"
+            ],
+            "tuple": "(1,0,1,1,1,d,1,0)",
+            "affine_coordinates": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "dfa_profile": {
+              "u": "ENNENENEN",
+              "q": 5,
+              "e": 3,
+              "r": 8,
+              "EE": 8,
+              "v": "NENN",
+              "s": 2,
+              "accepted": true,
+              "variable_offset": 0,
+              "domain_identity": "d=3+2n, n>=0; delta(r,EE)=r"
+            },
+            "classification": "exact_zero"
+          },
+          {
+            "operations": [
+              "M45"
+            ],
+            "tuple": "(1,0,0,2,1,d,1,0)",
+            "affine_coordinates": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "dfa_profile": {
+              "u": "ENNNEENEN",
+              "q": 12,
+              "e": 3,
+              "r": 15,
+              "EE": 15,
+              "v": "NENN",
+              "s": 9,
+              "accepted": false,
+              "variable_offset": 0,
+              "domain_identity": "d=3+2n, n>=0; delta(r,EE)=r"
+            },
+            "classification": "residual_J"
+          },
+          {
+            "operations": [
+              "M56"
+            ],
+            "tuple": "(1,0,0,1,2,d,1,0)",
+            "affine_coordinates": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "dfa_profile": {
+              "u": "ENNNENEEN",
+              "q": 5,
+              "e": 3,
+              "r": 8,
+              "EE": 8,
+              "v": "NENN",
+              "s": 2,
+              "accepted": true,
+              "variable_offset": 0,
+              "domain_identity": "d=3+2n, n>=0; delta(r,EE)=r"
+            },
+            "classification": "exact_zero"
+          },
+          {
+            "operations": [
+              "M67"
+            ],
+            "tuple": "(1,0,0,1,1,d+1,1,0)",
+            "affine_coordinates": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "dfa_profile": {
+              "u": "ENNNENEN",
+              "q": 3,
+              "e": 4,
+              "r": 9,
+              "EE": 9,
+              "v": "NENN",
+              "s": 9,
+              "accepted": false,
+              "variable_offset": 1,
+              "domain_identity": "d=3+2n, n>=0; delta(r,EE)=r"
+            },
+            "classification": "residual_E"
+          },
+          {
+            "operations": [
+              "M78"
+            ],
+            "tuple": "(1,0,0,1,1,1,d+1,0)",
+            "affine_coordinates": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "dfa_profile": {
+              "u": "ENNNENENEN",
+              "q": 10,
+              "e": 4,
+              "r": 2,
+              "EE": 2,
+              "v": "NN",
+              "s": 2,
+              "accepted": true,
+              "variable_offset": 1,
+              "domain_identity": "d=3+2n, n>=0; delta(r,EE)=r"
+            },
+            "classification": "exact_zero"
+          },
+          {
+            "operations": [
+              "M89",
+              "drop"
+            ],
+            "tuple": "(1,0,0,1,1,1,d,1)",
+            "affine_coordinates": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "dfa_profile": {
+              "u": "ENNNENENEN",
+              "q": 10,
+              "e": 3,
+              "r": 4,
+              "EE": 4,
+              "v": "NEN",
+              "s": 2,
+              "accepted": true,
+              "variable_offset": 0,
+              "domain_identity": "d=3+2n, n>=0; delta(r,EE)=r"
+            },
+            "classification": "exact_zero"
+          }
+        ],
+        "pair_systems": [
+          {
+            "left_row": 1,
+            "right_row": 2,
+            "left": "(1,1,1,d,1,0)",
+            "right": "(1,0,0,0,1,1,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              6,
+              9
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 1,
+            "right_row": 3,
+            "left": "(1,1,1,d,1,0)",
+            "right": "(1,0,0,1,0,1,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              6,
+              9
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 1,
+            "right_row": 4,
+            "left": "(1,1,1,d,1,0)",
+            "right": "(1,0,0,1,1,0,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              6,
+              9
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 1,
+            "right_row": 5,
+            "left": "(1,1,1,d,1,0)",
+            "right": "(1,0,0,1,1,1,d-1,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              6,
+              9
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 1,
+            "right_row": 6,
+            "left": "(1,1,1,d,1,0)",
+            "right": "(1,0,0,1,1,1,d,0,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              6,
+              9
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 1,
+            "right_row": 7,
+            "left": "(1,1,1,d,1,0)",
+            "right": "(1,0,1,1,1,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              6,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 1,
+            "right_row": 8,
+            "left": "(1,1,1,d,1,0)",
+            "right": "(1,0,0,2,1,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              6,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 1,
+            "right_row": 9,
+            "left": "(1,1,1,d,1,0)",
+            "right": "(1,0,0,1,2,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              6,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 1,
+            "right_row": 10,
+            "left": "(1,1,1,d,1,0)",
+            "right": "(1,0,0,1,1,d+1,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              6,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 1,
+            "right_row": 11,
+            "left": "(1,1,1,d,1,0)",
+            "right": "(1,0,0,1,1,1,d+1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              6,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 1,
+            "right_row": 12,
+            "left": "(1,1,1,d,1,0)",
+            "right": "(1,0,0,1,1,1,d,1)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              6,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 2,
+            "right_row": 3,
+            "left": "(1,0,0,0,1,1,d,1,0)",
+            "right": "(1,0,0,1,0,1,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "inconsistent_constant",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "witness": [
+              0,
+              -1
+            ]
+          },
+          {
+            "left_row": 2,
+            "right_row": 4,
+            "left": "(1,0,0,0,1,1,d,1,0)",
+            "right": "(1,0,0,1,1,0,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "inconsistent_constant",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "witness": [
+              0,
+              -1
+            ]
+          },
+          {
+            "left_row": 2,
+            "right_row": 5,
+            "left": "(1,0,0,0,1,1,d,1,0)",
+            "right": "(1,0,0,1,1,1,d-1,1,0)",
+            "collision_in_domain": false,
+            "reason": "inconsistent_constant",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "witness": [
+              0,
+              -1
+            ]
+          },
+          {
+            "left_row": 2,
+            "right_row": 6,
+            "left": "(1,0,0,0,1,1,d,1,0)",
+            "right": "(1,0,0,1,1,1,d,0,0)",
+            "collision_in_domain": false,
+            "reason": "inconsistent_constant",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "witness": [
+              0,
+              -1
+            ]
+          },
+          {
+            "left_row": 2,
+            "right_row": 7,
+            "left": "(1,0,0,0,1,1,d,1,0)",
+            "right": "(1,0,1,1,1,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 2,
+            "right_row": 8,
+            "left": "(1,0,0,0,1,1,d,1,0)",
+            "right": "(1,0,0,2,1,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 2,
+            "right_row": 9,
+            "left": "(1,0,0,0,1,1,d,1,0)",
+            "right": "(1,0,0,1,2,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 2,
+            "right_row": 10,
+            "left": "(1,0,0,0,1,1,d,1,0)",
+            "right": "(1,0,0,1,1,d+1,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 2,
+            "right_row": 11,
+            "left": "(1,0,0,0,1,1,d,1,0)",
+            "right": "(1,0,0,1,1,1,d+1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 2,
+            "right_row": 12,
+            "left": "(1,0,0,0,1,1,d,1,0)",
+            "right": "(1,0,0,1,1,1,d,1)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 3,
+            "right_row": 4,
+            "left": "(1,0,0,1,0,1,d,1,0)",
+            "right": "(1,0,0,1,1,0,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "inconsistent_constant",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "witness": [
+              0,
+              -1
+            ]
+          },
+          {
+            "left_row": 3,
+            "right_row": 5,
+            "left": "(1,0,0,1,0,1,d,1,0)",
+            "right": "(1,0,0,1,1,1,d-1,1,0)",
+            "collision_in_domain": false,
+            "reason": "inconsistent_constant",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "witness": [
+              0,
+              -1
+            ]
+          },
+          {
+            "left_row": 3,
+            "right_row": 6,
+            "left": "(1,0,0,1,0,1,d,1,0)",
+            "right": "(1,0,0,1,1,1,d,0,0)",
+            "collision_in_domain": false,
+            "reason": "inconsistent_constant",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "witness": [
+              0,
+              -1
+            ]
+          },
+          {
+            "left_row": 3,
+            "right_row": 7,
+            "left": "(1,0,0,1,0,1,d,1,0)",
+            "right": "(1,0,1,1,1,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 3,
+            "right_row": 8,
+            "left": "(1,0,0,1,0,1,d,1,0)",
+            "right": "(1,0,0,2,1,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 3,
+            "right_row": 9,
+            "left": "(1,0,0,1,0,1,d,1,0)",
+            "right": "(1,0,0,1,2,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 3,
+            "right_row": 10,
+            "left": "(1,0,0,1,0,1,d,1,0)",
+            "right": "(1,0,0,1,1,d+1,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 3,
+            "right_row": 11,
+            "left": "(1,0,0,1,0,1,d,1,0)",
+            "right": "(1,0,0,1,1,1,d+1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 3,
+            "right_row": 12,
+            "left": "(1,0,0,1,0,1,d,1,0)",
+            "right": "(1,0,0,1,1,1,d,1)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 4,
+            "right_row": 5,
+            "left": "(1,0,0,1,1,0,d,1,0)",
+            "right": "(1,0,0,1,1,1,d-1,1,0)",
+            "collision_in_domain": false,
+            "reason": "inconsistent_constant",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "witness": [
+              0,
+              -1
+            ]
+          },
+          {
+            "left_row": 4,
+            "right_row": 6,
+            "left": "(1,0,0,1,1,0,d,1,0)",
+            "right": "(1,0,0,1,1,1,d,0,0)",
+            "collision_in_domain": false,
+            "reason": "inconsistent_constant",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "witness": [
+              0,
+              -1
+            ]
+          },
+          {
+            "left_row": 4,
+            "right_row": 7,
+            "left": "(1,0,0,1,1,0,d,1,0)",
+            "right": "(1,0,1,1,1,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 4,
+            "right_row": 8,
+            "left": "(1,0,0,1,1,0,d,1,0)",
+            "right": "(1,0,0,2,1,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 4,
+            "right_row": 9,
+            "left": "(1,0,0,1,1,0,d,1,0)",
+            "right": "(1,0,0,1,2,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 4,
+            "right_row": 10,
+            "left": "(1,0,0,1,1,0,d,1,0)",
+            "right": "(1,0,0,1,1,d+1,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 4,
+            "right_row": 11,
+            "left": "(1,0,0,1,1,0,d,1,0)",
+            "right": "(1,0,0,1,1,1,d+1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 4,
+            "right_row": 12,
+            "left": "(1,0,0,1,1,0,d,1,0)",
+            "right": "(1,0,0,1,1,1,d,1)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 5,
+            "right_row": 6,
+            "left": "(1,0,0,1,1,1,d-1,1,0)",
+            "right": "(1,0,0,1,1,1,d,0,0)",
+            "collision_in_domain": false,
+            "reason": "inconsistent_constant",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "witness": [
+              0,
+              -1
+            ]
+          },
+          {
+            "left_row": 5,
+            "right_row": 7,
+            "left": "(1,0,0,1,1,1,d-1,1,0)",
+            "right": "(1,0,1,1,1,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 5,
+            "right_row": 8,
+            "left": "(1,0,0,1,1,1,d-1,1,0)",
+            "right": "(1,0,0,2,1,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 5,
+            "right_row": 9,
+            "left": "(1,0,0,1,1,1,d-1,1,0)",
+            "right": "(1,0,0,1,2,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 5,
+            "right_row": 10,
+            "left": "(1,0,0,1,1,1,d-1,1,0)",
+            "right": "(1,0,0,1,1,d+1,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 5,
+            "right_row": 11,
+            "left": "(1,0,0,1,1,1,d-1,1,0)",
+            "right": "(1,0,0,1,1,1,d+1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 5,
+            "right_row": 12,
+            "left": "(1,0,0,1,1,1,d-1,1,0)",
+            "right": "(1,0,0,1,1,1,d,1)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 6,
+            "right_row": 7,
+            "left": "(1,0,0,1,1,1,d,0,0)",
+            "right": "(1,0,1,1,1,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 6,
+            "right_row": 8,
+            "left": "(1,0,0,1,1,1,d,0,0)",
+            "right": "(1,0,0,2,1,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 6,
+            "right_row": 9,
+            "left": "(1,0,0,1,1,1,d,0,0)",
+            "right": "(1,0,0,1,2,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 6,
+            "right_row": 10,
+            "left": "(1,0,0,1,1,1,d,0,0)",
+            "right": "(1,0,0,1,1,d+1,1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 6,
+            "right_row": 11,
+            "left": "(1,0,0,1,1,1,d,0,0)",
+            "right": "(1,0,0,1,1,1,d+1,0)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 6,
+            "right_row": 12,
+            "left": "(1,0,0,1,1,1,d,0,0)",
+            "right": "(1,0,0,1,1,1,d,1)",
+            "collision_in_domain": false,
+            "reason": "different_lengths",
+            "lengths": [
+              9,
+              8
+            ],
+            "equations": []
+          },
+          {
+            "left_row": 7,
+            "right_row": 8,
+            "left": "(1,0,1,1,1,d,1,0)",
+            "right": "(1,0,0,2,1,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "inconsistent_constant",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "witness": [
+              0,
+              1
+            ]
+          },
+          {
+            "left_row": 7,
+            "right_row": 9,
+            "left": "(1,0,1,1,1,d,1,0)",
+            "right": "(1,0,0,1,2,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "inconsistent_constant",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "witness": [
+              0,
+              1
+            ]
+          },
+          {
+            "left_row": 7,
+            "right_row": 10,
+            "left": "(1,0,1,1,1,d,1,0)",
+            "right": "(1,0,0,1,1,d+1,1,0)",
+            "collision_in_domain": false,
+            "reason": "inconsistent_constant",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "witness": [
+              0,
+              1
+            ]
+          },
+          {
+            "left_row": 7,
+            "right_row": 11,
+            "left": "(1,0,1,1,1,d,1,0)",
+            "right": "(1,0,0,1,1,1,d+1,0)",
+            "collision_in_domain": false,
+            "reason": "inconsistent_constant",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                -1
+              ],
+              [
+                -1,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "witness": [
+              0,
+              1
+            ]
+          },
+          {
+            "left_row": 7,
+            "right_row": 12,
+            "left": "(1,0,1,1,1,d,1,0)",
+            "right": "(1,0,0,1,1,1,d,1)",
+            "collision_in_domain": false,
+            "reason": "inconsistent_constant",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                -1
+              ],
+              [
+                -1,
+                1
+              ],
+              [
+                0,
+                -1
+              ]
+            ],
+            "witness": [
+              0,
+              1
+            ]
+          },
+          {
+            "left_row": 8,
+            "right_row": 9,
+            "left": "(1,0,0,2,1,d,1,0)",
+            "right": "(1,0,0,1,2,d,1,0)",
+            "collision_in_domain": false,
+            "reason": "inconsistent_constant",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "witness": [
+              0,
+              1
+            ]
+          },
+          {
+            "left_row": 8,
+            "right_row": 10,
+            "left": "(1,0,0,2,1,d,1,0)",
+            "right": "(1,0,0,1,1,d+1,1,0)",
+            "collision_in_domain": false,
+            "reason": "inconsistent_constant",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "witness": [
+              0,
+              1
+            ]
+          },
+          {
+            "left_row": 8,
+            "right_row": 11,
+            "left": "(1,0,0,2,1,d,1,0)",
+            "right": "(1,0,0,1,1,1,d+1,0)",
+            "collision_in_domain": false,
+            "reason": "inconsistent_constant",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                -1
+              ],
+              [
+                -1,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "witness": [
+              0,
+              1
+            ]
+          },
+          {
+            "left_row": 8,
+            "right_row": 12,
+            "left": "(1,0,0,2,1,d,1,0)",
+            "right": "(1,0,0,1,1,1,d,1)",
+            "collision_in_domain": false,
+            "reason": "inconsistent_constant",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                -1
+              ],
+              [
+                -1,
+                1
+              ],
+              [
+                0,
+                -1
+              ]
+            ],
+            "witness": [
+              0,
+              1
+            ]
+          },
+          {
+            "left_row": 9,
+            "right_row": 10,
+            "left": "(1,0,0,1,2,d,1,0)",
+            "right": "(1,0,0,1,1,d+1,1,0)",
+            "collision_in_domain": false,
+            "reason": "inconsistent_constant",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "witness": [
+              0,
+              1
+            ]
+          },
+          {
+            "left_row": 9,
+            "right_row": 11,
+            "left": "(1,0,0,1,2,d,1,0)",
+            "right": "(1,0,0,1,1,1,d+1,0)",
+            "collision_in_domain": false,
+            "reason": "inconsistent_constant",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                -1
+              ],
+              [
+                -1,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "witness": [
+              0,
+              1
+            ]
+          },
+          {
+            "left_row": 9,
+            "right_row": 12,
+            "left": "(1,0,0,1,2,d,1,0)",
+            "right": "(1,0,0,1,1,1,d,1)",
+            "collision_in_domain": false,
+            "reason": "inconsistent_constant",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                -1
+              ],
+              [
+                -1,
+                1
+              ],
+              [
+                0,
+                -1
+              ]
+            ],
+            "witness": [
+              0,
+              1
+            ]
+          },
+          {
+            "left_row": 10,
+            "right_row": 11,
+            "left": "(1,0,0,1,1,d+1,1,0)",
+            "right": "(1,0,0,1,1,1,d+1,0)",
+            "collision_in_domain": false,
+            "reason": "single_candidate",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                -1,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "candidate": "0",
+            "is_integer": true,
+            "is_at_least_3": false,
+            "is_odd_integer": false
+          },
+          {
+            "left_row": 10,
+            "right_row": 12,
+            "left": "(1,0,0,1,1,d+1,1,0)",
+            "right": "(1,0,0,1,1,1,d,1)",
+            "collision_in_domain": false,
+            "reason": "inconsistent_constant",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                -1,
+                1
+              ],
+              [
+                0,
+                -1
+              ]
+            ],
+            "witness": [
+              0,
+              -1
+            ]
+          },
+          {
+            "left_row": 11,
+            "right_row": 12,
+            "left": "(1,0,0,1,1,1,d+1,0)",
+            "right": "(1,0,0,1,1,1,d,1)",
+            "collision_in_domain": false,
+            "reason": "inconsistent_constant",
+            "equations": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                -1
+              ]
+            ],
+            "witness": [
+              0,
+              1
+            ]
+          }
+        ],
+        "counts": {
+          "raw_operations": 15,
+          "distinct_rows": 12,
+          "pair_systems": 66,
+          "zero_rows": 8,
+          "one_excluded_rows": 2,
+          "residual_rows": 2
+        }
+      }
+    },
+    "response_edges": [
+      {
+        "family": "H",
+        "first_operation": "D1",
+        "source_child": "(1,0,0,d,1,0)",
+        "reply": "D1",
+        "target_name": "BareY",
+        "target_tuple": "(d,1,0)",
+        "target_value": 1,
+        "basis": "fixed_old_contract",
+        "parameter": "unchanged odd d>=3"
+      },
+      {
+        "family": "H",
+        "first_operation": "M45",
+        "source_child": "(1,0,0,1,0,d,1,0)",
+        "reply": "M12",
+        "target_name": "V",
+        "target_tuple": "(1,0,1,0,d,1,0)",
+        "target_value": 1,
+        "basis": "fixed_old_contract",
+        "parameter": "unchanged odd d>=3"
+      },
+      {
+        "family": "U",
+        "first_operation": "D1",
+        "source_child": "(1,1,1,d,1,0)",
+        "reply": "D1",
+        "target_name": "S2Y",
+        "target_tuple": "(1,1,d,1,0)",
+        "target_value": 1,
+        "basis": "fixed_old_contract",
+        "parameter": "unchanged odd d>=3"
+      },
+      {
+        "family": "U",
+        "first_operation": "D5",
+        "source_child": "(1,0,0,1,0,1,d,1,0)",
+        "reply": "D6",
+        "target_name": "H",
+        "target_tuple": "(1,0,0,1,0,0,d,1,0)",
+        "target_value": 1,
+        "basis": "previously_verified_H",
+        "parameter": "unchanged odd d>=3"
+      }
+    ],
+    "orientation_edge": {
+      "from": "(1,1,0,1,1,1,d,1,0)",
+      "operation": "D2",
+      "to": "(1,0,0,1,1,1,d,1,0)"
+    },
+    "actual_central_two_endpoints": [
+      {
+        "family": "H",
+        "row": "D7",
+        "tuple": "(1,0,0,1,0,0,d-1,1,0)",
+        "q": 10,
+        "seed_E_exponent": 2,
+        "r": 2,
+        "EE": 2,
+        "tail": "NENN",
+        "s": 2,
+        "exact_zero": true
+      },
+      {
+        "family": "U",
+        "row": "D7",
+        "tuple": "(1,0,0,1,1,1,d-1,1,0)",
+        "q": 10,
+        "seed_E_exponent": 2,
+        "r": 2,
+        "EE": 2,
+        "tail": "NENN",
+        "s": 2,
+        "exact_zero": true
+      }
+    ],
+    "logical_truth_table": [
+      {
+        "J_is_one": false,
+        "E_is_one": false,
+        "one_belongs_to_U_option_values": false,
+        "U_is_one_by_mex_criterion": true,
+        "both_residuals_avoid_one": true
+      },
+      {
+        "J_is_one": false,
+        "E_is_one": true,
+        "one_belongs_to_U_option_values": true,
+        "U_is_one_by_mex_criterion": false,
+        "both_residuals_avoid_one": false
+      },
+      {
+        "J_is_one": true,
+        "E_is_one": false,
+        "one_belongs_to_U_option_values": true,
+        "U_is_one_by_mex_criterion": false,
+        "both_residuals_avoid_one": false
+      },
+      {
+        "J_is_one": true,
+        "E_is_one": true,
+        "one_belongs_to_U_option_values": true,
+        "U_is_one_by_mex_criterion": false,
+        "both_residuals_avoid_one": false
+      }
+    ],
+    "invalid_positive_extensions": {
+      "J_prefix": {
+        "increments": "(1,0,0,2,1)",
+        "word": "ENNNEENEN",
+        "rows_top_to_bottom": [
+          4,
+          3,
+          1,
+          1,
+          1
+        ],
+        "columns_left_to_right": [
+          5,
+          2,
+          2,
+          1
+        ],
+        "OAE": false
+      },
+      "E_prefix": {
+        "increments": "(1,0,0,1,1)",
+        "word": "ENNNENEN",
+        "rows_top_to_bottom": [
+          3,
+          2,
+          1,
+          1,
+          1
+        ],
+        "columns_left_to_right": [
+          5,
+          2,
+          1
+        ],
+        "OAE": false
+      },
+      "E_central_increment": {
+        "expression": "d+1",
+        "parity": "even",
+        "minimum": 4,
+        "satisfies_odd_Y_parameter": false
+      },
+      "rejection_state_implies_only_nonzero": true,
+      "J_or_E_value_one_is_not_ruled_out": true
+    },
+    "counts": {
+      "complete_one_layer_tables": 2,
+      "raw_operations": 28,
+      "distinct_rows": 20,
+      "pair_systems": 94,
+      "EE_profiles": 20,
+      "prescribed_responses": 4,
+      "orientation_edges": 1,
+      "new_positive_mex_proofs": 1,
+      "conditional_mex_reductions": 1
+    },
+    "mathematical_conclusions": {
+      "H_exact_one": true,
+      "U_exact_one_iff_J_and_E_not_one": true,
+      "U_not_one_iff_J_or_E_one": true,
+      "J_not_one_proved": false,
+      "E_not_one_proved": false,
+      "U_exact_one_proved": false,
+      "U_not_two_proved": false,
+      "R_exact_two_proved": false,
+      "original_parent_D3_closed": false
+    },
+    "method_limits": {
+      "SG_evaluations": 0,
+      "recursive_game_tree_calls": 0,
+      "numerical_parameter_sweeps": 0,
+      "old_Python_executions": 0,
+      "only_new_parent_layers": [
+        "H",
+        "U"
+      ],
+      "old_theorem_status": "accepted fixed inputs, not reproved here"
+    }
+  },
+  "execution_metadata": {
+    "repo_path": "/workspace/scratch/41e6a1a96562/open-math-research",
+    "proof_dir": "/workspace/scratch/bd9537b63cd9/terminal_d2_fresh/inputs",
+    "output_path": "/workspace/scratch/bd9537b63cd9/terminal_d2_fresh/verifier_v1.json"
+  }
+}

@@ -1,0 +1,4672 @@
+{
+  "status": "PASS symbolic obligations; mathematical inductions and route retirement reviewed in report",
+  "fixed_commit": "afde3ffa4f9a7a2ece4b8443ca409950665c5148",
+  "proof_basename": "CRIM4_Q_ORIGINAL_D3_A_M89_OBSTRUCTION.md",
+  "proof_sha256": "5aad37e2ef36bcbd9b7bdb6ba6a0f5bdec3b7208c6a7fd4afd1a84745176203e",
+  "script_sha256": "ec0e00e318ff0e457b7927d95bfc527b5379691cd572b8d18098d0be096dd8a3",
+  "source_sha256": {
+    "CRIM4_COMPOSITION_GAME.md": "4c2eca80442b11a3bc44334c7830ba93dbdb5440015d6912247baeb42dc7cb67",
+    "crim4_family_automaton_check.py": "74c0a8d24c7156c167249ec96c67c6e64993e58092fefcc12da68ff5c77c3a66",
+    "CRIM4_Q_FOUR_LEFT_ONES_REDUCTION.md": "2dd99ae0beafe8a20137d4c6b13b06c5d4682727b98e8d108a8541b7c18b8a9e",
+    "CRIM4_Q_TWO_LEFT_ONES_LEMMAS.md": "8b8edb6232abf95dd0000267d123f4fda0032efaf223530adc88b1369ea16fb1",
+    "CRIM4_Q_D4_ODD_GAP_REPLIES.md": "b81aeccb9f767acdef5331b9fafb0f8c40769166770dade2556af50975469e44",
+    "CRIM4_Q_D4_CGAP_OBSTRUCTION.md": "b3edd323d86948e6348c0514bfbca93602bf8f3079595b08ceb1e8dbd8af1fb1",
+    "CRIM4_Q_D4_SHORT_K_OBSTRUCTION.md": "75333c4d70e74372b119adac680fef6c2a1173ad9a48351a5b22f847e082275a",
+    "CRIM4_Q_SIX_LEFT_D4_ODD_B.md": "98a3c8575939f8069d7ac4598a66d7e975a36c25e658864164ff520173f0e57f",
+    "CRIM4_Q_D4_O_D3_REPLY.md": "cf205ab8428ce7408a48771235175858750c9a32f306db5f232b0445df622806",
+    "CRIM4_Q_LEFT_ZERO_BOUNDARY.md": "417344d8f75247e482a913956c3d56c17e33676c11dea08e7f4e96267041130c",
+    "CRIM4_Q_ORIGINAL_D3_A_REDUCTION.md": "033187404c5da243c7f966877d5ed0c2080d2bc12e65c69a8a60c2a47f3d3876"
+  },
+  "counts": {
+    "tables": 3,
+    "raw_operations": 35,
+    "within_table_rows": 28,
+    "affine_pairs": 126,
+    "variable_EE_profiles": 26,
+    "fixed_child_words": 2,
+    "specified_edges": 17,
+    "fixed_conjugacies": 2,
+    "new_complete_mex_proofs": 3,
+    "original_parent_increment": 0
+  },
+  "tables": {
+    "R": {
+      "source": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower_odd_parameter": 5,
+      "raw_count": 9,
+      "row_count": 6,
+      "pairs": [
+        {
+          "left": [
+            "D1"
+          ],
+          "right": [
+            "D4"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "D1"
+          ],
+          "right": [
+            "D6"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "D1"
+          ],
+          "right": [
+            "M12",
+            "M23",
+            "M34"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D1"
+          ],
+          "right": [
+            "M45",
+            "M56"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D1"
+          ],
+          "right": [
+            "drop"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D4"
+          ],
+          "right": [
+            "D6"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "D4"
+          ],
+          "right": [
+            "M12",
+            "M23",
+            "M34"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D4"
+          ],
+          "right": [
+            "M45",
+            "M56"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D4"
+          ],
+          "right": [
+            "drop"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D6"
+          ],
+          "right": [
+            "M12",
+            "M23",
+            "M34"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D6"
+          ],
+          "right": [
+            "M45",
+            "M56"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D6"
+          ],
+          "right": [
+            "drop"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "M12",
+            "M23",
+            "M34"
+          ],
+          "right": [
+            "M45",
+            "M56"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "M12",
+            "M23",
+            "M34"
+          ],
+          "right": [
+            "drop"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "M45",
+            "M56"
+          ],
+          "right": [
+            "drop"
+          ],
+          "reason": "unique solution outside declared odd domain",
+          "solution": "0",
+          "lower": 5
+        }
+      ],
+      "profiles": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "u": "ENNNENN",
+          "q": 13,
+          "least_exponent": 5,
+          "seed": 15,
+          "EE": 15,
+          "v": "N",
+          "final": 12,
+          "P": false
+        },
+        {
+          "operations": [
+            "D4"
+          ],
+          "tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "u": "EENNNNN",
+          "q": 5,
+          "least_exponent": 5,
+          "seed": 8,
+          "EE": 8,
+          "v": "N",
+          "final": 5,
+          "P": false
+        },
+        {
+          "operations": [
+            "D6"
+          ],
+          "tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              -1
+            ]
+          ],
+          "u": "EENNNENN",
+          "q": 2,
+          "least_exponent": 4,
+          "seed": 2,
+          "EE": 2,
+          "v": "N",
+          "final": 5,
+          "P": false
+        },
+        {
+          "operations": [
+            "M12",
+            "M23",
+            "M34"
+          ],
+          "tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "u": "EENNENN",
+          "q": 5,
+          "least_exponent": 5,
+          "seed": 8,
+          "EE": 8,
+          "v": "N",
+          "final": 5,
+          "P": false
+        },
+        {
+          "operations": [
+            "M45",
+            "M56"
+          ],
+          "tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "u": "EENNNEN",
+          "q": 5,
+          "least_exponent": 5,
+          "seed": 8,
+          "EE": 8,
+          "v": "N",
+          "final": 5,
+          "P": false
+        }
+      ],
+      "fixed_children": [
+        {
+          "operations": [
+            "drop"
+          ],
+          "tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "word": "EENNNENN",
+          "final": 2,
+          "P": true
+        }
+      ],
+      "zero_rows": [
+        "drop"
+      ]
+    },
+    "S": {
+      "source": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower_odd_parameter": 3,
+      "raw_count": 12,
+      "row_count": 10,
+      "pairs": [
+        {
+          "left": [
+            "D1"
+          ],
+          "right": [
+            "D2"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D1"
+          ],
+          "right": [
+            "D5"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D1"
+          ],
+          "right": [
+            "D6"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D1"
+          ],
+          "right": [
+            "D7"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D1"
+          ],
+          "right": [
+            "M12"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "D1"
+          ],
+          "right": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "D1"
+          ],
+          "right": [
+            "M56"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "D1"
+          ],
+          "right": [
+            "M67"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "D1"
+          ],
+          "right": [
+            "drop"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "D2"
+          ],
+          "right": [
+            "D5"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "D2"
+          ],
+          "right": [
+            "D6"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "D2"
+          ],
+          "right": [
+            "D7"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "D2"
+          ],
+          "right": [
+            "M12"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D2"
+          ],
+          "right": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D2"
+          ],
+          "right": [
+            "M56"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D2"
+          ],
+          "right": [
+            "M67"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D2"
+          ],
+          "right": [
+            "drop"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D5"
+          ],
+          "right": [
+            "D6"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "D5"
+          ],
+          "right": [
+            "D7"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "D5"
+          ],
+          "right": [
+            "M12"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D5"
+          ],
+          "right": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D5"
+          ],
+          "right": [
+            "M56"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D5"
+          ],
+          "right": [
+            "M67"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D5"
+          ],
+          "right": [
+            "drop"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D6"
+          ],
+          "right": [
+            "D7"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "D6"
+          ],
+          "right": [
+            "M12"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D6"
+          ],
+          "right": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D6"
+          ],
+          "right": [
+            "M56"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D6"
+          ],
+          "right": [
+            "M67"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D6"
+          ],
+          "right": [
+            "drop"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D7"
+          ],
+          "right": [
+            "M12"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D7"
+          ],
+          "right": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D7"
+          ],
+          "right": [
+            "M56"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D7"
+          ],
+          "right": [
+            "M67"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D7"
+          ],
+          "right": [
+            "drop"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "M12"
+          ],
+          "right": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "M12"
+          ],
+          "right": [
+            "M56"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "M12"
+          ],
+          "right": [
+            "M67"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "M12"
+          ],
+          "right": [
+            "drop"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "right": [
+            "M56"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "right": [
+            "M67"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "right": [
+            "drop"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "M56"
+          ],
+          "right": [
+            "M67"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "M56"
+          ],
+          "right": [
+            "drop"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "M67"
+          ],
+          "right": [
+            "drop"
+          ],
+          "reason": "unique solution outside declared odd domain",
+          "solution": "0",
+          "lower": 3
+        }
+      ],
+      "profiles": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "u": "ENNNENEN",
+          "q": 3,
+          "least_exponent": 3,
+          "seed": 11,
+          "EE": 11,
+          "v": "N",
+          "final": 14,
+          "P": true
+        },
+        {
+          "operations": [
+            "D2"
+          ],
+          "tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "u": "ENNNNENEN",
+          "q": 5,
+          "least_exponent": 3,
+          "seed": 8,
+          "EE": 8,
+          "v": "N",
+          "final": 5,
+          "P": false
+        },
+        {
+          "operations": [
+            "D5"
+          ],
+          "tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "u": "ENENNNNEN",
+          "q": 12,
+          "least_exponent": 3,
+          "seed": 15,
+          "EE": 15,
+          "v": "N",
+          "final": 12,
+          "P": false
+        },
+        {
+          "operations": [
+            "D6"
+          ],
+          "tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "u": "ENENNNENN",
+          "q": 7,
+          "least_exponent": 3,
+          "seed": 8,
+          "EE": 8,
+          "v": "N",
+          "final": 5,
+          "P": false
+        },
+        {
+          "operations": [
+            "D7"
+          ],
+          "tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              -1
+            ]
+          ],
+          "u": "ENENNNENEN",
+          "q": 10,
+          "least_exponent": 2,
+          "seed": 2,
+          "EE": 2,
+          "v": "N",
+          "final": 5,
+          "P": false
+        },
+        {
+          "operations": [
+            "M12"
+          ],
+          "tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "u": "EENNNENEN",
+          "q": 5,
+          "least_exponent": 3,
+          "seed": 8,
+          "EE": 8,
+          "v": "N",
+          "final": 5,
+          "P": false
+        },
+        {
+          "operations": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "u": "ENENNENEN",
+          "q": 12,
+          "least_exponent": 3,
+          "seed": 15,
+          "EE": 15,
+          "v": "N",
+          "final": 12,
+          "P": false
+        },
+        {
+          "operations": [
+            "M56"
+          ],
+          "tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "u": "ENENNNEEN",
+          "q": 5,
+          "least_exponent": 3,
+          "seed": 8,
+          "EE": 8,
+          "v": "N",
+          "final": 5,
+          "P": false
+        },
+        {
+          "operations": [
+            "M67"
+          ],
+          "tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "u": "ENENNNEN",
+          "q": 3,
+          "least_exponent": 4,
+          "seed": 9,
+          "EE": 9,
+          "v": "N",
+          "final": 12,
+          "P": false
+        }
+      ],
+      "fixed_children": [
+        {
+          "operations": [
+            "drop"
+          ],
+          "tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "word": "ENENNNENEN",
+          "final": 10,
+          "P": true
+        }
+      ],
+      "zero_rows": [
+        "D1",
+        "drop"
+      ]
+    },
+    "V": {
+      "source": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "lower_odd_parameter": 3,
+      "raw_count": 14,
+      "row_count": 12,
+      "pairs": [
+        {
+          "left": [
+            "D1"
+          ],
+          "right": [
+            "D2"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D1"
+          ],
+          "right": [
+            "D5"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D1"
+          ],
+          "right": [
+            "D6"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D1"
+          ],
+          "right": [
+            "D7"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D1"
+          ],
+          "right": [
+            "D8"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D1"
+          ],
+          "right": [
+            "M12"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "D1"
+          ],
+          "right": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "D1"
+          ],
+          "right": [
+            "M56"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "D1"
+          ],
+          "right": [
+            "M67"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "D1"
+          ],
+          "right": [
+            "M78"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "D1"
+          ],
+          "right": [
+            "drop"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "D2"
+          ],
+          "right": [
+            "D5"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "D2"
+          ],
+          "right": [
+            "D6"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "D2"
+          ],
+          "right": [
+            "D7"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "D2"
+          ],
+          "right": [
+            "D8"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "D2"
+          ],
+          "right": [
+            "M12"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D2"
+          ],
+          "right": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D2"
+          ],
+          "right": [
+            "M56"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D2"
+          ],
+          "right": [
+            "M67"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D2"
+          ],
+          "right": [
+            "M78"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D2"
+          ],
+          "right": [
+            "drop"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D5"
+          ],
+          "right": [
+            "D6"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "D5"
+          ],
+          "right": [
+            "D7"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "D5"
+          ],
+          "right": [
+            "D8"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "D5"
+          ],
+          "right": [
+            "M12"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D5"
+          ],
+          "right": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D5"
+          ],
+          "right": [
+            "M56"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D5"
+          ],
+          "right": [
+            "M67"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D5"
+          ],
+          "right": [
+            "M78"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D5"
+          ],
+          "right": [
+            "drop"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D6"
+          ],
+          "right": [
+            "D7"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "D6"
+          ],
+          "right": [
+            "D8"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "D6"
+          ],
+          "right": [
+            "M12"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D6"
+          ],
+          "right": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D6"
+          ],
+          "right": [
+            "M56"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D6"
+          ],
+          "right": [
+            "M67"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D6"
+          ],
+          "right": [
+            "M78"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D6"
+          ],
+          "right": [
+            "drop"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D7"
+          ],
+          "right": [
+            "D8"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "D7"
+          ],
+          "right": [
+            "M12"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D7"
+          ],
+          "right": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D7"
+          ],
+          "right": [
+            "M56"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D7"
+          ],
+          "right": [
+            "M67"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D7"
+          ],
+          "right": [
+            "M78"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D7"
+          ],
+          "right": [
+            "drop"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D8"
+          ],
+          "right": [
+            "M12"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D8"
+          ],
+          "right": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D8"
+          ],
+          "right": [
+            "M56"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D8"
+          ],
+          "right": [
+            "M67"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D8"
+          ],
+          "right": [
+            "M78"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "D8"
+          ],
+          "right": [
+            "drop"
+          ],
+          "reason": "length mismatch"
+        },
+        {
+          "left": [
+            "M12"
+          ],
+          "right": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "M12"
+          ],
+          "right": [
+            "M56"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "M12"
+          ],
+          "right": [
+            "M67"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "M12"
+          ],
+          "right": [
+            "M78"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "M12"
+          ],
+          "right": [
+            "drop"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "right": [
+            "M56"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "right": [
+            "M67"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "right": [
+            "M78"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "right": [
+            "drop"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "M56"
+          ],
+          "right": [
+            "M67"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "M56"
+          ],
+          "right": [
+            "M78"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "M56"
+          ],
+          "right": [
+            "drop"
+          ],
+          "reason": "constant contradiction"
+        },
+        {
+          "left": [
+            "M67"
+          ],
+          "right": [
+            "M78"
+          ],
+          "reason": "unique solution outside declared odd domain",
+          "solution": "0",
+          "lower": 3
+        },
+        {
+          "left": [
+            "M67"
+          ],
+          "right": [
+            "drop"
+          ],
+          "reason": "inconsistent coordinate equations"
+        },
+        {
+          "left": [
+            "M78"
+          ],
+          "right": [
+            "drop"
+          ],
+          "reason": "constant contradiction"
+        }
+      ],
+      "profiles": [
+        {
+          "operations": [
+            "D1"
+          ],
+          "tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "u": "ENNNENEN",
+          "q": 3,
+          "least_exponent": 3,
+          "seed": 11,
+          "EE": 11,
+          "v": "NEEN",
+          "final": 12,
+          "P": false
+        },
+        {
+          "operations": [
+            "D2"
+          ],
+          "tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "u": "ENNNNENEN",
+          "q": 5,
+          "least_exponent": 3,
+          "seed": 8,
+          "EE": 8,
+          "v": "NEEN",
+          "final": 2,
+          "P": true
+        },
+        {
+          "operations": [
+            "D5"
+          ],
+          "tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "u": "ENENNNNEN",
+          "q": 12,
+          "least_exponent": 3,
+          "seed": 15,
+          "EE": 15,
+          "v": "NEEN",
+          "final": 9,
+          "P": false
+        },
+        {
+          "operations": [
+            "D6"
+          ],
+          "tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "u": "ENENNNENN",
+          "q": 7,
+          "least_exponent": 3,
+          "seed": 8,
+          "EE": 8,
+          "v": "NEEN",
+          "final": 2,
+          "P": true
+        },
+        {
+          "operations": [
+            "D7"
+          ],
+          "tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "u": "ENENNNENEN",
+          "q": 10,
+          "least_exponent": 2,
+          "seed": 2,
+          "EE": 2,
+          "v": "NEEN",
+          "final": 2,
+          "P": true
+        },
+        {
+          "operations": [
+            "D8"
+          ],
+          "tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "u": "ENENNNENEN",
+          "q": 10,
+          "least_exponent": 3,
+          "seed": 4,
+          "EE": 4,
+          "v": "NEN",
+          "final": 2,
+          "P": true
+        },
+        {
+          "operations": [
+            "M12"
+          ],
+          "tuple": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "u": "EENNNENEN",
+          "q": 5,
+          "least_exponent": 3,
+          "seed": 8,
+          "EE": 8,
+          "v": "NEEN",
+          "final": 2,
+          "P": true
+        },
+        {
+          "operations": [
+            "M23",
+            "M34",
+            "M45"
+          ],
+          "tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "u": "ENENNENEN",
+          "q": 12,
+          "least_exponent": 3,
+          "seed": 15,
+          "EE": 15,
+          "v": "NEEN",
+          "final": 9,
+          "P": false
+        },
+        {
+          "operations": [
+            "M56"
+          ],
+          "tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "u": "ENENNNEEN",
+          "q": 5,
+          "least_exponent": 3,
+          "seed": 8,
+          "EE": 8,
+          "v": "NEEN",
+          "final": 2,
+          "P": true
+        },
+        {
+          "operations": [
+            "M67"
+          ],
+          "tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "u": "ENENNNEN",
+          "q": 3,
+          "least_exponent": 4,
+          "seed": 9,
+          "EE": 9,
+          "v": "NEEN",
+          "final": 9,
+          "P": false
+        },
+        {
+          "operations": [
+            "M78"
+          ],
+          "tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "u": "ENENNNENEN",
+          "q": 10,
+          "least_exponent": 5,
+          "seed": 4,
+          "EE": 4,
+          "v": "N",
+          "final": 8,
+          "P": false
+        },
+        {
+          "operations": [
+            "drop"
+          ],
+          "tuple": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "u": "ENENNNENEN",
+          "q": 10,
+          "least_exponent": 3,
+          "seed": 4,
+          "EE": 4,
+          "v": "N",
+          "final": 8,
+          "P": false
+        }
+      ],
+      "fixed_children": [],
+      "zero_rows": [
+        "D2",
+        "D6",
+        "D7",
+        "D8",
+        "M12",
+        "M56"
+      ]
+    }
+  },
+  "conjugacies": [
+    {
+      "name": "new R3 base",
+      "tuple": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "rows": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        6
+      ],
+      "conjugate_rows": [
+        1,
+        1,
+        1,
+        3,
+        6,
+        6
+      ],
+      "conjugate": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "word": "EENNNENNEEEN",
+      "conjugate_word": "ENNNEENEEENN"
+    },
+    {
+      "name": "old S1 identity",
+      "tuple": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "rows": [
+        1,
+        2,
+        2,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conjugate_rows": [
+        1,
+        2,
+        3,
+        6,
+        7
+      ],
+      "conjugate": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "word": "ENENNNENENEN",
+      "conjugate_word": "ENENENEEENEN"
+    }
+  ],
+  "edges": [
+    {
+      "family": "R",
+      "row": "D1",
+      "source": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "operation": "M45",
+      "target": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "target_value": 1,
+      "contract": "FourH"
+    },
+    {
+      "family": "R",
+      "row": "D4",
+      "source": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "operation": "M12",
+      "target": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "target_value": 1,
+      "contract": "Jodd"
+    },
+    {
+      "family": "R",
+      "row": "D6",
+      "source": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "operation": "D6",
+      "target": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          -2
+        ]
+      ],
+      "target_value": 1,
+      "contract": "newR"
+    },
+    {
+      "family": "R",
+      "row": "M12",
+      "source": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "operation": "D3",
+      "target": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "target_value": 1,
+      "contract": "Jodd"
+    },
+    {
+      "family": "R",
+      "row": "M45",
+      "source": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "operation": "D4",
+      "target": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "target_value": 1,
+      "contract": "Jodd"
+    },
+    {
+      "family": "S",
+      "row": "D2",
+      "source": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "operation": "D1",
+      "target": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "target_value": 1,
+      "contract": "S2row"
+    },
+    {
+      "family": "S",
+      "row": "D5",
+      "source": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "operation": "M67",
+      "target": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "target_value": 1,
+      "contract": "ShortLeven"
+    },
+    {
+      "family": "S",
+      "row": "D6",
+      "source": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "operation": "M12",
+      "target": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "target_value": 1,
+      "contract": "newR"
+    },
+    {
+      "family": "S",
+      "row": "D7",
+      "source": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "operation": "D7",
+      "target": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          -2
+        ]
+      ],
+      "target_value": 1,
+      "contract": "newS"
+    },
+    {
+      "family": "S",
+      "row": "M12",
+      "source": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "operation": "D5",
+      "target": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "target_value": 1,
+      "contract": "newR"
+    },
+    {
+      "family": "S",
+      "row": "M56",
+      "source": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "operation": "M56",
+      "target": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "target_value": 1,
+      "contract": "Crow"
+    },
+    {
+      "family": "S",
+      "row": "M67",
+      "source": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "operation": "M56",
+      "target": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "target_value": 1,
+      "contract": "Crow"
+    },
+    {
+      "family": "V",
+      "row": "D1",
+      "source": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "operation": "D1",
+      "target": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "target_value": 2,
+      "contract": "S2two"
+    },
+    {
+      "family": "V",
+      "row": "D5",
+      "source": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "operation": "D8",
+      "target": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "target_value": 2,
+      "contract": "KO3"
+    },
+    {
+      "family": "V",
+      "row": "M23",
+      "source": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "operation": "drop",
+      "target": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "target_value": 2,
+      "contract": "OldB"
+    },
+    {
+      "family": "V",
+      "row": "M67",
+      "source": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "operation": "M56",
+      "target": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "target_value": 2,
+      "contract": "LeftZeroTwo"
+    },
+    {
+      "family": "A",
+      "source": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "operation": "M89",
+      "target": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "target_value": 2,
+      "contract": "newV"
+    }
+  ],
+  "positive_domain_applications": [
+    {
+      "use": "actual R3 base",
+      "contract": "Wodd",
+      "target": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "value": 1,
+      "parameter_affine": [
+        0,
+        3
+      ],
+      "source_lower": 3,
+      "image_minimum": 3,
+      "target_lower": 3,
+      "target_parity": 1
+    },
+    {
+      "use": "R.D1 reply",
+      "contract": "FourH",
+      "target": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "value": 1,
+      "parameter_affine": [
+        1,
+        0
+      ],
+      "source_lower": 5,
+      "image_minimum": 5,
+      "target_lower": 1,
+      "target_parity": 1
+    },
+    {
+      "use": "R.D4 reply",
+      "contract": "Jodd",
+      "target": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "value": 1,
+      "parameter_affine": [
+        1,
+        0
+      ],
+      "source_lower": 5,
+      "image_minimum": 5,
+      "target_lower": 1,
+      "target_parity": 1
+    },
+    {
+      "use": "R.D6 reply",
+      "contract": "newR",
+      "target": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          -2
+        ]
+      ],
+      "value": 1,
+      "parameter_affine": [
+        1,
+        -2
+      ],
+      "source_lower": 5,
+      "image_minimum": 3,
+      "target_lower": 3,
+      "target_parity": 1
+    },
+    {
+      "use": "R.M12 reply",
+      "contract": "Jodd",
+      "target": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "value": 1,
+      "parameter_affine": [
+        1,
+        0
+      ],
+      "source_lower": 5,
+      "image_minimum": 5,
+      "target_lower": 1,
+      "target_parity": 1
+    },
+    {
+      "use": "R.M45 reply",
+      "contract": "Jodd",
+      "target": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "value": 1,
+      "parameter_affine": [
+        1,
+        0
+      ],
+      "source_lower": 5,
+      "image_minimum": 5,
+      "target_lower": 1,
+      "target_parity": 1
+    },
+    {
+      "use": "S.D2 reply",
+      "contract": "S2row",
+      "target": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "value": 1,
+      "parameter_affine": [
+        1,
+        0
+      ],
+      "source_lower": 3,
+      "image_minimum": 3,
+      "target_lower": 1,
+      "target_parity": 1
+    },
+    {
+      "use": "S.D5 reply",
+      "contract": "ShortLeven",
+      "target": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "value": 1,
+      "parameter_affine": [
+        1,
+        1
+      ],
+      "source_lower": 3,
+      "image_minimum": 4,
+      "target_lower": 2,
+      "target_parity": 0
+    },
+    {
+      "use": "S.D6 reply",
+      "contract": "newR",
+      "target": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "value": 1,
+      "parameter_affine": [
+        1,
+        0
+      ],
+      "source_lower": 3,
+      "image_minimum": 3,
+      "target_lower": 3,
+      "target_parity": 1
+    },
+    {
+      "use": "S.D7 reply",
+      "contract": "newS",
+      "target": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          -2
+        ]
+      ],
+      "value": 1,
+      "parameter_affine": [
+        1,
+        -2
+      ],
+      "source_lower": 3,
+      "image_minimum": 1,
+      "target_lower": 1,
+      "target_parity": 1
+    },
+    {
+      "use": "S.M12 reply",
+      "contract": "newR",
+      "target": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "value": 1,
+      "parameter_affine": [
+        1,
+        0
+      ],
+      "source_lower": 3,
+      "image_minimum": 3,
+      "target_lower": 3,
+      "target_parity": 1
+    },
+    {
+      "use": "S.M56 reply",
+      "contract": "Crow",
+      "target": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "value": 1,
+      "parameter_affine": [
+        1,
+        2
+      ],
+      "source_lower": 3,
+      "image_minimum": 5,
+      "target_lower": 1,
+      "target_parity": 1
+    },
+    {
+      "use": "S.M67 reply",
+      "contract": "Crow",
+      "target": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "value": 1,
+      "parameter_affine": [
+        1,
+        2
+      ],
+      "source_lower": 3,
+      "image_minimum": 5,
+      "target_lower": 1,
+      "target_parity": 1
+    },
+    {
+      "use": "V.D1 reply",
+      "contract": "S2two",
+      "target": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "value": 2,
+      "parameter_affine": [
+        1,
+        0
+      ],
+      "source_lower": 3,
+      "image_minimum": 3,
+      "target_lower": 3,
+      "target_parity": 1
+    },
+    {
+      "use": "V.D5 reply",
+      "contract": "KO3",
+      "target": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "value": 2,
+      "parameter_affine": [
+        1,
+        0
+      ],
+      "source_lower": 3,
+      "image_minimum": 3,
+      "target_lower": 3,
+      "target_parity": 1
+    },
+    {
+      "use": "V.M23 reply",
+      "contract": "OldB",
+      "target": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "value": 2,
+      "parameter_affine": [
+        1,
+        0
+      ],
+      "source_lower": 3,
+      "image_minimum": 3,
+      "target_lower": 3,
+      "target_parity": 1
+    },
+    {
+      "use": "V.M67 reply",
+      "contract": "LeftZeroTwo",
+      "target": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "value": 2,
+      "parameter_affine": [
+        1,
+        2
+      ],
+      "source_lower": 3,
+      "image_minimum": 5,
+      "target_lower": 3,
+      "target_parity": 1
+    },
+    {
+      "use": "S direct exact two row",
+      "contract": "OldB",
+      "target": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "value": 2,
+      "parameter_affine": [
+        1,
+        0
+      ],
+      "source_lower": 3,
+      "image_minimum": 3,
+      "target_lower": 3,
+      "target_parity": 1
+    },
+    {
+      "use": "V direct one at d+2",
+      "contract": "newS",
+      "target": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "value": 1,
+      "parameter_affine": [
+        1,
+        2
+      ],
+      "source_lower": 3,
+      "image_minimum": 5,
+      "target_lower": 1,
+      "target_parity": 1
+    },
+    {
+      "use": "V direct one at d",
+      "contract": "newS",
+      "target": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "value": 1,
+      "parameter_affine": [
+        1,
+        0
+      ],
+      "source_lower": 3,
+      "image_minimum": 3,
+      "target_lower": 1,
+      "target_parity": 1
+    }
+  ],
+  "inductions": [
+    {
+      "family": "R",
+      "base_parameter": 3,
+      "table_starts": 5,
+      "rank": [
+        "1/2",
+        "-3/2"
+      ],
+      "target_rank": [
+        "1/2",
+        "-5/2"
+      ],
+      "rank_difference": 1,
+      "first_central_child": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "first_target": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "family": "S",
+      "base_parameter": 1,
+      "table_starts": 3,
+      "rank": [
+        "1/2",
+        "-1/2"
+      ],
+      "target_rank": [
+        "1/2",
+        "-3/2"
+      ],
+      "rank_difference": 1,
+      "first_central_child": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "first_target": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  ],
+  "mex_partition": {
+    "R": {
+      "zero": [
+        "drop"
+      ],
+      "reply_to_one": [
+        "D1",
+        "D4",
+        "D6",
+        "M12",
+        "M45"
+      ]
+    },
+    "S": {
+      "zero": [
+        "D1",
+        "drop"
+      ],
+      "exact_two": [
+        "M23"
+      ],
+      "reply_to_one": [
+        "D2",
+        "D5",
+        "D6",
+        "D7",
+        "M12",
+        "M56",
+        "M67"
+      ]
+    },
+    "V": {
+      "zero": [
+        "D2",
+        "D6",
+        "D7",
+        "D8",
+        "M12",
+        "M56"
+      ],
+      "exact_one": [
+        "M78",
+        "drop"
+      ],
+      "reply_to_two": [
+        "D1",
+        "D5",
+        "M23",
+        "M67"
+      ]
+    }
+  },
+  "accepted_conclusions": [
+    "R_d=1 for odd d>=3",
+    "S_d=1 for positive odd d",
+    "V_d=2 for odd d>=3",
+    "A_d>=3 for odd d>=3; A=2 witness route ruled out on this entire domain"
+  ],
+  "retirement_logic": "accepted A options include 0 and 1; actual M89 adds V=2; old conditional iff remains valid with a false V89 exclusion",
+  "nonclaims": [
+    "exact A=4",
+    "exact U",
+    "exact original D3",
+    "A1=2",
+    "A fixed C2 value",
+    "alternative parent reply equals two",
+    "original parent closure"
+  ],
+  "limits": [
+    "No issue finite SG value is an input",
+    "No SG recursion, parameter sweep, old checker or CI",
+    "No author/fresh code or observations",
+    "No R table at d=3",
+    "No R1 assumption",
+    "No new fixed mex table",
+    "No full original-D3/Y/terminal-candidate table or six-reply exploration"
+  ]
+}
