@@ -1,0 +1,562 @@
+{
+  "metadata": {
+    "started_at_utc": "2026-12-01T04:28:06.028306+00:00",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "command": "/workspace/scratch/3db789d8a59e/review_join/independent_verification.py --output /workspace/scratch/3db789d8a59e/review_join",
+    "frozen_hashes_before": [
+      {
+        "file": "/workspace/scratch/3db789d8a59e/exploration_structural/proof.md",
+        "expected": "b075d67342089e5994b1aa19cc6c472c53516a7e9be497000a664eb5aef23cf8",
+        "observed": "b075d67342089e5994b1aa19cc6c472c53516a7e9be497000a664eb5aef23cf8"
+      },
+      {
+        "file": "/workspace/scratch/3db789d8a59e/exploration_structural/check_join_identities.py",
+        "expected": "340360a01a79e26ea8fac8950337294832f1dba5c356fece8bd6d3527e597765",
+        "observed": "340360a01a79e26ea8fac8950337294832f1dba5c356fece8bd6d3527e597765"
+      }
+    ]
+  },
+  "author_test_exit_code": 0,
+  "join_cases": [
+    {
+      "name": "K1_join_K1",
+      "purpose": "Empty coefficients, singleton counts and the unique crossing 2-cycle.",
+      "n": 2,
+      "coefficient_supports_per_identity": 4,
+      "identities_checked": [
+        "join_path",
+        "join_cover",
+        "union_path",
+        "union_cover",
+        "join_defect",
+        "union_defect",
+        "one_crossing_cycle_each_k",
+        "crossing_cover_exponential",
+        "crossing_cover_geometric"
+      ],
+      "join_full": {
+        "H": 2,
+        "C": 2
+      },
+      "union_full": {
+        "H": 0,
+        "C": 1
+      },
+      "full_cross_cycles_by_block_pairs": {
+        "1": 1
+      },
+      "full_cross_covers_by_number_of_cycles": {
+        "1": 1
+      },
+      "cograph_induced_equality_checks": 6,
+      "direct_permutations_examined": 14
+    },
+    {
+      "name": "K2_join_K1",
+      "purpose": "Both orientations of a crossing triangle; no division by reversal.",
+      "n": 3,
+      "coefficient_supports_per_identity": 8,
+      "identities_checked": [
+        "join_path",
+        "join_cover",
+        "union_path",
+        "union_cover",
+        "join_defect",
+        "union_defect",
+        "one_crossing_cycle_each_k",
+        "crossing_cover_exponential",
+        "crossing_cover_geometric"
+      ],
+      "join_full": {
+        "H": 6,
+        "C": 6
+      },
+      "union_full": {
+        "H": 0,
+        "C": 2
+      },
+      "full_cross_cycles_by_block_pairs": {
+        "1": 2
+      },
+      "full_cross_covers_by_number_of_cycles": {
+        "1": 2
+      },
+      "cograph_induced_equality_checks": 14,
+      "direct_permutations_examined": 39
+    },
+    {
+      "name": "I2_join_I2",
+      "purpose": "1/k at k=2; two disjoint 2-cycles versus one 4-cycle; exp factorial.",
+      "n": 4,
+      "coefficient_supports_per_identity": 16,
+      "identities_checked": [
+        "join_path",
+        "join_cover",
+        "union_path",
+        "union_cover",
+        "join_defect",
+        "union_defect",
+        "one_crossing_cycle_each_k",
+        "crossing_cover_exponential",
+        "crossing_cover_geometric"
+      ],
+      "join_full": {
+        "H": 8,
+        "C": 9
+      },
+      "union_full": {
+        "H": 0,
+        "C": 1
+      },
+      "full_cross_cycles_by_block_pairs": {
+        "1": 0,
+        "2": 2
+      },
+      "full_cross_covers_by_number_of_cycles": {
+        "1": 2,
+        "2": 2
+      },
+      "cograph_induced_equality_checks": 30,
+      "direct_permutations_examined": 140
+    },
+    {
+      "name": "I4_join_I4",
+      "purpose": "Labelled cyclic rotation and unordered cycle sets through k=4.",
+      "n": 8,
+      "coefficient_supports_per_identity": 256,
+      "identities_checked": [
+        "join_path",
+        "join_cover",
+        "union_path",
+        "union_cover",
+        "join_defect",
+        "union_defect",
+        "one_crossing_cycle_each_k",
+        "crossing_cover_exponential",
+        "crossing_cover_geometric"
+      ],
+      "join_full": {
+        "H": 1152,
+        "C": 1313
+      },
+      "union_full": {
+        "H": 0,
+        "C": 1
+      },
+      "full_cross_cycles_by_block_pairs": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 144
+      },
+      "full_cross_covers_by_number_of_cycles": {
+        "1": 144,
+        "2": 264,
+        "3": 144,
+        "4": 24
+      },
+      "cograph_induced_equality_checks": 510,
+      "direct_permutations_examined": 219332
+    },
+    {
+      "name": "K3_join_P3",
+      "purpose": "Nontrivial ordered internal blocks and complete/noncomplete equality branch.",
+      "n": 6,
+      "coefficient_supports_per_identity": 64,
+      "identities_checked": [
+        "join_path",
+        "join_cover",
+        "union_path",
+        "union_cover",
+        "join_defect",
+        "union_defect",
+        "one_crossing_cycle_each_k",
+        "crossing_cover_exponential",
+        "crossing_cover_geometric"
+      ],
+      "join_full": {
+        "H": 480,
+        "C": 504
+      },
+      "union_full": {
+        "H": 0,
+        "C": 18
+      },
+      "full_cross_cycles_by_block_pairs": {
+        "1": 12,
+        "2": 48,
+        "3": 12
+      },
+      "full_cross_covers_by_number_of_cycles": {
+        "1": 72,
+        "2": 66,
+        "3": 6
+      },
+      "cograph_induced_equality_checks": 126,
+      "direct_permutations_examined": 3946
+    },
+    {
+      "name": "K2_plus_K1_join_I2",
+      "purpose": "Both sides have H=0 and strictly positive full defects.",
+      "n": 5,
+      "coefficient_supports_per_identity": 32,
+      "identities_checked": [
+        "join_path",
+        "join_cover",
+        "union_path",
+        "union_cover",
+        "join_defect",
+        "union_defect",
+        "one_crossing_cycle_each_k",
+        "crossing_cover_exponential",
+        "crossing_cover_geometric"
+      ],
+      "join_full": {
+        "H": 28,
+        "C": 34
+      },
+      "union_full": {
+        "H": 0,
+        "C": 2
+      },
+      "full_cross_cycles_by_block_pairs": {
+        "1": 0,
+        "2": 4
+      },
+      "full_cross_covers_by_number_of_cycles": {
+        "1": 4,
+        "2": 4
+      },
+      "cograph_induced_equality_checks": 62,
+      "direct_permutations_examined": 673
+    },
+    {
+      "name": "P4_join_P3",
+      "purpose": "The identities do not require cograph inputs.",
+      "n": 7,
+      "coefficient_supports_per_identity": 128,
+      "identities_checked": [
+        "join_path",
+        "join_cover",
+        "union_path",
+        "union_cover",
+        "join_defect",
+        "union_defect",
+        "one_crossing_cycle_each_k",
+        "crossing_cover_exponential",
+        "crossing_cover_geometric"
+      ],
+      "join_full": {
+        "H": 1272,
+        "C": 1473
+      },
+      "union_full": {
+        "H": 0,
+        "C": 15
+      },
+      "full_cross_cycles_by_block_pairs": {
+        "1": 4,
+        "2": 64,
+        "3": 72
+      },
+      "full_cross_covers_by_number_of_cycles": {
+        "1": 140,
+        "2": 172,
+        "3": 36
+      },
+      "cograph_induced_equality_checks": 0,
+      "direct_permutations_examined": 27481
+    }
+  ],
+  "balanced_singleton_block_controls": [
+    {
+      "k": 1,
+      "one_crossing_cycle": 1,
+      "all_crossing_cycle_covers": 1
+    },
+    {
+      "k": 2,
+      "one_crossing_cycle": 2,
+      "all_crossing_cycle_covers": 4
+    },
+    {
+      "k": 3,
+      "one_crossing_cycle": 12,
+      "all_crossing_cycle_covers": 36
+    },
+    {
+      "k": 4,
+      "one_crossing_cycle": 144,
+      "all_crossing_cycle_covers": 576
+    }
+  ],
+  "normalization_and_domain_negative_controls": [
+    {
+      "mutation": "omit 1/k from one-cycle series",
+      "detected": true,
+      "first_difference": {
+        "support": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "expected": 2,
+        "observed": 4
+      }
+    },
+    {
+      "mutation": "divide directed cycles by 2k",
+      "detected": true,
+      "first_difference": {
+        "support": [
+          0,
+          2
+        ],
+        "expected": 1,
+        "observed": "1/2"
+      }
+    },
+    {
+      "mutation": "use ordered cycle lists instead of exp",
+      "detected": true,
+      "first_difference": {
+        "support": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "expected": 4,
+        "observed": 6
+      }
+    },
+    {
+      "mutation": "identify reversed directed cycles",
+      "detected": true,
+      "first_difference": {
+        "support": [
+          0,
+          1,
+          2
+        ],
+        "expected": 2,
+        "observed": 1
+      }
+    },
+    {
+      "mutation": "remove second starting-side orientation in even-block paths",
+      "detected": true,
+      "first_difference": {
+        "support": [
+          0,
+          1
+        ],
+        "expected": 2,
+        "observed": 1
+      }
+    },
+    {
+      "mutation": "apply join path formula after deleting one cross edge",
+      "detected": true,
+      "first_difference": {
+        "support": [
+          1,
+          3
+        ],
+        "expected": 0,
+        "observed": 2
+      }
+    },
+    {
+      "mutation": "replace J-B by loopless complement in Proposition 2",
+      "graph": "K1",
+      "H_direct": 1,
+      "wrong_identity_value": 0,
+      "detected": true
+    }
+  ],
+  "spectral_cases": [
+    {
+      "name": "K1",
+      "purpose": "Looped complement and n=1 identity boundary.",
+      "n": 1,
+      "H_direct": 1,
+      "H_identity": 1,
+      "C_direct": 1,
+      "C_fixed_point_sum": 1,
+      "M_inertia": {
+        "positive": 1,
+        "negative": 0,
+        "zero": 0
+      },
+      "M_determinant": 1,
+      "all_principal_determinants_at_most_one": true,
+      "principal_determinants_greater_than_one": [],
+      "positive_weighted_defect_sum": 0,
+      "negative_weighted_defect_sum": 0,
+      "principal_submatrices_checked": 2
+    },
+    {
+      "name": "K5",
+      "purpose": "Positive definite M=I and exact complete equality.",
+      "n": 5,
+      "H_direct": 120,
+      "H_identity": 120,
+      "C_direct": 120,
+      "C_fixed_point_sum": 120,
+      "M_inertia": {
+        "positive": 5,
+        "negative": 0,
+        "zero": 0
+      },
+      "M_determinant": 1,
+      "all_principal_determinants_at_most_one": true,
+      "principal_determinants_greater_than_one": [],
+      "positive_weighted_defect_sum": 0,
+      "negative_weighted_defect_sum": 0,
+      "principal_submatrices_checked": 32
+    },
+    {
+      "name": "P4",
+      "purpose": "Exactly one negative eigenvalue and a negative full determinant.",
+      "n": 4,
+      "H_direct": 2,
+      "H_identity": 2,
+      "C_direct": 5,
+      "C_fixed_point_sum": 5,
+      "M_inertia": {
+        "positive": 3,
+        "negative": 1,
+        "zero": 0
+      },
+      "M_determinant": -1,
+      "all_principal_determinants_at_most_one": true,
+      "principal_determinants_greater_than_one": [],
+      "positive_weighted_defect_sum": 3,
+      "negative_weighted_defect_sum": 0,
+      "principal_submatrices_checked": 16
+    },
+    {
+      "name": "K2_plus_K1_join_I2",
+      "purpose": "One negative eigenvalue together with an exact zero eigenvalue.",
+      "n": 5,
+      "H_direct": 28,
+      "H_identity": 28,
+      "C_direct": 34,
+      "C_fixed_point_sum": 34,
+      "M_inertia": {
+        "positive": 3,
+        "negative": 1,
+        "zero": 1
+      },
+      "M_determinant": 0,
+      "all_principal_determinants_at_most_one": true,
+      "principal_determinants_greater_than_one": [],
+      "positive_weighted_defect_sum": 6,
+      "negative_weighted_defect_sum": 0,
+      "principal_submatrices_checked": 32
+    },
+    {
+      "name": "complement_of_two_P3",
+      "purpose": "Two negative eigenvalues can still satisfy every principal-minor bound; no converse.",
+      "n": 6,
+      "H_direct": 152,
+      "H_identity": 152,
+      "C_direct": 176,
+      "C_fixed_point_sum": 176,
+      "M_inertia": {
+        "positive": 4,
+        "negative": 2,
+        "zero": 0
+      },
+      "M_determinant": 1,
+      "all_principal_determinants_at_most_one": true,
+      "principal_determinants_greater_than_one": [],
+      "positive_weighted_defect_sum": 24,
+      "negative_weighted_defect_sum": 0,
+      "principal_submatrices_checked": 64
+    },
+    {
+      "name": "C5",
+      "purpose": "Full determinant 3 and a genuinely negative weighted term, while the inequality holds.",
+      "n": 5,
+      "H_direct": 10,
+      "H_identity": 10,
+      "C_direct": 13,
+      "C_fixed_point_sum": 13,
+      "M_inertia": {
+        "positive": 3,
+        "negative": 2,
+        "zero": 0
+      },
+      "M_determinant": 3,
+      "all_principal_determinants_at_most_one": false,
+      "principal_determinants_greater_than_one": [
+        {
+          "support": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "determinant": 3
+        }
+      ],
+      "positive_weighted_defect_sum": 5,
+      "negative_weighted_defect_sum": -2,
+      "principal_submatrices_checked": 32
+    }
+  ],
+  "local_injection_obstruction": {
+    "graph": "K3",
+    "oriented_input_paths": 6,
+    "union_of_all_path_edge_supported_outputs": 4,
+    "allowed_output_counts_per_input": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "output_permutations_as_images_of_0_1_2": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        2,
+        1,
+        0
+      ]
+    ]
+  },
+  "frozen_hashes_after": [
+    {
+      "file": "/workspace/scratch/3db789d8a59e/exploration_structural/proof.md",
+      "expected": "b075d67342089e5994b1aa19cc6c472c53516a7e9be497000a664eb5aef23cf8",
+      "observed": "b075d67342089e5994b1aa19cc6c472c53516a7e9be497000a664eb5aef23cf8"
+    },
+    {
+      "file": "/workspace/scratch/3db789d8a59e/exploration_structural/check_join_identities.py",
+      "expected": "340360a01a79e26ea8fac8950337294832f1dba5c356fece8bd6d3527e597765",
+      "observed": "340360a01a79e26ea8fac8950337294832f1dba5c356fece8bd6d3527e597765"
+    }
+  ],
+  "scope": "Targeted finite checks only; no all-n verification or external peer review.",
+  "finished_at_utc": "2026-12-01T04:28:06.555330+00:00"
+}

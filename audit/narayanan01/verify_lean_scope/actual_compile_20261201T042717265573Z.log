@@ -1,0 +1,140 @@
+Independent verification UTC: 20261201T042717265573Z
+SOURCE_SHA256: 7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9
+
+LABEL: pinned_mathlib_commit
+COMMAND: git rev-parse HEAD
+CWD: /workspace/scratch/3db789d8a59e/mathlib4-narayanan
+EXIT_CODE: 0
+STDOUT:
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+STDERR:
+(empty)
+
+LABEL: lean_version
+COMMAND: /workspace/scratch/3db789d8a59e/lean-4.36.0-linux/bin/lean --version
+CWD: /workspace/scratch/3db789d8a59e/mathlib4-narayanan
+EXIT_CODE: 0
+STDOUT:
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+STDERR:
+(empty)
+
+LABEL: mathlib_clean_status
+COMMAND: git status --short
+CWD: /workspace/scratch/3db789d8a59e/mathlib4-narayanan
+EXIT_CODE: 0
+STDOUT:
+(empty)
+
+STDERR:
+(empty)
+
+LABEL: source_compile_fresh_module
+COMMAND: /workspace/scratch/3db789d8a59e/lean-4.36.0-linux/bin/lake env /workspace/scratch/3db789d8a59e/lean-4.36.0-linux/bin/lean -R /workspace/scratch/3db789d8a59e/open-math-research -o /workspace/scratch/3db789d8a59e/verify_lean_scope/modules/Narayanan01.olean /workspace/scratch/3db789d8a59e/open-math-research/Narayanan01.lean
+CWD: /workspace/scratch/3db789d8a59e/mathlib4-narayanan
+EXIT_CODE: 0
+STDOUT:
+(empty)
+
+STDERR:
+(empty)
+
+LABEL: lake_module_path
+COMMAND: /workspace/scratch/3db789d8a59e/lean-4.36.0-linux/bin/lake env printenv LEAN_PATH
+CWD: /workspace/scratch/3db789d8a59e/mathlib4-narayanan
+EXIT_CODE: 0
+STDOUT:
+/workspace/scratch/3db789d8a59e/mathlib4-narayanan/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/3db789d8a59e/mathlib4-narayanan/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/3db789d8a59e/mathlib4-narayanan/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/3db789d8a59e/mathlib4-narayanan/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/3db789d8a59e/mathlib4-narayanan/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/3db789d8a59e/mathlib4-narayanan/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/3db789d8a59e/mathlib4-narayanan/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/3db789d8a59e/mathlib4-narayanan/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/3db789d8a59e/mathlib4-narayanan/.lake/build/lib/lean:/workspace/scratch/3db789d8a59e/lean-4.36.0-linux/lib/lean
+
+STDERR:
+(empty)
+
+IMPORT_LEAN_PATH: /workspace/scratch/3db789d8a59e/verify_lean_scope/modules:/workspace/scratch/3db789d8a59e/mathlib4-narayanan/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/3db789d8a59e/mathlib4-narayanan/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/3db789d8a59e/mathlib4-narayanan/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/3db789d8a59e/mathlib4-narayanan/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/3db789d8a59e/mathlib4-narayanan/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/3db789d8a59e/mathlib4-narayanan/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/3db789d8a59e/mathlib4-narayanan/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/3db789d8a59e/mathlib4-narayanan/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/3db789d8a59e/mathlib4-narayanan/.lake/build/lib/lean:/workspace/scratch/3db789d8a59e/lean-4.36.0-linux/lib/lean
+
+LABEL: supplied_axiom_audit_fresh_import
+COMMAND: /workspace/scratch/3db789d8a59e/lean-4.36.0-linux/bin/lean -R /workspace/scratch/3db789d8a59e/open-math-research /workspace/scratch/3db789d8a59e/open-math-research/audit/narayanan01/lean_axioms.lean
+CWD: /workspace/scratch/3db789d8a59e/mathlib4-narayanan
+EXIT_CODE: 0
+STDOUT:
+def Narayanan01.Conjecture : Prop :=
+∀ (n : ℕ), 1 ≤ n → ∀ (G : SimpleGraph (Fin n)), Narayanan01.hamiltonCount G ≤ (Narayanan01.loopedAdjacency G).permanent
+def Narayanan01.CountingConjecture : Prop :=
+∀ (n : ℕ), 1 ≤ n → ∀ (G : SimpleGraph (Fin n)), Narayanan01.hamiltonCount G ≤ Narayanan01.legalCount G
+def Narayanan01.WeightConjecture : Prop :=
+∀ (n : ℕ), 1 ≤ n → ∀ (G : SimpleGraph (Fin n)), ∑ σ, Narayanan01.orderWeight G σ ≤ ∑ π, Narayanan01.cycleWeight G π
+'Narayanan01.loopedAdjacency_eq_one_add_adjMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.cycleWeight_eq_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.orderWeight_eq_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.sum_cycleWeight_eq_legalCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.sum_orderWeight_eq_hamiltonCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.permanent_eq_legalCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.conjecture_iff_counting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.conjecture_iff_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.hamiltonCount_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.permanent_one_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.target_one_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+STDERR:
+(empty)
+
+LABEL: all_source_declaration_axioms
+COMMAND: /workspace/scratch/3db789d8a59e/lean-4.36.0-linux/bin/lean -R /workspace/scratch/3db789d8a59e/verify_lean_scope /workspace/scratch/3db789d8a59e/verify_lean_scope/AllDeclarations.lean
+CWD: /workspace/scratch/3db789d8a59e/mathlib4-narayanan
+EXIT_CODE: 0
+STDOUT:
+'Narayanan01.leftPosition' depends on axioms: [propext, Quot.sound]
+'Narayanan01.rightPosition' depends on axioms: [propext, Quot.sound]
+'Narayanan01.IsHamiltonOrdering' depends on axioms: [propext, Quot.sound]
+'Narayanan01.IsLegalPermutation' depends on axioms: [Quot.sound]
+'Narayanan01.hamiltonOrderings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.legalPermutations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.hamiltonCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.legalCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.loopedAdjacency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.loopedAdjacency_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.loopedAdjacency_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.loopedAdjacency_eq_one_add_adjMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.cycleWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.orderWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.cycleWeight_eq_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.orderWeight_eq_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.sum_cycleWeight_eq_legalCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.sum_orderWeight_eq_hamiltonCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.permanent_eq_legalCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.Conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.CountingConjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.WeightConjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.conjecture_iff_counting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.conjecture_iff_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.hamiltonCount_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.permanent_one_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.target_one_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+STDERR:
+(empty)
+
+LABEL: independent_boundary_and_exact_target_checks
+COMMAND: /workspace/scratch/3db789d8a59e/lean-4.36.0-linux/bin/lean -R /workspace/scratch/3db789d8a59e/verify_lean_scope /workspace/scratch/3db789d8a59e/verify_lean_scope/ScopeChecks.lean
+CWD: /workspace/scratch/3db789d8a59e/mathlib4-narayanan
+EXIT_CODE: 0
+STDOUT:
+'IndependentScopeChecks.expanded_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentScopeChecks.hamilton_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentScopeChecks.permanent_zero_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentScopeChecks.complete_two_hamilton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentScopeChecks.complete_two_permanent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentScopeChecks.empty_two_hamilton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentScopeChecks.empty_two_permanent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentScopeChecks.every_identity_legal' depends on axioms: [Quot.sound]
+'IndependentScopeChecks.edge_swap_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentScopeChecks.path_identity_order' depends on axioms: [propext, Quot.sound]
+'IndependentScopeChecks.path_no_wrap_edge' depends on axioms: [propext, Quot.sound]
+'IndependentScopeChecks.path_reverse_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentScopeChecks.reversal_is_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentScopeChecks.path_forward_weight_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentScopeChecks.path_reverse_weight_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+STDERR:
+(empty)
