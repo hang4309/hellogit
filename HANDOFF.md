@@ -551,3 +551,16 @@ Still open: exact individual \(c_Z(t)\); extension beyond the specified \(C_e/K_
 ### Round-15 audit clarification
 
 For the round-15 carrier, the fourth-round MAIN alternative is unavailable: \(\Delta(G)\ge e-3\), whereas \(k=(n-1)/2=(e+4)/2<\Delta(G)+2\) for \(e\ge18\). The independent-component extension is also unavailable because \(F\) is connected. This closes those two possible omitted external-source families in the round-15 target-spectrum inventory. The round-15 note was updated accordingly; no other mathematical claim changed.
+
+
+## CRITICAL CORRECTION — Round 15 full-row clearing claim withdrawn (Round 16)
+
+The original round-15 claim that each fixed D source row has 12 private mixed P targets was wrong. A fixed row has one fixed matching on \(S\setminus\{v\}\); the other two matchings are different D source rows. For one fixed row, the even-endpoint construction gives only \(2\) S-pair choices × \(2\) triangle orientations = **4** private targets. The factor 3 cannot be charged to one row.
+
+Therefore the round-15 \(1/12\)-per-target full-row assignment, pairwise-disjoint 12-target sets, claimed complete Z clearing, and resulting zero external occupation of the K5 pool are **withdrawn**. See the corrected [ROUND15 status](research/NARAYANAN_01_ROUND15.md) and [ROUND16 analysis](research/NARAYANAN_01_ROUND16.md).
+
+The round-14 Hamilton-path carrier, \(z_s\ge e-4\), original-\(\Gamma\) qualification \(K\ge2-14/e>1\), and post-round-8 local D overload remain valid. They do not prove a post-round-9/global obstruction. The round-15 single-column estimate \(c_Z(t)\ge e/(7e-1)\) is also under re-audit and must not be used as a full-flow claim until all inverse identities and current weights are verified.
+
+Round-16 repair attempt: if the even endpoint of the removed R pair is outside \(\{r_0,r_2,r_4,r_6,r_8,r_{10}\}\), swapping the released endpoint may give 8 private mixed targets for that fixed row. The bad-slot count is at most 12 per root (not per whole fiber), hence at most \(5\cdot12\cdot3\cdot2=360\) bad D identities. The proposed \(180/e\) residual D-load bound is **conditional** on proving every such bad row's actual I-edge weight is at most \(1/(2e)\). This inequality has not yet been established. The good-row \(1/8\) flow also still requires a verified full external inverse inventory and a correct shared residual bound for the swapped targets. Do not treat this attempted repair as a theorem.
+
+No Lean/Lake/CI was run. PR #5 remains Draft; main and CRIM untouched.
