@@ -163,7 +163,21 @@ A simpler sufficient condition, using only the valid lower bound \(W_I(s)\ge K_k
 K_k(s)\ge1+\frac{12k}{2m-1}.
 }
 \]
-For fixed odd k this threshold tends to 1 as m tends to infinity. For example, whenever \(m\ge6k+1\), the sufficient surplus term is below 1. This is a nontrivial unbounded high-margin subdomain. It is not a proof that all ROUND25 boundary rows have enough surplus.
+The K-only condition is not a new source domain: for every \(m\ge3,k\ge5\),
+\[
+\frac{12k}{2m-1}\ge\frac2{2m-3},
+\]
+because \(6k(2m-3)\ge2m-1\). Thus \(K_k\ge1+12k/(2m-1)\) is strictly stronger than ROUND25's already covered \(K_k\ge(2m-1)/(2m-3)=1+2/(2m-3)\). The example \(m=31,k=5\) has thresholds \(1+60/61\) versus \(61/59\), respectively. This K-only bound is subsumed by ROUND25 and is not claimed as new coverage.
+
+The \(W_I\)-based condition can be better than applying the ROUND25 uniform factor directly to actual row mass. Uniform scaling preserves a row whenever \(W_I\ge1+2/(2m-3)\). The ROUND28 bound is weaker (hence potentially stronger as a sufficient criterion) exactly when
+\[
+\sum_i A_i^{-1}<\frac{2m-1}{3(2m-3)}.
+\]
+This parameter region is nonempty: take \(k=5,m=3\), all \(L_i=5\), and thirteen disjoint retained 4-cycles. Then \(\Phi(E)=26/3\), \(A_i=139/15\), and
+\[
+\sum_i A_i^{-1}=\frac{75}{139}<\frac59.
+\]
+The ROUND28 surplus threshold is \(90/139\approx0.6475\), below the uniform \(2/3\). This proves a strict improvement between the two *row-mass sufficient inequalities* on a nonempty parameter region; no actual source row in the gap has been exhibited, so no additional source-domain coverage is claimed.
 
 ## 6. Saturation / real-overload audit
 
@@ -191,7 +205,7 @@ for every original-\(\Gamma\)-qualified ROUND25 boundary I source, or a universa
 
 The current proved range is:
 - all sources with no genuine collision candidates and \(W_I(s)\ge1\);
-- all sources with \(K_k(s)\ge1+12k/(2m-1)\);
+- the K-only condition \(K_k(s)\ge1+12k/(2m-1)\), but this is subsumed by ROUND25's stronger coverage threshold and is not new;
 - more sharply, all sources with \(W_I(s)\ge1+\frac6{2m-1}\sum_i A_i^{-1}\).
 
 The unproved range consists of sources with actual row mass near one and one or more genuine collision candidates, especially where d=3/4 candidates coexist across different roots/channels. The d=2 count itself no longer blocks progress.
@@ -204,7 +218,7 @@ Strict analytic:
 - d=2/3/4 candidate bounds;
 - target-wise proportional I rescaling by actual \(H_I(t)\);
 - the source-row loss bound \(6(2m-1)^{-1}\sum_i A_i^{-1}\);
-- the stated unbounded high-margin subdomain.
+- the (W_I)-based row-sufficient inequality; it is strictly better than the uniform (W_I) threshold when the displayed Σ condition holds, although no actual source row in the gap has been exhibited;
 
 Not proved:
 - universal row-slack domination for every qualified boundary source;
