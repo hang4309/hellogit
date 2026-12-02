@@ -98,7 +98,7 @@ The graph has exactly seven odd cycles and satisfies the criterion at unbounded 
   \[
   \mathrm{ham}(D)=\sum_{S\subseteq V}\det((J-A_D)[S])\operatorname{per}(A_D[V\setminus S]).
   \]
-  For an undirected simple G, J-Adj(G)=I+Adj(\overline G). This is exactly the determinant-permanent identity used in the branch. The identity is prior art, not a new result here. The signed complement-cycle expansion is its cycle-expansion/inclusion-exclusion form, also proved elementarily in the round-10 manuscript.
+  For an undirected simple G, J-Adj(G)=I+Adj(\overline G). This is exactly the determinant-permanent identity used in the branch. The identity is prior art, not a new result here. The signed complement-cycle identity used in Section 2 is a separate inclusion-exclusion expansion, proved elementarily in the round-10 manuscript; it should not be attributed as the literal statement of Proposition 2.
 - The 2021 Raghavan REU log mentions previously proved trees and even cycles in a nearby cycle-weight/order-weight investigation. Its surrounding discussion includes a related adjacency-permanent expression and a distinct squared order-weight variant. The existing prior-art audit correctly warns that these remarks do **not** establish the present looped target per(I+Adj(G))>=H(G) for those classes. No transfer of those claims is made here.
 - This note proves a sufficient condition and two explicit graph families only. It does not establish that the condition is necessary, that either construction is new, or that the original inequality holds for arbitrary G. No external priority claim is made.
 
