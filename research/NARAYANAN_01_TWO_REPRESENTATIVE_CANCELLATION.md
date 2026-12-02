@@ -13,7 +13,7 @@ Assume that, for every r\in V(F)\cup\{\bot\}, there is an assignment
 Q\longmapsto \{x_Q^+,x_Q^-\}
 \]
 for all Q\in\mathcal O_r such that:
-- x_Q^+ and x_Q^- are distinct and both eligible for Q at r;
+- x_Q^+ and x_Q^- are distinct and both eligible for Q at r; the labels + and − are fixed to the two orientations of Q;
 - the two-element sets assigned to different undirected cycles are pairwise disjoint.
 
 Equivalently, the bipartite incidence graph between \mathcal O_r and eligible vertices, with each cycle requiring capacity two, satisfies
