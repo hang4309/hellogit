@@ -1,0 +1,2299 @@
+{
+  "runs": [
+    {
+      "name": "main",
+      "command": "python3 audit/narayanan01/round6/review_main/check.py \\\n  --draft research/NARAYANAN_01_TRIANGLE_EVEN_RESIDUAL.md \\\n  --merge research/NARAYANAN_01_MERGE_AND_MATCHING.md",
+      "cwd": ".",
+      "exit_code": 0,
+      "stdout_bytes": 2229,
+      "stdout_sha256": "678f8b2f35ad36a2a5606ea7ef89b7cc573303bfb9c73dfc821c07fd3a54b516",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches_reviewer_stdout_bytes": true,
+      "reference": "audit/narayanan01/round6/review_main/stdout.txt",
+      "reference_stdout_sha256": "678f8b2f35ad36a2a5606ea7ef89b7cc573303bfb9c73dfc821c07fd3a54b516",
+      "stdout": "INPUT_SHA256 nonuniform/NARAYANAN_01_TRIANGLE_EVEN_RESIDUAL.md 7e32c82e61a6fba81f394080c0d8e8e26dce85d48627cff5f02e602ce55f8d6b\nINPUT_SHA256 merge/NARAYANAN_01_MERGE_AND_MATCHING.md 28a97152f45a707cacbfa71af34dd6b470376d2ccc1b7b2629fe251d5b07e316\nALGEBRA eq14 coefficients (delta_power,x_power): [((0, 0), 24), ((0, 1), 94), ((0, 2), 65), ((0, 3), 13), ((1, 0), 150), ((1, 1), 278), ((1, 2), 89), ((2, 0), 213), ((2, 1), 171), ((3, 0), 63)]\nALGEBRA eq14: exact identity; positive constant 24; all coefficients positive\nALGEBRA denominator factors: 3d+1+x, 5d+4+x, 3d+3+x\nALGEBRA D-only numerator: e-8d-4\nALGEBRA merge-only threshold numerator: x^2+(10d+10)x+16d+12\nALGEBRA e=6,delta=0: L_D=21/20; L_M=27/28; sum=141/70\nALGEBRA full-family threshold: e>=17d+52 implies e-(5d+2)>=12d+50>0\nALGEBRA complete-support old threshold: e-1>=23 iff even e>=24\nALGEBRA exact capacity obstructions: c=10 ratio=31/28; pentagon direct=8/5\nFIXED K9 forward(D,C,M)= (3, 6, 36) inverse ranges= [(2, 2), (5, 5), (16, 16)] g= 0 merge_lower= 36\nFIXED K9-minus-one-cross-edge forward(D,C,M)= (3, 6, 32) inverse ranges= [(2, 2), (5, 5), (12, 16)] g= 1 merge_lower= 32\nFIXED K11-minus-three-cross-edges forward(D,C,M)= (3, 8, 39) inverse ranges= [(2, 2), (7, 7), (14, 20)] g= 3 merge_lower= 36\nFIXED C3-disjoint-C6 forward(D,C,M)= (3, 0, 0) inverse ranges= [(2, 2), None, None] g= 18 merge_lower= 0\nFIXED C3-disjoint-C6: old I predecessors=0 on each D output; D row=3/2\nFIXED K9 old I inverse counts: T_D=12; T_M=16\nFIXED K9 T35 inverse slots: old S=30; old C=3; old P=3; new C=5; total=41\nARITHMETIC K9 actual old rows: S9=18/41; S54=4/41; S5+2C2=434/123;\nARITHMETIC K9 actual old rows: S7+C2=119/60; S36=6/41\nARITHMETIC K9 T35 eligible old origins: only the 3 P origins (U5 qualification retained)\nARITHMETIC K9 normalized residuals(D,C,M)= (Fraction(311, 434), Fraction(425, 434), Fraction(59, 119))\nARITHMETIC K9 actual new channel rows(D,C,M)= (Fraction(933, 868), Fraction(255, 217), Fraction(531, 476))\nARITHMETIC K9 actual Theta= 801/238\nFIXED Q5+R6 in K11: merge forward=60; each tested inverse=20; all replay\nRESULT: all stated checks completed successfully.\nSCOPE: exact algebra and fixed objects only; no graph-universe table, Lean, or CI.\n",
+      "stderr": ""
+    },
+    {
+      "name": "merge",
+      "command": "python3 audit/narayanan01/round6/review_merge/check.py \\\n  --draft research/NARAYANAN_01_MERGE_AND_MATCHING.md \\\n  --main research/NARAYANAN_01_TRIANGLE_EVEN_RESIDUAL.md \\\n  --repository-root .",
+      "cwd": ".",
+      "exit_code": 0,
+      "stdout_bytes": 2988,
+      "stdout_sha256": "0cf526ecc5defa48e4b7f94cae9b3b0edc3e43f7ce83f8347337298597efe5d3",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches_reviewer_stdout_bytes": true,
+      "reference": "audit/narayanan01/round6/review_merge/stdout.txt",
+      "reference_stdout_sha256": "0cf526ecc5defa48e4b7f94cae9b3b0edc3e43f7ce83f8347337298597efe5d3",
+      "stdout": "Fresh-context, same-model internal review checks; not external certification.\nOnly named local slots, explicit configurations, exact fractions and one polynomial identity; no graph-order enumeration, Lean or CI.\nSHA256 NARAYANAN_01_MERGE_AND_MATCHING.md = 28a97152f45a707cacbfa71af34dd6b470376d2ccc1b7b2629fe251d5b07e316\nSHA256 NARAYANAN_01_TRIANGLE_EVEN_RESIDUAL.md = 7e32c82e61a6fba81f394080c0d8e8e26dce85d48627cff5f02e602ce55f8d6b\nSHA256 research/NARAYANAN_01_COMPLEMENT_CANCELLATION.md = 53a47da75d1e5ae57964682542df0e5c8c9d6d72e1ad00a4a95c52adca5790e7\nSHA256 research/NARAYANAN_01_BLOCK_RECOVERY.md = 0807694c79c71ffac0ab21ea8eb7234b42fe07c1d8db8366b57c4773d7c17e08\nSHA256 research/NARAYANAN_01_TWO_ODD_JOINT_HALL.md = c2b55f3dfabdabb49eabf9631075bb30bb257e85d38402ca01642938010b87c2\nK9, named Q3 + R6: four specified input orientation pairs; 36 distinct outputs each; every output recovers the exact input direction; 16 distinct fixed-length inverse slots.\nK11, named Q3 + R4 + R4: 48 distinct outputs; repeated even lengths do not confuse the retained and modified supports.\nFixed K11 target [0] + directed C10: a=3,5,7 give 20 distinct sources each; union = 60 = c(c-4), with every inverse slot forwarding back.\nNamed missing cross edges in Q3 + R6: one edge removes 4 outputs (2 J_Q, 2 J_R); two edges sharing a candidate leave 29 >= 28, so overlapping failures are not subtracted as distinct outputs.\nFixed matching target with t=4,j=2: 48 distinct inverse sources; all return to the same target; complete-support source/target ratio = 48/5.\nPure matching bottleneck: j=t=2 has exact ratio 8/5; j=t=3 divided by j=t=2 is 30/7, agreeing with the general growth formula.\nHarmonic identity at the named threshold c=10: direct = harmonic = 31/28.\nExact polynomial identity for the single-merge sufficient threshold: 3(e-2d)(e-4d)-2(e+2)(e+1-2d) = x^2+(10d+10)x+16d+12 at e=12d+8+x.\nNormalization check c=8,d=0: q >= 7/4, residual >= 3/7, merge row >= 27/28. Entire old rows, not just an I-row lower bound, are the normalization denominators.\nC3 disjoint union K8, specified old U5 source Q3 + four pairs: 48 P outputs, q=8/5, every output root outside Q0; I has no cross-component edges.\nSame graph, specified A8 pair of opposite triangle directions: the same 3 D targets, 2 inverse directions per target, D row=3/2; M=0 and 8 C outputs have outside roots. The A8 sources must be removed before adjoining the isolated-component injection.\nSame graph, four specified residual sources (outside R4+R4 or Q3+Q5): exact direction recovery, 4 distinct positive images, 0 collisions with the tested old/new outputs; positive odd-cycle counts 0 and 2.\nC5 disjoint union four triangles: two specified Q0 directions recover exactly; both positive images retain 4 odd cycles. The proof permits any even number of outside odd cycles; this named example is not that proof.\nALL NAMED CHECKS COMPLETED: assertions above held; the general mathematical judgment and scope are recorded in review.md.\n",
+      "stderr": ""
+    },
+    {
+      "name": "vertex",
+      "command": "python3 audit/narayanan01/round6/review_vertex/check.py \\\n  --draft research/NARAYANAN_01_NEAR_UNIVERSAL_REDUCTION.md",
+      "cwd": ".",
+      "exit_code": 0,
+      "stdout_bytes": 6915,
+      "stdout_sha256": "6b16559f9bfbdf4226ca3596ddf4621f1cd839f6c68e0bf2034b0c6ba53d81d4",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches_reviewer_stdout_bytes": true,
+      "reference": "audit/narayanan01/round6/review_vertex/stdout.txt",
+      "reference_stdout_sha256": "6b16559f9bfbdf4226ca3596ddf4621f1cd839f6c68e0bf2034b0c6ba53d81d4",
+      "stdout": "DRAFT SHA256: 16aa80c2818df0916d2a636b4450d72670547bbe314d1b8eb7aedf542dbeefc5 MATCH\nSCOPE: fixed named graphs only; exhaustive objects within each graph;\n       no enumeration over all graphs; no old proof, Lean, or CI rerun.\nCASE near_two_isolates: n=2 X=(1,) C=1 H=0 D=1 convD=0 E=1 A_X=0 correction=1\n  cycle-cut: 1 covers, 1 targets, 0 collisions, both inverses checked; pair-swap: 0 sources, 0 targets, 0 collisions, both inverses checked\n  near-universal boundary counts: {'A_P_empty': 0, 'A_Q_empty': 0, 'A_swap_branch': 0, 'T_good_U_empty': 0, 'T_good_V_empty': 0, 'T_missing_V_singleton_x': 1, 'T_x_internal_in_U': 0}\nCASE near_P3_endpoint: n=3 X=(1,) C=3 H=2 D=1 convD=0 E=1 A_X=0 correction=1\n  cycle-cut: 3 covers, 3 targets, 0 collisions, both inverses checked; pair-swap: 2 sources, 2 targets, 0 collisions, both inverses checked\n  near-universal boundary counts: {'A_P_empty': 1, 'A_Q_empty': 1, 'A_swap_branch': 1, 'T_good_U_empty': 2, 'T_good_V_empty': 0, 'T_missing_V_singleton_x': 1, 'T_x_internal_in_U': 0}\nCASE near_K4_minus_edge: n=4 X=(1,) C=14 H=12 D=2 convD=0 E=2 A_X=0 correction=2\n  cycle-cut: 14 covers, 14 targets, 0 collisions, both inverses checked; pair-swap: 12 sources, 12 targets, 0 collisions, both inverses checked\n  near-universal boundary counts: {'A_P_empty': 4, 'A_Q_empty': 4, 'A_swap_branch': 4, 'T_good_U_empty': 6, 'T_good_V_empty': 2, 'T_missing_V_singleton_x': 2, 'T_x_internal_in_U': 2}\nCASE near_K2_3: n=5 X=(1,) C=19 H=12 D=7 convD=7 E=0 A_X=0 correction=0\n  cycle-cut: 19 covers, 19 targets, 0 collisions, both inverses checked; pair-swap: 12 sources, 12 targets, 0 collisions, both inverses checked\n  near-universal boundary counts: {'A_P_empty': 0, 'A_Q_empty': 0, 'A_swap_branch': 0, 'T_good_U_empty': 0, 'T_good_V_empty': 0, 'T_missing_V_singleton_x': 0, 'T_x_internal_in_U': 6}\nCASE near_disconnected_B: n=6 X=(1,) C=28 H=4 D=24 convD=24 E=0 A_X=0 correction=0\n  cycle-cut: 28 covers, 28 targets, 0 collisions, both inverses checked; pair-swap: 4 sources, 4 targets, 0 collisions, both inverses checked\n  near-universal boundary counts: {'A_P_empty': 0, 'A_Q_empty': 0, 'A_swap_branch': 2, 'T_good_U_empty': 0, 'T_good_V_empty': 0, 'T_missing_V_singleton_x': 0, 'T_x_internal_in_U': 0}\nCASE near_C5_base: n=6 X=(1,) C=75 H=52 D=23 convD=21 E=2 A_X=0 correction=2\n  cycle-cut: 75 covers, 75 targets, 0 collisions, both inverses checked; pair-swap: 52 sources, 52 targets, 0 collisions, both inverses checked\n  near-universal boundary counts: {'A_P_empty': 8, 'A_Q_empty': 8, 'A_swap_branch': 12, 'T_good_U_empty': 10, 'T_good_V_empty': 6, 'T_missing_V_singleton_x': 2, 'T_x_internal_in_U': 14}\nCASE near_asymmetric_B: n=7 X=(1,) C=211 H=78 D=133 convD=129 E=4 A_X=0 correction=4\n  cycle-cut: 211 covers, 211 targets, 0 collisions, both inverses checked; pair-swap: 78 sources, 78 targets, 0 collisions, both inverses checked\n  near-universal boundary counts: {'A_P_empty': 5, 'A_Q_empty': 5, 'A_swap_branch': 19, 'T_good_U_empty': 6, 'T_good_V_empty': 4, 'T_missing_V_singleton_x': 4, 'T_x_internal_in_U': 20}\nCASE universal_K1: n=1 X=() C=1 H=1 D=0 convD=0 E=0 A_X=0 correction=0\n  cycle-cut: 1 covers, 1 targets, 0 collisions, both inverses checked; pair-swap: 1 sources, 1 targets, 0 collisions, both inverses checked\nCASE universal_K2: n=2 X=() C=2 H=2 D=0 convD=0 E=0 A_X=0 correction=0\n  cycle-cut: 2 covers, 2 targets, 0 collisions, both inverses checked; pair-swap: 2 sources, 2 targets, 0 collisions, both inverses checked\nCASE universal_two_disjoint_edges: n=5 X=() C=20 H=8 D=12 convD=12 E=0 A_X=0 correction=0\n  cycle-cut: 20 covers, 20 targets, 0 collisions, both inverses checked; pair-swap: 8 sources, 8 targets, 0 collisions, both inverses checked\nCASE universal_C5_base: n=6 X=() C=108 H=80 D=28 convD=28 E=0 A_X=0 correction=0\n  cycle-cut: 108 covers, 108 targets, 0 collisions, both inverses checked; pair-swap: 80 sources, 80 targets, 0 collisions, both inverses checked\nCASE general_n4_two_missing: n=4 X=(1, 2) C=8 H=4 D=4 convD=0 E=4 A_X=0 correction=4\n  cycle-cut: 8 covers, 8 targets, 0 collisions, both inverses checked; pair-swap: 4 sources, 4 targets, 0 collisions, both inverses checked\nP5 nonzero (S, c_X(S), D(B-S)) terms: [((), 1, 4), ((3,), 1, 2), ((4,), 1, 2)]\nCASE general_P5_middle: n=5 X=(1, 2) C=8 H=2 D=6 convD=8 E=0 A_X=2 correction=-2\n  cycle-cut: 8 covers, 8 targets, 0 collisions, both inverses checked; pair-swap: 0 sources, 0 targets, 0 collisions, both inverses checked\nCASE general_C5: n=5 X=(2, 3) C=13 H=10 D=3 convD=5 E=0 A_X=2 correction=-2\n  cycle-cut: 13 covers, 13 targets, 0 collisions, both inverses checked; pair-swap: 8 sources, 8 targets, 0 collisions, both inverses checked\nCASE general_dense_two_missing: n=6 X=(1, 2) C=336 H=288 D=48 convD=0 E=72 A_X=24 correction=48\n  cycle-cut: 336 covers, 336 targets, 0 collisions, both inverses checked; pair-swap: 264 sources, 264 targets, 0 collisions, both inverses checked\nCASE general_C5_three_missing: n=6 X=(1, 2, 5) C=31 H=16 D=15 convD=11 E=8 A_X=4 correction=4\n  cycle-cut: 31 covers, 31 targets, 0 collisions, both inverses checked; pair-swap: 12 sources, 12 targets, 0 collisions, both inverses checked\nCASE general_isolated_v_K3: n=4 X=(1, 2, 3) C=6 H=0 D=6 convD=0 E=6 A_X=0 correction=6\n  cycle-cut: 6 covers, 6 targets, 0 collisions, both inverses checked; pair-swap: 0 sources, 0 targets, 0 collisions, both inverses checked\nNEAR-UNIVERSAL aggregate boundary coverage: {'A_P_empty': 18, 'A_Q_empty': 18, 'A_swap_branch': 38, 'T_good_U_empty': 24, 'T_good_V_empty': 12, 'T_missing_V_singleton_x': 10, 'T_x_internal_in_U': 42}\nCORE complement_path7: complement peel (vertex,current degree)=[(0, 1), (1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (6, 0)] core=() restricted identities=127 P(G)=True P(core)=True induced subsets=128/1\nCORE complement_star7: complement peel (vertex,current degree)=[(1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (0, 1), (6, 0)] core=() restricted identities=127 P(G)=True P(core)=True induced subsets=128/1\nCORE complement_triangle_tail_isolate: complement peel (vertex,current degree)=[(5, 1), (4, 1), (3, 1), (6, 0)] core=(0, 1, 2) restricted identities=120 P(G)=True P(core)=True induced subsets=128/8\nCORE complement_C4_tail_isolate: complement peel (vertex,current degree)=[(5, 1), (4, 1), (6, 0)] core=(0, 1, 2, 3) restricted identities=112 P(G)=True P(core)=True induced subsets=128/16\nMINIMAL-ORDER ARGUMENT: A_X nonempty requires two disjoint path\nsegments of lengths at least 2, hence n >= 5; the explicit P5\nwitness attains n=5 with E=0, A_X=2, correction=-2.\nSUMMARY: 17 fixed map/count graphs; 884 cycle-cover objects; 539 pair-map sources; 4 fixed core graphs; 486 restricted hereditary identities.\nRESULT: all listed object/inverse/collision/count assertions passed.\nLIMIT: finite checks supplement the mathematical review; they do not\nprove the all-graph inequality, shared-capacity claims, or formalization.\n",
+      "stderr": ""
+    }
+  ],
+  "integrity": {
+    "parent": "be77b0319971dd60082dd3390b81e31191ef9334",
+    "head": "be77b0319971dd60082dd3390b81e31191ef9334",
+    "branch": "narayanan-01-20261201",
+    "tracked_parent_files": 233,
+    "protected_tracked_compared": 231,
+    "authorized_changed_tracked": [
+      "HANDOFF.md",
+      "research/NARAYANAN_01_STATUS.md"
+    ],
+    "new_tracked": [],
+    "untracked": [
+      "audit/narayanan01/round6/README.md",
+      "audit/narayanan01/round6/REVIEW_INPUT_SHA256SUMS.txt",
+      "audit/narayanan01/round6/initial_state.json",
+      "audit/narayanan01/round6/review_main/SHA256SUMS.txt",
+      "audit/narayanan01/round6/review_main/check.py",
+      "audit/narayanan01/round6/review_main/review.md",
+      "audit/narayanan01/round6/review_main/stdout.txt",
+      "audit/narayanan01/round6/review_merge/SHA256SUMS.txt",
+      "audit/narayanan01/round6/review_merge/check.py",
+      "audit/narayanan01/round6/review_merge/review.md",
+      "audit/narayanan01/round6/review_merge/stdout.txt",
+      "audit/narayanan01/round6/review_vertex/SHA256SUMS.txt",
+      "audit/narayanan01/round6/review_vertex/check.py",
+      "audit/narayanan01/round6/review_vertex/review.md",
+      "audit/narayanan01/round6/review_vertex/stdout.txt",
+      "research/NARAYANAN_01_MERGE_AND_MATCHING.md",
+      "research/NARAYANAN_01_NEAR_UNIVERSAL_REDUCTION.md",
+      "research/NARAYANAN_01_TRIANGLE_EVEN_RESIDUAL.md"
+    ],
+    "unauthorized_mutations": [],
+    "historical_tail": {
+      "bytes": 16619,
+      "sha256": "1791c4e6d0f0ef09ceffb5e297e3a596acf4c97ae1da5e2e76565fcfc43641b4",
+      "equal_parent": true
+    },
+    "exact_target_section": {
+      "bytes": 1237,
+      "sha256": "9811081f9a210cc6b37fc58f57c14f67929c889a4eeeab9291965e91c5990581",
+      "equal_parent": true,
+      "inherited_wording": "Fixed points and edge transpositions are legal on the left-hand permanent count."
+    },
+    "lean_sha256": "7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9",
+    "relative_links": {
+      "checked_files": [
+        "HANDOFF.md",
+        "research/NARAYANAN_01_STATUS.md",
+        "research/NARAYANAN_01_TRIANGLE_EVEN_RESIDUAL.md",
+        "research/NARAYANAN_01_MERGE_AND_MATCHING.md",
+        "research/NARAYANAN_01_NEAR_UNIVERSAL_REDUCTION.md",
+        "audit/narayanan01/round6/README.md",
+        "audit/narayanan01/round6/review_main/review.md",
+        "audit/narayanan01/round6/review_merge/review.md",
+        "audit/narayanan01/round6/review_vertex/review.md"
+      ],
+      "relative_link_occurrences": 48,
+      "missing": [
+        {
+          "file": "HANDOFF.md",
+          "line": 255,
+          "link": "research/CRIM4_COMPOSITION_GAME.md",
+          "resolved": "research/CRIM4_COMPOSITION_GAME.md",
+          "category": "inherited_historical_CRIM_link"
+        },
+        {
+          "file": "HANDOFF.md",
+          "line": 275,
+          "link": "research/CRIM4_ONE_DOMINO_OPTIONS.md",
+          "resolved": "research/CRIM4_ONE_DOMINO_OPTIONS.md",
+          "category": "inherited_historical_CRIM_link"
+        },
+        {
+          "file": "HANDOFF.md",
+          "line": 327,
+          "link": "research/CRIM4_T_FAMILY_OPTION_AUDIT.md",
+          "resolved": "research/CRIM4_T_FAMILY_OPTION_AUDIT.md",
+          "category": "inherited_historical_CRIM_link"
+        },
+        {
+          "file": "audit/narayanan01/round6/README.md",
+          "line": 64,
+          "link": "verify_bundle/report.md",
+          "resolved": "audit/narayanan01/round6/verify_bundle/report.md",
+          "category": "prospective_release_artifact"
+        },
+        {
+          "file": "audit/narayanan01/round6/README.md",
+          "line": 64,
+          "link": "PUBLICATION_SHA256SUMS.txt",
+          "resolved": "audit/narayanan01/round6/PUBLICATION_SHA256SUMS.txt",
+          "category": "prospective_release_artifact"
+        }
+      ]
+    },
+    "review_manifests": [
+      {
+        "directory": "audit/narayanan01/round6/review_main",
+        "command": "sha256sum -c SHA256SUMS.txt",
+        "exit_code": 0,
+        "stdout": "review.md: OK\ncheck.py: OK\nstdout.txt: OK\n",
+        "stderr": ""
+      },
+      {
+        "directory": "audit/narayanan01/round6/review_merge",
+        "command": "sha256sum -c SHA256SUMS.txt",
+        "exit_code": 0,
+        "stdout": "check.py: OK\nreview.md: OK\nstdout.txt: OK\n",
+        "stderr": ""
+      },
+      {
+        "directory": "audit/narayanan01/round6/review_vertex",
+        "command": "sha256sum -c SHA256SUMS.txt",
+        "exit_code": 0,
+        "stdout": "review.md: OK\ncheck.py: OK\nstdout.txt: OK\n",
+        "stderr": ""
+      }
+    ],
+    "assertions": {
+      "head_is_expected_parent": true,
+      "branch_is_expected": true,
+      "unauthorized_mutations_empty": true,
+      "historical_tail_exact": true,
+      "historical_tail_equal_parent": true,
+      "exact_target_section_equal_parent": true,
+      "lean_hash_unchanged": true,
+      "relative_links_no_unexpected_current_missing": true,
+      "review_directory_manifests_valid": true
+    },
+    "all_tracked_comparisons": [
+      {
+        "path": ".github/workflows/gupta-d10-s5.yml",
+        "allowed_mutation": false,
+        "parent_sha256": "775fcf4c8c4474aa9bc8899b9310fe0032499a5d0bd63276051af93e689c9f23",
+        "current_sha256": "775fcf4c8c4474aa9bc8899b9310fe0032499a5d0bd63276051af93e689c9f23",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": ".github/workflows/lean.yml",
+        "allowed_mutation": false,
+        "parent_sha256": "79b973756b4b12df5b07e2bda18330440ac1bb76feef71c6aa373c057062a030",
+        "current_sha256": "79b973756b4b12df5b07e2bda18330440ac1bb76feef71c6aa373c057062a030",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "AI_DISCLOSURE.md",
+        "allowed_mutation": false,
+        "parent_sha256": "a48f7e1d689a1cdbddab4e89edbda65007bfef2dae5512740db71bbe534b4655",
+        "current_sha256": "a48f7e1d689a1cdbddab4e89edbda65007bfef2dae5512740db71bbe534b4655",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "Audit.lean",
+        "allowed_mutation": false,
+        "parent_sha256": "8fa0f0edd3b28803edeeabd7eecd3c97398809664ca43f70e3296aa6a4964c2d",
+        "current_sha256": "8fa0f0edd3b28803edeeabd7eecd3c97398809664ca43f70e3296aa6a4964c2d",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "FORMALIZATION.md",
+        "allowed_mutation": false,
+        "parent_sha256": "baa5ba982f39af5d99100427edb67eb2617ad1ab636998ed44d1ea505fe0f282",
+        "current_sha256": "baa5ba982f39af5d99100427edb67eb2617ad1ab636998ed44d1ea505fe0f282",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "HANDOFF.md",
+        "allowed_mutation": true,
+        "parent_sha256": "fec60e4b246e7bfa906f85a5bbe702940b1ad75737bb0a37be4accab219cf78f",
+        "current_sha256": "eff33b74a072f9cd8d2b78146c877f691827d4307abb139838ab54ee7a668d6e",
+        "bytes_equal": false,
+        "mode_equal": true
+      },
+      {
+        "path": "LEAN_CI_TRIGGER.md",
+        "allowed_mutation": false,
+        "parent_sha256": "e9d72a2c65147d93af622ca97dc72d4d7386cff72808c0c87e78aaebf219769b",
+        "current_sha256": "e9d72a2c65147d93af622ca97dc72d4d7386cff72808c0c87e78aaebf219769b",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "LEAN_FORMALIZATION_SCOPE.md",
+        "allowed_mutation": false,
+        "parent_sha256": "8b7a0c6843a1c02ba57c2997219b817287deb578457f5baedc4b770c29572ee0",
+        "current_sha256": "8b7a0c6843a1c02ba57c2997219b817287deb578457f5baedc4b770c29572ee0",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "Main.lean",
+        "allowed_mutation": false,
+        "parent_sha256": "97c41d8e7796901625fdc3861a4ef481d466f51ad61a018db3839b51938bc6f7",
+        "current_sha256": "97c41d8e7796901625fdc3861a4ef481d466f51ad61a018db3839b51938bc6f7",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "Narayanan01.lean",
+        "allowed_mutation": false,
+        "parent_sha256": "7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9",
+        "current_sha256": "7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "README.md",
+        "allowed_mutation": false,
+        "parent_sha256": "c18f7f6076138c308e10c24c29f338549908b62465346d9ef3d2e8b34f102dbe",
+        "current_sha256": "c18f7f6076138c308e10c24c29f338549908b62465346d9ef3d2e8b34f102dbe",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "RESEARCH_CHECKPOINT_2026-11-29.md",
+        "allowed_mutation": false,
+        "parent_sha256": "77c1464b3a8e8a19ad00f160dc0f00e13c41c04a4fc1d1e69c0b7cbfcda8ef03",
+        "current_sha256": "77c1464b3a8e8a19ad00f160dc0f00e13c41c04a4fc1d1e69c0b7cbfcda8ef03",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "RESEARCH_PROTOCOL_24H.md",
+        "allowed_mutation": false,
+        "parent_sha256": "b68a1742f74c0285833df0d6f01b703da46996d1042ade99eb93060b4727be1c",
+        "current_sha256": "b68a1742f74c0285833df0d6f01b703da46996d1042ade99eb93060b4727be1c",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "STATUS.md",
+        "allowed_mutation": false,
+        "parent_sha256": "79f7e7eae68d722b43f6ff0a1ace875d3d313fe4448f984f7aa9734b33166135",
+        "current_sha256": "79f7e7eae68d722b43f6ff0a1ace875d3d313fe4448f984f7aa9734b33166135",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "VERIFICATION_SUMMARY_ZH.md",
+        "allowed_mutation": false,
+        "parent_sha256": "9e07436724df15ef81004e0e83e1a31c8d47d3b5f0724bf2aaa48be1d60f73ec",
+        "current_sha256": "9e07436724df15ef81004e0e83e1a31c8d47d3b5f0724bf2aaa48be1d60f73ec",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/README.md",
+        "allowed_mutation": false,
+        "parent_sha256": "cd97facfeeba38c9605a47713e6b8d5f4676d575d47a3254ef9fe0c8da86d70d",
+        "current_sha256": "cd97facfeeba38c9605a47713e6b8d5f4676d575d47a3254ef9fe0c8da86d70d",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/REVIEW.md",
+        "allowed_mutation": false,
+        "parent_sha256": "94c2b4e80fef7b0e24e27d46599ddf76c0fe05ddbdf1dac78a3b8b1c0380ea97",
+        "current_sha256": "94c2b4e80fef7b0e24e27d46599ddf76c0fe05ddbdf1dac78a3b8b1c0380ea97",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/axiom_gate_probe_results.json",
+        "allowed_mutation": false,
+        "parent_sha256": "4d8bcc64e24a0e0103627521e9d31405cb2c4b58004cf8930a1ccf0e076a55ff",
+        "current_sha256": "4d8bcc64e24a0e0103627521e9d31405cb2c4b58004cf8930a1ccf0e076a55ff",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/ci_run_46169670974_job_141055000712.log",
+        "allowed_mutation": false,
+        "parent_sha256": "d11a146defb211d446cc4bf6f9070f52ca0ca1f20bdc031b32df717220c05a47",
+        "current_sha256": "d11a146defb211d446cc4bf6f9070f52ca0ca1f20bdc031b32df717220c05a47",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/ci_run_46169670974_jobs.json",
+        "allowed_mutation": false,
+        "parent_sha256": "67fe30d98813398afa1219472d8dfdcbb6f3f31c8eb2e5aad9cdbcf5294d1064",
+        "current_sha256": "67fe30d98813398afa1219472d8dfdcbb6f3f31c8eb2e5aad9cdbcf5294d1064",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/ci_run_46170045554_job_141056173718.log",
+        "allowed_mutation": false,
+        "parent_sha256": "2c68c806f496603e962d93aa22937f84b58e2417d395729151d009caae153ec7",
+        "current_sha256": "2c68c806f496603e962d93aa22937f84b58e2417d395729151d009caae153ec7",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/ci_run_46170045554_jobs.json",
+        "allowed_mutation": false,
+        "parent_sha256": "8ea3d1dd02166a0e88d9fd245ee00807cca282739a7347d77dee2ce3b2671279",
+        "current_sha256": "8ea3d1dd02166a0e88d9fd245ee00807cca282739a7347d77dee2ce3b2671279",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/ci_run_46170355328_job_141057133228.log",
+        "allowed_mutation": false,
+        "parent_sha256": "ee9db29e5190284f048b42906e1e0a967e05da351b6232e1295b351a8df3cfdf",
+        "current_sha256": "ee9db29e5190284f048b42906e1e0a967e05da351b6232e1295b351a8df3cfdf",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/ci_run_46170355328_jobs.json",
+        "allowed_mutation": false,
+        "parent_sha256": "8ac85687e1bd1cbed7014fa458808a836e7264d0e7cf5c8b318f67843c21bac0",
+        "current_sha256": "8ac85687e1bd1cbed7014fa458808a836e7264d0e7cf5c8b318f67843c21bac0",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/enumerated_solutions.json",
+        "allowed_mutation": false,
+        "parent_sha256": "22823ac073b28ebff7f77a6f63492b3ad0e490e6610c9252fa9cc2cabc9500a5",
+        "current_sha256": "22823ac073b28ebff7f77a6f63492b3ad0e490e6610c9252fa9cc2cabc9500a5",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/exact_check_results.json",
+        "allowed_mutation": false,
+        "parent_sha256": "3a338d4a30580eb99bcc0a37f4c5d5a540e5b547fa539737a6eae64957dc4085",
+        "current_sha256": "3a338d4a30580eb99bcc0a37f4c5d5a540e5b547fa539737a6eae64957dc4085",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/fresh_statement_review_v3.md",
+        "allowed_mutation": false,
+        "parent_sha256": "d720e0cd672fc00668d2bd00b32221371f84a2457878b444beac12ba9003abef",
+        "current_sha256": "d720e0cd672fc00668d2bd00b32221371f84a2457878b444beac12ba9003abef",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/independent_exact_checks.py",
+        "allowed_mutation": false,
+        "parent_sha256": "d535f454cf5503f9884fc9b0f63e33f57d45bbe3a14114815c7a70f61129eb22",
+        "current_sha256": "d535f454cf5503f9884fc9b0f63e33f57d45bbe3a14114815c7a70f61129eb22",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/probe_axiom_gates.py",
+        "allowed_mutation": false,
+        "parent_sha256": "448ee4445d7e1a942c7c1cedfb43c9276cfe456174e2452b86ad8322b8895439",
+        "current_sha256": "448ee4445d7e1a942c7c1cedfb43c9276cfe456174e2452b86ad8322b8895439",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/remote_frozen/.github/workflows/lean.yml",
+        "allowed_mutation": false,
+        "parent_sha256": "57ad2c27524f74d0e2d0631dd53614ebbbdac867eb3ca3f52c92c57d8d6a4a32",
+        "current_sha256": "57ad2c27524f74d0e2d0631dd53614ebbbdac867eb3ca3f52c92c57d8d6a4a32",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/remote_frozen/Audit.lean",
+        "allowed_mutation": false,
+        "parent_sha256": "7077fe65f2e0c0b3c98958d0d8a3e607e48b8ec071c8929973aa555257a6c5a2",
+        "current_sha256": "7077fe65f2e0c0b3c98958d0d8a3e607e48b8ec071c8929973aa555257a6c5a2",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/remote_frozen/FORMALIZATION.md",
+        "allowed_mutation": false,
+        "parent_sha256": "073e134c34aedcc4d90e02299d09711560967147daa4910071cad04cc52b716d",
+        "current_sha256": "073e134c34aedcc4d90e02299d09711560967147daa4910071cad04cc52b716d",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/remote_frozen/Main.lean",
+        "allowed_mutation": false,
+        "parent_sha256": "ca10d889038dcf706f96684791765b38e1e7ce755cf7f55d827df2ea2d8420ed",
+        "current_sha256": "ca10d889038dcf706f96684791765b38e1e7ce755cf7f55d827df2ea2d8420ed",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/remote_frozen/STATUS.md",
+        "allowed_mutation": false,
+        "parent_sha256": "065ccec01f97e9d24147e5db10b00cbab28fefaca4f7ea94d016376a40c1a1eb",
+        "current_sha256": "065ccec01f97e9d24147e5db10b00cbab28fefaca4f7ea94d016376a40c1a1eb",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/remote_frozen/lake-manifest.json",
+        "allowed_mutation": false,
+        "parent_sha256": "3837846c821d2c9c1497a26a6c047801c314e6e41ff255e1c1858c27f7092249",
+        "current_sha256": "3837846c821d2c9c1497a26a6c047801c314e6e41ff255e1c1858c27f7092249",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/remote_frozen/lakefile.lean",
+        "allowed_mutation": false,
+        "parent_sha256": "dc03a97b1f9d3c8519e572c9c0b064880bbfaa64fef436718c4fa4930c02be79",
+        "current_sha256": "dc03a97b1f9d3c8519e572c9c0b064880bbfaa64fef436718c4fa4930c02be79",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/remote_frozen/lean-toolchain",
+        "allowed_mutation": false,
+        "parent_sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+        "current_sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/remote_manifest.json",
+        "allowed_mutation": false,
+        "parent_sha256": "79e7db08d04d12b041376d632fb4e3be429dd5cc85b271a4e7c370b6d1f23c42",
+        "current_sha256": "79e7db08d04d12b041376d632fb4e3be429dd5cc85b271a4e7c370b6d1f23c42",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/review_evidence_sha256.json",
+        "allowed_mutation": false,
+        "parent_sha256": "094bcf4b89f9ea9efd441c7a272f1973119ed64517809569b4c46066b2eb0879",
+        "current_sha256": "094bcf4b89f9ea9efd441c7a272f1973119ed64517809569b4c46066b2eb0879",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/review_initial_ca10d8.md",
+        "allowed_mutation": false,
+        "parent_sha256": "86ba76a32e201ebe1fb5996166e84c4a3c63571eae3fd0ef54a510eac8a57554",
+        "current_sha256": "86ba76a32e201ebe1fb5996166e84c4a3c63571eae3fd0ef54a510eac8a57554",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/review_revision2_a2dae8.md",
+        "allowed_mutation": false,
+        "parent_sha256": "fdc9af75c71af01905c7d7009790db4d639bd51f7546150975c3047493053d57",
+        "current_sha256": "fdc9af75c71af01905c7d7009790db4d639bd51f7546150975c3047493053d57",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/review_revision3_97c41d8.md",
+        "allowed_mutation": false,
+        "parent_sha256": "94c2b4e80fef7b0e24e27d46599ddf76c0fe05ddbdf1dac78a3b8b1c0380ea97",
+        "current_sha256": "94c2b4e80fef7b0e24e27d46599ddf76c0fe05ddbdf1dac78a3b8b1c0380ea97",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/revision2_frozen/.github/workflows/lean.yml",
+        "allowed_mutation": false,
+        "parent_sha256": "79b973756b4b12df5b07e2bda18330440ac1bb76feef71c6aa373c057062a030",
+        "current_sha256": "79b973756b4b12df5b07e2bda18330440ac1bb76feef71c6aa373c057062a030",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/revision2_frozen/Audit.lean",
+        "allowed_mutation": false,
+        "parent_sha256": "8fa0f0edd3b28803edeeabd7eecd3c97398809664ca43f70e3296aa6a4964c2d",
+        "current_sha256": "8fa0f0edd3b28803edeeabd7eecd3c97398809664ca43f70e3296aa6a4964c2d",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/revision2_frozen/Main.lean",
+        "allowed_mutation": false,
+        "parent_sha256": "a2dae84c0632e6ea9fdf3a144d64c5e91d94eae63cdda8de6a380a0cf5dfad4d",
+        "current_sha256": "a2dae84c0632e6ea9fdf3a144d64c5e91d94eae63cdda8de6a380a0cf5dfad4d",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/revision2_manifest.json",
+        "allowed_mutation": false,
+        "parent_sha256": "176e1c649a2f95c30a53c026a1b1a1708c58b68820b305f0117187e973e29c77",
+        "current_sha256": "176e1c649a2f95c30a53c026a1b1a1708c58b68820b305f0117187e973e29c77",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/revision3_ci_verification.json",
+        "allowed_mutation": false,
+        "parent_sha256": "21f40e77d66428cf80193eec661730473300476caf0afe69c50ff10a2212e987",
+        "current_sha256": "21f40e77d66428cf80193eec661730473300476caf0afe69c50ff10a2212e987",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/revision3_frozen/.github/workflows/lean.yml",
+        "allowed_mutation": false,
+        "parent_sha256": "79b973756b4b12df5b07e2bda18330440ac1bb76feef71c6aa373c057062a030",
+        "current_sha256": "79b973756b4b12df5b07e2bda18330440ac1bb76feef71c6aa373c057062a030",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/revision3_frozen/Audit.lean",
+        "allowed_mutation": false,
+        "parent_sha256": "8fa0f0edd3b28803edeeabd7eecd3c97398809664ca43f70e3296aa6a4964c2d",
+        "current_sha256": "8fa0f0edd3b28803edeeabd7eecd3c97398809664ca43f70e3296aa6a4964c2d",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/revision3_frozen/Main.lean",
+        "allowed_mutation": false,
+        "parent_sha256": "97c41d8e7796901625fdc3861a4ef481d466f51ad61a018db3839b51938bc6f7",
+        "current_sha256": "97c41d8e7796901625fdc3861a4ef481d466f51ad61a018db3839b51938bc6f7",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/revision3_frozen/lake-manifest.json",
+        "allowed_mutation": false,
+        "parent_sha256": "3837846c821d2c9c1497a26a6c047801c314e6e41ff255e1c1858c27f7092249",
+        "current_sha256": "3837846c821d2c9c1497a26a6c047801c314e6e41ff255e1c1858c27f7092249",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/revision3_frozen/lakefile.lean",
+        "allowed_mutation": false,
+        "parent_sha256": "dc03a97b1f9d3c8519e572c9c0b064880bbfaa64fef436718c4fa4930c02be79",
+        "current_sha256": "dc03a97b1f9d3c8519e572c9c0b064880bbfaa64fef436718c4fa4930c02be79",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/revision3_frozen/lean-toolchain",
+        "allowed_mutation": false,
+        "parent_sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+        "current_sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/revision3_manifest.json",
+        "allowed_mutation": false,
+        "parent_sha256": "fd38a76fbd689de1caec6f689d422372d4a7673037d7fac46e3d5493772a43bf",
+        "current_sha256": "fd38a76fbd689de1caec6f689d422372d4a7673037d7fac46e3d5493772a43bf",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/full_statement/verify_successful_ci_evidence.py",
+        "allowed_mutation": false,
+        "parent_sha256": "8ee5c91876093e346e188174b78376912c56663084b7ac9caa441d6fea0bfe47",
+        "current_sha256": "8ee5c91876093e346e188174b78376912c56663084b7ac9caa441d6fea0bfe47",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/lean/CI_RUN_14.md",
+        "allowed_mutation": false,
+        "parent_sha256": "5ff164397b8f454c1ad6751d21f8aa78f28800379d093e3edbcec1ca1aae9796",
+        "current_sha256": "5ff164397b8f454c1ad6751d21f8aa78f28800379d093e3edbcec1ca1aae9796",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/lean/CI_RUN_17.md",
+        "allowed_mutation": false,
+        "parent_sha256": "c7db1b970e56b9c53cba7cb27ec11ae359be57a7e278cc609b2d5b8301e15c4a",
+        "current_sha256": "c7db1b970e56b9c53cba7cb27ec11ae359be57a7e278cc609b2d5b8301e15c4a",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/lean/CI_RUN_47_EXCERPT.log",
+        "allowed_mutation": false,
+        "parent_sha256": "b3acab35964070f239c0a5052084f6782c24e32dcbfe36bffbcb97f26602d5ea",
+        "current_sha256": "b3acab35964070f239c0a5052084f6782c24e32dcbfe36bffbcb97f26602d5ea",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/lean/SHA256SUMS.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "80c70cda6d964315b263f4f1bfe8ef52173a2be80ecabda2a545f3655102520b",
+        "current_sha256": "80c70cda6d964315b263f4f1bfe8ef52173a2be80ecabda2a545f3655102520b",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/PUBLICATION_SHA256SUMS.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "39e5a83f1411fd8faa38e3a5321dd8e363783aa4d5a40a6c24b1ea065f955334",
+        "current_sha256": "39e5a83f1411fd8faa38e3a5321dd8e363783aa4d5a40a6c24b1ea065f955334",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/REVIEW.md",
+        "allowed_mutation": false,
+        "parent_sha256": "5c8b85d349eee6993202a2d7d4f39a82e59fd2c6de70d06fdf11df5b85ce8d92",
+        "current_sha256": "5c8b85d349eee6993202a2d7d4f39a82e59fd2c6de70d06fdf11df5b85ce8d92",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/check_join_identities.py",
+        "allowed_mutation": false,
+        "parent_sha256": "340360a01a79e26ea8fac8950337294832f1dba5c356fece8bd6d3527e597765",
+        "current_sha256": "340360a01a79e26ea8fac8950337294832f1dba5c356fece8bd6d3527e597765",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/complement_cycles.py",
+        "allowed_mutation": false,
+        "parent_sha256": "bbc75cb1a842f9b7927aaa1ff5ee998635d156e83e64c88c55b5f5301366470f",
+        "current_sha256": "bbc75cb1a842f9b7927aaa1ff5ee998635d156e83e64c88c55b5f5301366470f",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/frozen/NARAYANAN_01_JOIN_CLOSURE.author.md",
+        "allowed_mutation": false,
+        "parent_sha256": "b075d67342089e5994b1aa19cc6c472c53516a7e9be497000a664eb5aef23cf8",
+        "current_sha256": "b075d67342089e5994b1aa19cc6c472c53516a7e9be497000a664eb5aef23cf8",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/initial_state.json",
+        "allowed_mutation": false,
+        "parent_sha256": "2f495efc6134094b968c45bff6ddd77071c72d0c8da141ca9a3b22ebdca3729a",
+        "current_sha256": "2f495efc6134094b968c45bff6ddd77071c72d0c8da141ca9a3b22ebdca3729a",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/join_notation_clarification.diff",
+        "allowed_mutation": false,
+        "parent_sha256": "6de0c00bee91275eab961c0903647c099e2e8a544eba708fad2bb1ada16ac729",
+        "current_sha256": "6de0c00bee91275eab961c0903647c099e2e8a544eba708fad2bb1ada16ac729",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/lean_axioms.lean",
+        "allowed_mutation": false,
+        "parent_sha256": "b231a5f7ff293215590c3edb323f75a7fab2c336bbcb7471d8edcb8f773b9712",
+        "current_sha256": "b231a5f7ff293215590c3edb323f75a7fab2c336bbcb7471d8edcb8f773b9712",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/lean_check.sh",
+        "allowed_mutation": false,
+        "parent_sha256": "988b568cce485d8e8d9e863a0cdbd6ccdea3b63136f96e6a36500e531cfbfa2f",
+        "current_sha256": "988b568cce485d8e8d9e863a0cdbd6ccdea3b63136f96e6a36500e531cfbfa2f",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/lean_compile.log",
+        "allowed_mutation": false,
+        "parent_sha256": "f5931096babb62d5976ae471f1df62f97e00b137f724c554b878ea31388150c0",
+        "current_sha256": "f5931096babb62d5976ae471f1df62f97e00b137f724c554b878ea31388150c0",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/lean_environment.md",
+        "allowed_mutation": false,
+        "parent_sha256": "9d3dc0c8d13bf9be1f7badef61fa14f8e0cb83e95ccb05c177f4490fdc1a51e5",
+        "current_sha256": "9d3dc0c8d13bf9be1f7badef61fa14f8e0cb83e95ccb05c177f4490fdc1a51e5",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/review_complement/SHA256SUMS.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "8f866a62bde322b97e04f7e8bd2b11dec7f59e0aaad86ab0d7f9862fdda96a35",
+        "current_sha256": "8f866a62bde322b97e04f7e8bd2b11dec7f59e0aaad86ab0d7f9862fdda96a35",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/review_complement/author_public_execution.log",
+        "allowed_mutation": false,
+        "parent_sha256": "30e189042de6f5e38473ad4408fd8495df04fe6176feb8e4d4ee65ca29931d96",
+        "current_sha256": "30e189042de6f5e38473ad4408fd8495df04fe6176feb8e4d4ee65ca29931d96",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/review_complement/execution.log",
+        "allowed_mutation": false,
+        "parent_sha256": "4d464a73ad8001649effd3261b837fd410118f1281e42ee03a25dfe44bdea1df",
+        "current_sha256": "4d464a73ad8001649effd3261b837fd410118f1281e42ee03a25dfe44bdea1df",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/review_complement/execution_attempt_1.log",
+        "allowed_mutation": false,
+        "parent_sha256": "5fdf03370ed63b1b2dedd0118d4951d5f133b8c2c8d7070fb8769d90bf137a26",
+        "current_sha256": "5fdf03370ed63b1b2dedd0118d4951d5f133b8c2c8d7070fb8769d90bf137a26",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/review_complement/independent_checks.py",
+        "allowed_mutation": false,
+        "parent_sha256": "b0d59236a610158f7c8543e9081ee9c9a8638beb184eba361b049c80ee20e77a",
+        "current_sha256": "b0d59236a610158f7c8543e9081ee9c9a8638beb184eba361b049c80ee20e77a",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/review_complement/results.json",
+        "allowed_mutation": false,
+        "parent_sha256": "789fff3644eb77acb25c7a8f1457917a2aefb31019ced291765e14fb4fdc03f9",
+        "current_sha256": "789fff3644eb77acb25c7a8f1457917a2aefb31019ced291765e14fb4fdc03f9",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/review_complement/review_report.md",
+        "allowed_mutation": false,
+        "parent_sha256": "b5159b361edf943f30eb8f9990639efb4677f5f8dca579812fa0accc29a02722",
+        "current_sha256": "b5159b361edf943f30eb8f9990639efb4677f5f8dca579812fa0accc29a02722",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/review_join/SHA256SUMS.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "257371a470ba2f01e95d6cf977fa465006e7446e0b7fd12ba08a509c47062d64",
+        "current_sha256": "257371a470ba2f01e95d6cf977fa465006e7446e0b7fd12ba08a509c47062d64",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/review_join/author_execution.log",
+        "allowed_mutation": false,
+        "parent_sha256": "f3631af254ae0a510cbbe6e812f155378ace3f0b7b163cbce0e5f31d6670505f",
+        "current_sha256": "f3631af254ae0a510cbbe6e812f155378ace3f0b7b163cbce0e5f31d6670505f",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/review_join/execution.log",
+        "allowed_mutation": false,
+        "parent_sha256": "4890ca4d0b9807df0aadea706be543d302e7d471f7e3185519b7582b4f69df78",
+        "current_sha256": "4890ca4d0b9807df0aadea706be543d302e7d471f7e3185519b7582b4f69df78",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/review_join/independent_verification.py",
+        "allowed_mutation": false,
+        "parent_sha256": "881635f6c0203a5a663e916ddda5d84116bc0da92f5641608fb8f9dd549e5472",
+        "current_sha256": "881635f6c0203a5a663e916ddda5d84116bc0da92f5641608fb8f9dd549e5472",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/review_join/publication_addendum.md",
+        "allowed_mutation": false,
+        "parent_sha256": "86c98882b096153cc9a453ec03c5d07ce0ed38e13d4b2d7e457965befebfe043",
+        "current_sha256": "86c98882b096153cc9a453ec03c5d07ce0ed38e13d4b2d7e457965befebfe043",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/review_join/review.md",
+        "allowed_mutation": false,
+        "parent_sha256": "b2c3e48d80ca18b5074ceb30e586552dd5f15fa9c94fee659adaf6aeef096ea8",
+        "current_sha256": "b2c3e48d80ca18b5074ceb30e586552dd5f15fa9c94fee659adaf6aeef096ea8",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/review_join/verification_results.json",
+        "allowed_mutation": false,
+        "parent_sha256": "922f83dee61ca70e68ee5df2522585ffeb132049375000fcb766dda1b7979852",
+        "current_sha256": "922f83dee61ca70e68ee5df2522585ffeb132049375000fcb766dda1b7979852",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/BUNDLE_VERIFICATION.md",
+        "allowed_mutation": false,
+        "parent_sha256": "2a0fb766de0df2dc369f1fb10862713269822540f4d4950cab9b1094dc7f9eec",
+        "current_sha256": "2a0fb766de0df2dc369f1fb10862713269822540f4d4950cab9b1094dc7f9eec",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/PUBLICATION_SHA256SUMS.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "b3da55da02ca267bd4249639d5f6e18f0e35b5add3cc67476240f3094236eb66",
+        "current_sha256": "b3da55da02ca267bd4249639d5f6e18f0e35b5add3cc67476240f3094236eb66",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/README.md",
+        "allowed_mutation": false,
+        "parent_sha256": "4aea5843220f98187a6c25ae35b72350cd5b3fc2f780394e78a3240c63879919",
+        "current_sha256": "4aea5843220f98187a6c25ae35b72350cd5b3fc2f780394e78a3240c63879919",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/VERIFY_INPUT_SHA256SUMS.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "dd6544684bf6e367257af016886be067f88fde5aec2936541dfb022dc0de6f94",
+        "current_sha256": "dd6544684bf6e367257af016886be067f88fde5aec2936541dfb022dc0de6f94",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/author_block/targeted_checks.py",
+        "allowed_mutation": false,
+        "parent_sha256": "ffacaf9f75d7448c13585670ce1e50578acef60af12da2457428fa657c54128e",
+        "current_sha256": "ffacaf9f75d7448c13585670ce1e50578acef60af12da2457428fa657c54128e",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/author_block/targeted_results.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "0304bfc1869cf44e6b9b9d736bc5846eb7d2ac20f5150bb26d65318c01b549bf",
+        "current_sha256": "0304bfc1869cf44e6b9b9d736bc5846eb7d2ac20f5150bb26d65318c01b549bf",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/bundle/REPORT.md",
+        "allowed_mutation": false,
+        "parent_sha256": "5a8a9eb001d2d484bcf328878e5379c7bc20ff170663dd9df1ea34b8def6f8ca",
+        "current_sha256": "5a8a9eb001d2d484bcf328878e5379c7bc20ff170663dd9df1ea34b8def6f8ca",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/bundle/SHA256SUMS.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "aa1c0cc328e6260bff5178872ce4ce364f4e1188bc5bc2bea68dcddc640c7927",
+        "current_sha256": "aa1c0cc328e6260bff5178872ce4ce364f4e1188bc5bc2bea68dcddc640c7927",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/bundle/relative_links.json",
+        "allowed_mutation": false,
+        "parent_sha256": "7ab9593c9b3c558235b644934bcaaa3f738dcb7bf1d2c7a26d82b1acdc1c23e6",
+        "current_sha256": "7ab9593c9b3c558235b644934bcaaa3f738dcb7bf1d2c7a26d82b1acdc1c23e6",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/bundle/reproduce.command.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "75da8e1b8f6d41ed1f607b29a6a5fa74f5e296c6321f28739ee31079a3d01f14",
+        "current_sha256": "75da8e1b8f6d41ed1f607b29a6a5fa74f5e296c6321f28739ee31079a3d01f14",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/bundle/reproduce.exitcode.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "current_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/bundle/reproduce.log",
+        "allowed_mutation": false,
+        "parent_sha256": "15bf2d743186d34f4b7c27517df6950676078d83e18786b9f2c182b8984d3e68",
+        "current_sha256": "15bf2d743186d34f4b7c27517df6950676078d83e18786b9f2c182b8984d3e68",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/bundle/reproduce.metadata.json",
+        "allowed_mutation": false,
+        "parent_sha256": "bd1aeb7328936c5bc00cedd571e1eee0d9b603a4097a8a8b1d3429ff3cc9f0d1",
+        "current_sha256": "bd1aeb7328936c5bc00cedd571e1eee0d9b603a4097a8a8b1d3429ff3cc9f0d1",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/bundle/reproduce.stderr.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "current_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/bundle/reproduce.stdout.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "fa357a3c4cbb7bd09f44d1f745127a949597b8984864dd39566a916da92e6ac9",
+        "current_sha256": "fa357a3c4cbb7bd09f44d1f745127a949597b8984864dd39566a916da92e6ac9",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/bundle/verification.exitcode.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "current_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/bundle/verification.log",
+        "allowed_mutation": false,
+        "parent_sha256": "bcd751c68a5667bf38e3d66e58c473df530bdde01bb6855f38e0796075600b93",
+        "current_sha256": "bcd751c68a5667bf38e3d66e58c473df530bdde01bb6855f38e0796075600b93",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/bundle/verification.stderr.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "current_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/bundle/verification.stdout.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "e1087c6c62b4205fecba35b5089fe867c17f74ebd1281b4621ce9d781f0b9def",
+        "current_sha256": "e1087c6c62b4205fecba35b5089fe867c17f74ebd1281b4621ce9d781f0b9def",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/bundle/verification_commands.json",
+        "allowed_mutation": false,
+        "parent_sha256": "dff406a3b43cf6c6d660b554ed7dfa24e7727a42cc3a9e2fffd548edac214fbd",
+        "current_sha256": "dff406a3b43cf6c6d660b554ed7dfa24e7727a42cc3a9e2fffd548edac214fbd",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/bundle/verification_initial.exitcode.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+        "current_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/bundle/verification_initial.stderr.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "80ddb420fdc5fd61365935c42261b3925a82f3ec3685276aea48f3c1decb52bc",
+        "current_sha256": "80ddb420fdc5fd61365935c42261b3925a82f3ec3685276aea48f3c1decb52bc",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/bundle/verification_initial.stdout.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "current_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/bundle/verification_results.json",
+        "allowed_mutation": false,
+        "parent_sha256": "e1087c6c62b4205fecba35b5089fe867c17f74ebd1281b4621ce9d781f0b9def",
+        "current_sha256": "e1087c6c62b4205fecba35b5089fe867c17f74ebd1281b4621ce9d781f0b9def",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/bundle/verify_bundle.py",
+        "allowed_mutation": false,
+        "parent_sha256": "db1cc1d7ff27bb9148be9aecfc19c01f4453d51aee0dcc283fa0a22df3afa12d",
+        "current_sha256": "db1cc1d7ff27bb9148be9aecfc19c01f4453d51aee0dcc283fa0a22df3afa12d",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/bundle/wrapper_binding.diff",
+        "allowed_mutation": false,
+        "parent_sha256": "e5eff9e1c47252567978f1bfd60d356ac0a8d6a8b331ccaa331c7f0679ca4449",
+        "current_sha256": "e5eff9e1c47252567978f1bfd60d356ac0a8d6a8b331ccaa331c7f0679ca4449",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/bundle/wrapper_capture.log",
+        "allowed_mutation": false,
+        "parent_sha256": "5289258b1bf42c6ec7cd9fb864502e1cb28728f1b7e0b476785f6401169ec9e1",
+        "current_sha256": "5289258b1bf42c6ec7cd9fb864502e1cb28728f1b7e0b476785f6401169ec9e1",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/frozen/block_recovery.author.md",
+        "allowed_mutation": false,
+        "parent_sha256": "ae463c30741fa49f427baeae58511419ffd51591ebc3c64eac58957e5e3ea563",
+        "current_sha256": "ae463c30741fa49f427baeae58511419ffd51591ebc3c64eac58957e5e3ea563",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/frozen/k4_certificate.author.md",
+        "allowed_mutation": false,
+        "parent_sha256": "be517e9a051fe75602c5b4a9628940753c1f82779822fa218e6996e856d8147c",
+        "current_sha256": "be517e9a051fe75602c5b4a9628940753c1f82779822fa218e6996e856d8147c",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/frozen/local_switching.author.md",
+        "allowed_mutation": false,
+        "parent_sha256": "b08be0bc6a270201dab28070a068099c9399d15148f85b8aacaada9ff69408ae",
+        "current_sha256": "b08be0bc6a270201dab28070a068099c9399d15148f85b8aacaada9ff69408ae",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/initial_state.json",
+        "allowed_mutation": false,
+        "parent_sha256": "766f2cff55e49e93374dd29d675e252ad3441f6a50b0e44d2d6cdb53e42a331f",
+        "current_sha256": "766f2cff55e49e93374dd29d675e252ad3441f6a50b0e44d2d6cdb53e42a331f",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/publication_edits.diff",
+        "allowed_mutation": false,
+        "parent_sha256": "cf30ff7c6bd26a93352d84b9171d3d533aac11cbf810f2f6e9f59d10ca108348",
+        "current_sha256": "cf30ff7c6bd26a93352d84b9171d3d533aac11cbf810f2f6e9f59d10ca108348",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/reproduce.py",
+        "allowed_mutation": false,
+        "parent_sha256": "54c88eca040b9a60024469044245d2e361a8d2ea45c5a38f1978dc89f7320fc4",
+        "current_sha256": "54c88eca040b9a60024469044245d2e361a8d2ea45c5a38f1978dc89f7320fc4",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/review_block/REVIEW.md",
+        "allowed_mutation": false,
+        "parent_sha256": "b0554587487a5012fcf200c3a8543e64e98be853f198d34475f4d5404a09486c",
+        "current_sha256": "b0554587487a5012fcf200c3a8543e64e98be853f198d34475f4d5404a09486c",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/review_block/independent_checks.py",
+        "allowed_mutation": false,
+        "parent_sha256": "3ef9e55144ec4bc303bd81a13601b847be2ea518a1919b0b661258509c526ba6",
+        "current_sha256": "3ef9e55144ec4bc303bd81a13601b847be2ea518a1919b0b661258509c526ba6",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/review_block/publication_addendum.md",
+        "allowed_mutation": false,
+        "parent_sha256": "c4fd93a6a85156293b0fbcdcbfe316fb9e6f56581950da81f56db599a5c0cbff",
+        "current_sha256": "c4fd93a6a85156293b0fbcdcbfe316fb9e6f56581950da81f56db599a5c0cbff",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/review_block/run.log",
+        "allowed_mutation": false,
+        "parent_sha256": "c1a202456a6f68a12acf8440d522cae08343b905a2aff318c4677a3715b6712f",
+        "current_sha256": "c1a202456a6f68a12acf8440d522cae08343b905a2aff318c4677a3715b6712f",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/review_k4/REVIEW.md",
+        "allowed_mutation": false,
+        "parent_sha256": "a5b3dd083ebc1caa164303e75785f41b2fdff5759bf2a336488d86c1039b3abe",
+        "current_sha256": "a5b3dd083ebc1caa164303e75785f41b2fdff5759bf2a336488d86c1039b3abe",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/review_k4/publication_addendum.md",
+        "allowed_mutation": false,
+        "parent_sha256": "f066c8a8879e7644bbf5a1aa73d9e0cc6baced0cf30fb39b481ff5acf17d2dfd",
+        "current_sha256": "f066c8a8879e7644bbf5a1aa73d9e0cc6baced0cf30fb39b481ff5acf17d2dfd",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/review_k4/targeted_review.log",
+        "allowed_mutation": false,
+        "parent_sha256": "2a6f56cf4369b0ae6ca895981185aaf7d4f46e83deb5ebd069cfc8487a6b4709",
+        "current_sha256": "2a6f56cf4369b0ae6ca895981185aaf7d4f46e83deb5ebd069cfc8487a6b4709",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round2/review_k4/targeted_review.py",
+        "allowed_mutation": false,
+        "parent_sha256": "900a3b4b2a27ad280e0e172581d8969fd70d9abceb3e4a533afbe09bb40232fc",
+        "current_sha256": "900a3b4b2a27ad280e0e172581d8969fd70d9abceb3e4a533afbe09bb40232fc",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round3/PUBLICATION_SHA256SUMS.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "fd3e68798603946a094ca33d866d0a76de4669ea3b99d060bda27d2e2cc6651c",
+        "current_sha256": "fd3e68798603946a094ca33d866d0a76de4669ea3b99d060bda27d2e2cc6651c",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round3/README.md",
+        "allowed_mutation": false,
+        "parent_sha256": "6ac9addd58bab90e87ff0cc7df9fde6430cc0d05af58b82390cc4ef888555215",
+        "current_sha256": "6ac9addd58bab90e87ff0cc7df9fde6430cc0d05af58b82390cc4ef888555215",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round3/REVIEW_INPUT_SHA256SUMS.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "d2f0c8bf8b51a3fc843432b0d0e8704d48dad301e42313de2cc9930855df27c6",
+        "current_sha256": "d2f0c8bf8b51a3fc843432b0d0e8704d48dad301e42313de2cc9930855df27c6",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round3/frozen/shared_hall_initial.md",
+        "allowed_mutation": false,
+        "parent_sha256": "e806dab514c29a2f41ae6cbe27b953e37d9a42e57e00b92faf6d5d55afc8b06f",
+        "current_sha256": "e806dab514c29a2f41ae6cbe27b953e37d9a42e57e00b92faf6d5d55afc8b06f",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round3/initial_state.json",
+        "allowed_mutation": false,
+        "parent_sha256": "94736e55035c9bc801fab0f5fbcb2e051f7783e2047f3ff9cce15bcf0ce2139d",
+        "current_sha256": "94736e55035c9bc801fab0f5fbcb2e051f7783e2047f3ff9cce15bcf0ce2139d",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round3/reproduce.py",
+        "allowed_mutation": false,
+        "parent_sha256": "5b2fc8673ea82e170401b26f89af9067cf64f583f5a2dcc3f0681e77776569a1",
+        "current_sha256": "5b2fc8673ea82e170401b26f89af9067cf64f583f5a2dcc3f0681e77776569a1",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round3/review_layers/SHA256SUMS.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "470ca1e234101375dd24bbd05be0514be4f268e880b26a1a1241fd54d66963e0",
+        "current_sha256": "470ca1e234101375dd24bbd05be0514be4f268e880b26a1a1241fd54d66963e0",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round3/review_layers/local_check_results.json",
+        "allowed_mutation": false,
+        "parent_sha256": "125615d5cc2bb1db9ca71b0f1b8dc569115b7a243b3f1aabdba090a986d5c536",
+        "current_sha256": "125615d5cc2bb1db9ca71b0f1b8dc569115b7a243b3f1aabdba090a986d5c536",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round3/review_layers/raw_run.log",
+        "allowed_mutation": false,
+        "parent_sha256": "5e793bcc24321356271304db6b153f423750692f6dc06442ace483bfa9406907",
+        "current_sha256": "5e793bcc24321356271304db6b153f423750692f6dc06442ace483bfa9406907",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round3/review_layers/review_report.md",
+        "allowed_mutation": false,
+        "parent_sha256": "fe6bb56983bee20e253bc0a32fe75ff2e5a14590c7e01e9e7fc07a28b9331643",
+        "current_sha256": "fe6bb56983bee20e253bc0a32fe75ff2e5a14590c7e01e9e7fc07a28b9331643",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round3/review_layers/targeted_review_checks.py",
+        "allowed_mutation": false,
+        "parent_sha256": "82d814df28c332f51f668b2e02fcf9acbcb641dbda9d1947291f0e23a1119882",
+        "current_sha256": "82d814df28c332f51f668b2e02fcf9acbcb641dbda9d1947291f0e23a1119882",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round3/review_shared/SHA256SUMS.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "8d5af00dfa21aa1330263739af11b876ee01c5f02f1b928a50f2883d302e2d00",
+        "current_sha256": "8d5af00dfa21aa1330263739af11b876ee01c5f02f1b928a50f2883d302e2d00",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round3/review_shared/local_audit.log",
+        "allowed_mutation": false,
+        "parent_sha256": "a9230e299e438a3ba3d788052d306037cea279594c8ce2ebb22ad0fc1770ba93",
+        "current_sha256": "a9230e299e438a3ba3d788052d306037cea279594c8ce2ebb22ad0fc1770ba93",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round3/review_shared/local_audit.py",
+        "allowed_mutation": false,
+        "parent_sha256": "4ed875a3ea5343379a00bc6e4e3b3f3c8225af739da92099c96d029ddf04bd79",
+        "current_sha256": "4ed875a3ea5343379a00bc6e4e3b3f3c8225af739da92099c96d029ddf04bd79",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round3/review_shared/review.md",
+        "allowed_mutation": false,
+        "parent_sha256": "5777107f99aeb99d708460a8be05d03483865139d259a987ea11cab82a01e7f9",
+        "current_sha256": "5777107f99aeb99d708460a8be05d03483865139d259a987ea11cab82a01e7f9",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round3/section10_p1_fix.diff",
+        "allowed_mutation": false,
+        "parent_sha256": "d0bf358e836eda2eb4d614ad720d560a5e2a912057108538a029706f2b0842e3",
+        "current_sha256": "d0bf358e836eda2eb4d614ad720d560a5e2a912057108538a029706f2b0842e3",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round3/verify_bundle/SHA256SUMS.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "c1e3b9048bb88ebaf8abd6d7fa7bb2dc381cc83c61fbbd349734325ca307ca9c",
+        "current_sha256": "c1e3b9048bb88ebaf8abd6d7fa7bb2dc381cc83c61fbbd349734325ca307ca9c",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round3/verify_bundle/raw_run.log",
+        "allowed_mutation": false,
+        "parent_sha256": "2947824a1e8a95e2a96919289f23d4b6f5346a1f4b3c64062abffb6627d41eb8",
+        "current_sha256": "2947824a1e8a95e2a96919289f23d4b6f5346a1f4b3c64062abffb6627d41eb8",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round3/verify_bundle/report.md",
+        "allowed_mutation": false,
+        "parent_sha256": "beeecf6e57540eccd06832f1c6cc91058cc7a7481b94ed7260a36e01d745c6f9",
+        "current_sha256": "beeecf6e57540eccd06832f1c6cc91058cc7a7481b94ed7260a36e01d745c6f9",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round3/verify_bundle/results.json",
+        "allowed_mutation": false,
+        "parent_sha256": "e377b69f30c993e183180d8b83371c9d4fb668d46058735a1be9a850418a4afc",
+        "current_sha256": "e377b69f30c993e183180d8b83371c9d4fb668d46058735a1be9a850418a4afc",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round4/PUBLICATION_SHA256SUMS.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "c79d172bae846210db48f9af7beed04e0502ba8405f7966ff35e5072ccab5a14",
+        "current_sha256": "c79d172bae846210db48f9af7beed04e0502ba8405f7966ff35e5072ccab5a14",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round4/README.md",
+        "allowed_mutation": false,
+        "parent_sha256": "5eb0051e90720052c460bb4de0c05146c4e4fc68f53b27da71b5d17597fcff5a",
+        "current_sha256": "5eb0051e90720052c460bb4de0c05146c4e4fc68f53b27da71b5d17597fcff5a",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round4/REVIEW_INPUT_SHA256SUMS.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "84308bf4a428533538a452a1518caa94b85eb39ca203568ee117c5a2a9d8a3ca",
+        "current_sha256": "84308bf4a428533538a452a1518caa94b85eb39ca203568ee117c5a2a9d8a3ca",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round4/initial_state.json",
+        "allowed_mutation": false,
+        "parent_sha256": "3f03ee1dd1feda7071698ee626a8920e2d77c189469a1472ef5c5124d9f8ac7f",
+        "current_sha256": "3f03ee1dd1feda7071698ee626a8920e2d77c189469a1472ef5c5124d9f8ac7f",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round4/pentagon_verify/check_local.log",
+        "allowed_mutation": false,
+        "parent_sha256": "7135595f2f4a2e6fbd885aa954c0cfa4bd64e32e867b5eb53a082a4dda7646f5",
+        "current_sha256": "7135595f2f4a2e6fbd885aa954c0cfa4bd64e32e867b5eb53a082a4dda7646f5",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round4/pentagon_verify/check_local.py",
+        "allowed_mutation": false,
+        "parent_sha256": "ade11a85fd90020eff52520c8cfe5eadcd7325110c875b3dbf5c8293db70b44f",
+        "current_sha256": "ade11a85fd90020eff52520c8cfe5eadcd7325110c875b3dbf5c8293db70b44f",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round4/review_joint/SHA256SUMS.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "3b63dcede2d581e7168e8703230da58bdd0596e5dc80b52e012c15d4bad39888",
+        "current_sha256": "3b63dcede2d581e7168e8703230da58bdd0596e5dc80b52e012c15d4bad39888",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round4/review_joint/check.log",
+        "allowed_mutation": false,
+        "parent_sha256": "40c9263816d871ba2bb23866d18be4af7a55fe881cccd5b6d2e9283f9b26eea5",
+        "current_sha256": "40c9263816d871ba2bb23866d18be4af7a55fe881cccd5b6d2e9283f9b26eea5",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round4/review_joint/check.py",
+        "allowed_mutation": false,
+        "parent_sha256": "264341e6cdcfe6d091bb6512e88b5f1c39d7db4401d0f47f339c8b57056589a4",
+        "current_sha256": "264341e6cdcfe6d091bb6512e88b5f1c39d7db4401d0f47f339c8b57056589a4",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round4/review_joint/review.md",
+        "allowed_mutation": false,
+        "parent_sha256": "927efcb374dfa07d2d51e53fbd7eb13cc960801ba4fbfe06bc727d505bd01a3e",
+        "current_sha256": "927efcb374dfa07d2d51e53fbd7eb13cc960801ba4fbfe06bc727d505bd01a3e",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round4/review_spectra/SHA256SUMS.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "f4faac9f23d828886d617c5c3e8a930b978cb208214bb06e13a2d90c3b52bc0f",
+        "current_sha256": "f4faac9f23d828886d617c5c3e8a930b978cb208214bb06e13a2d90c3b52bc0f",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round4/review_spectra/check.py",
+        "allowed_mutation": false,
+        "parent_sha256": "1625088026f875dd0d121509b6fd4596cb818fced69dffa1a7c9e33ba639412a",
+        "current_sha256": "1625088026f875dd0d121509b6fd4596cb818fced69dffa1a7c9e33ba639412a",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round4/review_spectra/review.md",
+        "allowed_mutation": false,
+        "parent_sha256": "54588f5f09f3716444f3a24f3c015ccb33da3277287db94e40aac6ad6d9ad166",
+        "current_sha256": "54588f5f09f3716444f3a24f3c015ccb33da3277287db94e40aac6ad6d9ad166",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round4/review_spectra/stdout.log",
+        "allowed_mutation": false,
+        "parent_sha256": "60a2e352da52cd8327b04868a33509e9721bd1e45b7eee018c71af4bbd998592",
+        "current_sha256": "60a2e352da52cd8327b04868a33509e9721bd1e45b7eee018c71af4bbd998592",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round4/verify_bundle/SHA256SUMS.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "6462baae044a093129a374c1734ee3d8c9466992dc0dad7fc3ff4f9450b9c680",
+        "current_sha256": "6462baae044a093129a374c1734ee3d8c9466992dc0dad7fc3ff4f9450b9c680",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round4/verify_bundle/raw_run.log",
+        "allowed_mutation": false,
+        "parent_sha256": "9c18cc66b99ba0eebfe5fa591e32d213a6328c6b850f032edd606d572bd0d14e",
+        "current_sha256": "9c18cc66b99ba0eebfe5fa591e32d213a6328c6b850f032edd606d572bd0d14e",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round4/verify_bundle/report.md",
+        "allowed_mutation": false,
+        "parent_sha256": "30eab6697fd663548f8f9c2c4519aefdd45007acbd5fdab78adadf20c1f45c57",
+        "current_sha256": "30eab6697fd663548f8f9c2c4519aefdd45007acbd5fdab78adadf20c1f45c57",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round4/verify_bundle/results.json",
+        "allowed_mutation": false,
+        "parent_sha256": "64c19f50458242b378ce9f762724d689693f39ed00a21fce0ee8123c14202775",
+        "current_sha256": "64c19f50458242b378ce9f762724d689693f39ed00a21fce0ee8123c14202775",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round5/PUBLICATION_SHA256SUMS.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "bdb5520f82e816ec5984df0541aab5e1c1345f6a61aec6d3ce0a1d9dae32b296",
+        "current_sha256": "bdb5520f82e816ec5984df0541aab5e1c1345f6a61aec6d3ce0a1d9dae32b296",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round5/README.md",
+        "allowed_mutation": false,
+        "parent_sha256": "bebe59c02de2975e1984366f31d629e5dc9317337490f5d61b03a9703893209f",
+        "current_sha256": "bebe59c02de2975e1984366f31d629e5dc9317337490f5d61b03a9703893209f",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round5/REVIEW_INPUT_SHA256SUMS.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "4b8d367ca56847ff11fa6fbd628b591825f7b7cea145a77cf0b616f3b864ece2",
+        "current_sha256": "4b8d367ca56847ff11fa6fbd628b591825f7b7cea145a77cf0b616f3b864ece2",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round5/initial_state.json",
+        "allowed_mutation": false,
+        "parent_sha256": "77a493ea262dcef0124eb611b174a854294fe050850d5fcc5bf96868ab14ed09",
+        "current_sha256": "77a493ea262dcef0124eb611b174a854294fe050850d5fcc5bf96868ab14ed09",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round5/release_checks.md",
+        "allowed_mutation": false,
+        "parent_sha256": "46764d518a56ca8e5737d628c7984dfdc9bd2fc1348eea1f38cc13594fe43122",
+        "current_sha256": "46764d518a56ca8e5737d628c7984dfdc9bd2fc1348eea1f38cc13594fe43122",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round5/review_capacity/INPUT_SHA256SUMS.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "04904a18fa21c796458af178e71b492854b7b6090eb7309b7369e10d85fbc3db",
+        "current_sha256": "04904a18fa21c796458af178e71b492854b7b6090eb7309b7369e10d85fbc3db",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round5/review_capacity/SHA256SUMS.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "f09b56bc90b31197c86d0842ba7ff3800dbece0e94a4725735e7d3706ed86d89",
+        "current_sha256": "f09b56bc90b31197c86d0842ba7ff3800dbece0e94a4725735e7d3706ed86d89",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round5/review_capacity/check.py",
+        "allowed_mutation": false,
+        "parent_sha256": "9560d6cfb5d13550b3febb6504cd000142ab50747a80e8906cfc538028e8b2b2",
+        "current_sha256": "9560d6cfb5d13550b3febb6504cd000142ab50747a80e8906cfc538028e8b2b2",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round5/review_capacity/check.stdout.log",
+        "allowed_mutation": false,
+        "parent_sha256": "a7532a1ece63f641d339aed76968c804c74a76d79da150c5929ec15bdc506c3b",
+        "current_sha256": "a7532a1ece63f641d339aed76968c804c74a76d79da150c5929ec15bdc506c3b",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round5/review_capacity/review.md",
+        "allowed_mutation": false,
+        "parent_sha256": "939df6db01dbdbf931432d208c59cf54f40e41071ab7c1eda2abb849fb5e03f3",
+        "current_sha256": "939df6db01dbdbf931432d208c59cf54f40e41071ab7c1eda2abb849fb5e03f3",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round5/review_joint/actualstdout.log",
+        "allowed_mutation": false,
+        "parent_sha256": "e4c7a83727ff9a084d56f3681515dcb24292751f82bb7b939e3c176d24416a26",
+        "current_sha256": "e4c7a83727ff9a084d56f3681515dcb24292751f82bb7b939e3c176d24416a26",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round5/review_joint/check.py",
+        "allowed_mutation": false,
+        "parent_sha256": "144a09b8863e6f7edd1700f45126620f0549885666bbb418a8b7ac476712d258",
+        "current_sha256": "144a09b8863e6f7edd1700f45126620f0549885666bbb418a8b7ac476712d258",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round5/review_joint/hashmanifest.json",
+        "allowed_mutation": false,
+        "parent_sha256": "986628ce05b2704b0b851054c9d0900cdcde8757f422992ba358b49e4bb4d4ba",
+        "current_sha256": "986628ce05b2704b0b851054c9d0900cdcde8757f422992ba358b49e4bb4d4ba",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round5/review_joint/review.md",
+        "allowed_mutation": false,
+        "parent_sha256": "24a5e82c0d3422c0e3d8a00fed72e6726b95263d97ae2d924c60d0dcd4cd4a5c",
+        "current_sha256": "24a5e82c0d3422c0e3d8a00fed72e6726b95263d97ae2d924c60d0dcd4cd4a5c",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round5/review_split/SHA256SUMS.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "a6e69d4305c919a3dac5c7a18482b112d25467b7401a92d667f61ea3d36461ed",
+        "current_sha256": "a6e69d4305c919a3dac5c7a18482b112d25467b7401a92d667f61ea3d36461ed",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round5/review_split/check.py",
+        "allowed_mutation": false,
+        "parent_sha256": "adf0ff9986455365eef56e215f71dc8d561dbf426ecf5c31ecbb98108c9d4b2f",
+        "current_sha256": "adf0ff9986455365eef56e215f71dc8d561dbf426ecf5c31ecbb98108c9d4b2f",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round5/review_split/review.md",
+        "allowed_mutation": false,
+        "parent_sha256": "b9c64122ddec843ae1f556a22fe07aa99bcaf03182c9422fcfa4ca88fc5f787f",
+        "current_sha256": "b9c64122ddec843ae1f556a22fe07aa99bcaf03182c9422fcfa4ca88fc5f787f",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round5/review_split/stdout.log",
+        "allowed_mutation": false,
+        "parent_sha256": "ba261ae360a631c55b5d0c910d8a71439b5a81a593ff6d3e6919086ca59b5a8c",
+        "current_sha256": "ba261ae360a631c55b5d0c910d8a71439b5a81a593ff6d3e6919086ca59b5a8c",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round5/verify_bundle/SHA256SUMS.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "b64270bf49a2bdc73c6b23e79957606835a6dcf4c79016c439245cce40d04a7f",
+        "current_sha256": "b64270bf49a2bdc73c6b23e79957606835a6dcf4c79016c439245cce40d04a7f",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round5/verify_bundle/raw_run.log",
+        "allowed_mutation": false,
+        "parent_sha256": "141d05aed62fb4b80457abdd9e698ccacea1de34bd5adcb3e5794122ba22f9c0",
+        "current_sha256": "141d05aed62fb4b80457abdd9e698ccacea1de34bd5adcb3e5794122ba22f9c0",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round5/verify_bundle/report.md",
+        "allowed_mutation": false,
+        "parent_sha256": "be3022d9cd3aacc0b1d7fdcb3d2a0f4b1f553ddccb6559caba6d55a011d29292",
+        "current_sha256": "be3022d9cd3aacc0b1d7fdcb3d2a0f4b1f553ddccb6559caba6d55a011d29292",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/round5/verify_bundle/results.json",
+        "allowed_mutation": false,
+        "parent_sha256": "e427b46a736bb2c6b8eab2ee86a3174f0b5f94c63c9031c4b55296aef661fd17",
+        "current_sha256": "e427b46a736bb2c6b8eab2ee86a3174f0b5f94c63c9031c4b55296aef661fd17",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/verify_lean_scope/AllDeclarations.lean",
+        "allowed_mutation": false,
+        "parent_sha256": "3da77dbcba123be041ca389e956b7c08e00fecb8844ad71fc25197c6f1b2f2b4",
+        "current_sha256": "3da77dbcba123be041ca389e956b7c08e00fecb8844ad71fc25197c6f1b2f2b4",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/verify_lean_scope/INDEPENDENT_LEAN_SCOPE_REPORT.md",
+        "allowed_mutation": false,
+        "parent_sha256": "7155445c472de2191954a0b161c7c3ecf0e90d70d19466aeaf7ed9beec24bab1",
+        "current_sha256": "7155445c472de2191954a0b161c7c3ecf0e90d70d19466aeaf7ed9beec24bab1",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/verify_lean_scope/SHA256SUMS.txt",
+        "allowed_mutation": false,
+        "parent_sha256": "85c49e8c4e099a17efcec8a465d0913bd26981e44438d2b86c67619afdad06d5",
+        "current_sha256": "85c49e8c4e099a17efcec8a465d0913bd26981e44438d2b86c67619afdad06d5",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/verify_lean_scope/ScopeChecks.lean",
+        "allowed_mutation": false,
+        "parent_sha256": "bcc6c6167c1f864b416c5d6cf98c1b12d0f8c5b49a96d25abf7265bfa78e5ff2",
+        "current_sha256": "bcc6c6167c1f864b416c5d6cf98c1b12d0f8c5b49a96d25abf7265bfa78e5ff2",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/verify_lean_scope/actual_compile_20261201T042501339898Z.log",
+        "allowed_mutation": false,
+        "parent_sha256": "e3494f3027c7097eeb7cbb6c80458c1d4ba798cdfed4ce5edf2f43bad6fd676e",
+        "current_sha256": "e3494f3027c7097eeb7cbb6c80458c1d4ba798cdfed4ce5edf2f43bad6fd676e",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/verify_lean_scope/actual_compile_20261201T042546021530Z.log",
+        "allowed_mutation": false,
+        "parent_sha256": "7dc19ee058534e8ccfe00f95a7fbfc3af0d02b975d6739281875e60ce36e1f63",
+        "current_sha256": "7dc19ee058534e8ccfe00f95a7fbfc3af0d02b975d6739281875e60ce36e1f63",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/verify_lean_scope/actual_compile_20261201T042624051295Z.log",
+        "allowed_mutation": false,
+        "parent_sha256": "5bd4755f5088ae6f4173b1be19c2c44e0bc126f7be0c4940aa45874a329b8f22",
+        "current_sha256": "5bd4755f5088ae6f4173b1be19c2c44e0bc126f7be0c4940aa45874a329b8f22",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/verify_lean_scope/actual_compile_20261201T042717265573Z.log",
+        "allowed_mutation": false,
+        "parent_sha256": "e906a58ee742650f6d68e2b657a183d5b7d9f29b1812bd933e1d7eed6c9292b0",
+        "current_sha256": "e906a58ee742650f6d68e2b657a183d5b7d9f29b1812bd933e1d7eed6c9292b0",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/verify_lean_scope/result_20261201T042501339898Z.json",
+        "allowed_mutation": false,
+        "parent_sha256": "0281d99f02dfa816194e9dcf23cda1091e7126380405a709ff0cffac73ce2cce",
+        "current_sha256": "0281d99f02dfa816194e9dcf23cda1091e7126380405a709ff0cffac73ce2cce",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/verify_lean_scope/result_20261201T042546021530Z.json",
+        "allowed_mutation": false,
+        "parent_sha256": "11da25ac8993ca4d6eb4f90efd7740d27a689cac7f7ca984a1d2d762ca4dee34",
+        "current_sha256": "11da25ac8993ca4d6eb4f90efd7740d27a689cac7f7ca984a1d2d762ca4dee34",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/verify_lean_scope/result_20261201T042624051295Z.json",
+        "allowed_mutation": false,
+        "parent_sha256": "42e9a40d3871b68e27ca9580af83eb6818cdd9819b6485ebc64b5a90c87f5919",
+        "current_sha256": "42e9a40d3871b68e27ca9580af83eb6818cdd9819b6485ebc64b5a90c87f5919",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/verify_lean_scope/result_20261201T042717265573Z.json",
+        "allowed_mutation": false,
+        "parent_sha256": "5d589b05a37605fdfde7e4c470b31c098a67c52204325f60a25d42b722d0a07c",
+        "current_sha256": "5d589b05a37605fdfde7e4c470b31c098a67c52204325f60a25d42b722d0a07c",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/narayanan01/verify_lean_scope/run_verify.py",
+        "allowed_mutation": false,
+        "parent_sha256": "53b1cb7afbcd1c4ad61481e26a41b2d862d8d78d2a9632d073f11c84e87069d0",
+        "current_sha256": "53b1cb7afbcd1c4ad61481e26a41b2d862d8d78d2a9632d073f11c84e87069d0",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/priority/CRIM4_STAIRCASE_SG_PRIOR_ART.md",
+        "allowed_mutation": false,
+        "parent_sha256": "fd242b7cf9d8fb445fb1862f755fa1b4a195da262f794ae3679148613a923157",
+        "current_sha256": "fd242b7cf9d8fb445fb1862f755fa1b4a195da262f794ae3679148613a923157",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/priority/GITHUB_PUBLIC_REPO_SWEEP.md",
+        "allowed_mutation": false,
+        "parent_sha256": "77173d4272bb193edb969b239f7c563056b4d39c1d7fd1c20ad128f3d4d15081",
+        "current_sha256": "77173d4272bb193edb969b239f7c563056b4d39c1d7fd1c20ad128f3d4d15081",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/priority/GUPTA_5_18_PRIOR_ART.md",
+        "allowed_mutation": false,
+        "parent_sha256": "7a7525cd8c10a4260d8f400b2929fdf6d98179f66eab720cbda45350d05c3688",
+        "current_sha256": "7a7525cd8c10a4260d8f400b2929fdf6d98179f66eab720cbda45350d05c3688",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/priority/NARAYANAN_01_PRIOR_ART.md",
+        "allowed_mutation": false,
+        "parent_sha256": "ed9049bda78aec6c86687aa4bfe7322a06e44cbf29ba79714b620aecfa993adc",
+        "current_sha256": "ed9049bda78aec6c86687aa4bfe7322a06e44cbf29ba79714b620aecfa993adc",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/priority/OEIS_A343368_PRIOR_ART.md",
+        "allowed_mutation": false,
+        "parent_sha256": "3546acb06ae59be90168451f56526b0cec5549c88db6757ee78973db2a20bc88",
+        "current_sha256": "3546acb06ae59be90168451f56526b0cec5549c88db6757ee78973db2a20bc88",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/priority/OEIS_A397434_PRIOR_ART.md",
+        "allowed_mutation": false,
+        "parent_sha256": "48292410bcf1d6205a6a6c0864f59f151144bd3767584e8261961657f44f0eb3",
+        "current_sha256": "48292410bcf1d6205a6a6c0864f59f151144bd3767584e8261961657f44f0eb3",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "audit/priority/PRIORITY_REFRESH.md",
+        "allowed_mutation": false,
+        "parent_sha256": "845b08dfa0e35e31e740476d6d351857de357293e94430d1cec86109163c9dfe",
+        "current_sha256": "845b08dfa0e35e31e740476d6d351857de357293e94430d1cec86109163c9dfe",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "lake-manifest.json",
+        "allowed_mutation": false,
+        "parent_sha256": "3837846c821d2c9c1497a26a6c047801c314e6e41ff255e1c1858c27f7092249",
+        "current_sha256": "3837846c821d2c9c1497a26a6c047801c314e6e41ff255e1c1858c27f7092249",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "lakefile.lean",
+        "allowed_mutation": false,
+        "parent_sha256": "dc03a97b1f9d3c8519e572c9c0b064880bbfaa64fef436718c4fa4930c02be79",
+        "current_sha256": "dc03a97b1f9d3c8519e572c9c0b064880bbfaa64fef436718c4fa4930c02be79",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "lean-toolchain",
+        "allowed_mutation": false,
+        "parent_sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+        "current_sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "papers/miller_4_2/AUDIT.md",
+        "allowed_mutation": false,
+        "parent_sha256": "95775cd0cccb3795bf77d1d969d204f0378ba07e39d9b5020115a67021ec3596",
+        "current_sha256": "95775cd0cccb3795bf77d1d969d204f0378ba07e39d9b5020115a67021ec3596",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "papers/miller_4_2/NOVELTY.md",
+        "allowed_mutation": false,
+        "parent_sha256": "cfa76c6768d75a8b0ee7a65e713366d8c71b67e49566cf90e1a222801b98454b",
+        "current_sha256": "cfa76c6768d75a8b0ee7a65e713366d8c71b67e49566cf90e1a222801b98454b",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "papers/miller_4_2/PROOF.md",
+        "allowed_mutation": false,
+        "parent_sha256": "8d6a9c2057ee93bbc5a5ab7cb634574269a1a99d8327f47c46de37f222cdcf1b",
+        "current_sha256": "8d6a9c2057ee93bbc5a5ab7cb634574269a1a99d8327f47c46de37f222cdcf1b",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "papers/miller_4_2/REFERENCES.md",
+        "allowed_mutation": false,
+        "parent_sha256": "8e9e2ec182e17cf663b03ddf1a458dcbcd845339076ec66fc1d1bf3f5f75541f",
+        "current_sha256": "8e9e2ec182e17cf663b03ddf1a458dcbcd845339076ec66fc1d1bf3f5f75541f",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "research/CANDIDATE_TRIAGE_2026-11-29.md",
+        "allowed_mutation": false,
+        "parent_sha256": "a5c381a6acb10b8180e18fc78210e38685b59208f8536b1d7e8f868c16ef385b",
+        "current_sha256": "a5c381a6acb10b8180e18fc78210e38685b59208f8536b1d7e8f868c16ef385b",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "research/CRIM4_AUTOMATON_FAMILY_REDUCTION.md",
+        "allowed_mutation": false,
+        "parent_sha256": "fd932dfbb7e13b3ff6a77967145019eb5a4d5166d5a6abbcf6f3ef463257819d",
+        "current_sha256": "fd932dfbb7e13b3ff6a77967145019eb5a4d5166d5a6abbcf6f3ef463257819d",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "research/CRIM4_PROVED_SUBFAMILIES.md",
+        "allowed_mutation": false,
+        "parent_sha256": "3a09c27db5296fe1803452843d892e315577755eb4912b8eaf4dca99b1087989",
+        "current_sha256": "3a09c27db5296fe1803452843d892e315577755eb4912b8eaf4dca99b1087989",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "research/GUPTA_D10_S5_RESULT.md",
+        "allowed_mutation": false,
+        "parent_sha256": "56dba305f0041b729ec7cc70a6bd699402c503d0ae8f7e740bf05dc4cc2113cd",
+        "current_sha256": "56dba305f0041b729ec7cc70a6bd699402c503d0ae8f7e740bf05dc4cc2113cd",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "research/NARAYANAN_01_BLOCK_RECOVERY.md",
+        "allowed_mutation": false,
+        "parent_sha256": "0807694c79c71ffac0ab21ea8eb7234b42fe07c1d8db8366b57c4773d7c17e08",
+        "current_sha256": "0807694c79c71ffac0ab21ea8eb7234b42fe07c1d8db8366b57c4773d7c17e08",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "research/NARAYANAN_01_COMMON_BASE_OBSTRUCTION.md",
+        "allowed_mutation": false,
+        "parent_sha256": "05a7b0cf43248b195064eb752ecf8e60b43a5bf22f81b8c505c89119fe72c272",
+        "current_sha256": "05a7b0cf43248b195064eb752ecf8e60b43a5bf22f81b8c505c89119fe72c272",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "research/NARAYANAN_01_COMPLEMENT_CANCELLATION.md",
+        "allowed_mutation": false,
+        "parent_sha256": "53a47da75d1e5ae57964682542df0e5c8c9d6d72e1ad00a4a95c52adca5790e7",
+        "current_sha256": "53a47da75d1e5ae57964682542df0e5c8c9d6d72e1ad00a4a95c52adca5790e7",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "research/NARAYANAN_01_EVEN_SKELETON_HALL.md",
+        "allowed_mutation": false,
+        "parent_sha256": "8ce1b62665642bc131c0044257aae50c7158f4fa88cfeaebbca95c2866c45fa4",
+        "current_sha256": "8ce1b62665642bc131c0044257aae50c7158f4fa88cfeaebbca95c2866c45fa4",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "research/NARAYANAN_01_JOINT_LAYER_HALL.md",
+        "allowed_mutation": false,
+        "parent_sha256": "da34230144e830efcc19a00e5b16e3b3b76ff3ee9aa74cf0f8a4df7b45f2499a",
+        "current_sha256": "da34230144e830efcc19a00e5b16e3b3b76ff3ee9aa74cf0f8a4df7b45f2499a",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "research/NARAYANAN_01_JOINT_SHARED_HALL.md",
+        "allowed_mutation": false,
+        "parent_sha256": "48e16b14c1ad97263cc5407b7d57c4396481cdb32b966bb580ae369500c88a40",
+        "current_sha256": "48e16b14c1ad97263cc5407b7d57c4396481cdb32b966bb580ae369500c88a40",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "research/NARAYANAN_01_JOIN_CLOSURE.md",
+        "allowed_mutation": false,
+        "parent_sha256": "b8cca445e4a4f7aeeb2a2853840a42a66b2f06ab44455ac5fa1ee0bce5afda24",
+        "current_sha256": "b8cca445e4a4f7aeeb2a2853840a42a66b2f06ab44455ac5fa1ee0bce5afda24",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "research/NARAYANAN_01_K4_BLOCK_CERTIFICATE.md",
+        "allowed_mutation": false,
+        "parent_sha256": "2903cd90653287fdcf8eb3d19884e8bc30ea0c752de9ed5f7bf541a05ae65d7a",
+        "current_sha256": "2903cd90653287fdcf8eb3d19884e8bc30ea0c752de9ed5f7bf541a05ae65d7a",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "research/NARAYANAN_01_LOCAL_SWITCHING_OBSTRUCTIONS.md",
+        "allowed_mutation": false,
+        "parent_sha256": "015331ee8bec35709fcd7b034f3b8b934e20a0dd756c8a57cb6633e895dba81e",
+        "current_sha256": "015331ee8bec35709fcd7b034f3b8b934e20a0dd756c8a57cb6633e895dba81e",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "research/NARAYANAN_01_MIXED_34_HALL.md",
+        "allowed_mutation": false,
+        "parent_sha256": "db6c18d4eda0cd7d9929fe6610bc5d438df2a3b5e897c54edbaabd65b3a7c4dc",
+        "current_sha256": "db6c18d4eda0cd7d9929fe6610bc5d438df2a3b5e897c54edbaabd65b3a7c4dc",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "research/NARAYANAN_01_ODD_SPLIT.md",
+        "allowed_mutation": false,
+        "parent_sha256": "70eeb3ecc09261f56efe1497397b7e506eaa21e5320f991a6194a28cfd9c536c",
+        "current_sha256": "70eeb3ecc09261f56efe1497397b7e506eaa21e5320f991a6194a28cfd9c536c",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "research/NARAYANAN_01_PENTAGON_AB.md",
+        "allowed_mutation": false,
+        "parent_sha256": "3d7fa0b20160026616405233dd7bee1827d19084d5e7a7d0697d4f18114d7c20",
+        "current_sha256": "3d7fa0b20160026616405233dd7bee1827d19084d5e7a7d0697d4f18114d7c20",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "research/NARAYANAN_01_STATUS.md",
+        "allowed_mutation": true,
+        "parent_sha256": "203c1f743543e6863850eee99974ff14615e07bb48f113f95b5f5bbf594d3406",
+        "current_sha256": "5467662f39c342b7f91d73b96d6826a5478834b96baa9bf86f0515b95e612aeb",
+        "bytes_equal": false,
+        "mode_equal": true
+      },
+      {
+        "path": "research/NARAYANAN_01_TWO_ODD_JOINT_HALL.md",
+        "allowed_mutation": false,
+        "parent_sha256": "c2b55f3dfabdabb49eabf9631075bb30bb257e85d38402ca01642938010b87c2",
+        "current_sha256": "c2b55f3dfabdabb49eabf9631075bb30bb257e85d38402ca01642938010b87c2",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "research/NARAYANAN_01_TWO_ODD_TOTAL_CAPACITY.md",
+        "allowed_mutation": false,
+        "parent_sha256": "5b3094911bfbaa6fa9a1b6720dad1a9f5815016a2831fa077a77b933cc3924cd",
+        "current_sha256": "5b3094911bfbaa6fa9a1b6720dad1a9f5815016a2831fa077a77b933cc3924cd",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "research/gupta_boundary_case_d10_s5.py",
+        "allowed_mutation": false,
+        "parent_sha256": "713faa3cd6f28669aa561ad1246a4a7fadf387d95978e9f439c1638834718627",
+        "current_sha256": "713faa3cd6f28669aa561ad1246a4a7fadf387d95978e9f439c1638834718627",
+        "bytes_equal": true,
+        "mode_equal": true
+      },
+      {
+        "path": "research/verify_p10_formula.py",
+        "allowed_mutation": false,
+        "parent_sha256": "66bb5d4a06358af6d7ab80c778fa3500243aa729d4b141a11b4737611c2fad9c",
+        "current_sha256": "66bb5d4a06358af6d7ab80c778fa3500243aa729d4b141a11b4737611c2fad9c",
+        "bytes_equal": true,
+        "mode_equal": true
+      }
+    ]
+  },
+  "input_gate": {
+    "manifest": "audit/narayanan01/round6/REVIEW_INPUT_SHA256SUMS.txt",
+    "expected_manifest_sha256": "94fd24d77db2e4cda7f4257aa8094cb3fc1deb7d9c07c3c61d9257efac785718",
+    "observed_manifest_sha256": "94fd24d77db2e4cda7f4257aa8094cb3fc1deb7d9c07c3c61d9257efac785718",
+    "verified_before_content": true,
+    "verified_entries_before_content": 27,
+    "post_review_recheck_exit_code": 0,
+    "entries": [
+      {
+        "path": "HANDOFF.md",
+        "expected_sha256": "eff33b74a072f9cd8d2b78146c877f691827d4307abb139838ab54ee7a668d6e",
+        "observed_sha256": "eff33b74a072f9cd8d2b78146c877f691827d4307abb139838ab54ee7a668d6e",
+        "matches": true
+      },
+      {
+        "path": "Narayanan01.lean",
+        "expected_sha256": "7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9",
+        "observed_sha256": "7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9",
+        "matches": true
+      },
+      {
+        "path": "audit/narayanan01/round6/README.md",
+        "expected_sha256": "7426d4e5a9eb6b448ce57f662db4bff1340521cd089e67eaccb6a28332e67b0b",
+        "observed_sha256": "7426d4e5a9eb6b448ce57f662db4bff1340521cd089e67eaccb6a28332e67b0b",
+        "matches": true
+      },
+      {
+        "path": "audit/narayanan01/round6/initial_state.json",
+        "expected_sha256": "5bc6bbc62807df7b584ba6d450ee203d203af74b3189083aa49e18539dfb95c1",
+        "observed_sha256": "5bc6bbc62807df7b584ba6d450ee203d203af74b3189083aa49e18539dfb95c1",
+        "matches": true
+      },
+      {
+        "path": "audit/narayanan01/round6/review_main/SHA256SUMS.txt",
+        "expected_sha256": "483b5302a40edf5837eb8be576e332ab70a933a3d880c705d5341399f35fba8a",
+        "observed_sha256": "483b5302a40edf5837eb8be576e332ab70a933a3d880c705d5341399f35fba8a",
+        "matches": true
+      },
+      {
+        "path": "audit/narayanan01/round6/review_main/check.py",
+        "expected_sha256": "65d2834bad517736fb597b3bdfea003f6037cfc270ba6ca9c7797c853d2c0e29",
+        "observed_sha256": "65d2834bad517736fb597b3bdfea003f6037cfc270ba6ca9c7797c853d2c0e29",
+        "matches": true
+      },
+      {
+        "path": "audit/narayanan01/round6/review_main/review.md",
+        "expected_sha256": "721e829d791d3cb4887ca62a63544347ce8e5882d29cd3be7a8632fb8f8159ea",
+        "observed_sha256": "721e829d791d3cb4887ca62a63544347ce8e5882d29cd3be7a8632fb8f8159ea",
+        "matches": true
+      },
+      {
+        "path": "audit/narayanan01/round6/review_main/stdout.txt",
+        "expected_sha256": "678f8b2f35ad36a2a5606ea7ef89b7cc573303bfb9c73dfc821c07fd3a54b516",
+        "observed_sha256": "678f8b2f35ad36a2a5606ea7ef89b7cc573303bfb9c73dfc821c07fd3a54b516",
+        "matches": true
+      },
+      {
+        "path": "audit/narayanan01/round6/review_merge/SHA256SUMS.txt",
+        "expected_sha256": "b86f53aa356ffe302089be4139bed7ebf7f02b66ac15030b06d1d3f0b08f069e",
+        "observed_sha256": "b86f53aa356ffe302089be4139bed7ebf7f02b66ac15030b06d1d3f0b08f069e",
+        "matches": true
+      },
+      {
+        "path": "audit/narayanan01/round6/review_merge/check.py",
+        "expected_sha256": "aef9a5131dacc8e08153c168ba19f50fba27cf9ed24cc4419994020618c10ec8",
+        "observed_sha256": "aef9a5131dacc8e08153c168ba19f50fba27cf9ed24cc4419994020618c10ec8",
+        "matches": true
+      },
+      {
+        "path": "audit/narayanan01/round6/review_merge/review.md",
+        "expected_sha256": "9fba7c25ce9e09283f15ec96e87cba77f0f5e1dd13d7eaa34b364c55de19a13d",
+        "observed_sha256": "9fba7c25ce9e09283f15ec96e87cba77f0f5e1dd13d7eaa34b364c55de19a13d",
+        "matches": true
+      },
+      {
+        "path": "audit/narayanan01/round6/review_merge/stdout.txt",
+        "expected_sha256": "0cf526ecc5defa48e4b7f94cae9b3b0edc3e43f7ce83f8347337298597efe5d3",
+        "observed_sha256": "0cf526ecc5defa48e4b7f94cae9b3b0edc3e43f7ce83f8347337298597efe5d3",
+        "matches": true
+      },
+      {
+        "path": "audit/narayanan01/round6/review_vertex/SHA256SUMS.txt",
+        "expected_sha256": "53a76ce4735e806ac35f711dc64b642becdadbf0017e2048a20bd454c30eec54",
+        "observed_sha256": "53a76ce4735e806ac35f711dc64b642becdadbf0017e2048a20bd454c30eec54",
+        "matches": true
+      },
+      {
+        "path": "audit/narayanan01/round6/review_vertex/check.py",
+        "expected_sha256": "02b8136a5ecdb7ea0ee8b9a724d63108dade1a6c12fba75f709e6b2bddf49d57",
+        "observed_sha256": "02b8136a5ecdb7ea0ee8b9a724d63108dade1a6c12fba75f709e6b2bddf49d57",
+        "matches": true
+      },
+      {
+        "path": "audit/narayanan01/round6/review_vertex/review.md",
+        "expected_sha256": "e8961f540c0b5e154934846f402b1f46449d2a8473969ca2d2c0a0cdacf9a7da",
+        "observed_sha256": "e8961f540c0b5e154934846f402b1f46449d2a8473969ca2d2c0a0cdacf9a7da",
+        "matches": true
+      },
+      {
+        "path": "audit/narayanan01/round6/review_vertex/stdout.txt",
+        "expected_sha256": "6b16559f9bfbdf4226ca3596ddf4621f1cd839f6c68e0bf2034b0c6ba53d81d4",
+        "observed_sha256": "6b16559f9bfbdf4226ca3596ddf4621f1cd839f6c68e0bf2034b0c6ba53d81d4",
+        "matches": true
+      },
+      {
+        "path": "research/NARAYANAN_01_BLOCK_RECOVERY.md",
+        "expected_sha256": "0807694c79c71ffac0ab21ea8eb7234b42fe07c1d8db8366b57c4773d7c17e08",
+        "observed_sha256": "0807694c79c71ffac0ab21ea8eb7234b42fe07c1d8db8366b57c4773d7c17e08",
+        "matches": true
+      },
+      {
+        "path": "research/NARAYANAN_01_COMPLEMENT_CANCELLATION.md",
+        "expected_sha256": "53a47da75d1e5ae57964682542df0e5c8c9d6d72e1ad00a4a95c52adca5790e7",
+        "observed_sha256": "53a47da75d1e5ae57964682542df0e5c8c9d6d72e1ad00a4a95c52adca5790e7",
+        "matches": true
+      },
+      {
+        "path": "research/NARAYANAN_01_EVEN_SKELETON_HALL.md",
+        "expected_sha256": "8ce1b62665642bc131c0044257aae50c7158f4fa88cfeaebbca95c2866c45fa4",
+        "observed_sha256": "8ce1b62665642bc131c0044257aae50c7158f4fa88cfeaebbca95c2866c45fa4",
+        "matches": true
+      },
+      {
+        "path": "research/NARAYANAN_01_MERGE_AND_MATCHING.md",
+        "expected_sha256": "28a97152f45a707cacbfa71af34dd6b470376d2ccc1b7b2629fe251d5b07e316",
+        "observed_sha256": "28a97152f45a707cacbfa71af34dd6b470376d2ccc1b7b2629fe251d5b07e316",
+        "matches": true
+      },
+      {
+        "path": "research/NARAYANAN_01_MIXED_34_HALL.md",
+        "expected_sha256": "db6c18d4eda0cd7d9929fe6610bc5d438df2a3b5e897c54edbaabd65b3a7c4dc",
+        "observed_sha256": "db6c18d4eda0cd7d9929fe6610bc5d438df2a3b5e897c54edbaabd65b3a7c4dc",
+        "matches": true
+      },
+      {
+        "path": "research/NARAYANAN_01_NEAR_UNIVERSAL_REDUCTION.md",
+        "expected_sha256": "16aa80c2818df0916d2a636b4450d72670547bbe314d1b8eb7aedf542dbeefc5",
+        "observed_sha256": "16aa80c2818df0916d2a636b4450d72670547bbe314d1b8eb7aedf542dbeefc5",
+        "matches": true
+      },
+      {
+        "path": "research/NARAYANAN_01_ODD_SPLIT.md",
+        "expected_sha256": "70eeb3ecc09261f56efe1497397b7e506eaa21e5320f991a6194a28cfd9c536c",
+        "observed_sha256": "70eeb3ecc09261f56efe1497397b7e506eaa21e5320f991a6194a28cfd9c536c",
+        "matches": true
+      },
+      {
+        "path": "research/NARAYANAN_01_STATUS.md",
+        "expected_sha256": "5467662f39c342b7f91d73b96d6826a5478834b96baa9bf86f0515b95e612aeb",
+        "observed_sha256": "5467662f39c342b7f91d73b96d6826a5478834b96baa9bf86f0515b95e612aeb",
+        "matches": true
+      },
+      {
+        "path": "research/NARAYANAN_01_TRIANGLE_EVEN_RESIDUAL.md",
+        "expected_sha256": "7e32c82e61a6fba81f394080c0d8e8e26dce85d48627cff5f02e602ce55f8d6b",
+        "observed_sha256": "7e32c82e61a6fba81f394080c0d8e8e26dce85d48627cff5f02e602ce55f8d6b",
+        "matches": true
+      },
+      {
+        "path": "research/NARAYANAN_01_TWO_ODD_JOINT_HALL.md",
+        "expected_sha256": "c2b55f3dfabdabb49eabf9631075bb30bb257e85d38402ca01642938010b87c2",
+        "observed_sha256": "c2b55f3dfabdabb49eabf9631075bb30bb257e85d38402ca01642938010b87c2",
+        "matches": true
+      },
+      {
+        "path": "research/NARAYANAN_01_TWO_ODD_TOTAL_CAPACITY.md",
+        "expected_sha256": "5b3094911bfbaa6fa9a1b6720dad1a9f5815016a2831fa077a77b933cc3924cd",
+        "observed_sha256": "5b3094911bfbaa6fa9a1b6720dad1a9f5815016a2831fa077a77b933cc3924cd",
+        "matches": true
+      }
+    ]
+  },
+  "environment": {
+    "python_version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "python_optimize": 0,
+    "python_debug_assertions_enabled": true
+  },
+  "verdict": "APPROVED_BOUNDED_PUBLICATION_SCOPE",
+  "original_objective_status": "UNFINISHED",
+  "p0_findings": [],
+  "p1_findings": [],
+  "p2_findings": [
+    {
+      "id": "P2-scope",
+      "kind": "acknowledged_limit",
+      "description": "Old certificates remain dependencies; no whole-history re-audit, all-graph proof, external certification, Lean/Lake/CI, or priority certification is supplied."
+    },
+    {
+      "id": "P2-wording",
+      "kind": "inherited_editorial_wording",
+      "description": "The byte-retained exact-target section says left-hand permanent count although H(G)<=C(G) is displayed. Definitions and inequalities are unchanged; this is inherited, not a new result or mutation."
+    },
+    {
+      "id": "P2-links",
+      "kind": "inherited_history",
+      "description": "Three missing CRIM links belong to the byte-immutable historical HANDOFF tail. They were recorded and not repaired."
+    }
+  ],
+  "release_assembly": {
+    "status_at_verifier_snapshot": "prospective",
+    "expected_report_path": "audit/narayanan01/round6/verify_bundle/report.md",
+    "expected_publication_manifest": "audit/narayanan01/round6/PUBLICATION_SHA256SUMS.txt",
+    "publisher_action": "Copy this four-file verifier bundle and create the final publication manifest binding delivered files, including verifier outputs and unchanged Lean source, excluding the publication manifest itself.",
+    "verifier_did_not_edit_repository": true
+  },
+  "review_method": {
+    "role": "fresh-context publication verifier",
+    "model_independence": "same-model internal role separation, not external or different-model certification",
+    "script_inspection": "A separately delegated fresh-context read-only static inspector verified the same input gate, read all three scripts and compared their coverage to reports and logs; public execution and repository byte guards were performed by this verifier.",
+    "proof_audit_scope": "Publication claims checked against frozen manuscripts and role-separated review reports, not a new whole-history mathematical audit."
+  },
+  "scope_claim_checks": [
+    {
+      "claim": "Exact original objective",
+      "result": "Preserved: every n>=1 simple undirected G, C=per(I+Adj(G)), directed Hamilton orderings with reversals separate and no closing edge, H(K1)=1; internal empty convention does not enlarge target."
+    },
+    {
+      "claim": "New residual-capacity Hall family",
+      "result": "Accurately restricted to O plus exact-row-qualified A_e, with whole-family sufficient range even e>=max(6,5Delta+2), and no-(e-1)-cycle corollary. D/C/M actual capacities, directions and inverse slots retained."
+    },
+    {
+      "claim": "Old source eligibility",
+      "result": "O is U5 or conditionally S0 union U5 under MAIN hypotheses; supplemental T33 certificate excluded; all four complete competing families only in stated sufficient ranges."
+    },
+    {
+      "claim": "Merge/matching obstructions",
+      "result": "Fixed-length 2c slots, all-length c(c-4), harmonic obstruction for even c>=10, and factorial matching burden are not advertised as counterexamples to original inequality."
+    },
+    {
+      "claim": "Isolated odd component compatibility",
+      "result": "Existing direction-root map is credited to prior work; new compatibility is scoped to full empty-path covers and identifiable entire chordless odd component. Arbitrarily many exterior even-count odd cycles allowed."
+    },
+    {
+      "claim": "Near-universal reduction",
+      "result": "Exact complement-degree-zero/one recurrences, internal occurrence of x, singleton exception and hereditary 2-core reduction accurately summarized; P5 correction -2 does not refute original inequality."
+    },
+    {
+      "claim": "Remaining research obligations",
+      "result": "Explicit: Q5+R_e frontier and shared columns with A_(e+2), Theta<1 triangle sources, multiple odd negative cycles, unrestricted positive layers, nonempty residual paths, and bridge benchmark."
+    },
+    {
+      "claim": "Evidence labels",
+      "result": "Diagnostic finite objects/exact algebra are separated from universal written proofs, old dependencies, and unchanged historical Lean evidence. No new Lean/CI or external review claim."
+    }
+  ],
+  "limits": [
+    "No new independent proof of the unrestricted conjecture.",
+    "No earlier-round verification suite rerun and no whole-history mathematical re-audit.",
+    "No Lean/Lake, CI, network, main/PR5/issue mutations, or repository writes by this verifier.",
+    "Remote branch, main, PR5 and issue states are the frozen initial_state.json record; this verifier did not independently refresh them.",
+    "Prospective release artifacts are assembly steps for publisher; final release/remote commit not yet verified by this report.",
+    "Historical manifests continue to describe their historical versions; only current review manifests and frozen round6 input seal were checked."
+  ]
+}

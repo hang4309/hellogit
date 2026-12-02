@@ -1,0 +1,57 @@
+DRAFT SHA256: 16aa80c2818df0916d2a636b4450d72670547bbe314d1b8eb7aedf542dbeefc5 MATCH
+SCOPE: fixed named graphs only; exhaustive objects within each graph;
+       no enumeration over all graphs; no old proof, Lean, or CI rerun.
+CASE near_two_isolates: n=2 X=(1,) C=1 H=0 D=1 convD=0 E=1 A_X=0 correction=1
+  cycle-cut: 1 covers, 1 targets, 0 collisions, both inverses checked; pair-swap: 0 sources, 0 targets, 0 collisions, both inverses checked
+  near-universal boundary counts: {'A_P_empty': 0, 'A_Q_empty': 0, 'A_swap_branch': 0, 'T_good_U_empty': 0, 'T_good_V_empty': 0, 'T_missing_V_singleton_x': 1, 'T_x_internal_in_U': 0}
+CASE near_P3_endpoint: n=3 X=(1,) C=3 H=2 D=1 convD=0 E=1 A_X=0 correction=1
+  cycle-cut: 3 covers, 3 targets, 0 collisions, both inverses checked; pair-swap: 2 sources, 2 targets, 0 collisions, both inverses checked
+  near-universal boundary counts: {'A_P_empty': 1, 'A_Q_empty': 1, 'A_swap_branch': 1, 'T_good_U_empty': 2, 'T_good_V_empty': 0, 'T_missing_V_singleton_x': 1, 'T_x_internal_in_U': 0}
+CASE near_K4_minus_edge: n=4 X=(1,) C=14 H=12 D=2 convD=0 E=2 A_X=0 correction=2
+  cycle-cut: 14 covers, 14 targets, 0 collisions, both inverses checked; pair-swap: 12 sources, 12 targets, 0 collisions, both inverses checked
+  near-universal boundary counts: {'A_P_empty': 4, 'A_Q_empty': 4, 'A_swap_branch': 4, 'T_good_U_empty': 6, 'T_good_V_empty': 2, 'T_missing_V_singleton_x': 2, 'T_x_internal_in_U': 2}
+CASE near_K2_3: n=5 X=(1,) C=19 H=12 D=7 convD=7 E=0 A_X=0 correction=0
+  cycle-cut: 19 covers, 19 targets, 0 collisions, both inverses checked; pair-swap: 12 sources, 12 targets, 0 collisions, both inverses checked
+  near-universal boundary counts: {'A_P_empty': 0, 'A_Q_empty': 0, 'A_swap_branch': 0, 'T_good_U_empty': 0, 'T_good_V_empty': 0, 'T_missing_V_singleton_x': 0, 'T_x_internal_in_U': 6}
+CASE near_disconnected_B: n=6 X=(1,) C=28 H=4 D=24 convD=24 E=0 A_X=0 correction=0
+  cycle-cut: 28 covers, 28 targets, 0 collisions, both inverses checked; pair-swap: 4 sources, 4 targets, 0 collisions, both inverses checked
+  near-universal boundary counts: {'A_P_empty': 0, 'A_Q_empty': 0, 'A_swap_branch': 2, 'T_good_U_empty': 0, 'T_good_V_empty': 0, 'T_missing_V_singleton_x': 0, 'T_x_internal_in_U': 0}
+CASE near_C5_base: n=6 X=(1,) C=75 H=52 D=23 convD=21 E=2 A_X=0 correction=2
+  cycle-cut: 75 covers, 75 targets, 0 collisions, both inverses checked; pair-swap: 52 sources, 52 targets, 0 collisions, both inverses checked
+  near-universal boundary counts: {'A_P_empty': 8, 'A_Q_empty': 8, 'A_swap_branch': 12, 'T_good_U_empty': 10, 'T_good_V_empty': 6, 'T_missing_V_singleton_x': 2, 'T_x_internal_in_U': 14}
+CASE near_asymmetric_B: n=7 X=(1,) C=211 H=78 D=133 convD=129 E=4 A_X=0 correction=4
+  cycle-cut: 211 covers, 211 targets, 0 collisions, both inverses checked; pair-swap: 78 sources, 78 targets, 0 collisions, both inverses checked
+  near-universal boundary counts: {'A_P_empty': 5, 'A_Q_empty': 5, 'A_swap_branch': 19, 'T_good_U_empty': 6, 'T_good_V_empty': 4, 'T_missing_V_singleton_x': 4, 'T_x_internal_in_U': 20}
+CASE universal_K1: n=1 X=() C=1 H=1 D=0 convD=0 E=0 A_X=0 correction=0
+  cycle-cut: 1 covers, 1 targets, 0 collisions, both inverses checked; pair-swap: 1 sources, 1 targets, 0 collisions, both inverses checked
+CASE universal_K2: n=2 X=() C=2 H=2 D=0 convD=0 E=0 A_X=0 correction=0
+  cycle-cut: 2 covers, 2 targets, 0 collisions, both inverses checked; pair-swap: 2 sources, 2 targets, 0 collisions, both inverses checked
+CASE universal_two_disjoint_edges: n=5 X=() C=20 H=8 D=12 convD=12 E=0 A_X=0 correction=0
+  cycle-cut: 20 covers, 20 targets, 0 collisions, both inverses checked; pair-swap: 8 sources, 8 targets, 0 collisions, both inverses checked
+CASE universal_C5_base: n=6 X=() C=108 H=80 D=28 convD=28 E=0 A_X=0 correction=0
+  cycle-cut: 108 covers, 108 targets, 0 collisions, both inverses checked; pair-swap: 80 sources, 80 targets, 0 collisions, both inverses checked
+CASE general_n4_two_missing: n=4 X=(1, 2) C=8 H=4 D=4 convD=0 E=4 A_X=0 correction=4
+  cycle-cut: 8 covers, 8 targets, 0 collisions, both inverses checked; pair-swap: 4 sources, 4 targets, 0 collisions, both inverses checked
+P5 nonzero (S, c_X(S), D(B-S)) terms: [((), 1, 4), ((3,), 1, 2), ((4,), 1, 2)]
+CASE general_P5_middle: n=5 X=(1, 2) C=8 H=2 D=6 convD=8 E=0 A_X=2 correction=-2
+  cycle-cut: 8 covers, 8 targets, 0 collisions, both inverses checked; pair-swap: 0 sources, 0 targets, 0 collisions, both inverses checked
+CASE general_C5: n=5 X=(2, 3) C=13 H=10 D=3 convD=5 E=0 A_X=2 correction=-2
+  cycle-cut: 13 covers, 13 targets, 0 collisions, both inverses checked; pair-swap: 8 sources, 8 targets, 0 collisions, both inverses checked
+CASE general_dense_two_missing: n=6 X=(1, 2) C=336 H=288 D=48 convD=0 E=72 A_X=24 correction=48
+  cycle-cut: 336 covers, 336 targets, 0 collisions, both inverses checked; pair-swap: 264 sources, 264 targets, 0 collisions, both inverses checked
+CASE general_C5_three_missing: n=6 X=(1, 2, 5) C=31 H=16 D=15 convD=11 E=8 A_X=4 correction=4
+  cycle-cut: 31 covers, 31 targets, 0 collisions, both inverses checked; pair-swap: 12 sources, 12 targets, 0 collisions, both inverses checked
+CASE general_isolated_v_K3: n=4 X=(1, 2, 3) C=6 H=0 D=6 convD=0 E=6 A_X=0 correction=6
+  cycle-cut: 6 covers, 6 targets, 0 collisions, both inverses checked; pair-swap: 0 sources, 0 targets, 0 collisions, both inverses checked
+NEAR-UNIVERSAL aggregate boundary coverage: {'A_P_empty': 18, 'A_Q_empty': 18, 'A_swap_branch': 38, 'T_good_U_empty': 24, 'T_good_V_empty': 12, 'T_missing_V_singleton_x': 10, 'T_x_internal_in_U': 42}
+CORE complement_path7: complement peel (vertex,current degree)=[(0, 1), (1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (6, 0)] core=() restricted identities=127 P(G)=True P(core)=True induced subsets=128/1
+CORE complement_star7: complement peel (vertex,current degree)=[(1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (0, 1), (6, 0)] core=() restricted identities=127 P(G)=True P(core)=True induced subsets=128/1
+CORE complement_triangle_tail_isolate: complement peel (vertex,current degree)=[(5, 1), (4, 1), (3, 1), (6, 0)] core=(0, 1, 2) restricted identities=120 P(G)=True P(core)=True induced subsets=128/8
+CORE complement_C4_tail_isolate: complement peel (vertex,current degree)=[(5, 1), (4, 1), (6, 0)] core=(0, 1, 2, 3) restricted identities=112 P(G)=True P(core)=True induced subsets=128/16
+MINIMAL-ORDER ARGUMENT: A_X nonempty requires two disjoint path
+segments of lengths at least 2, hence n >= 5; the explicit P5
+witness attains n=5 with E=0, A_X=2, correction=-2.
+SUMMARY: 17 fixed map/count graphs; 884 cycle-cover objects; 539 pair-map sources; 4 fixed core graphs; 486 restricted hereditary identities.
+RESULT: all listed object/inverse/collision/count assertions passed.
+LIMIT: finite checks supplement the mathematical review; they do not
+prove the all-graph inequality, shared-capacity claims, or formalization.
