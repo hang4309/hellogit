@@ -970,7 +970,7 @@ Issues #20–#24 remain open. PR #5 remains Draft/unmerged. No main/CRIM change,
 
 ## Round 26 — 2 December 2026: fixed R14 V columns closed; target-local I reweighting
 
-Round-26 started from verified HEAD \`845b001e40bc1a846249695129b22c3299da6003\`. Full proof and boundary analysis: [NARAYANAN_01_ROUND26.md](research/NARAYANAN_01_ROUND26.md). Issues #20–#24 remain open; no comments or closures. PR #5 remains Draft/unmerged. main and CRIM untouched.
+Round-26 started from verified HEAD `845b001e40bc1a846249695129b22c3299da6003`. Full proof and boundary analysis: [NARAYANAN_01_ROUND26.md](research/NARAYANAN_01_ROUND26.md). Issues #20–#24 remain open; no comments or closures. PR #5 remains Draft/unmerged. main and CRIM untouched.
 
 ### 26.1 Fixed R14 Hamilton-path K5 carrier: V inverse audit is complete
 
