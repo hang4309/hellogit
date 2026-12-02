@@ -248,3 +248,8 @@ m(q_R-3)\ge2q_R-10+\frac{11}{2}(q_R-1)\Phi(E)
 \quad\forall R\in E.
 \]
 The same source-domain is already covered by ROUND25/27; ROUND30 improves preservation of old I flow on successful groups. Full details: [NARAYANAN_01_ROUND30.md](NARAYANAN_01_ROUND30.md).
+
+
+## 10. Round-33 admissibility correction — C5/C4 witness withdrawn
+
+The explicit C5/C4 complete-F-join construction in §4 is **not an admissible ROUND25 zero-domino source**. ROUND25 §2 requires F to have no triangles. A complete F-join between Q and a C4 R creates a triangle \(v-a-b-v\) for every \(v\in Q\) and every F-edge ab of R. Therefore the displayed saturated-column family and its claimed ROUND29 graph-theorem witness are withdrawn as source examples. The abstract aggregate residual estimate and two-orientation group-flow lemma remain valid conditional statements for admissible source groups. See ROUND33 §2.
