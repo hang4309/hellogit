@@ -1080,6 +1080,8 @@ The exact row condition is \(W_I(s)-\ell_{\rm exact}(s)\ge1\). Reweighting only 
 
 ### 27.5 First remaining obligation
 
+**SUPERSEDED BY ROUND33.** The triangle-free surplus lemma in ROUND33 §3 proves the universal row inequality for the full ROUND25 source class; the d=2/3/4 row-surplus obligation below is closed under those hypotheses.
+
 No universal proof yet establishes \(\ell_{\rm exact}(s)\le W_I(s)-1\) for every boundary I source. The d=2 case is the main unresolved candidate/path structure; d=3/4 have at most three/two borrowed-pair candidates before further tests, but a global surplus bound is also missing. A deficient row can be repaired if its exact deficit \(\delta(s)=\max(0,1-W_I(s)+\ell_{\rm exact}(s))\) can be routed to legal alternate positive targets with actual residual capacities c(t), satisfying the capacitated Hall inequalities for every deficient source subset. No universal such flow has been proved.
 
 The nonempty-residual-path backup was not activated: the exact target-collision test produced a sharper structural result, and the d=2/source-slack inequality is now the first open obligation.
