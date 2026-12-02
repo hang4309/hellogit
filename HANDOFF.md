@@ -607,11 +607,11 @@ For each fixed good D row, its matching is fixed. Choosing either S-pair, either
 
 There are at most 360 bad D rows. Every D source has S=0, so none is selected by the round-9 S/T2 transfer; its round-8 I weights are unchanged. Since \(d_I\ge4e-28\ge2e\), each bad row contributes at most \(1/(2e)\) to its unique local D column. Thus their total external D occupation is at most \(180/e\). Local V columns have no qualified old I occupation by the existing low-row/spectrum exclusions.
 
-For \(e=6k\ge180\), the external occupation of the 45 K5 columns is at most one. The established conditional K5 fractional-flow theorem applies with \(\delta=0\), and completes all 44 local P/B rows. Therefore the **specified Hamilton-path high-z carrier is locally covered for every \(e=6k\ge180\)**.
+For \(e=6k\ge180\), the external occupation of the 45 K5 columns is at most one. The established conditional K5 fractional-flow theorem applies with \(\delta=0\), and completes all 44 local P/B rows. Therefore, **conditional on proving zero qualified external V occupation (or directly bounding the actual V load by one)**, the specified Hamilton-path carrier is locally covered for \(e=6k\ge180\).
 
 ### 17.3 Evidence boundary
 
-Strict analytic: 12 S inverses, 3 qualified C inverses, 2 external P inverses; exact T2 selection exclusion for all 17; \(c_Z(t)\ge(7e-18)/(7e-1)>1/8\); eight-target full-row flow; at most 360 bad rows and \(180/e\) residual bound; local K5 completion for \(e\ge180\).
+Strict analytic: at most 12 formal S inverses, 3 formal but non-qualified C inverses (all have \(\Gamma<1\)), and 2 external P inverses; the count 17 is a conservative formal-slot overcount; exact T2 selection exclusion for the qualified external identities; \(c_Z(t)\ge(7e-18)/(7e-1)>1/8\); eight-target full-row flow; at most 360 bad rows and \(180/e\) residual bound; local K5 completion for \(e\ge180\).
 
 Inherited finite evidence: the fixed K5 1,440 forced min-cut certificate only verifies the fixed 44-by-45 kernel.
 
@@ -659,7 +659,7 @@ The earlier round-17 \(e\ge180\) conclusion used the good-row eight-target flow 
 
 The local V columns have no qualified old I ancestors: for a V source, \(m=1\), \(r_s/L>1\), so \(K=0\); S=0, P=0, and \(C=4/(7e-1)<1\). The triangle + even e-cycle + one-2-cycle C source is globally low-row excluded. Therefore the local V/D pool has zero external old I occupation, and the fixed K5 44-by-45 Hall relation completes the 24 P and 20 B rows.
 
-**Strict result:** the specified Hamilton-path high-z carrier's entire local K5 P/B pool is covered for every \(e=6k\ge18\).
+**Conditional result only:** the specified Hamilton-path high-z carrier's local K5 P/B pool is covered for every \(e=6k\ge18\), provided the formal V I-ancestor is excluded by a valid original-\(\Gamma\) calculation or its actual surviving load is independently shown to be at most one. The earlier unconditional sentence is withdrawn.
 
 ### 18.4 Multi-fiber sufficient criterion
 
@@ -902,3 +902,11 @@ Evidence: strict safe-root zero-domino and residual-path results under stated hy
 ### Issue audit after Round 24 publication
 
 The post-publication issue search surfaced **Issue #22**, which was not present at round-24 start. It reports historical documentation defects in ROUND12–16 and HANDOFF (literal escaped backticks, stale statements about #21 being fixed, missing local withdrawal labels for round 15, the round-16 V-column citation, and consistency items in rounds 17–23). Issue #22 remains open and was not commented on or edited in this round. Therefore do not treat all historical documentation as clean merely because ROUND23/24 and the current HANDOFF have no control characters. Issues #20, #21, and #22 remain open; PR #5 remains Draft.
+
+
+### Round-25 audit correction: V-column and historical claims
+
+- ROUND16's statement that V columns have zero qualified old I load by a ROUND14 exclusion is unsupported; ROUND14 contains no such proof. ROUND16 has been corrected to mark it unproved.
+- ROUND17/18's later attempt gives \(S=P=0\), \(C=4/(7e-1)\), but the inference \(K=0\) from \(r_s/L>1\) is not justified by the displayed original-\(\Gamma\) formula. Accordingly the \(e\ge180\) and \(e\ge18\) local K5 completion statements are conditional, not unconditional theorems, until the V source is excluded or its actual load is bounded.
+- ROUND17's three C slots are formal inverse identities, all non-qualified because \(\Gamma=4/(7e-1)<1\); they are not three qualified C rows. Counting them in the 17/18-slot residual estimate is only a conservative formal overcount.
+- ROUND19 V-edge normalization is corrected: its old C4 belongs in \(\Phi\), giving \(\Phi=2/3+e/[2(e-1)]=(7e-4)/[6(e-1)]\) and edge weight \(3/[2(7e-4)]\), not \(1/(2e)\). ROUND19's \(7d_B+5\) estimate is an old S/C/P-only sub-bound; it does not include modern or cross-fiber current rows. Its multi-fiber theorem assumes the full actual external load \(\le1/4\) directly.
