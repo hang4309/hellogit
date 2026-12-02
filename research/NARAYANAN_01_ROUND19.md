@@ -54,17 +54,11 @@ because the odd-cycle/even-skeleton signatures differ. The recorded
 round-9 execution applied the old-I-to-S transfer of §3.2; §3.1 is a
 general residual-flow lemma, not an additional applied row replacement.
 
-Consequently, provided no modern row or other external mechanism has
-an edge into this target spectrum, every surviving external edge is
-at most \(1/D_*(3,e-1)=1/(7e-1)\), and
+The count gives an **old S/C/P-only** bound, provided every counted old source is either unselected by the recorded T2 whole-row transfer (so its edge is not amplified) or selected (so its old C/P edge is removed):
 \[
-h_{\rm ext}(t)\le\frac{7d_B+5}{7e-1}.
+h_{\rm old}(t)\le\frac{7d_B+5}{7e-1}.
 \]
-In particular the explicit local degree condition
-\[
-\boxed{4(7d_B+5)\le7e-1}
-\]
-implies \(h_{\rm ext}(t)\le1/4\).
+Thus \(4(7d_B+5)\le7e-1\) bounds this old-only part by \(1/4\). It does **not** by itself bound the full external current occupation: modern A/P/B rows and cross-fiber rows must be counted separately in the actual ledger. The multi-fiber theorem below assumes the full external current load directly.
 
 For a union Z of complete D rows across multiple fibers, suppose:
 1. every row has a common retained endpoint y adjacent in F to all
@@ -106,19 +100,19 @@ However, moving the D rows does not itself remove the I edges of
 qualified V ancestors from the 30 local V columns. Those rows may
 have been moved by T2 already; otherwise their actual current I
 weights remain and must be charged to the same 45-column K5 budget.
-For the round-5 I normalization with one old 2-cycle and no old
-long-even cycle, each such edge starts at \(1/(2e)\), and round-8
-non-I priority can only decrease it. Let \(N_V^{\rm surv}\) be the
-number of original-\(\Gamma\)-qualified V I-ancestor identities
-whose I edge to a local V column survives the actual round-9
-whole-row transfer. Then the rigorous aggregate bound is
+For the round-5 I normalization, the V source retains an old 4-cycle in its even skeleton. Thus
 \[
-H_V\le \frac{N_V^{\rm surv}}{2e}.
+\Phi=\frac23+\frac{e}{2(e-1)}=\frac{7e-4}{6(e-1)},
+\qquad
+w_I=\frac1{4(e-1)\Phi}=\frac3{2(7e-4)}.
 \]
-The local K5 completion after D transport therefore additionally
-requires
+Round-8 non-I priority can only decrease this I edge. Let \(N_V^{\rm surv}\) be the number of original-\(\Gamma\)-qualified V I-ancestor identities whose I edge to a local V column survives the actual round-9 whole-row transfer. Then
 \[
-\boxed{N_V^{\rm surv}\le2e}
+H_V\le \frac{3N_V^{\rm surv}}{2(7e-4)}.
+\]
+A sufficient count condition for local K5 completion is
+\[
+\boxed{N_V^{\rm surv}\le\frac{2(7e-4)}3}
 \]
 (or a sharper direct bound on their actual total current weight).
 This is a concrete, checkable ledger condition, not a consequence of
