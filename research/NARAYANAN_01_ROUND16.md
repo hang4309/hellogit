@@ -5,7 +5,7 @@ Date: 2026-12-02 (UTC+8). Research branch only. The arbitrary-n symmetric 0/1 Na
 ## 1. Remote baseline and correction
 
 Round-16 started from verified branch HEAD
-\`83cedc166f5797bf99e2650321a5e06613cc0a46\`.
+`83cedc166f5797bf99e2650321a5e06613cc0a46`.
 Issues #20 and #21 remain open; PR #5 remains open, Draft, and unmerged.
 
 The round-15 claim of 12 private P targets **per fixed D row** was wrong. A fixed D row has one fixed matching; the other two matchings are different source rows. The original ROUND15 and HANDOFF have been prominently corrected. The claimed \(1/12\) full-row flow and complete clearing conclusion are withdrawn. The round-14 Hamilton-path carrier and its post-round-8 local overload remain valid.
