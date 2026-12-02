@@ -5,7 +5,7 @@ Date: 2026-12-02 (UTC+8). Research branch only. The arbitrary-graph inequality r
 ## 1. Remote baseline and issue audit
 
 Round-14 started from branch HEAD
-\`7292908bdc2cd239924956c0974a1f0823a12f61\`.
+`7292908bdc2cd239924956c0974a1f0823a12f61`.
 The current HANDOFF, round-13 record and related issues were read.
 Issue #21 (round-12 formatting / HANDOFF backtick defects) is still open;
 the relevant defects are already repaired in the branch files. Issue #20
@@ -155,7 +155,7 @@ columns satisfy
 \]
 for every nonempty row subset X. The 1,440 fixed min-cut checks and
 reproducible script are recorded in
-\`audit/narayanan01/round13/k5_expansion_check.py\`; this is finite
+`audit/narayanan01/round13/k5_expansion_check.py`; this is finite
 verification of the fixed kernel, not a Lean/CI result.
 
 Now assume, as an external hypothesis, that a **real legal nonlocal flow
