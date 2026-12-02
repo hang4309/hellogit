@@ -320,7 +320,7 @@ V_L=\frac54-\frac1{4(6L-2)}-\frac{7L+4}{(7L+6)(4L-2)}
 
 \[
 \boxed{S(Q)\le\min(\ell,2h)
-\sum_{\substack{3\le a\le\ell-4\\a\ {m odd}}}
+\sum_{\substack{3\le a\le\ell-4\\a\ {\rm odd}}}
 \frac1{D_*(a,\ell-1-a)}.}\tag{9}
 \]
 
