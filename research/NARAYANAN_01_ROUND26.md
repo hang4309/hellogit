@@ -85,7 +85,7 @@ The I row mass is at most \(1/A_s=6(e-1)/(7e-4)\). Also S(s)=P(s)=0. Since \(F[R
 with exact positive gap
 \[
 1-\left(\frac{6(e-1)}{7e-4}+\frac e{7e-1}\right)
-=\frac{47e-2}{(7e-4)(7e-1)}>0.
+=\frac{17e-2}{(7e-4)(7e-1)}>0.
 \]
 Thus no V-C4 inverse is admitted either.
 
@@ -109,7 +109,7 @@ Its odd cycle has no two disjoint F-chords, so S(s)=0; m=1 gives P(s)=0; the C4 
 since
 \[
 1-\left(\frac{6(e-1)}{7e-4}+\frac4{7e-1}\right)
-=\frac{19e+14}{(7e-4)(7e-1)}>0.
+=\frac{7e^2-15e+14}{(7e-4)(7e-1)}>0.
 \]
 All three formal mixed-P C inverses fail original qualification. ROUND17 §2.2 has been corrected to use this argument, not the invalid R-pair r_s estimate.
 
