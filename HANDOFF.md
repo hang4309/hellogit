@@ -1406,7 +1406,7 @@ No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
 
 ## Round 33 — 3 December 2026: triangle-free collision surplus closes ROUND27's row gap
 
-Round-33 started from verified research HEAD \`4b01c20c79965120b3f6e299de3e5dc9a62f2c07\`. Every write explicitly targeted \`narayanan-01-20261201\`. Full proof and admissibility audit: [NARAYANAN_01_ROUND33.md](research/NARAYANAN_01_ROUND33.md). main was read-only checked at \`f82d7321cad795548e12c22adcfe503092250e91\`; PR #5 remains open, Draft, unmerged; CRIM untouched. Issues #20–#25 were read directly, including full bodies and all available comments; all remain open with zero comments. #26 does not exist. No issue comment/closure, external contact, reset, force-push, main write or ref update.
+Round-33 started from verified research HEAD `4b01c20c79965120b3f6e299de3e5dc9a62f2c07`. Every write explicitly targeted `narayanan-01-20261201`. Full proof and admissibility audit: [NARAYANAN_01_ROUND33.md](research/NARAYANAN_01_ROUND33.md). main was read-only checked at `f82d7321cad795548e12c22adcfe503092250e91`; PR #5 remains open, Draft, unmerged; CRIM untouched. Issues #20–#25 were read directly, including full bodies and all available comments; all remain open with zero comments. #26 does not exist. No issue comment/closure, external contact, reset, force-push, main write or ref update.
 
 ### 33.1 Triangle-free collision-surplus lemma
 
