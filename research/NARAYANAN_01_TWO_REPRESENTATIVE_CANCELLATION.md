@@ -4,7 +4,7 @@ Date: 2026-12-02 (UTC+8). This is a separate sufficient graph-class criterion fo
 
 ## 1. Exact condition
 
-Let F=\overline G. A directed odd cycle means a cycle of odd length at least three, considered up to rotation; its two orientations are distinct. For a vertex r, let \mathcal O_r be the family of undirected odd cycles of F that avoid r. For the empty-path case, use a sentinel \bot and let \mathcal O_\bot be all undirected odd cycles of F.
+Let C(G)=\operatorname{per}(I+\operatorname{Adj}(G)) and F=\overline G. A directed odd cycle means a cycle of odd length at least three, considered up to rotation; its two orientations are distinct. For a vertex r, let \mathcal O_r be the family of undirected odd cycles of F that avoid r. For the empty-path case, use a sentinel \bot and let \mathcal O_\bot be all undirected odd cycles of F.
 
 Call x eligible for Q at r if x\in V(Q) and xr\in E(G). For r=\bot, every x\in V(Q) is eligible.
 
