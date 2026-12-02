@@ -6,7 +6,7 @@ Date: 2026-12-02. Branch: `narayanan-01-20261201`. This is a read/repair audit o
 
 ### A. Escaped backticks and control characters
 - Fixed all literal backslash-backtick sequences in ROUND12–ROUND24 and HANDOFF.
-- Verified those files have zero literal `\\`` occurrences and zero U+0008/U+000C/U+000D control characters.
+- Verified those files have zero literal `\`` occurrences and zero U+0008/U+000C/U+000D control characters.
 - Fixed the mutable research copy `research/NARAYANAN_01_ETA_ZERO_D_COVERAGE.md` at the reported old line 323.
 - The four frozen author snapshots retain one original control character each, deliberately unchanged:
   - `audit/narayanan01/round10/bridge/j/frozen-v1/ETA_ZERO_J_BOUND.author.md` (old line 201, U+000C);
