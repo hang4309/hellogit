@@ -841,3 +841,26 @@ Strict analytic: \(3\tau\) source outputs, at most \(2(m+1)\) inverse identities
 Not proved: k=3 with cross-edges and short cycles; triangle splitting with nonempty E; E-empty sources with \(\tau\ge1\) but \(3\tau<2(m+1)\) when the I condition also fails; no-triangle, m=0 sources; nonempty residual paths; arbitrary-n inequality. The proposed k=3 P-row \(q\ge2\) shortcut remains unverified against the full current table and is not promoted.
 
 No finite graph-order enumeration was used. No Lean/Lake/CI was run; no new result was formalized.
+
+
+## Round 23 — 2 December 2026: zero-domino odd-cycle deletion and residual-path extension
+
+Round-23 started from verified HEAD \`579b9eda0eb8584a779189037886d192a5d0d473\`. Full record: [NARAYANAN_01_ROUND23.md](research/NARAYANAN_01_ROUND23.md). Issues #20/#21 remain open; PR #5 remains Draft/unmerged. No issue comment, external contact, main or CRIM change.
+
+### 23.1 Zero-domino layer (E=M=empty)
+
+For a full-cover negative source with odd k>=5 vertex-disjoint odd cycles, no triangles, and each odd support an induced chordless F-cycle of length L>=5, choose one actual cycle Q deterministically from the unlabelled cycle family. For any v in Q, delete v and pair the remaining L−1 vertices consecutively along Q−v. All new pairs are F-edges. Replace Q by singleton [v] and those (L−1)/2 two-cycles; retain the other k−1 odd cycles. The sign changes because k becomes k−1.
+
+Choose two distinct roots v per source and give each output weight 1/2. Since the source has no old 2-cycles, the root plus all output-pair endpoints recover exactly Q's support U. The induced graph F[U]=C_L has exactly one cycle edge set. The target therefore recovers Q, its pairing, all retained odd cycles and the original source; only the two directed orientations of Q remain. Thus each target has at most two inverse source identities and column load at most one.
+
+The target has k−1>=4 odd cycles and no long even cycle. Round-21 I outputs have a long even cycle and are disjoint. A round-22 triangle-split inverse would require the root to be F-adjacent to both endpoints of one output pair; the root's two F-neighbors in Q lie in two different pairs of Q−v, so this is impossible for L>=5. Old one-odd S/C/P and modern A/P/B outputs have at most two odd cycles. F connected excludes independent-component extension. Hence the zero-domino columns have no omitted competing traffic.
+
+### 23.2 Nonempty residual path
+
+If the source has directed residual G-path \(P=(p_1,\ldots,p_r)\), r>=1, the same operation is legal whenever the selected induced odd cycle Q has at least two vertices v with \(vp_1\in E(G)\). Choose two deterministically and prepend v to P. The target path's first vertex recovers v; deleting it recovers P. Root plus pair endpoints again recover the unique induced Q. The same 1/2 row assignment and two-orientation inverse bound prove Hall. This condition is explicit and is not implied by F-connectedness.
+
+### 23.3 Evidence boundary
+
+Strict analytic: zero-domino deletion/pairing, unique induced-cycle recovery when M=empty, at most two orientation inverses, exclusion of I/triangle-split/one-odd/modern/component traffic, and the residual-path extension under the two-G-neighbor condition. The domain is unbounded in k, cycle lengths and path length.
+
+Not proved: m>0 or E nonempty in this layer (target spectra can collide with I and old-pair identities); residual paths without two eligible G-neighbors; k=3 cross-edge/short-cycle cases; arbitrary-n conjecture. The proposed \(K_k/3+\tau/(m+1)\) mixed budget is not established. No finite graph-order enumeration. No Lean/Lake/CI was run.
