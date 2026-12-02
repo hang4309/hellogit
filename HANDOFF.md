@@ -1094,7 +1094,7 @@ ROUND24 §4 was re-read as the requested fallback. For m=0, an induced chordless
 
 ## Round 28 — 2 December 2026: fixed-endpoint lemma and proportional target rescaling
 
-Round-28 started from verified HEAD `215addcc237f30359e4dca5722ebe5697d27a533`. Full record: [NARAYANAN_01_ROUND28.md](research/NARAYANAN_01_ROUND28.md). Issues #20–#24 remain open with zero comments; no comments or closures. PR #5 remains Draft/unmerged. main and CRIM untouched.
+Round-28 started from verified HEAD `215addcc237f30359e4dca5722ebe5697d27a533`. Full record: [NARAYANAN_01_ROUND28.md](research/NARAYANAN_01_ROUND28.md). Issues #20–#25 remain open with zero comments; no comments or closures. PR #5 remains Draft/unmerged. main and CRIM untouched.
 
 ### 28.1 Fixed-endpoint induced-path lemma
 
@@ -1139,7 +1139,17 @@ or the simpler sufficient condition
 \[
 K_k(s)\ge1+\frac{12k}{2m-1}.
 \]
-For fixed odd k the required surplus tends to zero as m grows. This is a strict unbounded high-margin subdomain.
+The K-only threshold is subsumed by ROUND25: for m>=3 and k>=5,
+\[
+\frac{12k}{2m-1}\ge\frac2{2m-3},
+\]
+since \(6k(2m-3)-(2m-1)=(12k-2)m-18k+1>0\). Thus this K-only sufficient condition is not new coverage.
+
+The actual-row condition can be better than applying ROUND25's uniform factor directly to W_I, which requires \(W_I\ge1+2/(2m-3)\). The ROUND28 condition is weaker precisely when
+\[
+\sum_i A_i^{-1}<\frac{2m-1}{3(2m-3)}.
+\]
+This region is nonempty: k=5,m=3,L_i=5 and E consisting of thirteen 4-cycles give \(\Phi(E)=26/3\), \(A_i=139/15\), and \(\sum_iA_i^{-1}=75/139<5/9\). The resulting surplus is \(90/139<2/3\). This proves a strict improvement between sufficient row-mass inequalities on a nonempty parameter region, but no actual source row in the gap has been exhibited; no extra source-domain coverage is claimed.
 
 ### 28.3 What remains open
 
@@ -1186,3 +1196,12 @@ This is a new **no-reduction allocation guarantee**, not a new source-domain inc
 For a general group, establish \(\sum_{v\in Q}(1-H_I(t_v))\ge2\), preferably from cross-neighborhood structure, or quantify the exact group deficit and connect it to actual old-I row surplus / legal alternate targets. Formula (29.3) is sufficient but not universal. No theorem yet proves that every group has aggregate capacity two or that all smaller deficits can be rerouted.
 
 No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
+
+
+### Round-29 follow-up: Issue #25 audit
+
+Issue #25 appeared after the Round-29 publication and was read directly; it remains open with zero comments. Its two mathematical findings are accepted and repaired in ROUND28:
+- the K-only bound \(K_k\ge1+12k/(2m-1)\) is contained in ROUND25's \(K_k\ge1+2/(2m-3)\) for all m>=3,k>=5, so it is explicitly marked as subsumed, not new coverage;
+- the W_I-based bound is compared with uniform scaling. It is strictly better only when \(\sum_iA_i^{-1}<(2m-1)/[3(2m-3)]\). The formal parameter region is nonempty (k=5,m=3,L_i=5,E=13 copies of C4), but no actual source row in the resulting numerical gap has been constructed, so no source-domain coverage is claimed.
+
+ROUND25 §6 now has the required math delimiters around \(W_I\), \(K_k\), and \(\ell_{\rm exact}\). Issue #25 was not commented on or closed. No Lean/Lake/CI was run.
