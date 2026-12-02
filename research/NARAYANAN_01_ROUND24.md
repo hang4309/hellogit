@@ -5,7 +5,7 @@ Date: 2026-12-02 (UTC+8). Research branch only. The arbitrary-n symmetric 0/1 Na
 ## 1. Remote baseline
 
 Round-24 started from verified HEAD
-\`fbe2c8ef169526f0805ab65a32161cb53f0363ee\`.
+`fbe2c8ef169526f0805ab65a32161cb53f0363ee`.
 HANDOFF, ROUND23, the one-odd even-skeleton I theorem, the round-9 actual T2 record, and issues #20/#21 were checked. Both issues remain open; no new related issue was returned. PR #5 remains open, Draft, and unmerged.
 
 ## 2. Zero-domino deletion with nonempty E: exact safe-root condition
