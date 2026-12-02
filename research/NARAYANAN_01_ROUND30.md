@@ -122,16 +122,11 @@ Therefore all zero-domino source pairs in the stated one-R, m>=8 family can be j
 
 ## 5. Does this extend source coverage beyond ROUND25/27?
 
-No new source-domain inclusion is claimed.
+No new source-domain inclusion is claimed beyond ROUND27, but the comparison with ROUND25 needs a distinction.
 
-- **ROUND25:** every I row touched by a deficient group has \(K_k\ge3/2\). For m>=8,
-  \[
-  \frac32\ge\frac{2m-1}{2m-3},
-  \]
-  so these rows lie in ROUND25's high-margin I domain. ROUND25 already covers the whole stated zero-domino group plus its qualifying I rows by uniform source-row scaling. I rows not touching a deficient group have no need for scaling in this hybrid proof, but ROUND25's theorem need not be used for them.
-- **ROUND27:** it already covers the same entire source domain even more directly. Any I row with no exact collision edge is unchanged and needs only \(K_k\ge1\). Any row touching a collision target has \(K_k\ge3/2\); scaling its affected I edges by at most \(h_0\) leaves at least \((1-h_0)K_k\ge13/10>1\). Thus ROUND27's exact target-local criterion already proves source-domain coverage.
-- **New allocation property:** the hybrid method preserves every old I edge for groups with \(C_Q\ge2\), and scales only the columns of groups with \(C_Q<2\). ROUND25 uniformly scales selected source rows; ROUND27 scales every genuine collision column. The new gain is strictly better preservation of the old I flow on successful groups, not a new theorem domain.
-
+- **ROUND25:** every I row touched by a deficient group has \(K_k\ge3/2\). For m>=8, \((2m-1)/(2m-3)\le15/13<3/2\), so all touched rows lie in ROUND25's high-margin I domain. ROUND25 covers the zero-domino groups plus those high-margin I rows. The hybrid proof additionally keeps all untouched ROUND21 rows with merely \(K_k\ge1\), even if they fall below ROUND25's high-margin cutoff; so it is broader than ROUND25's selected I-row subset.
+- **ROUND27:** it already covers the same full source domain. Any I row with no exact collision edge is unchanged and needs only \(K_k\ge1\). Any row touching a collision target has \(K_k\ge3/2\); scaling its affected I edges by at most \(h_0\) leaves at least \((1-h_0)K_k\ge13/10>1\). Thus ROUND27's exact target-local criterion already proves source-domain coverage.
+- **New allocation property:** the hybrid method preserves every old I edge for groups with \(C_Q\ge2\), and scales only the columns of groups with \(C_Q<2\). ROUND25 uniformly scales selected source rows; ROUND27 scales every genuine collision column. The new gain is strictly better preservation of the old I flow on successful groups, not a new theorem domain beyond ROUND27.
 ## 6. Multi-even-cycle extension with an explicit \(m/\Phi(E)\) condition
 
 The same argument extends conditionally to arbitrary nonempty E, provided the deficit group satisfies an explicit parameter condition.
