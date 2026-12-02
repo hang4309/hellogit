@@ -255,3 +255,7 @@ Not proved:
 - k=3 shared short-cycle columns and the arbitrary-n Narayanan inequality.
 
 No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
+
+## 7. Round-33 admissibility correction — b-C4 witness withdrawn
+
+The explicit \(Q=C_{4b-5}\) plus b C4 complete-F-join family in §3 is **not an admissible ROUND25 zero-domino source** because every F-edge ab in a C4, together with any Q vertex v joined to both endpoints, forms an F-triangle. The family and its claimed strict improvement over ROUND31 as a Narayanan source witness are withdrawn. The abstract row-to-group max-flow criterion (32.1) remains valid conditionally for admissible source groups; the displayed C4 family does not witness it in the permitted domain. See ROUND33 §2.
