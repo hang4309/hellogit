@@ -148,3 +148,35 @@ This proves local completion for the specified Hamilton-path carrier when \(e=6k
 ### Round-26 retrospective resolution of the V-column premise
 
 The §5 criterion's item 4 is now verified for the **fixed round-14 Hamilton-path carrier**: ROUND18 §4.1 classifies both possible I-inverse choices for a V target (new cycle R or new cycle C4) and proves each source fails original \(\Gamma\ge1\). The round-26 audit also checks the non-I and modern spectra. Thus the V-zero-load premise is no longer an open condition for this fixed carrier. This does not repair the separate round-16 open premises \(c_{Z_{\rm good}}(t)\ge1/8\), full post-round-9 external weights for every target orbit, or the \(1/(2e)\) cap; the round-18 all-cutoff four-target proof supersedes the round-16 route for the fixed carrier.
+
+
+## Round-26 retrospective: full original-Gamma proof for the fixed R14 V columns
+
+This supplies the full V-column calculation requested by the earlier documentation audit. It is specific to the R14 Hamilton-path carrier \(F[R]=C_e,F[S]=K_5,e=6k\ge18\); it is not a statement about arbitrary K5 fibers.
+
+A V target is a singleton root \(v\in S\), a directed \(C_4\) on \(S\setminus\{v\}\), and a directed \(C_e=R\). An I inverse must designate R or C4 as the newly created even cycle.
+
+1. **New cycle R.** The old source is \(Q_{e-1}+C_4+\{ab\}\), where ab is a consecutive R-pair and Q is v plus the remaining R-path. Each of a,b has \(e-3\) G-neighbors in that path, so \(r_s\ge2(e-3)>e-1=L\). With \(m=1\),
+   \[
+   A_s=\Phi(C_4)+\frac{e}{2(e-1)}
+   =\frac23+\frac{e}{2(e-1)}
+   =\frac{7e-4}{6(e-1)},
+   \quad K=0.
+   \]
+   Every F-chord of Q meets v, so no two disjoint S-chords exist and \(S=0\). The retained C4 is fully contractible in K5, so \(C=4/(7e-1)\); \(P=0\). Thus \(\Gamma=4/(7e-1)<1\). For this fixed source only v can be released with the pair ab; the two R-wing reconnections give \(d_I=2\). Each I edge weighs \(1/[4(e-1)A_s]=3/[2(7e-4)]\), hence \(q\le3/(7e-4)+4/(7e-1)<1\).
+
+2. **New cycle C4.** The old source is a triangle on three S vertices, retained \(C_e=R\), and one 2-cycle on the other two S vertices. Here \(L=3,m=1,r_s=0\), and
+   \[
+   A_s=\Phi(C_e)+\frac{4}{6}
+   =\frac{e}{2(e-1)}+\frac23
+   =\frac{7e-4}{6(e-1)}.
+   \]
+   Its I mass is at most \(1/A_s=6(e-1)/(7e-4)\); \(S=P=0\). Since \(F[R]=C_e\) has no distance-two chord, \(C=0\) (in particular \(C\le e/(7e-1)\)). Hence
+   \[
+   \Gamma\le q\le\frac{6(e-1)}{7e-4}+\frac e{7e-1}<1,
+   \]
+   with gap \((47e-2)/[(7e-4)(7e-1)]>0\).
+
+These exhaust the V-column I inverses because the target has exactly the two even-cycle candidates R and C4. Old one-odd S/C/P outputs have two odd cycles and cannot enter this T0 target; ROUND13 §2 excludes modern A/P/B; MAIN is unavailable since \(\Delta(G)\ge e-3\) while \(k=(e+4)/2<\Delta(G)+2\); F is connected, excluding independent-component extension; and R/S support identifies the fiber. Thus the 30 V columns have zero qualified external old-I load.
+
+Together with the four-target D-row flow and \(h_Z(t)\le18/(7e-1)<1/4\), this restores the fixed-carrier local K5 completion for every \(e=6k\ge18\). The round-16 eight-target route's separate post-round-9 residual premise remains unproved; ROUND18's four-target route is the valid replacement.
