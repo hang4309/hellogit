@@ -716,7 +716,7 @@ Round-8 non-I priority can only decrease this I edge. Therefore
 \[
 H_V\le\frac{3N_V^{\rm surv}}{2(7e-4)}.
 \]
-The local K5 completion needs \(N_V^{\rm surv}\le2(7e-4)/3\) (or a sharper direct bound on total current V load). This is a concrete remaining ledger obligation, not a consequence of the D-target bound. For the round-14 special carrier, the claim that V ancestors fail original Gamma is not yet independently established; the round-18 local-completion result remains conditional on that V-source audit.
+The local K5 completion needs \(N_V^{\rm surv}\le2(7e-4)/3\) (or a sharper direct bound on total current V load). This is a concrete remaining ledger obligation, not a consequence of the D-target bound. For the round-14 special carrier, ROUND18 §4.1 / Round 26 now proves both possible V I-inverse types fail original \(\Gamma\ge1\); hence \(N_V^{\rm surv}=0\) for this carrier and the round-18 \(e\ge18\) local-completion result is strict. This does not imply the same for arbitrary high-z K5 fibers.
 
 The conditional multi-fiber theorem is: retained-endpoint/four-P-output condition; \(d_B\) bound; full external target load \(\le1/4\); at most three selected P inverses per target; and surviving V load at most one. Then D rows move and the K5 fractional Hall theorem completes the local pool. No broad graph hypothesis implying the V condition has been proved.
 
