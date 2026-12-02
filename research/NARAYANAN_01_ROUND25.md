@@ -138,3 +138,16 @@ The fixed-carrier proof and direct issue-status check are recorded in [ISSUE22_2
 ## 7. Round-27 refinement
 
 The zero-domino selector is now explicitly the lexicographically least sorted odd-cycle support under the fixed vertex order. ROUND27 gives the exact inverse test and exact row-loss formula, superseding ROUND26's conservative induced-cycle-only flag. The fixed R14 V-column result is unchanged.
+
+
+## 8. Round-33 strengthening: all qualified I rows are now covered
+
+ROUND33 proves that under ROUND25's triangle-free-F hypothesis, every qualified ROUND21 I source row automatically satisfies the exact target-local collision-loss condition. For each row s,
+\[
+W_I(s)-K_k(s)\ge B_s,
+\]
+where \(B_s\) is the total actual weight of its genuine zero-domino collision edges. Since \(h_0=2/(2m-1)<1\),
+\[
+W_I(s)-h_0B_s\ge K_k(s)\ge1.
+\]
+Thus ROUND27's exact reweighting includes the full qualified ROUND21 layer \(K_k\ge1\), not only the high-margin subdomain stated in this round's §3. The earlier high-margin theorem remains correct but is no longer the strongest joint result. See [NARAYANAN_01_ROUND33.md](NARAYANAN_01_ROUND33.md).
