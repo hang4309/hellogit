@@ -827,7 +827,7 @@ Assigning \(1/(3\tau)\) to each forward edge gives row sum one and column load a
 \[
 3\tau\ge2(m+1)
 \]
-is sufficient for a common Hall injection. This is an unbounded analytic result and includes m=0.
+is sufficient for a common Hall injection. This is an unbounded Hall result for the triangle-splitting relation alone, valid for any fixed F, and includes m=0. Combining it with the pre-existing component-extension table additionally requires F connected or a direct proof that no component-extension target enters this layer.
 
 ### 22.2 Joint union with the round-21 I layer
 
