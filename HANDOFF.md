@@ -1085,3 +1085,8 @@ No universal proof yet establishes \(\ell_{\rm exact}(s)\le W_I(s)-1\) for every
 The nonempty-residual-path backup was not activated: the exact target-collision test produced a sharper structural result, and the d=2/source-slack inequality is now the first open obligation.
 
 No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
+
+
+### Round-27 backup check: nonempty residual path
+
+ROUND24 §4 was re-read as the requested fallback. For m=0, an induced chordless odd cycle Q can be deleted at any of at least two roots v that are both E-safe and G-adjacent to the first residual-path vertex p1; prepend v to the old path. The output path has at least two vertices, and its first vertex recovers v. The full same-spectrum inventory is checked: I inverses are excluded by the actual-three-edge-arc E-safe condition (including C4/C6); triangle-split inverses are excluded because the root's two F-neighbors in Q-v lie in different domino pairs; old one-odd S/C/P and modern A/P/B have at most two odd cycles while the target has at least four; F-connectedness excludes independent-component extension. This is a conditional unbounded result for at least two eligible roots, not a theorem for paths with fewer than two eligible roots or for m>0. Full record is in ROUND27 §8 and ROUND24 §4.
