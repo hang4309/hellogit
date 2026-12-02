@@ -126,3 +126,10 @@ No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
 Issues #23 and #24 appeared after the initial Round-25 commit and were audited in [ISSUE23_24_AUDIT.md](../audit/narayanan01/round25/ISSUE23_24_AUDIT.md). The ROUND23 I-output minimum is now correctly \(L_i+1\ge4\), not six; the zero-domino spectrum has no even cycle of length at least four, so disjointness remains valid. HANDOFF §23.1 is synchronized.
 
 The HANDOFF E-safe definition now matches ROUND24's actual three-edge-arc condition, including C4/C6. ROUND19's special-carrier \(N_V^{\rm surv}=0\) claim is withdrawn, HANDOFF §18's heading/body are conditional, and literal backslash-n bullet text in ROUND16/18 is repaired. Issues #20–#24 remain open; no comments or closures. No Lean/Lake/CI was run.
+
+
+## 6. Round-26 follow-up
+
+ROUND26 proves the fixed R14 Hamilton-path carrier's V-column old-I load is zero by exhausting both possible new-even-cycle inverse types; see [NARAYANAN_01_ROUND26.md](NARAYANAN_01_ROUND26.md). The \(e\ge18\) local K5 completion from ROUND18 is therefore strict for that carrier. This does not affect the separate ROUND25 boundary-I row loss: the target-local reweighting criterion and the unresolved universal \(\ell(s)\le K_k(s)-1\) obligation are recorded in ROUND26 §4.
+
+The fixed-carrier proof and direct issue-status check are recorded in [ISSUE22_24_V_CLOSURE.md](../audit/narayanan01/round26/ISSUE22_24_V_CLOSURE.md). Issues #20–#24 remain open with zero comments; PR #5 remains Draft. No Lean/Lake/CI was run.
