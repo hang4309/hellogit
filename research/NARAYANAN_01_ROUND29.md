@@ -90,7 +90,7 @@ Combining (29.1) and (29.2), a simple sufficient graph-structural gate is
 \]
 This is a strict unbounded group-flow theorem. It is not a rephrasing of a Hall condition: it gives an explicit source-row flow and a computable lower bound on the residual capacities from G-cross-edges.
 
-## 4. Explicit unbounded family: zero E-safe roots, one overloaded column, no I reduction
+## 4. WITHDRAWN AS ROUND25 SOURCE: formal C5/C4 complete-F-join calculation (creates F-triangles)
 
 The following family realizes the mechanism and has unbounded order.
 
