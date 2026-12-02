@@ -104,7 +104,10 @@ that can enter t are of the three old S/C/P inverse types.
 
 No modern A/P/B row enters this target spectrum: the target is
 root + two odd cycles + one 2-cycle, distinct from their actual
-D/C/M/J spectra. No other fiber can enter because the retained
+D/C/M/J spectra. The fourth-round MAIN certificate is also unavailable
+on this graph: \(\Delta(G)\ge e-3\), while \(k=(n-1)/2=(e+4)/2<\Delta(G)+2\)
+for \(e\ge18\). The independent-component extension does not apply
+because F is connected. No other fiber can enter because the retained
 long cycle and the complementary five-point support identify
 \((S,R)\).
 
