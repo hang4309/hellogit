@@ -227,14 +227,9 @@ The other old-I edges are untouched. Thus the new targeted allocation strictly i
 
 This is **not** a counterexample to ROUND27. ROUND27's exact target-local rule scales the genuine collision columns by h_0. In this family every old-I edge entering the group targets is a genuine collision edge, and each row loses exactly \(h_0B_s\), which is below its surplus. Thus the ROUND27 exact row condition holds. The new contribution is the explicit row-to-group common-cut formulation and its simultaneous multi-group realization, not a source-domain expansion beyond ROUND27.
 
-## 5. First remaining obligation: an actual ROUND27 obstruction
+## 5. First remaining obligation — closed by ROUND33
 
-The general cut condition (32.1) may succeed even if some individual row fails the ROUND27 local inequality \(h_0B_s\le W_I(s)-1\), because other rows can contribute more of their available surplus to the same groups. But no genuine Narayanan source family has yet been constructed where:
-1. at least one qualified row violates the ROUND27 local condition;
-2. the full group-subset cut inequalities (32.1) nevertheless hold; and
-3. the resulting joint flow covers the zero-domino groups and all old-I rows.
-
-The C4 family above has equality \(B_s=W_I(s)-1\), so it does not witness such a separation. The first unresolved task is to find or rule out a true source with \(B_s>(W_I(s)-1)/h_0\) while the shared row-budget cuts remain feasible. If no such source exists, prove the structural inequality \(h_0B_s\le W_I(s)-1\) for all qualified rows. If it exists, use (32.1) to prove a genuine source-domain expansion beyond ROUND27.
+The proposed ROUND27-failing row obstruction cannot occur for a valid ROUND25 zero-domino source. ROUND33 proves \(W_I(s)-K_k(s)\ge B_s\) in triangle-free F, hence every qualified row satisfies \(h_0B_s\le W_I(s)-1\). Therefore no qualified row can violate ROUND27's local condition in this source class, regardless of whether the shared cut (32.1) is feasible. The C4 complete-F-join witness in §3 is additionally inadmissible because it creates F-triangles. The general row-to-group max-flow criterion remains valid conditionally, but it cannot yield a strict ROUND27 source-domain expansion under ROUND25's triangle-free hypothesis. See ROUND33 §3–5.
 
 ## 6. Evidence status
 
