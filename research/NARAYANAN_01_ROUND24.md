@@ -20,7 +20,7 @@ with:
 - E an arbitrary family of directed even cycles of length at least four;
 - arbitrary edges between distinct odd supports.
 
-For a vertex v on a chosen Q, call v **E-safe** if, on every actual even cycle C in E, there are no two vertices x,y at cyclic distance three along C for which \(vx,vy\in E(F)\). The distance is measured along either of the two length-three arcs; for cycles of length six the two choices may coincide as an unordered pair and are counted once.
+For a vertex v on a chosen Q, call v **E-safe** if, on every actual even cycle C in E, there is no consecutive three-edge arc \(x-u-w-y\) of C whose two endpoints satisfy \(vx,vy\in E(F)\). This means an arc of exactly three edges in the actual cycle order, not shortest cyclic distance. Both orientations of every three-edge arc are checked. In particular, on C4 the endpoints of a three-edge arc are adjacent by the complementary one-edge arc, but they are still an I-inverse pair and must be forbidden; on C6 the two length-three arcs may have the same unordered endpoints but different internal two-vertex blocks, and the condition forbids that endpoint pair if either arc has both root edges.
 
 Assume at least two vertices of the chosen Q are E-safe. Choose Q deterministically from the unlabelled cycle family and choose two safe roots \(v_1,v_2\) deterministically. For each v:
 1. delete v from Q;
@@ -36,7 +36,7 @@ Fix one output. Let U consist of its singleton root v and the endpoints of all i
 
 The target contains k−1≥4 odd cycles, the new 2-cycles, and the old even skeleton E. Competing source families are checked as follows.
 
-- **Round-21 I inverses:** an I inverse must choose an actual long even cycle C in the target as its newly created cycle. In the forward I construction, the borrowed 2-cycle lies as a consecutive two-edge block on C; the singleton root is joined in F to the two endpoints of the complementary path, which are at cyclic distance three on C. E-safety excludes this for every retained C in E. The newly created 2-cycles have length two and cannot be the I-created long cycle. Hence there is no I inverse.
+- **Round-21 I inverses:** an I inverse must choose an actual long even cycle C in the target as its newly created cycle. In the forward I construction, the borrowed 2-cycle is a consecutive two-vertex block on C. The complementary path has endpoints x,y, and the singleton root is joined in F to x and y; in the actual cyclic order, x and y are the endpoints of the complementary three-edge arc across the borrowed block. This remains true for C4 (where x,y are also adjacent along the other one-edge arc) and for C6 (where the two possible three-edge arcs can have the same unordered endpoints). E-safety excludes every such inverse for every retained C in E. The newly created 2-cycles have length two and cannot be the I-created long cycle. Hence there is no I inverse.
 - **Round-22 triangle-split inverses:** these require the root to be F-adjacent to both endpoints of one output 2-cycle. Within U, the root's two F-neighbors on Q lie in two different pairs of Q-v, because |Q|≥5. Thus no such inverse exists. There is no triangle in the source.
 - **Old one-odd S/C/P and modern A/P/B:** their outputs have at most two odd cycles; this target has at least four.
 - **Independent-component extension:** F is connected, so no odd component of F is eligible.
