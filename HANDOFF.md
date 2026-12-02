@@ -509,3 +509,40 @@ For any row subset X with \(N(X)\) all 45 columns, demand is at most \(44-\delta
 This does not produce the nonlocal flow, prove \(\delta\le8\) for any actual graph, or establish compatibility across different fibers. It closes only the conditional local fractional-flow lemma.
 
 No Lean/Lake/CI was run in round 14. The new Hamilton carrier and flow theorem are not formalized. The arbitrary-n inequality remains open. The first next task is the exact shared \(c_Z(t)\) and recoverable residual flow for the Hamilton-path carrier, not a repeat of the isolated-S complete join.
+
+
+## Round 15 — 2 December 2026
+
+Round-15 started from verified HEAD \`4d1c3e5e6cdfd2f9ba945d2a2ee685e88effd5c5\`. Full derivation: [NARAYANAN_01_ROUND15.md](research/NARAYANAN_01_ROUND15.md). Issues #20/#21 remain open; PR #5 remains Draft/unmerged. No issue comment or external contact.
+
+### 15.1 Full shared-flow clearing for the Hamilton-path high-z carrier
+
+Keep the round-14 carrier \(F[R]=C_e\), \(F[S]=K_5\), \(e=6k\ge18\), with the ten G-cross-edges \(s_jr_{2j-2},s_jr_{2j}\). Let Z be all original-\(\Gamma\)-qualified D/I ancestors of the local K5 D columns. Every such source has \(S=C=0\), \(K\ge2-14/e>1\), and non-I mass \(\eta\le24/(7e-1)<1\).
+
+For every D source, choose each of the three S-matchings, each of its two S-pairs, release the even endpoint of the removed consecutive R pair, and make the triangle from the odd endpoint and the selected S-pair. The odd R endpoint has no G-cross-edge to S, so all these triangles are legal. Both orientations give 12 distinct mixed P targets per source. Each target has exactly one predecessor in Z.
+
+For each such target, the complete old external inverse inventory is bounded by:
+- at most \(6(e-1)\) S ancestors, from \(2d_A d_B\le6(e-1)\);
+- at most 3 C ancestors (the other C identity is the globally excluded triangle + even e-cycle + one 2-cycle family);
+- at most 2 P ancestors outside Z (of the 3 P inverse pairings, exactly one is the D source in Z).
+
+The target's old S/C/P edge weights are each at most \(1/D_*(3,e-1)=1/(7e-1)\). Modern A/P/B and other fibers have no incoming edge in this root + two-odd-cycles + one-2-cycle spectrum. Thus the **actual** shared residual satisfies
+\[
+c_Z(t)=1-\sum_{o\notin Z}f(o,t)
+\ge1-\frac{6(e-1)+3+2}{7e-1}
+=\frac{e}{7e-1}>\frac1{12}.
+\]
+
+Assign \(1/12\) from each \(o\in Z\) to each of its 12 private mixed P targets. The target sets are disjoint, so this is a common feasible full-row flow. It replaces each complete Z row, not merely its I part. This is stronger than the round-9 \(\kappa\)-based sufficient certificate and uses a genuine residual-capacity lower bound.
+
+After the transfer, all old I load on the local D columns is removed. The local V columns have no qualified old I ancestors: the triangle + e-cycle + one-2-cycle identity is globally low-row excluded; the e-1 odd + 4-cycle + one-2-cycle identity has \(K=S=P=0\), \(C=4/(7e-1)<1\). Other old spectra do not enter V/D. The 44 local modern P/B rows can therefore use the fixed K5 44-by-45 Hall relation with zero external local occupation. This resolves the local matching-method obstruction for this Hamilton-path carrier.
+
+The note proves a sufficient lower bound for \(c_Z(t)\), **not its exact numerical value**. It does not prove the arbitrary-n conjecture.
+
+### 15.2 Evidence and next obligation
+
+Strict analytic: original Gamma qualification for Z; 12 private legal P outputs per D row; \(c_Z(t)\ge e/(7e-1)>1/12\); a recoverable \(1/12\)-per-target full-row flow; local K5 completion with zero external occupation.
+
+Inherited finite evidence: the fixed K5 1,440 min-cut certificate only verifies that fixed 44-by-45 kernel.
+
+Still open: exact individual \(c_Z(t)\); extension beyond the specified \(C_e/K_5\) cross-edge structure to general high-degree K5 pools; all other graph classes needed for the arbitrary-n theorem. The complete-join carrier remains only a method stress test and was not reworked. No Lean/Lake/CI was run; the new flow is not formalized.
