@@ -417,7 +417,7 @@ Read this file first, then fetch current `main`, branch `crim4-staircase-sg-2026
 
 The exact branch head at round-12 start was the requested round-11 SHA `26f19e6674171fdc42bc3301c52000016b836506`; no round-11 mathematical commit was missing. See [round-12 note](research/NARAYANAN_01_ROUND12.md) for the full candidate and estimates.
 
-A real connected unbounded K5 carrier was specified: `e=6k`, `F[R]=C_e), `F[S]=K5), and every vertex of S is joined in F to `Z={r_0,r_3,...,r_{e-3}}`. It has `z_v=e/3) for all five roots and passes the high-z necessary screen. Its B sources have actual J-degree zero because Z has no pair at cyclic distance one or two; hence `Xi=0`, and the connected F has no independent odd component for the old component extension. This is a genuine B outside B*, but it is **not yet proved uncovered after I/D**.
+A real connected unbounded K5 carrier was specified: `e=6k`, `F[R]=C_e`, `F[S]=K5`, and every vertex of S is joined in F to `Z={r_0,r_3,...,r_{e-3}}`. It has `z_v=e/3` for all five roots and passes the high-z necessary screen. Its B sources have actual J-degree zero because Z has no pair at cyclic distance one or two; hence `Xi=0`, and the connected F has no independent odd component for the old component extension. This is a genuine B outside B*, but it is **not yet proved uncovered after I/D**.
 
 The formal ancestor inventory is 10e D identities and 20e V identities before the original Gamma filter. The exact charge is still the round-11 formula
 `H=(1/(2e)) sum A_D + (3/(2(7e-4))) sum A_V`, with only original-Gamma-qualified, positive-current-I ancestors counted. No lower bound `H>1` has been established. The first live obligation is the exact Gamma/q/current-multiplier ledger for these 30e formal identities, followed by full c_Z release if a true overload remains.
@@ -425,3 +425,33 @@ The formal ancestor inventory is 10e D identities and 20e V identities before th
 A valid parity-sensitive refinement of the near-complete proof gives `N_s/T <= 2q/(1-q^2) exp(m/[L(L-d)])`; for `n>=12d+16` this is strictly below `8/9`. This only improves the small-support negative part. The positive baseline lemma still requires `N=n-2>=24d+2`; the attempted 5Nd lopsided-conflict estimate was invalid because overlapping-position events sharing the same assignment can be compatible. No coupling or improved baseline lemma was proved, so `n>=12d+16` is **not** a theorem. The complete derivation and failure diagnosis are in the round-12 note.
 
 No Lean/Lake/CI was run. Issue #20 remains open. PR #5 remains Draft. No main, CRIM, PR #5, issue, email, or external-contact action was taken.
+
+
+## Round 13 — 2 December 2026
+
+Round-13 started from remote HEAD \`eb15553c6fb1987b18d47d4162a7d7cc377e8fb3\`. The malformed TeX and control-character/parenthesis defects in the round-12 Markdown were repaired; see [corrected round-12 note](research/NARAYANAN_01_ROUND12.md) and [round-13 record](research/NARAYANAN_01_ROUND13.md).
+
+### 13.1 Exact result for the round-12 Z-spaced carrier
+
+For the carrier \(F[R]=C_e\), \(F[S]=K_5\), \(N_F(s)\cap R=Z=\{r_0,r_3,\ldots\}\), every formal old odd cycle \(Q_{v,i}\) has all its chords incident to its unique S-root \(v\). The two S-splitting chords have disjoint endpoints, hence \(S(Q_{v,i})=0\).
+
+- D ancestor: \(r_s=2(e-3)\), \(u_s=0\), \(A_s=e/[2(e-1)]\), \(K=2(e+3)/e\), \(P=24/(7e-1)\), so \(\Gamma_D=2+6/e+24/(7e-1)>1\). These are genuine old O sources.
+- V ancestor: \(K=P=0\), \(C=4/(7e-1)\), so \(\Gamma_V=4/(7e-1)<1\). All formal V ancestors are excluded.
+- D source counts: \(d_I=8e-6\), \(d_P=24\), \(\eta=24/(7e-1)\). After round-8 non-I priority, each actual I edge has weight \((1-\eta)/d_I\). The fixed fiber has \(30e\) D ancestors under the established two-orientation convention; even the conservative one-orientation count \(15e\) gives external D charge \(15e(1-\eta)/(8e-6)>1\) for every \(e=6k\ge12\).
+
+Thus this is a genuine post-round-8 local D overload, not an artifact of formal slots. The B sources still have \(\Xi=0\). The round-9 sufficient whole-row transfer certificate from its 24 P outputs is \(W_{\rm cert}=8/19+16/(7e-1)<1\), so that particular full-row clearing criterion does not apply. This is not a proof that the complete \(c_Z\) residual network has no larger joint flow. The exact shared \(c_Z\) calculation remains open; do not call this a counterexample to the original inequality.
+
+### 13.2 K5 deleted-column robustness
+
+In the fixed 44-row/45-column local relation, every column has 12 incident rows. After deleting a column and its 12 incident rows, the remaining 32 rows and 44 columns satisfy \(|N(X)|\ge |X|+9\) for every nonempty X. The fixed relation was checked by 1,440 forced min-cut calculations (45 deleted columns times 32 forced-in rows); minimum surplus is 9. This is a finite check of the fixed K5 kernel only, not graph-order enumeration or Lean/CI. It implies Hall survives deletion of any further eight columns. The proposed \(H\le1+\delta\) sufficiency for arbitrary fractional diversion is not yet proved; only the total-capacity necessity is immediate.
+
+### 13.3 Near-complete strict theorem
+
+The proposed \(3n/7\) tail comparison had an invalid exponential-base replacement. A corrected proof uses a \(9n/20\) split and a negative-dependency coupling for forbidden adjacency events. It proves, for \(d=\Delta(\overline G)\ge2\) and \(n\ge12d+16\),
+\[
+\operatorname{per}(I+\operatorname{Adj}(G))-H(G)
+\ge \frac1{45}e^{-38d/17}|E(\overline G)|(n-2)!>0.
+\]
+For \(d=0\), equality holds; for \(d=1\), the signed complement-cycle expansion has only even-support cycle collections, so the inequality also holds. The proof and all constants are in [round-13 record](research/NARAYANAN_01_ROUND13.md). This is a proved graph range, not the arbitrary-graph theorem.
+
+No Lean/Lake/CI was run. Issue #20 remains open. PR #5 remains open, Draft, and unmerged. No main, CRIM, PR #5, issue, email, or external contact action was taken.
