@@ -919,7 +919,7 @@ The post-publication issue search surfaced **Issue #22**, which was not present 
 
 ## Round 25 — 2 December 2026: Issue #22 audit and all-root zero-domino/I joint flow
 
-Round-25 started from verified HEAD \`81031270b9d9fa85b73e4c60402482e434aa3a47\`. Full record: [NARAYANAN_01_ROUND25.md](research/NARAYANAN_01_ROUND25.md). Detailed issue disposition: [ISSUE22_AUDIT.md](audit/narayanan01/round25/ISSUE22_AUDIT.md). Issues #20/#21/#22 remain open; no comments or closures. PR #5 remains Draft/unmerged. main and CRIM untouched.
+Round-25 started from verified HEAD `81031270b9d9fa85b73e4c60402482e434aa3a47`. Full record: [NARAYANAN_01_ROUND25.md](research/NARAYANAN_01_ROUND25.md). Detailed issue disposition: [ISSUE22_AUDIT.md](audit/narayanan01/round25/ISSUE22_AUDIT.md). Issues #20/#21/#22 remain open; no comments or closures. PR #5 remains Draft/unmerged. main and CRIM untouched.
 
 ### 25.1 Issue #22 audit
 - A: escaped backticks removed from ROUND12–ROUND24 and HANDOFF; the reported mutable ETA_ZERO_D_COVERAGE control character repaired. Frozen author snapshots retain their original single control character and are documented in the audit sidecar.
