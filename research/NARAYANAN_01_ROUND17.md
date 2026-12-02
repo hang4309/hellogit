@@ -65,7 +65,7 @@ The odd cycle has no two disjoint F-chords: its R-part is a path in \(F[R]=C_e\)
 where
 \[
 1-\left(\frac{6(e-1)}{7e-4}+\frac4{7e-1}\right)
-=\frac{19e+14}{(7e-4)(7e-1)}>0.
+=\frac{7e^2-15e+14}{(7e-4)(7e-1)}>0.
 \]
 The actual I degree is at most \(4Lm=4(e-1)\), so with edge weight \(1/[4LA_s]\) its I mass is at most \(1/A_s=6(e-1)/(7e-4)\). Its only possible non-I contribution is this C channel, at most \(4/(7e-1)\). Hence the actual row mass \(q(s)\) is bounded by the same right-hand side. Hence all three formal C inverses fail original \(\Gamma\ge1\) and are not admitted old rows. This is a full qualification proof, not an inference from the R-pair estimate.
 
