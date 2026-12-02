@@ -123,3 +123,22 @@ Not proved:
 - the original arbitrary-n inequality.
 
 No Lean, Lake, or CI was run.
+
+## Round-17 resolution of the conditional T2-capacity premise
+
+The previous section left \(c_{Z_{\rm good}}(t)\ge1/8\) open because it had not classified which inverse sources are actually selected by the round-9 T2 rule. Round 17 performs that selection audit for the present Hamilton carrier.
+
+For a good mixed target \(t\), \(d_A=3\) and \(d_B=2\), so there are at most 12 S inverses. Their source cycle signature is one odd \((e+3)\)-cycle plus one 2-cycle, which is neither the V-I inverse signature \((e-1)\)-odd + 4-cycle + 2-cycle nor the D-I inverse signature \((e-1)\)-odd + three 2-cycles. They are not selected into the local V/D T2 transfer.
+
+The C inverses split into three triangle-edge insertions, giving V-type sources whose odd-cycle chords all meet their unique S-root, hence S=0 and no T2 selection; and one long-cycle-edge insertion, giving triangle + even e-cycle + one 2-cycle, globally excluded by the old-row \(<1\) lemma. Of the three P inverse pairings, one is the selected good D row; the other two have S=0 for the same one-root chord reason and are not T2-selected.
+
+Therefore all at most 17 external qualified inverse rows are unamplified in this T2 stage, and each current edge is at most \(1/(7e-1)\). The actual residual is now proved:
+\[
+c_{Z_{\rm good}}(t)\ge1-\frac{12+3+2}{7e-1}
+=\frac{7e-18}{7e-1}>\frac18.
+\]
+This closes the missing premise in §4 and validates the \(1/8\) flow for good rows.
+
+All D rows in this carrier have S=0, so the round-9 S/T2 transfer does not alter their round-8 I-edge weights. The bound \(d_I\ge2e\) and at most 360 bad rows therefore give \(H_{\rm bad}\le180/e\) in the current table. For \(e\ge180\), the K5 conditional completion theorem with \(\delta=0\) completes the full local P/B pool.
+
+This proves local completion for the specified Hamilton-path carrier when \(e=6k\ge180\). It does not prove a universal high-degree K5-pool theorem or the arbitrary-n Narayanan inequality. No Lean/Lake/CI was run.
