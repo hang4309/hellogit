@@ -1094,7 +1094,7 @@ ROUND24 §4 was re-read as the requested fallback. For m=0, an induced chordless
 
 ## Round 28 — 2 December 2026: fixed-endpoint lemma and proportional target rescaling
 
-Round-28 started from verified HEAD \`215addcc237f30359e4dca5722ebe5697d27a533\`. Full record: [NARAYANAN_01_ROUND28.md](research/NARAYANAN_01_ROUND28.md). Issues #20–#24 remain open with zero comments; no comments or closures. PR #5 remains Draft/unmerged. main and CRIM untouched.
+Round-28 started from verified HEAD `215addcc237f30359e4dca5722ebe5697d27a533`. Full record: [NARAYANAN_01_ROUND28.md](research/NARAYANAN_01_ROUND28.md). Issues #20–#24 remain open with zero comments; no comments or closures. PR #5 remains Draft/unmerged. main and CRIM untouched.
 
 ### 28.1 Fixed-endpoint induced-path lemma
 
