@@ -66,7 +66,7 @@ For the ROUND21 operated channel \(Q'\), its G-edge count to the old matching en
    e_G(v,Q-v)=2m-4.
    \]
 2. **Across Q and R:** all such edges used by \(Q'\) to the old matching are a subset of \(E_G(Q,R)\), bounded by \(2q-1\) from (30.1).
-3. **Within R across p and \(R\setminus p\):** there are \(2(q-2)=2q-4\) cross pairs, of which exactly two are F cycle edges at the ends of the deleted consecutive block p. Thus at most \(2q-6\) are G-edges. This also holds for q=4: the two remaining vertices give two G cross-pairs.
+3. **Within R across p and \(R\setminus p\):** there are \(2(q-2)=2q-4\) cross pairs, among which at least two specified boundary pairs are F-edges: the two cycle edges joining p to the two ends of the complementary R-path. Any additional F-chords between p and \(R\setminus p\) only decrease the G-edge count. No inducedness assumption on R is used. Thus at most \(2q-6\) are G-edges. This also holds for q=4: the two remaining vertices give two G cross-pairs.
 
 Therefore
 \[
@@ -120,13 +120,19 @@ Old I rows not touching a deficient-group column are unchanged and retain their 
 
 Therefore all zero-domino source pairs in the stated one-R, m>=8 family can be jointly added to the complete qualified ROUND21 I table. Every row has mass at least one, every column has load at most one, and no source row is double-counted. This is a strict unbounded joint Hall theorem for this source domain.
 
-## 5. Does this extend source coverage beyond ROUND25/27?
+## 5. Comparison with ROUND25/27: source-domain relation unresolved
 
-No new source-domain inclusion is claimed beyond ROUND27, but the comparison with ROUND25 needs a distinction.
+The touched rows in a **deficient** group \(C_Q<2\) have \(K_k\ge3/2\), so they lie in ROUND25's high-margin I domain for m>=8. This does not settle the comparison for the entire ROUND30 source domain.
 
-- **ROUND25:** every I row touched by a deficient group has \(K_k\ge3/2\). For m>=8, \((2m-1)/(2m-3)\le15/13<3/2\), so all touched rows lie in ROUND25's high-margin I domain. ROUND25 covers the zero-domino groups plus those high-margin I rows. The hybrid proof additionally keeps all untouched ROUND21 rows with merely \(K_k\ge1\), even if they fall below ROUND25's high-margin cutoff; so it is broader than ROUND25's selected I-row subset.
-- **ROUND27:** it already covers the same full source domain. Any I row with no exact collision edge is unchanged and needs only \(K_k\ge1\). Any row touching a collision target has \(K_k\ge3/2\); scaling its affected I edges by at most \(h_0\) leaves at least \((1-h_0)K_k\ge13/10>1\). Thus ROUND27's exact target-local criterion already proves source-domain coverage.
-- **New allocation property:** the hybrid method preserves every old I edge for groups with \(C_Q\ge2\), and scales only the columns of groups with \(C_Q<2\). ROUND25 uniformly scales selected source rows; ROUND27 scales every genuine collision column. The new gain is strictly better preservation of the old I flow on successful groups, not a new theorem domain beyond ROUND27.
+For a **successful** group \(C_Q\ge2\), ROUND30 does not reduce any old-I edge, even if a target \(t_v\) is a genuine zero-domino collision target. The \(K_k\ge3/2\) estimate in §3 was derived only from the deficient-group inequality \(C_Q<2\), so it cannot be applied to I rows entering successful groups. ROUND27, by contrast, scales every genuine collision column and needs the exact row condition \(W_I-\ell_{\rm exact}\ge1\).
+
+The current proofs establish neither:
+- that every I row retained unchanged by ROUND30 in successful groups necessarily satisfies ROUND27's exact row condition; nor
+- an actual qualified source row (or unbounded source family) covered by ROUND30 but not by ROUND27.
+
+Therefore **the existing evidence does not determine whether the two methods cover the same source domain or whether either strictly expands the other**. Do not claim equality or strict inclusion. The proved difference is allocation behavior only: ROUND30 leaves all old-I edges untouched in successful groups and scales only deficient-group columns; ROUND27 scales every true collision column when its source-row condition permits.
+
+
 ## 6. Multi-even-cycle extension with an explicit \(m/\Phi(E)\) condition
 
 The same argument extends conditionally to arbitrary nonempty E, provided the deficit group satisfies an explicit parameter condition.
@@ -188,13 +194,14 @@ Conditional:
 - the multi-E hybrid theorem under (30.5) for every target even cycle R;
 - all results remain within the ROUND25 zero-domino source family and ROUND21 qualified I layer.
 
-Comparison:
-- ROUND25 and ROUND27 already cover the same one-R m>=8 source domain. ROUND30 adds a less destructive flow that leaves old I completely unchanged on aggregate-success groups and scales only deficient-group columns. It is not a new arbitrary-n source domain.
+Comparison unresolved:
+- deficient-group touched rows lie in ROUND25's high-margin domain;
+- successful groups may contain genuine I/zero-domino collision columns, but ROUND30 leaves their I edges unchanged and the deficient-group \(K_k\ge3/2\) proof does not apply there;
+- no proof currently shows that ROUND30's successful-group rows all satisfy ROUND27's exact row condition, and no strict counterexample separating the domains has been constructed. Hence equality versus strict inclusion is undetermined.
 
 Not proved:
 - for multiple E, a useful general condition weaker than (30.5), or a universal proof that the required \(K_i\) surplus follows from the aggregate deficit;
 - a universal group-capacity-two theorem;
 - recovery of every aggregate deficit below two without scaling;
 - k=3 shared short-cycle columns and the arbitrary-n Narayanan inequality.
-
 No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
