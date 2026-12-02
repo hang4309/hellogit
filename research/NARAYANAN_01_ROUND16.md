@@ -143,3 +143,8 @@ This closes the missing premise in §4 and validates the \(1/8\) flow for good r
 All D rows in this carrier have S=0, so the round-9 S/T2 transfer does not alter their round-8 I-edge weights. The bound \(d_I\ge2e\) and at most 360 bad rows therefore give \(H_{\rm bad}\le180/e\) in the current table. For \(e\ge180\), the K5 conditional completion theorem with \(\delta=0\) completes the full local P/B pool.
 
 This proves local completion for the specified Hamilton-path carrier when \(e=6k\ge180\). It does not prove a universal high-degree K5-pool theorem or the arbitrary-n Narayanan inequality. No Lean/Lake/CI was run.
+
+
+### Round-26 retrospective resolution of the V-column premise
+
+The §5 criterion's item 4 is now verified for the **fixed round-14 Hamilton-path carrier**: ROUND18 §4.1 classifies both possible I-inverse choices for a V target (new cycle R or new cycle C4) and proves each source fails original \(\Gamma\ge1\). The round-26 audit also checks the non-I and modern spectra. Thus the V-zero-load premise is no longer an open condition for this fixed carrier. This does not repair the separate round-16 open premises \(c_{Z_{\rm good}}(t)\ge1/8\), full post-round-9 external weights for every target orbit, or the \(1/(2e)\) cap; the round-18 all-cutoff four-target proof supersedes the round-16 route for the fixed carrier.
