@@ -1205,3 +1205,64 @@ Issue #25 appeared after the Round-29 publication and was read directly; it rema
 - the W_I-based bound is compared with uniform scaling. It is strictly better only when \(\sum_iA_i^{-1}<(2m-1)/[3(2m-3)]\). The formal parameter region is nonempty (k=5,m=3,L_i=5,E=13 copies of C4), but no actual source row in the resulting numerical gap has been constructed, so no source-domain coverage is claimed.
 
 ROUND25 §6 now has the required math delimiters around \(W_I\), \(K_k\), and \(\ell_{\rm exact}\). Issue #25 was not commented on or closed. No Lean/Lake/CI was run.
+
+
+## Round 30 — 2 December 2026: deficient-group hybrid scaling for one and multiple even cycles
+
+Round-30 started from verified research HEAD \`16b906bc52176cb0643e7bd39935ce78c41ce07e\`. Every write explicitly targeted \`narayanan-01-20261201\`. Full proof: [NARAYANAN_01_ROUND30.md](research/NARAYANAN_01_ROUND30.md). main was read-only checked and remains at \`f82d7321cad795548e12c22adcfe503092250e91\`; PR #5 remains open, Draft, unmerged; CRIM untouched. Issues #20–#25 remain open with zero comments; #26 does not exist. No comments, closures, external contact, reset, force-push, or main write.
+
+### 30.1 One retained even cycle: deficient groups force a high-margin old I inverse
+
+Let Q be the selected induced chordless \(C_{2m-1}\), m>=8, and let E={R} with R a directed even \(C_q\), q>=4. If the actual aggregate residual \(C_Q=\sum_{v\in Q}(1-H_I(t_v))\) is below two, ROUND29 gives
+\[
+\sum_v\beta_R(v)<2q.
+\]
+For each fixed v, every G-neighbor r_j in R blocks the indexed arc starting at r_j; distinct r_j give distinct starting indices. Hence \(e_G(Q,R)\le\sum_v\beta_R(v)\le2q-1\).
+
+Every I inverse into \(t_v\) must consume R. Its old odd cycle is \(Q'=v\cup(R\setminus p)\), where p is the middle adjacent pair of a legal three-edge arc; its old matching is p plus the m-1 dominoes of Q-v, so has m pairs; old E is empty. The old operated cycle length is q-1. Its G-edge count to the old matching is at most
+\[
+r_i\le(2m-4)+(2q-1)+(2q-6)=2m+4q-11.
+\]
+The terms are respectively v-to-Q-v (two F-neighbors in the induced Q), all Q/R cross edges, and the \(2q-6\) G cross-pairs from R-p to p after the two F boundary edges are removed. With \(A_i=q/[2(q-1)]\),
+\[
+K_i\ge\frac{2(q-3)m-8q+22}{q}
+=2m-8+\frac{22-6m}{q}
+\ge\frac{m-5}{2}\ge\frac32.
+\]
+Thus every qualified I row entering a deficient group has a genuine ROUND21 single-channel row lower bound at least 3/2.
+
+### 30.2 Hybrid group flow
+
+For a successful group \(C_Q\ge2\), use ROUND29's \(x_v=c_v/C_Q\) from each of the two Q orientations. The old I flow is unchanged.
+
+For a deficient group \(C_Q<2\), send \(1/(2m-1)\) from each orientation to each root target, giving \(h_0=2/(2m-1)\) per column. Scale only old I edges entering those deficient-group columns by \(\alpha_m=1-h_0=(2m-3)/(2m-1)\). Columns remain within one. Every old I row touched has \(K_k\ge3/2\), so its remaining row mass is at least
+\[
+\alpha_m K_k\ge\frac{2m-3}{2m-1}\frac32\ge\frac{13}{10}>1
+\quad(m\ge8).
+\]
+Untouched rows retain their original ROUND21 mass. Distinct zero-domino target groups are disjoint by inverse support recovery and the canonical selector; shared old I rows are scaled only once by the same factor, since the matching size m is fixed. This proves a strict unbounded joint Hall theorem for the stated one-R, m>=8 source family.
+
+### 30.3 Multi-even-cycle conditional extension
+
+For arbitrary nonempty E, let \(\Phi=\sum_{R\in E}q_R/[2(q_R-1)]\). The aggregate residual bound gives, for every R,
+\[
+e_G(Q,R)<4(q_R-1)\Phi.
+\]
+An I inverse consuming R has old even skeleton \(E\setminus\{R\}\), so its normalization is exactly \(A_i=\Phi(E)\). The same three-part count yields
+\[
+r_i<2m+2q_R-10+4(q_R-1)\Phi.
+\]
+A sufficient condition for every possible R-inverse channel to have \(K_i\ge3/2\) is
+\[
+m(q_R-3)\ge2q_R-10+\frac{11}{2}(q_R-1)\Phi(E)
+\quad\text{for every }R\in E.
+\]
+Under this condition and m>=8, the same successful/deficient hybrid allocation proves a conditional unbounded joint theorem for multiple even cycles. For one R, the sharper integer estimate above gives the stronger unconditional m>=8 statement.
+
+### 30.4 Comparison and novelty boundary
+
+No new source-domain inclusion beyond ROUND25/27 is claimed. The touched rows have \(K_k\ge3/2\), which exceeds ROUND25's \((2m-1)/(2m-3)\) threshold for m>=8; ROUND27's exact target-local scaling also preserves them. ROUND30's gain is allocation quality: successful groups leave every old I edge unchanged, while only deficient-group columns are scaled. The multi-E statement is conditional on the explicit m/\(\Phi(E)\) inequality.
+
+First remaining obligation: remove or weaken condition (30.5) for multi-E, and handle deficient groups whose actual inverse channels do not force sufficient row margin. No universal group-capacity-two theorem or arbitrary-n Narayanan proof is obtained.
+
+No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
