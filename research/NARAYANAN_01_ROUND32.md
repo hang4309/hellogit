@@ -1,10 +1,10 @@
 # Narayanan round 32: collision-edge budget flow and an unbounded family beyond ROUND31's uniform truncation
 
-Date: 2026-12-03 (UTC+8). Every write in this round explicitly targets \`narayanan-01-20261201\`. The arbitrary-n symmetric 0/1 Narayanan inequality remains open. No Lean/Lake/CI run, no main/CRIM/PR #5 write, no issue comment, and no external contact.
+Date: 2026-12-03 (UTC+8). Every write in this round explicitly targets `narayanan-01-20261201`. The arbitrary-n symmetric 0/1 Narayanan inequality remains open. No Lean/Lake/CI run, no main/CRIM/PR #5 write, no issue comment, and no external contact.
 
 ## 1. Remote baseline, issue audit, and protected refs
 
-Starting research HEAD was verified as \`465fc31d5da59b2bebf81748bf6d5bf9db814cf8\`. Read HANDOFF, ROUND31, ROUND30, ROUND27, ROUND21 and the ROUND25 exact inverse test. Issues #20–#25 were fetched directly, including full bodies and all comment pages; all six remain open with zero comments. Issue #26 does not exist. No new comment or appended audit material was present. PR #5 remains open, Draft, unmerged. main was read-only checked at \`f82d7321cad795548e12c22adcfe503092250e91\`. CRIM untouched. All writes explicitly name the research branch. No reset, force-push, ref update, PR edit, issue comment/closure, or external contact.
+Starting research HEAD was verified as `465fc31d5da59b2bebf81748bf6d5bf9db814cf8`. Read HANDOFF, ROUND31, ROUND30, ROUND27, ROUND21 and the ROUND25 exact inverse test. Issues #20–#25 were fetched directly, including full bodies and all comment pages; all six remain open with zero comments. Issue #26 does not exist. No new comment or appended audit material was present. PR #5 remains open, Draft, unmerged. main was read-only checked at `f82d7321cad795548e12c22adcfe503092250e91`. CRIM untouched. All writes explicitly name the research branch. No reset, force-push, ref update, PR edit, issue comment/closure, or external contact.
 
 ## 2. General collision-edge budget flow
 
