@@ -251,3 +251,8 @@ ROUND32 replaces ROUND31's uniform per-row edge truncation by a max-flow allocat
 An unbounded family with \(Q=C_{4b-5}\), b C4 cycles, \(m=2b-2\), and four bridge-attached odd cycles satisfies this cut exactly with ample slack. Each old I row has \(W_I=1+1/(4b)\) and exactly two true collision edges of total mass \(B_s=1/(4b)=W_I-1\). ROUND31's uniform truncation releases less than one unit over the group, below demand two; collision-edge targeting releases the needed two while keeping all rows valid.
 
 The family is not beyond ROUND27's exact row test. The first remaining task is a genuine ROUND27-failing but shared-cut-feasible source family, or a proof none exists. Full details: [NARAYANAN_01_ROUND32.md](NARAYANAN_01_ROUND32.md).
+
+
+## 8. Round-33 admissibility correction — 45-C4 witness withdrawn
+
+The explicit Q=C189 plus 45 C4 complete-F-join family in §5 is **not an admissible ROUND25 source**: it creates F-triangles, contrary to ROUND25 §2. Its claimed unbounded source-family witness for (31.6) is withdrawn. The general per-R lower bound, row-budget gate and conditional flow remain analytic conditional statements, but this example cannot establish their attainability in the Narayanan source domain. See ROUND33 §2.
