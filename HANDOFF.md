@@ -670,3 +670,8 @@ Strict analytic: P legality without root-to-triangle adjacency; four private out
 Conditional: the multi-fiber four-output criterion.
 
 Not proved: universal extension to arbitrary high-z K5 pools, all Hamilton-path graphs, non-K5 supports, multiple odd cycles, nonempty residual paths, or the arbitrary-n conjecture. Fixed K5 1,440 min-cut evidence remains only a finite certificate for that fixed kernel. No Lean/Lake/CI was run; no new result was formalized.
+
+
+### Round-18 precision correction to the C-inverse count
+
+The three triangle-edge C inverse slots are only **formal** V-type identities. For each, \(m=1\), \(r_s\ge2(e-3)\), so \(K=0\); also \(S=P=0\) and \(C=4/(7e-1)\). Hence \(\Gamma=4/(7e-1)<1\), and none is a qualified old row. The 18-identity external count deliberately keeps all three as a conservative overcount. ROUND17's phrase “qualified old V-type sources” has been corrected in the file; this does not change the capacity bound or the four-target flow.
