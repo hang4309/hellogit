@@ -130,6 +130,11 @@ The HANDOFF E-safe definition now matches ROUND24's actual three-edge-arc condit
 
 ## 6. Round-26 follow-up
 
-ROUND26 proves the fixed R14 Hamilton-path carrier's V-column old-I load is zero by exhausting both possible new-even-cycle inverse types; see [NARAYANAN_01_ROUND26.md](NARAYANAN_01_ROUND26.md). The \(e\ge18\) local K5 completion from ROUND18 is therefore strict for that carrier. This does not affect the separate ROUND25 boundary-I row loss: the target-local reweighting criterion and the unresolved universal \(\ell(s)\le K_k(s)-1\) obligation are recorded in ROUND26 §4.
+ROUND26 proves the fixed R14 Hamilton-path carrier's V-column old-I load is zero by exhausting both possible new-even-cycle inverse types; see [NARAYANAN_01_ROUND26.md](NARAYANAN_01_ROUND26.md). The \(e\ge18\) local K5 completion from ROUND18 is therefore strict for that carrier. ROUND27 sharpens the boundary-I analysis: the conservative induced-cycle flag is replaced by the exact induced-path + alternating matching + root-endpoint + deterministic-selector test, and the actual I row mass (W_I) replaces (K_k) as the row-mass quantity. The remaining universal obligation is (ell_{\rm exact}(s)\le W_I(s)-1); see ROUND27 §5–6.
 
 The fixed-carrier proof and direct issue-status check are recorded in [ISSUE22_24_V_CLOSURE.md](../audit/narayanan01/round26/ISSUE22_24_V_CLOSURE.md). Issues #20–#24 remain open with zero comments; PR #5 remains Draft. No Lean/Lake/CI was run.
+
+
+## 7. Round-27 refinement
+
+The zero-domino selector is now explicitly the lexicographically least sorted odd-cycle support under the fixed vertex order. ROUND27 gives the exact inverse test and exact row-loss formula, superseding ROUND26's conservative induced-cycle-only flag. The fixed R14 V-column result is unchanged.
