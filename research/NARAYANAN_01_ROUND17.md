@@ -44,11 +44,15 @@ pools. Their S edge is not T2-amplified.
 ### 2.2 C inverse sources
 
 There are \(c_A=3\) insertion slots on the triangle A. They give
-at most three qualified old V-type sources, each with an
+at most three formal V-type inverse identities, each with an
 \((e-1)\)-odd cycle, a 4-cycle, and one 2-cycle. In each such source,
 all chords of the odd cycle are incident with its unique S-root v,
-because \(F[R]=C_e\); hence its S output degree is zero. It is not
-selected into the round-9 S/T2 transfer.
+because \(F[R]=C_e\); hence its S output degree is zero. Moreover
+\(m=1\), \(r_s\ge2(e-3)\), so \(K=0\); also \(P=0\) and
+\(C=4/(7e-1)\). Thus \(\Gamma=4/(7e-1)<1\): these three formal
+C inverses are actually excluded by original qualification, not
+qualified old rows. Counting all three in the later 18-slot upper
+bound is conservative. They are not selected into round-9 T2.
 
 There is one possible B-edge insertion slot (\(c_B=1\)). It yields
 the old source triangle + even e-cycle + one 2-cycle. The existing
