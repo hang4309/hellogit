@@ -1010,3 +1010,8 @@ Strict analytic: fixed-carrier V inverse exhaustion and original-\(\Gamma\) excl
 Not proved: universal preservation of all ROUND25 boundary I rows; arbitrary high-z K5 V-survivor theorem; k=3 shared short-cycle columns; nonempty residual paths with arbitrary E; arbitrary-n Narayanan inequality.
 
 No finite graph-order enumeration was used. No Lean, Lake or CI was run.
+
+
+### Round-26 issue-status evidence
+
+Direct GitHub issue reads after the round-26 edits confirm #20, #21, #22, #23, and #24 are all **open**, each with zero comments. No issue was commented on or closed. The fixed-carrier V proof and issue disposition are summarized in [ISSUE22_24_V_CLOSURE.md](audit/narayanan01/round26/ISSUE22_24_V_CLOSURE.md). #20 remains an unaddressed Lean/Lake/CI infrastructure gap; no Lean, Lake, or CI run occurred in Round 26.
