@@ -605,13 +605,13 @@ The earlier \(1/(7e-1)\) blanket assumption is not used: each external inverse r
 
 For each fixed good D row, its matching is fixed. Choosing either S-pair, either endpoint of the removed R pair, and either triangle orientation gives exactly eight legal private P targets. The target data recover the old row uniquely; target sets are disjoint among good rows in the fixed \((S,R)\) fiber. Assigning \(1/8\) to each target gives a full-row common flow because each target has actual residual \(>1/8\).
 
-There are at most 360 bad D rows. Every D source has S=0, so none is selected by the round-9 S/T2 transfer; its round-8 I weights are unchanged. Since \(d_I\ge4e-28\ge2e\), each bad row contributes at most \(1/(2e)\) to its unique local D column. Thus their total external D occupation is at most \(180/e\). Local V columns have no qualified old I occupation by the existing low-row/spectrum exclusions.
+There are at most 360 bad D rows. Every D source has S=0, so none is selected by the round-9 S/T2 transfer; its round-8 I weights are unchanged. Since \(d_I\ge4e-28\ge2e\), each bad row contributes at most \(1/(2e)\) to its unique local D column. Thus their total external D occupation is at most \(180/e\). The V-column zero-load assertion is unproved; see the Round-25 audit. The D-row transfer alone does not settle surviving V I-ancestors.
 
 For \(e=6k\ge180\), the external occupation of the 45 K5 columns is at most one. The established conditional K5 fractional-flow theorem applies with \(\delta=0\), and completes all 44 local P/B rows. Therefore, **conditional on proving zero qualified external V occupation (or directly bounding the actual V load by one)**, the specified Hamilton-path carrier is locally covered for \(e=6k\ge180\).
 
 ### 17.3 Evidence boundary
 
-Strict analytic: at most 12 formal S inverses, 3 formal but non-qualified C inverses (all have \(\Gamma<1\)), and 2 external P inverses; the count 17 is a conservative formal-slot overcount; exact T2 selection exclusion for the qualified external identities; \(c_Z(t)\ge(7e-18)/(7e-1)>1/8\); eight-target full-row flow; at most 360 bad rows and \(180/e\) residual bound; local K5 completion for \(e\ge180\).
+Strict analytic: at most 12 formal S inverses, 3 formal C slots counted conservatively (their qualification is not relied upon), and 2 external P inverses; the count 17 is a conservative formal-slot overcount; exact T2 selection exclusion for the qualified external identities; \(c_Z(t)\ge(7e-18)/(7e-1)>1/8\); eight-target full-row flow; at most 360 bad rows and \(180/e\) D-load bound. The local K5 completion for \(e\ge180\) is conditional on the unproved V-column exclusion/actual-load bound.
 
 Inherited finite evidence: the fixed K5 1,440 forced min-cut certificate only verifies the fixed 44-by-45 kernel.
 
@@ -657,7 +657,7 @@ Every original-\(\Gamma\)-qualified D row has S=C=0, \(K\ge2-14/e>1\), and \(\et
 
 The earlier round-17 \(e\ge180\) conclusion used the good-row eight-target flow plus a residual bad-row estimate. It remains a valid weaker route, but is superseded by this simpler all-cutoff four-target proof.
 
-The local V columns have no qualified old I ancestors: for a V source, \(m=1\), \(r_s/L>1\), so \(K=0\); S=0, P=0, and \(C=4/(7e-1)<1\). The triangle + even e-cycle + one-2-cycle C source is globally low-row excluded. Therefore the local V/D pool has zero external old I occupation, and the fixed K5 44-by-45 Hall relation completes the 24 P and 20 B rows.
+The triangle + even e-cycle + one-2-cycle C source is globally low-row excluded. A second formal V identity has \((e-1)\)-odd + C4 + one 2-cycle; its S/P/C values were recorded, but the original-K derivation is not established. Thus zero external V occupation is not proved, and the K5 Hall completion remains conditional on excluding this source or directly bounding its surviving current V load by one.
 
 **Conditional result only:** the specified Hamilton-path high-z carrier's local K5 P/B pool is covered for every \(e=6k\ge18\), provided the formal V I-ancestor is excluded by a valid original-\(\Gamma\) calculation or its actual surviving load is independently shown to be at most one. The earlier unconditional sentence is withdrawn.
 
@@ -705,11 +705,16 @@ Thus \(4(7d_B+5)\le7e-1\) ensures external load at most \(1/4\). Across a union 
 
 A local V column can have qualified old I ancestors of type \((e-1)\)-odd + C4 + one 2-cycle. These sources can have C outputs into the same mixed P target used by D/P sources. Their C and P inverse identities must be charged in one shared column ledger; they cannot be given separate reserved capacity.
 
-Moving D rows does not remove surviving V I edges on the 30 local V columns. Let \(N_V^{\rm surv}\) be the number of original-\(\Gamma\)-qualified V I-ancestor identities whose local I edge survives the actual round-9 whole-row T2 transfer. Each such edge starts at \(1/(2e)\) under the round-5 normalization and is not increased by round-8 non-I priority. Therefore
+Moving D rows does not remove surviving V I edges on the 30 local V columns. Let \(N_V^{\rm surv}\) be the number of original-\(\Gamma\)-qualified V I-ancestor identities whose local I edge survives the actual round-9 whole-row T2 transfer. The V source retains an old C4 in its even skeleton, so the round-5 normalization is
 \[
-H_V\le N_V^{\rm surv}/(2e).
+\Phi=\frac23+\frac{e}{2(e-1)}=\frac{7e-4}{6(e-1)},\qquad
+w_I=\frac1{4(e-1)\Phi}=\frac3{2(7e-4)}\le\frac1{2e}.
 \]
-The local K5 completion needs \(N_V^{\rm surv}\le2e\) (or a sharper direct bound on total current V load). This is a concrete remaining ledger obligation, not a consequence of the D-target bound. For the round-14 special carrier, V ancestors fail original Gamma, so \(N_V^{\rm surv}=0\); round 18 remains valid.
+Round-8 non-I priority can only decrease this I edge. Therefore
+\[
+H_V\le\frac{3N_V^{\rm surv}}{2(7e-4)}.
+\]
+The local K5 completion needs \(N_V^{\rm surv}\le2(7e-4)/3\) (or a sharper direct bound on total current V load). This is a concrete remaining ledger obligation, not a consequence of the D-target bound. For the round-14 special carrier, the claim that V ancestors fail original Gamma is not yet independently established; the round-18 local-completion result remains conditional on that V-source audit.
 
 The conditional multi-fiber theorem is: retained-endpoint/four-P-output condition; \(d_B\) bound; full external target load \(\le1/4\); at most three selected P inverses per target; and surviving V load at most one. Then D rows move and the K5 fractional Hall theorem completes the local pool. No broad graph hypothesis implying the V condition has been proved.
 
