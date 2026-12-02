@@ -1348,7 +1348,7 @@ No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
 
 ## Round 32 — 3 December 2026: collision-edge budget flow and a family beyond ROUND31's uniform truncation
 
-Round-32 started from verified research HEAD \`465fc31d5da59b2bebf81748bf6d5bf9db814cf8\`. Every write explicitly targeted \`narayanan-01-20261201\`. Full proof and construction: [NARAYANAN_01_ROUND32.md](research/NARAYANAN_01_ROUND32.md). main was read-only checked and remains at \`f82d7321cad795548e12c22adcfe503092250e91\`; PR #5 remains open, Draft, unmerged; CRIM untouched. Issues #20–#25 were fetched directly, including full bodies and all comment pages; all remain open with zero comments. #26 does not exist. No issue comment/closure, external contact, reset, force-push or main write.
+Round-32 started from verified research HEAD `465fc31d5da59b2bebf81748bf6d5bf9db814cf8`. Every write explicitly targeted `narayanan-01-20261201`. Full proof and construction: [NARAYANAN_01_ROUND32.md](research/NARAYANAN_01_ROUND32.md). main was read-only checked and remains at `f82d7321cad795548e12c22adcfe503092250e91`; PR #5 remains open, Draft, unmerged; CRIM untouched. Issues #20–#25 were fetched directly, including full bodies and all comment pages; all remain open with zero comments. #26 does not exist. No issue comment/closure, external contact, reset, force-push or main write.
 
 ### 32.1 General row-to-group collision flow
 
