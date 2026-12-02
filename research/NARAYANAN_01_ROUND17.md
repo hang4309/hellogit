@@ -41,25 +41,39 @@ I-inverse spectrum is \((e-1)\)-odd + three 2-cycles. Thus these S
 inverse rows are not in the round-9 T2-selected set for local V/D
 pools. Their S edge is not T2-amplified.
 
-### 2.2 C inverse sources
+### 2.2 C inverse sources: formal identities are not qualified
 
-There are \(c_A=3\) insertion slots on the triangle A. They give
-at most three formal V-type inverse identities, each with an
-\((e-1)\)-odd cycle, a 4-cycle, and one 2-cycle. In each such source,
-all chords of the odd cycle are incident with its unique S-root v,
-because \(F[R]=C_e\); hence its S output degree is zero. Moreover
-\(m=1\), \(r_s\ge2(e-3)\), so \(K=0\); also \(P=0\) and
-\(C=4/(7e-1)\). Thus \(\Gamma=4/(7e-1)<1\): these three formal
-C inverses are actually excluded by original qualification, not
-qualified old rows. Counting all three in the later 18-slot upper
-bound is conservative. They are not selected into round-9 T2.
+There are \(c_A=3\) insertion slots on the mixed triangle A. They give at most three formal C-inverse identities with signature
+\((e-1)\)-odd \(+C_4+\) one 2-cycle. **For these mixed-P-target inverses the old 2-cycle is supported in S**, not on the removed R pair. Therefore the estimate \(r_s\ge2(e-3)\) from the separate V-column/R-pair inverse below does not apply and is not used here.
 
-There is one possible B-edge insertion slot (\(c_B=1\)). It yields
-the old source triangle + even e-cycle + one 2-cycle. The existing
-all-graph low-row lemma gives its entire old row strictly below one,
-so it fails original \(\Gamma\ge1\) and is not in O.
+For each such formal source, \(L=e-1\), \(m=1\), and its even skeleton contains the retained \(C_4\), so
+\[
+A_s=\frac23+\frac{e}{2(e-1)}
+=\frac{7e-4}{6(e-1)}.
+\]
+The original I contribution satisfies
+\[
+K(s)=\frac{\max(0,1-r_s/L)}{A_s}
+\le\frac1{A_s}=\frac{6(e-1)}{7e-4}.
+\]
+The odd cycle has no two disjoint F-chords: its R-part is a path in \(F[R]=C_e\), and every possible non-cycle chord is incident with its unique S-root. Thus \(S(s)=0\). Since \(m=1\), \(P(s)=0\). The retained four-cycle lies in \(F[S]=K_5\), so \(C(s)\le4/(7e-1)\). Consequently
+\[
+\Gamma(s)=K(s)+S(s)+C(s)+P(s)
+\le\frac{6(e-1)}{7e-4}+\frac4{7e-1}<1
+\quad(e\ge18),
+\]
+where
+\[
+1-\left(\frac{6(e-1)}{7e-4}+\frac4{7e-1}\right)
+=\frac{19e+14}{(7e-4)(7e-1)}>0.
+\]
+The actual row mass \(q(s)\) is bounded by the same right-hand side, since its only possible non-I contribution is this C channel and its I mass is at most \(1/A_s\). Hence all three formal C inverses fail original \(\Gamma\ge1\) and are not admitted old rows. This is a full qualification proof, not an inference from the R-pair estimate.
 
-Thus there are at most three formal C inverse identities. The earlier assertion \(K=0\), hence \(\Gamma=4/(7e-1)<1\), is not independently derived from the full original-qualification formula. Their qualification is therefore unresolved; count all three as possible external formal slots for the conservative capacity bound. Their S output count is zero, so they are not selected into the old-I-to-S T2 transfer regardless of qualification.
+Separately, for a V-column I inverse whose new cycle is the retained \(C_e\), the old pair is the consecutive R-pair and \(r_s\ge2(e-3)\); that is a different inverse placement and is treated in the Round-26 V-column audit. Do not conflate the two cases.
+
+There is one possible B-edge insertion slot (\(c_B=1\)). It yields the old source triangle + even \(e\)-cycle + one 2-cycle. The existing all-graph low-row lemma gives its entire old row strictly below one, so it fails original \(\Gamma\ge1\) and is not in O.
+
+Thus the three C slots are formal identities but no qualified old C rows. Counting all three in the later 18-slot upper bound remains a conservative overcount.
 
 ### 2.3 P inverse sources
 
