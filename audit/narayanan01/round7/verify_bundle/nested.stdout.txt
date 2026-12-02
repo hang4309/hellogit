@@ -1,0 +1,23 @@
+DRAFT sha256=4be9d91adae05c6fa57e00c381ba23fff11f6f146ccf85ba2866b9690ba24012 verified_before_decode=true
+CONVENTIONS C(empty)=1 H(empty)=1 D(empty)=0 H(singleton)=1 g(empty)=0
+CASE W_empty_no_xy n=3 C=1 H=0 D=1 leading=1 A=0 Ex=0 Ey=0 Exy=0 convolution=0 correction=0 d_signs(-,0,+)=0,1,0 nested=true
+CASE W_empty_xy n=3 C=2 H=0 D=2 leading=0 A=0 Ex=0 Ey=0 Exy=2 convolution=0 correction=2 d_signs(-,0,+)=0,1,0 nested=true
+CASE W_single_one_spoke n=4 C=3 H=0 D=3 leading=3 A=0 Ex=0 Ey=0 Exy=0 convolution=0 correction=0 d_signs(-,0,+)=0,1,1 nested=true
+CASE W_single_direct_xy n=4 C=4 H=0 D=4 leading=2 A=0 Ex=0 Ey=0 Exy=2 convolution=0 correction=2 d_signs(-,0,+)=0,2,0 nested=true
+CASE W_single_both_spokes n=4 C=4 H=0 D=4 leading=2 A=0 Ex=0 Ey=0 Exy=2 convolution=0 correction=2 d_signs(-,0,+)=0,2,0 nested=true
+CASE W_single_both_and_xy n=4 C=8 H=4 D=4 leading=0 A=0 Ex=0 Ey=0 Exy=4 convolution=0 correction=4 d_signs(-,0,+)=0,2,0 nested=true
+CASE equal_nonempty n=5 C=26 H=12 D=14 leading=6 A=4 Ex=2 Ey=2 Exy=8 convolution=0 correction=8 d_signs(-,0,+)=0,4,0 nested=true
+MAP equal_nonempty branches=2,2,0 images=4 collisions=0 left_inverse=4 right_inverse=4 unmatched_singletons=0 both_long_segments=0
+CASE strict_nested n=7 C=816 H=432 D=384 leading=276 A=72 Ex=72 Ey=12 Exy=96 convolution=12 correction=108 d_signs(-,0,+)=12,4,0 nested=true
+MAP strict_nested branches=36,12,24 images=72 collisions=0 left_inverse=72 right_inverse=72 unmatched_singletons=12 both_long_segments=24
+CASE strict_nested_xy n=7 C=1320 H=1008 D=312 leading=156 A=72 Ex=72 Ey=12 Exy=144 convolution=12 correction=156 d_signs(-,0,+)=12,4,0 nested=true
+MAP strict_nested_xy branches=36,12,24 images=72 collisions=0 left_inverse=72 right_inverse=72 unmatched_singletons=12 both_long_segments=24
+CASE strict_reverse n=7 C=816 H=432 D=384 leading=276 A=72 Ex=12 Ey=72 Exy=96 convolution=12 correction=108 d_signs(-,0,+)=0,4,12 nested=true
+MAP strict_reverse branches=36,12,24 images=72 collisions=0 left_inverse=72 right_inverse=72 unmatched_singletons=12 both_long_segments=24
+CASE P5_incomparable n=5 C=8 H=2 D=6 leading=8 A=2 Ex=0 Ey=0 Exy=0 convolution=-2 correction=-2 d_signs(-,0,+)=1,2,1 nested=false
+SUPPORTS strict_nested cX_nonzero_with_special=18 cX_nonzero_with_both=3
+XY_TOGGLE strict_nested A_Ex_Ey_convolution_unchanged=true hxy_nonempty_unchanged=true delta_Exy=48 expected_2H_W=48
+EMPTY_G_GUARD W_single_both_spokes actual_A=0 incorrect_singleton_substitution_A=4
+HEREDITY strict_nested retained_specials=0:16,1:32,2:16 all_two_special_restrictions_nested=true
+CACTUS two_C4_bridge_plus_isolate n=9 C=39200 H=31664 D=7536 deletion=i,v,x,y,a,d,c,e,b degrees=0,2,1,1,1,2,1,1,0 leaf_C4_equal_neighborhoods=2 terminal_vertices=0
+RESULT 11_named_formula_cases_passed residual_maps_mutually_inverse_on_image=true old_tests_run=0 all_graph_searches=0 external_certification=false
