@@ -1209,7 +1209,7 @@ ROUND25 §6 now has the required math delimiters around \(W_I\), \(K_k\), and \(
 
 ## Round 30 — 2 December 2026: deficient-group hybrid scaling for one and multiple even cycles
 
-Round-30 started from verified research HEAD \`16b906bc52176cb0643e7bd39935ce78c41ce07e\`. Every write explicitly targeted \`narayanan-01-20261201\`. Full proof: [NARAYANAN_01_ROUND30.md](research/NARAYANAN_01_ROUND30.md). main was read-only checked and remains at \`f82d7321cad795548e12c22adcfe503092250e91\`; PR #5 remains open, Draft, unmerged; CRIM untouched. Issues #20–#25 remain open with zero comments; #26 does not exist. No comments, closures, external contact, reset, force-push, or main write.
+Round-30 started from verified research HEAD `16b906bc52176cb0643e7bd39935ce78c41ce07e`. Every write explicitly targeted `narayanan-01-20261201`. Full proof: [NARAYANAN_01_ROUND30.md](research/NARAYANAN_01_ROUND30.md). main was read-only checked and remains at `f82d7321cad795548e12c22adcfe503092250e91`; PR #5 remains open, Draft, unmerged; CRIM untouched. Issues #20–#25 remain open with zero comments; #26 does not exist. No comments, closures, external contact, reset, force-push, or main write.
 
 ### 30.1 One retained even cycle: deficient groups force a high-margin old I inverse
 
