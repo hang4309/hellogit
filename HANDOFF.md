@@ -1181,7 +1181,9 @@ If \(D_R(v)=N_G(v)\cap V(R)\) is nonempty, at least two indexed arcs are hit, be
 \]
 If the right side is at least two, the two orientation rows of the zero-domino group can be routed across the L root targets with no old-I reduction: choose \(x_v=c_v/\sum c\), send \(x_v\) from each orientation, and use \(2x_v\le c_v\).
 
-### 29.2 Explicit unbounded family with zero E-safe roots and a saturated column
+### 29.2 WITHDRAWN AS ROUND25 SOURCE: formal C5/C4 complete-F-join calculation
+
+**Withdrawn as an admissible source witness by ROUND33:** the complete F-join with C4 creates F-triangles. The arithmetic below is only a formal calculation in the unrestricted auxiliary graph.
 
 Take selected \(Q=C_5\), retained \(R=C_4\), and four further induced odd cycles \(S_j\) of arbitrary odd lengths \(s_j\ge5\). Set F[Q]=C5, F[R]=C4, and G cross-edges between Q\{v0} and R to be a perfect matching; v0 has no G-neighbor in R. Attach each S_j to the core by exactly one F bridge and make its other S_j-to-core pairs G-edges. F is connected; choose the vertex order so Q is the lexicographically selected cycle.
 
@@ -1316,7 +1318,9 @@ Therefore the directly checkable sufficient gate is
 \]
 This allocates each R its own legal inverse mass and actual source-row surplus; it does not charge the full group deficit independently to every R and does not require every inverse row to have \(K_i\ge3/2\).
 
-### 31.4 Explicit unbounded family violating ROUND30 (30.5)
+### 31.4 WITHDRAWN AS ROUND25 SOURCE: formal 45-C4 complete-F-join calculation
+
+**Withdrawn as an admissible source witness by ROUND33:** the complete F-join with C4 creates F-triangles. The arithmetic below does not establish a Narayanan source-family witness.
 
 Take \(Q=C_{189}\), \(m=95\), E consisting of 45 disjoint induced C4 cycles, and four additional induced odd cycles \(S_1,\ldots,S_4\) of arbitrary odd lengths at least five. Make all Q-R cross pairs F-edges, each S_i have exactly one F bridge to the core and all its other cross pairs G-edges, and choose Q as the canonical lexicographically least odd-cycle support. F is connected; the graph order is unbounded as the S_i grow.
 
@@ -1360,7 +1364,9 @@ For each zero-domino group g, let \(d_g=(2-C_g)_+\) be the additional aggregate 
 \]
 This is the max-flow/min-cut condition for source-to-row capacities \(a_s\), row-to-group capacities \(B_{sg}\), and group demands \(d_g\). A saturating flow is distributed over actual collision edges; it frees aggregate capacity \(d_g\) in each group while removing at most \(W_I(s)-1\) from any old-I row. The two orientation rows are then assigned across that group's root targets in proportion to their actual residual capacities. Target groups are disjoint; a row shared across groups spends its budget only once.
 
-### 32.2 Unbounded C\(_{2m-1}\) plus b C4 family
+### 32.2 WITHDRAWN AS ROUND25 SOURCE: formal b-C4 complete-F-join calculation
+
+**Withdrawn as an admissible source witness by ROUND33:** the complete F-join with C4 creates F-triangles. The arithmetic below does not establish a Narayanan source-family witness.
 
 For any b>=4, set \(m=2b-2\), \(N=2m-1=4b-5\). Take selected \(F[Q]=C_N\), b disjoint induced C4 cycles \(R_j\), and four further induced odd cycles \(S_i\) of arbitrary odd lengths at least five. Make Q and every R_j a complete F-join; attach each S_i to the core by exactly one F bridge and no F edges to other S_h; choose Q as the canonical least odd-cycle support. F is connected and the family is unbounded.
 
