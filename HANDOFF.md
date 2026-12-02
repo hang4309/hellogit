@@ -605,9 +605,9 @@ The earlier \(1/(7e-1)\) blanket assumption is not used: each external inverse r
 
 For each fixed good D row, its matching is fixed. Choosing either S-pair, either endpoint of the removed R pair, and either triangle orientation gives exactly eight legal private P targets. The target data recover the old row uniquely; target sets are disjoint among good rows in the fixed \((S,R)\) fiber. Assigning \(1/8\) to each target gives a full-row common flow because each target has actual residual \(>1/8\).
 
-There are at most 360 bad D rows. Every D source has S=0, so none is selected by the round-9 S/T2 transfer; its round-8 I weights are unchanged. Since \(d_I\ge4e-28\ge2e\), each bad row contributes at most \(1/(2e)\) to its unique local D column. Thus their total external D occupation is at most \(180/e\). The V-column zero-load assertion is unproved; see the Round-25 audit. The D-row transfer alone does not settle surviving V I-ancestors.
+There are at most 360 bad D rows. Every D source has S=0, so none is selected by the round-9 S/T2 transfer; its round-8 I weights are unchanged. Since \(d_I\ge4e-28\ge2e\), each bad row contributes at most \(1/(2e)\) to its unique local D column. Thus their total external D occupation is at most \(180/e\). This bounds only the D columns. The V-column zero-load assertion is unproved; see the Round-25 audit. The D-row transfer alone does not settle surviving V I-ancestors.
 
-For \(e=6k\ge180\), the external occupation of the 45 K5 columns is at most one. The established conditional K5 fractional-flow theorem applies with \(\delta=0\), and completes all 44 local P/B rows. Therefore, **conditional on proving zero qualified external V occupation (or directly bounding the actual V load by one)**, the specified Hamilton-path carrier is locally covered for \(e=6k\ge180\).
+For \(e=6k\ge180\), the D-column external occupation is at most one, but the 30 V columns still need their separate actual-load bound. The established conditional K5 fractional-flow theorem applies only after that V-column condition is also verified. Therefore the local K5 completion is conditional, not an unconditional result.
 
 ### 17.3 Evidence boundary
 
