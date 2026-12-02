@@ -1025,3 +1025,63 @@ No finite graph-order enumeration was used. No Lean, Lake or CI was run.
 ### Round-26 issue-status evidence
 
 Direct GitHub issue reads after the round-26 edits confirm #20, #21, #22, #23, and #24 are all **open**, each with zero comments. No issue was commented on or closed. The fixed-carrier V proof and issue disposition are summarized in [ISSUE22_24_V_CLOSURE.md](audit/narayanan01/round26/ISSUE22_24_V_CLOSURE.md). #20 remains an unaddressed Lean/Lake/CI infrastructure gap; no Lean, Lake, or CI run occurred in Round 26.
+
+
+## Round 27 — 2 December 2026: exact zero-domino/I collision and actual source-row slack
+
+Round-27 started from verified HEAD \`7be4e985f6e13b442eefe65586cd64eabb9e2ce7\`. Full record: [NARAYANAN_01_ROUND27.md](research/NARAYANAN_01_ROUND27.md). Issues #20–#24 remain open with zero comments; no issue comment or closure. PR #5 remains Draft/unmerged. main and CRIM untouched.
+
+### 27.1 Corrected ROUND26 calculations and \(d_I=2\)
+
+- In ROUND26 §2.2,
+  \[
+  1-\left(\frac{6(e-1)}{7e-4}+\frac e{7e-1}\right)
+  =\frac{17e-2}{(7e-4)(7e-1)},
+  \]
+  not numerator \(47e-2\).
+- In ROUND26 §2.3,
+  \[
+  1-\left(\frac{6(e-1)}{7e-4}+\frac4{7e-1}\right)
+  =\frac{7e^2-15e+14}{(7e-4)(7e-1)},
+  \]
+  not numerator \(19e+14\).
+- The V-R \(d_I=2\) explanation now checks the two Q-neighbors of the released vertex. Only the Q-root v has both Q-neighbors at the two R-path ends \(r_2,r_{e-1}\) that can reconnect to a,b; each path end is adjacent to only one of a,b. Releasing either R-path end leaves the other Q-neighbor internal and unable to reconnect. Thus only v is legal, with one cross-pairing and two orientations. The original-\(\Gamma\) exclusion does not depend on this supplementary actual-row check.
+
+These corrections are synchronized in ROUND26, ROUND18 §4.1, ROUND17 §2.2, and this HANDOFF. Frozen audit snapshots were not modified.
+
+### 27.2 Canonical selector
+
+ROUND25 now specifies the deterministic selector: fix the graph's vertex order and select the odd cycle with lexicographically least sorted support tuple. It does not add cycle labels or orientation. A zero-domino inverse target must recover U as the least support among U and all retained odd cycles.
+
+### 27.3 Exact zero-domino inverse and target reservation
+
+For an I target t with singleton root v and remaining domino endpoint set \(M_t\), put \(U_t=\{v\}\cup M_t\). A true zero-domino inverse exists exactly when:
+- \(F[M_t]\) is an induced path on \(2m_t\) vertices;
+- the target dominoes are the alternating consecutive pairs along that path;
+- v has exactly two F-neighbors in \(M_t\), the path endpoints, equivalently \(F[U_t]\) is an induced \(C_{2m_t+1}\);
+- all retained odd cycles satisfy the zero-domino source restrictions, F is connected, and U_t is selected by the canonical rule.
+
+If true, the inverse source is unique up to the two orientations, so the exact column load is \(2/(2m_t+1)\); otherwise it is zero. This supersedes ROUND26's conservative induced-cycle-only flag.
+
+### 27.4 Root-degree filter and exact row loss
+
+For an I source, root v in Q_i, and borrowed pair p, let \(d=d_F(v,M)\). A true collision requires p to delete exactly \(d-2\) of v's F-neighbors in M. Thus d<2 or d>4 rules it out; d=3 leaves at most three candidate matching pairs; d=4 leaves at most two; d=2 requires p to avoid both root-neighbors and pass the induced-path, alternating-pair, selector, and actual I cross-edge tests. For Q_i-neighbors x,y, the borrowed pair {a,b} must additionally have xa,yb or xb,ya in F.
+
+Let \(\nu_i(v,p)\in\{0,2,4\}\) be the actual number of legal I outputs and \(\chi_i(v,p)\) the exact collision flag. The actual I row mass is
+\[
+W_I(s)=\sum_{i,v,p}\frac{\nu_i(v,p)}{4L_iA_i},
+\]
+not \(K_k(s)\); \(K_k\) is only a lower bound. The exact lost mass is
+\[
+\ell_{\rm exact}(s)=\frac2{2m-1}\sum_{i,v,p}
+\frac{\chi_i(v,p)\nu_i(v,p)}{4L_iA_i}.
+\]
+The exact row condition is \(W_I(s)-\ell_{\rm exact}(s)\ge1\). Reweighting only flagged I columns by their exact zero-domino load preserves all column capacities, giving a strict unbounded joint Hall theorem for the ROUND25 zero-domino rows plus all I rows meeting this condition. In particular, if no candidate passes the exact test, every \(K_k(s)\ge1\) row keeps its full mass.
+
+### 27.5 First remaining obligation
+
+No universal proof yet establishes \(\ell_{\rm exact}(s)\le W_I(s)-1\) for every boundary I source. The d=2 case is the main unresolved candidate/path structure; d=3/4 have at most three/two borrowed-pair candidates before further tests, but a global surplus bound is also missing. A deficient row can be repaired if its exact deficit \(\delta(s)=\max(0,1-W_I(s)+\ell_{\rm exact}(s))\) can be routed to legal alternate positive targets with actual residual capacities c(t), satisfying the capacitated Hall inequalities for every deficient source subset. No universal such flow has been proved.
+
+The nonempty-residual-path backup was not activated: the exact target-collision test produced a sharper structural result, and the d=2/source-slack inequality is now the first open obligation.
+
+No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
