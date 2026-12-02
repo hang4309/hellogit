@@ -895,3 +895,8 @@ The suggested condition
 does not by itself prove the old S/C/P common load is at most 1/2. The complete original-\(\Gamma\), full-q, round-9 T2 current-weight, modern A/P/B and component-extension ledger is still missing. \(D_*(3,3)=30\) is compatible with the coarse denominator but does not close that ledger. No k=3 theorem is claimed.
 
 Evidence: strict safe-root zero-domino and residual-path results under stated hypotheses; k=3 bound remains a candidate only. No finite graph-order enumeration. No Lean/Lake/CI was run.
+
+
+### Issue audit after Round 24 publication
+
+The post-publication issue search surfaced **Issue #22**, which was not present at round-24 start. It reports historical documentation defects in ROUND12–16 and HANDOFF (literal escaped backticks, stale statements about #21 being fixed, missing local withdrawal labels for round 15, the round-16 V-column citation, and consistency items in rounds 17–23). Issue #22 remains open and was not commented on or edited in this round. Therefore do not treat all historical documentation as clean merely because ROUND23/24 and the current HANDOFF have no control characters. Issues #20, #21, and #22 remain open; PR #5 remains Draft.
