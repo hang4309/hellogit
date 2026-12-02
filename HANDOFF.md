@@ -611,7 +611,7 @@ For \(e=6k\ge180\), the D-column external occupation is at most one and the 30 V
 
 ### 17.3 Evidence boundary
 
-Strict analytic: at most 12 formal S inverses, 3 formal C slots counted conservatively (their qualification is not relied upon), and 2 external P inverses; the count 17 is a conservative formal-slot overcount; exact T2 selection exclusion for the qualified external identities; \(c_Z(t)\ge(7e-18)/(7e-1)>1/8\); eight-target full-row flow; at most 360 bad rows and \(180/e\) D-load bound. The local K5 completion for \(e\ge180\) is strict for the specified carrier after the Round-26 V audit; no arbitrary-fiber extension follows.
+Strict analytic: at most 12 formal S inverses, 3 formal C slots, each excluded by original \(\Gamma\) using \(K\le6(e-1)/(7e-4)\), \(C\le4/(7e-1)\), \(S=P=0\); they are not qualified and remain only a conservative formal-slot overcount, and 2 external P inverses; the count 17 is a conservative formal-slot overcount; exact T2 selection exclusion for the qualified external identities; \(c_Z(t)\ge(7e-18)/(7e-1)>1/8\); eight-target full-row flow; at most 360 bad rows and \(180/e\) D-load bound. The local K5 completion for \(e\ge180\) is strict for the specified carrier after the Round-26 V audit; no arbitrary-fiber extension follows.
 
 Inherited finite evidence: the fixed K5 1,440 forced min-cut certificate only verifies the fixed 44-by-45 kernel.
 
