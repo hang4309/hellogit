@@ -138,21 +138,9 @@ so each target receives exactly \(1/4\) from Z. Since
 This does not use the round-16 good/bad split or the round-17
 \(e\ge180\) bad-row remainder estimate.
 
-The local V columns have no qualified old I occupation. For a V
-I-ancestor the old skeleton is \((e-1)\)-odd + 4-cycle + one 2-cycle.
-Its odd-cycle chords all meet the unique S-root, so S=0; with one
-2-cycle and \(r_s/L>1\), K=0; P=0; and
-\[
-C=\frac4{7e-1}<1.
-\]
-The other C identity, triangle + even e-cycle + one 2-cycle, is
-globally low-row excluded. Thus no qualified old I V row remains.
+The local V columns were claimed to have no qualified old I occupation. The triangle + even e-cycle + one 2-cycle identity is globally low-row excluded. For the other formal V identity, with \((e-1)\)-odd + 4-cycle + one 2-cycle, the record gives \(S=P=0\) and \(C=4/(7e-1)\), but the assertion \(K=0\) from \(r_s/L>1\) is not justified by the displayed qualification formula. **The original-\(\Gamma\) exclusion of this V source is unproved and is withdrawn as a strict claim.**
 
-After moving Z, the local K5 V/D pool has zero external old I
-occupation. The fixed 44-by-45 K5 Hall relation then covers all
-24 local P and 20 local B rows. Therefore the **entire local K5
-P/B pool of the specified Hamilton-path carrier is covered for
-every \(e=6k\ge18\)**.
+After moving Z, the local D columns have their selected old I occupation removed, but the V columns may still have the unverified formal V source above. Consequently the fixed 44-by-45 K5 Hall relation completes the local pool **conditionally on proving zero qualified external V occupation (or directly bounding its actual load by one)**. The unconditional claim that the entire local K5 pool is covered for every \(e=6k\ge18\) is withdrawn pending that proof.
 
 ## 5. Multi-fiber structural criterion: four outputs, at most three P inverses
 
@@ -208,7 +196,7 @@ Inherited finite evidence:
   44-by-45 kernel.
 
 Not proved:
-- a universal four-output and \(1/4\)-external-load theorem for
+- original-\(\Gamma\) exclusion or a sufficient actual-load bound for the formal V I-ancestor (\((e-1)\)-odd + C4 + one 2-cycle);\n- unconditional local K5 completion for this carrier;\n- a universal four-output and \(1/4\)-external-load theorem for
   arbitrary high-z K5 fibers;
 - extension to arbitrary Hamilton-path graphs, non-K5 supports,
   multiple odd cycles, or nonempty residual paths;
