@@ -1,10 +1,10 @@
 # Narayanan round 29: aggregate slack rerouting for a two-orientation zero-domino group
 
-Date: 2026-12-02 (UTC+8). Research branch only. The arbitrary-n symmetric 0/1 Narayanan inequality remains open. All writes in this round explicitly target \`narayanan-01-20261201\`. No Lean/Lake/CI run, no main/CRIM/PR #5 change, no issue comment, and no external contact.
+Date: 2026-12-02 (UTC+8). Research branch only. The arbitrary-n symmetric 0/1 Narayanan inequality remains open. All writes in this round explicitly target `narayanan-01-20261201`. No Lean/Lake/CI run, no main/CRIM/PR #5 change, no issue comment, and no external contact.
 
 ## 1. Remote baseline and protected refs
 
-Starting research HEAD: \`a4d57e0fddafe6aa0b3f3dc05b13e1ba51b65552\`. HANDOFF, ROUND28, ROUND27, ROUND25 and ROUND21 were read. main and PR #5 were read-only checked. The research branch was the only write target. Issues #20–#24 remain open; no related issue after #24 was found. PR #5 remains open, Draft, unmerged. No main ref update or main write was made.
+Starting research HEAD: `a4d57e0fddafe6aa0b3f3dc05b13e1ba51b65552`. HANDOFF, ROUND28, ROUND27, ROUND25 and ROUND21 were read. main and PR #5 were read-only checked. The research branch was the only write target. Issues #20–#24 remain open; no related issue after #24 was found. PR #5 remains open, Draft, unmerged. No main ref update or main write was made.
 
 ## 2. Exact inverse-slot formula for a zero-domino target group
 
@@ -227,3 +227,14 @@ Not proved:
 - k=3 shared short-cycle columns and the arbitrary-n Narayanan inequality.
 
 No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
+
+## 8. Post-publication Issue #25 audit
+
+Issue #25 appeared after the initial Round-29 commit and was read directly. It remains open with zero comments and was not commented on or closed.
+
+Its comparison of ROUND28's sufficient conditions is correct and has been repaired in ROUND28 and HANDOFF:
+- \(K_k\ge1+12k/(2m-1)\) is subsumed by ROUND25's \(K_k\ge1+2/(2m-3)\) for all \(m\ge3,k\ge5\), so it is no longer called new coverage;
+- the \(W_I\)-based bound is better than uniform scaling of actual \(W_I\) only when \(\sum_iA_i^{-1}<(2m-1)/[3(2m-3)]\). The parameter region is nonempty (k=5,m=3,L_i=5,E=13 copies of C4), but no actual source row in the numerical gap has been constructed, so no source-domain coverage is claimed;
+- ROUND25 §6's \(W_I\), \(K_k\), and \(\ell_{\rm exact}\) expressions now have correct math delimiters.
+
+No Lean, Lake, or CI was run.
