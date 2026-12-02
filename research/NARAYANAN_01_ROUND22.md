@@ -56,7 +56,7 @@ every target column has load at most one. For any mixed source subset X,
 \]
 so Hall gives a common injection of the entire selected source family.
 
-This is a strict unbounded theorem for any fixed F: all odd cycle lengths and vertex counts are unrestricted, subject only to the stated source conditions and the displayed inequality. It includes m=0, which the I operation of round 21 could not handle.
+This is a strict unbounded Hall theorem for the **triangle-splitting relation by itself**, for any fixed F: all odd cycle lengths and vertex counts are unrestricted, subject to the stated source conditions and the displayed inequality. Combining this layer with the already admitted component-extension rows additionally requires F connected, or a direct proof that the component-extension rule has no target in this layer. It includes m=0, which the I operation of round 21 could not handle.
 
 ## 4. Disjoint union with the round-21 I layer
 
