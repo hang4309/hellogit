@@ -182,3 +182,21 @@ Not proved:
 - k=3 shared short-cycle columns, nonempty residual paths, arbitrary high-z K5 fibers, and the arbitrary-n Narayanan inequality.
 
 No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
+
+## 7. Backup route: nonempty residual path is already covered conditionally
+
+The requested nonempty-path check is recorded in ROUND24 §4 and was re-read this round. It is a separate conditional unbounded source family, not a consequence of the exact m>0 collision analysis above.
+
+Let the source have a directed residual G-path \(P=(p_1,\ldots,p_r)\), \(r\ge1\), alongside the m=0 odd-cycle family. For a deterministically selected induced chordless odd cycle Q, require at least two roots \(v\in Q\) that are both E-safe (the actual-three-edge-arc condition of ROUND24, including C4/C6) and satisfy \(vp_1\in E(G)\). Delete v, pair Q-v consecutively, and prepend v to P:
+\[
+P'=(v,p_1,\ldots,p_r).
+\]
+The output path has at least two vertices. The first vertex recovers v; deleting it recovers P. The singleton/root plus all domino endpoints recover the induced cycle Q and its two orientations.
+
+The full same-spectrum inventory is:
+- **I:** any I inverse must use a retained even cycle C and have the singleton root adjacent in F to the endpoints of an actual consecutive three-edge arc of C (the borrowed domino is the middle two vertices). E-safety excludes every such inverse, including C4 and C6.
+- **Triangle split:** it would require the root F-adjacent to both endpoints of one output domino. The root's two F-neighbors in the induced Q lie in different pairs of Q-v, so this is impossible.
+- **Old one-odd S/C/P and modern A/P/B:** their outputs have at most two odd cycles, while this target has \(k-1\ge4\).
+- **Independent-component extension:** F connected excludes it.
+
+Thus the nonempty-path operation has a common Hall injection under the explicit two-E-safe-and-G-adjacent-roots hypothesis. It does not cover paths with fewer than two eligible roots and does not address m>0 sources. This is the verified backup result; no additional finite enumeration was used.
