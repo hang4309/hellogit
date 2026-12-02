@@ -5,15 +5,15 @@ Date: 2026-12-02 (UTC+8). Research only. The arbitrary-graph conjecture remains 
 ## 1. Remote baseline
 
 At round-12 start, the branch head was exactly
-\`26f19e6674171fdc42bc3301c52000016b836506\`, the requested round-11 SHA.
+`26f19e6674171fdc42bc3301c52000016b836506`, the requested round-11 SHA.
 Its only change was a one-line attribution clarification in
-\`NARAYANAN_01_TWO_REPRESENTATIVE_CANCELLATION.md\`; no round-11 mathematical
+`NARAYANAN_01_TWO_REPRESENTATIVE_CANCELLATION.md`; no round-11 mathematical
 publication was missing. PR #5 remained open, Draft, and unmerged. Issue #20
 remained open with zero comments.
 
 The primary source is MFO, *Oberwolfach Report 1/2022*, Problem 12,
 printed pp. 69–70 / PDF pp. 65–66, as pinned in
-\`audit/priority/NARAYANAN_01_PRIOR_ART.md\`. A separate open-problem
+`audit/priority/NARAYANAN_01_PRIOR_ART.md`. A separate open-problem
 compilation numbers the same statement 13; this is a numbering difference,
 not a different conjecture.
 
