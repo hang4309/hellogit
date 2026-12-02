@@ -1164,7 +1164,7 @@ No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
 
 ## Round 29 — 2 December 2026: aggregate slack rerouting keeps the old I flow intact
 
-Round-29 started from verified research HEAD \`a4d57e0fddafe6aa0b3f3dc05b13e1ba51b65552\`. Full record: [NARAYANAN_01_ROUND29.md](research/NARAYANAN_01_ROUND29.md). All writes explicitly targeted \`narayanan-01-20261201\`. main was read-only; PR #5 remained Draft/unmerged; CRIM untouched. Issues #20–#24 remain open; no comments or closures. No external contact.
+Round-29 started from verified research HEAD `a4d57e0fddafe6aa0b3f3dc05b13e1ba51b65552`. Full record: [NARAYANAN_01_ROUND29.md](research/NARAYANAN_01_ROUND29.md). All writes explicitly targeted `narayanan-01-20261201`. main was read-only; PR #5 remained Draft/unmerged; CRIM untouched. Issues #20–#24 remain open; no comments or closures. No external contact.
 
 ### 29.1 Indexed inverse-arc load and structural residual gate
 
