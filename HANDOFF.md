@@ -476,3 +476,36 @@ The round-12 \(3n/7\) tail comparison used an invalid exponential-base replaceme
 For \(d=0\), equality holds; for \(d=1\), the signed complement-cycle expansion has only even-support cycle collections, so the inequality also holds. This is a proved graph range, not the arbitrary-graph theorem. Full derivation and constants are in the [round-13 record](research/NARAYANAN_01_ROUND13.md).
 
 No Lean/Lake/CI was run. Issue #20 remains open. PR #5 remains open, Draft, and unmerged. No main, CRIM, PR #5, issue, email, or external contact action was taken.
+
+
+## Round 14 — 2 December 2026
+
+Round-14 started from verified remote HEAD \`7292908bdc2cd239924956c0974a1f0823a12f61\`. Issue #21 remains open although the round-12/HANDOFF formatting defects it reported are repaired in the branch. Issue #20 remains open. PR #5 remains Draft and unmerged. No issue comment, external contact, main or CRIM change was made.
+
+Full record: [NARAYANAN_01_ROUND14.md](research/NARAYANAN_01_ROUND14.md).
+
+### 14.1 Complete-join carrier scope
+
+For \(F[R]=C_e\), \(F[S]=K_5\), and complete S-R join in F, all five S vertices are isolated in G, so \(H(G)=0\). It is only an auxiliary matching stress test. Its 24 P outputs split into 8 R-root, 8 S-root/all-S-triangle, and 8 S-root/mixed-triangle targets. Within the selected D ancestor set, the exact inverse multiplicities are respectively 1, 3, 1. The all-old-source bounds remain \(\kappa_R=19\), \(\kappa_S=7e-1\); they are not exact qualified-row counts. The complete current \(c_Z(t)\) and shared flow remain open.
+
+### 14.2 Hamilton-path high-z carrier
+
+For \(e=6k\ge18\), take \(F[R]=C_e\), \(F[S]=K_5\), and in G add exactly \(s_jr_{2j-2},s_jr_{2j}\) for \(j=1,\ldots,5\), with no other S-R edges. The sequence \(r_0,r_2,\ldots,r_{e-2},r_1,r_3,\ldots,r_{e-1}\) is a Hamilton path in G[R]; subdividing its first five edges by the five S vertices gives an explicit Hamilton path of G. Each S vertex has two G-neighbors in R, hence \(z_s\ge e-4\). The B source with a triangle on three S vertices, the remaining S-pair, and R has \(\Xi=0\), since the J inverse requires R-internal distance-2/3 chords absent from \(C_e\).
+
+For each valid root/removed-consecutive-pair slot (at least \(e-4\) per root), each of the three S-matchings and both odd-cycle orientations gives a D ancestor. Its Q has no two disjoint S-splitting chords, so \(S=0\); there is no long even cycle, so \(C=0\). The qualification counts satisfy \(r_s\le2e+4\), \(u_s\le8\), \(A_s=e/[2(e-1)]\), hence \(K\ge2-14/e\ge10/9>1\). Thus all these D ancestors pass original \(\Gamma\). Their P row mass is \(\eta\le24/(7e-1)<1\), and their actual I degree is at most \(8e-6\). Each has its designated I edge into a local D column. After round-8 non-I priority,
+\[
+\mathcal H_D\ge\frac{30(e-4)}{8e-6}\left(1-\frac{24}{7e-1}\right)>1.
+\]
+The strict margin is \(154e^2-1540e+2994>0\) for \(e\ge18\).
+
+This is a genuine Hamilton-path, high-z, original-\(\Gamma\)-qualified post-round-8 local D overload with a B outside \(B^*\). It is not a global or post-round-9 obstruction. Exact \(c_Z(t)\), all shared S/C competitors and a full residual flow/cut remain open.
+
+### 14.3 Conditional K5 fractional-flow completion
+
+The round-13 fixed K5 relation has a finite deleted-column expansion certificate: after deleting any column and its 12 incident rows, the remaining 32-by-44 relation has \(|N(X)|\ge|X|+9\). Assume a real legal nonlocal flow has already diverted \(\delta_s\) from each of the 44 rows, with \(0\le\delta_s\le1\), \(\delta=\sum\delta_s\le8\). Let fixed external local-column occupation be \(h(t)\in[0,1]\), total \(H=\sum h(t)\). Then local demands are \(1-\delta_s\), capacities \(1-h(t)\).
+
+For any row subset X with \(N(X)\) all 45 columns, demand is at most \(44-\delta\), capacity \(45-H\), so the all-column cut is feasible iff \(H\le1+\delta\). If \(N(X)\) omits a column, X lies in the 32 nonincident rows; expansion gives \(|N(X)|\ge|X|+9\), hence capacity at least \(|X|+9-H\ge|X|\), because \(H\le1+\delta\le9\). Demand is at most \(|X|\). Capacitated Hall/max-flow-min-cut therefore proves local fractional completion. Necessity follows from the all-rows cut. Thus, conditional on the actual compatible nonlocal flow and the fixed expansion certificate, local completion is possible iff \(H\le1+\delta\).
+
+This does not produce the nonlocal flow, prove \(\delta\le8\) for any actual graph, or establish compatibility across different fibers. It closes only the conditional local fractional-flow lemma.
+
+No Lean/Lake/CI was run in round 14. The new Hamilton carrier and flow theorem are not formalized. The arbitrary-n inequality remains open. The first next task is the exact shared \(c_Z(t)\) and recoverable residual flow for the Hamilton-path carrier, not a repeat of the isolated-S complete join.
