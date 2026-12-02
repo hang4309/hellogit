@@ -5,7 +5,7 @@ Date: 2026-12-02 (UTC+8). Research branch only. The arbitrary-n symmetric 0/1 Na
 ## 1. Remote baseline and issue audit
 
 Round-18 started from verified HEAD
-\`9cb083ecec871ab07257be013641e4c2f563cc77\`.
+`9cb083ecec871ab07257be013641e4c2f563cc77`.
 The current HANDOFF, ROUND17, round-9 T2 transport manuscript, and issues
 #20/#21 were read. Both issues remain open. PR #5 remains open, Draft,
 and unmerged.
@@ -75,7 +75,7 @@ identities per target, including bad endpoints.
 
 The round-9 T2 transfer actually used in the branch is the
 old-I-to-S transfer of §3.2 of
-\`NARAYANAN_01_ACTUAL_T2_AMPLIFICATION.md\`. Its §3.1 is a general
+`NARAYANAN_01_ACTUAL_T2_AMPLIFICATION.md`. Its §3.1 is a general
 exact residual-flow lemma, not a separate transfer recorded as applied
 to the current table. No additional §3.1 row replacement is recorded
 in the round-9 execution ledger.
