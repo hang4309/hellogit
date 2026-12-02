@@ -620,7 +620,7 @@ Not proved: exact individual \(c_Z(t)\) (only a strict lower bound); improved th
 The round-15 12-target-per-fixed-row claim remains withdrawn; round 16 corrected it to eight. Round 14's local overload is valid but does not imply a global obstruction. No Lean, Lake or CI was run; no new result was formalized.
 
 
-## Round 18 — 2 December 2026: all valid cutoffs cleared at e>=18
+## Round 18 — 2 December 2026: four-target D-row flow; V-column completion conditional
 
 Round-18 started from verified HEAD `9cb083ecec871ab07257be013641e4c2f563cc77`. Full record: [NARAYANAN_01_ROUND18.md](research/NARAYANAN_01_ROUND18.md). Issues #20/#21 remain open; PR #5 remains Draft/unmerged. No issue comment, external contact, main or CRIM change.
 
@@ -881,7 +881,7 @@ Round-24 started from verified HEAD `fbe2c8ef169526f0805ab65a32161cb53f0363ee`. 
 
 Let F be connected. A source has odd k>=5 induced chordless F-cycles \(Q_i\), each length at least five; no triangles; no 2-cycles; an arbitrary retained long-even-cycle family E; and arbitrary cross-edges between odd supports.
 
-For a chosen Q, call v E-safe if no retained even cycle C in E contains two vertices x,y at cyclic distance three with both vx,vy in F. Assume Q has at least two E-safe vertices. Delete either such v, pair Q−v consecutively along its path, replace Q by singleton [v] plus the resulting F two-cycles, and retain every other component. Assign 1/2 to each of the two outputs.
+For a chosen Q, call v E-safe if no retained even cycle C in E has a consecutive three-edge arc \(x-u-w-y\) whose endpoints satisfy \(vx,vy\in E(F)\). This is an actual three-edge arc in the cyclic order, not shortest cyclic distance. Both orientations of every three-edge arc are checked; in particular C4 endpoints are also adjacent on the complementary one-edge arc but still form an I-inverse pair, and C6 may have two such arcs with the same unordered endpoints but different internal blocks. Assume Q has at least two E-safe vertices. Delete either such v, pair Q−v consecutively along its path, replace Q by singleton [v] plus the resulting F two-cycles, and retain every other component. Assign 1/2 to each of the two outputs.
 
 Because m=0, the singleton root plus all output 2-cycle endpoints recover exactly V(Q). Since F[Q] is an induced chordless cycle, its edge set is uniquely recovered. Only the two orientations remain, so each target has at most two selected predecessors.
 
