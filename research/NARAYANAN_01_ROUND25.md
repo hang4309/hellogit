@@ -120,3 +120,9 @@ Not proved:
 - arbitrary-n Narayanan inequality.
 
 No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
+
+## 5. Post-publication issue audit
+
+Issues #23 and #24 appeared after the initial Round-25 commit and were audited in [ISSUE23_24_AUDIT.md](../audit/narayanan01/round25/ISSUE23_24_AUDIT.md). The ROUND23 I-output minimum is now correctly \(L_i+1\ge4\), not six; the zero-domino spectrum has no even cycle of length at least four, so disjointness remains valid. HANDOFF §23.1 is synchronized.
+
+The HANDOFF E-safe definition now matches ROUND24's actual three-edge-arc condition, including C4/C6. ROUND19's special-carrier \(N_V^{\rm surv}=0\) claim is withdrawn, HANDOFF §18's heading/body are conditional, and literal backslash-n bullet text in ROUND16/18 is repaired. Issues #20–#24 remain open; no comments or closures. No Lean/Lake/CI was run.
