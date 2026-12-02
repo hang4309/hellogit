@@ -915,3 +915,40 @@ The post-publication issue search surfaced **Issue #22**, which was not present 
 - ROUND17/18's later attempt gives \(S=P=0\), \(C=4/(7e-1)\), but the inference \(K=0\) from \(r_s/L>1\) is not justified by the displayed original-\(\Gamma\) formula. Accordingly the \(e\ge180\) and \(e\ge18\) local K5 completion statements are conditional, not unconditional theorems, until the V source is excluded or its actual load is bounded.
 - ROUND17's three C slots are formal inverse identities, all non-qualified because \(\Gamma=4/(7e-1)<1\); they are not three qualified C rows. Counting them in the 17/18-slot residual estimate is only a conservative formal overcount.
 - ROUND19 V-edge normalization is corrected: its old C4 belongs in \(\Phi\), giving \(\Phi=2/3+e/[2(e-1)]=(7e-4)/[6(e-1)]\) and edge weight \(3/[2(7e-4)]\), not \(1/(2e)\). ROUND19's \(7d_B+5\) estimate is an old S/C/P-only sub-bound; it does not include modern or cross-fiber current rows. Its multi-fiber theorem assumes the full actual external load \(\le1/4\) directly.
+
+
+## Round 25 — 2 December 2026: Issue #22 audit and all-root zero-domino/I joint flow
+
+Round-25 started from verified HEAD \`81031270b9d9fa85b73e4c60402482e434aa3a47\`. Full record: [NARAYANAN_01_ROUND25.md](research/NARAYANAN_01_ROUND25.md). Detailed issue disposition: [ISSUE22_AUDIT.md](audit/narayanan01/round25/ISSUE22_AUDIT.md). Issues #20/#21/#22 remain open; no comments or closures. PR #5 remains Draft/unmerged. main and CRIM untouched.
+
+### 25.1 Issue #22 audit
+- A: escaped backticks removed from ROUND12–ROUND24 and HANDOFF; the reported mutable ETA_ZERO_D_COVERAGE control character repaired. Frozen author snapshots retain their original single control character and are documented in the audit sidecar.
+- B: blanket “#21 fixed” wording removed; #21 remains open because frozen snapshots remain unchanged.
+- C: HANDOFF §15.1 and §15.2 each carry an immediate **WITHDRAWN** notice; §15.2 no longer labels the invalid 12-target/1/12 flow strict.
+- D: ROUND16 V-column zero-load claim downgraded to unproved. ROUND17/18's later \(K=0\) argument is also unverified; their \(e\ge180\) and \(e\ge18\) local K5 completion statements are conditional on excluding the V source or bounding its actual load.
+- E: ROUND19 includes the retained C4 in \(\Phi\), giving \(w_I=3/[2(7e-4)]\); the old \(7d_B+5\) estimate is old S/C/P-only, not a full modern/cross-fiber load. ROUND24 now means an actual three-edge arc, not shortest cyclic distance, and explicitly handles C4/C6.
+- Latest issue additions: ROUND17's three C slots are formal, not asserted qualified; ROUND19's per-row outputs are not called globally private; full external-load assumptions are stated directly.
+The four frozen audit snapshots retain their original control characters and were not modified. See sidecar for paths and old line numbers.
+
+### 25.2 Joint zero-domino / high-margin I relation
+
+For a connected F, take E arbitrary, m=0, odd \(k\ge5\) induced chordless F-cycles of lengths at least five, no triangles, and empty residual path. Choose one cycle Q deterministically and use **all** \(L=|Q|\) roots. Delete v and pair Q−v consecutively; give each output weight \(1/L\). The root plus all output domino endpoints recover the unique induced support Q, leaving only two orientations. Thus a target with \(m_t\) dominoes has zero-domino load at most \(2/(2m_t+1)\). Triangle-split inverses are impossible because the root's two F-neighbors in Q lie in different Q−v pairs. Old one-odd/modern outputs have at most two odd cycles; F connected excludes component extension.
+
+These targets can overlap ROUND21 I outputs when E is nonempty. If an I source has m old dominoes, its target has \(m_t=m-1\) dominoes. All I inverse sources at that target have the same m, and the ROUND21 inverse-column load is at most one. For m>=3 scale all I edges of that source row by
+\[
+\alpha_m=\frac{2m-3}{2m-1}.
+\]
+The zero-domino load is at most \(2/(2m-1)\), so the combined column load is at most one. For m=1,2 the spectra are disjoint from triangle-free zero-domino outputs (which have at least two dominoes), so no scaling is needed.
+
+The scaled I row remains full provided
+\[
+K_k(s)\ge\frac{2m-1}{2m-3}\quad(m\ge3);
+\]
+for m=1,2 the old \(K_k\ge1\) condition suffices. Thus a common Hall injection covers the union of all-root zero-domino rows with arbitrary E and the ROUND21 I high-margin subdomain. This removes the two-safe-root condition for the zero-domino family by paying for I overlap in the same target column.
+
+**Boundary not covered:** ROUND21 I sources with \(m\ge3\) and \(1\le K_k(s)<(2m-1)/(2m-3)\) may lose row mass after scaling. They are not included in this joint certificate. The first remaining obligation is to route that exact lost \(2/(2m-1)\) mass to a disjoint positive layer or prove source-specific surplus from the actual I degree.
+
+### 25.3 Evidence boundary
+Strict analytic: all-root zero-domino relation with arbitrary retained E; inverse multiplicity two; exact overlap parameter \(m_t=m-1\); I scaling \(\alpha_m\); joint Hall for the stated high-margin subdomain.
+
+Not proved: preservation of the ROUND21 boundary I rows; m>0 zero-domino sources; k=3 short-cycle shared columns; nonempty residual paths with arbitrary E; arbitrary-n Narayanan inequality. No finite graph-order enumeration. No Lean/Lake/CI was run.
