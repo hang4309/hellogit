@@ -138,9 +138,60 @@ so each target receives exactly \(1/4\) from Z. Since
 This does not use the round-16 good/bad split or the round-17
 \(e\ge180\) bad-row remainder estimate.
 
-The local V columns were claimed to have no qualified old I occupation. The triangle + even e-cycle + one 2-cycle identity is globally low-row excluded. For the other formal V identity, with \((e-1)\)-odd + 4-cycle + one 2-cycle, the record gives \(S=P=0\) and \(C=4/(7e-1)\), but the assertion \(K=0\) from \(r_s/L>1\) is not justified by the displayed qualification formula. **The original-\(\Gamma\) exclusion of this V source is unproved and is withdrawn as a strict claim.**
+## 4.1 V-column old-I audit: both possible new-even-cycle identities fail original Gamma
 
-After moving Z, the local D columns have their selected old I occupation removed, but the V columns may still have the unverified formal V source above. Consequently the fixed 44-by-45 K5 Hall relation completes the local pool **conditionally on proving zero qualified external V occupation (or directly bounding its actual load by one)**. The unconditional claim that the entire local K5 pool is covered for every \(e=6k\ge18\) is withdrawn pending that proof.
+Fix one of the 30 local V targets: singleton root \(v\in S\), directed \(C_4\) on \(S\setminus\{v\}\), and directed \(C_e=R\), where \(F[R]=C_e\), \(F[S]=K_5\), and \(e=6k\ge18\). An I inverse must designate one of the two actual even cycles, \(R\) or \(C_4\), as the newly created cycle. These are the only two inverse types.
+
+**Type V-R: the new I cycle is R.** The old source has an odd cycle of length \(L=e-1\), formed by \(v\) and the R-path left after deleting a consecutive pair \(ab\subset R\); its even skeleton contains the retained \(C_4\), and its matching has the single pair \(ab\). Each of a,b has exactly \(e-3\) G-neighbors among the remaining R-path vertices, because \(G[R]\) is the complement of the chordless cycle \(F[R]=C_e\). Hence
+\[
+r_s=e_G(V(Q),V(M))\ge2(e-3)>e-1=L
+\quad(e\ge18).
+\]
+With \(m=1\) and \(A_s=\Phi(C_4)+e/[2(e-1)]=(7e-4)/[6(e-1)]\), the round-5 formula gives \(K(s)=0\). All F-chords of Q are incident with its unique S-root, so no two disjoint S-splitting chords exist and \(S(s)=0\). There is one retained \(C_4\), fully contractible in \(F[S]=K_5\), giving \(C(s)=4/(7e-1)\); \(P(s)=0\) because \(m=1\). Thus
+\[
+\Gamma(s)=\frac4{7e-1}<1.
+\]
+For the actual I row, only the root \(v\) can be released while using the fixed R-pair \(ab\): no vertex of the remaining R-path is F-adjacent to both endpoints of a consecutive R-pair in \(F[R]=C_e\). The two R-wing reconnections are legal, so \(d_I(s)=2\). Each I edge has weight
+\[
+w_I=\frac1{4(e-1)A_s}=\frac3{2(7e-4)}.
+\]
+Consequently the actual row mass obeys
+\[
+q(s)\le 2w_I+C(s)
+=\frac3{7e-4}+\frac4{7e-1}<1,
+\]
+since
+\[
+1-\left(\frac3{7e-4}+\frac4{7e-1}\right)
+=\frac{49e^2-84e+23}{(7e-4)(7e-1)}>0.
+\]
+So no V-R inverse is an original-\(\Gamma\)-qualified old I row.
+
+**Type V-C4: the new I cycle is the target's C4.** The old source has a triangle on three S-vertices, the retained \(C_e=R\), and one 2-cycle on the other two S-vertices. Here \(L=3,m=1,r_s=0\), and
+\[
+A_s=\Phi(C_e)+\frac{4}{6}
+=\frac{e}{2(e-1)}+\frac23
+=\frac{7e-4}{6(e-1)}.
+\]
+The exact I row mass is at most \(1/A_s=6(e-1)/(7e-4)\); \(S(s)=P(s)=0\). Since \(F[R]=C_e\) has no distance-two chord, \(h(R)=0\), so in this carrier \(C(s)=0\) (the weaker bound \(C(s)\le e/(7e-1)\) would also suffice). Thus
+\[
+\Gamma(s)\le q(s)\le
+\frac{6(e-1)}{7e-4}+\frac e{7e-1}<1,
+\]
+because
+\[
+1-\left(\frac{6(e-1)}{7e-4}+\frac e{7e-1}\right)
+=\frac{47e-2}{(7e-4)(7e-1)}>0.
+\]
+So no V-C4 inverse is an original-\(\Gamma\)-qualified old I row.
+
+These two cases exhaust I inverses because the target has exactly two long-even-cycle candidates for the new I cycle. The singleton root and actual even-cycle supports recover which case is being considered; no additional retained-even-skeleton identity is omitted.
+
+**Other current-row families.** Old one-odd S/C/P operations produce T2 targets with two odd cycles, not this root+\(C_4+C_e\) T0 target. The round-8 spectrum separation recorded in ROUND13 §2 excludes the modern A/P/B rows from these local V/D spectra. The MAIN T4/T6/T44 target families have no singleton-root \(C_4+C_e\) signature. The ten G-cross-edges leave F connected, so the independent-odd-component extension has no eligible component. The long cycle R and the remaining five-point support S are both recovered from the target support; a different K5 fiber cannot contribute the same V column.
+
+Therefore every possible old-I inverse of a local V column fails original qualification, and every other already-recorded current source family is spectrum-excluded. The actual external old-I occupation of all 30 V columns is exactly zero.
+
+Combining this with §2–§4: all selected D/I rows are removed as complete unit rows by the four-target \(1/4\) flow; their P targets have external current load \(<1/4\); all 30 V columns have no qualified old-I occupation; and the other current families do not enter the V/D pool. Hence the fixed 44-by-45 K5 fractional Hall relation has \(\delta=0,H=0\) and completes all 24 P and 20 B rows for the specified Hamilton-path carrier, for every \(e=6k\ge18\). This restores the round-18 local completion theorem for this carrier only. It is not a theorem for arbitrary K5 fibers or arbitrary Hamilton-path graphs.
 
 ## 5. Multi-fiber structural criterion: four outputs, at most three P inverses
 
@@ -184,8 +235,7 @@ Strictly proved for the specified carrier:
   round-9 old-I-to-S transfer;
 - \(h_Z(t)<1/4\), \(c_Z(t)>3/4\);
 - the \(1/4\)-per-row four-target flow clears all D rows;
-- local V/D old-I occupation is zero, so the K5 local P/B pool is
-  covered for \(e=6k\ge18\).
+- the two possible V-column I-inverse types are both excluded by the full original-\(\Gamma\) calculation in §4.1; together with the round-8 spectrum separation and F-connectedness, the local V/D external occupation is zero and the specified carrier's K5 local P/B pool is covered for \(e=6k\ge18\).
 
 Conditional structural result:
 - the multi-fiber four-output / three-P-inverse / external-load-\(1/4\)
