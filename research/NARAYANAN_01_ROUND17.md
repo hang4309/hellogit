@@ -59,7 +59,7 @@ the old source triangle + even e-cycle + one 2-cycle. The existing
 all-graph low-row lemma gives its entire old row strictly below one,
 so it fails original \(\Gamma\ge1\) and is not in O.
 
-Thus there are at most three formal C inverse identities; all three fail original qualification (\(\Gamma=4/(7e-1)<1\)) and are not qualified old rows. Round 18's count of three is only a conservative formal-slot overcount.
+Thus there are at most three formal C inverse identities. The earlier assertion \(K=0\), hence \(\Gamma=4/(7e-1)<1\), is not independently derived from the full original-qualification formula. Their qualification is therefore unresolved; count all three as possible external formal slots for the conservative capacity bound. Their S output count is zero, so they are not selected into the old-I-to-S T2 transfer regardless of qualification.
 
 ### 2.3 P inverse sources
 
@@ -168,9 +168,7 @@ H_{\rm bad}\le\frac{360}{2e}=\frac{180}{e}.
 \]
 The 30 local V columns were claimed to have no qualified old I occupation. The triangle + e-cycle + one-2-cycle identity is globally low-row excluded. For the \((e-1)\)-odd + 4-cycle + one-2-cycle identity, the note records the candidate values \(K=S=P=0\), \(C=4/(7e-1)<1\), but does not derive the original \(K\) term from the full qualification formula. **Treat exclusion of this V source as unverified.**
 
-For \(e\ge180\), \(H_{\rm bad}\le1\). After the good-row flow,
-the external local-column occupation is therefore at most one in
-total. The fixed K5 conditional fractional-flow theorem applies
+For \(e\ge180\), \(H_{\rm bad}\le1\). After the good-row flow, the external occupation of the 15 D columns is at most one. This does not bound the 30 V columns; their formal V I-ancestor remains unverified as stated above. The fixed K5 conditional fractional-flow theorem applies
 with \(\delta=0\), completing all 44 local P/B rows on the
 44-by-45 relation. Thus, **conditional on the V-column zero-occupation premise being independently proved**, the K5 local P/B pool is covered for every \(e=6k\ge180\). This is not an unconditional local-completion theorem until the V-source original-\(\Gamma\) calculation is supplied.
 
