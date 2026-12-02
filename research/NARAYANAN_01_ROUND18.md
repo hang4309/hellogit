@@ -151,7 +151,7 @@ With \(m=1\) and \(A_s=\Phi(C_4)+e/[2(e-1)]=(7e-4)/[6(e-1)]\), the round-5 formu
 \[
 \Gamma(s)=\frac4{7e-1}<1.
 \]
-For the actual I row, only the root \(v\) can be released while using the fixed R-pair \(ab\): no vertex of the remaining R-path is F-adjacent to both endpoints of a consecutive R-pair in \(F[R]=C_e\). The two R-wing reconnections are legal, so \(d_I(s)=2\). Each I edge has weight
+For the actual I row, legality is tested at the two Q-neighbors of the released vertex, because those are the endpoints of the Q-path that must reconnect to a and b. In the remaining R-path, only its two end vertices \(r_2,r_{e-1}\) are F-adjacent to an endpoint of the deleted pair \(ab\), and each is adjacent to only one of a,b (respectively b,a). For an internal R vertex, its two Q-neighbors cannot be assigned to a and b by F-edges: the only R-vertices adjacent to a or b are \(r_{e-1}\) and \(r_2\), and these are the two path ends. Releasing either path end leaves the other Q-neighbor as an internal R vertex, which is adjacent to neither a nor b. Thus only releasing v is legal; its two Q-neighbors are exactly \(r_2,r_{e-1}\), which reconnect to b,a in the unique cross-pairing, with the two orientations counted separately. Hence \(d_I(s)=2\). Each I edge has weight
 \[
 w_I=\frac1{4(e-1)A_s}=\frac3{2(7e-4)}.
 \]
@@ -181,7 +181,7 @@ The exact I row mass is at most \(1/A_s=6(e-1)/(7e-4)\); \(S(s)=P(s)=0\). Since 
 because
 \[
 1-\left(\frac{6(e-1)}{7e-4}+\frac e{7e-1}\right)
-=\frac{47e-2}{(7e-4)(7e-1)}>0.
+=\frac{17e-2}{(7e-4)(7e-1)}>0.
 \]
 So no V-C4 inverse is an original-\(\Gamma\)-qualified old I row.
 
