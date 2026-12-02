@@ -1270,7 +1270,7 @@ No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
 
 ## Round 31 — 3 December 2026: row-budgeted multi-E rerouting beyond ROUND30 (30.5)
 
-Round-31 started from verified research HEAD \`5d986a106638369453c88b1e6aea32e0e8fc346c\`. Every write explicitly targeted \`narayanan-01-20261201\`. Full proof and construction: [NARAYANAN_01_ROUND31.md](research/NARAYANAN_01_ROUND31.md). main was read-only checked and remains at \`f82d7321cad795548e12c22adcfe503092250e91\); PR #5 remains open, Draft, unmerged; CRIM untouched. Issues #20–#25 were read directly, including bodies and all comments; all remain open with zero comments. #26 does not exist. No issue comment/closure, external contact, reset, force-push or main write.
+Round-31 started from verified research HEAD `5d986a106638369453c88b1e6aea32e0e8fc346c`. Every write explicitly targeted `narayanan-01-20261201`. Full proof and construction: [NARAYANAN_01_ROUND31.md](research/NARAYANAN_01_ROUND31.md). main was read-only checked and remains at `f82d7321cad795548e12c22adcfe503092250e91\); PR #5 remains open, Draft, unmerged; CRIM untouched. Issues #20–#25 were read directly, including bodies and all comments; all remain open with zero comments. #26 does not exist. No issue comment/closure, external contact, reset, force-push or main write.
 
 ### 31.1 Corrected ROUND30 comparison and R-boundary wording
 
