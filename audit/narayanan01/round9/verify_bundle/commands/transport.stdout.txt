@@ -1,0 +1,38 @@
+scope=targeted diagnostics only; no old tests, no Lean/CI, no graph-order enumeration
+baseline_ancestor=5bfe060ba72d72768568b8346b54cbfa8b2e35f0
+draft_sha256=1f87e3ada9098f3c93f3fb11f7a2424a0fe0a6c3c15df708121378d1e348ad9e
+technical_sha256=7d03c74b21428013f98087335bf85264ab3680cfe71771c3aa40546ae1d17d16
+dependency_sha256=e645f6d313cd745249debd7178a3dbb19836f6b33a892b04a33a0ad21e93ae26  research/NARAYANAN_01_B_FIVE_VERTEX_SWITCHING.md
+dependency_sha256=7bd8ce8d821f93a616903afa9ea0bf008e7926a5805acc763275f6b5e597cc41  research/NARAYANAN_01_B_LOW_RESIDUAL_HALL.md
+dependency_sha256=120d56f743f56c0e4d823ec3e57851a36e1104a1e32d054ad3c95a8a07ed6c4b  research/NARAYANAN_01_PENTAGON_JOINT_RESIDUAL.md
+dependency_sha256=37cfc2a1b65a99752b95566310009537b27bdf386349d77c1ab786f53c563a9f  research/NARAYANAN_01_PERIODIC_ALLOCATION_REPAIR.md
+dependency_sha256=7e32c82e61a6fba81f394080c0d8e8e26dce85d48627cff5f02e602ce55f8d6b  research/NARAYANAN_01_TRIANGLE_EVEN_RESIDUAL.md
+dependency_sha256=c2b55f3dfabdabb49eabf9631075bb30bb257e85d38402ca01642938010b87c2  research/NARAYANAN_01_TWO_ODD_JOINT_HALL.md
+algebra e=428 numerator=282 f=494438/494391
+algebra e=432 numerator=2078 f=1511014/1509975
+algebra eta_bound_at_18=494888/763875 deficit_from_2/3=14362/763875 derivative_numerators=(-30,-100,-56)
+residual feasible flow=1 cut_min=1 matching=[('w', 'old_b'), ('x', 'new_B'), ('y', 'modern_P'), ('z', 'old_a')]
+residual augmenting_path=a -> s:new_B -> t:x -> s:modern_P -> t:y -> s:old_a -> t:z -> z
+residual restricted flow=0 cut_min=0 witness_sources=('modern_P', 'new_B', 'old_a') witness_targets=('x', 'y')
+equal_triangles complete S_C_P=(18, 6, 6) dA_dB_cA_cB=(3, 3, 3, 3) joint=30 Dstar=30
+equal_triangles restricted_root S_C_P=(8, 2, 4) dA_dB_cA_cB=(2, 2, 1, 1) joint=14 Dstar=30
+local_K5 P=24 B=20 V=30 D=15 P_edges=240 B_edges=300 all_rows=1 all_columns=44/45
+carrier e=432 anchor_S_counts=[((3, 427), 850), ((5, 425), 850)] S=130475/280332
+carrier original_qualification r_D=1146 r_V=2 u_D=8 K_D=49/72 K_V=1287/1510 Gamma_D=214171/186888 Gamma_V=843968155781/639819945180
+carrier actual_eta_D=396668581/847443636 actual_eta_V=395547253/847443636 I_counts_D=1724 I_counts_V=1716 P_old_count=8 C_count=4
+carrier_inverse i=0 direction=+1 skeleton=V a=3 S_C_P=(872, 8, 3) dA_dB_cA_cB=(216, 3, 5, 3) joint_bound=1307 U=1350 Dstar=2995
+carrier_inverse i=0 direction=+1 skeleton=V a=5 S_C_P=(1291, 8, 0) dA_dB_cA_cB=(214, 5, 3, 5) joint_bound=2148 U=2237 Dstar=4680
+carrier_selected i=0 direction=+1 skeleton=V counts=[(3, 848), (5, 844)]
+carrier_inverse i=0 direction=-1 skeleton=D a=3 S_C_P=(872, 8, 3) dA_dB_cA_cB=(216, 3, 5, 3) joint_bound=1307 U=1350 Dstar=2995
+carrier_inverse i=0 direction=-1 skeleton=D a=5 S_C_P=(1291, 8, 0) dA_dB_cA_cB=(214, 5, 3, 5) joint_bound=2148 U=2237 Dstar=4680
+carrier_selected i=0 direction=-1 skeleton=D counts=[(3, 848), (5, 844)]
+carrier_inverse i=210 direction=+1 skeleton=D a=3 S_C_P=(878, 10, 3) dA_dB_cA_cB=(217, 3, 7, 3) joint_bound=1315 U=1350 Dstar=2995
+carrier_inverse i=210 direction=+1 skeleton=D a=5 S_C_P=(1302, 10, 0) dA_dB_cA_cB=(215, 5, 5, 5) joint_bound=2160 U=2237 Dstar=4680
+carrier_selected i=210 direction=+1 skeleton=D counts=[(3, 844), (5, 840)]
+carrier_inverse i=210 direction=-1 skeleton=V a=3 S_C_P=(878, 10, 3) dA_dB_cA_cB=(217, 3, 7, 3) joint_bound=1315 U=1350 Dstar=2995
+carrier_inverse i=210 direction=-1 skeleton=V a=5 S_C_P=(1302, 10, 0) dA_dB_cA_cB=(215, 5, 5, 5) joint_bound=2160 U=2237 Dstar=4680
+carrier_selected i=210 direction=-1 skeleton=V counts=[(3, 844), (5, 840)]
+eta_zero L=7 e=8 original_r=1 original_K=5 S=0 C=0 P_old=0 actual_old_I_and_B_D_share_target=True G_cross_edges=[(0, 7)]
+P1_d0_control threshold_at_0=0 empty_S_count=0 old_numeric_gate=True repaired_positive_d_gate=False threshold_at_1=1
+completed=all stated targeted assertions held
+not_machine_verified=all-e structural proof; all qualified O sources; full current table; full Hall; Narayanan inequality

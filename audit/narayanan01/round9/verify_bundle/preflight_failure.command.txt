@@ -1,0 +1,14 @@
+cwd: /workspace/scratch/3db789d8a59e
+command: python3 -B -c 'from pathlib import Path
+import json, runpy
+ns = runpy.run_path('"'"'/workspace/scratch/narayanan-round9-20261202/verify_bundle/verify_bundle.py'"'"', run_name='"'"'round9_preserved_preflight_failure'"'"')
+v = ns['"'"'Verification'"'"'](Path('"'"'/workspace/scratch/narayanan-round3-20261201/open-math-research'"'"'), Path('"'"'/workspace/scratch/narayanan-round9-20261202/verify_bundle'"'"'))
+inputs = v.gate()
+current = v.repository_integrity()
+v.frozen_input_coverage(inputs, current)
+v.protected_anchors()
+v.embedded_manifests(inputs)
+v.relative_links(inputs)
+print(json.dumps({'"'"'scope'"'"': '"'"'read-only static publication preflight; no diagnostics'"'"', '"'"'capture'"'"': '"'"'preservation repeat before authorized framework correction'"'"', '"'"'checks'"'"': v.checks, '"'"'head'"'"': v.results.get('"'"'head'"'"'), '"'"'baseline_file_count'"'"': v.results.get('"'"'baseline_tracked_file_count'"'"'), '"'"'protected_file_count'"'"': v.results.get('"'"'protected_baseline_file_count'"'"'), '"'"'new_worktree_files'"'"': v.results.get('"'"'new_worktree_files'"'"'), '"'"'diagnostic_invocations'"'"': 0}, ensure_ascii=False, indent=2))
+raise SystemExit(0 if all(c['"'"'ok'"'"'] for c in v.checks) else 1)
+'
