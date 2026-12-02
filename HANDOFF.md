@@ -952,3 +952,15 @@ for m=1,2 the old \(K_k\ge1\) condition suffices. Thus a common Hall injection c
 Strict analytic: all-root zero-domino relation with arbitrary retained E; inverse multiplicity two; exact overlap parameter \(m_t=m-1\); I scaling \(\alpha_m\); joint Hall for the stated high-margin subdomain.
 
 Not proved: preservation of the ROUND21 boundary I rows; m>0 zero-domino sources; k=3 short-cycle shared columns; nonempty residual paths with arbitrary E; arbitrary-n Narayanan inequality. No finite graph-order enumeration. No Lean/Lake/CI was run.
+
+
+### Round-25 follow-up issue audit: #23 and #24
+
+After the initial Round-25 commit, new issues #23 and #24 appeared. Both remain open and were not commented on or closed. Their verified fixes are recorded in [ISSUE23_24_AUDIT.md](audit/narayanan01/round25/ISSUE23_24_AUDIT.md).
+
+- #23: corrected ROUND23 and HANDOFF §23.1: ROUND21 allows \(L_i=3\), so the I-created even cycle has length \(L_i+1\ge4\), not necessarily six. The target-spectrum disjointness remains valid because the zero-domino layer has only 2-cycles.
+- #24.1: HANDOFF §24.1 now uses an actual three-edge arc \(x-u-w-y\), not shortest cyclic distance, and explicitly covers C4/C6.
+- #24.2–3: ROUND19 no longer claims \(N_V^{\rm surv}=0\) for the special carrier; HANDOFF §18 heading and body make the V-column/local-completion result conditional.
+- #24.4: literal backslash-n bullet text in ROUND16/ROUND18 was replaced with real line breaks.
+
+Issues #20–#24 remain open. PR #5 remains Draft/unmerged. No main/CRIM change, issue comment, or external contact.
