@@ -201,7 +201,7 @@ Conditional:
   hypotheses. It is not an arbitrary high-z K5 theorem.
 
 Not proved:
-- a broad graph condition forcing \(N_V^{\rm surv}\le2e\);
+- a broad graph condition forcing the corrected V-survivor capacity condition for arbitrary high-z K5 fibers;
 - compatibility of V C-outputs and D P-outputs when their shared
   inverse load exceeds the \(1/4\) budget;
 - a complete three-odd-layer inverse taxonomy/flow;
