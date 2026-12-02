@@ -5,15 +5,15 @@ Date: 2026-12-02 (UTC+8). Research branch only. The arbitrary-n symmetric 0/1 Na
 ## 1. Remote baseline and issue audit
 
 Round-25 started from verified HEAD
-\`81031270b9d9fa85b73e4c60402482e434aa3a47\`.
+`81031270b9d9fa85b73e4c60402482e434aa3a47`.
 HANDOFF, ROUND24, and issues #20/#21/#22 were read. All three issues remain open; no comments were posted. PR #5 remains open, Draft, unmerged.
 
 ### 1.1 Issue #22 items A–E, independently checked against branch files
 
 **A — escaped backticks and control characters.**
 - Removed literal backslash-backtick sequences from the reported ROUND12–ROUND24 research notes and HANDOFF.
-- Repaired the control character in the mutable research copy \`research/NARAYANAN_01_ETA_ZERO_D_COVERAGE.md\` at its former line 323.
-- Re-read the reported round files and HANDOFF: no literal \`\\\`\` sequence and no U+0008/U+000C/U+000D remains in those files.
+- Repaired the control character in the mutable research copy `research/NARAYANAN_01_ETA_ZERO_D_COVERAGE.md` at its former line 323.
+- Re-read the reported round files and HANDOFF: no literal `\\`` sequence and no U+0008/U+000C/U+000D remains in those files.
 - The four frozen audit-author snapshots listed by #21/#22 still contain their original single control character each. They were not edited because they are frozen evidence. This sidecar is the adjacent audit annotation; the mutable research copy is the corrected readable source.
 
 **B — false statement that #21 was fully fixed.**
