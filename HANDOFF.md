@@ -1090,3 +1090,63 @@ No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
 ### Round-27 backup check: nonempty residual path
 
 ROUND24 §4 was re-read as the requested fallback. For m=0, an induced chordless odd cycle Q can be deleted at any of at least two roots v that are both E-safe and G-adjacent to the first residual-path vertex p1; prepend v to the old path. The output path has at least two vertices, and its first vertex recovers v. The full same-spectrum inventory is checked: I inverses are excluded by the actual-three-edge-arc E-safe condition (including C4/C6); triangle-split inverses are excluded because the root's two F-neighbors in Q-v lie in different domino pairs; old one-odd S/C/P and modern A/P/B have at most two odd cycles while the target has at least four; F-connectedness excludes independent-component extension. This is a conditional unbounded result for at least two eligible roots, not a theorem for paths with fewer than two eligible roots or for m>0. Full record is in ROUND27 §8 and ROUND24 §4.
+
+
+## Round 28 — 2 December 2026: fixed-endpoint lemma and proportional target rescaling
+
+Round-28 started from verified HEAD \`215addcc237f30359e4dca5722ebe5697d27a533\`. Full record: [NARAYANAN_01_ROUND28.md](research/NARAYANAN_01_ROUND28.md). Issues #20–#24 remain open with zero comments; no comments or closures. PR #5 remains Draft/unmerged. main and CRIM untouched.
+
+### 28.1 Fixed-endpoint induced-path lemma
+
+There cannot be three pairwise-disjoint matching pairs \(p_1,p_2,p_3\) such that each \(F[M\setminus p_i]\) is an induced path with the same fixed endpoints \(u,w\notin p_1\cup p_2\cup p_3\).
+
+At endpoint u, if \(d_u=\deg_{F[M]}u\), each deletion must remove exactly \(d_u-1\) neighbors. Disjointness gives \(3(d_u-1)\le d_u\), hence \(d_u=1\); its unique neighbor lies outside all three pairs. Propagate along the three paths. At a common internal vertex x with common predecessor outside the deleted pairs, each deletion removes \(d_x-2\) neighbors, so
+\[
+3(d_x-2)\le d_x-1.
+\]
+Since \(d_x\ge2\), this forces \(d_x=2\), and the unique successor is again common and outside all three pairs. The paths are simple, so this common chain reaches w without backtracking. It must then be the entire path in each deletion, contradicting that \(F[M\setminus p_i]\) contains the other two deleted pairs' vertices. For m=3, three disjoint pairs already exhaust M, leaving no u,w outside them, so the case is vacuous.
+
+Consequently, when \(d_F(v,M)=2\), there are at most two borrowed matching pairs passing the necessary induced-path/root-endpoint test. Together with the earlier degree count:
+- d<2 or d>4: zero;
+- d=2: at most two;
+- d=3: at most three;
+- d=4: at most two.
+
+These are candidate prefilters; alternating matching, selector and actual I cross-edge tests remain mandatory.
+
+### 28.2 Proportional target rescaling
+
+Let \(H_I(t)\le1\) be the actual old I load and \(h_0(t)\) the exact ROUND27 zero-domino inverse load. Use
+\[
+\alpha_t=
+\begin{cases}
+1,&H_I(t)=0,\\
+\min(1,(1-h_0(t))/H_I(t)),&H_I(t)>0.
+\end{cases}
+\]
+Scale all I edges entering t by \(\alpha_t\). Then \(\alpha_tH_I(t)+h_0(t)\le1\); if \(H_I(t)\le1-h_0(t)\), no edge is reduced. Since \(H_I(t)\le1\), \(1-\alpha_t\le h_0(t)\).
+
+For an I source with m>=3, each genuine collision target has \(h_0=2/(2m-1)\). At each root v of Q_i, the number of candidate borrowed pairs is at most three (with the sharper d=2/4 bound two). Each pair contributes at most four I outputs, each of weight \(1/(4L_iA_i)\). Thus the source-row loss is bounded by
+\[
+\operatorname{Loss}(s)\le\frac6{2m-1}\sum_i\frac1{A_i}
+<\frac{12k}{2m-1},
+\]
+since \(A_i>1/2\). The actual I row mass is \(W_I(s)\), not \(K_k(s)\). Therefore a sufficient row-preservation condition is
+\[
+W_I(s)\ge1+\frac6{2m-1}\sum_i A_i^{-1},
+\]
+or the simpler sufficient condition
+\[
+K_k(s)\ge1+\frac{12k}{2m-1}.
+\]
+For fixed odd k the required surplus tends to zero as m grows. This is a strict unbounded high-margin subdomain.
+
+### 28.3 What remains open
+
+The proportional rule exactly repairs every target column, but it does not by itself prove all source rows survive. No actual unbounded graph family with qualified, saturated collision columns and a genuine deficient global cut was found. Nor is there a proof excluding all such families. The fixed-endpoint lemma closes the d=2 candidate-count problem, but not the source-row slack inequality
+\[
+\operatorname{Loss}(s)\le W_I(s)-1
+\]
+for every qualified boundary source. The first remaining task is to derive that inequality from the actual I inverse structure, or exhibit a recoverable alternate-target flow for every deficient row. A synthetic saturated column is not a graph-family obstruction.
+
+No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
