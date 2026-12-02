@@ -5,7 +5,7 @@ Date: 2026-12-02 (UTC+8). Research branch only. The arbitrary-graph conjecture r
 ## 1. Exact remote baseline and corrected round-12 record
 
 Round-13 started from remote branch head
-\`eb15553c6fb1987b18d47d4162a7d7cc377e8fb3\`.
+`eb15553c6fb1987b18d47d4162a7d7cc377e8fb3`.
 The malformed TeX delimiters and control-character/parenthesis defects in
 the round-12 Markdown were repaired. See [corrected round-12 note](NARAYANAN_01_ROUND12.md).
 
@@ -187,7 +187,7 @@ for each of the 45 choices of \(t\), force each of the 32 rows in turn
 to lie in \(X\), and minimize \(|N(X)|-|X|\). All 1,440 forced min-cut
 checks return minimum 9, attained by a singleton P row of degree 10.
 A reproducible checker is published at
-\`audit/narayanan01/round13/k5_expansion_check.py\`.
+`audit/narayanan01/round13/k5_expansion_check.py`.
 This is a finite check of the fixed local relation, not graph-order
 enumeration and not Lean/CI verification.
 
