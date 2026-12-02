@@ -145,44 +145,20 @@ has a common weighted Hall injection. This is a strict unbounded joint theorem f
 
 In particular, if no \((i,v,p)\) passes the exact test, then \(\ell_{\rm exact}=0\), and every source with \(K_k(s)\ge1\) keeps its full row. The degree filter gives an immediate no-collision certificate whenever every root has \(d_F(v,M)<2\) or \(d_F(v,M)>4\).
 
-## 6. First remaining obligation and verifiable rerouting
+## 6. Round-33 closure: triangle-free surplus pays every exact collision loss
 
-The universal boundary claim is still open:
+ROUND25's zero-domino source hypothesis includes that F has no triangles. Under this hypothesis the remaining row-side obligation closes. ROUND33 proves, for every ROUND21 I source row s,
 \[
-\ell_{\rm exact}(s)\le W_I(s)-1
+W_I(s)-K_k(s)\ge B_s,
 \]
-for every ROUND25 boundary source with \(W_I(s)\ge1\). The d=2 roots are the first unresolved structural case: p must avoid the two F-neighbors of v, while the remaining matching must be an alternating perfect matching of an induced path whose endpoints are exactly those two vertices, and p must also reconnect the Q_i-neighbors in F. The d=3/4 cases have at most three/two borrowed-pair candidates before the remaining tests, but no uniform surplus proof has been supplied for their combined channels either.
+where \(B_s\) is the actual total weight of I edges from s entering genuine ROUND25 zero-domino collision targets. The reason is local: if one cross-pairing \(xa,yb\) is legal, then the opposite pairing \(xb,ya\) has both edges in G; either one being in F would create a triangle with the matching edge ab. Each genuine collision pattern therefore forces one distinct double-G illegal pattern, exactly the overlap counted by the slack between actual I degree and the ROUND21 lower bound.
 
-If a source fails the row inequality, its exact deficit is
+Consequently, for every qualified row \(K_k(s)\ge1\), and \(h_0=2/(2m-1)<1\),
 \[
-\delta(s)=\max\{0,1-[W_I(s)-\ell_{\rm exact}(s)]\}.
+W_I(s)-h_0B_s\ge W_I(s)-B_s\ge K_k(s)\ge1.
 \]
-A concrete repair is a flow \(g(s,t)\) on legal alternate positive targets not already reserved by zero-domino traffic, with row sums \(\delta(s)\) and column sums at most the actual residual capacities c(t). The verifiable capacitated Hall condition is
-\[
-\sum_{s\in X}\delta(s)\le\sum_{t\in N_{\rm alt}(X)}c(t)
-\]
-for every subset X of deficient sources. This is a precise reallocation criterion; no universal flow satisfying it has yet been constructed.
+Thus ROUND27's exact target-local condition is automatic for every qualified ROUND21 I row in the triangle-free ROUND25 setting. The previous boundary-source/d=2/d=3/d=4 surplus obligation and universal alternate-target-flow obligation are closed for this source domain. This does not solve the k=3 short-cycle ledger or the arbitrary-n conjecture.
 
-The nonempty-residual-path backup was not activated in this round: the exact zero-domino/I overlap test produced a sharper structural result, and the first remaining obligation is now the d=2 candidate/path structure plus source-specific actual row slack.
-
-## 7. Evidence status
-
-Strict analytic:
-- ROUND26's two numerator corrections and Q-neighbor-based \(d_I=2\) explanation;
-- canonical deterministic cycle selector for ROUND25;
-- exact necessary-and-sufficient zero-domino inverse test for an I target;
-- d=2/3/4 root-degree restrictions and d=3/4 candidate-pair prefilters;
-- exact actual I row mass \(W_I\), exact loss \(\ell_{\rm exact}\), and the joint Hall theorem on rows satisfying \(W_I-\ell_{\rm exact}\ge1\);
-- explicit residual-flow condition for deficient rows;
-- the existing ROUND24 nonempty-path zero-domino result was rechecked, including all same-spectrum current-row exclusions, under its two E-safe/G-adjacent-root condition.
-
-Not proved:
-- universal \(W_I-\ell_{\rm exact}\ge1\) for every \(K_k\ge1\) boundary row;
-- a uniform d=2 candidate-pair count or surplus bound;
-- a universal alternate-target flow for all deficient sources;
-- k=3 shared short-cycle columns, nonempty residual paths, arbitrary high-z K5 fibers, and the arbitrary-n Narayanan inequality.
-
-No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
 
 ## 8. Backup route: nonempty residual path is already covered conditionally
 
@@ -211,3 +187,8 @@ ROUND28 proves that for a fixed root with \(d_F(v,M)=2\), at most two matching p
 <\frac{12k}{2m-1}.
 \]
 The exact row-mass obligation remains \(W_I(s)-\operatorname{Loss}(s)\ge1\); the d=2 candidate count is no longer open. See [NARAYANAN_01_ROUND28.md](NARAYANAN_01_ROUND28.md). No Lean/Lake/CI was run.
+
+
+## 10. Round-33 triangle-free surplus proof
+
+Full proof and admissibility audit: [NARAYANAN_01_ROUND33.md](NARAYANAN_01_ROUND33.md). The earlier C4 complete-F-join examples in ROUND29/31/32 are explicitly withdrawn as ROUND25 source witnesses because they create F-triangles. The general conditional flow criteria remain conditional lemmas, not those invalid examples.
