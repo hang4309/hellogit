@@ -254,3 +254,8 @@ Its comparison is correct and is now reflected in §5, §7 and HANDOFF:
 - ROUND25 §6's \(W_I\), \(K_k\), and \(\ell_{\rm exact}\) expressions have corrected math delimiters.
 
 No Lean, Lake, or CI was run.
+
+
+## 11. Round-33 closure of the boundary-row obligation
+
+ROUND33 proves the triangle-free surplus inequality \(W_I(s)-K_k(s)\ge B_s\), where \(B_s\) is the actual mass of genuine zero-domino collision edges. Hence every qualified row \(K_k(s)\ge1\) satisfies \(W_I(s)-h_0B_s\ge1\), since \(h_0<1\). This closes the universal ROUND25 boundary-I row obligation within the triangle-free source class. The C4 complete-F-join examples later used in ROUND29–32 are inadmissible ROUND25 sources because they create triangles; see ROUND33 §2 and §5.
