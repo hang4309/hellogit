@@ -240,3 +240,14 @@ Not proved:
 - k=3 shared short-cycle columns and the arbitrary-n Narayanan inequality.
 
 No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
+
+## 7. Round-32 continuation
+
+ROUND32 replaces ROUND31's uniform per-row edge truncation by a max-flow allocation on **actual collision edges**. Row s has budget \(W_I(s)-1\), row-to-group capacity is the true collision mass \(B_{sg}\), and group demand is \((2-C_g)_+\). The exact cut criterion is
+\[
+\sum_{g\in X}(2-C_g)_+
+\le\sum_s\min\left(W_I(s)-1,\sum_{g\in X}B_{sg}\right).
+\]
+An unbounded family with \(Q=C_{4b-5}\), b C4 cycles, \(m=2b-2\), and four bridge-attached odd cycles satisfies this cut exactly with ample slack. Each old I row has \(W_I=1+1/(4b)\) and exactly two true collision edges of total mass \(B_s=1/(4b)=W_I-1\). ROUND31's uniform truncation releases less than one unit over the group, below demand two; collision-edge targeting releases the needed two while keeping all rows valid.
+
+The family is not beyond ROUND27's exact row test. The first remaining task is a genuine ROUND27-failing but shared-cut-feasible source family, or a proof none exists. Full details: [NARAYANAN_01_ROUND32.md](NARAYANAN_01_ROUND32.md).
