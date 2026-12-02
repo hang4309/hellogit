@@ -173,7 +173,8 @@ Strict analytic:
 - exact necessary-and-sufficient zero-domino inverse test for an I target;
 - d=2/3/4 root-degree restrictions and d=3/4 candidate-pair prefilters;
 - exact actual I row mass \(W_I\), exact loss \(\ell_{\rm exact}\), and the joint Hall theorem on rows satisfying \(W_I-\ell_{\rm exact}\ge1\);
-- explicit residual-flow condition for deficient rows.
+- explicit residual-flow condition for deficient rows;
+- the existing ROUND24 nonempty-path zero-domino result was rechecked, including all same-spectrum current-row exclusions, under its two E-safe/G-adjacent-root condition.
 
 Not proved:
 - universal \(W_I-\ell_{\rm exact}\ge1\) for every \(K_k\ge1\) boundary row;
