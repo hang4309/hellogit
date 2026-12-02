@@ -205,7 +205,6 @@ for every original-\(\Gamma\)-qualified ROUND25 boundary I source, or a universa
 
 The current proved range is:
 - all sources with no genuine collision candidates and \(W_I(s)\ge1\);
-- the K-only condition \(K_k(s)\ge1+12k/(2m-1)\), but this is subsumed by ROUND25's stronger coverage threshold and is not new;
 - more sharply, all sources with \(W_I(s)\ge1+\frac6{2m-1}\sum_i A_i^{-1}\).
 
 The unproved range consists of sources with actual row mass near one and one or more genuine collision candidates, especially where d=3/4 candidates coexist across different roots/channels. The d=2 count itself no longer blocks progress.
