@@ -1,0 +1,22 @@
+{
+  "purpose": "Non-substantive filename discovery; not a mathematical or publication-contract test",
+  "command": [
+    "rg",
+    "--files",
+    "-g",
+    "*.md",
+    "-g",
+    "*.json",
+    "audit/narayanan01/round10",
+    "research",
+    "proofs"
+  ],
+  "cwd": "/workspace/scratch/narayanan-round3-20261201/open-math-research",
+  "tool": "exec_command",
+  "chunk_id": "97f34a",
+  "exit_code": 2,
+  "wall_time_seconds": 3.196e-05,
+  "original_token_count": 1253,
+  "observed_error_excerpt": "rg: proofs: No such file or directory (os error 2)\n",
+  "preservation_scope": "The tool returned merged output containing this error and a normal file listing. This file preserves the actual error excerpt and returned exit metadata, not a reconstructed separated stdout/stderr transcript. Subsequent reads used the observed existing research and audit directories. No missing directory was created."
+}

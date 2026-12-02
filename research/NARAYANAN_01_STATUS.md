@@ -1,9 +1,9 @@
-# Narayanan 0/1 inequality — round 9 checkpoint
+# Narayanan 0/1 inequality — round 10 checkpoint
 
-Date: 2026-12-02 (UTC+8). Branch: `narayanan-01-20261201`.
-Continuation baseline: `5bfe060ba72d72768568b8346b54cbfa8b2e35f0`.
+Date: 2026-12-02 (UTC+8). Branch: narayanan-01-20261201.
+Continuation baseline: 3364154a936ea237b5edb4309e5bc7293f2cc3a7.
 
-**The original all-n, all-graph target remains unfinished.** Round 9 jointly counts actual S/C/P inverse slots and safely amplifies selected old non-I edges beyond their raw bounds. An explicit unbounded family has genuinely eligible old rows with eta<2/3 whose residual I mass is completely transferred. This is a new transfer domain, not a proved strict enlargement of the final B coverage after every old actual-Lambda test. A separate exact recurrence extends entire twin nonneighbor classes to arbitrary internal modules, with a direct recoverable cancellation. No new Lean or CI result is claimed.
+**The original all-n, all-graph target remains unfinished.** Round 10 resolves the status of the round-9 eta=0 carrier: its associated B rows were already covered. It proves an exact mixed local-capacity criterion for all 44 P/B rows of a complete five-point fiber, with nonuniform outside occupation and partial old-row release. A separate theorem proves strict inequality for every noncomplete graph with n>=24 Delta(complement G)+4. No genuinely post-all-rules deficient unbounded B graph family, full residual-cut theorem, new Lean compilation or CI success is claimed.
 
 ## 1. Exact fixed target
 
@@ -25,103 +25,125 @@ For internal subset identities only, use `C(empty)=H(empty)=1`. This auxiliary c
 
 Original sources: [MFO Report 1/2022, problem 12, printed pp.69–70](https://publications.mfo.de/bitstream/handle/mfo/3924/OWR_2022_01.pdf#page=65) and [independent list, problem 13, p.6](https://www.ucw.cz/~kral/ow22-openproblems.pdf#page=6). Definitions, squared-weight distinction, exact literature/GitHub queries, and negative-search limits are in [the source/prior-art audit](../audit/priority/NARAYANAN_01_PRIOR_ART.md).
 
-## 2. Status ledger and preserved inputs
+## 2. Status ledger and retained inputs
 
-| Item | Exact scope | Current status |
+| Item | Exact scope | Status |
 |---|---|---|
-| Original target | Every n>=1 and every simple undirected G | **Unfinished** |
-| Current allocation | All previously admitted O/A/P/B, each actual whole row normalized to one | Retained; every real column is charged once |
-| Full residual network | All current rows, true legal edges, actual column slack | Exact flow/cut and recoverable matching interface; not itself a new all-n theorem |
-| Actual T2 amplification | Joint S/C/P inverse identities, targets retaining a transposition | Allows selected old edges above raw weight while preserving every other row |
-| Bounded-root transfer criterion | Integer d>=1; two odd outputs at least five, root degree on their union <=d | Joint inverse bound floor(d^2/2)+d; unbounded cycle lengths |
-| Near-bipartite carrier | Every e divisible by six, e>=432 | Entire old I ancestor union clears by short S segments of lengths 3 and 5 |
-| Genuine eta<1 anchor | Original Gamma-qualified V/D old ancestors in that carrier | eta<2/3; more than 1/3 of residual I row fully moved |
-| Novelty limitation | B in the explicit carrier | Not proved to fail all round-8 actual-Lambda tests; no claim of strict new final B coverage |
-| Restricted-channel obstruction | Every odd L>=5; chordless Q plus three matching edges with almost complete cross edges | True old O source has eta=0 and no original S/C/P neighbor; not a global Hall counterexample |
-| Round-8 low-z and cleared pools | Four low-z domains and all applicable joint local P/B allocations | Retained without rerunning |
-| Round-8 M65 periodic family | e divisible by six, e>=6804 | Already repaired; not an unresolved example |
-| Module nonneighbors | Entire X, external all-or-none adjacency, arbitrary B[X] | Exact nonnegative correction, block-preserving bijection, hereditary deletion |
-| First remaining main obligation | Actually short B rows after all applicable transfers | Full mixed residual cuts through other all-even or two-odd columns remain open |
-| Other source domains | General low Psi/Theta, other odd lengths, multiple odd negatives, nonempty paths | Unresolved; K4–bridge–triangle remains unpassed |
-| Lean and #20 | Historical round-1 correspondence and n=1 | Unchanged; no new compilation or CI success claim |
+| Original target | Every n>=1 and simple undirected G | **Unfinished** |
+| All prior O/A/P/B units | Original qualification, actual whole-row normalization | Retained |
+| Round-9 eta=0 carrier | Every odd L>=5, all associated directions | Already covered; no genuine remaining-B counterexample |
+| Carrier D certificate | Exact original ancestors and eighth-round pre-insertion reference table | Three D columns give V_L>1 |
+| Carrier J certificate | All odd L>=35 | Original Xi>1 after actual O and A charges |
+| Chord-cover filter | Fixed chord-cover size, fixed matching count, K=O(1/L) | Long formal ancestors fail original Gamma |
+| Complete five-point mixed budget | All 24 P and 20 B rows, 45 actual V/D columns | Fixed external rows allow local coverage iff total occupation <=1 |
+| Arbitrary five-point support | Any even e>=6; any number of actual fibers | Total occupation <=1 is sufficient |
+| Partial old-row release | Full c_Z, replacement row R_o>=old non-I mass | Release only the amount needed to reduce each pool to one |
+| Artificial capacity separation | One K5 D column occupied by 1/3 | Fixed-row Lambda=329/330 but joint rule succeeds; no graph-realization claim |
+| Near-complete theorem | d=Delta(complement G)>=1, n>=24d+4 | C(G)>H(G), with explicit positive gap |
+| Prior complete-graph boundary | All n>=1, G=K_n | C=H=n! |
+| First global gap | True high-charge fibers with actually unfilled B | Shared nonlocal releases/cuts still open |
+| Other source domains | General low Psi/Theta, other odd lengths, arbitrary odd layers, nonempty paths outside proved graph classes | Unresolved |
+| K4–bridge–triangle auxiliary recovery | Nonempty residual-path competition | Still unpassed |
+| Lean and issue #20 | Historical round-1 correspondence and n=1 | Unchanged; no new execution claim |
 
-New manuscripts: [actual T2 amplification and flow](NARAYANAN_01_ACTUAL_T2_AMPLIFICATION.md), [explicit hub carrier](NARAYANAN_01_HUB_BIPARTITE_TRANSPORT.md), [module nonneighbor recurrence](NARAYANAN_01_MODULE_NONNEIGHBORS.md). Frozen hashes, independent-context same-model reviews, executed diagnostic logs and public reproduction are in [round-9 evidence](../audit/narayanan01/round9/README.md). These checks are not external certification, independent-model validation, or Lean proofs.
+New manuscripts: [mixed local budget](NARAYANAN_01_FIBER_RESIDUAL_BUDGET.md), [eta=0 D coverage](NARAYANAN_01_ETA_ZERO_D_COVERAGE.md), [J bookkeeping](NARAYANAN_01_ETA_ZERO_J_BOUND.md), and [near-complete theorem](NARAYANAN_01_NEAR_COMPLETE.md). Frozen inputs, independent-context same-model reviews, amendments and actual diagnostic records are in [round-10 evidence](../audit/narayanan01/round10/README.md).
 
-The unchanged O is fifth-round U5, or the already compatible S0 union U5 under fourth-round MAIN hypotheses, with MAIN on S0 and fifth-round weights on the remainder. Actual q>=1 is not substituted for original Gamma eligibility. The separate Delta=4,k=6 supplement reserving T33 is not automatically included.
+O remains fifth-round U5, or the compatible S0 union U5 under fourth-round MAIN assumptions, using MAIN only on S0. Actual q>=1 never replaces the original qualification. The separate supplement using T33 is not automatically included.
 
-All earlier proof/evidence bytes remain unchanged. In particular retain the [round-8 joint table](NARAYANAN_01_B_LOW_RESIDUAL_HALL.md), [five-point kernel](NARAYANAN_01_B_FIVE_VERTEX_SWITCHING.md), [periodic repair](NARAYANAN_01_PERIODIC_ALLOCATION_REPAIR.md), [twin recurrence](NARAYANAN_01_TWIN_NONNEIGHBORS.md), [fifth-round common table](NARAYANAN_01_TWO_ODD_JOINT_HALL.md), [triangle table](NARAYANAN_01_TRIANGLE_EVEN_RESIDUAL.md), [pentagon table](NARAYANAN_01_PENTAGON_JOINT_RESIDUAL.md), [four-cycle identity exclusion](NARAYANAN_01_PENTAGON_FOUR_CYCLE_CAPACITY.md), [general vertex correction](NARAYANAN_01_NEAR_UNIVERSAL_REDUCTION.md) and [nested-neighbor theorem](NARAYANAN_01_NESTED_TWO_NONNEIGHBORS.md). No previous diagnostic suite was rerun. Existing e>=8Delta+6 and e>=24Delta+20 domains retain their scopes.
+Earlier results remain available without rerunning their proofs or diagnostics: [round-8 table](NARAYANAN_01_B_LOW_RESIDUAL_HALL.md), [five-point kernel](NARAYANAN_01_B_FIVE_VERTEX_SWITCHING.md), [M65 periodic repair](NARAYANAN_01_PERIODIC_ALLOCATION_REPAIR.md), [round-9 actual T2 transfer](NARAYANAN_01_ACTUAL_T2_AMPLIFICATION.md), [qualified eta<2/3 hub carrier](NARAYANAN_01_HUB_BIPARTITE_TRANSPORT.md), [module nonneighbor recurrence](NARAYANAN_01_MODULE_NONNEIGHBORS.md), and the earlier [triangle](NARAYANAN_01_TRIANGLE_EVEN_RESIDUAL.md), [pentagon](NARAYANAN_01_PENTAGON_JOINT_RESIDUAL.md), [two-odd](NARAYANAN_01_TWO_ODD_JOINT_HALL.md) and [four-cycle](NARAYANAN_01_PENTAGON_FOUR_CYCLE_CAPACITY.md) tables.
 
-## 3. Main result: actual inverse slots and joint old-row transfer
+The module recurrence still permits hereditary deletion when a vertex's entire nonneighbor set is a module, with arbitrary internal graph. Thus an induced-minimal counterexample has each full complement neighborhood non-modular in the graph after that vertex is removed. No new module theorem or graph class is claimed this round.
 
-Fix even e>=6, n=e+5, F=complement(G), A=Q3+R_(e+2), P=Q5+R_e and B=Q3+R_e+one transposition. Sources have empty residual paths; long cycles are directed modulo rotation only, reversal is distinct and transpositions count once. Normalize every admitted old and new row to one before computing any residual capacity.
+## 3. Main result: actual mixed local budgets
 
-### 3.1 Full-table residual network and recovery
+### 3.1 Resolve the eta=0 carrier before attempting transport
 
-For current table f on U and new sources N, allow only actual legal source-target edges, including the support of f. Use source-to-new-row capacity one, source-row-to-target infinite capacity, target-to-current-row reverse capacity f(s,t), and target-to-sink capacity 1-sum_s f(s,t). All modern P/B rows are present.
+For every odd L>=5, let F contain chordless Q=C_L, six outside vertices inducing only ab,cd,fg, and all cross edges except q0a. The old source Q+three transpositions is genuinely eligible, has d_I=12L-4 and eta=0, and has no original S/C/P output.
 
-A full flow gives a common reassignment by adding forward and subtracting reverse flow. Conversely, the signed difference from any common feasible table decomposes into alternating paths and cycles; retaining the new-source paths gives a full flow. For a finite cut with source-side rows X and targets Y, legality forces N_R(X) subset Y. Its exact capacity is
+Set e=L+1, R=(a,b,q1,...,q_(L-1)), and B=(triangle(q0,c,d),R,fg). Its five-point support is the two triangles sharing q0, so local I and P inverse sets are empty. The three D columns have complete B inverse degrees 4,2,2. Their old I ancestors are recovered by deleting consecutive two-point blocks of R, with both old odd-cycle orientations.
 
-    |N minus X| + |Y| - |U intersect X|.
+The Q-type ancestors have
 
-Thus the first unresolved obligation concerns all mixed cuts, not a residual mass asserted to be immovable. A unit fractional table proves Hall; a fixed object ordering and ordinary augmenting matching then yield a determinate global matching and recovery by recomputation. The local inverse slots establish valid relations and degrees; they are not themselves a claimed unmarked injection. This interface is not counted as a new unbounded theorem by itself.
+    Gamma=8/(L+1)+S+8/(7L+6),
+    eta=S+12/(7L+6).
 
-### 3.2 Actual-column amplification
+All such ancestors fail original Gamma>=1 for L>=11. At L=9, the central split has actual q>1 but Gamma=13646/14145<1, so it cannot be charged as an old source.
 
-Remove selected rows Z from f. Put c_Z(t)=1-sum_(u notin Z) f(u,t), and let d_Z(t) count selected legal replacement neighbors. If every selected row has sum_t c_Z(t)/d_Z(t)>=1, normalize these replacement weights by its actual row. All old units survive and all columns remain at most one. This treats shared sources and columns once and includes capacity released by the selected rows themselves.
+At the explicitly specified eighth-round pre-insertion reference table, after applying non-I priority once to the ancestor union, the D row is
 
-For a rooted double-odd target with concrete directed cycles A,B, let d_A,d_B count root neighbors and c_A,c_B count cycle edges whose two endpoints neighbor the root. Complete actual old S/C/P inverse slots satisfy
+    V_L=5/4-ell_0/4-ell_1.
 
-    m_O(t)<=2 d_A d_B+c_A+c_B+1_(|A|=3)d_A+1_(|B|=3)d_B.
+It is 199153/179088, 785801/755040, and 72391433/70023408 at the three analytic boundaries L=5,7,9. For all odd L>=11 it exceeds 1+1195/5376. If original Xi>=1 the B rows were already in B*; otherwise the four local rows are jointly admitted by this D certificate. Later tables must preserve them.
 
-The S term includes both cycle orders and all cuts; C includes both preserved-odd identities; old P includes all possible root partners on each triangle with its already fixed direction. There are no private copies of the target for different channels or fibers.
+This is membership in an already proved coverage domain. It is not a new final B domain or an instruction to ignore modern occupation in an arbitrary current table. The initial draft blurred these table stages; a P1 review finding required an explicit reference stage and removed the unsupported partial-precoverage shortcut.
 
-Let kappa be the smaller of this bound and the old D_*=2ab+a+b+3*1_(a=3)+3*1_(b=3). On selected replacement edges use 1/kappa, then divide by the actual whole row W(o)>=1. Every changed edge is at most 1/kappa; every unchanged old edge is at most 1/D_*<=1/kappa, and the total possible old degree is at most kappa. Thus total column load stays at most one. These targets retain a transposition, so the round-8 modern A/P two-odd rows and all-even B rows do not occupy them.
+The J manuscript also pays all original O and modern A occupants and proves
 
-If another previous amplification has changed external edges beyond their raw bounds, merge those rows into the same Z or return to the exact c_Z rule; one cannot repeatedly assume the raw bound. For an integer d>=1, if both output odd cycles are at least five and d_A+d_B<=d, the inverse degree is at most floor(d^2/2)+d. At least this many distinct S outputs per selected source suffice, with no upper bound on cycle lengths. The initial draft omitted d>0; review caught the vacuous zero-output case at d=0. The author corrected this boundary before final review/publication, preserving the original draft and exact amendment evidence. The carrier theorem is unaffected.
+    Xi >= (L-1)(L^2-28L-53)/(6(L+3)(L-9)) > 1, L>=35.
 
-### 3.3 A genuine eta<1 unbounded transfer domain
+The common root-neighbor bound gives at most 2d(v,T) actual old-I or triangle-merge inverse slots. The A competitors have enough true M outputs to normalize their entire rows before the J capacity is used. Low-L Xi diagnostic values are not extrapolated.
 
-For every e divisible by six with e>=432, let S induce K5 and H=Z/e. Include all natural parity-crossing edges of H, same-side cyclic distances two and four, and make vertices 1,2 universal within H. Join each S vertex exactly to N={0,3,...,e-3}. Retain the natural directed e-cycle R. Here z=e/3, B-J=0 and P-M=0; P-C is present and must not be discarded.
+A general eligibility filter follows: if h vertices meet all chords of an odd cycle Q of length L, then S(Q)<=2h log(L-4)/(L-1). With fixed matching count, no long even cycle, and K=O(1/L), Gamma tends to zero. This removes formal ancestors from O, not negative sources from the original conjecture.
 
-For every genuinely eligible old I ancestor of local V/D columns, direction-preserving splits with short odd segments 3 and 5, avoiding hub roots, provide at least 2(e-10) and 2(e-12) different outputs. A nonhub root has at most five same-side neighbors. The long output odd cycle has at most one exceptional S point, and all other cycle edges cross the natural bipartition. Its C insertion slots are at most twelve. All possible old S/C/P inverse identities are consequently bounded by 3e+54 and 5e+77, respectively.
+### 3.2 Exact total occupation for a complete local fiber
 
-Hence the common replacement row is at least
+For a concrete directed e-cycle R, e>=6 even, let S be the remaining five vertices. Select any set of fibers and remove all current rows belonging to their local P/B families, including all their old C/M/J edges. Keep every other current row. For each actual local V/D column define h(t) as this complete outside occupation and let H_pool be its total over the fiber.
 
-    2(e-10)/(3e+54)+2(e-12)/(5e+77)
-    =1+(e^2-411e-6994)/((3e+54)(5e+77))>1.
+The original object uniquely identifies R and S, so different local pools are disjoint. Sharing an old ancestor does not duplicate its unit row. No private copies of columns are used.
 
-The numerator is 2078 at e=432 and increases thereafter. These source unions can share actual two-odd columns; the joint degree proof pays for all such sharing.
+For F[S]=K5 the local relation contains 24 P sources and 20 B sources, and 30 V plus 15 D targets. The existing zero-I joint table has row one and every column exactly 44/45. Therefore every nonempty mixed source subset X satisfies
 
-Deleting the hub block gives Q=(v,3,...,e-1,0). D-type old ancestors have K_D=2/3+6/e; V-type have K_V=6(e-3)/(7e-4). Their original S row exceeds 36/77-316/(77e), establishing original Gamma>1 in both cases. Actual non-I rows are eta_D=S+8/(7e-1) and eta_V=S+4/(7e-1), both strictly below 2/3. Round-8 raw-weight priority therefore leaves over one third of an I unit row, which this new rule transfers completely.
+    |N_loc(X)|>=|X|+1.
 
-After clearing all actual old V/D ancestors, reassign all local P and B whole rows, including already admitted ones. P D/V edge weights are 1/15 and 2/15; B I/D edge weights are 1/18 and 1/9. Every row equals one and every actual column has total load 8/15+4/9=44/45. Removed old P-C/M and B edges release other capacity. Other rows remain in place.
+Consequently all 44 rows can be matched while avoiding any designated actual target t. Choose a deterministic such matching M_t. If H_pool<=1, put
 
-**This proves a new eta<1 transfer domain, not a strictly new final B coverage domain.** The carrier's B rows have not been proved to fail all prior actual-Lambda tests. The gain is a real unbounded common transfer of true old load that the eta>=1 rule could not clear, with all current rows and columns preserved.
+    p_t=h(t)+(1-H_pool)/45,
+    g=sum_t p_t M_t.
 
-### 3.4 Retained round-8 domains and stronger strategy boundary
+Each row is one and each column is 1-p_t<=1-h(t). Conversely total remaining local capacity is 45-H_pool, so all 44 rows fit locally only if H_pool<=1. This proves an exact mixed local-cut criterion with arbitrary nonuniform occupation.
 
-The four low-z ranges, arbitrary five-point support analysis and cleared-fiber P/B allocation remain available. The M65 periodic family with e>=6804 is already repaired by S>1 and is not tested or relisted as unresolved here. If an isolated chordless odd-component extension leaves no remaining B, do not start a new allocation on that empty domain.
+For noncomplete five-point supports, the zero-I column bounds 38/45 (Hamilton five-cycle present) or 4/5 (none present) still give strict integer Hall surplus. The same total-one condition is sufficient, with no necessity claim. Empty source fibers are omitted.
 
-A different infinite construction excludes universal clearing solely through original non-I channels. Take odd L>=5, chordless Q=C_L, and six other vertices inducing only ab,cd,fg. Include all cross edges except q0-a. The actual old source Q+{ab,cd,fg} has no S, C or old-P output at all, but original K=(6L-2)/(L+1)>1. Thus it really belongs to O and eta=0.
+All selected fibers can be processed together, replacing their complete modern rows. Every unchanged current row remains a unit and every actual column is paid once. The resulting matching can be fixed and recovered by deterministic recomputation; no unsupported one-step inverse is claimed.
 
-It is a true old I neighbor of a local B-D column: release q0 and borrow ab to form R_(L+1), giving [q0]+R+cd+fg; the B source triangle(q0,c,d)+R+fg releases directly to that same column. G is connected through one bridge. This only blocks universal removal of old I mass using the original non-I relations. It neither proves that this B is actually remaining nor excludes other I/all-even destinations or complete alternating chains.
+### 3.3 Partial release, with shared ancestors charged once
 
-## 4. Independent short branch: module nonneighbors and direct cancellation
+Choose old rows Z, use the complete current c_Z(t)=1-sum_(u notin Z)f(u,t), and divide by their actual common alternative inverse degree. Let R_o be that alternative non-I row, i_o the current I mass, and b_o=1-i_o. Under the explicit condition R_o>=b_o, replace its non-I part by the new row normalized only when R_o>1, retaining I mass delta_o=max(0,1-R_o). The released I amount is
 
-Let X be all nonneighbors of v in G, B=G-v, Y=V(B), W=Y minus X. Assume every W vertex is adjacent to all or none of X, with B[X] arbitrary. Define c_X(S) as the count of directed Hamilton paths on B[S] whose ends are in W, with c_X(empty)=1. Define p_X(T) on B[X union T] to count nonempty directed Hamilton paths whose ends are in X; put p_empty(T)=0. Then
+    g_o=i_o-delta_o.
 
-    D(G)=sum_(S subset Y)c_X(S)D(B[Y minus S])
-         +sum_(T subset W)H(B[W minus T])p_X(T).
+I edges never increase. Alternative columns fit c_Z. If p_oj is the fraction of the old I mass in fiber j, the new outside pool charge is exactly
 
-The second term counts actual residual pairs: the first path avoids X and the second contains all X with both ends in X. There is no extra factor of two or a block-count weight.
+    H'_j=H_j-sum_o g_o p_oj,    sum_j p_oj<=1.
 
-Partition covering path pairs by the unordered collection of their maximal directed X blocks, retaining each block's complete internal order. Compress each block to a labelled independent false twin with the common external neighborhood. Distinct block atoms cannot be adjacent, exactly enforcing maximality. Compression and expansion preserve every path-pair endpoint condition and recover the layer from the actual output. Use only the quotient path-pair identity, never a quotient permanent.
+Thus H'_j<=1 for all selected fibers suffices. It is unnecessary to clear every old I row or require every R_o>=1. The round-9 common root-degree bound supplies an analytic alternative under its actual outside-edge hypotheses; otherwise c_Z must be used.
 
-The marked singleton-output cancellation has a direct inverse. If the marked twin is the first twin in the first path, simply remove the mark. Otherwise move the entire interval after the first twin through the marked twin to follow the singleton second path. Inverse: insert the second path's tail after the first twin of the remaining first path and mark the inserted tail's endpoint. The first twin remains the same anchor. At block level all reversals act on atom order, keeping each block's internal direction fixed. A vertexwise reversal would leave a fixed directed layer, and a vertexwise twins replacement may require a missing internal edge; neither is used.
+The exact standard-table pool-charge formula filters every inverse slot by original Gamma and the current row multiplier. Its coarser bound recovers the previous K5 low-z threshold. The gain is the actual total-budget condition and partial-release accounting, not a newly realized deficient graph family.
 
-With zero or one block there is no exceptional input; the one-block output remains in the residual term. Empty paths and X empty/singleton recover the earlier universal/near-universal rules. This supplies a collision-free global bijection with no extra mark or matching search.
+On the fixed K5 local relation, artificial occupation 1/3 on one D column yields a fixed-row Lambda=329/330 while the total-budget construction succeeds. This separates the two local rules mathematically. It does not assert realization by a graph's eligible old rows or absence of its nonlocal outputs.
 
-If P(K) denotes validity on every induced subgraph, module restriction is hereditary, giving P(G) iff P(G-v). Thus every vertex v of an induced-minimal counterexample has N_F(v) non-modular in F-v: some outside vertex distinguishes two of its neighbors. This contains the old delta(F)>=2 condition but does not claim that F has no other nontrivial modules. Old twin classes, cographs and leaf complete-bipartite examples are not counted again as new graph classes. Ordinary incomparable two-nonneighbor sets and general nonmodules remain outside the result.
+## 4. Independent theorem: strict inequality near complete graphs
+
+Let F=complement(G), d=Delta(F)>=1, m=|E(F)|. For every n>=24d+4,
+
+    C(G)-H(G) >= (1265/39936) exp(-4d) m (n-2)! > 0.
+
+For every complete graph, C=H=n!. This theorem uses the original symmetric 0/1 permanent and ordered Hamilton-list definition, including all cycle layers and residual-path sizes within its graph-degree range.
+
+Two forbidden-edge inclusion-exclusions give
+
+    C(G)=sum_(disjoint directed F-cycle collections C)
+         (-1)^|U(C)| H(G-U(C)).
+
+A transposition counts once, long cycle reversals separately, and H(empty)=1 includes full-support configurations. The positive single-transposition baseline is T=sum_(ab in E(F))H(G-{a,b})/n!.
+
+For support k<=n/2, anchor an odd cycle on an undirected forbidden edge and reinsert the other k-2 vertices in a fixed order. Each step has at least L=n/2-2d legal slots; reverse deletion recovers the history. Anchored directed l-cycles number at most 2d^(l-2), and N_l<=2md^(l-2)/l, treating l=2 separately. The entire small negative part is at most (10/39)T.
+
+The large-support estimate 1/(n)_k<=(3/n)^k and the generating product at t=6/n give a tail at most 144(m/n^2)2^(-n/2), including the empty residual list.
+
+Lu–Székely's canonical-injection conflict graph and product local lemma yield H(K)>=exp(-4d)N! for N>=24d+2 and complement degree at most d. Events fix an oriented forbidden edge at consecutive positions, have probability 1/[N(N-1)], number at most N(N-1)d, and true conflict degree at most 7Nd. Both domain and image conflicts are included. Taking x=3p gives the uniform bound, hence T>=exp(-4d)m/(n)_2. The tail/T is at most 729/1024, leaving margin 1265/39936.
+
+The full [integrated proof](NARAYANAN_01_NEAR_COMPLETE.md) includes the quantitative probability lemma. Lu–Székely's framework is established prior art; the exact finite comparison was not located in the bounded [targeted searches](../audit/narayanan01/round10/lll/TARGETED_PRIOR_ART.md). No novelty or worldwide-unsolved claim follows from that search.
 
 ## 5. Join closure and cographs
 
@@ -173,17 +195,19 @@ Therefore `det(M[S])<=1` for every principal submatrix is sufficient. It follows
 
 This is a sufficient condition, **not** a property of all graphs. For `G=C_5`, `det(M)=3`, whereas `C(G)=13` and `H(G)=10`. The termwise shortcut fails; the original inequality does not.
 
-## 7. Strict obstructions and remaining scope
+## 7. Failed routes and remaining scope
 
-An eta<1 old row need not keep I mass 1-eta under arbitrary reassignment; the explicit qualified eta<2/3 carrier removes all of it. The original weight bound can be conservative because actual target inverse slots are much fewer. Conversely, an actual eta=0 source with no original S/C/P neighbor defeats any universal plan that insists on moving every I row only along those relations. It does not defeat the whole actual relation, and its neighboring B is not established as a final remaining source.
+The eta=0 bridge carrier blocks universal clearing through original non-I channels, but its neighboring B rows are already covered. A large formal z, eta<1, W<1, or actual q>=1 never proves a true remaining B row; original qualification and the complete current table must be evaluated first.
 
-The first open main obligation is an actually short B row after the complete round-8 table and all applicable round-9 transfers. One must prove the mixed residual cuts using other real all-even/two-odd columns, or construct longer recoverable alternating paths through all current rows. Exceeding a z bound, having eta<1, or failing the sufficient W(o)>=1 test is not itself a Hall obstruction. The explicit round-9 carrier is not claimed to be strictly new final B coverage after all previous actual tests.
+For a complete five-point fiber with fixed outside rows, H_pool>1 is an exact local-only capacity obstruction. It is not a cut obstruction in the full relation, which may move old rows or use modern C/M/J, other I/all-even targets and shared two-odd columns. The artificial one-column occupancy example does not supply a graph-realizable remaining source.
 
-General Psi<1 pentagons, Theta<1 triangles, other odd lengths, multiple odd negative cycles and nonempty residual paths remain unresolved. Pentagon direct-matching capacity ratio 8/5, T35 ratio 13/4 and unbounded harmonic overload of one even pool remain valid. For complete F and all negative sources, zero/two-odd positives are insufficient for every odd n>=13; every fixed cap of 2r positive odd cycles eventually fails at odd n>=6r+7.
+The new condition is a uniform mixed-allocation theorem, but no proof shows that every actual remaining fiber can meet its budget or release H_pool-1. No unbounded genuinely post-all-rules deficient B graph family was established this round.
 
-The benchmark F=K4 on 0123, triangle 456, bridge 34, with competitor cycles (123),(46) and residual path [0,5], is still unpassed as a common auxiliary recovery. Neither this empty-path transport nor the module recurrence is claimed to solve that mixed collision.
+General low Psi/Theta, other odd lengths, arbitrarily many odd negative cycles and nonempty paths outside established graph classes remain open. Pentagon direct-matching ratio 8/5, T35 ratio 13/4, the harmonic overload of one all-even pool, and the need for unbounded positive odd layers retain their scopes.
 
-Module deletion covers arbitrary internal X but still requires external all-or-none adjacency. Ordinary incomparable two-nonneighbor sets and general nonmodules remain open; P5's negative correction and the new nonmodule diagnostic are outside the proved hypothesis. The short branch does not replace the capacity obligation.
+The K4 on 0123, triangle 456 and bridge 34 benchmark, with competing cycles (123),(46) and path [0,5], remains unpassed as a common auxiliary recovery. Neither the near-complete theorem, the empty-path allocation nor module deletion is claimed to resolve that recovery.
+
+The repaired M65 periodic family and the qualified eta<2/3 hub transport are retained. General nonmodule nonneighbor deletion remains an independent open branch.
 
 ## 8. Lean correspondence and compiled scope
 
@@ -202,19 +226,23 @@ The file proves `loopedAdjacency G = 1 + G.adjMatrix ℕ`, both indicator/count 
 - All 11 audited interpretation/boundary lemmas use only `propext`, `Classical.choice`, `Quot.sound`.
 - [Actual command/output log](../audit/narayanan01/lean_compile.log), [environment and reproduction](../audit/narayanan01/lean_environment.md), and [audit source](../audit/narayanan01/lean_axioms.lean).
 - The complement cancellation, join closure, spectral corollaries, rooted block recovery and K4 certificate have **not** been formalized in Lean.
-- Rounds 2, 3, 4, 5, 6, 7, 8 and 9 did not alter or recompile `Narayanan01.lean`; its SHA256 still matches the actually compiled round-1 source: `7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9`.
+- Rounds 2, 3, 4, 5, 6, 7, 8, 9 and 10 did not alter or recompile `Narayanan01.lean`; its SHA256 still matches the actually compiled round-1 source: `7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9`.
 - No existing Main/CRIM target or CI workflow was changed or run by this checkpoint.
 - Relevant [issue #20](https://github.com/hang4309/open-math-research/issues/20) was read and its configuration findings confirmed: the Lake file defines only Main, and the workflow neither triggers on this branch push nor builds/audits Narayanan01. The retained Narayanan evidence is local compilation, with no new Narayanan CI success claim. This issue remains open.
-- None of the round-3/4/5/6/7/8/9 structural Hall proofs, split/capacity proofs, the user pentagon lemma, the merge/recovery/vertex-reduction and nested/twin/module-neighbor proofs, or the obstruction proofs is Lean formalized. No new Lean/Lake compilation or CI run was performed in round 9.
+- None of the round-3/4/5/6/7/8/9/10 structural Hall proofs, split/capacity proofs, the user pentagon lemma, the merge/recovery/vertex-reduction and nested/twin/module-neighbor proofs, or the obstruction proofs is Lean formalized. No new Lean/Lake compilation or CI run was performed in round 10.
+
+The near-complete quantitative theorem, local total-budget theorem and partial-release formulas are paper proofs only; none has been formalized or compiled in Lean.
 
 ## 9. Next directly executable research step
 
-Read the latest remote HANDOFF and relevant new issues, then continue from the actual research head without repeating nine rounds or expanding graph-order tables.
+Continue from the latest remote HANDOFF and relevant new issues without repeating ten rounds or expanding graph-order tables.
 
-Retain all admitted O/A/P/B rows, including low-z, cleared fibers, the repaired M65 family and applicable actual T2 transfers. Normalize every new row to one. If prior amplification has increased external weights beyond the raw table, use exact c_Z or combine the affected rows; do not reuse the raw bound silently.
+First compute original-Gamma-qualified current I charges, after every applicable previous transfer. For selected concrete fibers, remove all existing local P/B whole rows before measuring the complete outside occupation. Apply the exact total-one criterion; a failed fixed-row Lambda alone no longer blocks local coverage.
 
-First identify a B source whose actual row remains below one after those operations. For its actual old I ancestors, build the complete residual network of the main draft. Permit chains through other I/all-even columns, modern P/B rows and shared double-odd targets. Prove every closed finite cut |N minus X|+|Y|-|U intersect X|>=|N|, or provide a recoverable full flow. Charge each target and shared source once. The eta=0 construction is a useful test for alternative I exits only after checking whether its adjacent B is actually remaining.
+For a genuine remaining B in a fiber with total charge above one, prove a shared release of at least H_pool-1, or assign some modern mass to true nonlocal outputs. The explicit partial-release target is R_o>=b_o and H_j-sum_o g_o p_oj<=1 for every selected j. Preserve every current unit and charge shared ancestors and double-odd columns once. Use complete c_Z whenever earlier amplification invalidates raw bounds.
 
-The newly proved eta<1 transfer domain and the round-8 repaired periodic family should not be recycled as open tasks. General low Psi/Theta, other odd lengths, arbitrary odd layers, nonempty paths and K4–bridge–triangle remain explicit gaps; general nonmodule vertex correction is an independent short branch.
+Apply the chord-cover eligibility filter before treating formal old ancestors as occupied capacity. If the sufficient transfer fails, the next obligation is a full actual mixed-cut inequality or recoverable full flow, not another claim that one channel's failure disproves the graph conjecture. A truly post-rule deficient unbounded carrier is still unestablished.
 
-The original conjecture is unfinished. Only this research branch's HANDOFF, Narayanan STATUS, three new manuscripts and round-9 evidence change. Main, CRIM, Draft PR #5, issue comments/states, Lean, Lake and workflows remain outside the mutations. This checkpoint is a continuation point for the same problem.
+Do not revisit eta=0 bridge B as an unresolved example or the already repaired periodic families. General low Psi/Theta, odd layers, nonempty paths and K4–bridge–triangle remain explicit gaps. The near-complete theorem is a proved partial graph range, not a replacement objective.
+
+Only this research branch's HANDOFF, Narayanan STATUS, four new manuscripts and round-10 evidence change. Main, CRIM, Draft PR #5, issue comments/states, Lean, Lake and workflows are untouched. The original conjecture is unfinished; this checkpoint leaves the next proof obligation ready for continuation.

@@ -1,0 +1,44 @@
+{
+  "frozen_utc": "2026-12-02T06:02:27.307845+00:00",
+  "role": "Original independent reviewer, scoped P1 re-review; not author",
+  "inputs": {
+    "ETA_ZERO_D_COVERAGE.author.md": "b83cdb161e7c73e31001245ad50d287101a8ce7caa57adfd12c71514eee355e4",
+    "D_revision_v1_to_v2.zero-context.diff": "400c96d6c5813953a97ab5e0d28367be9dd5a45e77991d762f81956a1554c689",
+    "frozen-v1/ETA_ZERO_D_COVERAGE.author.md": "e695ec5f5cd9d0f72b1d901e9951b35736cafcf8e782d4da8cb30dacaaa9d4a2",
+    "j/ETA_ZERO_J_BOUND.author.md": "eb8244c077cff896168df6521fa1252cb7bf00cb1f9dad7b2c99a5811f066304"
+  },
+  "initial_report_preserved_sha256": "a688418b8dd6a4939eef23342313377418a9106205b281ba60f8c8df47f90b7f",
+  "author_manifest_check": "sha256sum -c bridge/SHA256SUMS.txt: all entries matched; exit 0",
+  "initial_manifest_check": "sha256sum -c reviews/bridge/SHA256SUMS.initial.txt: all entries matched; exit 0",
+  "byte_check_attempts": [
+    {
+      "command": "python check_revision_scope.py > revision_scope.stdout.json 2> revision_scope.stderr.txt",
+      "exit_code": 1,
+      "code_preserved_as": "check_revision_scope.py.attempt1",
+      "stdout_preserved_as": "revision_scope.stdout.json.attempt1",
+      "stderr_preserved_as": "revision_scope.stderr.txt.attempt1",
+      "cause": "Checker wrongly required GNU unified diff hunk bytes to equal author diff bytes. GNU split the first changes, author grouped changes with blank lines. Neither representation is canonical. No altered mathematics or author artifact discovered."
+    },
+    {
+      "command": "python check_revision_scope.py > revision_scope.stdout.json 2> revision_scope.stderr.txt",
+      "exit_code": 0,
+      "code": "check_revision_scope.py",
+      "stdout": "revision_scope.stdout.json",
+      "stderr": "revision_scope.stderr.txt",
+      "change": "Replaced noncanonical diff identity assertion with exact unified-patch interpretation: validate every original line, all offsets/counts, and exact reconstruction of frozen v2. Also checked unchanged sections and equations."
+    }
+  ],
+  "new_mathematical_diagnostic_runs": 0,
+  "new_parameter_checks": 0,
+  "old_suite_runs": 0,
+  "lean_lake_ci_runs": 0,
+  "repository_mutations": false,
+  "remote_writes": false,
+  "findings": {
+    "initial_P1": "resolved",
+    "open_P0": 0,
+    "open_P1": 0,
+    "P2_blocking": 0
+  },
+  "accepted_scope": "Membership of the carrier B family for all odd L>=5 in the specified eighth-round simultaneous joint certificate; original seventh-round Xi>1 for all odd L>=35. Not arbitrary later-table in-place reassignment; original conjecture remains open."
+}

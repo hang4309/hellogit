@@ -1,0 +1,70 @@
+{
+  "frozen_utc": "2026-12-02T05:50:29.616944+00:00",
+  "role": "Independent reviewer; not author",
+  "baseline_commit": "3364154a936ea237b5edb4309e5bc7293f2cc3a7",
+  "inputs": {
+    "/workspace/scratch/narayanan-round10-20261202/bridge/ETA_ZERO_D_COVERAGE.author.md": {
+      "sha256": "e695ec5f5cd9d0f72b1d901e9951b35736cafcf8e782d4da8cb30dacaaa9d4a2",
+      "expected_sha256": "e695ec5f5cd9d0f72b1d901e9951b35736cafcf8e782d4da8cb30dacaaa9d4a2",
+      "verified_before_first_read": true,
+      "verified_at_review_freeze": true
+    },
+    "/workspace/scratch/narayanan-round10-20261202/bridge/j/ETA_ZERO_J_BOUND.author.md": {
+      "sha256": "eb8244c077cff896168df6521fa1252cb7bf00cb1f9dad7b2c99a5811f066304",
+      "expected_sha256": "eb8244c077cff896168df6521fa1252cb7bf00cb1f9dad7b2c99a5811f066304",
+      "verified_before_first_read": true,
+      "verified_at_review_freeze": true
+    },
+    "/workspace/scratch/narayanan-round3-20261201/open-math-research/HANDOFF.md": {
+      "sha256": "2fd5917b7c574fd90899517f3fddd35810b078d639fd6877fd82873549f8ef64",
+      "matches_baseline_commit_blob": true
+    },
+    "/workspace/scratch/narayanan-round3-20261201/open-math-research/research/NARAYANAN_01_TWO_ODD_JOINT_HALL.md": {
+      "sha256": "c2b55f3dfabdabb49eabf9631075bb30bb257e85d38402ca01642938010b87c2",
+      "matches_baseline_commit_blob": true
+    },
+    "/workspace/scratch/narayanan-round3-20261201/open-math-research/research/NARAYANAN_01_TRIANGLE_EVEN_RESIDUAL.md": {
+      "sha256": "7e32c82e61a6fba81f394080c0d8e8e26dce85d48627cff5f02e602ce55f8d6b",
+      "matches_baseline_commit_blob": true
+    },
+    "/workspace/scratch/narayanan-round3-20261201/open-math-research/research/NARAYANAN_01_PENTAGON_JOINT_RESIDUAL.md": {
+      "sha256": "120d56f743f56c0e4d823ec3e57851a36e1104a1e32d054ad3c95a8a07ed6c4b",
+      "matches_baseline_commit_blob": true
+    },
+    "/workspace/scratch/narayanan-round3-20261201/open-math-research/research/NARAYANAN_01_B_LOW_RESIDUAL_HALL.md": {
+      "sha256": "7bd8ce8d821f93a616903afa9ea0bf008e7926a5805acc763275f6b5e597cc41",
+      "matches_baseline_commit_blob": true
+    },
+    "/workspace/scratch/narayanan-round3-20261201/open-math-research/research/NARAYANAN_01_ACTUAL_T2_AMPLIFICATION.md": {
+      "sha256": "1f87e3ada9098f3c93f3fb11f7a2424a0fe0a6c3c15df708121378d1e348ad9e",
+      "matches_baseline_commit_blob": true
+    }
+  },
+  "diagnostic": {
+    "command": "python /workspace/scratch/narayanan-round10-20261202/reviews/bridge/check_local_operations.py > /workspace/scratch/narayanan-round10-20261202/reviews/bridge/local_operations.stdout.json 2> /workspace/scratch/narayanan-round10-20261202/reviews/bridge/local_operations.stderr.txt",
+    "exit_code": 0,
+    "elapsed_seconds_from_raw_stdout": 12.64874792098999,
+    "scope": "L=5,7,9 named boundary carriers: local D and exact original J/O/A accounting. L=35 named threshold carrier: local D and J/root-degree/A-M witness diagnostics only. No graph/order enumeration or old-suite rerun.",
+    "raw_stdout": "local_operations.stdout.json",
+    "raw_stderr": "local_operations.stderr.txt"
+  },
+  "additional_in_tool_algebra_observation": {
+    "scope": "SymPy simplification of author J lower bound and L=35+x numerator; exact Fraction checks for D and Gamma constants",
+    "exit_code": 0,
+    "observed_stdout": [
+      "J lower bound identity: -(L - 1)*(-L**2 + 28*L + 53)/(6*(L - 9)*(L + 3))",
+      "J at L=35: 272/247",
+      "J lower bound minus 1 numerator at L=35+x: x**3 + 70*x**2 + 1236*x + 600",
+      "D asymptotic margin lower bound: 1195/5376",
+      "Gamma tail upper bound: 1579/1743"
+    ]
+  },
+  "verdict": {
+    "P0": 0,
+    "P1": "D current tau/reference-table time and precovered same-fiber B charges are underspecified; no theorem counterexample found.",
+    "P2_blocking": 0
+  },
+  "no_repository_mutations": true,
+  "no_remote_writes": true,
+  "no_lean_lake_ci": true
+}

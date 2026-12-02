@@ -1,0 +1,236 @@
+{
+  "scope": "Local LLL event checks only; not full Narayanan theorem verification.",
+  "compatible_overlap_example": [
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      2
+    ]
+  ],
+  "inverse_conflict_example": [
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      0
+    ]
+  ],
+  "exact_event_diagnostics": [
+    {
+      "name": "one_forbidden_edge",
+      "N": 3,
+      "m": 1,
+      "d": 1,
+      "M": 4,
+      "actual_max_conflict_degree": 3,
+      "overlap_supergraph_max_degree": 3,
+      "claimed_degree_bound": 21,
+      "permutations_enumerated": 6,
+      "H_good_orders": 2,
+      "single_event_probability": "1/6"
+    },
+    {
+      "name": "two_edge_forbidden_path",
+      "N": 4,
+      "m": 2,
+      "d": 2,
+      "M": 12,
+      "actual_max_conflict_degree": 11,
+      "overlap_supergraph_max_degree": 11,
+      "claimed_degree_bound": 56,
+      "permutations_enumerated": 24,
+      "H_good_orders": 4,
+      "single_event_probability": "1/12"
+    },
+    {
+      "name": "forbidden_matching",
+      "N": 4,
+      "m": 2,
+      "d": 1,
+      "M": 12,
+      "actual_max_conflict_degree": 11,
+      "overlap_supergraph_max_degree": 11,
+      "claimed_degree_bound": 28,
+      "permutations_enumerated": 24,
+      "H_good_orders": 8,
+      "single_event_probability": "1/12"
+    },
+    {
+      "name": "forbidden_cycle",
+      "N": 5,
+      "m": 5,
+      "d": 2,
+      "M": 40,
+      "actual_max_conflict_degree": 33,
+      "overlap_supergraph_max_degree": 35,
+      "claimed_degree_bound": 70,
+      "permutations_enumerated": 120,
+      "H_good_orders": 10,
+      "single_event_probability": "1/20"
+    },
+    {
+      "name": "forbidden_star",
+      "N": 6,
+      "m": 5,
+      "d": 5,
+      "M": 50,
+      "actual_max_conflict_degree": 49,
+      "overlap_supergraph_max_degree": 49,
+      "claimed_degree_bound": 210,
+      "permutations_enumerated": 720,
+      "H_good_orders": 0,
+      "single_event_probability": "1/30"
+    },
+    {
+      "name": "no_forbidden_edges",
+      "N": 5,
+      "m": 0,
+      "d": 0,
+      "M": 0,
+      "actual_max_conflict_degree": 0,
+      "overlap_supergraph_max_degree": 0,
+      "claimed_degree_bound": 0,
+      "permutations_enumerated": 120,
+      "H_good_orders": 120,
+      "single_event_probability": null
+    }
+  ],
+  "negative_dependency_diagnostic": {
+    "N": 4,
+    "m": 2,
+    "canonical_events": 12,
+    "nonzero_conditionings_checked": 20
+  },
+  "boundary_graph_degrees": [
+    {
+      "name": "N26_perfect_matching",
+      "N": 26,
+      "m": 13,
+      "d": 1,
+      "M": 650,
+      "actual_max_conflict_degree": 121,
+      "overlap_supergraph_max_degree": 121,
+      "claimed_degree_bound": 182
+    },
+    {
+      "name": "N50_cycle",
+      "N": 50,
+      "m": 50,
+      "d": 2,
+      "M": 4900,
+      "actual_max_conflict_degree": 573,
+      "overlap_supergraph_max_degree": 575,
+      "claimed_degree_bound": 700
+    }
+  ],
+  "exact_rational_parameter_diagnostics": [
+    {
+      "d": 1,
+      "N": 26,
+      "p": "1/650",
+      "x": "3/650",
+      "bound_Dx_over_one_minus_x": "546/647",
+      "bound_Dx_over_one_minus_x_decimal": 0.8438948995363215,
+      "LLL_log_margin_decimal": 0.2566678419097439,
+      "product_exponent_coefficient_bound": "1950/647",
+      "product_exponent_coefficient_bound_decimal": 3.0139103554868623
+    },
+    {
+      "d": 2,
+      "N": 50,
+      "p": "1/2450",
+      "x": "3/2450",
+      "bound_Dx_over_one_minus_x": "2100/2447",
+      "bound_Dx_over_one_minus_x_decimal": 0.8581937065794851,
+      "LLL_log_margin_decimal": 0.24094422139740546,
+      "product_exponent_coefficient_bound": "7350/2447",
+      "product_exponent_coefficient_bound_decimal": 3.0036779730281977
+    },
+    {
+      "d": 3,
+      "N": 74,
+      "p": "1/5402",
+      "x": "3/5402",
+      "bound_Dx_over_one_minus_x": "4662/5399",
+      "bound_Dx_over_one_minus_x_decimal": 0.8634932394887942,
+      "LLL_log_margin_decimal": 0.23535886400646533,
+      "product_exponent_coefficient_bound": "16206/5399",
+      "product_exponent_coefficient_bound_decimal": 3.0016669753658083
+    },
+    {
+      "d": 10,
+      "N": 242,
+      "p": "1/58322",
+      "x": "3/58322",
+      "bound_Dx_over_one_minus_x": "50820/58319",
+      "bound_Dx_over_one_minus_x_decimal": 0.8714141188977863,
+      "LLL_log_margin_decimal": 0.22722058230060482,
+      "product_exponent_coefficient_bound": "174966/58319",
+      "product_exponent_coefficient_bound_decimal": 3.000154323633807
+    },
+    {
+      "d": 100,
+      "N": 2402,
+      "p": "1/5767202",
+      "x": "3/5767202",
+      "bound_Dx_over_one_minus_x": "5044200/5767199",
+      "bound_Dx_over_one_minus_x_decimal": 0.8746360234838437,
+      "LLL_log_margin_decimal": 0.22397649266966768,
+      "product_exponent_coefficient_bound": "17301606/5767199",
+      "product_exponent_coefficient_bound_decimal": 3.000001560549584
+    },
+    {
+      "d": 1000,
+      "N": 24002,
+      "p": "1/576072002",
+      "x": "3/576072002",
+      "bound_Dx_over_one_minus_x": "504042000/576071999",
+      "bound_Dx_over_one_minus_x_decimal": 0.8749635477422328,
+      "LLL_log_margin_decimal": 0.22364874320414307,
+      "product_exponent_coefficient_bound": "1728216006/576071999",
+      "product_exponent_coefficient_bound_decimal": 3.0000000156230473
+    },
+    {
+      "d": 1000000,
+      "N": 24000002,
+      "p": "1/576000072000002",
+      "x": "3/576000072000002",
+      "bound_Dx_over_one_minus_x": "504000042000000/576000071999999",
+      "bound_Dx_over_one_minus_x_decimal": 0.8749999635416728,
+      "LLL_log_margin_decimal": 0.22361232512643925,
+      "product_exponent_coefficient_bound": "1728000216000006/576000071999999",
+      "product_exponent_coefficient_bound_decimal": 3.0000000000000155
+    },
+    {
+      "d": 1,
+      "N": 27,
+      "p": "1/702",
+      "x": "1/234",
+      "bound_Dx_over_one_minus_x": "189/233",
+      "bound_Dx_over_one_minus_x_decimal": 0.8111587982832618,
+      "LLL_log_margin_decimal": 0.28918920997994657,
+      "product_exponent_coefficient_bound": "702/233",
+      "product_exponent_coefficient_bound_decimal": 3.0128755364806867
+    },
+    {
+      "d": 3,
+      "N": 100,
+      "p": "1/9900",
+      "x": "1/3300",
+      "bound_Dx_over_one_minus_x": "2100/3299",
+      "bound_Dx_over_one_minus_x_decimal": 0.6365565322825099,
+      "LLL_log_margin_decimal": 0.4621522140887312,
+      "product_exponent_coefficient_bound": "9900/3299",
+      "product_exponent_coefficient_bound_decimal": 3.0009093664746893
+    }
+  ]
+}

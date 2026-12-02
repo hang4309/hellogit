@@ -1,0 +1,229 @@
+{
+  "checks": [
+    {
+      "check": "review_input_anchor",
+      "pass": true,
+      "actual": "257a0c53e339522c2548188db737ed95afd950eda978c0c9e03b208fa86a2c32"
+    },
+    {
+      "check": "branch_and_parent",
+      "pass": true,
+      "head": "3364154a936ea237b5edb4309e5bc7293f2cc3a7",
+      "branch": "narayanan-01-20261201"
+    },
+    {
+      "check": "only_two_existing_files_changed",
+      "pass": true,
+      "changed": [
+        "HANDOFF.md",
+        "research/NARAYANAN_01_STATUS.md"
+      ],
+      "base_tracked_files": 388,
+      "unchanged_tracked_files": 386
+    },
+    {
+      "check": "new_file_scope",
+      "pass": true,
+      "untracked_file_count": 115,
+      "unexpected": []
+    },
+    {
+      "check": "exact_target_section",
+      "pass": true,
+      "byte_count": 1238,
+      "actual_sha256": "412cf135f604887d8a17df259c55d8373bdd1a1290cd89d3c7ca920970d81588"
+    },
+    {
+      "check": "historical_main_handoff_tail",
+      "pass": true,
+      "byte_count": 16619,
+      "actual_sha256": "1791c4e6d0f0ef09ceffb5e297e3a596acf4c97ae1da5e2e76565fcfc43641b4",
+      "equals_parent_tail": true,
+      "main_object_scope": "Historical main object is absent locally; attempt 1 failure is preserved. Verification uses supplied main-tail hash and available parent tail, not a fresh main read."
+    },
+    {
+      "check": "lean_file_unchanged",
+      "pass": true,
+      "actual_sha256": "7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9"
+    },
+    {
+      "check": "four_proofs_exact_accepted_bytes",
+      "pass": true,
+      "proofs": [
+        {
+          "published": "research/NARAYANAN_01_ETA_ZERO_D_COVERAGE.md",
+          "accepted_source": "bridge/ETA_ZERO_D_COVERAGE.author.md",
+          "expected_sha256": "b83cdb161e7c73e31001245ad50d287101a8ce7caa57adfd12c71514eee355e4",
+          "actual_sha256": "b83cdb161e7c73e31001245ad50d287101a8ce7caa57adfd12c71514eee355e4",
+          "bytes_equal_to_source": true,
+          "pass": true
+        },
+        {
+          "published": "research/NARAYANAN_01_ETA_ZERO_J_BOUND.md",
+          "accepted_source": "bridge/j/ETA_ZERO_J_BOUND.author.md",
+          "expected_sha256": "eb8244c077cff896168df6521fa1252cb7bf00cb1f9dad7b2c99a5811f066304",
+          "actual_sha256": "eb8244c077cff896168df6521fa1252cb7bf00cb1f9dad7b2c99a5811f066304",
+          "bytes_equal_to_source": true,
+          "pass": true
+        },
+        {
+          "published": "research/NARAYANAN_01_FIBER_RESIDUAL_BUDGET.md",
+          "accepted_source": "cut_extension/MIXED_FIBER_TOTAL_BUDGET.author.md",
+          "expected_sha256": "32296ac3214287e0f096e330fe75f03aa16dbbd3628e6ab7a805130334cbe128",
+          "actual_sha256": "32296ac3214287e0f096e330fe75f03aa16dbbd3628e6ab7a805130334cbe128",
+          "bytes_equal_to_source": true,
+          "pass": true
+        },
+        {
+          "published": "research/NARAYANAN_01_NEAR_COMPLETE.md",
+          "accepted_source": "integration/NARAYANAN_01_NEAR_COMPLETE.md",
+          "expected_sha256": "3e2d0241142cf7267326d4607d8d57b1c4b697e9277d1a856fb3d61fdd079d32",
+          "actual_sha256": "3e2d0241142cf7267326d4607d8d57b1c4b697e9277d1a856fb3d61fdd079d32",
+          "bytes_equal_to_source": true,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "check": "packaging_copies",
+      "pass": true,
+      "copy_count": 107
+    },
+    {
+      "check": "nested_and_historical_manifests",
+      "pass": true,
+      "manifest_entry_count": 125,
+      "documented_omission_count": 8,
+      "unresolved": []
+    },
+    {
+      "check": "accepted_review_hashes",
+      "pass": true,
+      "reviews": [
+        {
+          "path": "reviews/bridge/REVIEW.final.md",
+          "expected_sha256": "1d997468f91ec085e981e661fd0ae5f79c9ef7a495b373e6775f830f5a2952be",
+          "actual_sha256": "1d997468f91ec085e981e661fd0ae5f79c9ef7a495b373e6775f830f5a2952be",
+          "hash_present_in_public_readme": true,
+          "pass": true
+        },
+        {
+          "path": "reviews/cut/REVIEW.md",
+          "expected_sha256": "36104bb3794871460f1e51c3208e5a42da920ad280a50588ce9324b1c7701768",
+          "actual_sha256": "36104bb3794871460f1e51c3208e5a42da920ad280a50588ce9324b1c7701768",
+          "hash_present_in_public_readme": true,
+          "pass": true
+        },
+        {
+          "path": "reviews/dense/DENSE_JOINED_INDEPENDENT_REVIEW.md",
+          "expected_sha256": "83c501044761822f12cdae11d00b788420de29cf8928a1e1de15b4316de2e931",
+          "actual_sha256": "83c501044761822f12cdae11d00b788420de29cf8928a1e1de15b4316de2e931",
+          "hash_present_in_public_readme": true,
+          "pass": true
+        },
+        {
+          "path": "reviews/dense/INTEGRATED_REVIEW_ADDENDUM.md",
+          "expected_sha256": "b66320651674a389084796f336ee0240405dfb69b730c4811b600abda06145b9",
+          "actual_sha256": "b66320651674a389084796f336ee0240405dfb69b730c4811b600abda06145b9",
+          "hash_present_in_public_readme": true,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "check": "bridge_accepted_inputs",
+      "pass": true
+    },
+    {
+      "check": "cut_accepted_input",
+      "pass": true
+    },
+    {
+      "check": "dense_accepted_input",
+      "pass": true
+    },
+    {
+      "check": "internal_markdown_links",
+      "pass": false,
+      "markdown_files": 33,
+      "internal_links": 52,
+      "inherited_missing_not_new": [
+        {
+          "from": "HANDOFF.md",
+          "segment": "inherited main historical tail",
+          "segment_line": 26,
+          "destination": "research/CRIM4_ONE_DOMINO_OPTIONS.md",
+          "resolved": "research/CRIM4_ONE_DOMINO_OPTIONS.md",
+          "exists": false,
+          "anchor_ok": true,
+          "permitted_future_delivery": false,
+          "historical_missing": true,
+          "pass": true
+        },
+        {
+          "from": "HANDOFF.md",
+          "segment": "inherited main historical tail",
+          "segment_line": 78,
+          "destination": "research/CRIM4_T_FAMILY_OPTION_AUDIT.md",
+          "resolved": "research/CRIM4_T_FAMILY_OPTION_AUDIT.md",
+          "exists": false,
+          "anchor_ok": true,
+          "permitted_future_delivery": false,
+          "historical_missing": true,
+          "pass": true
+        }
+      ],
+      "unresolved_new": [
+        {
+          "from": "audit/narayanan01/round10/integration/NARAYANAN_01_NEAR_COMPLETE.md",
+          "segment": "publication",
+          "segment_line": 497,
+          "destination": "../audit/narayanan01/round10/README.md",
+          "resolved": "audit/narayanan01/round10/audit/narayanan01/round10/README.md",
+          "exists": false,
+          "anchor_ok": true,
+          "permitted_future_delivery": false,
+          "historical_missing": false,
+          "pass": false
+        },
+        {
+          "from": "audit/narayanan01/round10/integration/NARAYANAN_01_NEAR_COMPLETE.md",
+          "segment": "publication",
+          "segment_line": 612,
+          "destination": "../audit/narayanan01/round10/lll/TARGETED_PRIOR_ART.md",
+          "resolved": "audit/narayanan01/round10/audit/narayanan01/round10/lll/TARGETED_PRIOR_ART.md",
+          "exists": false,
+          "anchor_ok": true,
+          "permitted_future_delivery": false,
+          "historical_missing": false,
+          "pass": false
+        },
+        {
+          "from": "audit/narayanan01/round10/integration/frozen-v1/NARAYANAN_01_NEAR_COMPLETE.md",
+          "segment": "publication",
+          "segment_line": 497,
+          "destination": "../audit/narayanan01/round10/README.md",
+          "resolved": "audit/narayanan01/round10/integration/audit/narayanan01/round10/README.md",
+          "exists": false,
+          "anchor_ok": true,
+          "permitted_future_delivery": false,
+          "historical_missing": false,
+          "pass": false
+        },
+        {
+          "from": "audit/narayanan01/round10/integration/frozen-v1/NARAYANAN_01_NEAR_COMPLETE.md",
+          "segment": "publication",
+          "segment_line": 612,
+          "destination": "../audit/narayanan01/round10/lll/TARGETED_PRIOR_ART.md",
+          "resolved": "audit/narayanan01/round10/integration/audit/narayanan01/round10/lll/TARGETED_PRIOR_ART.md",
+          "exists": false,
+          "anchor_ok": true,
+          "permitted_future_delivery": false,
+          "historical_missing": false,
+          "pass": false
+        }
+      ]
+    }
+  ],
+  "pass": false
+}
