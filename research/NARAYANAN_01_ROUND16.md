@@ -75,7 +75,7 @@ c_{Z_{\rm good}}(t)
 \]
 then assigning \(1/8\) to each of its eight private targets clears every good row. Pairwise disjointness means no target receives two selected good rows.
 
-After that transfer, if the bad-row I weights remain bounded as in §3 and \(e\ge180\), the total external occupation of the 15 D columns is at most \(180/e\le1\). The V columns have no qualified old I ancestors by the round-14 spectrum/low-row exclusions. The fixed K5 local fractional-flow theorem then completes the 44 P/B rows with \(\delta=0\), since the external total is at most one.
+After that transfer, if the bad-row I weights remain bounded as in §3 and \(e\ge180\), the total external occupation of the 15 D columns is at most \(180/e\le1\). The V columns were asserted to have no qualified old I ancestors by a supposed round-14 spectrum/low-row exclusion. **That citation is unsupported: ROUND14 contains no such V-column proof. Treat zero external V occupation and the resulting local K5 completion as unproved here.** The fixed K5 fractional-flow theorem would apply only after this missing V-column premise is established.
 
 However, the premise \(c_{Z_{\rm good}}(t)\ge1/8\) has **not** been established for the full post-round-9 table. The round-15 estimate used \(1/(7e-1)\) as a universal upper bound on every external S/C/P edge. That is not justified after round-9 T2 amplification: the amplification manuscript explicitly allows selected old non-I edges to exceed their original \(1/D_*\) weights, and requires all such rows to be included in the same current-table \(c_Z\). Thus the old count \(6(e-1)+3+2\) times \(1/(7e-1)\) is not a valid bound unless the exact current weights of all inverse sources are checked.
 
@@ -117,8 +117,8 @@ Strictly proved:
 Not proved:
 - the full current post-round-9 external inverse weights for every one of the eight target orbits;
 - \(c_{Z_{\rm good}}(t)\ge1/8\);
-- that later operations preserve the stated \(1/(2e)\) cap on bad-row I edges;
-- the resulting \(e\ge180\) clearing theorem;
+- the V-column zero-occupation assertion (the cited ROUND14 proof does not exist);\n- that later operations preserve the stated \(1/(2e)\) cap on bad-row I edges;
+- the resulting \(e\ge180\) clearing theorem, which also depends on the unproved V-column premise;
 - a universal structural theorem for arbitrary high-degree K5 pools;
 - the original arbitrary-n inequality.
 
