@@ -1270,7 +1270,7 @@ No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
 
 ## Round 31 — 3 December 2026: row-budgeted multi-E rerouting beyond ROUND30 (30.5)
 
-Round-31 started from verified research HEAD `5d986a106638369453c88b1e6aea32e0e8fc346c`. Every write explicitly targeted `narayanan-01-20261201`. Full proof and construction: [NARAYANAN_01_ROUND31.md](research/NARAYANAN_01_ROUND31.md). main was read-only checked and remains at `f82d7321cad795548e12c22adcfe503092250e91\); PR #5 remains open, Draft, unmerged; CRIM untouched. Issues #20–#25 were read directly, including bodies and all comments; all remain open with zero comments. #26 does not exist. No issue comment/closure, external contact, reset, force-push or main write.
+Round-31 started from verified research HEAD `5d986a106638369453c88b1e6aea32e0e8fc346c`. Every write explicitly targeted `narayanan-01-20261201`. Full proof and construction: [NARAYANAN_01_ROUND31.md](research/NARAYANAN_01_ROUND31.md). main was read-only checked and remains at `f82d7321cad795548e12c22adcfe503092250e91`; PR #5 remains open, Draft, unmerged; CRIM untouched. Issues #20–#25 were read directly, including bodies and all comments; all remain open with zero comments. #26 does not exist. No issue comment/closure, external contact, reset, force-push or main write.
 
 ### 31.1 Corrected ROUND30 comparison and R-boundary wording
 
@@ -1342,5 +1342,63 @@ Thus ROUND31 gives a genuine unbounded multi-E source family beyond the paramete
 Strict analytic: the source-row budgeted group flow; the per-R \(\kappa_R,T_R,\sigma_R\) structural gate; the 45-C4 unbounded family with all old-I columns saturated, \(K_i=97/90<3/2\), and row-safe rerouting; the explicit failure of (30.5) and success of the new gate.
 
 Not proved: the new gate for every multi-E deficient group; universal recovery when it fails; a source-domain comparison theorem between ROUND30 and ROUND27 on successful groups; k=3 shared short-cycle columns; the arbitrary-n Narayanan inequality.
+
+No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
+
+
+## Round 32 — 3 December 2026: collision-edge budget flow and a family beyond ROUND31's uniform truncation
+
+Round-32 started from verified research HEAD \`465fc31d5da59b2bebf81748bf6d5bf9db814cf8\`. Every write explicitly targeted \`narayanan-01-20261201\`. Full proof and construction: [NARAYANAN_01_ROUND32.md](research/NARAYANAN_01_ROUND32.md). main was read-only checked and remains at \`f82d7321cad795548e12c22adcfe503092250e91\`; PR #5 remains open, Draft, unmerged; CRIM untouched. Issues #20–#25 were fetched directly, including full bodies and all comment pages; all remain open with zero comments. #26 does not exist. No issue comment/closure, external contact, reset, force-push or main write.
+
+### 32.1 General row-to-group collision flow
+
+For each zero-domino group g, let \(d_g=(2-C_g)_+\) be the additional aggregate target capacity required. For each qualified old-I row s, let \(a_s=W_I(s)-1\) be its actual row surplus, and let \(B_{sg}\) be the actual weight of its genuine collision edges into g. A simultaneous collision-edge reduction flow exists exactly when every group subset X satisfies
+\[
+\sum_{g\in X}d_g\le\sum_s\min\left(a_s,\sum_{g\in X}B_{sg}\right).
+\]
+This is the max-flow/min-cut condition for source-to-row capacities \(a_s\), row-to-group capacities \(B_{sg}\), and group demands \(d_g\). A saturating flow is distributed over actual collision edges; it frees aggregate capacity \(d_g\) in each group while removing at most \(W_I(s)-1\) from any old-I row. The two orientation rows are then assigned across that group's root targets in proportion to their actual residual capacities. Target groups are disjoint; a row shared across groups spends its budget only once.
+
+### 32.2 Unbounded C\(_{2m-1}\) plus b C4 family
+
+For any b>=4, set \(m=2b-2\), \(N=2m-1=4b-5\). Take selected \(F[Q]=C_N\), b disjoint induced C4 cycles \(R_j\), and four further induced odd cycles \(S_i\) of arbitrary odd lengths at least five. Make Q and every R_j a complete F-join; attach each S_i to the core by exactly one F bridge and no F edges to other S_h; choose Q as the canonical least odd-cycle support. F is connected and the family is unbounded.
+
+Every root target has \(H_I=1\): each C4 supplies eight qualified inverse identities, each of weight \(1/(8b)\), so each C4 contributes \(1/b\), and b cycles fill the column.
+
+For an old inverse row with triangle \(T=\{v,a,b'\}\), matching p plus the m-1 Q-v dominoes, and b-1 retained C4s, the normalization is \(A=2b/3\) and each I edge weighs \(1/(8b)\). Exact triangle-channel output count:
+\[
+4(m-1)+8+6=4m+10.
+\]
+The terms are root v borrowing Q dominoes; the other two triangle roots borrowing the two endpoint dominoes of Q-v; and all three triangle roots borrowing p. The four S_i channels have no legal I outputs because each has only one F bridge. Thus
+\[
+W_I=\frac{4m+10}{8b}=1+\frac1{4b},\qquad
+K_i=\frac{m+2}{2b}=1.
+\]
+Exactly two outputs per old-I row are genuine zero-domino collisions: root v borrowing p, with the two orientations of the newly created C4. Their total mass is
+\[
+B_s=\frac2{8b}=\frac1{4b}=W_I-1.
+\]
+All other I outputs fail the selected induced-cycle test.
+
+### 32.3 Exact common-cut flow and comparison
+
+For each target group g, the total incoming genuine collision mass is N, and \(d_g=2\). Each old-I row has \(a_s=B_s\), so for every subset X,
+\[
+\sum_s\min(a_s,B_s(X))=\sum_sB_s(X)=N|X|\ge2|X|=\sum_{g\in X}d_g.
+\]
+An explicit flow is \(f_{sg}=h_0B_{sg}\), \(h_0=2/N\). Every group receives exactly two units of released capacity, while each row loses \(h_0B_s< a_s\). The old-I edges into each target are reduced only by the fraction \(h_0\) on genuine collision edges; each target then has old load \(1-h_0\) and receives new load \(h_0\). Every row and column is valid.
+
+ROUND31's uniform row-edge truncation instead uses
+\[
+\sigma_s=1-\frac1{W_I(s)}=\frac1{4b+1}<h_0.
+\]
+It releases at most \(N\sigma_s=(4b-5)/(4b+1)<1\) over the group's N columns, below the required two. The collision-edge budget succeeds by targeting only the true collision edges. This is a strict improvement over ROUND31's uniform truncation.
+
+This family is **not** beyond ROUND27: ROUND27's exact target-local scaling also reduces the true collision edges by \(h_0\), and the row loss \(h_0B_s\) is below the row surplus. No source-domain expansion beyond ROUND27 is claimed.
+
+### 32.4 First remaining obligation
+
+The general cut criterion may succeed even when an individual row violates ROUND27's local inequality \(h_0B_s\le W_I(s)-1\), by shifting more reduction to other rows. But no actual qualified source family has yet been found where a row violates that local inequality while all group-subset cuts remain feasible. The C4 family has \(B_s=W_I(s)-1\), so it does not witness such a separation.
+
+Next task: construct or rule out a true ROUND27 obstruction satisfying the shared cut condition. If none exists, prove \(h_0B_s\le W_I(s)-1\) for every qualified row. No k=3 closure or arbitrary-n Narayanan theorem is claimed.
 
 No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
