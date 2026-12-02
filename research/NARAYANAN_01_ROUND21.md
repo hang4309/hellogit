@@ -224,3 +224,27 @@ Not proved:
 - the arbitrary-n Narayanan inequality.
 
 No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
+
+## 8. Three-odd cross-edge candidate: checked but not promoted
+
+The proposed \(k=3\) route with \(E=\varnothing\), \(L_i\le\ell\), and
+\(m\ge\Delta(G)+3\) suggests that a one-odd inverse source has at least
+\(m-1\) remaining 2-cycles and odd length at most \(2\ell+1\). The
+candidate P numerator bound
+\[
+4(m-1)(m-2-\Delta)
+\]
+would imply raw P row mass at least two if
+\[
+4(m-1)(m-2-\Delta)\ge2(14\ell+13),
+\]
+using \(D_*(L,3)=7L+6\le14\ell+13\). If every external S/C/P predecessor of a mixed target were such a qualified row and retained its round-5/8 edge cap, the complete old S/C/P load would be at most one half, leaving at least one half for the three-odd I layer.
+
+This is **not proved** for the actual current table. The inequality only controls the P contribution to the raw row; the following still need exact verification before it can be used:
+1. every S/C/P inverse identity really has the asserted \(m-1\) domino and odd-length bounds, including all alternate even-skeleton identities;
+2. its complete original \(q\) includes all row channels and is at least two after the correct \(D_*\) normalization;
+3. no such source is selected by the actual round-9 T2 transfer in a way that changes its edge to this target;
+4. modern A/P/B rows and independent-component extension do not enter the same target;
+5. all three-odd I rows and one-odd external rows are charged once in one column table.
+
+In particular, the bound \(1/2\) is not an established external-load estimate for \(k=3\). The first real missing item is a full inverse-spectrum and current-row ledger for a target containing a triangle, a second odd cycle of length at most \(2\ell+1\), a singleton root, and the retained even skeleton. The k>=5 theorem above deliberately avoids this collision because its target has at least four odd cycles; it does not solve this k=3 case.
