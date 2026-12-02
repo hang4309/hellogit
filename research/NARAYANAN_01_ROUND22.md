@@ -5,7 +5,7 @@ Date: 2026-12-02 (UTC+8). Research branch only. The arbitrary-n symmetric 0/1 Na
 ## 1. Remote baseline
 
 Round-22 started from verified HEAD
-\`03f4b1d1ee936ddb92b7e4e2711fd0413c9d8e63\`.
+`03f4b1d1ee936ddb92b7e4e2711fd0413c9d8e63`.
 HANDOFF, ROUND21, the one-odd S/C/P and I-layer manuscripts, the round-9 actual transfer record, and issues #20/#21 were checked. Both issues remain open; no new related issue was returned. PR #5 remains open, Draft, and unmerged.
 
 ## 2. A second positive operation: split one triangle
