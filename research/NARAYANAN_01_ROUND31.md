@@ -142,7 +142,7 @@ For every R with \(\kappa_R>1\), all its formal inverse edges are present in the
 \]
 This condition charges each even cycle only for its own legal inverse mass and its own source-row surplus. It does not assign the entire group deficit to every R, and it does not require all inverse rows to have \(K_i\ge3/2\).
 
-## 5. Explicit unbounded multi-E family crossing ROUND30 condition (30.5)
+## 5. WITHDRAWN AS ROUND25 SOURCE: formal 45-C4 complete-F-join calculation (creates F-triangles)
 
 Take:
 - \(Q=C_{189}\), so \(N=189,m=95\);
