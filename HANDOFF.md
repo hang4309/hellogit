@@ -913,9 +913,9 @@ The post-publication issue search surfaced **Issue #22**, which was not present 
 
 ### Round-25 audit correction: V-column and historical claims
 
-- ROUND16's statement that V columns have zero qualified old I load by a ROUND14 exclusion is unsupported; ROUND14 contains no such proof. ROUND16 has been corrected to mark it unproved.
-- ROUND17/18's later attempt gives \(S=P=0\), \(C=4/(7e-1)\), but the inference \(K=0\) from \(r_s/L>1\) is not justified by the displayed original-\(\Gamma\) formula. Accordingly the \(e\ge180\) and \(e\ge18\) local K5 completion statements are conditional, not unconditional theorems, until the V source is excluded or its actual load is bounded.
-- ROUND17's three C slots are formal inverse identities, all non-qualified because \(\Gamma=4/(7e-1)<1\); they are not three qualified C rows. Counting them in the 17/18-slot residual estimate is only a conservative formal overcount.
+- At the Round-25 audit point, ROUND16's citation to a ROUND14 V-column exclusion was unsupported; ROUND16 was downgraded. ROUND26 has now supplied the full two-type original-\(\Gamma\) proof in ROUND16 and ROUND18 §4.1, closing this fixed-carrier gap.
+- At the Round-25 audit point, ROUND17/18's \(K=0\) inference was not justified in the written record. ROUND26 now derives it for the V-R inverse from \(r_s\ge2(e-3)>e-1\), and separately excludes the V-C4 inverse by \(K\le6(e-1)/(7e-4)\), \(C\le e/(7e-1)\). The \(e\ge180\) and \(e\ge18\) local K5 results are strict for the specified R14 carrier only.
+- The three mixed-P C slots are formal identities whose domino is in S. ROUND17 §2.2 now excludes them by \(K\le6(e-1)/(7e-4)\), \(C\le4/(7e-1)\), \(S=P=0\), hence \(\Gamma<1\); the R-pair \(r_s\) bound is not used. Counting all three in the 17/18-slot residual estimate remains a conservative overcount.
 - ROUND19 V-edge normalization is corrected: its old C4 belongs in \(\Phi\), giving \(\Phi=2/3+e/[2(e-1)]=(7e-4)/[6(e-1)]\) and edge weight \(3/[2(7e-4)]\), not \(1/(2e)\). ROUND19's \(7d_B+5\) estimate is an old S/C/P-only sub-bound; it does not include modern or cross-fiber current rows. Its multi-fiber theorem assumes the full actual external load \(\le1/4\) directly.
 
 
