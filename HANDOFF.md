@@ -480,7 +480,7 @@ No Lean/Lake/CI was run. Issue #20 remains open. PR #5 remains open, Draft, and 
 
 ## Round 14 — 2 December 2026
 
-Round-14 started from verified remote HEAD `7292908bdc2cd239924956c0974a1f0823a12f61`. Issue #21 remains open although the round-12/HANDOFF formatting defects it reported are repaired in the branch. Issue #20 remains open. PR #5 remains Draft and unmerged. No issue comment, external contact, main or CRIM change was made.
+Round-14 started from verified remote HEAD `7292908bdc2cd239924956c0974a1f0823a12f61`. Issue #21 remains open. The control character in the research copy of ETA_ZERO_D_COVERAGE is repaired in Round 25; the frozen author snapshots retain their original control characters and are annotated by the Round-25 audit sidecar. Escaped-backtick defects reported in #22 are separately audited there. Issue #20 remains open. PR #5 remains Draft and unmerged. No issue comment, external contact, main or CRIM change was made.
 
 Full record: [NARAYANAN_01_ROUND14.md](research/NARAYANAN_01_ROUND14.md).
 
@@ -517,6 +517,8 @@ Round-15 started from verified HEAD `4d1c3e5e6cdfd2f9ba945d2a2ee685e88effd5c5`. 
 
 ### 15.1 Full shared-flow clearing for the Hamilton-path high-z carrier
 
+**WITHDRAWN — invalid per-fixed-row matching count; see Round 16 correction.** The three S-matchings are three different source rows, not three choices within one row. The 12-target claim and all consequences in this subsection are not valid.
+
 Keep the round-14 carrier \(F[R]=C_e\), \(F[S]=K_5\), \(e=6k\ge18\), with the ten G-cross-edges \(s_jr_{2j-2},s_jr_{2j}\). Let Z be all original-\(\Gamma\)-qualified D/I ancestors of the local K5 D columns. Every such source has \(S=C=0\), \(K\ge2-14/e>1\), and non-I mass \(\eta\le24/(7e-1)<1\).
 
 For every D source, choose each of the three S-matchings, each of its two S-pairs, release the even endpoint of the removed consecutive R pair, and make the triangle from the odd endpoint and the selected S-pair. The odd R endpoint has no G-cross-edge to S, so all these triangles are legal. Both orientations give 12 distinct mixed P targets per source. Each target has exactly one predecessor in Z.
@@ -541,7 +543,7 @@ The note proves a sufficient lower bound for \(c_Z(t)\), **not its exact numeric
 
 ### 15.2 Evidence and next obligation
 
-Strict analytic: original Gamma qualification for Z; 12 private legal P outputs per D row; \(c_Z(t)\ge e/(7e-1)>1/12\); a recoverable \(1/12\)-per-target full-row flow; local K5 completion with zero external occupation.
+**WITHDRAWN.** The listed 12-target count, residual-capacity conclusion and 1/12 full-row flow are invalid; do not use them as evidence. The corrected count and later replacement analysis are in ROUND16–ROUND18, subject to the V-column audit noted below.
 
 Inherited finite evidence: the fixed K5 1,440 min-cut certificate only verifies that fixed 44-by-45 kernel.
 
