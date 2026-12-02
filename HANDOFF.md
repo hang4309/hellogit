@@ -751,3 +751,56 @@ Strict analytic: the three-channel I forward construction; the \(K_3\) row lower
 Conditional extension: arbitrary E and partial Q_i-M cross edges when \(K_3\ge1\) and no component-extension row enters the target spectrum.
 
 Not proved: three-odd sources with F-edges between odd supports (S/C competitors survive); short retained odd cycles 3/5 (modern/P traffic); \(K_3<1\); four or more odd cycles; nonempty residual paths; or the arbitrary-n conjecture. No finite graph-order enumeration was used. No Lean/Lake/CI was run; no new result was formalized.
+
+
+## Round 21 — 2 December 2026: arbitrary odd count k>=5 and short odd cycles
+
+Round-21 started from verified HEAD \`644950fd0aa8d94d83f9a2fb7b89e8a7ebf0d52d\`. Full proof: [NARAYANAN_01_ROUND21.md](research/NARAYANAN_01_ROUND21.md). Issues #20/#21 remain open; PR #5 remains Draft/unmerged. No issue comment, external contact, main or CRIM change.
+
+### 21.1 Unbounded k-odd I-layer theorem
+
+Let k>=5 be odd. Sources have k disjoint directed odd cycles \(Q_i\), each of arbitrary odd length \(L_i\ge3\), any family E of long even cycles, and a matching M of m>=1 2-cycles. Odd supports are unlabelled; edges between distinct odd supports are arbitrary. For each i, root, borrowed 2-cycle, two cross-connection patterns and two orientations, apply the established I operation, retaining the other k−1 odd cycles.
+
+With \(\Phi(E)=\sum_{R\in E}|R|/[2(|R|-1)]\), set
+\[
+A_i=\Phi(E)+(L_i+1)/(2L_i),\qquad
+w_I(s,t)=1/(4L_iA_i).
+\]
+If \(r_i=e_G(V(Q_i),V(M))\), the existing degree estimate gives the single combined row lower bound
+\[
+K_k(s)=\sum_{i=1}^k\frac{\max(0,m-r_i/L_i)}{A_i}.
+\]
+Thus \(K_k(s)\ge1\) is sufficient for a full source row.
+
+For a target with k−1 actual odd cycles and long even-cycle family \(E_t\), each actual even cycle R can be the new I cycle. Its inverse count is at most \(2|R|\); the source normalization is \(\Phi(E_t)\). Summing all possible R once gives
+\[
+\operatorname{load}_I(t)\le
+\sum_{R\in E_t}\frac{|R|}{2(|R|-1)\Phi(E_t)}=1.
+\]
+There is no factor k: the k−1 retained odd cycles are unlabelled actual cycles, and the consumed source cycle is reconstructed from the singleton root and the chosen actual R.
+
+For k>=5, the target has at least four odd cycles. The old one-odd S/C/P sources and modern A/P/B sources produce at most two odd cycles, so they cannot enter this target spectrum. MAIN is all-even. In the explicit family below F is connected, excluding the independent-odd-component extension. All k-odd I inverse sources, including rows not selected by \(K_k\ge1\), are already counted in the same column sum.
+
+### 21.2 Explicit unbounded graph domain with triangles and arbitrary inter-odd cross edges
+
+Take E empty, any m>=1, all Q_i-M cross pairs in F, and arbitrary edges or nonedges in F between distinct odd supports. F is connected. Each \(L_i\ge3\), so \(A_i=(L_i+1)/(2L_i)\le2/3\), and \(r_i=0\). Hence
+\[
+K_k(s)=m\sum_i\frac{2L_i}{L_i+1}\ge\frac32km\ge\frac{15}{2}.
+\]
+This is a strict unbounded Hall theorem for every odd k>=5, including triangles and 5-cycles, with arbitrary F cross-edges between the odd supports. It extends round 20 beyond three long pairwise-anticonnected odd cycles and is not a K5 example or a finite-order sweep.
+
+More generally arbitrary E and partial Q_i-M adjacency are allowed conditionally when \(K_k(s)\ge1\) and F is connected.
+
+### 21.3 The three-odd cross-edge/short-cycle collision remains open
+
+The proposed k=3 P-row route is recorded but not promoted. Under the suggested bounds \(L_i\le\ell\), \(m\ge\Delta(G)+3\), the expression \(4(m-1)(m-2-\Delta)\) would give raw P mass at least two if it exceeds \(2(14\ell+13)\), using \(D_*(L,3)=7L+6\). But this alone does not prove that every actual external S/C/P inverse row has original q>=2, that no round-9 T2 transfer increases its target edge, or that modern A/P/B and component-extension traffic are absent. The \(1/2\) external-load claim is therefore **unproved**.
+
+First remaining obligation: enumerate the complete inverse spectrum for a target with a triangle, a second odd cycle of length at most \(2\ell+1\), a singleton root and the retained even skeleton; then verify original \(\Gamma\), full q, actual T2 selection and modern/component traffic in one current table. The k>=5 result avoids this collision because it retains at least four odd cycles; it does not solve k=3.
+
+### 21.4 Evidence boundary
+
+Strict analytic: combined \(K_k\) row bound; inverse count \(2|R|\) per actual even cycle; common column load <=1; no factor k; old one-odd/modern spectrum exclusion for k>=5; explicit unbounded family with triangles, arbitrary odd lengths and arbitrary inter-odd F edges.
+
+Conditional: arbitrary E/partial Q_i-M when \(K_k>=1\) and F connected.
+
+Not proved: k=3 with cross-edges and short cycles; zero 2-cycles; \(K_k<1\); nonempty residual paths; arbitrary-n Narayanan inequality. No finite graph-order enumeration was used. No Lean/Lake/CI was run; no new result was formalized.
