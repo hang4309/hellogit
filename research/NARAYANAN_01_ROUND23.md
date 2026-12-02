@@ -5,7 +5,7 @@ Date: 2026-12-02 (UTC+8). Research branch only. The arbitrary-n symmetric 0/1 Na
 ## 1. Remote baseline
 
 Round-23 started from verified branch HEAD
-\`579b9eda0eb8584a779189037886d192a5d0d473\`.
+`579b9eda0eb8584a779189037886d192a5d0d473`.
 HANDOFF, ROUND22, ROUND21, the sign/cycle identity records and issues #20/#21 were checked. Both issues remain open; no new related issue was returned. PR #5 remains open, Draft, and unmerged.
 
 ## 2. A zero-domino operation on a chordless odd cycle
