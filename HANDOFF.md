@@ -564,3 +564,14 @@ The round-14 Hamilton-path carrier, \(z_s\ge e-4\), original-\(\Gamma\) qualific
 Round-16 repair attempt: if the even endpoint of the removed R pair is outside \(\{r_0,r_2,r_4,r_6,r_8,r_{10}\}\), swapping the released endpoint may give 8 private mixed targets for that fixed row. The bad-slot count is at most 12 per root (not per whole fiber), hence at most \(5\cdot12\cdot3\cdot2=360\) bad D identities. The proposed \(180/e\) residual D-load bound is **conditional** on proving every such bad row's actual I-edge weight is at most \(1/(2e)\). This inequality has not yet been established. The good-row \(1/8\) flow also still requires a verified full external inverse inventory and a correct shared residual bound for the swapped targets. Do not treat this attempted repair as a theorem.
 
 No Lean/Lake/CI was run. PR #5 remains Draft; main and CRIM untouched.
+
+
+## CRITICAL ROUND-15 WITHDRAWAL + ROUND-16 REPAIR STATUS
+
+The round-15 \(1/12\)-per-target full-row flow is **invalid**: a fixed D row has one fixed matching, so it has only four targets in the fixed-even-endpoint construction, not twelve. The other two matchings are different source rows. The original round-15 full-clearing conclusion is withdrawn. See corrected [ROUND15](research/NARAYANAN_01_ROUND15.md).
+
+Round 16 proves a corrected combinatorial fact: when the even endpoint of a valid removed R pair is outside \(E_0=\{r_0,r_2,r_4,r_6,r_8,r_{10}\}\), both endpoints can be released. For each fixed D row this gives \(2\) S-pair choices × \(2\) release choices × \(2\) triangle orientations = **8** private mixed P targets. There are at most 12 bad cutoffs per root, hence at most 360 bad D rows total. The I-degree lower bound \(d_I\ge4e-28\ge2e\) gives an at-most \(1/(2e)\) I-edge weight at the round-8 non-I-priority stage, and therefore a conditional bad-row D load bound \(180/e\).
+
+The 8-target flow at weight \(1/8\) is **not yet proved feasible**: after round-9 T2 amplification, old S/C/P edges can exceed \(1/D_*\). The round-15 estimate \(c_Z(t)\ge e/(7e-1)\) cannot be reused without auditing each actual inverse source's original \(\Gamma\) and full current weight. The first live issue is the exact current S/P inverse inventory for a good mixed target and its shared residual \(c_{Z_{\rm good}}(t)\). If this is not enough, use a shared capacitated Hall test on the full good-row/target graph rather than assuming private columns have spare capacity.
+
+The round-14 Hamilton-path carrier and its original-qualified post-round-8 overload remain valid. No post-round-9 obstruction or full local clearing theorem has been established. The arbitrary-n conjecture remains open. No Lean/Lake/CI was run. PR #5 remains Draft; main and CRIM untouched.
