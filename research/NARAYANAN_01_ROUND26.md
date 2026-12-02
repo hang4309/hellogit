@@ -5,7 +5,7 @@ Date: 2026-12-02 (UTC+8). Research branch only. The arbitrary-n symmetric 0/1 Na
 ## 1. Remote baseline and issue state
 
 Round-26 started from verified branch HEAD
-\`845b001e40bc1a846249695129b22c3299da6003\`.
+`845b001e40bc1a846249695129b22c3299da6003`.
 HANDOFF, ROUND25, ROUND17–19, ROUND13–14, and the original round-5 joint S/C/P/I formulas were read. Issues #20–#24 remain open; no issue was commented on or closed. PR #5 remains open, Draft, unmerged. main and CRIM are untouched.
 
 ## 2. Fixed R14 carrier: complete classification of V-column I inverses
