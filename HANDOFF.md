@@ -427,31 +427,52 @@ A valid parity-sensitive refinement of the near-complete proof gives `N_s/T <= 2
 No Lean/Lake/CI was run. Issue #20 remains open. PR #5 remains Draft. No main, CRIM, PR #5, issue, email, or external-contact action was taken.
 
 
+
 ## Round 13 — 2 December 2026
 
-Round-13 started from remote HEAD \`eb15553c6fb1987b18d47d4162a7d7cc377e8fb3\`. The malformed TeX and control-character/parenthesis defects in the round-12 Markdown were repaired; see [corrected round-12 note](research/NARAYANAN_01_ROUND12.md) and [round-13 record](research/NARAYANAN_01_ROUND13.md).
+Round-13 started from remote HEAD \`eb15553c6fb1987b18d47d4162a7d7cc377e8fb3\`. The malformed TeX/control-character defects in the round-12 Markdown and the malformed parentheses in this HANDOFF paragraph were repaired. See [corrected round-12 note](research/NARAYANAN_01_ROUND12.md) and [round-13 record](research/NARAYANAN_01_ROUND13.md).
 
-### 13.1 Exact result for the round-12 Z-spaced carrier
+### 13.1 Original round-12 Z-spaced carrier: excluded
 
-For the carrier \(F[R]=C_e\), \(F[S]=K_5\), \(N_F(s)\cap R=Z=\{r_0,r_3,\ldots\}\), every formal old odd cycle \(Q_{v,i}\) has all its chords incident to its unique S-root \(v\). The two S-splitting chords have disjoint endpoints, hence \(S(Q_{v,i})=0\).
+For \(F[R]=C_e\), \(F[S]=K_5\), \(N_F(s)\cap R=Z=\{r_0,r_3,\ldots\}\), all chords of each formal \(Q_{v,i}\) are incident with its unique S-root. Hence the two disjoint closing chords for an S-split cannot both exist, so \(S=0\).
 
-- D ancestor: \(r_s=2(e-3)\), \(u_s=0\), \(A_s=e/[2(e-1)]\), \(K=2(e+3)/e\), \(P=24/(7e-1)\), so \(\Gamma_D=2+6/e+24/(7e-1)>1\). These are genuine old O sources.
-- V ancestor: \(K=P=0\), \(C=4/(7e-1)\), so \(\Gamma_V=4/(7e-1)<1\). All formal V ancestors are excluded.
-- D source counts: \(d_I=8e-6\), \(d_P=24\), \(\eta=24/(7e-1)\). After round-8 non-I priority, each actual I edge has weight \((1-\eta)/d_I\). The fixed fiber has \(30e\) D ancestors under the established two-orientation convention; even the conservative one-orientation count \(15e\) gives external D charge \(15e(1-\eta)/(8e-6)>1\) for every \(e=6k\ge12\).
+For D ancestors, \(r_s=14e/3-14\), \(u_s=8\), \(K=P=0\), and \(\Gamma_D=0<1\). For V ancestors, \(K=P=0\), \(C=4/(7e-1)\), hence \(\Gamma_V<1\). All formal old I ancestors fail original qualification. No other current family enters the local V/D spectra, so the full external occupation is \(\mathcal H=0\). The round-10 mixed local budget covers all 44 P/B rows. Do not reuse this Z-spaced carrier as an overload example.
 
-Thus this is a genuine post-round-8 local D overload, not an artifact of formal slots. The B sources still have \(\Xi=0\). The round-9 sufficient whole-row transfer certificate from its 24 P outputs is \(W_{\rm cert}=8/19+16/(7e-1)<1\), so that particular full-row clearing criterion does not apply. This is not a proof that the complete \(c_Z\) residual network has no larger joint flow. The exact shared \(c_Z\) calculation remains open; do not call this a counterexample to the original inequality.
+### 13.2 Replacement carrier: complete S-R join
 
-### 13.2 K5 deleted-column robustness
+Use \(F[R]=C_e\), \(F[S]=K_5\), and **all** S-R edges in F, with \(e=6k\), \(k\ge2\). Then \(z_v=e\), and the B sources still have \(\Xi=0\), because the exact J inverse formula requires R-chords of cyclic distance two or three, absent from the chordless cycle.
 
-In the fixed 44-row/45-column local relation, every column has 12 incident rows. After deleting a column and its 12 incident rows, the remaining 32 rows and 44 columns satisfy \(|N(X)|\ge |X|+9\) for every nonempty X. The fixed relation was checked by 1,440 forced min-cut calculations (45 deleted columns times 32 forced-in rows); minimum surplus is 9. This is a finite check of the fixed K5 kernel only, not graph-order enumeration or Lean/CI. It implies Hall survives deletion of any further eight columns. The proposed \(H\le1+\delta\) sufficiency for arbitrary fractional diversion is not yet proved; only the total-capacity necessity is immediate.
+For D ancestors, \(r_s=2(e-3)\), \(u_s=0\), \(A_s=e/[2(e-1)]\), \(K=2(e+3)/e\), \(P=24/(7e-1)\), and
+\[
+\Gamma_D=2+\frac6e+\frac{24}{7e-1}>1.
+\]
+They are genuine old O sources. V ancestors have \(\Gamma_V=4/(7e-1)<1\) and are excluded.
 
-### 13.3 Near-complete strict theorem
+The exact D-source degrees are \(d_I=8e-6\), \(d_P=24\), and \(\eta=24/(7e-1)\). After round-8 non-I priority each actual I edge has weight \((1-\eta)/d_I\). There are \(30e\) D ancestors under the two-orientation convention, so their D-column occupation is
+\[
+\mathcal H_D=\frac{30e}{8e-6}\left(1-\frac{24}{7e-1}\right)>1.
+\]
+Even the conservative one-orientation count \(15e\) gives a value above one for every \(e\ge12\). This is a genuine original-Gamma-qualified local overload after round-8 priority.
 
-The proposed \(3n/7\) tail comparison had an invalid exponential-base replacement. A corrected proof uses a \(9n/20\) split and a negative-dependency coupling for forbidden adjacency events. It proves, for \(d=\Delta(\overline G)\ge2\) and \(n\ge12d+16\),
+There are 24 P outputs and no S/C outputs. The round-9 sufficient whole-row transfer certificate is
+\[
+W_{\rm cert}=\frac8{19}+\frac{16}{7e-1}<1.
+\]
+This only says that the named sufficient clearing certificate does not apply. It does **not** prove that the full \(c_Z(t)/d_Z(t)\) residual capacity is insufficient. If \(W_{\rm cert}\) were the exact alternative-row capacity, the partial-release residual D charge would still exceed one, but that statement is conditional. The first live obligation is to compute exact \(c_Z\) on all 24 P targets with all shared old and modern rows charged once, then solve the complete residual flow/cut.
+
+### 13.3 K5 deleted-column robustness
+
+For the fixed 44-row/45-column local relation, every column has 12 predecessors. Deleting one column and its 12 incident rows leaves 32 rows and 44 columns, with \(|N(X)|\ge |X|+9\) for every nonempty X. This was checked by 1,440 forced min-cut calculations (45 deleted columns × 32 forced-in rows); minimum surplus is 9. A reproducible fixed-kernel checker is [k5_expansion_check.py](audit/narayanan01/round13/k5_expansion_check.py). This is a finite fixed K5 check, not ambient graph enumeration or Lean/CI verification.
+
+It implies Hall survives deletion of any further eight columns. It does not by itself prove \(H\le1+\delta\) sufficiency for arbitrary fractional nonlocal diversion \(\delta\). The total-capacity inequality is necessary; sufficiency needs a compatible fractional-flow construction.
+
+### 13.4 Near-complete strict theorem
+
+The round-12 \(3n/7\) tail comparison used an invalid exponential-base replacement. A corrected proof uses a \(9n/20\) split and a negative-dependency coupling for forbidden adjacency events. It proves, for \(d=\Delta(\overline G)\ge2\) and \(n\ge12d+16\),
 \[
 \operatorname{per}(I+\operatorname{Adj}(G))-H(G)
 \ge \frac1{45}e^{-38d/17}|E(\overline G)|(n-2)!>0.
 \]
-For \(d=0\), equality holds; for \(d=1\), the signed complement-cycle expansion has only even-support cycle collections, so the inequality also holds. The proof and all constants are in [round-13 record](research/NARAYANAN_01_ROUND13.md). This is a proved graph range, not the arbitrary-graph theorem.
+For \(d=0\), equality holds; for \(d=1\), the signed complement-cycle expansion has only even-support cycle collections, so the inequality also holds. This is a proved graph range, not the arbitrary-graph theorem. Full derivation and constants are in the [round-13 record](research/NARAYANAN_01_ROUND13.md).
 
 No Lean/Lake/CI was run. Issue #20 remains open. PR #5 remains open, Draft, and unmerged. No main, CRIM, PR #5, issue, email, or external contact action was taken.
