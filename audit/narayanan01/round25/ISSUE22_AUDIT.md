@@ -1,18 +1,18 @@
 # Round-25 audit sidecar for GitHub Issue #22 (and linked #21 findings)
 
-Date: 2026-12-02. Branch: \`narayanan-01-20261201\`. This is a read/repair audit only. Issue #22 remains open and was not commented on or closed.
+Date: 2026-12-02. Branch: `narayanan-01-20261201`. This is a read/repair audit only. Issue #22 remains open and was not commented on or closed.
 
 ## Item-by-item disposition
 
 ### A. Escaped backticks and control characters
 - Fixed all literal backslash-backtick sequences in ROUND12–ROUND24 and HANDOFF.
-- Verified those files have zero literal \`\\\`\` occurrences and zero U+0008/U+000C/U+000D control characters.
-- Fixed the mutable research copy \`research/NARAYANAN_01_ETA_ZERO_D_COVERAGE.md\` at the reported old line 323.
+- Verified those files have zero literal `\\`` occurrences and zero U+0008/U+000C/U+000D control characters.
+- Fixed the mutable research copy `research/NARAYANAN_01_ETA_ZERO_D_COVERAGE.md` at the reported old line 323.
 - The four frozen author snapshots retain one original control character each, deliberately unchanged:
-  - \`audit/narayanan01/round10/bridge/j/frozen-v1/ETA_ZERO_J_BOUND.author.md\` (old line 201, U+000C);
-  - \`audit/narayanan01/round10/bridge/ETA_ZERO_D_COVERAGE.author.md\` (old line 323, U+000D);
-  - \`audit/narayanan01/round10/bridge/frozen-v1/ETA_ZERO_D_COVERAGE.author.md\` (old line 317, U+000D);
-  - \`audit/narayanan01/round10/bridge/frozen-v1/j/frozen-v1/ETA_ZERO_J_BOUND.author.md\` (old line 201, U+000C).
+  - `audit/narayanan01/round10/bridge/j/frozen-v1/ETA_ZERO_J_BOUND.author.md` (old line 201, U+000C);
+  - `audit/narayanan01/round10/bridge/ETA_ZERO_D_COVERAGE.author.md` (old line 323, U+000D);
+  - `audit/narayanan01/round10/bridge/frozen-v1/ETA_ZERO_D_COVERAGE.author.md` (old line 317, U+000D);
+  - `audit/narayanan01/round10/bridge/frozen-v1/j/frozen-v1/ETA_ZERO_J_BOUND.author.md` (old line 201, U+000C).
   These are frozen evidence, not the current research source. This sidecar is the adjacent annotation requested by Issue #21.
 
 ### B. False “#21 fixed” statement
