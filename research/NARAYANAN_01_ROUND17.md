@@ -180,11 +180,9 @@ columns is at most
 \[
 H_{\rm bad}\le\frac{360}{2e}=\frac{180}{e}.
 \]
-The 30 local V columns were claimed to have no qualified old I occupation. The triangle + e-cycle + one-2-cycle identity is globally low-row excluded. For the \((e-1)\)-odd + 4-cycle + one-2-cycle identity, the note records the candidate values \(K=S=P=0\), \(C=4/(7e-1)<1\), but does not derive the original \(K\) term from the full qualification formula. **Treat exclusion of this V source as unverified.**
+The 30 local V columns are now closed by the exact two-type inverse audit in ROUND18 §4.1: choosing the new I cycle to be R gives \(K=0\), \(S=P=0\), \(C=4/(7e-1)\), hence \(\Gamma<1\); choosing the new I cycle to be \(C_4\) gives \(K\le6(e-1)/(7e-4)\), \(S=P=0\), \(C\le e/(7e-1)\), hence \(\Gamma<1\). No qualified old-I V ancestor remains. Other current families are spectrum-excluded as recorded in ROUND18 §4.1.
 
-For \(e\ge180\), \(H_{\rm bad}\le1\). After the good-row flow, the external occupation of the 15 D columns is at most one. This does not bound the 30 V columns; their formal V I-ancestor remains unverified as stated above. The fixed K5 conditional fractional-flow theorem applies
-with \(\delta=0\), completing all 44 local P/B rows on the
-44-by-45 relation. Thus, **conditional on the V-column zero-occupation premise being independently proved**, the K5 local P/B pool is covered for every \(e=6k\ge180\). This is not an unconditional local-completion theorem until the V-source original-\(\Gamma\) calculation is supplied.
+For \(e\ge180\), \(H_{\rm bad}\le1\). After the good-row flow, the external occupation of the 15 D columns is at most one, and the 30 V columns have zero qualified external old-I occupation. The fixed K5 fractional-flow theorem therefore completes all 44 local P/B rows on the 44-by-45 relation. Thus the round-17 \(e\ge180\) local-completion result is now **strict for the specified Hamilton-path carrier**. It is not a theorem for arbitrary high-degree K5 fibers or all Hamilton-path graphs.
 
 This is a strict analytic result for the stated graph family and
 parameter range. It is not a theorem for all Hamilton-path graphs,
@@ -200,7 +198,7 @@ Strictly proved in this round:
   flow;
 - at most 360 bad rows and their \(180/e\) D-load bound at the
   unchanged round-8 priority weights;
-- conditional local K5 completion for this carrier when \(e\ge180\), subject to the V-source qualification gap.
+- local K5 completion for the specified carrier when \(e\ge180\), with the V-source gap closed by ROUND18 §4.1 / ROUND26; no general high-degree-fiber theorem follows.
 
 Conditional / not proved:
 - improving the \(e\ge180\) threshold by using bad rows' remaining
