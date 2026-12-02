@@ -1397,9 +1397,7 @@ This family is **not** beyond ROUND27: ROUND27's exact target-local scaling also
 
 ### 32.4 First remaining obligation
 
-The general cut criterion may succeed even when an individual row violates ROUND27's local inequality \(h_0B_s\le W_I(s)-1\), by shifting more reduction to other rows. But no actual qualified source family has yet been found where a row violates that local inequality while all group-subset cuts remain feasible. The C4 family has \(B_s=W_I(s)-1\), so it does not witness such a separation.
-
-Next task: construct or rule out a true ROUND27 obstruction satisfying the shared cut condition. If none exists, prove \(h_0B_s\le W_I(s)-1\) for every qualified row. No k=3 closure or arbitrary-n Narayanan theorem is claimed.
+ROUND33 closes this proposed obstruction under ROUND25's triangle-free-F hypothesis: it proves \(W_I(s)-K_k(s)\ge B_s\), hence \(h_0B_s\le W_I(s)-1\) for every qualified row. Thus no true ROUND27-failing row exists in this source class, and the shared-cut criterion cannot produce a strict source-domain expansion there. The C4 complete-F-join example is separately inadmissible because it creates triangles. See ROUND33 §3–5. The k=3 ledger and arbitrary-n Narayanan theorem remain open.
 
 No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
 
