@@ -1261,7 +1261,7 @@ Under this condition and m>=8, the same successful/deficient hybrid allocation p
 
 ### 30.4 Comparison and novelty boundary
 
-No new source-domain inclusion beyond ROUND25/27 is claimed. The touched rows have \(K_k\ge3/2\), which exceeds ROUND25's \((2m-1)/(2m-3)\) threshold for m>=8; ROUND27's exact target-local scaling also preserves them. ROUND30's gain is allocation quality: successful groups leave every old I edge unchanged, while only deficient-group columns are scaled. The multi-E statement is conditional on the explicit m/\(\Phi(E)\) inequality.
+No new source-domain inclusion beyond ROUND27 is claimed. The touched rows have \(K_k\ge3/2\), exceeding ROUND25's high-margin threshold for m>=8, so ROUND25 covers those touched rows; however ROUND25 does not include untouched low-margin ROUND21 rows, which this hybrid flow keeps unchanged. ROUND27's exact target-local scaling already covers the same full source domain: untouched rows need only \(K_k\ge1\), while touched rows retain at least \((1-h_0)K_k\ge13/10>1\). ROUND30's gain is allocation quality: successful groups leave every old I edge unchanged, while only deficient-group columns are scaled. The multi-E statement is conditional on the explicit m/\(\Phi(E)\) inequality.
 
 First remaining obligation: remove or weaken condition (30.5) for multi-E, and handle deficient groups whose actual inverse channels do not force sufficient row margin. No universal group-capacity-two theorem or arbitrary-n Narayanan proof is obtained.
 
