@@ -117,7 +117,8 @@ Strictly proved:
 Not proved:
 - the full current post-round-9 external inverse weights for every one of the eight target orbits;
 - \(c_{Z_{\rm good}}(t)\ge1/8\);
-- the V-column zero-occupation assertion (the cited ROUND14 proof does not exist);\n- that later operations preserve the stated \(1/(2e)\) cap on bad-row I edges;
+- the V-column zero-occupation assertion (the cited ROUND14 proof does not exist);
+- that later operations preserve the stated \(1/(2e)\) cap on bad-row I edges;
 - the resulting \(e\ge180\) clearing theorem, which also depends on the unproved V-column premise;
 - a universal structural theorem for arbitrary high-degree K5 pools;
 - the original arbitrary-n inequality.
