@@ -5,7 +5,7 @@ Date: 2026-12-02 (UTC+8). Research branch only. The arbitrary-n symmetric 0/1 Na
 ## 1. Remote baseline
 
 Round-17 started from verified HEAD
-\`82e1fd2ca84270ba0c48b2149d0112dacd7fa848\`.
+`82e1fd2ca84270ba0c48b2149d0112dacd7fa848`.
 HANDOFF, ROUND16, the round-9 T2 transport manuscripts, and issues #20/#21
 were checked. Both issues remain open; PR #5 remains Draft/unmerged.
 
