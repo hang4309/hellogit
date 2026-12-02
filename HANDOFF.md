@@ -411,3 +411,17 @@ Read this file first, then fetch current `main`, branch `crim4-staircase-sg-2026
 
 `Read HANDOFF.md, verify the latest GitHub branch/PR/CI state, then continue CRIM T-family positive-Grundy proofs from CRIM4_T_FAMILY_OPTION_AUDIT.md. Start with the Q family; prove it symbolically, not by extending finite tables. Keep PR #5 Draft.`
 
+
+
+## Round 12 continuation — 2 December 2026
+
+The exact branch head at round-12 start was the requested round-11 SHA `26f19e6674171fdc42bc3301c52000016b836506`; no round-11 mathematical commit was missing. See [round-12 note](research/NARAYANAN_01_ROUND12.md) for the full candidate and estimates.
+
+A real connected unbounded K5 carrier was specified: `e=6k`, `F[R]=C_e), `F[S]=K5), and every vertex of S is joined in F to `Z={r_0,r_3,...,r_{e-3}}`. It has `z_v=e/3) for all five roots and passes the high-z necessary screen. Its B sources have actual J-degree zero because Z has no pair at cyclic distance one or two; hence `Xi=0`, and the connected F has no independent odd component for the old component extension. This is a genuine B outside B*, but it is **not yet proved uncovered after I/D**.
+
+The formal ancestor inventory is 10e D identities and 20e V identities before the original Gamma filter. The exact charge is still the round-11 formula
+`H=(1/(2e)) sum A_D + (3/(2(7e-4))) sum A_V`, with only original-Gamma-qualified, positive-current-I ancestors counted. No lower bound `H>1` has been established. The first live obligation is the exact Gamma/q/current-multiplier ledger for these 30e formal identities, followed by full c_Z release if a true overload remains.
+
+A valid parity-sensitive refinement of the near-complete proof gives `N_s/T <= 2q/(1-q^2) exp(m/[L(L-d)])`; for `n>=12d+16` this is strictly below `8/9`. This only improves the small-support negative part. The positive baseline lemma still requires `N=n-2>=24d+2`; the attempted 5Nd lopsided-conflict estimate was invalid because overlapping-position events sharing the same assignment can be compatible. No coupling or improved baseline lemma was proved, so `n>=12d+16` is **not** a theorem. The complete derivation and failure diagnosis are in the round-12 note.
+
+No Lean/Lake/CI was run. Issue #20 remains open. PR #5 remains Draft. No main, CRIM, PR #5, issue, email, or external-contact action was taken.
