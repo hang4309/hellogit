@@ -88,10 +88,12 @@ Classify the external inverse identities:
    and a 2-cycle or three 2-cycles. So it is not T2-selected.
 2. **C:** the three triangle-edge insertions have source signature
    \((e-1)\)-odd + 4-cycle + one 2-cycle. Their odd-cycle chords
-   all meet their unique S-root, hence their S output count is zero.
-   They are not selected for the old-I-to-S transfer. The possible
-   long-cycle insertion has triangle + even e-cycle + one 2-cycle;
-   the existing global low-row lemma excludes its entire row from O.
+   all meet their unique S-root, so S=0. In fact \(m=1\) and
+   \(r_s\ge2(e-3)\), hence \(K=0\); also \(P=0\) and
+   \(C=4/(7e-1)\). Thus \(\Gamma=4/(7e-1)<1\): these are formal
+   C inverse identities, not qualified old rows. The possible
+   long-cycle insertion is the globally low-row-excluded triangle
+   + even e-cycle + one-2-cycle source.
 3. **P:** one of the three pairings is the selected D row. The other
    two have mixed R-S matching pairs. Their odd-cycle chords again
    all meet their unique S-root, so S=0 and they are not selected
