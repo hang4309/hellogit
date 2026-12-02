@@ -543,7 +543,7 @@ The note proves a sufficient lower bound for \(c_Z(t)\), **not its exact numeric
 
 ### 15.2 Evidence and next obligation
 
-**WITHDRAWN.** The listed 12-target count, residual-capacity conclusion and 1/12 full-row flow are invalid; do not use them as evidence. The corrected count and later replacement analysis are in ROUND16–ROUND18, subject to the V-column audit noted below.
+**WITHDRAWN.** The listed 12-target count, residual-capacity conclusion and 1/12 full-row flow are invalid; do not use them as evidence. The corrected count and later replacement analysis are in ROUND16–ROUND18. The separate V-zero-load subclaim is independently proved for the fixed carrier in ROUND18 §4.1 / Round 26; this does not revive the withdrawn 12-target/1/12 flow.
 
 Inherited finite evidence: the fixed K5 1,440 min-cut certificate only verifies that fixed 44-by-45 kernel.
 
