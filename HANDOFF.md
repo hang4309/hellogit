@@ -927,7 +927,7 @@ Round-25 started from verified HEAD `81031270b9d9fa85b73e4c60402482e434aa3a47`. 
 - A: escaped backticks removed from ROUND12–ROUND24 and HANDOFF; the reported mutable ETA_ZERO_D_COVERAGE control character repaired. Frozen author snapshots retain their original single control character and are documented in the audit sidecar.
 - B: blanket “#21 fixed” wording removed; #21 remains open because frozen snapshots remain unchanged.
 - C: HANDOFF §15.1 and §15.2 each carry an immediate **WITHDRAWN** notice; §15.2 no longer labels the invalid 12-target/1/12 flow strict.
-- D: ROUND16 V-column zero-load claim downgraded to unproved. ROUND17/18's later \(K=0\) argument is also unverified; their \(e\ge180\) and \(e\ge18\) local K5 completion statements are conditional on excluding the V source or bounding its actual load.
+- D: At the Round-25 audit point, ROUND16's V-column citation was unsupported and ROUND17/18's later \(K=0\) argument was unverified. ROUND26 subsequently supplies the full two-type original-\(\Gamma\) proof for the fixed R14 carrier and restores its \(e\ge180\)/\(e\ge18\) local K5 conclusions; arbitrary K5 fibers remain open.
 - E: ROUND19 includes the retained C4 in \(\Phi\), giving \(w_I=3/[2(7e-4)]\); the old \(7d_B+5\) estimate is old S/C/P-only, not a full modern/cross-fiber load. ROUND24 now means an actual three-edge arc, not shortest cyclic distance, and explicitly handles C4/C6.
 - Latest issue additions: ROUND17's three C slots are formal, not asserted qualified; ROUND19's per-row outputs are not called globally private; full external-load assumptions are stated directly.
 The four frozen audit snapshots retain their original control characters and were not modified. See sidecar for paths and old line numbers.
@@ -962,7 +962,7 @@ After the initial Round-25 commit, new issues #23 and #24 appeared. Both remain 
 
 - #23: corrected ROUND23 and HANDOFF §23.1: ROUND21 allows \(L_i=3\), so the I-created even cycle has length \(L_i+1\ge4\), not necessarily six. The target-spectrum disjointness remains valid because the zero-domino layer has only 2-cycles.
 - #24.1: HANDOFF §24.1 now uses an actual three-edge arc \(x-u-w-y\), not shortest cyclic distance, and explicitly covers C4/C6.
-- #24.2–3: ROUND19 no longer claims \(N_V^{\rm surv}=0\) for the special carrier; HANDOFF §18 heading and body make the V-column/local-completion result conditional.
+- #24.2–3: At the issue-audit point ROUND19's special-carrier \(N_V^{\rm surv}=0\) claim was withdrawn and HANDOFF §18 made conditional. ROUND26 subsequently proves \(N_V^{\rm surv}=0\) for the fixed R14 carrier and restores its local-completion result.
 - #24.4: literal backslash-n bullet text in ROUND16/ROUND18 was replaced with real line breaks.
 
 Issues #20–#24 remain open. PR #5 remains Draft/unmerged. No main/CRIM change, issue comment, or external contact.
