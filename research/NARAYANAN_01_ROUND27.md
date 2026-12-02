@@ -5,7 +5,7 @@ Date: 2026-12-02 (UTC+8). Research branch only. The arbitrary-n symmetric 0/1 Na
 ## 1. Remote baseline, quick corrections, and issue audit
 
 Round-27 started from verified remote HEAD
-\`7be4e985f6e13b442eefe65586cd64eabb9e2ce7\`.
+`7be4e985f6e13b442eefe65586cd64eabb9e2ce7`.
 The active branch was read together with HANDOFF, ROUND26, ROUND25, ROUND21, ROUND18, ROUND17, and the original round-5 I inverse formulas.
 
 ### 1.1 Corrected ROUND26 arithmetic
