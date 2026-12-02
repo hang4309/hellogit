@@ -546,3 +546,8 @@ Strict analytic: original Gamma qualification for Z; 12 private legal P outputs 
 Inherited finite evidence: the fixed K5 1,440 min-cut certificate only verifies that fixed 44-by-45 kernel.
 
 Still open: exact individual \(c_Z(t)\); extension beyond the specified \(C_e/K_5\) cross-edge structure to general high-degree K5 pools; all other graph classes needed for the arbitrary-n theorem. The complete-join carrier remains only a method stress test and was not reworked. No Lean/Lake/CI was run; the new flow is not formalized.
+
+
+### Round-15 audit clarification
+
+For the round-15 carrier, the fourth-round MAIN alternative is unavailable: \(\Delta(G)\ge e-3\), whereas \(k=(n-1)/2=(e+4)/2<\Delta(G)+2\) for \(e\ge18\). The independent-component extension is also unavailable because \(F\) is connected. This closes those two possible omitted external-source families in the round-15 target-spectrum inventory. The round-15 note was updated accordingly; no other mathematical claim changed.
