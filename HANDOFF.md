@@ -966,3 +966,47 @@ After the initial Round-25 commit, new issues #23 and #24 appeared. Both remain 
 - #24.4: literal backslash-n bullet text in ROUND16/ROUND18 was replaced with real line breaks.
 
 Issues #20–#24 remain open. PR #5 remains Draft/unmerged. No main/CRIM change, issue comment, or external contact.
+
+
+## Round 26 — 2 December 2026: fixed R14 V columns closed; target-local I reweighting
+
+Round-26 started from verified HEAD \`845b001e40bc1a846249695129b22c3299da6003\`. Full proof and boundary analysis: [NARAYANAN_01_ROUND26.md](research/NARAYANAN_01_ROUND26.md). Issues #20–#24 remain open; no comments or closures. PR #5 remains Draft/unmerged. main and CRIM untouched.
+
+### 26.1 Fixed R14 Hamilton-path K5 carrier: V inverse audit is complete
+
+A V target is root \(v\in S\), directed \(C_4\) on \(S\setminus\{v\}\), and directed \(C_e=R\), with \(F[R]=C_e,F[S]=K_5,e=6k\ge18\). An I inverse must choose either R or C4 as its new even cycle; these are exhaustive.
+
+- **New cycle R:** old source has \((e-1)\)-odd \(Q\), retained C4, and one R-pair domino ab. Each of a,b has \(e-3\) G-neighbors in the remaining R-path, so \(r_s\ge2(e-3)>e-1=L\), hence \(K=0\). All Q chords meet its unique S-root, so S=0; \(C=4/(7e-1)\), P=0. Thus \(\Gamma=4/(7e-1)<1\). Only root v can be released for the fixed pair, and its two R-wing reconnections give \(d_I=2\); with \(w_I=3/[2(7e-4)]\), the actual row bound is \(q\le3/(7e-4)+4/(7e-1)<1\).
+- **New cycle C4:** old source is triangle on three S vertices + retained Ce + one domino on the other two S vertices. Here \(L=3,m=1,r_s=0\), \(A_s=(7e-4)/[6(e-1)]\), so I mass is at most \(6(e-1)/(7e-4)\). S=P=0 and \(C=0\) (indeed \(C\le e/(7e-1)\) suffices). Thus \(\Gamma\le q\le6(e-1)/(7e-4)+e/(7e-1)<1\).
+
+The three formal C inverse identities into mixed P targets are a separate case: their domino lies in S, so the R-pair \(r_s\) bound cannot be used. ROUND17 §2.2 now proves \(K\le6(e-1)/(7e-4)\), S=P=0, C≤4/(7e-1), hence \(\Gamma\le q<1\). They are all unqualified.
+
+Old S/C/P targets have two odd cycles and cannot enter the root+C4+Ce V spectrum. ROUND13 §2 excludes modern A/P/B; MAIN is unavailable since \(\Delta(G)\ge e-3\) but \(k=(e+4)/2<\Delta(G)+2\); F is connected; R and S supports recover the fiber. Therefore all 30 local V columns have zero qualified external old-I occupation.
+
+### 26.2 Restored strict local result
+
+ROUND18's four-target D-row flow and full external bound \(h_Z(t)\le18/(7e-1)<1/4\) remain valid. All selected D rows are removed as complete unit rows. The new V audit closes the last missing local-column premise, so the fixed 44-by-45 K5 fractional Hall relation has \(\delta=0,H=0\) and completes all 24 P and 20 B rows.
+
+**Strict analytic result:** the entire local K5 P/B pool of the specified R14 Hamilton-path carrier is covered for every \(e=6k\ge18\). The round-17 \(e\ge180\) result is also restored but weaker. This does not generalize to arbitrary high-z K5 fibers or all Hamilton-path graphs.
+
+### 26.3 Target-local reweighting of ROUND25's boundary I rows
+
+For an I target t with \(m_t=m-1\) remaining dominoes, define \(U_t\) as its singleton root plus all endpoints of those dominoes. A zero-domino inverse requires \(F[U_t]\) to be an induced chordless \(C_{2m_t+1}\); the target dominoes must additionally be the consecutive pairing after deleting the root, and the retained odd cycles/deterministic source choice must meet ROUND25's source conditions.
+
+Use the induced-cycle condition as a conservative flag \(\chi(t)\). For m>=3 reserve \(\rho(t)=2\chi(t)/(2m-1)\), and replace only I edges into flagged targets by \(w'_I(s,t)=(1-\rho(t))w_I(s,t)\). Zero-domino load is at most \(\rho(t)\); the original total I load is at most one, so the combined column load remains at most one. For m=1,2 no overlap exists because the I target has at most one domino while the zero-domino source has a cycle of length at least five.
+
+For a source s, if \(d_i^{\rm cand}(s)\) is its number of actual I outputs in channel i whose target is flagged, the row loss is exactly
+\[
+\ell(s)=\frac{2}{2m-1}\sum_i\frac{d_i^{\rm cand}(s)}{4L_iA_i}.
+\]
+Thus \(K_k(s)\ge1+\ell(s)\) is sufficient. A simpler count \(c_i(s)\) of root/borrowed-pair choices gives \(d_i^{\rm cand}\le4c_i\) and \(\ell(s)\le\frac{2}{2m-1}\sum_i c_i/(L_iA_i)\). In particular, if no I output passes the induced-cycle test, the full \(K_k\ge1\) boundary row is retained with no scaling.
+
+**Still open:** a universal proof that \(\ell(s)\le K_k(s)-1\) for every ROUND25 boundary source with \(1\le K_k(s)<(2m-1)/(2m-3)\), or an alternate routing of the lost mass. Several different omitted matching pairs may each pass the induced-cycle necessary test; no uniform bound on their number has been proved. The exact first missing lemma is this source-side collision-count/surplus inequality.
+
+### 26.4 Evidence boundary
+
+Strict analytic: fixed-carrier V inverse exhaustion and original-\(\Gamma\) exclusions; mixed-P C qualification correction; fixed-carrier local K5 completion for e>=18; target-local zero-domino/I column reweighting and source-specific loss formula.
+
+Not proved: universal preservation of all ROUND25 boundary I rows; arbitrary high-z K5 V-survivor theorem; k=3 shared short-cycle columns; nonempty residual paths with arbitrary E; arbitrary-n Narayanan inequality.
+
+No finite graph-order enumeration was used. No Lean, Lake or CI was run.
