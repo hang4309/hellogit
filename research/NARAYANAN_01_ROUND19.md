@@ -127,10 +127,7 @@ local V I edges must be treated in one global current table; one may
 not separately reserve the P-target capacity for D and the V-column
 capacity for V.
 
-For the special round-14 carrier, the old V ancestors fail original
-\(\Gamma\), so \(N_V^{\rm surv}=0\); this is why round 18's
-\(e\ge18\) local completion remains valid. The present V condition
-does not weaken that result.
+For the special round-14 carrier, the claim that all old V ancestors fail original \(\Gamma\) has not been independently established, so \(N_V^{\rm surv}=0\) is unproved. The round-18 \(e\ge18\) local-completion conclusion remains conditional on excluding this V source or directly bounding its actual surviving load by one.
 
 ## 4. A precise combined sufficient theorem
 
