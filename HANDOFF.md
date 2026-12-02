@@ -934,7 +934,7 @@ The four frozen audit snapshots retain their original control characters and wer
 
 ### 25.2 Joint zero-domino / high-margin I relation
 
-For a connected F, take E arbitrary, m=0, odd \(k\ge5\) induced chordless F-cycles of lengths at least five, no triangles, and empty residual path. Choose one cycle Q deterministically and use **all** \(L=|Q|\) roots. Delete v and pair Q−v consecutively; give each output weight \(1/L\). The root plus all output domino endpoints recover the unique induced support Q, leaving only two orientations. Thus a target with \(m_t\) dominoes has zero-domino load at most \(2/(2m_t+1)\). Triangle-split inverses are impossible because the root's two F-neighbors in Q lie in different Q−v pairs. Old one-odd/modern outputs have at most two odd cycles; F connected excludes component extension.
+For a connected F, take E arbitrary, m=0, odd \(k\ge5\) induced chordless F-cycles of lengths at least five, no triangles, and empty residual path. Fix the graph's vertex order and choose the odd cycle whose sorted support tuple is lexicographically least among the actual odd-cycle supports; this is deterministic and adds no cycle labels or orientation choice. Use **all** \(L=|Q|\) roots. In an inverse target, the recovered support must be lexicographically least among it and all retained odd-cycle supports. Delete v and pair Q−v consecutively; give each output weight \(1/L\). The root plus all output domino endpoints recover the unique induced support Q, leaving only two orientations. Thus a target with \(m_t\) dominoes has zero-domino load at most \(2/(2m_t+1)\). Triangle-split inverses are impossible because the root's two F-neighbors in Q lie in different Q−v pairs. Old one-odd/modern outputs have at most two odd cycles; F connected excludes component extension.
 
 These targets can overlap ROUND21 I outputs when E is nonempty. If an I source has m old dominoes, its target has \(m_t=m-1\) dominoes. All I inverse sources at that target have the same m, and the ROUND21 inverse-column load is at most one. For m>=3 scale all I edges of that source row by
 \[
@@ -989,20 +989,30 @@ ROUND18's four-target D-row flow and full external bound \(h_Z(t)\le18/(7e-1)<1/
 
 **Strict analytic result:** the entire local K5 P/B pool of the specified R14 Hamilton-path carrier is covered for every \(e=6k\ge18\). The round-17 \(e\ge180\) result is also restored but weaker. This does not generalize to arbitrary high-z K5 fibers or all Hamilton-path graphs.
 
-### 26.3 Target-local reweighting of ROUND25's boundary I rows
+### 26.3 Exact target-local collision test for ROUND25 boundary I rows
 
-For an I target t with \(m_t=m-1\) remaining dominoes, define \(U_t\) as its singleton root plus all endpoints of those dominoes. A zero-domino inverse requires \(F[U_t]\) to be an induced chordless \(C_{2m_t+1}\); the target dominoes must additionally be the consecutive pairing after deleting the root, and the retained odd cycles/deterministic source choice must meet ROUND25's source conditions.
+The ROUND26 conservative induced-cycle flag has been sharpened. For an I target t, let v be its singleton root, \(M_t\) the endpoints of its \(m_t\) remaining dominoes, and \(U_t=\{v\}\cup M_t\). A zero-domino inverse exists **iff**:
+- \(F[M_t]\) is an induced path on \(2m_t\) vertices;
+- the target dominoes alternate along that path;
+- v has exactly two F-neighbors in \(M_t\), the path endpoints (equivalently \(F[U_t]\) is an induced \(C_{2m_t+1}\));
+- all retained odd cycles satisfy the zero-domino source restrictions and U_t is lexicographically least under the canonical selector fixed in §25.2.
 
-Use the induced-cycle condition as a conservative flag \(\chi(t)\). For m>=3 reserve \(\rho(t)=2\chi(t)/(2m-1)\), and replace only I edges into flagged targets by \(w'_I(s,t)=(1-\rho(t))w_I(s,t)\). Zero-domino load is at most \(\rho(t)\); the original total I load is at most one, so the combined column load remains at most one. For m=1,2 no overlap exists because the I target has at most one domino while the zero-domino source has a cycle of length at least five.
+When this exact test holds, the zero-domino column load is exactly \(2/(2m_t+1)\), from the two orientations; otherwise it is zero. This is not merely a necessary induced-cycle flag.
 
-For a source s, if \(d_i^{\rm cand}(s)\) is its number of actual I outputs in channel i whose target is flagged, the row loss is exactly
+For an I source with matching M of size m, root v in Q_i, and borrowed pair p, write \(d=d_F(v,M)\). A true collision requires deleting exactly \(d-2\) F-neighbors of v with p. Thus d<2 or d>4 rules it out; d=3 leaves at most three p candidates, d=4 at most two, and d=2 requires p to avoid both root-neighbors and pass the induced-path/alternating-pair/I-cross-edge tests. If x,y are the Q_i-neighbors of v, p={a,b} must additionally satisfy xa,yb or xb,ya in F.
+
+Let \(\nu_i(v,p)\in\{0,2,4\}\) be the actual number of legal I outputs and \(\chi_i(v,p)\) their common exact collision flag. The actual I row mass is
 \[
-\ell(s)=\frac{2}{2m-1}\sum_i\frac{d_i^{\rm cand}(s)}{4L_iA_i}.
+W_I(s)=\sum_{i,v,p}\frac{\nu_i(v,p)}{4L_iA_i},
 \]
-Thus \(K_k(s)\ge1+\ell(s)\) is sufficient. A simpler count \(c_i(s)\) of root/borrowed-pair choices gives \(d_i^{\rm cand}\le4c_i\) and \(\ell(s)\le\frac{2}{2m-1}\sum_i c_i/(L_iA_i)\). In particular, if no I output passes the induced-cycle test, the full \(K_k\ge1\) boundary row is retained with no scaling.
+not \(K_k(s)\); the latter is only a lower bound. The exact target-local loss is
+\[
+\ell_{\rm exact}(s)=\frac2{2m-1}\sum_{i,v,p}
+\frac{\chi_i(v,p)\nu_i(v,p)}{4L_iA_i}.
+\]
+After scaling only flagged I columns by their exact zero-domino load, the row is preserved whenever \(W_I(s)-\ell_{\rm exact}(s)\ge1\). In particular, if no \((i,v,p)\) passes the exact test, every source with \(K_k(s)\ge1\) retains its full row.
 
-**Still open:** a universal proof that \(\ell(s)\le K_k(s)-1\) for every ROUND25 boundary source with \(1\le K_k(s)<(2m-1)/(2m-3)\), or an alternate routing of the lost mass. Several different omitted matching pairs may each pass the induced-cycle necessary test; no uniform bound on their number has been proved. The exact first missing lemma is this source-side collision-count/surplus inequality.
-
+The unresolved universal statement is \(\ell_{\rm exact}(s)\le W_I(s)-1\) for every boundary source. The d=2 case remains the main count problem. If a row has deficit \(\delta(s)=\max(0,1-W_I(s)+\ell_{\rm exact}(s))\), it can be repaired by a flow on legal alternate positive targets with actual residual capacities c(t), provided every deficient source subset X satisfies \(\sum_{s\in X}\delta(s)\le\sum_{t\in N_{\rm alt}(X)}c(t)\). No universal such flow is proved yet.
 ### 26.4 Evidence boundary
 
 Strict analytic: fixed-carrier V inverse exhaustion and original-\(\Gamma\) exclusions; mixed-P C qualification correction; fixed-carrier local K5 completion for e>=18; target-local zero-domino/I column reweighting and source-specific loss formula.
