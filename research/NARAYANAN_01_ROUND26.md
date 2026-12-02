@@ -246,11 +246,11 @@ Strict analytic:
 - the three mixed-P-target formal C inverses fail original qualification using their S-supported domino placement;
 - no old one-odd, modern A/P/B, MAIN, component-extension, or other-fiber current row enters the fixed V columns;
 - the specified carrier's K5 local P/B pool is completely covered for all \(e=6k\ge18\);
-- target-local I reweighting by the induced-cycle collision flag preserves every target column capacity;
-- the source-specific row-loss formula \(\ell(s)\) and the sufficient condition \(K_k(s)\ge1+\ell(s)\).
+- exact target-local I reweighting by the full zero-domino inverse test (induced path, alternating matching, root endpoints, retained-cycle restrictions, and deterministic selector) preserves every target column capacity;
+- the actual I row mass \(W_I(s)\), exact loss \(\ell_{\rm exact}(s)\), and the sufficient condition \(W_I(s)-\ell_{\rm exact}(s)\ge1\).
 
 Conditional / open:
-- no universal proof yet that \(\ell(s)\le K_k(s)-1\) for all ROUND25 boundary I sources;
+- no universal proof yet that \(\ell_{\rm exact}(s)\le W_I(s)-1\) for all ROUND25 boundary I sources; the d=2 candidate/path structure is the first open case;
 - no arbitrary high-z K5 V-survivor theorem;
 - no k=3 shared short-cycle proof;
 - no arbitrary-n Narayanan inequality.
