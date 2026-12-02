@@ -51,7 +51,7 @@ Since m=1, P(s)=0. Thus the original fifth-round qualification value is
 \]
 This alone excludes every such formal inverse from the admitted old I table.
 
-For completeness, the actual I row has degree exactly two for the fixed pair ab. Only v can be released: no vertex of the remaining R-path is F-adjacent to both endpoints of a consecutive pair in \(F[R]=C_e\). At v the two R-wing reconnections are legal. Each I edge has weight
+For completeness, legality is tested at the two Q-neighbors of the released vertex, because those are the endpoints of the Q-path that must reconnect to a and b. In the remaining R-path, only its two end vertices \(r_2,r_{e-1}\) are F-adjacent to an endpoint of the deleted pair \(ab\), and each is adjacent to only one of a,b (respectively b,a). For an internal R vertex, its two Q-neighbors cannot be assigned to a and b by F-edges: the only R-vertices adjacent to a or b are \(r_{e-1}\) and \(r_2\), and these are the two path ends. Releasing either path end leaves the other Q-neighbor as an internal R vertex, which is adjacent to neither a nor b. Thus only releasing v is legal; its two Q-neighbors are exactly \(r_2,r_{e-1}\), which reconnect to b,a in the unique cross-pairing, with the two orientations counted separately. Hence \(d_I(s)=2\). Each I edge has weight
 \[
 w_I=\frac1{4(e-1)A_s}=\frac3{2(7e-4)}.
 \]
