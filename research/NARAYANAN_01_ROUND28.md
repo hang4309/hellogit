@@ -214,3 +214,18 @@ Not proved:
 - k=3 shared short-cycle columns, arbitrary nonempty residual paths, arbitrary high-z K5 fibers, and the arbitrary-n Narayanan inequality.
 
 No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
+
+## 9. Round-29 aggregate group rerouting
+
+ROUND29 derives the indexed-arc inverse-load bound
+\[
+H_I(t_v)\le\sum_{R\in E}\frac{b_R(v)}{2(|R|-1)\Phi(E)}
+\]
+and the structural residual gate
+\[
+\sum_{v\in Q}(1-H_I(t_v))
+\ge\sum_{R\in E}\frac{n_R(Q)}{(|R|-1)\Phi(E)}.
+\]
+If this is at least two, the two orientations of the zero-domino source can be routed over the root targets without changing any old-I edge. ROUND29 gives an unbounded C5/C4/four-odd-cycle family with zero E-safe roots, one saturated old-I column, and an explicit rerouting to the other four roots.
+
+This is a new no-reduction flow guarantee, not a new source-domain inclusion beyond ROUND27: the example's exact row loss is at most \(1/5\) against \(W_I\ge3/2\), so ROUND27 already covers it after reweighting. Full details and the first remaining obligation are in [NARAYANAN_01_ROUND29.md](NARAYANAN_01_ROUND29.md).
