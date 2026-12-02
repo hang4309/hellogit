@@ -1,10 +1,10 @@
 # Narayanan round 31: row-budgeted multi-even-cycle rerouting beyond condition (30.5)
 
-Date: 2026-12-03 (UTC+8). Every write in this round explicitly targets \`narayanan-01-20261201\`. The arbitrary-n symmetric 0/1 Narayanan inequality remains open. No Lean/Lake/CI run, no main/CRIM/PR #5 write, no issue comment, and no external contact.
+Date: 2026-12-03 (UTC+8). Every write in this round explicitly targets `narayanan-01-20261201`. The arbitrary-n symmetric 0/1 Narayanan inequality remains open. No Lean/Lake/CI run, no main/CRIM/PR #5 write, no issue comment, and no external contact.
 
 ## 1. Remote baseline, issue audit, and protected refs
 
-Starting research HEAD was verified as \`5d986a106638369453c88b1e6aea32e0e8fc346c\`. Read HANDOFF, ROUND30, ROUND29, ROUND28, ROUND27, ROUND25 and ROUND21. Issues #20–#25 were read directly, including full bodies and all comments; all remain open with zero comments. Issue #26 does not exist. No new related issue was found. PR #5 remains open, Draft, unmerged. main was read-only checked at \`f82d7321cad795548e12c22adcfe503092250e91\`; CRIM untouched. All writes in this round explicitly use the research branch. No reset, force-push, main ref update, PR edit, issue comment, closure, or external contact occurred.
+Starting research HEAD was verified as `5d986a106638369453c88b1e6aea32e0e8fc346c`. Read HANDOFF, ROUND30, ROUND29, ROUND28, ROUND27, ROUND25 and ROUND21. Issues #20–#25 were read directly, including full bodies and all comments; all remain open with zero comments. Issue #26 does not exist. No new related issue was found. PR #5 remains open, Draft, unmerged. main was read-only checked at `f82d7321cad795548e12c22adcfe503092250e91`; CRIM untouched. All writes in this round explicitly use the research branch. No reset, force-push, main ref update, PR edit, issue comment, closure, or external contact occurred.
 
 ## 2. Corrected ROUND30 claims
 
