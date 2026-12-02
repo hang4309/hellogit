@@ -616,3 +616,57 @@ Inherited finite evidence: the fixed K5 1,440 forced min-cut certificate only ve
 Not proved: exact individual \(c_Z(t)\) (only a strict lower bound); improved threshold below \(e=180\); generalization to arbitrary high-degree K5 pools or all Hamilton-path graphs; the arbitrary-n Narayanan inequality.
 
 The round-15 12-target-per-fixed-row claim remains withdrawn; round 16 corrected it to eight. Round 14's local overload is valid but does not imply a global obstruction. No Lean, Lake or CI was run; no new result was formalized.
+
+
+## Round 18 — 2 December 2026: all valid cutoffs cleared at e>=18
+
+Round-18 started from verified HEAD \`9cb083ecec871ab07257be013641e4c2f563cc77\`. Full record: [NARAYANAN_01_ROUND18.md](research/NARAYANAN_01_ROUND18.md). Issues #20/#21 remain open; PR #5 remains Draft/unmerged. No issue comment, external contact, main or CRIM change.
+
+### 18.1 P legality removes the good/bad split
+
+The forward P move releases x from old 2-cycles \(\{x,y\}\), \(\{a,b\}\), and forms singleton [x] plus a triangle on \(\{y,a,b\}\). It requires the old matching edges \(xy,ab\) and the three triangle edges, but **does not require** x to be adjacent to a or b. The root-neighbor factor appears only in inverse counting.
+
+Every odd R endpoint y is outside the six G-cross-edge endpoints and is F-adjacent to all S. Therefore for every valid removed pair \(\{x,y\}\), including bad even x, and each fixed D matching \(\{xy,s_as_b,s_cs_d\}\), release x and form triangle \(\{y,s_a,s_b\}\). Either S-pair and either triangle orientation give exactly four distinct private mixed P outputs for that fixed row. No factor 3 from other matchings is used.
+
+### 18.2 Full current external capacity for every target
+
+For a target with root x, mixed triangle A and long odd cycle B, including bad x:
+\[
+d_A\le3,\quad d_B\le2,\quad c_A\le3,\quad c_B\le1.
+\]
+The round-9 inverse formulas give at most 12 S, 4 C and 3 P inverse identities. One P identity is the selected D row, so at most 2 P inverses are external: at most 18 external old S/C/P identities.
+
+T2 selection audit:
+- S inverses have odd cycle length \(e+3\) plus one 2-cycle, not the local V/D I-ancestor signatures, so they are not selected.
+- C triangle insertions are V-type; their odd-cycle chords all meet the unique S-root, so S=0 and they are not selected. The long-cycle C insertion is the globally low-row-excluded triangle + even e-cycle + one-2-cycle source.
+- The two external P inverses have mixed R-S matching pairs and S=0, so they are not selected.
+- No source has two different S/C/P identities into this same target because the old cycle/even-skeleton signatures differ.
+- Round-9 §3.1 is a general residual-flow lemma; the recorded actual transfer is the §3.2 old-I-to-S T2 operation. No separate §3.1 row replacement is recorded as applied to the current table.
+
+Thus all external qualified edges remain at most \(1/(7e-1)\), and
+\[
+h_Z(t)\le\frac{18}{7e-1}<\frac14,\qquad c_Z(t)>\frac34
+\quad(e\ge18).
+\]
+
+### 18.3 All D rows move; the e>=180 threshold is superseded
+
+Every original-\(\Gamma\)-qualified D row has S=C=0, \(K\ge2-14/e>1\), and \(\eta\le24/(7e-1)<1\). For each fixed row, assign \(1/4\) to its four private outputs from §18.1. The target sets are disjoint within the fixed fiber, each row sums to one, and each target receives \(1/4<c_Z(t)\). Thus all actual D rows, good and bad, can be removed as complete unit rows for every \(e=6k\ge18\).
+
+The earlier round-17 \(e\ge180\) conclusion used the good-row eight-target flow plus a residual bad-row estimate. It remains a valid weaker route, but is superseded by this simpler all-cutoff four-target proof.
+
+The local V columns have no qualified old I ancestors: for a V source, \(m=1\), \(r_s/L>1\), so \(K=0\); S=0, P=0, and \(C=4/(7e-1)<1\). The triangle + even e-cycle + one-2-cycle C source is globally low-row excluded. Therefore the local V/D pool has zero external old I occupation, and the fixed K5 44-by-45 Hall relation completes the 24 P and 20 B rows.
+
+**Strict result:** the specified Hamilton-path high-z carrier's entire local K5 P/B pool is covered for every \(e=6k\ge18\).
+
+### 18.4 Multi-fiber sufficient criterion
+
+For a union Z of complete D rows across multiple K5 fibers, suppose each row has at least four distinct legal P outputs, each P target has at most three P inverse rows in Z, and the full current external occupation from every row outside Z on every used P target is at most \(1/4\) (including old V, modern and subsequent A/P/B rows). Then assigning \(1/4\) to four outputs per row is a common full-row flow: row sum 1, selected load per column at most \(3/4\), external load at most \(1/4\). This is a conditional structural theorem; the actual external-load hypothesis and no-double-booking must be verified for each union. Otherwise use weighted Hall on the full shared relation.
+
+### 18.5 Evidence boundary
+
+Strict analytic: P legality without root-to-triangle adjacency; four private outputs for every valid D row; at most 18 external inverse identities; no T2 amplification of those external identities; \(h_Z<1/4\); complete D-row flow; local K5 completion for \(e\ge18\).
+
+Conditional: the multi-fiber four-output criterion.
+
+Not proved: universal extension to arbitrary high-z K5 pools, all Hamilton-path graphs, non-K5 supports, multiple odd cycles, nonempty residual paths, or the arbitrary-n conjecture. Fixed K5 1,440 min-cut evidence remains only a finite certificate for that fixed kernel. No Lean/Lake/CI was run; no new result was formalized.
