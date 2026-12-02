@@ -575,3 +575,44 @@ Round 16 proves a corrected combinatorial fact: when the even endpoint of a vali
 The 8-target flow at weight \(1/8\) is **not yet proved feasible**: after round-9 T2 amplification, old S/C/P edges can exceed \(1/D_*\). The round-15 estimate \(c_Z(t)\ge e/(7e-1)\) cannot be reused without auditing each actual inverse source's original \(\Gamma\) and full current weight. The first live issue is the exact current S/P inverse inventory for a good mixed target and its shared residual \(c_{Z_{\rm good}}(t)\). If this is not enough, use a shared capacitated Hall test on the full good-row/target graph rather than assuming private columns have spare capacity.
 
 The round-14 Hamilton-path carrier and its original-qualified post-round-8 overload remain valid. No post-round-9 obstruction or full local clearing theorem has been established. The arbitrary-n conjecture remains open. No Lean/Lake/CI was run. PR #5 remains Draft; main and CRIM untouched.
+
+
+## Round 17 — 2 December 2026: T2 audit closes the good-row capacity premise
+
+Round-17 started from verified HEAD \`82e1fd2ca84270ba0c48b2149d0112dacd7fa848\`. Full proof: [NARAYANAN_01_ROUND17.md](research/NARAYANAN_01_ROUND17.md). The round-16 note is appended with the resolution. Issues #20/#21 remain open; PR #5 remains Draft/unmerged. No issue comment, external contact, main or CRIM change.
+
+### 17.1 Exact round-9 T2 selection audit for a good mixed target
+
+For a good removed pair \(\{x,y\}\), the target has root x, triangle \(A=\{y,s_a,s_b\}\), retained pair \(s_cs_d\), and long odd cycle \(B=Q\) of length \(e-1\). Since x is outside the six G-cross-edge endpoints, \(d_A=3\). Since x has exactly one R-neighbor in B plus the unique S-root v, \(d_B=2\). The S inverse count is at most \(2d_Ad_B=12\).
+
+These S inverse rows have cycle signature one odd \((e+3)\)-cycle plus one 2-cycle. They are not I ancestors of a local V/D pool, whose exact inverse signatures are \((e-1)\)-odd + C4 + 2-cycle (V) or \((e-1)\)-odd + three 2-cycles (D). Hence they are not selected into the round-9 T2 transfer.
+
+C inverses: \(c_A=3\) triangle-edge insertions yield at most three V-type old sources. Their odd-cycle chords all meet the unique S-root, so S=0 and they are not T2-selected. The one possible B-edge insertion gives triangle + even e-cycle + one 2-cycle, whose full old row is globally below one and fails original \(\Gamma\). P inverses: of three pairings, one is the selected good D row; the other two are alternate-support D sources with S=0 and are not T2-selected.
+
+Thus every external qualified S/C/P inverse row (at most \(12+3+2=17\)) is unamplified by round-9 T2. Its current edge is at most its old \(1/D_*(3,e-1)=1/(7e-1)\) weight after row normalization and round-8 non-I priority. Modern A/P/B spectra do not enter; MAIN and independent-component extension are unavailable. This is a complete inverse-identity/selection audit for this target type, including alternate five-set decompositions.
+
+Consequently the **actual** shared residual is
+\[
+c_{Z_{\rm good}}(t)\ge1-\frac{17}{7e-1}
+=\frac{7e-18}{7e-1}>\frac18
+\quad(e\ge18).
+\]
+The earlier \(1/(7e-1)\) blanket assumption is not used: each external inverse row is explicitly shown not to be T2-amplified.
+
+### 17.2 Corrected eight-target flow and local completion
+
+For each fixed good D row, its matching is fixed. Choosing either S-pair, either endpoint of the removed R pair, and either triangle orientation gives exactly eight legal private P targets. The target data recover the old row uniquely; target sets are disjoint among good rows in the fixed \((S,R)\) fiber. Assigning \(1/8\) to each target gives a full-row common flow because each target has actual residual \(>1/8\).
+
+There are at most 360 bad D rows. Every D source has S=0, so none is selected by the round-9 S/T2 transfer; its round-8 I weights are unchanged. Since \(d_I\ge4e-28\ge2e\), each bad row contributes at most \(1/(2e)\) to its unique local D column. Thus their total external D occupation is at most \(180/e\). Local V columns have no qualified old I occupation by the existing low-row/spectrum exclusions.
+
+For \(e=6k\ge180\), the external occupation of the 45 K5 columns is at most one. The established conditional K5 fractional-flow theorem applies with \(\delta=0\), and completes all 44 local P/B rows. Therefore the **specified Hamilton-path high-z carrier is locally covered for every \(e=6k\ge180\)**.
+
+### 17.3 Evidence boundary
+
+Strict analytic: 12 S inverses, 3 qualified C inverses, 2 external P inverses; exact T2 selection exclusion for all 17; \(c_Z(t)\ge(7e-18)/(7e-1)>1/8\); eight-target full-row flow; at most 360 bad rows and \(180/e\) residual bound; local K5 completion for \(e\ge180\).
+
+Inherited finite evidence: the fixed K5 1,440 forced min-cut certificate only verifies the fixed 44-by-45 kernel.
+
+Not proved: exact individual \(c_Z(t)\) (only a strict lower bound); improved threshold below \(e=180\); generalization to arbitrary high-degree K5 pools or all Hamilton-path graphs; the arbitrary-n Narayanan inequality.
+
+The round-15 12-target-per-fixed-row claim remains withdrawn; round 16 corrected it to eight. Round 14's local overload is valid but does not imply a global obstruction. No Lean, Lake or CI was run; no new result was formalized.
