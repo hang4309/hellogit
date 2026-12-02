@@ -205,3 +205,7 @@ Not proved:
 - recovery of every aggregate deficit below two without scaling;
 - k=3 shared short-cycle columns and the arbitrary-n Narayanan inequality.
 No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
+
+## 8. Round-33 clarification: the q=4 deficient case is vacuous
+
+Under ROUND25's triangle-free-F hypothesis, an I inverse using a C4 would require its singleton root to be F-adjacent to the two complementary vertices of the C4; those vertices are adjacent, producing a triangle. Hence \(b_{C_4}(v)=0\) for every root, and the C4 contributes its full normalized residual capacity. A one-even-cycle C4 group is therefore automatically aggregate-successful, not a deficient group. ROUND30's deficient-group proof remains valid; its q=4 branch has no actual I inverse rows. The nonvacuous one-R deficient cases have q>=6.
