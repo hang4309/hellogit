@@ -196,7 +196,9 @@ Inherited finite evidence:
   44-by-45 kernel.
 
 Not proved:
-- original-\(\Gamma\) exclusion or a sufficient actual-load bound for the formal V I-ancestor (\((e-1)\)-odd + C4 + one 2-cycle);\n- unconditional local K5 completion for this carrier;\n- a universal four-output and \(1/4\)-external-load theorem for
+- original-\(\Gamma\) exclusion or a sufficient actual-load bound for the formal V I-ancestor (\((e-1)\)-odd + C4 + one 2-cycle);
+- unconditional local K5 completion for this carrier;
+- a universal four-output and \(1/4\)-external-load theorem for
   arbitrary high-z K5 fibers;
 - extension to arbitrary Hamilton-path graphs, non-K5 supports,
   multiple odd cycles, or nonempty residual paths;
