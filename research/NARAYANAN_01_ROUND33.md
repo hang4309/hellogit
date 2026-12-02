@@ -1,10 +1,10 @@
 # Narayanan round 33: triangle-free collision surplus lemma; ROUND27 row obstruction ruled out
 
-Date: 2026-12-03 (UTC+8). Every write in this round explicitly targets \`narayanan-01-20261201\`. The arbitrary-n symmetric 0/1 Narayanan inequality remains open. No Lean/Lake/CI run, no main/CRIM/PR #5 write, no issue comment, and no external contact.
+Date: 2026-12-03 (UTC+8). Every write in this round explicitly targets `narayanan-01-20261201`. The arbitrary-n symmetric 0/1 Narayanan inequality remains open. No Lean/Lake/CI run, no main/CRIM/PR #5 write, no issue comment, and no external contact.
 
 ## 1. Remote baseline, issue audit, and protected refs
 
-Starting research HEAD was verified as \`4b01c20c79965120b3f6e299de3e5dc9a62f2c07\`. Read HANDOFF, ROUND32, ROUND31, ROUND30, ROUND29, ROUND28, ROUND27 and ROUND21. Issues #20–#25 were fetched directly, including full bodies and all available comments; all remain open with zero comments. Issue #26 does not exist. No new comment or appended audit material was present. PR #5 remains open, Draft, unmerged. main was read-only checked at \`f82d7321cad795548e12c22adcfe503092250e91\`. CRIM untouched. All writes explicitly target the research branch. No reset, force-push, ref update, PR edit, issue comment/closure, or external contact.
+Starting research HEAD was verified as `4b01c20c79965120b3f6e299de3e5dc9a62f2c07`. Read HANDOFF, ROUND32, ROUND31, ROUND30, ROUND29, ROUND28, ROUND27 and ROUND21. Issues #20–#25 were fetched directly, including full bodies and all available comments; all remain open with zero comments. Issue #26 does not exist. No new comment or appended audit material was present. PR #5 remains open, Draft, unmerged. main was read-only checked at `f82d7321cad795548e12c22adcfe503092250e91`. CRIM untouched. All writes explicitly target the research branch. No reset, force-push, ref update, PR edit, issue comment/closure, or external contact.
 
 ## 2. A necessary admissibility correction: the old C4 complete-join examples are not ROUND25 sources
 
