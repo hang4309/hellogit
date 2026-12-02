@@ -675,3 +675,44 @@ Not proved: universal extension to arbitrary high-z K5 pools, all Hamilton-path 
 ### Round-18 precision correction to the C-inverse count
 
 The three triangle-edge C inverse slots are only **formal** V-type identities. For each, \(m=1\), \(r_s\ge2(e-3)\), so \(K=0\); also \(S=P=0\) and \(C=4/(7e-1)\). Hence \(\Gamma=4/(7e-1)<1\), and none is a qualified old row. The 18-identity external count deliberately keeps all three as a conservative overcount. ROUND17's phrase “qualified old V-type sources” has been corrected in the file; this does not change the capacity bound or the four-target flow.
+
+
+## Round 19 — 2 December 2026: multi-fiber D criterion and the V-survivor obstruction
+
+Round-19 started from verified HEAD \`0f7e0133a2717c3a58a80174fd2f2ebacdf4f550\`. Full record: [NARAYANAN_01_ROUND19.md](research/NARAYANAN_01_ROUND19.md). Issues #20/#21 remain open; PR #5 remains Draft/unmerged. No issue comment, external contact, main or CRIM change.
+
+### 19.1 Multi-fiber D-row structural criterion
+
+For a fixed D row with matching \(\{xy,s_as_b,s_cs_d\}\), if one retained endpoint y is F-adjacent to all four S-pair vertices, releasing x and making a triangle with either S-pair gives four distinct legal P outputs. The forward P move does not require x adjacent to the triangle; only the old matching edges and the three triangle edges are required.
+
+For a mixed target with triangle A and long odd cycle B, let \(d_B=|N_F(x)\cap B|\). The exact inverse formulas give
+\[
+d_S\le2d_Ad_B,\quad d_C=c_A+c_B,\quad d_P^{\rm ext}\le2,
+\]
+where \(d_A\le3,c_A\le3,c_B\le d_B\). Hence
+\[
+m_{\rm ext}(t)\le7d_B+5.
+\]
+If no modern/cross-fiber row enters the target spectrum and every surviving external edge is unamplified (a source-by-source round-9 T2 selection audit), then
+\[
+h_{\rm ext}(t)\le(7d_B+5)/(7e-1).
+\]
+Thus \(4(7d_B+5)\le7e-1\) ensures external load at most \(1/4\). Across a union of fibers, at most three P inverse rows can enter a target; assigning \(1/4\) to four outputs per selected D row is then a common full-row flow, provided all outside current rows are included and targets are not double-booked.
+
+### 19.2 The V-source issue prevents an unconditional multi-fiber theorem
+
+A local V column can have qualified old I ancestors of type \((e-1)\)-odd + C4 + one 2-cycle. These sources can have C outputs into the same mixed P target used by D/P sources. Their C and P inverse identities must be charged in one shared column ledger; they cannot be given separate reserved capacity.
+
+Moving D rows does not remove surviving V I edges on the 30 local V columns. Let \(N_V^{\rm surv}\) be the number of original-\(\Gamma\)-qualified V I-ancestor identities whose local I edge survives the actual round-9 whole-row T2 transfer. Each such edge starts at \(1/(2e)\) under the round-5 normalization and is not increased by round-8 non-I priority. Therefore
+\[
+H_V\le N_V^{\rm surv}/(2e).
+\]
+The local K5 completion needs \(N_V^{\rm surv}\le2e\) (or a sharper direct bound on total current V load). This is a concrete remaining ledger obligation, not a consequence of the D-target bound. For the round-14 special carrier, V ancestors fail original Gamma, so \(N_V^{\rm surv}=0\); round 18 remains valid.
+
+The conditional multi-fiber theorem is: retained-endpoint/four-P-output condition; \(d_B\) bound; full external target load \(\le1/4\); at most three selected P inverses per target; and surviving V load at most one. Then D rows move and the K5 fractional Hall theorem completes the local pool. No broad graph hypothesis implying the V condition has been proved.
+
+### 19.3 Next pivot
+
+If the V-survivor condition cannot be forced structurally, the next major proof target is the first multi-odd negative layer: three odd cycles plus the existing even skeleton. Apply I to one odd cycle plus one 2-cycle to obtain a positive target with two retained odd cycles and an even cycle; derive all three inverse identities and a common denominator that also accounts for existing one-odd S/C/P traffic. Separately, the nonempty-residual-path \(K_4\)+bridge+triangle benchmark remains open. No finite graph-order sweep was used.
+
+Evidence: strict local inverse-count bounds and conditional flows only. No universal high-z K5, three-odd, nonempty-path, or arbitrary-n theorem. No Lean/Lake/CI was run; no new result was formalized.
