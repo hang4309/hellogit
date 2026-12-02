@@ -605,13 +605,13 @@ The earlier \(1/(7e-1)\) blanket assumption is not used: each external inverse r
 
 For each fixed good D row, its matching is fixed. Choosing either S-pair, either endpoint of the removed R pair, and either triangle orientation gives exactly eight legal private P targets. The target data recover the old row uniquely; target sets are disjoint among good rows in the fixed \((S,R)\) fiber. Assigning \(1/8\) to each target gives a full-row common flow because each target has actual residual \(>1/8\).
 
-There are at most 360 bad D rows. Every D source has S=0, so none is selected by the round-9 S/T2 transfer; its round-8 I weights are unchanged. Since \(d_I\ge4e-28\ge2e\), each bad row contributes at most \(1/(2e)\) to its unique local D column. Thus their total external D occupation is at most \(180/e\). This bounds only the D columns. The V-column zero-load assertion is unproved; see the Round-25 audit. The D-row transfer alone does not settle surviving V I-ancestors.
+There are at most 360 bad D rows. Every D source has S=0, so none is selected by the round-9 S/T2 transfer; its round-8 I weights are unchanged. Since \(d_I\ge4e-28\ge2e\), each bad row contributes at most \(1/(2e)\) to its unique local D column. Thus their total external D occupation is at most \(180/e\). This bounds only the D columns. The V-column issue is now independently closed for this fixed carrier by the two-type inverse audit in ROUND18 §4.1 / Round 26 below: both possible I-inverse source types fail original \(\Gamma\ge1\), and all other current families are spectrum-excluded.
 
-For \(e=6k\ge180\), the D-column external occupation is at most one, but the 30 V columns still need their separate actual-load bound. The established conditional K5 fractional-flow theorem applies only after that V-column condition is also verified. Therefore the local K5 completion is conditional, not an unconditional result.
+For \(e=6k\ge180\), the D-column external occupation is at most one and the 30 V columns have zero qualified external old-I occupation. The fixed K5 fractional-flow theorem therefore completes the local pool. The round-17 \(e\ge180\) completion is strict for this specified carrier only.
 
 ### 17.3 Evidence boundary
 
-Strict analytic: at most 12 formal S inverses, 3 formal C slots counted conservatively (their qualification is not relied upon), and 2 external P inverses; the count 17 is a conservative formal-slot overcount; exact T2 selection exclusion for the qualified external identities; \(c_Z(t)\ge(7e-18)/(7e-1)>1/8\); eight-target full-row flow; at most 360 bad rows and \(180/e\) D-load bound. The local K5 completion for \(e\ge180\) is conditional on the unproved V-column exclusion/actual-load bound.
+Strict analytic: at most 12 formal S inverses, 3 formal C slots counted conservatively (their qualification is not relied upon), and 2 external P inverses; the count 17 is a conservative formal-slot overcount; exact T2 selection exclusion for the qualified external identities; \(c_Z(t)\ge(7e-18)/(7e-1)>1/8\); eight-target full-row flow; at most 360 bad rows and \(180/e\) D-load bound. The local K5 completion for \(e\ge180\) is strict for the specified carrier after the Round-26 V audit; no arbitrary-fiber extension follows.
 
 Inherited finite evidence: the fixed K5 1,440 forced min-cut certificate only verifies the fixed 44-by-45 kernel.
 
@@ -620,7 +620,7 @@ Not proved: exact individual \(c_Z(t)\) (only a strict lower bound); improved th
 The round-15 12-target-per-fixed-row claim remains withdrawn; round 16 corrected it to eight. Round 14's local overload is valid but does not imply a global obstruction. No Lean, Lake or CI was run; no new result was formalized.
 
 
-## Round 18 — 2 December 2026: four-target D-row flow; V-column completion conditional
+## Round 18 — 2 December 2026: four-target D-row flow and fixed-carrier V-column closure
 
 Round-18 started from verified HEAD `9cb083ecec871ab07257be013641e4c2f563cc77`. Full record: [NARAYANAN_01_ROUND18.md](research/NARAYANAN_01_ROUND18.md). Issues #20/#21 remain open; PR #5 remains Draft/unmerged. No issue comment, external contact, main or CRIM change.
 
@@ -657,9 +657,11 @@ Every original-\(\Gamma\)-qualified D row has S=C=0, \(K\ge2-14/e>1\), and \(\et
 
 The earlier round-17 \(e\ge180\) conclusion used the good-row eight-target flow plus a residual bad-row estimate. It remains a valid weaker route, but is superseded by this simpler all-cutoff four-target proof.
 
-The triangle + even e-cycle + one-2-cycle C source is globally low-row excluded. A second formal V identity has \((e-1)\)-odd + C4 + one 2-cycle; its S/P/C values were recorded, but the original-K derivation is not established. Thus zero external V occupation is not proved, and the K5 Hall completion remains conditional on excluding this source or directly bounding its surviving current V load by one.
+The 30 local V columns have exactly two possible I-inverse types, according to whether the newly created even cycle is R or C4. ROUND18 §4.1 gives the full original-\(\Gamma\) audit. For the new-R type, \(r_s\ge2(e-3)>e-1=L\), so \(K=0\), while \(S=P=0\), \(C=4/(7e-1)\), and \(\Gamma<1\). Its actual I degree is two, giving \(q\le3/(7e-4)+4/(7e-1)<1\). For the new-C4 type, \(K\le6(e-1)/(7e-4)\), \(S=P=0\), and \(C\le e/(7e-1)\), so \(\Gamma\le q<1\). Thus no V-column I inverse is an admitted old row.
 
-**Conditional result only:** the specified Hamilton-path high-z carrier's local K5 P/B pool is covered for every \(e=6k\ge18\), provided the formal V I-ancestor is excluded by a valid original-\(\Gamma\) calculation or its actual surviving load is independently shown to be at most one. The earlier unconditional sentence is withdrawn.
+Old one-odd S/C/P outputs have two odd cycles and cannot enter this T0 target; modern A/P/B are excluded by ROUND13 §2; MAIN has a different target spectrum; F is connected, excluding independent-component extension; and the long R cycle plus S support identify the fiber. Hence all 30 V columns have zero qualified external old-I occupation.
+
+**Strict result for the specified carrier:** after the four-target D-row full flow and the \(h_Z(t)<1/4\) external bound, the V columns have zero external old-I load. The fixed 44-by-45 K5 fractional Hall relation therefore completes all 24 P and 20 B rows for every \(e=6k\ge18\). This does not extend to arbitrary K5 fibers or arbitrary Hamilton-path graphs.
 
 ### 18.4 Multi-fiber sufficient criterion
 
@@ -676,7 +678,7 @@ Not proved: universal extension to arbitrary high-z K5 pools, all Hamilton-path 
 
 ### Round-18 precision correction to the C-inverse count
 
-The three triangle-edge C inverse slots are only **formal** V-type identities. For each, \(m=1\), \(r_s\ge2(e-3)\), so \(K=0\); also \(S=P=0\) and \(C=4/(7e-1)\). Hence \(\Gamma=4/(7e-1)<1\), and none is a qualified old row. The 18-identity external count deliberately keeps all three as a conservative overcount. ROUND17's phrase “qualified old V-type sources” has been corrected in the file; this does not change the capacity bound or the four-target flow.
+The three triangle-edge C inverse slots into a mixed P target are only formal identities, and their old 2-cycle lies in S. Do not use the R-pair estimate \(r_s\ge2(e-3)\) for them. ROUND17 §2.2 now proves instead (K\le6(e-1)/(7e-4)), (S=P=0), (C\le4/(7e-1)), hence \(\Gamma\le q<1\); none is qualified. The 18-identity external count deliberately keeps all three as a conservative formal-slot overcount. The distinct V-column R-pair inverse is treated separately in ROUND18 §4.1.
 
 
 ## Round 19 — 2 December 2026: multi-fiber D criterion and the V-survivor obstruction
