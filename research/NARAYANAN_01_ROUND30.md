@@ -1,12 +1,12 @@
 # Narayanan round 30: one-even-cycle deficient groups and multi-even-cycle extension
 
-Date: 2026-12-02 (UTC+8). Every write in this round explicitly targets \`narayanan-01-20261201\`. The arbitrary-n symmetric 0/1 Narayanan inequality remains open. No Lean/Lake/CI run, no main/CRIM/PR #5 write, no issue comment, and no external contact.
+Date: 2026-12-02 (UTC+8). Every write in this round explicitly targets `narayanan-01-20261201`. The arbitrary-n symmetric 0/1 Narayanan inequality remains open. No Lean/Lake/CI run, no main/CRIM/PR #5 write, no issue comment, and no external contact.
 
 ## 1. Remote baseline and read-only protection
 
 Starting research HEAD was verified as
-\`16b906bc52176cb0643e7bd39935ce78c41ce07e\`.
-Read HANDOFF, ROUND29, ROUND28, ROUND27, ROUND25, ROUND21 and the ROUND29 inverse-slot calculation. main was read-only checked at \`f82d7321cad795548e12c22adcfe503092250e91\`. PR #5 was read-only checked: open, Draft, unmerged, base still main. Issues #20–#25 were read directly; all remain open with zero comments. Issue #26 does not exist. No main ref update, reset, force-push, PR edit, issue comment, or external contact occurred.
+`16b906bc52176cb0643e7bd39935ce78c41ce07e`.
+Read HANDOFF, ROUND29, ROUND28, ROUND27, ROUND25, ROUND21 and the ROUND29 inverse-slot calculation. main was read-only checked at `f82d7321cad795548e12c22adcfe503092250e91`. PR #5 was read-only checked: open, Draft, unmerged, base still main. Issues #20–#25 were read directly; all remain open with zero comments. Issue #26 does not exist. No main ref update, reset, force-push, PR edit, issue comment, or external contact occurred.
 
 ## 2. One-even-cycle deficient-group calculation
 
