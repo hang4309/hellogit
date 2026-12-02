@@ -1029,7 +1029,7 @@ Direct GitHub issue reads after the round-26 edits confirm #20, #21, #22, #23, a
 
 ## Round 27 — 2 December 2026: exact zero-domino/I collision and actual source-row slack
 
-Round-27 started from verified HEAD \`7be4e985f6e13b442eefe65586cd64eabb9e2ce7\`. Full record: [NARAYANAN_01_ROUND27.md](research/NARAYANAN_01_ROUND27.md). Issues #20–#24 remain open with zero comments; no issue comment or closure. PR #5 remains Draft/unmerged. main and CRIM untouched.
+Round-27 started from verified HEAD `7be4e985f6e13b442eefe65586cd64eabb9e2ce7`. Full record: [NARAYANAN_01_ROUND27.md](research/NARAYANAN_01_ROUND27.md). Issues #20–#24 remain open with zero comments; no issue comment or closure. PR #5 remains Draft/unmerged. main and CRIM untouched.
 
 ### 27.1 Corrected ROUND26 calculations and \(d_I=2\)
 
