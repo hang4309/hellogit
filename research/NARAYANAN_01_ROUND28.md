@@ -5,7 +5,7 @@ Date: 2026-12-02 (UTC+8). Research branch only. The arbitrary-n symmetric 0/1 Na
 ## 1. Remote baseline and issue check
 
 Round-28 started from verified remote HEAD
-\`215addcc237f30359e4dca5722ebe5697d27a533\`.
+`215addcc237f30359e4dca5722ebe5697d27a533`.
 Read HANDOFF, ROUND27, ROUND26, ROUND25, ROUND21, ROUND24 and the original I inverse formulas. Direct issue reads/search show no related issue after #24. Issues #20–#24 remain open with zero comments. PR #5 remains open, Draft, unmerged. main and CRIM untouched.
 
 ## 2. Strict fixed-endpoint deletion lemma
