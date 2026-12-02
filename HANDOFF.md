@@ -860,7 +860,7 @@ For a full-cover negative source with odd k>=5 vertex-disjoint odd cycles, no tr
 
 Choose two distinct roots v per source and give each output weight 1/2. Since the source has no old 2-cycles, the root plus all output-pair endpoints recover exactly Q's support U. The induced graph F[U]=C_L has exactly one cycle edge set. The target therefore recovers Q, its pairing, all retained odd cycles and the original source; only the two directed orientations of Q remain. Thus each target has at most two inverse source identities and column load at most one.
 
-The target has k−1>=4 odd cycles and no long even cycle. Round-21 I outputs have a long even cycle and are disjoint. A round-22 triangle-split inverse would require the root to be F-adjacent to both endpoints of one output pair; the root's two F-neighbors in Q lie in two different pairs of Q−v, so this is impossible for L>=5. Old one-odd S/C/P and modern A/P/B outputs have at most two odd cycles. F connected excludes independent-component extension. Hence the zero-domino columns have no omitted competing traffic.
+The target has k−1>=4 odd cycles and no even cycle of length at least four (only 2-cycles). Round-21 allows (L_ige3), so every I output has a newly created even cycle of length (L_i+1ge4); the target spectra are disjoint. A round-22 triangle-split inverse would require the root to be F-adjacent to both endpoints of one output pair; the root's two F-neighbors in Q lie in two different pairs of Q−v, so this is impossible for L>=5. Old one-odd S/C/P and modern A/P/B outputs have at most two odd cycles. F connected excludes independent-component extension. Hence the zero-domino columns have no omitted competing traffic.
 
 ### 23.2 Nonempty residual path
 
