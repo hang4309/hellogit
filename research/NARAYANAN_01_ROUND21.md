@@ -5,7 +5,7 @@ Date: 2026-12-02 (UTC+8). Research branch only. The arbitrary-n symmetric 0/1 Na
 ## 1. Remote baseline
 
 Round-21 started from verified branch HEAD
-\`644950fd0aa8d94d83f9a2fb7b89e8a7ebf0d52d\`.
+`644950fd0aa8d94d83f9a2fb7b89e8a7ebf0d52d`.
 HANDOFF, ROUND20, the one-odd S/C/P and even-skeleton I proofs, and issues #20/#21 were read. Both issues remain open; no new related issue was returned. PR #5 remains open, Draft, and unmerged.
 
 ## 2. Source domain: an odd number k>=5 of arbitrary odd cycles
