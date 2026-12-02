@@ -238,3 +238,13 @@ Its comparison of ROUND28's sufficient conditions is correct and has been repair
 - ROUND25 §6's \(W_I\), \(K_k\), and \(\ell_{\rm exact}\) expressions now have correct math delimiters.
 
 No Lean, Lake, or CI was run.
+
+
+## 9. Round-30 continuation
+
+ROUND30 resolves a useful class of aggregate-deficient groups: for one retained even cycle R and \(m\ge8\), aggregate residual \(C_Q<2\) forces every I inverse channel into the group to have \(K_i\ge3/2\). This permits uniform reservation only on deficient-group columns while keeping every old I row above one. For multiple E, the same argument works under the explicit condition
+\[
+m(q_R-3)\ge2q_R-10+\frac{11}{2}(q_R-1)\Phi(E)
+\quad\forall R\in E.
+\]
+The same source-domain is already covered by ROUND25/27; ROUND30 improves preservation of old I flow on successful groups. Full details: [NARAYANAN_01_ROUND30.md](NARAYANAN_01_ROUND30.md).
