@@ -40,7 +40,7 @@ The no-old-domino hypothesis is essential to this recovery: if old matching pair
 
 The target has k−1≥4 odd cycles, no long even cycle, and at least two 2-cycles (because L≥5).
 
-1. **Round-21 I layer:** every I output contains a newly created long even cycle of length at least six. Our target has none.
+1. **Round-21 I layer:** every I output contains a newly created even cycle of length \(L_i+1\ge4\), since ROUND21 allows \(L_i\ge3\). Our target has no even cycle of length at least four (only 2-cycles).
 2. **Round-22 triangle-split layer:** an inverse triangle split would require the root v to be F-adjacent to both endpoints of one output 2-cycle. In the chordless cycle Q, the only F-neighbors of v within U are its two cycle neighbors. They are the endpoints of two different consecutive pairs in \(Q-v\), since L≥5. Therefore no output pair has both endpoints adjacent to v; triangle-split inverse degree is zero.
 3. **Old one-odd S/C/P rows:** their outputs have at most two odd cycles, whereas this target has at least four.
 4. **Modern A/P/B rows:** their recorded spectra likewise have at most two odd cycles; they cannot enter.
