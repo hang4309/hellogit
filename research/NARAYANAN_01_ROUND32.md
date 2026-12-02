@@ -67,7 +67,7 @@ Different zero-domino groups have disjoint target columns by recovery of the sin
 
 Condition (32.1) is a concrete row-budgeted collision-flow criterion. It is not automatic for arbitrary groups; the next section supplies an unbounded family where the cut can be evaluated exactly.
 
-## 3. Explicit unbounded family: \(b\) C4s, \(m=2b-2\)
+## 3. WITHDRAWN AS ROUND25 SOURCE: formal b-C4 complete-F-join calculation (creates F-triangles)
 
 Fix any integer \(b\ge4\), and put
 \[
