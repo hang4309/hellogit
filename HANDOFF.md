@@ -716,3 +716,38 @@ The conditional multi-fiber theorem is: retained-endpoint/four-P-output conditio
 If the V-survivor condition cannot be forced structurally, the next major proof target is the first multi-odd negative layer: three odd cycles plus the existing even skeleton. Apply I to one odd cycle plus one 2-cycle to obtain a positive target with two retained odd cycles and an even cycle; derive all three inverse identities and a common denominator that also accounts for existing one-odd S/C/P traffic. Separately, the nonempty-residual-path \(K_4\)+bridge+triangle benchmark remains open. No finite graph-order sweep was used.
 
 Evidence: strict local inverse-count bounds and conditional flows only. No universal high-z K5, three-odd, nonempty-path, or arbitrary-n theorem. No Lean/Lake/CI was run; no new result was formalized.
+
+
+## Round 20 — 2 December 2026: first three-odd negative layer, one unbounded source domain covered
+
+Round-20 started from verified HEAD \`6d8195b28755947cf991087d2bf0821e8d1d89c7\`. Full record: [NARAYANAN_01_ROUND20.md](research/NARAYANAN_01_ROUND20.md). Issues #20/#21 remain open; PR #5 remains Draft/unmerged. No issue comment, external contact, main or CRIM change.
+
+### 20.1 Exact three-odd I operation and common normalization
+
+A source has three disjoint odd cycles \(Q_i\) of lengths \(L_i\ge7\), arbitrary even-cycle family E, and a matching M of m≥1 2-cycles. The selected structural subfamily has the three odd supports pairwise F-anticonnected. For each \(Q_i\), each root v, each pair ab in M, each of the two cross-connection patterns, and both orientations of the resulting even cycle, apply the existing I operation. The target is the singleton [v], the two retained odd cycles, the new even cycle of length \(L_i+1\), E, and M minus ab.
+
+Put \(A_i=\Phi(E)+(L_i+1)/(2L_i)\), and give each channel-i I edge weight \(1/(4L_iA_i)\). With \(r_i=e_G(Q_i,V(M))\), the existing I-degree estimate gives row mass at least
+\[
+K_3(s)=\sum_{i=1}^3\frac{\max(0,m-r_i/L_i)}{A_i}.
+\]
+Thus \(K_3(s)\ge1\) is a strict sufficient row condition. In particular, if E is empty and all Q_i-M cross pairs are F-edges, then \(r_i=0\), \(A_i=(L_i+1)/(2L_i)\le4/7\), and for m≥1 the row mass is at least \(21/4\). The three odd cycles are not artificially labelled; their supports and the target's retained pair identify each actual I output.
+
+### 20.2 Shared target load and exclusion of existing traffic
+
+A target with two odd cycles A,B and long even skeleton \(E_t\) can have any one of its actual even cycles R of length 2r be the new I cycle. The exact even-skeleton inverse bound gives at most \(4r=2|R|\) I inverse identities. Every such source has the common normalization \(\Phi(E_t)\). Therefore the full selected three-odd I load is
+\[
+\sum_{R\in E_t}\frac{2|R|}{4(|R|-1)\Phi(E_t)}=1.
+\]
+There is no additional factor 3: the target contains the two retained odd cycles as actual unlabelled cycles; the source-side choice of consumed cycle is already recovered by which actual even cycle is inverted.
+
+For the pairwise-F-anticonnected family, the singleton root has no F-neighbor in either retained odd cycle. Thus all old one-odd S and C inverse slots vanish. P inverse slots vanish because both retained odd cycles have length at least seven. Modern A/B (triangle-based) and P (five-cycle-based) sources cannot enter: S cannot split a 3- or 5-cycle into two odd cycles ≥7, C retains an odd cycle of length 3 or 5, and P creates a triangle. MAIN is all-even. In the explicit \(r_i=0\) subfamily, no selected odd cycle is an independent F-component because it is F-adjacent to M. Hence the full current target load is exactly bounded by the selected three-odd I traffic, at most one.
+
+Weighted Hall now covers the unbounded explicit source domain: three pairwise F-anticonnected odd cycles of arbitrary odd lengths ≥7, E empty, at least one 2-cycle, and all Q_i-M cross pairs in F. More generally the same I row bound covers \(K_3(s)\ge1\) whenever the component-extension exclusion is checked.
+
+### 20.3 Evidence boundary and next obligation
+
+Strict analytic: the three-channel I forward construction; the \(K_3\) row lower bound; the \(4r\) inverse count summed over all possible new even cycles; zero old one-odd S/C/P traffic under pairwise F-anticonnected supports and lengths ≥7; exclusion of modern A/P/B spectra; and a common Hall proof for the explicit unbounded subfamily.
+
+Conditional extension: arbitrary E and partial Q_i-M cross edges when \(K_3\ge1\) and no component-extension row enters the target spectrum.
+
+Not proved: three-odd sources with F-edges between odd supports (S/C competitors survive); short retained odd cycles 3/5 (modern/P traffic); \(K_3<1\); four or more odd cycles; nonempty residual paths; or the arbitrary-n conjecture. No finite graph-order enumeration was used. No Lean/Lake/CI was run; no new result was formalized.
