@@ -192,7 +192,7 @@ Strict analytic results:
   across multiple fibers when each target has at most three selected
   P inverses;
 - the corrected V survivor ledger \(H_V\le3N_V^{\rm surv}/[2(7e-4)]\) is a strict
-  bound, and \(N_V^{\rm surv}\le2e\) is sufficient for the local
+  bound, and \(N_V^{\rm surv}\le2(7e-4)/3\) is sufficient for the local
   K5 completion.
 
 Conditional:
