@@ -1402,3 +1402,45 @@ The general cut criterion may succeed even when an individual row violates ROUND
 Next task: construct or rule out a true ROUND27 obstruction satisfying the shared cut condition. If none exists, prove \(h_0B_s\le W_I(s)-1\) for every qualified row. No k=3 closure or arbitrary-n Narayanan theorem is claimed.
 
 No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
+
+
+## Round 33 — 3 December 2026: triangle-free collision surplus closes ROUND27's row gap
+
+Round-33 started from verified research HEAD \`4b01c20c79965120b3f6e299de3e5dc9a62f2c07\`. Every write explicitly targeted \`narayanan-01-20261201\`. Full proof and admissibility audit: [NARAYANAN_01_ROUND33.md](research/NARAYANAN_01_ROUND33.md). main was read-only checked at \`f82d7321cad795548e12c22adcfe503092250e91\`; PR #5 remains open, Draft, unmerged; CRIM untouched. Issues #20–#25 were read directly, including full bodies and all available comments; all remain open with zero comments. #26 does not exist. No issue comment/closure, external contact, reset, force-push, main write or ref update.
+
+### 33.1 Triangle-free collision-surplus lemma
+
+ROUND25 §2 requires the zero-domino source graph F to have no triangles. For any ROUND21 I source row s, let \(W_I(s)\) be its actual I mass, \(K_k(s)\) its ROUND21 lower bound, and \(B_s\) the total weight of genuine I-to-zero-domino collision edges. Then
+\[
+\boxed{W_I(s)-K_k(s)\ge B_s.}
+\]
+
+In channel i, there are \(2L_im\) possible cross-pairing patterns. Each G edge between \(Q_i\) and M appears in exactly two pattern incidences, one for each root adjacent along \(Q_i\) to its \(Q_i\)-endpoint. If \(z_i\) is the number of illegal patterns and \(u_i\) the number with two G edges, then \(2r_i=z_i+u_i\), and the actual output count is \(4L_im-2z_i\). When the ROUND21 lower-bound count is positive, its slack is exactly \(2u_i\) outputs; when it is nonpositive, \(K_i=0\) and the actual row trivially dominates its collision submass.
+
+Every genuine collision pattern is legal, say \(xa,yb\in E(F)\), where ab is the borrowed matching edge. The opposite pattern cannot have xb in F, because x-a-b-x would be a triangle; similarly ya cannot be in F. Thus the opposite pattern has two G edges and is counted among the \(u_i\) double-G patterns. Distinct collision patterns have distinct opposite patterns. Since each legal pattern produces two orientations, the channel's degree-bound slack is at least its genuine collision mass. Summing channels proves the displayed inequality.
+
+### 33.2 ROUND27 exact row condition is automatic
+
+For a zero-domino target with m-1 remaining dominoes, \(h_0=2/(2m-1)<1\). ROUND27's exact target-local scaling loses at most \(h_0B_s\). For every qualified ROUND21 row \(K_k(s)\ge1\),
+\[
+W_I(s)-h_0B_s
+\ge W_I(s)-B_s
+\ge K_k(s)\ge1.
+\]
+Therefore every qualified ROUND21 row satisfies ROUND27's exact row condition in the triangle-free ROUND25 setting. The former universal boundary-I obligation, including d=2/3/4 candidate-count surplus, is closed for this source domain. This does not prove the arbitrary-n conjecture or the k=3 short-cycle ledger.
+
+### 33.3 C4 complete-F-join examples withdrawn
+
+ROUND25 requires F to be triangle-free. The complete-F-join examples in ROUND29 §4 (C5/C4), ROUND31 §5 (C189/45 C4), and ROUND32 §3 (\(C_{4b-5}\)/b C4) all create triangles \(v-a-b-v\) and are not admissible ROUND25 source witnesses. Their explicit graph-family claims are withdrawn. Their abstract aggregate-flow / max-flow criteria remain conditional statements for admissible source groups.
+
+ROUND30's general one-R deficient-group argument is retained; under triangle-free F, a C4 group has no I inverse and is automatically aggregate-successful, so its q=4 deficient branch is vacuous. The ROUND33 proposed local C4 chord modification is also inadmissible.
+
+### 33.4 Evidence boundary and first remaining obligation
+
+Strict analytic: \(W_I-K_k\ge B_s\); \(h_0B_s\le W_I-1\) for every qualified row; automatic satisfaction of ROUND27's exact row condition for the full qualified ROUND21 I layer paired with ROUND25 zero-domino sources.
+
+Withdrawn: the C4 complete-F-join source witnesses in ROUND29/31/32.
+
+Not proved: arbitrary-n Narayanan inequality; k=3 shared short-cycle columns; general source families outside ROUND25's triangle-free zero-domino class; any extension of ROUND32's network criterion beyond its valid conditional source hypotheses.
+
+No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
