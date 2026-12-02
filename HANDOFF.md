@@ -1150,3 +1150,39 @@ The proportional rule exactly repairs every target column, but it does not by it
 for every qualified boundary source. The first remaining task is to derive that inequality from the actual I inverse structure, or exhibit a recoverable alternate-target flow for every deficient row. A synthetic saturated column is not a graph-family obstruction.
 
 No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
+
+
+## Round 29 — 2 December 2026: aggregate slack rerouting keeps the old I flow intact
+
+Round-29 started from verified research HEAD \`a4d57e0fddafe6aa0b3f3dc05b13e1ba51b65552\`. Full record: [NARAYANAN_01_ROUND29.md](research/NARAYANAN_01_ROUND29.md). All writes explicitly targeted \`narayanan-01-20261201\`. main was read-only; PR #5 remained Draft/unmerged; CRIM untouched. Issues #20–#24 remain open; no comments or closures. No external contact.
+
+### 29.1 Indexed inverse-arc load and structural residual gate
+
+For each directed even cycle \(R=(r_0,\ldots,r_{q-1})\), count the indexed arcs \((r_j,r_{j+3})\) with multiplicity, not unordered endpoint pairs. Let \(b_R(v)\) count arcs whose two endpoints are F-neighbors of root v. ROUND21 gives
+\[
+H_I(t_v)\le\sum_{R\in E}\frac{b_R(v)}{2(|R|-1)\Phi(E)}.
+\]
+If \(D_R(v)=N_G(v)\cap V(R)\) is nonempty, at least two indexed arcs are hit, because every vertex occurs as first and second endpoint in two distinct indexed arcs. Thus, with \(n_R(Q)=|\{v\in Q:D_R(v)\ne\varnothing\}|\),
+\[
+\sum_{v\in Q}(1-H_I(t_v))
+\ge\sum_{R\in E}\frac{n_R(Q)}{(|R|-1)\Phi(E)}.
+\]
+If the right side is at least two, the two orientation rows of the zero-domino group can be routed across the L root targets with no old-I reduction: choose \(x_v=c_v/\sum c\), send \(x_v\) from each orientation, and use \(2x_v\le c_v\).
+
+### 29.2 Explicit unbounded family with zero E-safe roots and a saturated column
+
+Take selected \(Q=C_5\), retained \(R=C_4\), and four further induced odd cycles \(S_j\) of arbitrary odd lengths \(s_j\ge5\). Set F[Q]=C5, F[R]=C4, and G cross-edges between Q\{v0} and R to be a perfect matching; v0 has no G-neighbor in R. Attach each S_j to the core by exactly one F bridge and make its other S_j-to-core pairs G-edges. F is connected; choose the vertex order so Q is the lexicographically selected cycle.
+
+There are zero E-safe roots. At v0 all four indexed arcs are legal I inverses; the eight old-I inverse rows each have \(r=6,L=3,m=3,A=2/3\), hence \(K=3/2\ge1\), and edge weight 1/8. The other four odd channels have K=0 and no I output because each has only one F cross-edge to the matching support. No other current row family enters the four-odd-cycle target. Therefore \(H_I(t_{v0})=1\).
+
+For each other root v, exactly one G cross-edge to R blocks two of the four indexed arcs, so \(H_I(t_v)\le1/2\). Hence the aggregate residual is at least two. The zero-domino load is \(2/5\) at every root, so a uniform per-column reserve overloads t_v0, but the two source orientations can each send 1/4 to each of the other four roots. This uses exactly 1/2 per such column and leaves every old-I edge unchanged. The family is unbounded as the \(s_j\) grow.
+
+### 29.3 Novelty boundary and comparison
+
+This is a new **no-reduction allocation guarantee**, not a new source-domain inclusion beyond ROUND27. The eight inverse rows have \(K=3/2<5/3\), so they are outside ROUND25's stated high-margin I subdomain; ROUND28's coarse \(k=5,m=3\) threshold is 13. However the exact ROUND27 row test already certifies these rows: each has \(W_I\ge3/2\), and only the borrowed R-pair at root v0 passes the exact zero-domino inverse test, giving \(\ell_{\rm exact}\le1/5\) and \(W_I-\ell_{\rm exact}\ge13/10>1\). Thus ROUND27 can cover the same rows by scaling the affected I column. ROUND29's additional theorem is that it can cover this explicit group **without scaling or deleting any old-I flow at all**, despite one saturated column and zero E-safe roots.
+
+### 29.4 First remaining obligation
+
+For a general group, establish \(\sum_{v\in Q}(1-H_I(t_v))\ge2\), preferably from cross-neighborhood structure, or quantify the exact group deficit and connect it to actual old-I row surplus / legal alternate targets. Formula (29.3) is sufficient but not universal. No theorem yet proves that every group has aggregate capacity two or that all smaller deficits can be rerouted.
+
+No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
