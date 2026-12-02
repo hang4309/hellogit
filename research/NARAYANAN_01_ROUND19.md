@@ -127,7 +127,7 @@ local V I edges must be treated in one global current table; one may
 not separately reserve the P-target capacity for D and the V-column
 capacity for V.
 
-For the special round-14 Hamilton-path carrier, ROUND26 / ROUND18 §4.1 now proves that both possible V I-inverse types fail original \(\Gamma\ge1\). Hence (N_V^{\rm surv}=0) for this carrier, and the round-18 (e\ge18) local-completion conclusion is restored as a strict result for this carrier. This does not imply (N_V^{\rm surv}=0) for arbitrary high-z K5 fibers; the general multi-fiber condition remains.
+For the special round-14 Hamilton-path carrier, ROUND26 / ROUND18 §4.1 now proves that both possible V I-inverse types fail original \(\Gamma\ge1\). Hence \(N_V^{\rm surv}=0\) for this carrier, and the round-18 \(e\ge18\) local-completion conclusion is restored as a strict result for this carrier. This does not imply \(N_V^{\rm surv}=0\) for arbitrary high-z K5 fibers; the general multi-fiber condition remains.
 
 ## 4. A precise combined sufficient theorem
 
@@ -137,7 +137,7 @@ For a selected union of K5 fibers, the following is now proved:
 - the exact external current occupation on each used P target is
   at most \(1/4\), including every old C/P/S identity and every
   modern/cross-fiber source;
-- \(N_V^{\rm surv}\le2e\) per fiber (or the sum of surviving V I
+- \(N_V^{\rm surv}\le2(7e-4)/3\) per fiber (or the sum of surviving V I
   weights is at most one);
 - all local D columns are covered by the selected D rows, and no
   other old D I edge remains.
