@@ -5,7 +5,7 @@ Date: 2026-12-02 (UTC+8). Research branch only. The arbitrary-n symmetric 0/1 Na
 ## 1. Remote baseline
 
 Round-20 started from verified HEAD
-\`6d8195b28755947cf991087d2bf0821e8d1d89c7\`.
+`6d8195b28755947cf991087d2bf0821e8d1d89c7`.
 HANDOFF, ROUND19, the one-odd joint S/C/P proof, the even-skeleton I proof,
 the actual T2 transfer record, and issues #20/#21 were read. Both issues
 remain open; no new related issue was returned. PR #5 remains open, Draft,
