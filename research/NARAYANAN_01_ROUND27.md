@@ -183,7 +183,7 @@ Not proved:
 
 No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
 
-## 7. Backup route: nonempty residual path is already covered conditionally
+## 8. Backup route: nonempty residual path is already covered conditionally
 
 The requested nonempty-path check is recorded in ROUND24 §4 and was re-read this round. It is a separate conditional unbounded source family, not a consequence of the exact m>0 collision analysis above.
 
