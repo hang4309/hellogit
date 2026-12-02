@@ -864,3 +864,34 @@ If the source has directed residual G-path \(P=(p_1,\ldots,p_r)\), r>=1, the sam
 Strict analytic: zero-domino deletion/pairing, unique induced-cycle recovery when M=empty, at most two orientation inverses, exclusion of I/triangle-split/one-odd/modern/component traffic, and the residual-path extension under the two-G-neighbor condition. The domain is unbounded in k, cycle lengths and path length.
 
 Not proved: m>0 or E nonempty in this layer (target spectra can collide with I and old-pair identities); residual paths without two eligible G-neighbors; k=3 cross-edge/short-cycle cases; arbitrary-n conjecture. The proposed \(K_k/3+\tau/(m+1)\) mixed budget is not established. No finite graph-order enumeration. No Lean/Lake/CI was run.
+
+
+## Round 24 — 2 December 2026: zero-domino deletion with retained even skeleton
+
+Round-24 started from verified HEAD \`fbe2c8ef169526f0805ab65a32161cb53f0363ee\`. Full record: [NARAYANAN_01_ROUND24.md](research/NARAYANAN_01_ROUND24.md). Issues #20/#21 remain open; PR #5 remains Draft/unmerged. No issue comment, external contact, main or CRIM change.
+
+### 24.1 E-nonempty, m=0 zero-domino layer
+
+Let F be connected. A source has odd k>=5 induced chordless F-cycles \(Q_i\), each length at least five; no triangles; no 2-cycles; an arbitrary retained long-even-cycle family E; and arbitrary cross-edges between odd supports.
+
+For a chosen Q, call v E-safe if no retained even cycle C in E contains two vertices x,y at cyclic distance three with both vx,vy in F. Assume Q has at least two E-safe vertices. Delete either such v, pair Q−v consecutively along its path, replace Q by singleton [v] plus the resulting F two-cycles, and retain every other component. Assign 1/2 to each of the two outputs.
+
+Because m=0, the singleton root plus all output 2-cycle endpoints recover exactly V(Q). Since F[Q] is an induced chordless cycle, its edge set is uniquely recovered. Only the two orientations remain, so each target has at most two selected predecessors.
+
+The target's possible I inverse must use an actual retained long even cycle C as its new I cycle. In the I construction, the singleton root must be F-adjacent to the two endpoints at cyclic distance three on C. E-safety excludes every such inverse. The new 2-cycles cannot be the I-created long cycle. Triangle-split inverses are excluded because the root's two F-neighbors in Q lie in two different pairs of Q−v. Old one-odd S/C/P and modern A/P/B outputs have at most two odd cycles, while the target has k−1>=4. F connected excludes independent-component extension. Thus the two-orientation count is the complete target load and weighted Hall holds.
+
+This proves an unbounded zero-domino family with arbitrary nonempty E, subject to two E-safe roots. It is not the E-empty result repeated: E-safety is the exact added condition excluding I collisions.
+
+### 24.2 Nonempty residual path
+
+For a directed residual G-path \(P=(p_1,\ldots,p_r)\), r>=1, the same construction works if the chosen Q has at least two vertices that are both E-safe and G-adjacent to p1. Prepend v to P. The first path vertex recovers v; deleting it recovers P. The same unique-Q and two-orientation inverse proof applies. F-connectedness alone does not imply the two-root condition.
+
+### 24.3 k=3 candidate not closed
+
+The suggested condition
+\[
+4(m-1)(m-2-\Delta)\ge2(14\ell+13)
+\]
+does not by itself prove the old S/C/P common load is at most 1/2. The complete original-\(\Gamma\), full-q, round-9 T2 current-weight, modern A/P/B and component-extension ledger is still missing. \(D_*(3,3)=30\) is compatible with the coarse denominator but does not close that ledger. No k=3 theorem is claimed.
+
+Evidence: strict safe-root zero-domino and residual-path results under stated hypotheses; k=3 bound remains a candidate only. No finite graph-order enumeration. No Lean/Lake/CI was run.
