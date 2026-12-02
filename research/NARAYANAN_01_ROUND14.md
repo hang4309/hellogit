@@ -7,8 +7,7 @@ Date: 2026-12-02 (UTC+8). Research branch only. The arbitrary-graph inequality r
 Round-14 started from branch HEAD
 `7292908bdc2cd239924956c0974a1f0823a12f61`.
 The current HANDOFF, round-13 record and related issues were read.
-Issue #21 (round-12 formatting / HANDOFF backtick defects) is still open;
-the relevant defects are already repaired in the branch files. Issue #20
+Issue #21 remains open. The mutable ROUND12/HANDOFF formatting defects have since been repaired, but the frozen author snapshots listed by #21 still retain their original control characters; see the Round-25 audit sidecar. Do not describe #21 as fully resolved. Issue #20
 (the Narayanan Lean target/CI evidence gap) is still open. PR #5 remains
 open, Draft, unmerged. No issue was commented on or closed.
 
