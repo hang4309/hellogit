@@ -127,7 +127,7 @@ ROUND18's other ingredients remain valid and are unchanged:
 - each used P target has at most 18 formal external old S/C/P inverse identities, and the source-by-source round-9 T2 audit shows no external qualified edge is amplified; hence \(h_Z(t)\le18/(7e-1)<1/4\) for e>=18;
 - all selected D rows are replaced as complete unit rows, removing their old I load from the 15 D columns.
 
-The V audit in §2 now supplies the previously missing zero external old-I load on the 30 V columns. The other row-family exclusions in §2.4 complete the external inventory. Hence the fixed K5 44-by-45 fractional Hall relation has \(\delta=0,H=0\) and completes all 24 P and 20 B rows.
+The V audit in §2 now supplies the previously missing zero external old-I load on the 30 V columns. The other row-family exclusions in §2.4 complete the external inventory. Hence the fixed K5 44-by-45 fractional Hall relation has \(\delta=0,H=0\) and completes all 24 P and 20 B rows. Its deleted-column expansion property is the fixed finite 44-by-45 kernel checked by the 1,440 min-cut script recorded in ROUND14; this is a finite local certificate, not graph-order enumeration or Lean/CI.
 
 **Strict analytic conclusion:** for the specified R14 Hamilton-path carrier, its entire local K5 P/B pool is covered for every \(e=6k\ge18\). The earlier \(e\ge180\) round-17 result is also strict but weaker. This is not a theorem for arbitrary high-z K5 fibers or all Hamilton-path graphs.
 
@@ -203,5 +203,7 @@ Conditional / open:
 - no arbitrary high-z K5 V-survivor theorem;
 - no k=3 shared short-cycle proof;
 - no arbitrary-n Narayanan inequality.
+
+Issue audit follow-up: [ISSUE22_24_V_CLOSURE.md](../audit/narayanan01/round26/ISSUE22_24_V_CLOSURE.md). Issues #20–#24 remain open with zero comments. PR #5 remains Draft/unmerged.
 
 No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
