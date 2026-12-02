@@ -201,3 +201,13 @@ The full same-spectrum inventory is:
 - **Independent-component extension:** F connected excludes it.
 
 Thus the nonempty-path operation has a common Hall injection under the explicit two-E-safe-and-G-adjacent-roots hypothesis. It does not cover paths with fewer than two eligible roots and does not address m>0 sources. This is the verified backup result; no additional finite enumeration was used.
+
+
+## 9. Round-28 continuation
+
+ROUND28 proves that for a fixed root with \(d_F(v,M)=2\), at most two matching pairs can pass the necessary common-endpoint induced-path test. It then replaces the previous blanket column reservation with proportional scaling by the actual old I column load \(H_I(t)\), and derives
+\[
+\operatorname{Loss}(s)\le\frac6{2m-1}\sum_i A_i^{-1}
+<\frac{12k}{2m-1}.
+\]
+The exact row-mass obligation remains \(W_I(s)-\operatorname{Loss}(s)\ge1\); the d=2 candidate count is no longer open. See [NARAYANAN_01_ROUND28.md](NARAYANAN_01_ROUND28.md). No Lean/Lake/CI was run.
