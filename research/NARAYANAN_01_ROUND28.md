@@ -218,7 +218,7 @@ Strict analytic:
 - d=2/3/4 candidate bounds;
 - target-wise proportional I rescaling by actual \(H_I(t)\);
 - the source-row loss bound \(6(2m-1)^{-1}\sum_i A_i^{-1}\);
-- the (W_I)-based row-sufficient inequality; it is strictly better than the uniform (W_I) threshold when the displayed Σ condition holds, although no actual source row in the gap has been exhibited;
+- the \(W_I\)-based row-sufficient inequality; it is strictly better than the uniform \(W_I\) threshold when the displayed sum condition holds, although no actual source row in the gap has been exhibited;
 
 Not proved:
 - universal row-slack domination for every qualified boundary source;
@@ -243,3 +243,15 @@ and the structural residual gate
 If this is at least two, the two orientations of the zero-domino source can be routed over the root targets without changing any old-I edge. ROUND29 gives an unbounded C5/C4/four-odd-cycle family with zero E-safe roots, one saturated old-I column, and an explicit rerouting to the other four roots.
 
 This is a new no-reduction flow guarantee, not a new source-domain inclusion beyond ROUND27: the example's exact row loss is at most \(1/5\) against \(W_I\ge3/2\), so ROUND27 already covers it after reweighting. Full details and the first remaining obligation are in [NARAYANAN_01_ROUND29.md](NARAYANAN_01_ROUND29.md).
+
+
+## 10. Post-publication Issue #25 audit
+
+Issue #25 was created after the initial ROUND28 publication and was read directly. It remains open with zero comments and was not commented on or closed.
+
+Its comparison is correct and is now reflected in §5, §7 and HANDOFF:
+- the K-only condition \(K_k\ge1+12k/(2m-1)\) is subsumed by ROUND25's \(K_k\ge1+2/(2m-3)\) for all \(m\ge3,k\ge5\), so it is not new coverage;
+- the \(W_I\)-based condition improves on uniform scaling of actual \(W_I\) only when \(\sum_iA_i^{-1}<(2m-1)/[3(2m-3)]\). The parameter region is nonempty (k=5,m=3,L_i=5 and 13 copies of C4 give \(\sum_iA_i^{-1}=75/139<5/9\)), but no actual source row in the numerical gap has been exhibited, so no source-domain coverage is claimed;
+- ROUND25 §6's \(W_I\), \(K_k\), and \(\ell_{\rm exact}\) expressions have corrected math delimiters.
+
+No Lean, Lake, or CI was run.
