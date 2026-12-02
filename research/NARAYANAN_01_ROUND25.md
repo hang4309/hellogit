@@ -53,7 +53,7 @@ This section extends ROUND23/24. Let F be connected. A source has:
 - arbitrary edges between distinct odd supports;
 - empty residual path.
 
-Choose one actual Q deterministically from the unlabelled cycle family. For **every** \(v\in Q\), delete v and pair the remaining path \(Q-v\) consecutively. Replace Q by singleton [v] and \((L-1)/2\) new 2-cycles, retaining E and all other odd cycles. Give each output edge weight \(1/L\). Each source row has exactly L outputs and total weight one.
+Fix the graph's vertex order once and for all, and choose the odd cycle whose sorted vertex-support tuple is lexicographically least among the actual odd-cycle supports. This is a deterministic function of the unlabelled family; it adds no cycle labels or orientation choice. In an inverse target, the recovered support U must be lexicographically least among U and all retained odd-cycle supports. For **every** \(v\in Q\), delete v and pair the remaining path \(Q-v\) consecutively. Replace Q by singleton [v] and \((L-1)/2\) new 2-cycles, retaining E and all other odd cycles. Give each output edge weight \(1/L\). Each source row has exactly L outputs and total weight one.
 
 For a target, let U be the singleton root plus all endpoints of its 2-cycles. Since the source has no old 2-cycles, U is exactly V(Q). The induced graph \(F[U]=C_L\) uniquely recovers the deleted cycle and the deterministic source choice; only the two orientations remain. Thus zero-domino load at a target with \(m_t\) two-cycles is at most
 \[
