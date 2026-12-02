@@ -804,3 +804,40 @@ Strict analytic: combined \(K_k\) row bound; inverse count \(2|R|\) per actual e
 Conditional: arbitrary E/partial Q_i-M when \(K_k>=1\) and F connected.
 
 Not proved: k=3 with cross-edges and short cycles; zero 2-cycles; \(K_k<1\); nonempty residual paths; arbitrary-n Narayanan inequality. No finite graph-order enumeration was used. No Lean/Lake/CI was run; no new result was formalized.
+
+
+## Round 22 — 2 December 2026: triangle-splitting layer and zero-domino extension
+
+Round-22 started from verified HEAD \`03f4b1d1ee936ddb92b7e4e2711fd0413c9d8e63\`. Full record: [NARAYANAN_01_ROUND22.md](research/NARAYANAN_01_ROUND22.md). Issues #20/#21 remain open; PR #5 remains Draft/unmerged. No issue comment, external contact, main or CRIM change.
+
+### 22.1 Triangle-splitting relation
+
+For a full-cover negative source with an odd number \(k\ge5\) of odd cycles, E empty, m 2-cycles, and \(\tau\ge1\) actual triangle components, split any triangle at any one of its three vertices: output that vertex as a singleton residual path and the other two vertices as a 2-cycle. All other odd cycles and old 2-cycles remain. This is always legal and gives exactly \(3\tau\) distinct targets per fixed source. Odd-cycle directions are distinct source objects but the split target forgets the old triangle direction.
+
+A target has one singleton, k−1 unlabelled odd cycles, and m+1 2-cycles. Its inverse chooses one of the m+1 pairs and one of two old triangle orientations, hence at most \(2(m+1)\) source identities. The source triangle count is intrinsically recovered as one plus the number of triangles among the retained target odd cycles. No factor k or artificial label is used.
+
+Assigning \(1/(3\tau)\) to each forward edge gives row sum one and column load at most \(2(m+1)/(3\tau)\). Therefore
+\[
+3\tau\ge2(m+1)
+\]
+is sufficient for a common Hall injection. This is an unbounded analytic result and includes m=0.
+
+### 22.2 Joint union with the round-21 I layer
+
+Triangle-split targets have no long even cycle. Round-21 I targets always contain a newly created even cycle of length at least four. Thus the target spectra are disjoint.
+
+For a fixed connected F, jointly cover the union of:
+- E-empty k odd >=5 sources with \(\tau\ge1\) and \(3\tau\ge2(m+1)\), via triangle splitting;
+- E-empty k odd >=5, m>=1 sources with every odd-cycle/matching cross pair in F, via the round-21 I relation and its \(K_k\ge3km/2\) row bound.
+
+If a source satisfies both, use a fixed deterministic priority and include its row in only one relation. The I column estimate already sums all possible I inverses, so restricting the selected I rows only decreases load. The two target layers are disjoint, hence no column is booked twice. F connected excludes the old independent-odd-component extension from both layers.
+
+This is a joint unbounded source-domain theorem for one fixed F. It includes short triangles and zero 2-cycles in the triangle-split sector. It is not the arbitrary-n conjecture.
+
+### 22.3 Remaining obligations
+
+Strict analytic: \(3\tau\) source outputs, at most \(2(m+1)\) inverse identities, intrinsic recovery of \(\tau\), the triangle-split Hall criterion, disjointness from the I target spectrum, and the stated joint union.
+
+Not proved: k=3 with cross-edges and short cycles; triangle splitting with nonempty E; E-empty sources with \(\tau\ge1\) but \(3\tau<2(m+1)\) when the I condition also fails; no-triangle, m=0 sources; nonempty residual paths; arbitrary-n inequality. The proposed k=3 P-row \(q\ge2\) shortcut remains unverified against the full current table and is not promoted.
+
+No finite graph-order enumeration was used. No Lean/Lake/CI was run; no new result was formalized.
