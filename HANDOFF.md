@@ -1266,3 +1266,81 @@ The touched rows in deficient groups \(C_Q<2\) have \(K_k\ge3/2\), so ROUND25 co
 First remaining obligation: remove or weaken condition (30.5) for multi-E, and handle deficient groups whose actual inverse channels do not force sufficient row margin. No universal group-capacity-two theorem or arbitrary-n Narayanan proof is obtained.
 
 No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
+
+
+## Round 31 — 3 December 2026: row-budgeted multi-E rerouting beyond ROUND30 (30.5)
+
+Round-31 started from verified research HEAD \`5d986a106638369453c88b1e6aea32e0e8fc346c\`. Every write explicitly targeted \`narayanan-01-20261201\`. Full proof and construction: [NARAYANAN_01_ROUND31.md](research/NARAYANAN_01_ROUND31.md). main was read-only checked and remains at \`f82d7321cad795548e12c22adcfe503092250e91\); PR #5 remains open, Draft, unmerged; CRIM untouched. Issues #20–#25 were read directly, including bodies and all comments; all remain open with zero comments. #26 does not exist. No issue comment/closure, external contact, reset, force-push or main write.
+
+### 31.1 Corrected ROUND30 comparison and R-boundary wording
+
+ROUND30's \(K_k\ge3/2\) proof applies only to old-I rows entering deficient groups \(C_Q<2\). Successful groups \(C_Q\ge2\) may still contain genuine collision columns, and ROUND30 leaves their I edges unchanged while ROUND27 scales true collision columns. No proof establishes that all such successful-group rows satisfy ROUND27's exact row condition; no strict counterexample has been found either. Therefore **the source-domain relation between ROUND30 and ROUND27 is undetermined by current proofs**. This is now explicit in ROUND30 §5, §7 and HANDOFF §30.4.
+
+ROUND30 §3's R count now says **at least two specified F boundary edges** between p and R-p; additional F chords only reduce G-edge count. No inducedness assumption on R is made.
+
+### 31.2 Actual source-row budget and group flow
+
+For \(N=2m-1\), \(h_0=2/N\), and every qualified old-I row s with actual row mass \(W_I(s)\ge1\), set
+\[
+\sigma_s=\min(h_0,1-1/W_I(s)).
+\]
+Reduce only edges of s entering deficient zero-domino group columns, by at most \(\sigma_s w_I(s,t)\). Then the total reduction from row s, even across several disjoint groups, is at most \(\sigma_sW_I(s)\le W_I(s)-1\). A row can enter only groups with the same m, because an inverse restores one borrowed pair to the target's \(m-1\) dominoes.
+
+For group roots \(t_v\), let \(c_v=1-H_I(t_v)\) and \(a_v\) be the actual removed I load at that column. If \(\sum_v(c_v+a_v)\ge2\), send \(x_v=(c_v+a_v)/\sum_u(c_u+a_u)\) from each of the two orientation rows. Each row has mass one; combined column load is at most \(c_v+a_v\). If \(C_Q\ge2\), no I edge is reduced. If \(C_Q<2\), continuous partial reductions can be chosen to supply only the required aggregate amount \(2-C_Q\), provided the available row-budgeted removal is sufficient.
+
+### 31.3 Multi-E structural gate using per-cycle inverse mass and row surplus
+
+For each \(R\in E\), let \(q_R=|R|\), \(e_R=e_G(Q,R)\), and let \(b_R(v)\) count indexed legal three-edge arcs. Define
+\[
+T_R=\sum_{v\in Q}\frac{b_R(v)}{2(q_R-1)\Phi(E)},\quad
+\kappa_R=\frac{m(q_R-3)-2q_R+10-e_R}{(q_R-1)\Phi(E)}.
+\]
+If \(\kappa_R>1\), every formal I inverse using R is qualified and has \(W_I(s)\ge\kappa_R\). Its row budget permits at least
+\[
+\sigma_R=\min\left(\frac2{2m-1},1-\frac1{\kappa_R}\right)
+\]
+of each such edge to be removed. Put \(\sigma_R=0\) when \(\kappa_R\le1\).
+
+The ROUND29 inverse-slot formula and the fact each G cross-edge blocks between one and two indexed arcs give
+\[
+C_Q\ge\sum_R\frac{e_R}{2(q_R-1)\Phi(E)},\qquad
+T_R\ge\frac{((2m-1)q_R-2e_R)_+}{2(q_R-1)\Phi(E)}.
+\]
+Therefore the directly checkable sufficient gate is
+\[
+\boxed{\sum_{R\in E}
+\frac{e_R+\sigma_R((2m-1)q_R-2e_R)_+}
+{2(q_R-1)\Phi(E)}\ge2.}
+\]
+This allocates each R its own legal inverse mass and actual source-row surplus; it does not charge the full group deficit independently to every R and does not require every inverse row to have \(K_i\ge3/2\).
+
+### 31.4 Explicit unbounded family violating ROUND30 (30.5)
+
+Take \(Q=C_{189}\), \(m=95\), E consisting of 45 disjoint induced C4 cycles, and four additional induced odd cycles \(S_1,\ldots,S_4\) of arbitrary odd lengths at least five. Make all Q-R cross pairs F-edges, each S_i have exactly one F bridge to the core and all its other cross pairs G-edges, and choose Q as the canonical lexicographically least odd-cycle support. F is connected; the graph order is unbounded as the S_i grow.
+
+For every root and every C4, all four indexed arcs are legal. With \(\Phi(E)=45(2/3)=30\), each C4 contributes \(1/45\) old-I load to each root target. Every target is exactly saturated: \(H_I(t_v)=1\), so \(C_Q=0\), and there are no E-safe roots.
+
+An inverse choosing R has an old triangle \(Q'\), 95 dominoes, and 44 retained C4s. Its normalization is \(A_i=30\), and \(r_i=186+2=188\), giving
+\[
+K_i=(95-188/3)/30=97/90>1.
+\]
+All 8 inverse identities per C4 are qualified. Since \(h_0=2/189\) and \(1-90/97=7/97>h_0\), every inverse row can afford the full \(h_0\) reduction. Scale only I edges entering the 189 group targets by \(187/189\); every old-I row remains above one. Send \(1/189\) from each orientation row to every target. Each column is filled exactly to one.
+
+The new gate is exactly tight:
+\[
+\kappa_R=97/90,\quad \sigma_R=2/189,\quad
+\mathcal A_Q=45\frac{(2/189)(189\cdot4)}{2\cdot3\cdot30}=2.
+\]
+But ROUND30 (30.5) fails badly:
+\[
+95< -2+\frac{11}{2}\cdot3\cdot30=493.
+\]
+Thus ROUND31 gives a genuine unbounded multi-E source family beyond the parameter condition (30.5). This family is also covered by ROUND27's exact row condition, so no source-domain expansion beyond ROUND27 is claimed.
+
+### 31.5 Evidence boundary and first remaining obligation
+
+Strict analytic: the source-row budgeted group flow; the per-R \(\kappa_R,T_R,\sigma_R\) structural gate; the 45-C4 unbounded family with all old-I columns saturated, \(K_i=97/90<3/2\), and row-safe rerouting; the explicit failure of (30.5) and success of the new gate.
+
+Not proved: the new gate for every multi-E deficient group; universal recovery when it fails; a source-domain comparison theorem between ROUND30 and ROUND27 on successful groups; k=3 shared short-cycle columns; the arbitrary-n Narayanan inequality.
+
+No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
