@@ -430,7 +430,7 @@ No Lean/Lake/CI was run. Issue #20 remains open. PR #5 remains Draft. No main, C
 
 ## Round 13 — 2 December 2026
 
-Round-13 started from remote HEAD \`eb15553c6fb1987b18d47d4162a7d7cc377e8fb3\`. The malformed TeX/control-character defects in the round-12 Markdown and the malformed parentheses in this HANDOFF paragraph were repaired. See [corrected round-12 note](research/NARAYANAN_01_ROUND12.md) and [round-13 record](research/NARAYANAN_01_ROUND13.md).
+Round-13 started from remote HEAD `eb15553c6fb1987b18d47d4162a7d7cc377e8fb3`. The malformed TeX/control-character defects in the round-12 Markdown and the malformed parentheses in this HANDOFF paragraph were repaired. See [corrected round-12 note](research/NARAYANAN_01_ROUND12.md) and [round-13 record](research/NARAYANAN_01_ROUND13.md).
 
 ### 13.1 Original round-12 Z-spaced carrier: excluded
 
@@ -480,7 +480,7 @@ No Lean/Lake/CI was run. Issue #20 remains open. PR #5 remains open, Draft, and 
 
 ## Round 14 — 2 December 2026
 
-Round-14 started from verified remote HEAD \`7292908bdc2cd239924956c0974a1f0823a12f61\`. Issue #21 remains open although the round-12/HANDOFF formatting defects it reported are repaired in the branch. Issue #20 remains open. PR #5 remains Draft and unmerged. No issue comment, external contact, main or CRIM change was made.
+Round-14 started from verified remote HEAD `7292908bdc2cd239924956c0974a1f0823a12f61`. Issue #21 remains open although the round-12/HANDOFF formatting defects it reported are repaired in the branch. Issue #20 remains open. PR #5 remains Draft and unmerged. No issue comment, external contact, main or CRIM change was made.
 
 Full record: [NARAYANAN_01_ROUND14.md](research/NARAYANAN_01_ROUND14.md).
 
@@ -513,7 +513,7 @@ No Lean/Lake/CI was run in round 14. The new Hamilton carrier and flow theorem a
 
 ## Round 15 — 2 December 2026
 
-Round-15 started from verified HEAD \`4d1c3e5e6cdfd2f9ba945d2a2ee685e88effd5c5\`. Full derivation: [NARAYANAN_01_ROUND15.md](research/NARAYANAN_01_ROUND15.md). Issues #20/#21 remain open; PR #5 remains Draft/unmerged. No issue comment or external contact.
+Round-15 started from verified HEAD `4d1c3e5e6cdfd2f9ba945d2a2ee685e88effd5c5`. Full derivation: [NARAYANAN_01_ROUND15.md](research/NARAYANAN_01_ROUND15.md). Issues #20/#21 remain open; PR #5 remains Draft/unmerged. No issue comment or external contact.
 
 ### 15.1 Full shared-flow clearing for the Hamilton-path high-z carrier
 
@@ -579,7 +579,7 @@ The round-14 Hamilton-path carrier and its original-qualified post-round-8 overl
 
 ## Round 17 — 2 December 2026: T2 audit closes the good-row capacity premise
 
-Round-17 started from verified HEAD \`82e1fd2ca84270ba0c48b2149d0112dacd7fa848\`. Full proof: [NARAYANAN_01_ROUND17.md](research/NARAYANAN_01_ROUND17.md). The round-16 note is appended with the resolution. Issues #20/#21 remain open; PR #5 remains Draft/unmerged. No issue comment, external contact, main or CRIM change.
+Round-17 started from verified HEAD `82e1fd2ca84270ba0c48b2149d0112dacd7fa848`. Full proof: [NARAYANAN_01_ROUND17.md](research/NARAYANAN_01_ROUND17.md). The round-16 note is appended with the resolution. Issues #20/#21 remain open; PR #5 remains Draft/unmerged. No issue comment, external contact, main or CRIM change.
 
 ### 17.1 Exact round-9 T2 selection audit for a good mixed target
 
@@ -620,7 +620,7 @@ The round-15 12-target-per-fixed-row claim remains withdrawn; round 16 corrected
 
 ## Round 18 — 2 December 2026: all valid cutoffs cleared at e>=18
 
-Round-18 started from verified HEAD \`9cb083ecec871ab07257be013641e4c2f563cc77\`. Full record: [NARAYANAN_01_ROUND18.md](research/NARAYANAN_01_ROUND18.md). Issues #20/#21 remain open; PR #5 remains Draft/unmerged. No issue comment, external contact, main or CRIM change.
+Round-18 started from verified HEAD `9cb083ecec871ab07257be013641e4c2f563cc77`. Full record: [NARAYANAN_01_ROUND18.md](research/NARAYANAN_01_ROUND18.md). Issues #20/#21 remain open; PR #5 remains Draft/unmerged. No issue comment, external contact, main or CRIM change.
 
 ### 18.1 P legality removes the good/bad split
 
@@ -679,7 +679,7 @@ The three triangle-edge C inverse slots are only **formal** V-type identities. F
 
 ## Round 19 — 2 December 2026: multi-fiber D criterion and the V-survivor obstruction
 
-Round-19 started from verified HEAD \`0f7e0133a2717c3a58a80174fd2f2ebacdf4f550\`. Full record: [NARAYANAN_01_ROUND19.md](research/NARAYANAN_01_ROUND19.md). Issues #20/#21 remain open; PR #5 remains Draft/unmerged. No issue comment, external contact, main or CRIM change.
+Round-19 started from verified HEAD `0f7e0133a2717c3a58a80174fd2f2ebacdf4f550`. Full record: [NARAYANAN_01_ROUND19.md](research/NARAYANAN_01_ROUND19.md). Issues #20/#21 remain open; PR #5 remains Draft/unmerged. No issue comment, external contact, main or CRIM change.
 
 ### 19.1 Multi-fiber D-row structural criterion
 
@@ -720,7 +720,7 @@ Evidence: strict local inverse-count bounds and conditional flows only. No unive
 
 ## Round 20 — 2 December 2026: first three-odd negative layer, one unbounded source domain covered
 
-Round-20 started from verified HEAD \`6d8195b28755947cf991087d2bf0821e8d1d89c7\`. Full record: [NARAYANAN_01_ROUND20.md](research/NARAYANAN_01_ROUND20.md). Issues #20/#21 remain open; PR #5 remains Draft/unmerged. No issue comment, external contact, main or CRIM change.
+Round-20 started from verified HEAD `6d8195b28755947cf991087d2bf0821e8d1d89c7`. Full record: [NARAYANAN_01_ROUND20.md](research/NARAYANAN_01_ROUND20.md). Issues #20/#21 remain open; PR #5 remains Draft/unmerged. No issue comment, external contact, main or CRIM change.
 
 ### 20.1 Exact three-odd I operation and common normalization
 
@@ -755,7 +755,7 @@ Not proved: three-odd sources with F-edges between odd supports (S/C competitors
 
 ## Round 21 — 2 December 2026: arbitrary odd count k>=5 and short odd cycles
 
-Round-21 started from verified HEAD \`644950fd0aa8d94d83f9a2fb7b89e8a7ebf0d52d\`. Full proof: [NARAYANAN_01_ROUND21.md](research/NARAYANAN_01_ROUND21.md). Issues #20/#21 remain open; PR #5 remains Draft/unmerged. No issue comment, external contact, main or CRIM change.
+Round-21 started from verified HEAD `644950fd0aa8d94d83f9a2fb7b89e8a7ebf0d52d`. Full proof: [NARAYANAN_01_ROUND21.md](research/NARAYANAN_01_ROUND21.md). Issues #20/#21 remain open; PR #5 remains Draft/unmerged. No issue comment, external contact, main or CRIM change.
 
 ### 21.1 Unbounded k-odd I-layer theorem
 
@@ -808,7 +808,7 @@ Not proved: k=3 with cross-edges and short cycles; zero 2-cycles; \(K_k<1\); non
 
 ## Round 22 — 2 December 2026: triangle-splitting layer and zero-domino extension
 
-Round-22 started from verified HEAD \`03f4b1d1ee936ddb92b7e4e2711fd0413c9d8e63\`. Full record: [NARAYANAN_01_ROUND22.md](research/NARAYANAN_01_ROUND22.md). Issues #20/#21 remain open; PR #5 remains Draft/unmerged. No issue comment, external contact, main or CRIM change.
+Round-22 started from verified HEAD `03f4b1d1ee936ddb92b7e4e2711fd0413c9d8e63`. Full record: [NARAYANAN_01_ROUND22.md](research/NARAYANAN_01_ROUND22.md). Issues #20/#21 remain open; PR #5 remains Draft/unmerged. No issue comment, external contact, main or CRIM change.
 
 ### 22.1 Triangle-splitting relation
 
@@ -845,7 +845,7 @@ No finite graph-order enumeration was used. No Lean/Lake/CI was run; no new resu
 
 ## Round 23 — 2 December 2026: zero-domino odd-cycle deletion and residual-path extension
 
-Round-23 started from verified HEAD \`579b9eda0eb8584a779189037886d192a5d0d473\`. Full record: [NARAYANAN_01_ROUND23.md](research/NARAYANAN_01_ROUND23.md). Issues #20/#21 remain open; PR #5 remains Draft/unmerged. No issue comment, external contact, main or CRIM change.
+Round-23 started from verified HEAD `579b9eda0eb8584a779189037886d192a5d0d473`. Full record: [NARAYANAN_01_ROUND23.md](research/NARAYANAN_01_ROUND23.md). Issues #20/#21 remain open; PR #5 remains Draft/unmerged. No issue comment, external contact, main or CRIM change.
 
 ### 23.1 Zero-domino layer (E=M=empty)
 
@@ -868,7 +868,7 @@ Not proved: m>0 or E nonempty in this layer (target spectra can collide with I a
 
 ## Round 24 — 2 December 2026: zero-domino deletion with retained even skeleton
 
-Round-24 started from verified HEAD \`fbe2c8ef169526f0805ab65a32161cb53f0363ee\`. Full record: [NARAYANAN_01_ROUND24.md](research/NARAYANAN_01_ROUND24.md). Issues #20/#21 remain open; PR #5 remains Draft/unmerged. No issue comment, external contact, main or CRIM change.
+Round-24 started from verified HEAD `fbe2c8ef169526f0805ab65a32161cb53f0363ee`. Full record: [NARAYANAN_01_ROUND24.md](research/NARAYANAN_01_ROUND24.md). Issues #20/#21 remain open; PR #5 remains Draft/unmerged. No issue comment, external contact, main or CRIM change.
 
 ### 24.1 E-nonempty, m=0 zero-domino layer
 
