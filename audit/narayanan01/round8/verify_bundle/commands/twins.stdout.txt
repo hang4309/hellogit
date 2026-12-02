@@ -1,0 +1,57 @@
+draft_sha256=8f3f21432eeab6ba5dfdce06c9bb28e66047992b5ea0ce23612188ea5a20deca verified
+baseline=ecd253c4b1e4794585aea963a1bfdeb4c371e837 ancestry=baseline-or-descendant
+frozen_input=research/NARAYANAN_01_NEAR_UNIVERSAL_REDUCTION.md sha256=16aa80c2818df0916d2a636b4450d72670547bbe314d1b8eb7aedf542dbeefc5 baseline-and-current=verified
+frozen_input=research/NARAYANAN_01_NESTED_TWO_NONNEIGHBORS.md sha256=4be9d91adae05c6fa57e00c381ba23fff11f6f146ccf85ba2866b9690ba24012 baseline-and-current=verified
+frozen_input=research/NARAYANAN_01_COMPLEMENT_CANCELLATION.md sha256=53a47da75d1e5ae57964682542df0e5c8c9d6d72e1ad00a4a95c52adca5790e7 baseline-and-current=verified
+frozen_input=research/NARAYANAN_01_BLOCK_RECOVERY.md sha256=0807694c79c71ffac0ab21ea8eb7234b42fe07c1d8db8366b57c4773d7c17e08 baseline-and-current=verified
+scope=six named k=4 templates; oriented object diagnostics; no all-graph/order sweep
+template=true4_empty_W n=5 k=4 W=0
+  objects bad=0 L=0 M=0 R=24 E=24
+  counts C=24 H=0 D=24 convolution=0 correction=24
+  recovery marked=0 unmarked=0 both-directions=verified
+  segment_extra_X=0 replaced_edge_inside_X=0 moved_singletons=0
+  relation d=1 b=2 left=0 right=0 actual_edges=0 observed_row_column_degrees=empty/empty
+  relation d=2 b=1 left=0 right=0 actual_edges=0 observed_row_column_degrees=empty/empty
+template=false4_empty_W n=5 k=4 W=0
+  objects bad=0 L=0 M=0 R=0 E=0
+  counts C=1 H=0 D=1 convolution=1 correction=0
+  recovery marked=0 unmarked=0 both-directions=verified
+  segment_extra_X=0 replaced_edge_inside_X=0 moved_singletons=0
+  relation d=1 b=2 left=0 right=0 actual_edges=0 observed_row_column_degrees=empty/empty
+  relation d=2 b=1 left=0 right=0 actual_edges=0 observed_row_column_degrees=empty/empty
+template=true4_single_W n=6 k=4 W=1
+  objects bad=0 L=0 M=0 R=96 E=96
+  counts C=144 H=48 D=96 convolution=0 correction=96
+  recovery marked=0 unmarked=0 both-directions=verified
+  segment_extra_X=0 replaced_edge_inside_X=0 moved_singletons=0
+  relation d=1 b=2 left=0 right=0 actual_edges=0 observed_row_column_degrees=empty/empty
+  relation d=2 b=1 left=0 right=0 actual_edges=0 observed_row_column_degrees=empty/empty
+template=false4_single_W n=6 k=4 W=1
+  objects bad=0 L=0 M=0 R=0 E=0
+  counts C=6 H=0 D=6 convolution=6 correction=0
+  recovery marked=0 unmarked=0 both-directions=verified
+  segment_extra_X=0 replaced_edge_inside_X=0 moved_singletons=0
+  relation d=1 b=2 left=0 right=0 actual_edges=0 observed_row_column_degrees=empty/empty
+  relation d=2 b=1 left=0 right=0 actual_edges=0 observed_row_column_degrees=empty/empty
+template=true4_partial_common_neighborhood n=8 k=4 W=3
+  objects bad=288 L=96 M=192 R=624 E=912
+  counts C=2832 H=1536 D=1296 convolution=672 correction=624
+  recovery marked=288 unmarked=288 both-directions=verified
+  segment_extra_X=288 replaced_edge_inside_X=192 moved_singletons=192
+  relation d=1 b=2 left=96 right=96 actual_edges=192 observed_row_column_degrees=2/2
+  relation d=2 b=1 left=96 right=96 actual_edges=96 observed_row_column_degrees=1/1
+template=false4_alternating_K4_4_base n=9 k=4 W=4
+  objects bad=1728 L=576 M=1152 R=576 E=2304
+  counts C=4581 H=2880 D=1701 convolution=1125 correction=576
+  recovery marked=1728 unmarked=1728 both-directions=verified
+  segment_extra_X=1728 replaced_edge_inside_X=0 moved_singletons=0
+  relation d=1 b=2 left=576 right=576 actual_edges=1152 observed_row_column_degrees=2/2
+  relation d=2 b=1 left=576 right=576 actual_edges=576 observed_row_column_degrees=1/1
+hereditary_restrictions=6 retained_X_sizes=3,1,0 per-template hypotheses=verified
+leaf_K3_4_on_K4_core_plus_bridge steps=t:degree1,u1:twins4,u2:twins4,b0:degree1,b1:degree1,b2:degree1,b3:degree1 core=unchanged
+isolated_K3_4_component final_degree_zero_step=verified remaining_vertices=0
+nonleaf_extra_attachment_control twin_condition=rejected
+assumption_control=unequal_external_signatures rejected
+assumption_control=nonneighbors_not_all_in_X rejected
+executed_summary templates=6 marked_roundtrips=2016 unmarked_roundtrips=2016
+PASS: targeted diagnostics agree with the frozen twin draft; not an all-n proof or external certification

@@ -1,9 +1,9 @@
-# Narayanan 0/1 inequality — round 7 checkpoint
+# Narayanan 0/1 inequality — round 8 checkpoint
 
 Date: 2026-12-02 (UTC+8). Branch: `narayanan-01-20261201`.
-Continuation baseline: `5f9b536e552348c1f17a76c5ef75c8cc7a8edfaa`.
+Continuation baseline: `ecd253c4b1e4794585aea963a1bfdeb4c371e837`.
 
-**The original all-n, all-graph target remains unfinished.** Round 7 adds the pentagon-plus-long-even-cycle family to the old actual allocation and the admitted triangle family through one shared residual-column certificate. A second unbounded range also admits the same-order triangle-plus-even-cycle-plus-one-transposition competitor. The independent short branch proves an exact nonnegative correction and a recoverable residual injection when the two nonneighbors have comparable external neighborhoods. These are partial structural results, with no new Lean or CI execution.
+**The original all-n, all-graph target remains unfinished.** Round 8 adds genuinely unbounded low-Xi triangle-plus-even-cycle-plus-transposition families to the existing mixed allocation. It accounts for all pentagon and old inverse slots, then proves a safe redistribution of old rows that repairs an explicit unbounded obstruction to keeping the old table fixed. An independent branch proves the exact nonnegative correction for an entire twin class of nonneighbors. None of these results is a new Lean theorem or a resolution of the original conjecture.
 
 ## 1. Exact fixed target
 
@@ -30,116 +30,137 @@ Original sources: [MFO Report 1/2022, problem 12, printed pp.69–70](https://pu
 | Item | Exact scope | Current status |
 |---|---|---|
 | Original target | Every n>=1 and every simple undirected G | **Unfinished** |
-| One actual residual allocation | O union A* union P* union B*, with the actual new rows Θ, Ψ, Ξ qualifying each family | One Hall certificate for every mixed source subset; no repeated column reservations |
-| Pentagon plus even cycle | e even, e>=8Δ+6, Δ(G)<=Δ | Entire P_e jointly covered with O and the entire same-order triangle A_(e+2) |
-| Additional same-order competitor | e>=24Δ+20 | Entire B_e=Q3+R_e+one transposition covered in the same table too |
-| Complete F | Every even e>=6 | Entire requested pentagon/long-even family covered; no finite-order extrapolation |
-| Four-cycle target | Singleton root+C4+C_e, e>=6 | All old I identities counted; actual V inverse degree<=4; residual>=4(e−1)/(7e−4) |
-| Chord-rich pentagons | h(Q)=5 and e>=max(6,3Δ+3), or h(Q)>=4 and e>=max(6,5Δ+5) | Added to the same table; first range preserves admitted A* but does not alone guarantee all A |
-| Isolated chordless odd component | Full empty-path covers, arbitrary exterior cycles | Previous component operation remains compatible after removal of newly covered sources; arbitrary even positive odd-cycle counts retained |
-| Two nonneighbors, comparable neighborhoods on W | Every order, either inclusion direction, arbitrary xy edge | Exact correction, explicit residual injection and hereditary deletion proved |
-| Bridge/C4 complement blocks | Arbitrarily many blocks, every induced subgraph | New deletion proof; graph class already covered by stronger old results |
-| Remaining low rows | General Ψ<1 pentagons and Ξ<1 competitors outside the component extension | Still unresolved |
-| Arbitrary negative layers and nonempty paths | General F | Still unresolved; K4–bridge–triangle benchmark remains unpassed |
+| Actual residual table | O union A* union P* union B*, normalizing actual q, Θ, Ψ, Ξ | Retained; new B I/D/J charge all current column loads |
+| New five-point kernel | Every F[S] supporting a triangle and disjoint edge | Exact reverse slots; Hamilton supports give K_B>=9/4; non-Hamilton supports give K_BD>=5/4 |
+| Pentagon local kernel | Every five-point Hamilton support | K_P=15/8 for K5; K_P>=5/2 for every proper support |
+| Low old-I slot density | Four explicit z ranges, every even e>=6 | All qualifying fibers jointly added, not independently reserved |
+| Connected zero-J examples | One exterior hub, arbitrary Hamiltonian exterior, every even e>=6 | Actual Xi=0, outside old component extension, covered for every internal support that supplies B |
+| Safe old-row redistribution | All actual old I ancestors of selected local pools | Non-I-first rule never increases an I edge or exceeds the old raw joint budget |
+| Entirely cleared local pools | Every relevant old ancestor has non-I row eta>=1 | All local P and remaining B jointly covered; missing local Psi<1 P may be added too |
+| Periodic high-slot family | e divisible by 6 and e>=6804; z=e/3, Xi=0 | Fixed old table strictly insufficient; safe redistribution repairs the entire unbounded family |
+| Entire nonneighbor twin class | Arbitrary k>=2, true or false twins | Exact nonnegative correction, marked recovery, regular cancellation, hereditary deletion |
+| Leaf complete-bipartite complement blocks | Arbitrarily large blocks, including bridge stripping | New recurrence application; graph class was already covered |
+| Residual low rows | Old ancestors with eta<1 and new actual rows still below one | Main remaining obligation; general low Psi/Theta also remain |
+| General negative layers and nonempty paths | Arbitrary F | Unresolved; K4–bridge–triangle benchmark remains unpassed |
 | Lean and #20 | Historical round-1 compiled interpretation/boundary statements | Unchanged; no new formalization or CI success claim |
 
-New manuscripts: [joint pentagon and competitor capacity](NARAYANAN_01_PENTAGON_JOINT_RESIDUAL.md), [four-cycle capacity and inverse identities](NARAYANAN_01_PENTAGON_FOUR_CYCLE_CAPACITY.md), [nested two-nonneighbor correction and recovery](NARAYANAN_01_NESTED_TWO_NONNEIGHBORS.md). Frozen hashes, fresh-context reviews, actual execution logs and public reproduction commands are in [round-7 evidence](../audit/narayanan01/round7/README.md). These are same-model internal reviews, not external certification or Lean proofs.
+New manuscripts: [joint residual and redistribution theorem](NARAYANAN_01_B_LOW_RESIDUAL_HALL.md), [five-point switching kernel](NARAYANAN_01_B_FIVE_VERTEX_SWITCHING.md), [periodic obstruction and repair](NARAYANAN_01_PERIODIC_ALLOCATION_REPAIR.md), [twin-nonneighbor correction](NARAYANAN_01_TWIN_NONNEIGHBORS.md). Frozen hashes, reviewer scripts, actual stdout and public reproduction commands are in [round-8 evidence](../audit/narayanan01/round8/README.md). Reviews are same-model internal checks, not external certification or Lean. The periodic reviewer discloses incidental exposure to another author's summary after the initial independent analysis; this is not described as fully isolated blind review.
 
-The unchanged input O is the fifth-round U5, or the already compatible S0 union U5 under the fourth-round MAIN original hypotheses. In the latter case MAIN is used on S0, and fifth-round weights on U5 minus S0. The separate Δ=4,k=6 supplement reserving T33 is not automatically included. The previous [two-odd certificate](NARAYANAN_01_TWO_ODD_JOINT_HALL.md), [triangle residual theorem](NARAYANAN_01_TRIANGLE_EVEN_RESIDUAL.md), [merge/matching proof](NARAYANAN_01_MERGE_AND_MATCHING.md), [split theorem](NARAYANAN_01_ODD_SPLIT.md), [layer obstruction](NARAYANAN_01_TWO_ODD_TOTAL_CAPACITY.md), [MAIN](NARAYANAN_01_MIXED_34_HALL.md) and [general vertex correction](NARAYANAN_01_NEAR_UNIVERSAL_REDUCTION.md) retain their bytes and original scopes. Their verification suites were not rerun.
+The unchanged O is the fifth-round U5, or the already compatible S0 union U5 under the fourth-round MAIN original hypotheses. In the latter case MAIN is used on S0 and fifth-round weights on U5 minus S0. Actual q>=1 alone does not override the original eligibility definition. The separate Delta=4,k=6 supplement reserving T33 is not automatically included.
 
-## 3. Main result: one real allocation for pentagons and competing source types
+Preserved inputs include the [fifth-round joint table](NARAYANAN_01_TWO_ODD_JOINT_HALL.md), [triangle residual theorem](NARAYANAN_01_TRIANGLE_EVEN_RESIDUAL.md), [pentagon table](NARAYANAN_01_PENTAGON_JOINT_RESIDUAL.md), [four-cycle capacity and excluded identity](NARAYANAN_01_PENTAGON_FOUR_CYCLE_CAPACITY.md), [split theorem](NARAYANAN_01_ODD_SPLIT.md), [layer obstruction](NARAYANAN_01_TWO_ODD_TOTAL_CAPACITY.md), [MAIN](NARAYANAN_01_MIXED_34_HALL.md), [general vertex correction](NARAYANAN_01_NEAR_UNIVERSAL_REDUCTION.md), and [nested two-nonneighbor theorem](NARAYANAN_01_NESTED_TWO_NONNEIGHBORS.md). Their bytes and scopes are unchanged; their verification suites were not rerun. In particular, the earlier e>=8Delta+6 joint A/P theorem and e>=24Delta+20 joint A/P/B theorem remain available.
 
-Fix even e>=6 and n=e+5. All auxiliary cycles use F=complement(G); directed cycles are identified under rotation only, reversal is distinct, and a transposition is counted once. The sources have empty residual paths. Let A_(e+2)=Q3+R_(e+2), P_e=Q5+R_e, and B_e=Q3+R_e+one transposition.
+## 3. Main result: mixed capacity for previously low-Xi B sources
 
-First normalize each actual old row q_s to one, and write ρ(t)=1−Σ_O w0(s,t)/q_s. The sixth-round triangle table w_A uses this actual residual. Admit A*={Θ>=1}, where Θ is its entire actual row, normalize those rows too, and only then define
+Fix even e>=6 and n=e+5. Auxiliary cycles lie in F=complement(G). Directed cycles are identified under rotation only; reversal is distinct, and a transposition is counted once. Sources have empty residual paths. Set A=Q3+R_(e+2), P=Q5+R_e, B=Q3+R_e+one transposition.
 
-    σ(t)=1−Σ_O w0(s,t)/q_s−Σ_(a∈A*) w_A(a,t)/Θ(a).
+### 3.1 Actual rows, actual slots, and one shared table
 
-Both denominators are actual whole rows, not coarse lower bounds. Only legal and actually eligible old sources contribute. All target objects are concrete objects without source-type labels.
+Starting with the previous O/A* unit rows and their residual sigma, normalize all admitted P and B rows by their actual entire Psi and Xi, then set
 
-| New channel | Root plus these remaining cycles | Actual inverse bound |
+    tau(t)=sigma(t)-sum_(p in P*) w_P(p,t)/Psi(p)
+                        -sum_(b in B*) w_J(b,t)/Xi(b).
+
+This is nonnegative. Add to remaining B the following relations, all charged against the same tau:
+
+| Channel | Target cycles besides the singleton root | Reverse bound |
 |---|---|---:|
-| P D: release Q vertex, pair the remaining path | R_e and two transpositions | 8 |
-| P V: contract Q with an actual F chord | C4 and R_e | 4 |
-| P M: preserve directions while merging Q and R | One C_(e+4) | 2(e+4) |
-| P C: contract R, retain Q | Q5 and C_(e−1) | e−1 for e>=8; 10 at e=6 |
-| B J: merge Q3 and R_e, retain original transposition | C_(e+2) and one transposition | 2(e+2) |
+| I: release a triangle vertex and use the old transposition to make C4 | C4+R_e | 8 |
+| D: release a triangle vertex and pair its remaining edge | R_e+two transpositions | 4 |
+| J: merge the triangle and R_e, keep the old transposition | C_(e+2)+one transposition | 2(e+2) |
 
-These five spectra are pairwise disjoint. On each actual new edge use σ(t) divided by the actual legal reverse degree for that channel. Let Ψ and Ξ be the P and B rows, and retain P*={Ψ>=1}, B*={Ξ>=1}. Every old or admitted triangle row is exactly one, every retained new row is at least one, and each column is at most one. Double counting proves Hall for **every mixed subset of O union A* union P* union B***. A fixed-order augmenting-path matching table gives a global injection and inverse; slot reconstruction is not misrepresented as a label-free local decoder.
+D must identify which output transposition restores the triangle and which of its two orientations was used. I likewise charges the original triangle orientation; it preserves the retained long-cycle orientation but does not claim to preserve the dismantled triangle direction. Reverse slots recover complete original objects, including unchanged cycles. Assign tau divided by the actual remaining inverse degree on each legal edge. Rows at least one can be simultaneously added: double counting proves Hall for every mixed subset. A fixed ordering and augmenting-path rule determine a global matching and its inverse; no unlabelled local injection is falsely claimed.
 
-### 3.1 The pentagon theorem for an unbounded domain
+### 3.2 The five-point kernel and unbounded slot-density domains
 
-Assume Δ(G)<=Δ and e>=8Δ+6. With a=e+2, the old triangle lower bounds give D>=1 and M>=3/4, hence every actual Θ>=7/4. At a single C_(e+4) target, old I comes from Q_(e+3)+one transposition. After its actual normalization and the triangle M normalization,
+Fix the retained directed R and let S be the five vertices in the original triangle and transposition. For B=Q+ab, write A=N_F(a) intersect Q and B'=N_F(b) intersect Q. If epsilon_v and eta_v indicate membership, the exact full-family inverse degrees are
 
-    σ_M >= 3(e+2−4Δ)/[14(e+3−2Δ)].
+    b_D(t_v)=2(1+epsilon_v eta_v),
+    b_I(t)=2(1+epsilon_v)(1+eta_v).
 
-Pentagon merge has at least 10(e−2Δ) outputs and at most 2(e+4) inverse slots, so
+A Hamilton pentagon exists in F[S] exactly when |A||B'|-|A intersect B'|>0. The kernel proves K_B>=9/4 in that case; otherwise D alone gives K_BD>=5/4. For pentagons, the local inverse-degree row is K_P=15/8 on K5 and at least 5/2 on every proper Hamilton support. The proof uses an explicit coefficient identity for B and a 2-by-2 grid of matching reconnections for P. Two, three, or four distinct unoriented inverse pentagons require at least seven, nine, or ten union edges, respectively. Root-degree and forced-path constraints finish the bounded local kernel analytically; there is no graph-order extrapolation.
 
-    W_M >= 15(e−2Δ)(e+2−4Δ)/[14(e+4)(e+3−2Δ)].
+For R=(r_i), define the directed slot count
 
-At a pentagon D target, old I comes from Q_(e−1)+three transpositions; no admitted triangle channel enters. Its whole row is at least 6(e−1−2Δ)/e, giving
+    z_v=#{i: vr_i and vr_(i+3) are F edges},  z=max_(v in S) z_v.
 
-    W_D >= (5/8)[1−e/(6(e−1−2Δ))].
+At e=6 an antipodal pair supplies two different consecutive-two-vertex blocks and is counted twice. The only eligible old I identity into local V/D treats R as the new cycle; the alternative newly-created-C4 identity is B itself, whose actual old row was proved strictly below one in round 7. There are 2z_v formal long-cycle slots, followed by actual old-domain filtering. The respective old raw edge weights give
 
-Multiply W_D+W_M−1 by the positive denominator 336(e+4)(e+3−2Δ)(e−1−2Δ), and substitute e=8Δ+6+x. The numerator becomes
+    sigma_V>=alpha_V=1-3z/(7e-4),
+    sigma_D>=alpha_D=1-z/e.
 
-    199x³+(2470Δ+2941)x²+(8008Δ²+21464Δ+12030)x
-      +2112Δ³+21648Δ²+29160Δ+10800 > 0.
+A and B* do not occupy these pools; MAIN and its e=6 boundary are excluded by the original hypotheses. If all local K_P>=kappa and alpha=alpha_D, then Psi>=alpha kappa; after actual normalization tau>=alpha-1/kappa. This yields the following domains in the same mixed allocation:
 
-Thus O union the entire A_(e+2) union the entire P_e has joint Hall for all such parameters. No pentagon chord is assumed. In complete F, Δ=0 covers every even e>=6. V and C remain in the same table and can only increase rows.
+| F[S] | Sufficient condition |
+|---|---|
+| K5 | z<=e(7e-4)/[15(13e-4)] |
+| K5 minus one edge | z<=e(7e-4)/(23e-8) |
+| Proper Hamilton support | z<=7e/45 |
+| No Hamilton pentagon | z<=e/5 |
 
-### 3.2 New V capacity and the competing B family
+For K5, retain the two column costs separately: zeta=(5/4)alpha_V+(5/8)alpha_D and the new B row is at least (6/5)(zeta-1); zeta>=11/6 suffices. For K5 minus an edge, P and B both have channel coefficients (3/2,1), so zeta=(3/2)alpha_V+alpha_D and the B row is at least zeta-1. These are lower bounds only; normalization always uses each actual whole Psi.
 
-At root+C4+C_e, the old I identities are Q3+R_e+one transposition and Q_(e−1)+C4+one transposition. For the first identity, the actual old whole row in every graph is at most
+The actual output identifies the unique retained directed e-cycle and its five-point complement. Thus different (S,R) fibers have disjoint local V/D columns; all qualifying fibers may be included at once. In particular, **z=0 covers every internal five-point missing-edge pattern supporting B**. Connect any connected such support to an arbitrary Hamiltonian exterior through just one exterior hub. F is connected, the triangle is not an isolated component, and every B J output would require two distinct exterior cross-endpoints, so Xi=0. This gives examples for every even e>=6 outside the previous component and high-degree-density guarantees.
 
-    6(e−1)/(7e−4)+e/(7e−1)
-      =1−(17e−2)/[(7e−4)(7e−1)] < 1.
+### 3.3 Non-I-first redistribution and complete local clearing
 
-It therefore cannot belong to O, even under the actual-degree eligibility strengthening. This does not cancel that source. The other identity is retained whenever qualified; its normalized column load is at most 3e/(7e−4). No triangle channel enters V. Therefore σ_V>=4(e−1)/(7e−4) and W_V>=h(Q)(e−1)/(7e−4). Together with D, positive-coefficient quadratic identities prove the two chord-rich domains in the ledger. The h5 domain alone guarantees only admitted A*, not every triangle source.
+Let Z be the union of all actually eligible old sources having positive I weight into selected local V/D fibers. Each is Q_(e-1)+C4+one transposition or Q_(e-1)+three transpositions. Process a shared source once. Write its raw I row as i>0 and its raw non-I row as eta=S+C+P_old, so q=i+eta>=1. Use the following multipliers on its original raw weights:
 
-The excluded first identity is precisely B_e. To admit a full unbounded B domain without spending P's V/D capacity again, use J: root+C_(e+2)+one transposition. It is already occupied by old I from Q_(e+1)+two transpositions and by triangle D. Under Θ>=2, these normalizations leave at least half the old residual and give
+| Condition | I multiplier | Non-I multiplier |
+|---|---:|---:|
+| eta>=1 | 0 | 1/eta |
+| eta<1 | (1-eta)/i | 1 |
 
-    Ξ >= 3(e−2Δ)(3e+2−8Δ)/[8(e+2)(e+1−2Δ)].
+Each new row is exactly one and each edge is at most its raw fifth-round weight. Also (1-eta)/i<=1/q, since eta(q-1)>=0: every current normalized I edge weakly decreases. All increased non-I columns have two odd cycles and at least one retained transposition. The later A/P two-odd targets have no transpositions, while B J is all-even. Consequently the original joint S/C/P budget still pays for every increased old load, without colliding with later sources.
 
-For e>=24Δ+20, the triangle D and M lower bounds are each at least one. The displayed B row minus one has numerator
+If every actual old I ancestor of a selected fiber has eta>=1, its local old load is entirely cleared. Reassign each local P to its D/V inverse-degree weights divided by its actual K_P, deleting its former C/M weights. Already admitted P remains covered; previously missing local Psi<1 P can be added as well. The remaining B row is at least 21/20 on K5, 27/20 on a proper Hamilton support, and 5/4 on a non-Hamilton support; K5 minus one edge improves to 3/2.
 
-    e²−26eΔ−18e+48Δ²+20Δ−16.
+This is compatible with the low-z domains. Different fibers have disjoint local columns, selected P only removes loads elsewhere, and shared old sources are redistributed once against the same raw budget. For eta<1, the rule leaves I row exactly 1-eta. That is minimal only within this raw-non-I-bounded rule, not a global lower bound on all possible redistributions.
 
-Substitute e=24Δ+20+x to obtain x²+(22Δ+22)x+28Δ+24>0. Consequently **O union all A_(e+2), P_e and B_e has one Hall certificate in this unbounded range**. P and B may share the same residual because their new target spectra are disjoint; B's future I/direct channels cannot make the same claim.
+### 3.4 A strict frozen-table obstruction and its unbounded repair
 
-### 3.3 Chordless isolated components and unrestricted positive odd layers
+Take e divisible by 6, e>=6804, S inducing K5, and exterior H on Z/e with cyclic distances 1 and 3 through 65 as edges, omitting distance 2. Every S vertex is adjacent exactly to exterior indices 0 modulo 3. F is connected and z=e/3. B J and P M are zero because their exterior endpoints are at distance one or two; P C is zero because distance-two chords are missing.
 
-For an entire chordless C5 component Q0, P uses Q0 as its pentagon and exactly one exterior even cycle. V and M have no legal edge, and old sources and new C have roots outside Q0. At P D targets rooted in Q0 the actual inverse degree is two, not eight, and the D row is 5/2. Remove these covered P sources before applying the old two-fixed-roots component injection. Remaining exterior cycle data differ, so no D collision survives. For Q0=C3 the new B merge has no cross-component edge and admits no B; for larger Q0, B cannot fully cover that component. The earlier component extension therefore remains compatible.
+For fixed natural directed R there are 30 V columns, 15 D columns, 24 P sources and 20 B sources. Each local old I column has 2e/3 long-cycle inverse ancestors. Their odd cycle is a translate or reverse of Q=(v,3,4,...,e-1,0). Guaranteed direction-preserving splits with short odd length 5,7,...,63 prove
 
-The component map preserves arbitrarily many exterior cycles, hence permits 0,2,4,6,... positive odd cycles without a fixed layer cap. This is a compatibility extension of an old mechanism, not a new whole-graph class or a general non-isolated cancellation rule.
+    S(Q)>2(1-68/e) sum_(j=0)^29 1/(11+4j)>2013/2000>1.
 
-## 4. Independent short branch: comparable two-nonneighbor correction
+Hence eligibility follows from the original Gamma>=S criterion. Every actual S output has a unique odd segment of length at most 65; counting pure-exterior and v-containing short segments gives S(Q)<251/99. For the D ancestor, all other channels satisfy I<=274/e<1/20, P_old=8/(7e-1)<1/100, C=0, hence actual q<3.
 
-Let v be nonadjacent to exactly x,y; write B=G−v, W=V(G) minus {v,x,y}, and D=C−H. Let c_X(S) count directed Hamilton paths on B[S] with both endpoints in W, allowing x,y internally; c_X(empty)=1. For nonempty T subset W, let g_z(T) count paths on T union {z} ending at z, and set only this auxiliary function g_z(empty)=0. Let d(T)=g_x(T)−g_y(T), and let h_xy(T) count paths from x to y on T union {x,y}, with h_xy(empty)=1 if xy is an edge.
+Every D column therefore has old normalized load greater than 1/9. Meanwhile all 24 P have Psi>=35/24>1 and no C/M output; their unit rows remain entirely in these 45 columns. Freezing the old and P allocations leaves strictly less than
 
-The exact identity, without any comparability hypothesis, is
+    45-24-5/3=58/3<20
 
-    D(G)=Σ_(S⊆V(B)) c_X(S)D(B[V(B)∖S])
-         +Σ_(T⊆W) d(T)d(W∖T)
-         +2Σ_(T⊆W) h_xy(T)H(B[W∖T]).
+for the 20 B sources. No nonuniform adjustment of B's I/D/J alone can fix that frozen allocation. This is **not** a Hall counterexample when old rows may move.
 
-The first two exceptional bad-input families have different outer endpoints x,y. The unused outputs whose second segment is [x] or [y] give the same-endpoint products. Their difference is exactly the proposed convolution. All other unused outputs have second-segment endpoints x,y and give the last nonnegative term. The xy edge affects only the correction's T=empty term, by 2H(B[W]); this is not a claim that the whole D(G) is monotone in xy.
+Every relevant old ancestor has S>1, so move its whole row to raw S divided by its actual S row. These edges remain below the raw common budget and retain transpositions, clearing all local old I. Assign P D/V edges weights 1/15 and 2/15; assign B I/D edges 7/120 and 7/60. Every P row is one, every B row is 21/20, and every local column has P load 8/15 plus B load 7/15. The entire unbounded family is thereby repaired. It must not be retained as an unresolved counterexample to the final allocation.
 
-If N_G(x) intersect W is contained in N_G(y) intersect W, replace the terminal x by y on each support to inject g_x into g_y. All d(T)<=0, so every convolution summand is nonnegative. Reverse inclusion reverses all signs and has the same conclusion. The path-pair residual map also has an explicit inverse. For the smaller neighborhood at x, let a be the first vertex of the nonempty ordinary path P':
+### 3.5 Existing isolated-component extension remains intact
 
-| Bad input | Condition | Unused output |
-|---|---|---|
-| ((x,P'),(Q',y)) | Always | ((Q',y,P'),[x]) |
-| ((y,P'),(Q',x)) | a adjacent to x | ((Q',x,P'),[y]) |
-| ((y,P'),(Q',x)) | a not adjacent to x | ((Q',y,P'),[x]) |
+If F has an entire isolated chordless odd component, a full B cover either cannot exist (component length at least five), or its triangle must be that three-cycle and is already covered by the old component extension. After removing those sources the remaining B domain is empty, so no new row redistribution is performed in that case. The old operation and its unbounded retained odd layers remain available with unchanged scope.
 
-The second output segment identifies the middle exceptional vertex. Split there; for [x], the vertex immediately after internal y determines the first versus third branch. The third branch also requires the predecessor of y adjacent to x. The predicates are disjoint and uniquely restore both original directed subpaths. No added label or xy edge is used. The old kept/swapped map uses none of these outputs.
+## 4. Independent short branch: an entire twin class of nonneighbors
 
-Empty W and singleton W give zero convolution and the correct direct xy or x-w-y contributions. H(empty)=H(singleton)=1 is unchanged. P5=x−a−v−b−y has incomparable neighborhoods {a},{b}, so its correction −2 does not contradict this result.
+Let X be all nonneighbors of v, with k=|X|>=2. Put B=G-v, Y=V(B), W=Y minus X. Assume every X vertex has the same neighborhood on W and B[X] is complete or empty. Let c_X(S) count directed Hamilton paths on B[S] with both endpoints in W, allowing X internally, and set c_X(empty)=1. Let p_X(T) count all directed Hamilton paths on B[X union T] whose endpoints lie in X. All of X is included, and reversal is already counted.
 
-If P(G) denotes validity of the original inequality on every induced subgraph, the new rule gives P(G) iff P(G−v). Comparability survives restriction; retaining only one or neither exceptional vertex invokes the previous degree-one/zero rule. Thus an induced-minimal counterexample has complement minimum degree at least two and, at every complement-degree-two vertex, incomparable external neighborhoods of its two complement neighbors. No unique generalized core is claimed.
+The exact identity is
 
-For a leaf complement four-cycle a−x−v−y−a, delete v opposite the attachment a: the two external complement neighborhoods equal {a}. Then x,y become leaves. Together with bridge leaves and isolated vertices, this gives an induced-hereditary deletion proof for all bridge/C4-block graphs. **This class was already covered by the first-round complement-bipartite theorem and the stronger second-round cactus theorem.** The new contribution is the exact correction and deletion rule, not a new solved graph class.
+    D(G)=sum_(S subset Y) c_X(S)D(B[Y minus S])
+         +sum_(T subset W) H(B[W minus T])p_X(T).
+
+The correction is a nonnegative integer count, with no extra factor two. It does not assume that smaller graphs already satisfy the conjecture.
+
+Continue from the old keep/swap exceptional sets. A bad pair ((x,P0),(Q0,y)) maps bijectively to the unused singleton output ((rev(P0),y,rev(Q0)),[x]), with internal y marked. P0,Q0 are nonempty and may contain other X vertices. Twin replacement is used only at three distinct vertices, handling true and false twins without self-loops. If L counts unused outputs with singleton second segment, each has k-1 internal X marks, so the bad-input count is (k-1)L.
+
+For a singleton output, list its internal X vertices in order y1,...,y_(k-1). Fix d=j-i and move the complete segment after y_i through y_j inclusive to follow x. The remaining first segment contains b=k-1-d X vertices. There are exactly b forward intervals and exactly b inverse anchors: insert the second-segment tail after any remaining X vertex. Different anchors give different orders; both directions recover all vertices and orientations. For each 1<=d<=k-2 this is a b-regular actual relation, hence the number of such outputs is L. Thus nonsingleton mixed outputs total (k-2)L. Including singleton outputs would instead give (k-1)L; the distinction is explicit.
+
+A fixed perfect matching in each regular relation removes the mark. The number of X vertices in the second segment identifies the matching layer and restores the original mark rank, followed by the marked inverse. The only unused outputs left have their first segment avoiding X; their count is precisely the displayed correction.
+
+Empty or singleton W makes all bad inputs, L and mixed outputs empty, leaving p_X(empty) or p_X(empty)+p_X({w}) with H(empty)=H(singleton)=1 intact. For k=2 this agrees with the equal-neighborhood, zero-convolution specialization of round 7, without weakening that round's more general comparable-neighborhood theorem.
+
+Writing P(G) for validity on every induced subgraph gives P(G) iff P(G-v). The twin condition survives restriction; zero or one retained nonneighbor invokes the old rules. An induced-minimal counterexample therefore has complement minimum degree at least two and, in addition to the previous degree-two incomparability restriction, **no vertex v whose entire complement neighborhood forms a twin class in F-v**. No unique deletion core is claimed.
+
+In a leaf complete-bipartite complement block, delete nonattachment vertices on the attachment's side; their full opposite neighborhoods are twins. The remaining star is removed by the degree-one rule; bridge blocks are handled directly. This works for unbounded blocks and for leaf blocks attached to an arbitrary core. **These graph classes were already covered by the first-round bipartite-complement result and second-round stronger block theorem.** The new content is the exact recurrence, reversible exceptional cancellation and minimal-counterexample constraint, not a new solved graph class.
 
 ## 5. Join closure and cographs
 
@@ -193,15 +214,15 @@ This is a sufficient condition, **not** a property of all graphs. For `G=C_5`, `
 
 ## 7. Strict obstructions and remaining scope
 
-The pentagon direct-matching pool alone still has inverse degree eight and source/target ratio 8/5. The old T35-only ratio remains 5/3+5/6+3/4=13/4. Across all original odd lengths, a single even target pool has the unbounded harmonic source/target ratio proved in round 6, already above one for even target length at least ten. The new theorem uses actual different spectra and actual row surpluses; it does not invalidate any of these obstructions.
+The four low-z thresholds tend respectively to proportions 7/195, 7/23, 7/45 and 1/5. Exceeding one only defeats that uniform lower bound; it does not prove the actual row below one or a Hall obstruction. In particular, internal missing edges alone are no longer a gap in the z=0 domain.
 
-For complete F and all negative sources, zero/two-odd positives remain insufficient at every odd n>=13; every fixed cap of 2r positive odd cycles eventually fails, at odd n>=6r+7. The separate earlier one-odd-source total-capacity result is not substituted for an arbitrary-F local Hall proof.
+Keeping old unit rows permanently fixed and changing only remaining B I/D/J weights genuinely fails on the periodic family above. The same family is solved after the proved redistribution, so this is a failed strategy with a repair, not an unresolved counterexample. The first remaining main obligation is a B source whose actual post-priority row is still below one, outside the admitted fibers, with some actual old I ancestors having eta<1 and leaving I weight 1-eta. A common transfer of those residual loads or a longer recoverable alternating chain is not proved.
 
-General Ψ<1 pentagons and Ξ<1 B sources outside the isolated-component extension remain uncovered; the earlier Θ<1 triangle obligation is also retained. In particular, few chords and too few cross-cycle edges can defeat the present lower bounds without producing an identifiable component. A separate explicit complete-F frontier is Q7+R_e, e>=6, no transpositions, whose old row is 7/30+e/(15e−8)<1; it belongs to none of A/P/B. These gaps cannot be removed by assigning each odd length its own copy of a shared even pool.
+General Psi<1 pentagons, Theta<1 triangles, other odd lengths such as Q7+R_e, multiple negative odd cycles and nonempty residual paths remain unresolved. Locally adding all P after complete clearing does not solve the general low-Psi domain. The five-cycle direct-matching pool ratio 8/5, T35 ratio 13/4, and unbounded harmonic overload across original odd lengths into one even pool remain valid. For complete F and all negative sources, zero/two-odd positives are insufficient for every odd n>=13; every fixed cap of 2r positive odd cycles eventually fails at odd n>=6r+7.
 
-The old benchmark remains F=K4 on 0123, triangle 456, and bridge 34. The nine historical A_D sources use six directed four-cycles or three double-transposition decompositions on 0123; the competitor has cycles (123),(46) and residual path [0,5]. Its triangle is not an isolated component and its path is nonempty. **This benchmark is still unpassed.** Neither the present empty-path allocation nor the vertex reduction is reported as a joint recovery rule for that collision.
+The old benchmark is F=K4 on 0123, triangle 456, bridge 34, with competitor cycles (123),(46) and residual path [0,5]. Its nonempty-path mixed collision is still unpassed. Neither the empty-path allocation nor the twin vertex recurrence is reported as a common recovery for that auxiliary collision.
 
-The independent short branch still lacks a general compensation principle for incomparable neighborhoods: the convolution can be negative, and a global bound involving its additional nonnegative terms or induced defects is not proved. It does not replace the main shared-capacity obligation.
+The independent branch still lacks a general correction bound for ordinary incomparable two-nonneighbor sets or larger non-twin sets. P5's negative correction does not satisfy the twin or comparable hypotheses. This branch does not replace the shared-capacity obligation.
 
 ## 8. Lean correspondence and compiled scope
 
@@ -220,17 +241,19 @@ The file proves `loopedAdjacency G = 1 + G.adjMatrix ℕ`, both indicator/count 
 - All 11 audited interpretation/boundary lemmas use only `propext`, `Classical.choice`, `Quot.sound`.
 - [Actual command/output log](../audit/narayanan01/lean_compile.log), [environment and reproduction](../audit/narayanan01/lean_environment.md), and [audit source](../audit/narayanan01/lean_axioms.lean).
 - The complement cancellation, join closure, spectral corollaries, rooted block recovery and K4 certificate have **not** been formalized in Lean.
-- Rounds 2, 3, 4, 5, 6 and 7 did not alter or recompile `Narayanan01.lean`; its SHA256 still matches the actually compiled round-1 source: `7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9`.
+- Rounds 2, 3, 4, 5, 6, 7 and 8 did not alter or recompile `Narayanan01.lean`; its SHA256 still matches the actually compiled round-1 source: `7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9`.
 - No existing Main/CRIM target or CI workflow was changed or run by this checkpoint.
 - Relevant [issue #20](https://github.com/hang4309/open-math-research/issues/20) was read and its configuration findings confirmed: the Lake file defines only Main, and the workflow neither triggers on this branch push nor builds/audits Narayanan01. The retained Narayanan evidence is local compilation, with no new Narayanan CI success claim. This issue remains open.
-- None of the round-3/4/5/6/7 structural Hall proofs, split/capacity proofs, the user pentagon lemma, the merge/recovery/vertex-reduction and nested-neighbor proofs, or the obstruction proofs is Lean formalized. No new Lean/Lake compilation or CI run was performed in round 7.
+- None of the round-3/4/5/6/7/8 structural Hall proofs, split/capacity proofs, the user pentagon lemma, the merge/recovery/vertex-reduction and nested/twin-neighbor proofs, or the obstruction proofs is Lean formalized. No new Lean/Lake compilation or CI run was performed in round 8.
 
 ## 9. Next directly executable research step
 
-Read the latest remote HANDOFF and any relevant new issue, then continue from the actual research branch head. Do not rerun seven rounds or expand graph-order tables.
+Read the latest remote HANDOFF and relevant new issues, then continue from the actual research head without repeating eight rounds or expanding graph-order tables.
 
-At fixed n=e+5, retain the actual joint table for O union A* union P* union B*. Normalize each admitted P and B row by its actual Ψ and Ξ, then recompute residual columns. Start with remaining B_e=Q3+R_e+one transposition sources having Ξ<1 outside the component extension. Add their old I and direct triangle-release operations: these enter exactly the C4+C_e and C_e+two-transposition pools now occupied by P's V and D. Direct B release has at most four inverse slots, because either of the two output transpositions can be the restored triangle edge, with either triangle direction. Do not use two or treat old q<1 exclusion as a permanent free pool.
+Retain O union A* union P* union B* and all round-8 admitted fibers; normalize any newly admitted rows by their actual whole rows. For a remaining B_e source, apply the non-I-first rule to actual old I ancestors and recompute the complete column residual. Fibers whose every old ancestor has eta>=1 are already solved by local P redistribution, even beyond the low-z thresholds, and should not be recycled as gaps.
 
-A mixed Hall bound or recoverable alternating-path argument must pay for all these actual sources simultaneously. Keep general Ψ<1 pentagons as an explicit unresolved part of the original current family. Q7+R_e is another precise unbounded frontier only if useful; it cannot be handled by re-reserving a single-even pool for length seven. General negative layers, nonempty paths and the old bridge benchmark require a broader common mechanism.
+The first unclosed obligation is the residual I mass 1-eta from eta<1 old ancestors when the remaining B row is still below one. Transfer this mass jointly to other actual all-even targets or prove a longer recoverable alternating relation while preserving all existing unit rows and column budgets. Original cycle identities, orientations, all P/B reverse slots and shared ancestors must be charged once. Exceeding a z threshold is not itself an actual obstruction.
 
-The original conjecture is unfinished. Only this research branch's HANDOFF, Narayanan STATUS, three new manuscripts and round-7 evidence change. Main, CRIM, Draft PR #5, issue states/comments, Lean source, Lake and workflows remain outside the mutations. This checkpoint records a continuation point for the same research.
+Keep general low-Psi pentagons, unrestricted odd layers, nonempty residual paths and K4–bridge–triangle as explicit unresolved scope. The ordinary incomparable-neighbor correction remains a separate short branch.
+
+The original conjecture is unfinished. Only this research branch's HANDOFF, Narayanan STATUS, four new manuscripts and round-8 evidence change. Main, CRIM, Draft PR #5, issue states/comments, Lean source, Lake and workflows remain outside the mutations. This checkpoint is a continuation point for the same research.
