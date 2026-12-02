@@ -68,13 +68,11 @@ implies \(h_{\rm ext}(t)\le1/4\).
 
 For a union Z of complete D rows across multiple fibers, suppose:
 1. every row has a common retained endpoint y adjacent in F to all
-   four S-pair vertices, giving four distinct private P outputs;
+   four S-pair vertices, giving four distinct P outputs within that row (not necessarily private across rows);
 2. every used target satisfies \(4(7d_B+5)\le7e-1\);
 3. each target has at most three P inverse rows in Z (the exact
    three-pairing bound);
-4. all outside current rows, including modern A/P/B and cross-fiber
-   sources, are included in the external-load bound, and no target is
-   double-booked.
+4. the **full actual current external load** on every used target, from all outside rows including old V, all other old S/C/P rows, modern A/P/B and cross-fiber sources, is at most \(1/4\); no target or outside row is double-booked. The local degree estimate in §2 is only a sub-bound for old S/C/P under its stated T2 condition and does not establish this full-load hypothesis by itself.
 
 Assign \(1/4\) to the four P outputs of each selected row. Selected
 load per target is at most \(3/4\); external load is at most \(1/4\).
