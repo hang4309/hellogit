@@ -1,3 +1,52 @@
+# Current continuation index — 2026-12-04 (UTC+8)
+
+The arbitrary-\(n\) symmetric 0/1 Narayanan inequality is unfinished. Current work is recorded in [ROUND35](NARAYANAN_01_ROUND35.md) and the latest [HANDOFF](../HANDOFF.md). The round-10/11 checkpoint below is retained as historical evidence.
+
+Source-domain correction: ROUND25 forbids selected triangle cycles and 2-cycles, not ambient F-triangles. ROUND33's restricted surplus lemma requires an additional local no-matching-triangle condition, which forces \(K_k=0\) and hence adds no qualified ROUND21 row coverage. The five-C5/three-domino Issue #26 example is an old ROUND21 I row; its collision targets reconstruct different ROUND25 zero-domino sources. The C4 source-admissibility withdrawals are revoked. ROUND35 independently rechecks the ROUND29, ROUND31 and ROUND32 inverse counts, exact qualification gates and allocations over every actual directed group; their coverage witnesses are restored on those mathematical checks. See [ROUND33](NARAYANAN_01_ROUND33.md) and [ROUND34](NARAYANAN_01_ROUND34.md) for corrected scope.
+
+No new Lean/Lake/CI execution or proof of the main conjecture is asserted by these documentation corrections.
+
+## ROUND35 mathematical result and next obligation
+
+For \(B\ge4,\ M=2B-5,\ N=4B-9\), take \(U=C_N\), \(B\) disjoint
+K4 blocks F-complete to U, and four singly bridged C5 satellites.
+Every original-pool column has \(8B\) qualified I inverses of weight
+\(w=1/(8B)\). Every incident old row has
+\[
+D=4M+8+12=8B,\quad K_5=W_I=1,\quad B_s=4w=\frac1{2B}.
+\]
+Thus \(h_0B_s=1/[B(4B-9)]>W_I-1=0\): the universal ROUND27 row
+condition is false, and ROUND32's deletion-only cut is \(2\nleq0\).
+
+Two simultaneous replacements preserve the original qualifications
+and every old row. After deleting four pool edges per old row,
+either increase its \(4M\) specified mixed edges by \(w/M\), or
+increase two interior-pair mixed edges by \(2w\). The respective
+mixed-column loads are \((M+1)/(4BM)\) and at most \(3/(4B)\).
+The second also admits the qualification-independent conservative
+bound \(1-1/(4B)\), protecting all unchanged baseline inverse slots.
+Uniformly fill the two new orientation rows in each emptied pool.
+
+This jointly covers all qualified ROUND21 rows and all ROUND25
+zero-domino rows on this graph, including all \(6^B2^4\) directed
+groups. It does not cover every negative source or establish the
+graph inequality itself. The missing-block cap is also proved for
+every even tour length at least four; shared claims are divided
+by their actual multiplicity.
+
+The next open step is ROUND35 (35.22): after clearing the full union
+of selected pools, prove every affected-row subset can replace its
+deficit using actual legal outside columns with their full current
+residuals and shared increment caps. The explicit family satisfies
+this by construction; the general cut remains open.
+
+Full proofs: [ROUND35](NARAYANAN_01_ROUND35.md).
+Exact diagnostics, reviews, issue evidence and limitations:
+[round-35 audit](../audit/narayanan01/round35/README.md).
+Lean/Lake/CI were not run.
+
+---
+
 # Narayanan 0/1 inequality — round 10 checkpoint
 
 Date: 2026-12-02 (UTC+8). Branch: narayanan-01-20261201.

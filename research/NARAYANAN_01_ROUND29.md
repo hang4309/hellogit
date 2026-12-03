@@ -90,9 +90,9 @@ Combining (29.1) and (29.2), a simple sufficient graph-structural gate is
 \]
 This is a strict unbounded group-flow theorem. It is not a rephrasing of a Hall condition: it gives an explicit source-row flow and a computable lower bound on the residual capacities from G-cross-edges.
 
-## 4. [ROUND34 RESTORATION] C5/C4 complete-F-join candidate (ambient F-triangles permitted)
+## 4. [ROUND34 RESTORATION] C5/C4 family with four missing F cross-edges
 
-The following family realizes the mechanism and has unbounded order.
+**ROUND35 re-audit:** the complete inverse and coverage calculation has been independently checked for every root, both actual directions of R, and all retained odd-cycle directions. Source admissibility and the allocation claims are both restored on that mathematical evidence.
 
 ### 4.1 Source graph and configuration
 
@@ -108,7 +108,7 @@ Specify G/F on the core \(Q\cup R\):
 - \(F[R]=C_4\), so \(G[R]\) is the opposite-edge matching;
 - choose a bijection between \(Q\setminus\{v_0\}\) and \(R\), and make exactly those four cross pairs G-edges; all other Q-R pairs are F-edges. In particular \(v_0\) has no G-neighbor in R.
 
-For each \(S_j\), keep \(F[S_j]=C_{s_j}\), and add exactly one F-edge from \(S_j\) to the core; make every other S_j-to-core pair a G-edge. There are no cross F-edges between distinct S_j. Then F is connected, each listed odd cycle remains induced, and each S_j has only one F-edge to the six core vertices. The lengths \(s_j\) are arbitrary odd integers at least five, so the family has unbounded order.
+For each \(S_j\), keep \(F[S_j]=C_{s_j}\), and add exactly one F-edge from \(S_j\) to the core; make every other S_j-to-core pair a G-edge. There are no cross F-edges between distinct S_j. Then F is connected, each listed odd cycle remains induced, and each S_j has only one F-edge to the nine vertices of \(Q\cup R\). The lengths \(s_j\) are arbitrary odd integers at least five, so the family has unbounded order.
 
 For the five roots of Q:
 - \(D_R(v_0)=\varnothing\), so \(b_R(v_0)=4\);
@@ -156,43 +156,59 @@ There are exactly eight admitted inverse edges and no other current row family i
 \]
 This is a genuinely saturated old-I column.
 
-### 4.3 The other four columns have at least one-half residual capacity
+### 4.3 Exact load at the other four roots and all-direction joint flow
 
-For every \(v\ne v_0\), \(b_R(v)=2\). There are at most four inverse identities, each of weight 1/8, so
+Fix \(v\ne v_0\), and let \(r_0\in R\) be its unique non-neighbor in F. A legal borrowed adjacent R pair p must contain \(r_0\), so exactly two adjacent pairs are legal. Each has two old triangle directions. Their G cross-edge count is
 \[
-H_I(t_v)\le\frac12,
-\qquad c_v\ge\frac12.
+r=2+2+1+2=7:
 \]
-At v0, \(c_{v_0}=0\). Thus
+two diagonals across p and \(R\setminus p\), two edges from v to Q-v, the one missing edge from v to p, and the two missing matching cross-edges from \(R\setminus p\) to Q-v. Thus
 \[
-\boxed{\sum_{v\in Q}c_v\ge4\cdot\frac12=2.}
+K_k=\frac{3-7/3}{2/3}=1.
 \]
-The structural gate (29.3) gives the same result:
+The satellite channels have zero K contribution and no I output, as in §4.2. All four formal inverse identities are qualified, with weight \(1/8\), and
+\[
+H_I(t_v)=\frac12,\qquad c_v=\frac12.
+\]
+Together with \(c_{v_0}=0\), this gives the exact aggregate
+\[
+\boxed{\sum_{v\in Q}c_v=2.}
+\]
+The structural gate (29.3) also gives two:
 \[
 \Phi(\{R\})=\frac23,\quad n_R(Q)=4,\quad
 \frac{n_R(Q)}{(4-1)\Phi}=\frac4{2}=2.
 \]
 
-The zero-domino target load at every root is
-\[
-h_0(t_v)=\frac2{|Q|}=\frac25.
-\]
-Uniformly reserving \(2/5\) at every root would make the saturated column t_v0 carry \(1+2/5>1\). There are no two E-safe roots to use the older safe-root construction.
+A uniform zero-domino load \(2/5\) at every root would overload \(t_{v_0}\), and there are no E-safe roots. Instead, send \(1/4\) from each Q-orientation row to each of the four targets with \(v\ne v_0\), and zero to \(t_{v_0}\). Each new row has mass one. All five target columns end at load exactly one; every old-I edge is unchanged.
 
-Instead, send each of the two Q-orientation rows with weight \(1/4\) to each of the four targets \(t_v\), \(v\ne v_0\), and send zero to t_v0. Each row has total one. Each of those four columns receives total new load \(1/2\), exactly within its guaranteed residual capacity. **No old-I edge is scaled, deleted, or moved.** The saturated column is simply avoided.
-
-This is a strict unbounded no-reduction flow result for a family with zero E-safe roots and a genuinely overloaded per-column uniform reservation. The family is unbounded as any \(s_j\to\infty\).
+This works simultaneously for both actual R directions and all \(2^4=16\) retained satellite direction assignments. Those directed components remain visible in the target, so different groups have disjoint target columns. No old-row budget is spent. The result is unbounded as any satellite length grows.
 
 ## 5. Comparison with ROUND24–ROUND28: exact novelty boundary
 
-Do not overstate the source-domain novelty.
+ROUND24's safe-root route does not apply, since there are no E-safe roots. ROUND25's uniform I scaling uses factor \(3/5\) at m=3 and requires \(K_k\ge5/3\); the inverse rows here have \(K_k=3/2\) over \(v_0\) and \(K_k=1\) over the other roots, so neither class meets that stated sufficient threshold.
 
-- **ROUND24 safe-root route:** does not apply; this family has zero E-safe roots.
-- **ROUND25 uniform I scaling:** for the inverse rows here m=3, so its factor is \((2m-3)/(2m-1)=3/5\) and its sufficient selected-I threshold is \(K_k\ge5/3\). These inverse rows have \(K_k=3/2\), so they lie outside that stated high-margin selected-I subdomain. The present group flow keeps them as external old-I load and uses the aggregate residual across roots.
-- **ROUND27 exact target-local scaling:** this family does satisfy its exact row condition. Each inverse row has \(W_I\ge3/2\). If the borrowed pair is p in R, the root v0 passes the exact inverse test; either other root x in \(R\setminus p\) has three F-neighbors among Q-v0 (the Q-R cross relation is a matching, with all other cross pairs in F), so it fails the required “exactly two root-neighbors, at the path endpoints” test. If the borrowed pair is either Q-domino, the four remaining matching endpoints are p plus the other Q-domino; their induced F-subgraph has at least four edges (the two internal pair edges plus at least two Q-R cross edges), not the required induced P4. Thus the only genuine collision is the borrowed pair p at root v0. It has at most four actual I outputs, each of weight 1/8, so \(\ell_{\rm exact}\le(2/5)(4/8)=1/5\), and \(W_I-\ell_{\rm exact}\ge13/10>1\). Thus ROUND27 already certifies this source family after scaling the affected I column.
-- **ROUND28 coarse row-loss bound:** here k=5,m=3, so its simple sufficient threshold is \(K_k\ge1+12k/(2m-1)=13\), far above \(3/2\); it does not certify these rows. Its exact proportional column rule still can scale the saturated t_v0 column.
+Nevertheless every such old row satisfies \(W_I\ge3/2\). At \(v_0\) this follows from \(W_I\ge K_k\). At any other root v, relabel the induced cycle \(R=(0,1,2,3)\), take \(p=\{0,1\}\), and let 0 be v's missing F-neighbor. The old triangle is \(\{v,2,3\}\). For this borrowed pair there are at least two double-G cross-patterns: \((2,0),(3,1)\) at root v, and \((v,0),(3,1)\) at root 2. With u denoting all double-G patterns in the triangle channel,
+\[
+D=4Lm-4r+2u=36-28+2u\ge12,
+\qquad W_I=D/8\ge3/2.
+\]
+This is an actual-row bound; it does not replace the original qualification \(K_k=1\).
 
-Accordingly, the strict new statement is **not a new set of source rows beyond ROUND27**. It is a stronger allocation property: for this explicit unbounded family, the two zero-domino rows can be added while preserving the entire old-I flow unchanged, even though one target is saturated, no root is E-safe, and uniform per-column reservation overflows. This is the precise additional guarantee proved in ROUND29.
+For any root v of Q, the only genuine collision of its inverse old row is root v borrowing the original R pair p. Exactly one cross-pairing is legal in the induced C4, giving two directed outputs and
+\[
+B_s=2(1/8)=\frac14.
+\]
+Either other triangle root, while borrowing p, has three F-neighbors among Q-v and fails the induced-C5 root test. Borrowing a Q-domino leaves p plus the other Q-domino; these four matching endpoints span at least two cross F-edges in addition to their two pair edges, so they cannot induce P4, regardless of the operated root. Hence there are no further genuine collision edges.
+
+ROUND27's exact loss is consequently
+\[
+\ell_{\rm exact}=\frac25 B_s=\frac1{10},
+\qquad W_I-\ell_{\rm exact}\ge\frac75>1.
+\]
+Thus ROUND27 already covers these rows, for every root and both directions. ROUND28's coarse k=5,m=3 K threshold is 13, which does not certify them.
+
+The additional guarantee of ROUND29 is preservation of the entire old-I flow while adding both zero-domino rows, despite one saturated target and no E-safe root. It is not a source-domain expansion beyond ROUND27. This example does not resolve the general ROUND30/ROUND27 domain comparison in §9.
 
 ## 6. First remaining obligation
 
@@ -214,8 +230,10 @@ Strict analytic:
 - the ROUND21 indexed-arc formula for actual I inverse-column upper load;
 - the aggregate two-orientation group-flow theorem under \(\sum_v(1-H_I(t_v))\ge2\);
 - the graph-structural sufficient gate (29.3);
+
+Explicit-family claims independently re-audited in ROUND35:
 - the explicit unbounded C5/C4/four-odd-cycle family with zero E-safe roots, one saturated old-I column, and an unchanged-old-I rerouting;
-- the exact K and inverse-edge calculations for the eight saturated-column inverse rows.
+- the exact K and inverse-edge calculations at all five roots, and the actual-row bound \(W_I\ge3/2\) for the K=1 nonexceptional inverse rows.
 
 Comparison only:
 - the explicit family is not new source-domain coverage beyond ROUND27's exact target-local sufficient condition; ROUND29 adds preservation of the full old-I flow.
@@ -247,13 +265,11 @@ ROUND30 resolves a useful class of aggregate-deficient groups: for one retained 
 m(q_R-3)\ge2q_R-10+\frac{11}{2}(q_R-1)\Phi(E)
 \quad\forall R\in E.
 \]
-The same source-domain is already covered by ROUND25/27; ROUND30 improves preservation of old I flow on successful groups. Full details: [NARAYANAN_01_ROUND30.md](NARAYANAN_01_ROUND30.md).
+The full source-domain relation between ROUND30 and ROUND27 is unresolved: the deficient-group lower bound does not apply to successful groups. ROUND30 preserves old I flow on successful groups, but this allocation difference does not by itself prove either equality or strict inclusion of the source domains. Full details: [NARAYANAN_01_ROUND30.md](NARAYANAN_01_ROUND30.md).
 
 
-## 10. [WITHDRAWN BY ROUND34] Round-33 admissibility correction — C5/C4 witness withdrawn
+## 10. Historical ROUND33 withdrawal revoked by ROUND34
 
-The explicit C5/C4 complete-F-join construction in §4 is **not an admissible ROUND25 zero-domino source**. ROUND25 §2 requires F to have no triangles. A complete F-join between Q and a C4 R creates a triangle \(v-a-b-v\) for every \(v\in Q\) and every F-edge ab of R. Therefore the displayed saturated-column family and its claimed ROUND29 graph-theorem witness are withdrawn as source examples. The abstract aggregate residual estimate and two-orientation group-flow lemma remain valid conditional statements for admissible source groups. See ROUND33 §2.
+ROUND33 incorrectly withdrew the §4 example by interpreting ROUND25's source-cover restriction as a ban on all ambient F-triangles. That withdrawal is revoked. The §4 graph is a nearly complete Q–R F-join, with the four specified G cross-edges; it is not literally a complete F-join. Its selected odd supports are induced cycles of length at least five and its selected cover contains no triangle or 2-cycle, so ambient triangles do not invalidate it.
 
-
-## ROUND34 source-domain qualification
-Any claim in §9 that the same source domain is already covered by ROUND25/27 is not established on the original ROUND25 domain. The ROUND33 argument relied on the stronger ambient condition that F has no triangles. ROUND25 only excludes triangle cycles from the selected source cover. The relationship of ROUND29 successful groups to ROUND30/27 remains unresolved on the original domain. See [ROUND34](NARAYANAN_01_ROUND34.md).
+The explicit family comparison in §5 is distinct from the general ROUND30 comparison in §9. The latter remains unresolved on the original domain, in agreement with ROUND30 §5 and ROUND31 §2.1. ROUND33's extra local no-matching-triangle hypothesis cannot be substituted for the original source-cover assumptions. See [ROUND34](NARAYANAN_01_ROUND34.md).

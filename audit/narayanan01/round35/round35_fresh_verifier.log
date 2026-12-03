@@ -1,0 +1,98 @@
+{
+  "manuscript_sha256": "880f94064298a8f3e36108e4fc5873147aac85bfd311fd104a46ec81c9972255",
+  "local": {
+    "B": 4,
+    "M": 3,
+    "N": 7,
+    "initial_distinct_old_rows": 336,
+    "distinct_affected_rows_reconstructed_from_tested_columns": 3696,
+    "all_actual_output_columns_checked": 3507,
+    "column_types": {
+      "unchanged": 1344,
+      "mixed": 2016,
+      "pool": 147
+    },
+    "spread_complete_column_loads": {
+      "unchanged": [
+        "1/4",
+        "1/8"
+      ],
+      "mixed": [
+        "1/12"
+      ],
+      "pool": [
+        "2/7"
+      ]
+    },
+    "concentrated_complete_column_loads": {
+      "unchanged": [
+        "1/4",
+        "1/8"
+      ],
+      "mixed": [
+        "1/16",
+        "3/16"
+      ],
+      "pool": [
+        "2/7"
+      ]
+    },
+    "qualified_inverse_counts": {
+      "unchanged": [
+        4,
+        8
+      ],
+      "mixed": [
+        2
+      ],
+      "pool": [
+        32
+      ]
+    },
+    "spectator_contexts": 32,
+    "spectator_local_rows_checked_with_repetitions": 384,
+    "all_qualified_inverse_rows_used_original_weights": true,
+    "both_replacement_row_masses": "1",
+    "scope": "B=4 local identities, all U roots/active K4s/pairs/triangle directions, fixed spectators plus single-coordinate variants; no Cartesian spectator sweep"
+  },
+  "caps": [
+    {
+      "q": 4,
+      "words": 16,
+      "maximum_load": "8",
+      "envelope": 8,
+      "maximum_claimants": 1,
+      "double_missing_blocks": 4
+    },
+    {
+      "q": 6,
+      "words": 64,
+      "maximum_load": "12",
+      "envelope": 12,
+      "maximum_claimants": 2,
+      "double_missing_blocks": 24
+    },
+    {
+      "q": 8,
+      "words": 256,
+      "maximum_load": "16",
+      "envelope": 16,
+      "maximum_claimants": 2,
+      "double_missing_blocks": 128
+    },
+    {
+      "q": 10,
+      "words": 1024,
+      "maximum_load": "20",
+      "envelope": 20,
+      "maximum_claimants": 2,
+      "double_missing_blocks": 640
+    }
+  ],
+  "cut": {
+    "binary_networks": 256,
+    "old_row_subsets": 1024,
+    "target_side_assignments_per_subset": 4,
+    "result": "exact equality of direct cut minimum and (35.22) right-side reduction"
+  }
+}

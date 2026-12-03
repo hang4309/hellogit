@@ -200,9 +200,9 @@ Strictly proved in this round:
   unchanged round-8 priority weights;
 - local K5 completion for the specified carrier when \(e\ge180\), with the V-source gap closed by ROUND18 §4.1 / ROUND26; no general high-degree-fiber theorem follows.
 
+Historical obligation subsequently resolved: ROUND18's four-output construction lowers the fixed-carrier threshold from \(e\ge180\) to \(e\ge18\); ROUND26 / ROUND18 §4.1 supplies the complete V-column qualification proof. This does not claim the same improvement for arbitrary fibers.
+
 Conditional / not proved:
-- improving the \(e\ge180\) threshold by using bad rows' remaining
-  private P outputs or sharper shared-capacity bounds;
 - extending the T2 inverse-selection audit to arbitrary high-degree
   K5 fibers;
 - a universal theorem for all Hamilton-path graphs or arbitrary n.

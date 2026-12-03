@@ -1,8 +1,150 @@
-# ROUND34 live correction — 2026-12-04
+# ROUND35 live handoff — 2026-12-04 (UTC+8)
 
-**This section supersedes ROUND33's unrestricted-domain claims below.** ROUND25 “no triangles” means no triangle is included in the selected source cycle cover; it does not mean ambient F is triangle-free (an additional restriction, not part of ROUND25). ROUND21 explicitly permits triangle odd-cycle channels and arbitrary cross-edges between odd supports. The ROUND33 triangle argument is valid only under the additional graph-wide hypothesis that F has no triangles. Its equation (33.1) is false on the original ROUND25 domain: the explicit Q1=C5, three-domino example gives W_I−K_k=0 and B_s=1/3. This does not itself violate h0 B_s≤W_I−1, which remains open on the original domain.
+Research branch only: narayanan-01-20261201. Starting remote/local HEAD:
+1c8d25b8d7532f6b45b98682cac70b80bb433514.
+Main target remains **unproved** for arbitrary \(n\ge1\), simple undirected
+\(G\): \(\operatorname{per}(I+\operatorname{Adj}(G))\ge H(G)\), where \(H\)
+counts directed Hamilton vertex orderings and \(F=\overline G\).
 
-The ROUND33 claim that the ROUND27 row obligation is closed for all ROUND25 sources is withdrawn. C4 complete-F-join examples from ROUND29/31/32 are admissible source candidates under the original cover definition; their previous withdrawal as inadmissible is revoked, but their flow/coverage calculations still require re-audit. The proposed B≥4, M=2B−5, U=C_(2M+1), B K4 complete-F-joined blocks and four bridged C5s is likewise source-cover-admissible; its 8B inverse count, D=8B row count, edge deletions, protected columns and all-cut claim remain unverified. See [ROUND34 audit](research/NARAYANAN_01_ROUND34.md).
+Read first: [ROUND35 proof](research/NARAYANAN_01_ROUND35.md),
+[evidence and issue audit](audit/narayanan01/round35/README.md),
+then ROUND21/25/27/32 for the original qualifications and networks.
+The older round summaries below are historical except for their explicit
+corrections and continuation notes.
+
+## 35.1 Main result: genuine deletion failure and a complete joint replacement
+
+For every \(B\ge4\), set \(M=2B-5,\ N=2M+1\). Take induced \(U=C_N\),
+\(B\) disjoint K4 blocks F-complete to \(U\), no inter-block F-edges,
+and four induced C5 satellites each joined by one bridge to the same
+fixed \(U\)-vertex. The graph has \(8B+11\) vertices. Each block has
+six actual directed C4 tours. The complete ROUND25 zero-domino family
+on this graph consists of all these tours, both U directions and both
+directions of each satellite: \(6^B2^4\) two-row groups.
+
+Every original pool column has \(8B\) distinct qualified I inverses,
+each of weight \(w=1/(8B)\), so its old load is one. Each inverse old
+row has a triangle, \(m=M+1\) dominoes, \(B-1\) retained C4s and four
+satellite C5s. The complete degree and qualification are
+\[
+D=4M+8+12=8B,\qquad r_T=2M-2,\qquad K_5=W_I=1.
+\]
+The satellite channels have no operations and zero K contribution.
+Exactly four genuine collision outputs occur, only by releasing the
+original U vertex \(v\) and borrowing the original K4 pair \(p\).
+All other roots/pairs fail the induced-cycle inverse test. Hence
+\[
+B_s=4w=\frac1{2B},\qquad
+h_0B_s=\frac1{B(4B-9)}>0=W_I-1.
+\]
+This is a real failure of the proposed universal ROUND27 row test.
+ROUND32's pure-deletion network also fails: each group has demand
+two while every incident old row has zero surplus, giving the cut
+\(2\nleq0\).
+
+**First simultaneous repair.** Delete each actual old row's four
+pool edges once. Increase each of its \(4M\) legal root-v / borrowed-U-pair
+mixed C4 edges by \(w/M\). Total replacement is \(4w\), so every old
+row remains exactly one. In a fixed mixed column, the unchanged
+K4-channel inverses have
+\[
+r'=4+2(M-1)-d',\quad d'\in\{1,2\}\ \text{counts F neighbors},\quad
+K'=\frac{M+1+d'}{2B}<1.
+\]
+The extra mixed-cycle cross-block inverses, when structurally present,
+have \(K''=\max(0,7-M)/(2B)<1\). Exactly the original two triangle
+directions remain qualified; the final mixed-column load is
+\[
+\frac{M+1}{4BM}<1.
+\]
+All unchanged baseline traffic is counted. The original pools have
+zero old I load after clearing; each new row sends \(1/N\) to each
+root, producing total new column load \(2/N<1\).
+
+**Second simultaneous repair.** Select one interior U domino
+(\(M-2\ge1\) choices), one legal cross-pattern and its two output
+directions. Increase those two edges by \(2w\) each. The local
+double-missing-endpoint lemma pays the same \(4w\) once per old row.
+Even counting all formal baseline inverses of unchanged K4s, each
+increased column is at most \(1-1/(4B)\); its exact qualified load
+is at most \(3/(4B)\).
+
+Both schemes apply across all actual tours and all groups. They are
+alternative certificates and may be convex-combined; their row
+budgets are not added. Every other qualified ROUND21 row is left
+unchanged. This proves a common weighted Hall certificate for all
+qualified ROUND21 rows plus all ROUND25 zero-domino rows **inside
+this graph family**. It does not cover all negative sources in those
+graphs or prove the main conjecture.
+
+## 35.2 General local cap and the first remaining global obligation
+
+For actual even tour \(R=(r_j)\), put
+\(\epsilon_j=1_{\{vr_j\in F\}}\),
+\(a_j=\epsilon_{j-1}\epsilon_{j+2}\). A usable borrowed block
+\((j,j+1)\) with \(\epsilon_j=0\) claims the necessarily invalid
+block \(j+1\); with \(\epsilon_{j+1}=0\) it claims block \(j-1\).
+An invalid block has at most two structural claimants. With \(c\)
+claimants, its increment cap is \(w_R/c\) per claimant per old
+orientation, so the resource is charged at most \(2w_R\).
+If both endpoints are missing, its two claims are exclusive and
+each old orientation may gain \(2w_R\). This is proved for every
+even length at least four, including actual C4/C6 indices.
+On C6 adjacency word 110110, omitting the division by two really
+overcharges one resource; this failed rule is recorded.
+
+The next task is the **general** replacement inequality, not another
+audit of source admissibility. For a full cleared-column union
+\(\mathcal C\), charge
+\[
+L_s=\sum_{t\in\mathcal C}f(s,t),\qquad
+\delta_s=(L_s-(W_s-1))_+.
+\]
+With actual outside residual \(r_t\) and shared safe edge caps \(c_{st}\),
+prove for every old-row subset \(Y\)
+\[
+\sum_{s\in Y}\delta_s\le
+\sum_{t\notin\mathcal C}
+\min\{r_t,\sum_{s\in Y}c_{st}\}.
+\]
+This is the exact capacitated replacement cut, ROUND35 (35.22).
+Local caps alone do not supply enough mass: replacements can be
+absent, belong to another cleared pool, or compete for a shared
+resource. The K4 family has explicit feasible flows, but no proof
+of this cut for arbitrary F is known here.
+
+## 35.3 Corrections, evidence and operational boundary
+
+Issue #26's five-C5/three-domino example is a ROUND21 old I row,
+not a ROUND25 zero-domino source. Its collision target reconstructs
+a different ROUND25 source with a retained C6 and no dominoes.
+The ROUND33 additional no-matching-triangle condition forces
+\(K_k=0\); its qualified-row corollary is vacuous. Stale unrestricted
+closure and C4 inadmissibility statements have been corrected in place.
+The R29 near-complete C5/C4, R31 45-C4 and R32 b-C4 examples have
+now also been independently rechecked, including qualifications and
+shared directed groups; all remain within ROUND27's domain. The
+general ROUND30-versus-ROUND27 comparison remains unresolved.
+
+The audit records separate analytic proof, same-model role-separated
+review, fresh-context verification and local exact-rational diagnostics.
+Local tour/neighbor-word checks are not graph-order enumeration or an
+all-parameter computational proof. Issues #20–#26 full bodies,
+appendices and all comment collections were read; no newer issue was
+found at the audit check, and none of these issues had comments.
+No reply, closure or external contact was made.
+
+**No Lean/Lake/CI run.** The original Narayanan01.lean bytes remain
+unchanged, and #20's build/CI evidence gap remains open. Main, CRIM
+and Draft PR #5 are protected and unchanged. No reset or force-push.
+
+---
+
+# ROUND34 checkpoint correction — 2026-12-04 (historical; continued in ROUND35)
+
+**This section supersedes ROUND33's unrestricted-domain claims below.** ROUND25 “no triangles” means no triangle is included in the selected source cycle cover; it does not mean ambient F is triangle-free (an additional restriction, not part of ROUND25). ROUND21 explicitly permits triangle odd-cycle channels and arbitrary cross-edges between odd supports. The ROUND33 triangle argument requires an additional local ban on matching triangles x-a-b-x; global triangle-freeness is sufficient. This added hypothesis forces K_k=0, so its qualified-row corollary is vacuous. Its equation (33.1) is false on the original ROUND25 domain: the explicit Q1=C5, three-domino ROUND21 old I row gives W_I−K_k=0 and B_s=1/3. The ROUND25 inverse is a different zero-domino row reconstructed from each actual collision target. This does not itself violate h0 B_s≤W_I−1, which was still unresolved at the end of ROUND34; see ROUND35 for the subsequent concrete family.
+
+The ROUND33 claim that the ROUND27 row obligation is closed for all ROUND25 sources is withdrawn. C4 complete-F-join examples from ROUND29/31/32 are admissible source candidates under the original cover definition; their previous withdrawal as inadmissible is revoked, but their flow/coverage calculations still require re-audit. The proposed B≥4, M=2B−5, U=C_(2M+1), B K4 complete-F-joined blocks and four bridged C5s is likewise source-cover-admissible; its 8B inverse count, D=8B row count, edge deletions, protected columns and all-cut claim were unverified at that checkpoint. See [ROUND34 audit](research/NARAYANAN_01_ROUND34.md).
 
 # Narayanan 对称 0/1：第十轮交接
 
@@ -684,7 +826,7 @@ Not proved: universal extension to arbitrary high-z K5 pools, all Hamilton-path 
 
 ### Round-18 precision correction to the C-inverse count
 
-The three triangle-edge C inverse slots into a mixed P target are only formal identities, and their old 2-cycle lies in S. Do not use the R-pair estimate \(r_s\ge2(e-3)\) for them. ROUND17 §2.2 now proves instead (K\le6(e-1)/(7e-4)), (S=P=0), (C\le4/(7e-1)), hence \(\Gamma\le q<1\); none is qualified. The 18-identity external count deliberately keeps all three as a conservative formal-slot overcount. The distinct V-column R-pair inverse is treated separately in ROUND18 §4.1.
+The three triangle-edge C inverse slots into a mixed P target are only formal identities, and their old 2-cycle lies in S. Do not use the R-pair estimate \(r_s\ge2(e-3)\) for them. ROUND17 §2.2 now proves instead \(K\le6(e-1)/(7e-4)\), \(S=P=0\), \(C\le4/(7e-1)\), hence \(\Gamma\le q<1\); none is qualified. The 18-identity external count deliberately keeps all three as a conservative formal-slot overcount. The distinct V-column R-pair inverse is treated separately in ROUND18 §4.1.
 
 
 ## Round 19 — 2 December 2026: multi-fiber D criterion and the V-survivor obstruction
@@ -1084,16 +1226,23 @@ not \(K_k(s)\); \(K_k\) is only a lower bound. The exact lost mass is
 \]
 The exact row condition is \(W_I(s)-\ell_{\rm exact}(s)\ge1\). Reweighting only flagged I columns by their exact zero-domino load preserves all column capacities, giving a strict unbounded joint Hall theorem for the ROUND25 zero-domino rows plus all I rows meeting this condition. In particular, if no candidate passes the exact test, every \(K_k(s)\ge1\) row keeps its full mass.
 
-### 27.5 First remaining obligation
+### 27.5 Original-domain row deficit and replacement obligation
 
-**SUPERSEDED BY ROUND33.** The triangle-free surplus lemma in ROUND33 §3 proves the universal row inequality for the full ROUND25 source class; the d=2/3/4 row-surplus obligation below is closed under those hypotheses.
+**ROUND33 did not close this obligation.** Its surplus argument needs an additional local ban on triangles formed by an odd-support vertex and a matching edge. That ban forces \(K_k=0\), so there are no qualified ROUND21 rows in that restricted class.
 
-No universal proof yet establishes \(\ell_{\rm exact}(s)\le W_I(s)-1\) for every boundary I source. The d=2 case is the main unresolved candidate/path structure; d=3/4 have at most three/two borrowed-pair candidates before further tests, but a global surplus bound is also missing. A deficient row can be repaired if its exact deficit \(\delta(s)=\max(0,1-W_I(s)+\ell_{\rm exact}(s))\) can be routed to legal alternate positive targets with actual residual capacities c(t), satisfying the capacitated Hall inequalities for every deficient source subset. No universal such flow has been proved.
+The genuine post-reservation deficit is
+\[
+\delta_s=\max(0,1-W_I(s)+\ell_{\rm exact}(s)).
+\]
+The candidate-count bounds are already established: d=2 at most two (ROUND28), d=3 at most three, d=4 at most two. They do not by themselves prove enough row surplus.
 
-The nonempty-residual-path backup was not activated: the exact target-collision test produced a sharper structural result, and the d=2/source-slack inequality is now the first open obligation.
+For a specified legal alternate-target relation and the actual complete-table residual capacities \(c(t)\), an uncapped added flow is feasible exactly when every deficient source subset X satisfies
+\[
+\sum_{s\in X}\delta_s\le\sum_{t\in N_{\rm alt}(X)}c(t).
+\]
+With per-edge increment caps, use the corresponding full network cuts. Each actual column and each shared source-row budget is counted once. No universal alternate-target flow was proved through ROUND34; ROUND35 addresses a concrete replacement family.
 
 No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
-
 
 ### Round-27 backup check: nonempty residual path
 
@@ -1187,19 +1336,26 @@ If \(D_R(v)=N_G(v)\cap V(R)\) is nonempty, at least two indexed arcs are hit, be
 \]
 If the right side is at least two, the two orientation rows of the zero-domino group can be routed across the L root targets with no old-I reduction: choose \(x_v=c_v/\sum c\), send \(x_v\) from each orientation, and use \(2x_v\le c_v\).
 
-### 29.2 RESTORED ROUND25 SOURCE CANDIDATE (ROUND34): formal C5/C4 complete-F-join calculation
+### 29.2 Restored C5/C4 family with four missing F cross-edges
 
-**ROUND33 withdrawal revoked by ROUND34:** the complete F-join creates ambient F-triangles, which are permitted because ROUND25 restricts the source cycle cover, not all edges of F. The arithmetic below remains subject to full inverse/coverage re-audit.
+**ROUND33 withdrawal revoked by ROUND34:** ambient F-triangles are permitted because ROUND25 restricts the selected source cycle cover. This example is a nearly complete F-join, with the four cross-edges specified below removed from F. Its actual inverse and allocation calculations, rather than ambient triangle absence, determine coverage. ROUND35 independently rechecks the example at every root and for all visible directed-group identities.
 
 Take selected \(Q=C_5\), retained \(R=C_4\), and four further induced odd cycles \(S_j\) of arbitrary odd lengths \(s_j\ge5\). Set F[Q]=C5, F[R]=C4, and G cross-edges between Q\{v0} and R to be a perfect matching; v0 has no G-neighbor in R. Attach each S_j to the core by exactly one F bridge and make its other S_j-to-core pairs G-edges. F is connected; choose the vertex order so Q is the lexicographically selected cycle.
 
 There are zero E-safe roots. At v0 all four indexed arcs are legal I inverses; the eight old-I inverse rows each have \(r=6,L=3,m=3,A=2/3\), hence \(K=3/2\ge1\), and edge weight 1/8. The other four odd channels have K=0 and no I output because each has only one F cross-edge to the matching support. No other current row family enters the four-odd-cycle target. Therefore \(H_I(t_{v0})=1\).
 
-For each other root v, exactly one G cross-edge to R blocks two of the four indexed arcs, so \(H_I(t_v)\le1/2\). Hence the aggregate residual is at least two. The zero-domino load is \(2/5\) at every root, so a uniform per-column reserve overloads t_v0, but the two source orientations can each send 1/4 to each of the other four roots. This uses exactly 1/2 per such column and leaves every old-I edge unchanged. The family is unbounded as the \(s_j\) grow.
+For each other root v, exactly one G cross-edge to R blocks two of the four indexed arcs. All four resulting inverse identities have \(r=7\), \(K_k=1\), and weight 1/8, so \(H_I(t_v)=1/2\). Hence the aggregate residual is exactly two. The zero-domino load is \(2/5\) at every root, so a uniform per-column reserve overloads t_v0, but the two source orientations can each send 1/4 to each of the other four roots. This uses exactly 1/2 per such column and leaves every old-I edge unchanged. The family is unbounded as the \(s_j\) grow.
 
-### 29.3 Novelty boundary and comparison
+### 29.3 Allocation comparison independently rechecked in ROUND35
 
-This is a new **no-reduction allocation guarantee**, not a new source-domain inclusion beyond ROUND27. The eight inverse rows have \(K=3/2<5/3\), so they are outside ROUND25's stated high-margin I subdomain; ROUND28's coarse \(k=5,m=3\) threshold is 13. However the exact ROUND27 row test already certifies these rows: each has \(W_I\ge3/2\). With borrowed pair p in R, only root v0 passes; any root in \(R\setminus p\) has three F-neighbors in Q-v0, not exactly two. Borrowing either Q-domino leaves four matching endpoints whose induced F-subgraph has at least four edges, not an induced P4. Thus only the R-pair/root-v0 candidate is genuine; it has at most four I outputs of weight 1/8, giving \(\ell_{\rm exact}\le1/5\) and \(W_I-\ell_{\rm exact}\ge13/10>1\). ROUND27 can therefore cover the same rows by scaling the affected I column. ROUND29's additional theorem is that it can cover this explicit group **without scaling or deleting any old-I flow at all**, despite one saturated column and zero E-safe roots.
+The v0 inverse rows have \(K=3/2\); the other-root inverse rows have \(K=1\). All lie below ROUND25's sufficient \(5/3\) threshold. Every actual row nevertheless satisfies \(W_I\ge3/2\): at nonexceptional roots its triangle channel has \(r=7\) and at least two double-G patterns, so \(D=36-4r+2u\ge12\), with edge weight 1/8. This actual-row bound is proved in ROUND29 §5 and does not change the original K qualification.
+
+For a generic original root v and borrowed R pair p, only root v borrowing p gives a genuine zero-domino collision. The other triangle roots have three F-neighbors in Q-v; borrowing a Q pair leaves a four-point matching support with at least four F-edges, so it is not induced P4. The one legal pattern gives two directed collision outputs, hence
+\[
+B_s=\frac14,\qquad \ell_{\rm exact}=\frac1{10},
+\qquad W_I-\ell_{\rm exact}\ge\frac75>1.
+\]
+ROUND27 therefore covers all these rows. ROUND29 additionally preserves every old-I edge, simultaneously for both actual R directions and all 16 retained-odd direction assignments. This is an allocation guarantee, not extra source-domain coverage beyond ROUND27, and does not settle the general ROUND30/ROUND27 comparison.
 
 ### 29.4 First remaining obligation
 
@@ -1324,9 +1480,9 @@ Therefore the directly checkable sufficient gate is
 \]
 This allocates each R its own legal inverse mass and actual source-row surplus; it does not charge the full group deficit independently to every R and does not require every inverse row to have \(K_i\ge3/2\).
 
-### 31.4 RESTORED ROUND25 SOURCE CANDIDATE (ROUND34): formal 45-C4 complete-F-join calculation
+### 31.4 Restored admissible 45-C4 complete-F-join family
 
-**Withdrawn as an admissible source witness by ROUND33:** the complete F-join with C4 creates F-triangles. The arithmetic below does not establish a Narayanan source-family witness.
+**ROUND33 withdrawal revoked by ROUND34:** ambient F-triangles do not violate ROUND25. The selected source has no triangle cycle or 2-cycle, so the complete F-join is admissible. The displayed qualification and column calculations are the relevant mathematical evidence. ROUND35 independently rechecks its inverse counts, exact full degree, and simultaneous all-group row budget.
 
 Take \(Q=C_{189}\), \(m=95\), E consisting of 45 disjoint induced C4 cycles, and four additional induced odd cycles \(S_1,\ldots,S_4\) of arbitrary odd lengths at least five. Make all Q-R cross pairs F-edges, each S_i have exactly one F bridge to the core and all its other cross pairs G-edges, and choose Q as the canonical lexicographically least odd-cycle support. F is connected; the graph order is unbounded as the S_i grow.
 
@@ -1336,7 +1492,7 @@ An inverse choosing R has an old triangle \(Q'\), 95 dominoes, and 44 retained C
 \[
 K_i=(95-188/3)/30=97/90>1.
 \]
-All 8 inverse identities per C4 are qualified. Since \(h_0=2/189\) and \(1-90/97=7/97>h_0\), every inverse row can afford the full \(h_0\) reduction. Scale only I edges entering the 189 group targets by \(187/189\); every old-I row remains above one. Send \(1/189\) from each orientation row to every target. Each column is filled exactly to one.
+All 8 inverse identities per C4 are qualified. The exact full degree is \(D=4\cdot94+8+6=390\), so \(W_I=390/360=13/12\). Since \(h_0=2/189\) and \(1-90/97=7/97>h_0\), every inverse row can afford the full \(h_0\) reduction. Scale only I edges entering the 189 group targets by \(187/189\); every old-I row remains above one. Send \(1/189\) from each orientation row to every target. Each column is filled exactly to one. This runs simultaneously over all \(2^{45}\cdot16\) directed groups; each shared row loses at most the single global amount \(h_0W_I\) across their union.
 
 The new gate is exactly tight:
 \[
@@ -1351,7 +1507,7 @@ Thus ROUND31 gives a genuine unbounded multi-E source family beyond the paramete
 
 ### 31.5 Evidence boundary and first remaining obligation
 
-Strict analytic: the source-row budgeted group flow; the per-R \(\kappa_R,T_R,\sigma_R\) structural gate; the 45-C4 unbounded family with all old-I columns saturated, \(K_i=97/90<3/2\), and row-safe rerouting; the explicit failure of (30.5) and success of the new gate.
+Strict analytic, with the explicit example independently re-audited in ROUND35: the source-row budgeted group flow; the per-R \(\kappa_R,T_R,\sigma_R\) gate; the 45-C4 family with saturated columns, \(K_i=97/90\), \(W_I=13/12\), and simultaneous row-safe allocation over all directed groups; the comparison \(95<493\) with (30.5).
 
 Not proved: the new gate for every multi-E deficient group; universal recovery when it fails; a source-domain comparison theorem between ROUND30 and ROUND27 on successful groups; k=3 shared short-cycle columns; the arbitrary-n Narayanan inequality.
 
@@ -1370,9 +1526,9 @@ For each zero-domino group g, let \(d_g=(2-C_g)_+\) be the additional aggregate 
 \]
 This is the max-flow/min-cut condition for source-to-row capacities \(a_s\), row-to-group capacities \(B_{sg}\), and group demands \(d_g\). A saturating flow is distributed over actual collision edges; it frees aggregate capacity \(d_g\) in each group while removing at most \(W_I(s)-1\) from any old-I row. The two orientation rows are then assigned across that group's root targets in proportion to their actual residual capacities. Target groups are disjoint; a row shared across groups spends its budget only once.
 
-### 32.2 RESTORED ROUND25 SOURCE CANDIDATE (ROUND34): formal b-C4 complete-F-join calculation
+### 32.2 b-C4 source and coverage independently re-audited in ROUND35
 
-**Withdrawn as an admissible source witness by ROUND33:** the complete F-join with C4 creates F-triangles. The arithmetic below does not establish a Narayanan source-family witness.
+**ROUND35 re-audit:** source admissibility, all actual directed inverse identities, exact row degree and qualification, the two genuine collision outputs, and all shared-row cuts have been independently rechecked. Every induced C4 has two actual directions; both are included, as are both directions of each retained odd cycle.
 
 For any b>=4, set \(m=2b-2\), \(N=2m-1=4b-5\). Take selected \(F[Q]=C_N\), b disjoint induced C4 cycles \(R_j\), and four further induced odd cycles \(S_i\) of arbitrary odd lengths at least five. Make Q and every R_j a complete F-join; attach each S_i to the core by exactly one F bridge and no F edges to other S_h; choose Q as the canonical least odd-cycle support. F is connected and the family is unbounded.
 
@@ -1409,50 +1565,48 @@ It releases at most \(N\sigma_s=(4b-5)/(4b+1)<1\) over the group's N columns, be
 
 This family is **not** beyond ROUND27: ROUND27's exact target-local scaling also reduces the true collision edges by \(h_0\), and the row loss \(h_0B_s\) is below the row surplus. No source-domain expansion beyond ROUND27 is claimed.
 
-### 32.4 First remaining obligation
+### 32.4 Original-domain replacement obligation
 
-ROUND33 closes this proposed obstruction under ROUND25's triangle-free-F hypothesis: it proves \(W_I(s)-K_k(s)\ge B_s\), hence \(h_0B_s\le W_I(s)-1\) for every qualified row. Thus no true ROUND27-failing row exists in this source class, and the shared-cut criterion cannot produce a strict source-domain expansion there. The C4 complete-F-join example is separately inadmissible because it creates triangles. See ROUND33 §3–5. The k=3 ledger and arbitrary-n Narayanan theorem remain open.
+ROUND33 did not prove the exact ROUND27 row condition on the original domain. Its additional local no-matching-triangle hypothesis forces \(K_k=0\), so the qualified-row corollary is vacuous. The C4 complete-F-join family is admissible, and its identity and shared-cut proof were independently rechecked in ROUND35; it remains within ROUND27's coverage.
+
+At the end of ROUND34 the substantive next task was an actual \(K_k\ge1\) row failing \(h_0B_s\le W_I-1\), together with a verified simultaneous replacement or a demonstrated failure of the specified replacement. The collision-deletion network in §32.1 has only budget \(W_I-1\); increasing legal edges outside the deleted columns requires a broader column ledger. ROUND35 continues this task. The k=3 ledger and arbitrary-n Narayanan theorem remain open.
 
 No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
 
-
-## Round 33 — 3 December 2026: triangle-free collision surplus closes ROUND27's row gap
+## Round 33 — 3 December 2026: restricted surplus lemma; original-domain closure withdrawn
 
 Round-33 started from verified research HEAD `4b01c20c79965120b3f6e299de3e5dc9a62f2c07`. Every write explicitly targeted `narayanan-01-20261201`. Full proof and admissibility audit: [NARAYANAN_01_ROUND33.md](research/NARAYANAN_01_ROUND33.md). main was read-only checked at `f82d7321cad795548e12c22adcfe503092250e91`; PR #5 remains open, Draft, unmerged; CRIM untouched. Issues #20–#25 were read directly, including full bodies and all available comments; all remain open with zero comments. #26 does not exist. No issue comment/closure, external contact, reset, force-push, main write or ref update.
 
-### 33.1 Triangle-free collision-surplus lemma
+### 33.1 Surplus lemma with an additional local hypothesis
 
-ROUND25 §2 requires the zero-domino source graph F to have no triangles. For any ROUND21 I source row s, let \(W_I(s)\) be its actual I mass, \(K_k(s)\) its ROUND21 lower bound, and \(B_s\) the total weight of genuine I-to-zero-domino collision edges. Then
+For an old ROUND21 row s, impose the extra condition that F has no triangle \(x-a-b-x\) with \(x\in V(Q_i)\) and \(ab\in M\). Ambient triangle-freeness suffices, but this is not a ROUND25 assumption. Under this condition,
 \[
-\boxed{W_I(s)-K_k(s)\ge B_s.}
+W_I(s)-K_k(s)\ge B_s,
 \]
+where \(B_s\) is the actual I mass entering genuine zero-domino collision columns.
 
-In channel i, there are \(2L_im\) possible cross-pairing patterns. Each G edge between \(Q_i\) and M appears in exactly two pattern incidences, one for each root adjacent along \(Q_i\) to its \(Q_i\)-endpoint. If \(z_i\) is the number of illegal patterns and \(u_i\) the number with two G edges, then \(2r_i=z_i+u_i\), and the actual output count is \(4L_im-2z_i\). When the ROUND21 lower-bound count is positive, its slack is exactly \(2u_i\) outputs; when it is nonpositive, \(K_i=0\) and the actual row trivially dominates its collision submass.
+The general pattern identities are \(2r_i=z_i+u_i\) and \(d_i=4L_i m-2z_i\), where \(z_i\) counts illegal cross-pairings and \(u_i\) those with both cross-edges in G. When the ROUND21 lower-bound count is positive, its slack is \(2u_i\) outputs. Under the extra condition, a legal pattern \(xa,yb\) has a double-G opposite pattern \(xb,ya\), because either opposite edge in F would form a forbidden matching triangle. This proves the restricted inequality.
 
-Every genuine collision pattern is legal, say \(xa,yb\in E(F)\), where ab is the borrowed matching edge. The opposite pattern cannot have xb in F, because x-a-b-x would be a triangle; similarly ya cannot be in F. Thus the opposite pattern has two G edges and is counted among the \(u_i\) double-G patterns. Distinct collision patterns have distinct opposite patterns. Since each legal pattern produces two orientations, the channel's degree-bound slack is at least its genuine collision mass. Summing channels proves the displayed inequality.
+### 33.2 Why this gives no additional qualified-row coverage
 
-### 33.2 ROUND27 exact row condition is automatic
-
-For a zero-domino target with m-1 remaining dominoes, \(h_0=2/(2m-1)<1\). ROUND27's exact target-local scaling loses at most \(h_0B_s\). For every qualified ROUND21 row \(K_k(s)\ge1\),
+Under that same added condition, each odd-support vertex has at most one F-neighbor in each matching pair. Thus \(r_i\ge L_i m\), every channel \(K_i=0\), and \(K_k=0\). No old row satisfying the added condition is ROUND21-qualified. The implication
 \[
-W_I(s)-h_0B_s
-\ge W_I(s)-B_s
-\ge K_k(s)\ge1.
+W_I-h_0B_s\ge W_I-B_s\ge K_k\ge1
 \]
-Therefore every qualified ROUND21 row satisfies ROUND27's exact row condition in the triangle-free ROUND25 setting. The former universal boundary-I obligation, including d=2/3/4 candidate-count surplus, is closed for this source domain. This does not prove the arbitrary-n conjecture or the k=3 short-cycle ledger.
+is consequently vacuous. The earlier unrestricted claim that ROUND27's boundary-row obligation was closed is withdrawn.
 
-### 33.3 [WITHDRAWN BY ROUND34] C4 complete-F-join examples withdrawn
+Issue #26 supplies a genuine original-domain failure of the stronger surplus inequality: five C5s plus three dominoes define a ROUND21 old I row with \(W_I=K_k=73/3\), while four collision outputs each have weight 1/12, so \(B_s=1/3>0\). Each output reconstructs a different ROUND25 zero-domino source with the recovered C5 and the actual directed C6; the old three-domino row itself is not a ROUND25 source. This example does not fail ROUND27's actual row condition.
 
-ROUND25 requires F to be triangle-free. The complete-F-join examples in ROUND29 §4 (C5/C4), ROUND31 §5 (C189/45 C4), and ROUND32 §3 (\(C_{4b-5}\)/b C4) all create triangles \(v-a-b-v\) and are not admissible ROUND25 source witnesses. Their explicit graph-family claims are withdrawn. Their abstract aggregate-flow / max-flow criteria remain conditional statements for admissible source groups.
+### 33.3 Historical C4 withdrawal revoked
 
-ROUND30's general one-R deficient-group argument is retained; under triangle-free F, a C4 group has no I inverse and is automatically aggregate-successful, so its q=4 deficient branch is vacuous. The ROUND33 proposed local C4 chord modification is also inadmissible.
+ROUND25 forbids selected triangle cycles, not ambient F-triangles. The withdrawals of the ROUND29, ROUND31 and ROUND32 C4 constructions based solely on their ambient triangles are revoked. ROUND29 has four missing Q–R F cross-edges; ROUND31/32 use complete F-joins. ROUND35 independently rechecks the source/target identities and all-direction allocations of ROUND29, ROUND31 and ROUND32; their restored coverage is based on those mathematical checks.
 
-### 33.4 Evidence boundary and first remaining obligation
+Only under the extra assumption that ambient F is triangle-free does a C4 target have no I inverse: its restored odd cycle would be a triangle. That conditional observation cannot exclude the original-domain C4 examples or the proposed chorded-C4 modification.
 
-Strict analytic: \(W_I-K_k\ge B_s\); \(h_0B_s\le W_I-1\) for every qualified row; automatic satisfaction of ROUND27's exact row condition for the full qualified ROUND21 I layer paired with ROUND25 zero-domino sources.
+### 33.4 Evidence boundary
 
-Restored as admissible ROUND25 source candidates: the C4 complete-F-join witnesses in ROUND29/31/32. Their inverse counts and coverage remain subject to re-audit; see ROUND34.
+Strict analytic: the general pattern identities; the surplus inequality with the explicitly added local no-matching-triangle assumption; the implication of that assumption \(K_k=0\); the Issue #26 counterexample to the unrestricted surplus inequality; and restoration of C4 source admissibility.
 
-Not proved: arbitrary-n Narayanan inequality; k=3 shared short-cycle columns; the original-domain k=3 shared short-cycle ledger, nonempty residual paths beyond the separately conditional result, and a global mixed-source allocation; any extension of ROUND32's network criterion beyond its valid conditional source hypotheses.
+Not established by ROUND33: universal preservation of qualified I rows under ROUND27; a general mixed-source replacement; a global shared-cut theorem; k=3 shared short-cycle columns; the arbitrary-n Narayanan inequality.
 
-No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
+The concrete B-family counts and replacement were unverified at the end of ROUND34. See the ROUND35 continuation for their subsequent evidence status. No finite graph-order enumeration, Lean, Lake, or CI run is claimed here.

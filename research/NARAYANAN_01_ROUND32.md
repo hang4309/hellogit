@@ -67,7 +67,9 @@ Different zero-domino groups have disjoint target columns by recovery of the sin
 
 Condition (32.1) is a concrete row-budgeted collision-flow criterion. It is not automatic for arbitrary groups; the next section supplies an unbounded family where the cut can be evaluated exactly.
 
-## 3. [ROUND34 RESTORATION] b-C4 complete-F-join candidate (ambient F-triangles permitted)
+## 3. b-C4 complete-F-join construction: source admissibility restored
+
+**ROUND35 re-audit:** the source-domain withdrawal is revoked, and the actual inverse identities, triangle-channel degree, qualification, exact two-edge collision support and simultaneous cuts below have been independently rechecked. The statement includes both actual directions of each induced C4 and both directions of every retained odd cycle; their visible directed identities distinguish the groups. See [ROUND35](NARAYANAN_01_ROUND35.md).
 
 Fix any integer \(b\ge4\), and put
 \[
@@ -124,7 +126,7 @@ W_I(s)=\frac{4(m-1)+8+6}{8b}
 \]
 The ROUND21 row lower bound from the operated triangle is exactly
 \[
-r_i=e_G(T,V(M))=2m-2,
+r_i=e_G(T,V(M))=(2m-4)+2=2m-2,
 \quad A=\frac{2b}{3},
 \]
 so
@@ -227,14 +229,18 @@ The other old-I edges are untouched. Thus the new targeted allocation strictly i
 
 This is **not** a counterexample to ROUND27. ROUND27's exact target-local rule scales the genuine collision columns by h_0. In this family every old-I edge entering the group targets is a genuine collision edge, and each row loses exactly \(h_0B_s\), which is below its surplus. Thus the ROUND27 exact row condition holds. The new contribution is the explicit row-to-group common-cut formulation and its simultaneous multi-group realization, not a source-domain expansion beyond ROUND27.
 
-## 5. First remaining obligation — closed by ROUND33
+## 5. Original-domain obligation was not closed by ROUND33
 
-The proposed ROUND27-failing row obstruction cannot occur for a valid ROUND25 zero-domino source. ROUND33 proves \(W_I(s)-K_k(s)\ge B_s\) in triangle-free F, hence every qualified row satisfies \(h_0B_s\le W_I(s)-1\). Therefore no qualified row can violate ROUND27's local condition in this source class, regardless of whether the shared cut (32.1) is feasible. The C4 complete-F-join witness in §3 is additionally inadmissible because it creates F-triangles. The general row-to-group max-flow criterion remains valid conditionally, but it cannot yield a strict ROUND27 source-domain expansion under ROUND25's triangle-free hypothesis. See ROUND33 §3–5.
+ROUND33 does not exclude a qualified old row that fails ROUND27's exact row test. Its surplus proof assumes an additional local ban on matching triangles \(x-a-b-x\); that ban forces \(K_k=0\), so its qualified-row consequence is vacuous. ROUND25 itself only forbids selected triangle cycles in the zero-domino source cover.
+
+The §3 C4 family is admissible, and ROUND35 independently rechecks its displayed identity and shared-cut calculation. It is already covered by ROUND27. It is not the requested separation. The remaining task after ROUND34 is to find a genuine ROUND27-failing row and determine whether shared collision-edge deletion or a broader legal replacement can handle all its actual columns. The pure deletion network (32.1) cannot spend more than \(W_s-1\) from a shared old row. If \(W_s=1\), it has no deletion budget even when it has positive collision mass. A replacement that increases other legal edges is a different network and must verify its increased columns separately. See [ROUND35](NARAYANAN_01_ROUND35.md).
 
 ## 6. Evidence status
 
 Strict analytic:
-- the exact row-budgeted collision-flow network and its min-cut criterion (32.1);
+- the exact row-budgeted collision-flow network and its min-cut criterion (32.1).
+
+Explicit family claims independently re-audited in ROUND35:
 - the unbounded \(b\ge4,\ m=2b-2\) C_{2m-1} plus b C4 family;
 - exact old-I column saturation, row mass \(W_I=1+1/(4b)\), qualification \(K_i=1\), and collision mass \(B_s=W_I-1\);
 - exact simultaneous group-cut verification and explicit flow;
@@ -243,18 +249,19 @@ Strict analytic:
 Comparison:
 - this family is not beyond ROUND27's exact row test; no source-domain expansion beyond ROUND27 is claimed.
 
-Not proved:
+Still open:
 - a true ROUND27-failing but (32.1)-feasible source family;
-- universal feasibility of (32.1) for all multi-E groups;
-- a structural proof that every qualified source satisfies the ROUND27 local row condition;
+- a general legal replacement theorem when the deletion-only cut fails;
 - k=3 shared short-cycle columns and the arbitrary-n Narayanan inequality.
+
+Refuted by ROUND35:
+- universal feasibility of (32.1): its K4 family has group demand two and zero total incident surplus;
+- the universal ROUND27 local row condition: the same family has \(W_I=K_5=1,\ B_s>0\). Its successful repair increases other legal edges; it does not make (32.1) feasible.
 
 No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
 
-## 7. [WITHDRAWN BY ROUND34] Round-33 admissibility correction — b-C4 witness withdrawn
+## 7. Historical ROUND33 withdrawal revoked by ROUND34
 
-The explicit \(Q=C_{4b-5}\) plus b C4 complete-F-join family in §3 is **not an admissible ROUND25 zero-domino source** because every F-edge ab in a C4, together with any Q vertex v joined to both endpoints, forms an F-triangle. The family and its claimed strict improvement over ROUND31 as a Narayanan source witness are withdrawn. The abstract row-to-group max-flow criterion (32.1) remains valid conditionally for admissible source groups; the displayed C4 family does not witness it in the permitted domain. See ROUND33 §2.
+The explicit \(Q=C_{4b-5}\) plus b C4 complete-F-join family in §3 is admissible under ROUND25's original source-cover hypotheses. Ambient F-triangles do not violate the ban on selected 3-cycles. ROUND33's withdrawal of the family as inadmissible is revoked.
 
-
-## ROUND34 correction
-The §3 complete-F-join C4 family is admissible under ROUND25's original source-cover condition: ambient F-triangles are allowed. ROUND33's withdrawal of it as inadmissible is revoked. Its algebraic flow calculation is not thereby certified; exact source/target identities and all columns still require independent re-audit. See [ROUND34](NARAYANAN_01_ROUND34.md).
+ROUND35 additionally rechecks the all-orientation inverse counts, exact collision support and shared-row flow in §3. Its calculation confirms \(r_i=(2m-4)+2\), \(D=4(m-1)+8+6\), \(K_i=1\), and \(B_s=2w=W_I-1\). This is the mathematical basis for restoring the example as a coverage witness; admissibility alone was not used as certification.

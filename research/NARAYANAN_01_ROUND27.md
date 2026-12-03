@@ -64,7 +64,7 @@ A source from the ROUND25 zero-domino family maps to t if and only if:
 1. \(m_t\ge2\), and \(F[M_t]\) is an induced path \(P_{2m_t}\);
 2. the target domino pairs are exactly the alternating consecutive pairs along that path;
 3. v has exactly two F-neighbors in \(M_t\), and they are the path endpoints. Equivalently, \(F[U_t]\) is an induced chordless cycle \(C_{2m_t+1}\);
-4. every other odd cycle retained in t is an induced odd cycle of length at least five; the reconstructed source has no triangle; F is connected;
+4. every other odd cycle retained in t is an induced odd cycle of length at least five; the reconstructed source cover has no selected triangle cycle; F is connected;
 5. U_t is lexicographically least among U_t and the retained odd-cycle supports under the fixed selector of §2.
 
 The target's full even-cycle family, including the even cycle created by I, is retained as the zero-domino source's E. Thus these conditions are sufficient and necessary. The source is uniquely recovered except for the two orientations of \(C_{2m_t+1}\). Its exact column load is
@@ -101,7 +101,7 @@ Put \(d=d_F(v,M)\). Since p deletes exactly two vertices and the remaining suppo
 - \(d<2\) or \(d>4\): no collision;
 - \(d=3\): p must delete exactly one of the three F-neighbors, so at most three matching pairs survive this first filter;
 - \(d=4\): p must be a matching pair contained in the four F-neighbors, so at most two pairs survive;
-- \(d=2\): p must avoid both F-neighbors. The induced-path, alternating-pair, selector, and actual I cross-edge tests are then decisive. No uniform upper bound on the number of d=2 candidates is proved here.
+- \(d=2\): p must avoid both F-neighbors. The induced-path, alternating-pair, selector, and actual I cross-edge tests are then decisive. ROUND28 subsequently proves at most two such candidates, by its fixed-endpoint induced-path lemma.
 
 The d=3/4 bounds are only prefilters. They do not count a candidate as an actual output until all the remaining tests pass. For d=2, compare the exact legal I outputs and the source's actual row margin; do not estimate by taking a union over all G-nonedges.
 
@@ -145,20 +145,36 @@ has a common weighted Hall injection. This is a strict unbounded joint theorem f
 
 In particular, if no \((i,v,p)\) passes the exact test, then \(\ell_{\rm exact}=0\), and every source with \(K_k(s)\ge1\) keeps its full row. The degree filter gives an immediate no-collision certificate whenever every root has \(d_F(v,M)<2\) or \(d_F(v,M)>4\).
 
-## 6. Round-33 closure: triangle-free surplus pays every exact collision loss
+## 6. ROUND33 restricted surplus lemma and its qualification limitation
 
-Under the additional hypothesis that the ambient graph F has no triangles (stronger than ROUND25's source-cover condition), the following restricted row-side statement closes. ROUND33 proves, for every ROUND21 I source row s,
+ROUND33's inequality
 \[
-W_I(s)-K_k(s)\ge B_s,
+W_I(s)-K_k(s)\ge B_s
 \]
-where \(B_s\) is the actual total weight of I edges from s entering genuine ROUND25 zero-domino collision targets. The reason is local: if one cross-pairing \(xa,yb\) is legal, then the opposite pairing \(xb,ya\) has both edges in G; either one being in F would create a triangle with the matching edge ab. Each genuine collision pattern therefore forces one distinct double-G illegal pattern, exactly the overlap counted by the slack between actual I degree and the ROUND21 lower bound.
+requires an additional local hypothesis: F has no triangle \(x-a-b-x\) for \(x\in V(Q_i)\), \(ab\in M\). Here \(B_s\) is the actual mass of genuine zero-domino collision edges. The opposite-pairing argument is valid under this extra hypothesis, which is not part of ROUND25. Ambient triangle-freeness suffices, but is stronger than necessary for the argument.
 
-Consequently, for every qualified row \(K_k(s)\ge1\), and \(h_0=2/(2m-1)<1\),
+This hypothesis also forces \(r_i\ge L_i m\), because each \(x\in Q_i\) has at most one F-neighbor in each matching pair. Consequently \(K_i=0\) for every i and \(K_k=0\). There are no ROUND21-qualified rows in this restricted class. Its conditional implication \(W_I-h_0B_s\ge K_k\ge1\) therefore gives no additional qualified-row coverage.
+
+ROUND34's counterexample shows that the surplus inequality fails on the original domain. It does not establish the actual ROUND27 row inequality there. The exact conditional theorem in §5 is retained; its row condition cannot be removed by citing ROUND33.
+
+## 7. Original-domain row deficits and alternate-target obligation
+
+For any old row define its exact post-reservation deficit by
 \[
-W_I(s)-h_0B_s\ge W_I(s)-B_s\ge K_k(s)\ge1.
+\delta_s=\bigl(1-W_I(s)+h_0B_s\bigr)_+,
+\qquad h_0=\frac2{2m-1}\quad(m\ge3).
 \]
-Thus ROUND27's exact target-local condition is automatic for every qualified ROUND21 I row in the triangle-free ROUND25 setting. The previous boundary-source/d=2/d=3/d=4 surplus obligation and universal alternate-target-flow obligation are closed for this source domain. This does not solve the k=3 short-cycle ledger or the arbitrary-n conjecture.
+The established candidate bounds are \(d=2:\le2\), \(d=3:\le3\), and \(d=4:\le2\); all require the remaining induced-path, alternating-pair, selector and legality tests. The d=2 bound is proved in ROUND28. These bounds alone do not show that row surplus pays the collision loss.
 
+After fixing the complete post-reservation table, let \(c(t)\ge0\) be each actual alternate target's residual capacity, with every existing row and all zero-domino traffic included. If new mass can be placed freely on a specified legal alternate relation \(N_{\rm alt}\), the deficit rows can be repaired exactly when
+\[
+\sum_{s\in X}\delta_s
+\le \sum_{t\in N_{\rm alt}(X)}c(t)
+\qquad\text{for every deficient-row subset }X.
+\]
+This is a conditional capacitated Hall criterion, not a proof that the inequalities hold. If individual added edges have caps, the full capped-network cuts must be used instead. A target shared across rows is counted once, and a shared old row has one budget across all pools. Any further deletion or replacement requires recomputing these actual capacities and row deficits.
+
+The first substantive task after ROUND34 was an actual graph family with positive deficit and a verified simultaneous replacement. ROUND35 completes that task for \(B\ge4,\ M=2B-5\), with \(W_I=K_5=1\), \(B_s=1/(2B)\), and deficit \(h_0B_s=1/[B(4B-9)]>0\). Its two simultaneous replacements preserve all qualified I rows and all zero-domino rows of that graph. Thus the universal row condition is false; §5 remains a valid conditional certificate. General simultaneous replacement beyond that family is still open, with the capped-network obligation stated in ROUND35 (35.22).
 
 ## 8. Backup route: nonempty residual path is already covered conditionally
 
@@ -189,10 +205,9 @@ ROUND28 proves that for a fixed root with \(d_F(v,M)=2\), at most two matching p
 The exact row-mass obligation remains \(W_I(s)-\operatorname{Loss}(s)\ge1\); the d=2 candidate count is no longer open. See [NARAYANAN_01_ROUND28.md](NARAYANAN_01_ROUND28.md). No Lean/Lake/CI was run.
 
 
-## 10. Round-33 triangle-free surplus proof
+## 10. ROUND33 scope and restored C4 examples
 
-The ROUND33 result is restricted to ambient-triangle-free F. ROUND34 revokes the withdrawal of the C4 complete-F-join examples: ambient F-triangles do not violate ROUND25's source-cover condition. Their coverage calculations remain under re-audit.
-
+The ROUND33 surplus proof has the extra local no-matching-triangle hypothesis stated in §6; its qualified-row consequence is vacuous. ROUND34 revokes the withdrawal of the C4 complete-F-join examples, since ambient F-triangles do not violate ROUND25's selected-source-cover condition. Source admissibility and the independent verification of their coverage calculations are separate claims.
 
 ## ROUND34 correction
 The ROUND33 §6 claim that the exact row condition is automatic for every qualified ROUND21 row over the full ROUND25 domain is withdrawn. The proof uses ambient graph triangle-freeness, whereas ROUND25's “no triangles” restricts the source cycle cover only. See [ROUND34](NARAYANAN_01_ROUND34.md) for the explicit counterexample to (33.1), the restricted-domain statement, and the restored open obligations.

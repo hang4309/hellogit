@@ -206,6 +206,8 @@ Not proved:
 - k=3 shared short-cycle columns and the arbitrary-n Narayanan inequality.
 No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
 
-## 8. Round-33 clarification: the q=4 deficient case is vacuous
+## 8. ROUND33 observation requires an extra ambient hypothesis
 
-Under ROUND25's triangle-free-F hypothesis, an I inverse using a C4 would require its singleton root to be F-adjacent to the two complementary vertices of the C4; those vertices are adjacent, producing a triangle. Hence \(b_{C_4}(v)=0\) for every root, and the C4 contributes its full normalized residual capacity. A one-even-cycle C4 group is therefore automatically aggregate-successful, not a deficient group. ROUND30's deficient-group proof remains valid; its q=4 branch has no actual I inverse rows. The nonvacuous one-R deficient cases have q>=6.
+If the ambient graph F is additionally assumed triangle-free, an I inverse using an actual C4 would restore an old triangle from the singleton root and the complementary adjacent pair. Such an inverse is impossible under that extra assumption. Thus \(b_{C_4}(v)=0\), and a one-even-cycle C4 group is automatically aggregate-successful in that restricted setting.
+
+ROUND25 does not impose ambient triangle-freeness; it excludes triangle cycles only from the selected zero-domino source cover. On its original domain C4 inverse rows are allowed, and the q=4 deficient branch cannot be discarded using the preceding restricted observation. The one-R proof in §§2–4 and its stated qualification conditions remain the actual coverage argument. The ROUND33 wording “ROUND25's triangle-free-F hypothesis” was incorrect and is withdrawn.

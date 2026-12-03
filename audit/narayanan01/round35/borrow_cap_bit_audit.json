@@ -1,0 +1,57 @@
+{
+  "scope": "local root-neighborhood bit words on actual even cycle; no enumeration of graph orders",
+  "normalization": "w_R=1; missing slot has capacity 2",
+  "lengths": [
+    {
+      "q": 4,
+      "bit_words": 16,
+      "maximum_claimants_to_one_absent_slot": 1,
+      "maximum_baseline_plus_increment": "8",
+      "envelope_2q": 8,
+      "words_with_a_double_gap_claimant": 4
+    },
+    {
+      "q": 6,
+      "bit_words": 64,
+      "maximum_claimants_to_one_absent_slot": 2,
+      "maximum_baseline_plus_increment": "12",
+      "envelope_2q": 12,
+      "words_with_a_double_gap_claimant": 21
+    },
+    {
+      "q": 8,
+      "bit_words": 256,
+      "maximum_claimants_to_one_absent_slot": 2,
+      "maximum_baseline_plus_increment": "16",
+      "envelope_2q": 16,
+      "words_with_a_double_gap_claimant": 108
+    },
+    {
+      "q": 10,
+      "bit_words": 1024,
+      "maximum_claimants_to_one_absent_slot": 2,
+      "maximum_baseline_plus_increment": "20",
+      "envelope_2q": 20,
+      "words_with_a_double_gap_claimant": 510
+    }
+  ],
+  "sharing_is_necessary_example": {
+    "q": 6,
+    "root_adjacency_bits": [
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+    ],
+    "absent_slot": 0,
+    "claimant_slots": [
+      1,
+      5
+    ],
+    "naive_unsplit_charge_for_two_old_orientations_per_claimant": 4,
+    "allowed_slot_capacity": 2,
+    "correct_increment_per_old_orientation_from_this_slot": "1/2"
+  }
+}

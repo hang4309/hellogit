@@ -47,7 +47,7 @@ The remaining frozen control characters are not silently claimed fixed. All repo
 
 This section extends ROUND23/24. Let F be connected. A source has:
 - odd \(k\ge5\) vertex-disjoint induced chordless F-cycles \(Q_i\), each of odd length \(L_i\ge5\);
-- no triangles;
+- no triangle cycle in the selected source cover (ambient F-triangles are allowed);
 - no 2-cycles;
 - an arbitrary family E of long even cycles;
 - arbitrary edges between distinct odd supports;
@@ -77,7 +77,7 @@ For \(m\ge3\), scale every I edge from an m-domino source by
 \]
 Then the I load at the target is at most \(\alpha_m\), while the zero-domino load is at most \(2/(2m-1)\). Their sum is at most one.
 
-For \(m=1\), an I target has zero remaining 2-cycles; for \(m=2\), it has one. A zero-domino target from a triangle-free odd cycle of length at least five has at least two 2-cycles. Hence these two cases have disjoint target spectra and require no I downweighting. Set \(\alpha_1=\alpha_2=1\).
+For \(m=1\), an I target has zero remaining 2-cycles; for \(m=2\), it has one. A zero-domino target from a selected induced odd cycle of length at least five has at least two 2-cycles. Hence these two cases have disjoint target spectra and require no I downweighting. Set \(\alpha_1=\alpha_2=1\).
 
 The I source row lower bound from ROUND21 is \(K_k(s)\). After this scaling, its row remains at least one provided
 \[
@@ -140,14 +140,10 @@ The fixed-carrier proof and direct issue-status check are recorded in [ISSUE22_2
 The zero-domino selector is now explicitly the lexicographically least sorted odd-cycle support under the fixed vertex order. ROUND27 gives the exact inverse test and exact row-loss formula, superseding ROUND26's conservative induced-cycle-only flag. The fixed R14 V-column result is unchanged.
 
 
-## 8. Round-33 strengthening: all qualified I rows are now covered
+## 8. ROUND33 claim corrected in ROUND34–35: no universal boundary-row closure
 
-ROUND33 proves that under ROUND25's triangle-free-F hypothesis, every qualified ROUND21 I source row automatically satisfies the exact target-local collision-loss condition. For each row s,
-\[
-W_I(s)-K_k(s)\ge B_s,
-\]
-where \(B_s\) is the total actual weight of its genuine zero-domino collision edges. Since \(h_0=2/(2m-1)<1\),
-\[
-W_I(s)-h_0B_s\ge K_k(s)\ge1.
-\]
-Thus ROUND27's exact reweighting includes the full qualified ROUND21 layer \(K_k\ge1\), not only the high-margin subdomain stated in this round's §3. The earlier high-margin theorem remains correct but is no longer the strongest joint result. See [NARAYANAN_01_ROUND33.md](NARAYANAN_01_ROUND33.md).
+ROUND33 originally treated the source-cover restriction in §2 as an ambient-triangle-free hypothesis. That inference was incorrect. Its surplus lemma requires the extra local hypothesis that F contains no triangle \(x-a-b-x\) with \(x\in V(Q_i)\) and \(ab\in M\). Ambient triangle-freeness is sufficient for that extra hypothesis, but it is not required by ROUND25.
+
+Under that additional local hypothesis, each x has at most one F-neighbor in each matching pair, so \(r_i\ge L_i m\) and every ROUND21 channel lower bound is zero. Thus \(K_k=0\): the resulting implication for \(K_k\ge1\) rows is vacuous and adds no qualified source coverage.
+
+The original high-margin joint theorem in §3 and the exact conditional theorem in ROUND27 §5 remain valid. ROUND33 does not remove their row conditions. ROUND34 records an original-domain counterexample to \(W_I-K_k\ge B_s\). ROUND35 then gives an unbounded K4 family with \(W_I=K_5=1\) and \(B_s>0\), disproving the proposed universal row-surplus condition and supplying two explicit joint replacements outside the collision pools. The universal obligation posed historically in §6 is therefore false; the general replacement cut remains open. See [ROUND33](NARAYANAN_01_ROUND33.md), [ROUND34](NARAYANAN_01_ROUND34.md), and [ROUND35](NARAYANAN_01_ROUND35.md).

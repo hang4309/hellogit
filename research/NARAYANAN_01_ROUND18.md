@@ -245,9 +245,9 @@ Inherited finite evidence:
 - the fixed K5 1,440 forced min-cut checks verify only that fixed
   44-by-45 kernel.
 
+Historical obligations subsequently resolved for the fixed R14 carrier: ROUND26 / §4.1 proves the original-\(\Gamma\) exclusion of both V inverse types and establishes the local K5 completion for \(e=6k\ge18\). The two items are no longer open for that carrier.
+
 Not proved:
-- original-\(\Gamma\) exclusion or a sufficient actual-load bound for the formal V I-ancestor (\((e-1)\)-odd + C4 + one 2-cycle);
-- unconditional local K5 completion for this carrier;
 - a universal four-output and \(1/4\)-external-load theorem for
   arbitrary high-z K5 fibers;
 - extension to arbitrary Hamilton-path graphs, non-K5 supports,

@@ -142,13 +142,15 @@ For every R with \(\kappa_R>1\), all its formal inverse edges are present in the
 \]
 This condition charges each even cycle only for its own legal inverse mass and its own source-row surplus. It does not assign the entire group deficit to every R, and it does not require all inverse rows to have \(K_i\ge3/2\).
 
-## 5. WITHDRAWN AS ROUND25 SOURCE: formal 45-C4 complete-F-join calculation (creates F-triangles)
+## 5. ROUND34 restoration: admissible 45-C4 complete-F-join family
+
+**ROUND35 re-audit:** source admissibility, exact inverse qualification and degree, and the simultaneous flow over every actual directed group have been independently checked. The example is restored on that mathematical evidence.
 
 Take:
 - \(Q=C_{189}\), so \(N=189,m=95\);
 - \(E\) consists of 45 vertex-disjoint induced C4 cycles \(R_1,\ldots,R_{45}\);
 - four further vertex-disjoint induced odd cycles \(S_1,\ldots,S_4\), each of arbitrary odd length at least five;
-- no source dominoes, no triangles, and empty residual path.
+- no source dominoes, no selected triangle cycle, and empty residual path.
 
 Define F/G on these supports as follows:
 1. F[Q] is exactly the chordless C189.
@@ -189,7 +191,11 @@ there are \(2m-4=186\) G edges from v to Q-v, no Q-R cross G edges, and two G di
 \[
 \boxed{K_i=\frac{95-188/3}{30}=\frac{97}{90}>1.}
 \]
-The four retained S_i channels cannot create I outputs: each S_i has only one F edge to the core, whereas an I move needs two F reconnection edges to a borrowed pair. Thus every one of the \(45\cdot8\) formal inverse rows is qualified, and no other I inverse type exists. Old one-odd S/C/P and modern A/P/B rows have too few odd cycles; F-connectedness excludes independent-component extension. This verifies the exact column load above.
+The four retained S_i channels cannot create I outputs: each S_i has only one F edge to the core, whereas an I move needs two F reconnection edges to a borrowed pair. The exact triangle degree, counting root v borrowing a Q pair, either other triangle root borrowing one of the two endpoint Q pairs, and all three roots borrowing p, is
+\[
+D=4\cdot94+8+6=390,\qquad W_I=390/360=13/12.
+\]
+Thus every one of the \(45\cdot8\) formal inverse rows is qualified, and no other I inverse type exists. Old one-odd S/C/P and modern A/P/B rows have too few odd cycles; F-connectedness excludes independent-component extension. This verifies the exact column load above.
 
 Here
 \[
@@ -200,7 +206,7 @@ so every actual inverse row can afford the full reduction \(\sigma_s=h_0\). Scal
 \[
 (1-h_0)K_i=\frac{187}{189}\frac{97}{90}>1.
 \]
-Each target's old-I load falls from 1 to \(187/189\), leaving exactly \(2/189\) capacity. Send \(1/189\) from each of the two zero-domino orientation rows to every root target. Every new column is filled exactly to one; both new source rows have total one. No old-I row is lost.
+Each target's old-I load falls from 1 to \(187/189\), leaving exactly \(2/189\) capacity. Send \(1/189\) from each of the two zero-domino orientation rows to every root target. Every new column is filled exactly to one; both new source rows have total one. No old-I row is lost. The same rule is applied to the union of all \(2^{45}\) actual C4 direction assignments and all 16 satellite direction assignments. These visible directed identities separate the target groups. A shared old row is reduced by at most the single fraction \(h_0\) of its full mass, so its cost is at most \(h_0W_I\) across the entire union, not one such budget per group.
 
 The structural gate (31.6) is sharp here:
 \[
@@ -225,6 +231,8 @@ This is a genuine unbounded multi-even-cycle family crossing the old (30.5) suff
 Strict analytic:
 - the source-row budget \(\sigma_s=\min(h_0,1-1/W_I(s))\) and simultaneous group allocation;
 - the per-R actual inverse mass \(T_R\), row lower bound \(\kappa_R\), and weighted structural gate (31.6);
+
+Explicit-family claims independently re-audited in ROUND35:
 - the explicit unbounded 45-C4 family with \(C_Q=0\), all old-I columns saturated, \(K_i=97/90<3/2\), and a full row-safe rerouting;
 - the fact that this family violates ROUND30's (30.5) condition but satisfies (31.6).
 
@@ -253,6 +261,8 @@ An unbounded family with \(Q=C_{4b-5}\), b C4 cycles, \(m=2b-2\), and four bridg
 The family is not beyond ROUND27's exact row test. The first remaining task is a genuine ROUND27-failing but shared-cut-feasible source family, or a proof none exists. Full details: [NARAYANAN_01_ROUND32.md](NARAYANAN_01_ROUND32.md).
 
 
-## 8. Round-33 admissibility correction — 45-C4 witness withdrawn
+## 8. Historical ROUND33 withdrawal revoked by ROUND34
 
-The explicit Q=C189 plus 45 C4 complete-F-join family in §5 is **not an admissible ROUND25 source**: it creates F-triangles, contrary to ROUND25 §2. Its claimed unbounded source-family witness for (31.6) is withdrawn. The general per-R lower bound, row-budget gate and conditional flow remain analytic conditional statements, but this example cannot establish their attainability in the Narayanan source domain. See ROUND33 §2.
+ROUND33's withdrawal of §5 as an inadmissible source was based on an incorrect graph-wide reading of ROUND25. The selected source cover contains no 3-cycle or 2-cycle, its five odd supports are induced cycles of length at least five, and F is connected. The complete F-join creates ambient triangles, which ROUND25 permits. The withdrawal is therefore revoked. The extra ambient-triangle-free restriction applies only to ROUND33's conditional lemma; it is not an assumption of this family or of ROUND25.
+
+The inverse qualifications and row-safe allocation in §5 are the actual claims requiring mathematical verification; ambient triangles are not a reason to discard them. The ROUND32 continuation must likewise be checked through its displayed identities and shared-row budgets, not through the withdrawn admissibility objection.
