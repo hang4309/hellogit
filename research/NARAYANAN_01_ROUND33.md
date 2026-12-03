@@ -16,7 +16,7 @@ are not admissible ROUND25 zero-domino source families. Their displayed formal i
 
 The proposed ROUND33 local modification has the same defect, and its extra chord a-d in a C4 creates an additional triangle a-c-d-a. It is therefore not a valid strict ROUND27 obstruction. No source-domain conclusion is drawn from that candidate.
 
-The general abstract allocation lemmas (ROUND29's aggregate residual flow, ROUND31's conditional per-E gate, and ROUND32's row-to-group max-flow criterion) are not withdrawn as conditional network statements. Only the cited C4 complete-join witnesses are withdrawn as admissible graph examples.
+The general abstract allocation lemmas (ROUND29's aggregate residual flow, ROUND31's conditional per-E gate, and ROUND32's row-to-group max-flow criterion) remain conditional network statements. ROUND34 restores the cited C4 complete-join constructions as admissible source candidates under the original source-cover definition; their detailed coverage remains to be checked.
 
 ## 3. Triangle-free collision-surplus lemma
 
@@ -138,7 +138,7 @@ Strict analytic:
 - \(W_I(s)-K_k(s)\ge B_s\) for every ROUND21 I source row in a triangle-free F;
 - \(h_0B_s\le W_I(s)-1\) for every ROUND21-qualified row;
 - ROUND27's exact row condition is automatic for the full qualified I layer paired with a valid ROUND25 zero-domino source;
-- the proposed C4 strict-obstruction family is inadmissible because it creates F-triangles.
+- complete-F-join C4 examples are source-cover-admissible; their flow/coverage calculations remain under re-audit.
 
 Withdrawn as admissible graph witnesses:
 - the C4 complete-F-join examples in ROUND29, ROUND31 and ROUND32.
@@ -146,7 +146,7 @@ Withdrawn as admissible graph witnesses:
 Not proved:
 - the arbitrary-n Narayanan inequality;
 - k=3 shared short-cycle columns;
-- a general theorem for source families outside ROUND25's triangle-free zero-domino class;
+- the original-domain mixed source coverage beyond the restricted ambient-triangle-free subdomain;
 - whether ROUND32's row-to-group flow yields additional coverage in a broader, non-triangle-free source setting.
 
 No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
