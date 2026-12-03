@@ -1,0 +1,22 @@
+{
+  "current_main_sha256": "9bd3cfe2cfc6036261826a540fc943d170219c0f7cd608cf699646cf384d1f93",
+  "reconstructed_reviewed_v1_sha256": "2c79cbd740f776c4cd64503974ee75306567184051f637c81f4310f406dbf5f5",
+  "exact_changes": [
+    {
+      "v1": "Every old row has four pool outputs. Combine its losses once:",
+      "current": "Every old row incident to a selected pool has exactly four pool outputs.\nCombine the losses of each such actual row once; all other old rows\nremain unchanged:"
+    },
+    {
+      "v1": "Sum each actual old row's withdrawals across all its at-most-four\npool outputs once. The total is at most 4h w_C/W_s. Divide it\nequally among the four real exits of §6.1.",
+      "current": "Sum each pool-incident actual old row's withdrawals across all its\nat-most-four pool outputs once. The total is at most 4h w_C/W_s.\nAll other old rows remain unchanged. Divide each affected row's loss\nequally among the four real exits of §6.1."
+    }
+  ],
+  "only_these_two_replacements": true,
+  "hash_gate_before_current_read": true,
+  "scope_reviewed": [
+    "sections 6-7",
+    "interface-related scope in sections 1,8-10"
+  ],
+  "global_port_theorem_graded_by_this_verifier": false,
+  "finding": "Quantifier precision corrected; interface theorem and numerical claims unchanged."
+}

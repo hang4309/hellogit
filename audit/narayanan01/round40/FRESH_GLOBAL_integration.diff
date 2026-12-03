@@ -1,0 +1,25 @@
+--- reviewed_v1
++++ final_v2
+@@ -310,7 +310,9 @@
+ Withdraw lambda f from each actual old edge into the selected pools.
+ The outside budgets were independently proved before this withdrawal.
+ 
+-Every old row has four pool outputs. Combine its losses once:
++Every old row incident to a selected pool has exactly four pool outputs.
++Combine the losses of each such actual row once; all other old rows
++remain unchanged:
+ \[
+ \ell_s=4\lambda w/W_s.
+ \tag{40.18}
+@@ -466,8 +468,9 @@
+ At every actual R25 pool put h=2/7 and withdraw only
+ delta_t=(H_t+h-1)_+, proportionally with lambda_t=delta_t/H_t
+ (and zero if H_t=0). Since H_t<=1, lambda_t<=h.
+-Sum each actual old row's withdrawals across all its at-most-four
+-pool outputs once. The total is at most 4h w_C/W_s. Divide it
++Sum each pool-incident actual old row's withdrawals across all its
++at-most-four pool outputs once. The total is at most 4h w_C/W_s.
++All other old rows remain unchanged. Divide each affected row's loss
+ equally among the four real exits of §6.1.
+ 
+ At each actual output, w_C is exactly its w_R for the consumed

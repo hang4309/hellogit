@@ -1,8 +1,60 @@
 # Current continuation index — 2026-12-04 (UTC+8)
 
-The arbitrary-\(n\) symmetric 0/1 Narayanan inequality is unfinished. Current work is recorded in [ROUND39](NARAYANAN_01_ROUND39.md) and the latest [HANDOFF](../HANDOFF.md). The older checkpoints below are retained as historical evidence.
+The arbitrary-\(n\) symmetric 0/1 Narayanan inequality is unfinished. Current work is recorded in [ROUND40](NARAYANAN_01_ROUND40.md) and the latest [HANDOFF](../HANDOFF.md). The older checkpoints below are retained as historical evidence.
 
-## ROUND39: current deficit duality and genuine different-root repair
+## ROUND40: current occupied-slot donors and connected interface covers
+
+Current proof: [ROUND40](NARAYANAN_01_ROUND40.md);
+[evidence](../audit/narayanan01/round40/README.md).
+
+For actual R, B_R=2|R|w_R and complete qualified normalized L_R,
+the exact deficit decomposes into missing/ineligible slots plus
+sum w_R(1−1/W_s). One current actual column owns these slots.
+No normalized row receives another W−1 allowance.
+
+In a new graph connecting all seven blocks through seven ordinary
+universal ports per block, a repair column can have SEVEN actual
+positive-flow inverse channels and all-one root words. The ordinary
+port-root recipe creates exactly one adjacent U-U borrowblock, so
+only two actual old directions are increased at that column.
+For p consisting of ports, every inverse direction in another pure
+cycle is actually qualified with W>=K>=52/49. Five distinct occupied
+slots per marked direction provide15w/52>2w/7. Ten actual donors are
+disjoint; all seven full baselines remain. A nonport endpoint of p
+instead forces genuine originalK exclusion of those donor ancestors.
+
+This proves all original-qualified R21 rows plus ALL pure-Hamilton
+R25 groups on that graph, every actual tour and direction. Mixed
+R25 groups on the global-port graph remain outside this theorem.
+Entire groups still have direct residual<2 and some incident rows
+haveK=W1 with no legal same-root outside edge.
+The q28 replacement has fullbaseline7153/8820 and340qualified
+directions acrosssevenchannels; exact final<1.
+
+A separate family joins r=2 through5 blocks using two ordinary
+interfaces perblock. OriginalK excludes e>=8 poolcovers; a four-case
+root recipe handles every remaining actual ancestor, even short
+or mixedcycles. The complete active-cycle budget gives final bound
+36r/[7(21+r)]<1, reaching90/91 at r5. This inserts ALL R25 groups
+and all original-qualified R21 rows on those graphs, including
+every mixed even cover/tour/direction. Five genuinely occupied
+channels are analytically possible. The paired q28 actual check
+has full two-channelbaseline151/9996 and an explicit repair.
+
+First still open: all mixed/split R25 groups on the global-port
+graph, or general actual columns lacking enough donor deficits,
+possibly requiring true withdrawals and relays in (36.4).
+The r6/r7 coarse-bound failures are not Hall counterexamples.
+No main inequality or arbitrary-F joint theorem is claimed.
+
+Fresh independent actual-F executions and frozen hash gates check
+the claims; one overbroad main quantifier was repaired and archived.
+Root personally reread issues20–26 bodies/appendices/comments/new
+items and retained prior valid repairs. Lean/Lake/CI were not run;
+protected files/refs/PR5 remain unchanged.
+
+
+## ROUND39: historical deficit duality and genuine different-root repair
 
 Current proof: [ROUND39](NARAYANAN_01_ROUND39.md);
 [evidence](../audit/narayanan01/round39/README.md).

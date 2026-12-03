@@ -1,4 +1,185 @@
-# ROUND39 live handoff — 2026-12-04 (UTC+8)
+# ROUND40 live handoff — 2026-12-04 (UTC+8)
+
+Research branch: narayanan-01-20261201. Actual remote/local starting HEAD:
+c8f93757e0701681de8bf0407746680a8428fd46.
+
+The sole target remains symmetric 0/1
+\(\operatorname{per}(I+\operatorname{Adj}(G))\ge H(G)\), every n>=1,
+simple undirected G, F its complement. H counts directed Hamilton
+vertex orderings, reversal separately, without a last-to-first condition.
+**The main conjecture remains open.**
+
+Read [ROUND40](research/NARAYANAN_01_ROUND40.md), especially §§2–6,8–10,
+and [its audit](audit/narayanan01/round40/README.md), then the original
+R21/25 rules and R36 joint network. Earlier handoffs are historical.
+Do not redo the disconnected seven-center family or confuse chosen-cap
+failure with unrestricted Hall failure.
+
+## 40.1 Real per-cycle budgets and ten occupied donor slots
+
+For actual target t, actual even R, w_R=1/[4(|R|−1)Phi(E_t)],
+B_R=2|R|w_R and sum B_R=1. A slot is one actual adjacent borrowed
+block plus one old odd-cycle direction. Let Q_R be the originally
+qualified actual slots and L_R their COMPLETE normalized current flow:
+\[
+B_R-L_R=(2|R|-|Q_R|)w_R+
+\sum_{\alpha\in Q_R}w_R(1-1/W_{s_\alpha}).
+\]
+This includes every unchanged competitor. It is current column slack,
+not another W−1 row budget. Disjoint donor-slot sets at this same
+column pay marked increments; real same-column withdrawals can also
+be used once, subject to actual row conservation.
+
+New global-port graph: q even>=28, U=C7, seven K_q blocks B_i,
+marked y_i seeing only u_i, four single-bridge C5 satellites. Add
+seven ordinary universal ports per block, all 49 ports complete to
+all block vertices. All seven blocks are connected. Marks remain
+simplicial; ports cannot enter an induced long cycle; remaining joins
+show the only induced odd>=5 supports are U and four satellites.
+Original selector is U.
+
+This theorem inserts ALL pure-Hamilton R25 groups (one actual C_q
+per B_i, every tour and satellite direction), retaining ALL originally
+qualified R21 rows. Mixed/split R25 groups of this graph are NOT
+inserted yet. New and old row identities and both directions are counted once.
+
+Pure pool inverse K,D,W are unchanged from R39 because relevant
+cross tests remain within U and one B_i. Every group has
+7(1−H(q))<7/8<2 after complete normalization. At v=u_i with old
+neighbor y_i, same-root outside output is genuinely absent; at q28
+these are K=W1 rows, with no other satellite-channel operations.
+
+Choose a port z in old C with two ordinary cyclic neighbors. Seven
+ports minus at most two in p and four exceptional neighbors leaves
+one. Borrow a U pair to get four actual legal outside outputs. Each
+has a mixed C_q containing three U vertices and EXACTLY ONE adjacent
+U-U block. Any source that can be increased there must borrow this
+block to recover six U matching vertices. Hence at most TWO actual
+old directions are increased at the column, across ALL origin pools.
+
+At every affected row combine all four pool losses once and divide
+by four; each actual increase<=h w, h2/7. The six other actual inverse
+channels remain in the complete baseline. All seven root words are
+all ones: no invalid-block reserve is available.
+
+Choose another actual pure C_q J. If p has two ports, all2q J inverse
+directions are ACTUAL qualified and positive:
+r_J<=4, W>=K>=(8q−16)/(7q)>=52/49.
+Each occupied slot has genuine deficit w−f>=3w/52. Choose five
+distinct adjacent J blocks; give their first old directions to the
+first marked direction and their second directions to the other.
+Ten different slots, five per claimant:
+\[
+5(3w/52)=15w/52=(2/7+1/364)w>hw.
+\]
+Thus two marked increments fit while ALL seven occupied channel
+baselines stay. If p has a nonport, other J ancestors instead have
+r>=q−10>q/2−4 and fail original K, giving full slot deficits.
+Formal reversibility is never mistaken for positive old flow.
+
+Minimal withdrawal lambda=(H+h−1)/H<=h, combined affected-row loss
+4lambda w/W, and this donor injection give the full selected-union
+table. Unaffected qualified old rows remain unchanged.
+
+Named q28,n223 global-port column:392 usable inverse directions,
+340 qualified, all seven channels positive. Mixed has4qualified
+(including2unchanged); each other cycle has56. Full baseline7153/8820,
+increase56555591497/48380025441412, final
+884084546682203/1088550572431770<1. The donor budget is shared once.
+
+## 40.2 All mixed covers on two through five joined blocks
+
+A different interface family joins r=2,3,4,5 original blocks via
+two ordinary interface vertices per joined block, universal only
+inside that joined region. The core has8−r components; all induced
+odd supports and selector remain U+four satellites/U.
+
+For a pool ancestor, satellites have zero actual degree/K and
+K=(4−r_C/L)_+/Phi. If the actual even cover has e>=8, Phi>4, so
+all inverses fail originalK. Only e<=7 pools need withdrawal.
+
+Every incident old row has at most four pool outputs. Four legal
+different-root exits always exist: use an ordinary root with two
+ordinary neighbors; otherwise a nonadjacent-to-v mark (its neighbors
+are ordinary); otherwise a mark adjacent to v; with no marks use a
+block neighbor of v. In the latter two cases, v's two U-neighbors
+lie in two distinct D_v pairs, each providing one legal pattern and
+two directions. Every released root is outside selectorU, so these
+are outside EVERY R25 pool. Reversal stays separate.
+
+The other7−r components leave at least7−r actual inverse cycles
+with zero usable blocks. At most r cycles can be active, even with
+arbitrary mixed covers. Complete actual-cycle budget:
+\[
+\Phi_A\le2r/3,\quad \Phi_0\ge(7-r)/2,\quad
+H_{\rm final}\le(1+2/7)\frac{4r}{21+r}
+=\frac{36r}{7(21+r)}<1.
+\]
+Bounds:72/161,9/14,144/175,90/91 forr2,3,4,5 respectively.
+This counts all baseline and all simultaneous h w_R increments,
+not source-private capacities.
+
+Minimum actual overload withdrawal and whole-row restoration now
+insert ALL R25 groups and ALL original-qualified R21 rows on these
+graphs, every mixed partition/tour/direction. There can be r actual
+positive inverse channels; for r5 all five are analytically realized.
+Only the two-block actual graph is finitely executed; no r5 execution
+is claimed. Pure groups still have direct residual<2 and K=W1
+no-same-root-exit ancestors.
+
+Named paired-interface q28 column: mixed channel baseline1/98
+(4qualified directions:2changed,2unchanged); other B1 channel1/204
+(2qualified directions withr6,D408,K=W51/49); complete151/9996.
+Fresh code also checks actual mixedC56 andC4+C52 controls and an
+e8 originalK-exclusion control. These are finite evidence, not proofs.
+
+## 40.3 First still-open capacity obligation
+
+The global-port theorem covers all PURE Hamilton groups, not the
+new mixed/split groups of that graph. For a mixed ancestor the old
+cycle may span blocks or be short, a pure donorJ may be absent,
+and the unique-U-block/two-marked-direction inventory may fail.
+The five-donor certificate has not been generalized to all such
+actual outputs. This is the next concrete carrier-level obligation.
+
+General F may have usable, originally qualified donor slots with
+W=1 and too little combined deficit; another root/channel or a
+true joint withdrawal/pool relay is needed. Keep the full (36.4)
+network. At each actual column, Y−X+h<=1−H; at each actual old
+row, sumY=sumX. No deficit or withdrawal may be copied.
+
+The r6 coarse bound8/7 and r7 bound9/7 only fail this uniform
+region certificate. No real u1 deficient cut is produced. The
+all-legal cut(40.27)/(36.5), arbitraryF, remainingm3,k3, other
+negative sources, unhandled residual paths and main conjecture
+remain open. Do not merge the two different graph-family domains.
+
+## 40.4 Verification, issues, and preserved limitations
+
+Two fresh agents independently derive and execute their own
+actual-F inverse/completeW code without author imports. Their
+input hashes, scopes, stdout/exit records and main integration
+gates are in the audit. Fresh review caught an overbroad main
+quantifier (“every old row has four pool outputs”); it is corrected
+to affected/pool-incident rows, with the reviewed original archived.
+
+The primary agent directly reread #20–#26 bodies, appended sections,
+all comment collections and new items; no new issue after26 or
+comment was present at the read gate. All prior valid corrections,
+including R39's R28 scope repair, were independently checked and
+retained. No new issue-driven old-file edit was necessary.
+Issue26's fiveC5/three-domino object is the OLD R21 row, not the
+different reconstructed R25 source. The named example was rerun.
+
+**Lean, Lake and CI were not run.** Neither lean nor lake is on PATH.
+No new compiled theorem is claimed. Protected Lean/build/workflow
+files, main, CRIM and Draft PR5 remain unchanged. No issue reply,
+closure, reset, force push or unrelated external contact.
+
+---
+
+
+# ROUND39 historical handoff — 2026-12-04 (UTC+8)
 
 Research branch: narayanan-01-20261201. Actual remote/local starting HEAD:
 1f1b3e2072350f69f9d57633bca91e120fc52372.

@@ -1,0 +1,307 @@
+{
+  "verdict": "PASS: mechanical storage/provenance gate only",
+  "format_record_sha256": "e2a8d1c44710acda95acd6f5ec191073c002d4ba44fb07db42822e98c2952494",
+  "format_record_hash_verified_before_read": true,
+  "result_files": [
+    {
+      "path": "audit/narayanan01/round40/FRESH_GLOBAL_results.json",
+      "archive": "audit/narayanan01/round40/FRESH_GLOBAL_results.json.execution-original.gz",
+      "archive_sha256": "c78be54a294305ac5d67e23f6e020eaaf3103eedbb42bbff12a59b7cea2646de",
+      "decompressed_original_sha256": "082deae8c35cd05d0e7bf45561f74a8fc88f0e5de77e457ec0ae871d8422ab05",
+      "current_compact_sha256": "275c53896a6b630249d34c6b2f49ee62683f2b3ca2902be54f00fdd77dedc293",
+      "original_bytes": 13039401,
+      "compact_bytes": 2667051,
+      "parsed_JSON_identical": true,
+      "JSON_tokens_identical_after_removing_only_whitespace_outside_strings": true,
+      "nonwhitespace_tokens_sha256": "4868db5365b679fbe605bc19d0d1ec2866d7826b23bc1213d1deeaee30c65102",
+      "records_removed": 0,
+      "identical_structural_counts": {
+        "objects": 8239,
+        "object_members": 65897,
+        "arrays": 91612,
+        "array_elements": 543481,
+        "strings": 30643,
+        "integers": 477713,
+        "floats": 0,
+        "booleans": 1172,
+        "nulls": 0
+      }
+    },
+    {
+      "path": "audit/narayanan01/round40/FRESH_INTERFACE_RESULT.json",
+      "archive": "audit/narayanan01/round40/FRESH_INTERFACE_RESULT.json.execution-original.gz",
+      "archive_sha256": "3ab0adfcbc189819bd5e1426a30b2c07a056a8df20bdc6b8dbea8b7e872902f3",
+      "decompressed_original_sha256": "f8cd51e0727dec588070784694e2aa066d486d7334208f34864993cc088bb7a9",
+      "current_compact_sha256": "27f27f663de9e62c72c5d08ff093ec9923a8dceb19e14fb1bb102ff29c350e30",
+      "original_bytes": 3173633,
+      "compact_bytes": 666036,
+      "parsed_JSON_identical": true,
+      "JSON_tokens_identical_after_removing_only_whitespace_outside_strings": true,
+      "nonwhitespace_tokens_sha256": "20aa10f208ce9c0387db7b1c95149b031954168b91dd77211c4b72f4f8137c88",
+      "records_removed": 0,
+      "identical_structural_counts": {
+        "objects": 1906,
+        "object_members": 18638,
+        "arrays": 18173,
+        "array_elements": 115355,
+        "strings": 20658,
+        "integers": 93255,
+        "floats": 0,
+        "booleans": 2,
+        "nulls": 0
+      }
+    }
+  ],
+  "original_result_hashes_independently_matched_to_historical_manifests": {
+    "/workspace/scratch/e98c3f1b2b18/open-math-research/audit/narayanan01/round40/FRESH_GLOBAL_results.json": [
+      {
+        "manifest": "audit/narayanan01/round40/FRESH_GLOBAL_SHA256SUMS.txt",
+        "expected_original_sha256": "082deae8c35cd05d0e7bf45561f74a8fc88f0e5de77e457ec0ae871d8422ab05"
+      },
+      {
+        "manifest": "audit/narayanan01/round40/FRESH_GLOBAL_final_diff_SHA256SUMS.txt",
+        "expected_original_sha256": "082deae8c35cd05d0e7bf45561f74a8fc88f0e5de77e457ec0ae871d8422ab05"
+      }
+    ],
+    "/workspace/scratch/e98c3f1b2b18/open-math-research/audit/narayanan01/round40/FRESH_INTERFACE_RESULT.json": [
+      {
+        "manifest": "audit/narayanan01/round40/FRESH_INTERFACE_SHA256SUMS.txt",
+        "expected_original_sha256": "f8cd51e0727dec588070784694e2aa066d486d7334208f34864993cc088bb7a9"
+      }
+    ]
+  },
+  "historical_manifest_checks": [
+    {
+      "manifest": "audit/narayanan01/round40/FRESH_GLOBAL_SHA256SUMS.txt",
+      "manifest_sha256": "78c3d0c5e281b0781c69464ad0bcd9a1509af3e0bf77c003b8b9508746a611a0",
+      "entry_count": 10,
+      "entries": [
+        {
+          "path": "audit/narayanan01/round40/FRESH_GLOBAL_REVIEW.md",
+          "expected_sha256": "9adf55150046fb7855ad27d573874f840162b0e7fb8a7a5ec090db09d7517a5d",
+          "verified_sha256": "9adf55150046fb7855ad27d573874f840162b0e7fb8a7a5ec090db09d7517a5d",
+          "method": "unchanged current file bytes"
+        },
+        {
+          "path": "audit/narayanan01/round40/FRESH_GLOBAL_check.py",
+          "expected_sha256": "20b510f0d251e80fcb8aeda8311a28a2d976ceb23b775846b3cc5fe39e984398",
+          "verified_sha256": "20b510f0d251e80fcb8aeda8311a28a2d976ceb23b775846b3cc5fe39e984398",
+          "method": "unchanged current file bytes"
+        },
+        {
+          "path": "audit/narayanan01/round40/FRESH_GLOBAL_execution.json",
+          "expected_sha256": "b4813cd9477feef90e6da5733a14c6e18354fb2bd22c03dcc1305d6b3e3ab034",
+          "verified_sha256": "b4813cd9477feef90e6da5733a14c6e18354fb2bd22c03dcc1305d6b3e3ab034",
+          "method": "unchanged current file bytes"
+        },
+        {
+          "path": "audit/narayanan01/round40/FRESH_GLOBAL_exitcode.txt",
+          "expected_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "verified_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "method": "unchanged current file bytes"
+        },
+        {
+          "path": "audit/narayanan01/round40/FRESH_GLOBAL_input_hashes.json",
+          "expected_sha256": "b591a7846cd4bdaccc2aa88eddfac72ded2bcf5cdfdaef91e5d2050047285312",
+          "verified_sha256": "b591a7846cd4bdaccc2aa88eddfac72ded2bcf5cdfdaef91e5d2050047285312",
+          "method": "unchanged current file bytes"
+        },
+        {
+          "path": "audit/narayanan01/round40/FRESH_GLOBAL_integration.diff",
+          "expected_sha256": "3658076c64d4f7a5ae5b531bec4a74206087f691c38133f5abe823c636190284",
+          "verified_sha256": "3658076c64d4f7a5ae5b531bec4a74206087f691c38133f5abe823c636190284",
+          "method": "unchanged current file bytes"
+        },
+        {
+          "path": "audit/narayanan01/round40/FRESH_GLOBAL_integration_gate.json",
+          "expected_sha256": "50da4aecdbdcc352ce9c60b62a68b8640fbcbf3d6904668bba62dd821a2eed5c",
+          "verified_sha256": "50da4aecdbdcc352ce9c60b62a68b8640fbcbf3d6904668bba62dd821a2eed5c",
+          "method": "unchanged current file bytes"
+        },
+        {
+          "path": "audit/narayanan01/round40/FRESH_GLOBAL_results.json",
+          "expected_sha256": "082deae8c35cd05d0e7bf45561f74a8fc88f0e5de77e457ec0ae871d8422ab05",
+          "verified_sha256": "082deae8c35cd05d0e7bf45561f74a8fc88f0e5de77e457ec0ae871d8422ab05",
+          "method": "gzip-decompressed executed original; current compact file intentionally differs"
+        },
+        {
+          "path": "audit/narayanan01/round40/FRESH_GLOBAL_stderr.txt",
+          "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "verified_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "method": "unchanged current file bytes"
+        },
+        {
+          "path": "audit/narayanan01/round40/FRESH_GLOBAL_stdout.txt",
+          "expected_sha256": "8cf8ca256fda8258d0f9cf7c9d8a81e474ae7d9551e7890291c2086efefe26cd",
+          "verified_sha256": "8cf8ca256fda8258d0f9cf7c9d8a81e474ae7d9551e7890291c2086efefe26cd",
+          "method": "unchanged current file bytes"
+        }
+      ]
+    },
+    {
+      "manifest": "audit/narayanan01/round40/FRESH_GLOBAL_final_diff_SHA256SUMS.txt",
+      "manifest_sha256": "b3f3a6751f527c2877d4c9383ed3309c71cf97362ab2ce30cb4284a0a78ae8bd",
+      "entry_count": 12,
+      "entries": [
+        {
+          "path": "audit/narayanan01/round40/FRESH_GLOBAL_REVIEW.md",
+          "expected_sha256": "9adf55150046fb7855ad27d573874f840162b0e7fb8a7a5ec090db09d7517a5d",
+          "verified_sha256": "9adf55150046fb7855ad27d573874f840162b0e7fb8a7a5ec090db09d7517a5d",
+          "method": "unchanged current file bytes"
+        },
+        {
+          "path": "audit/narayanan01/round40/FRESH_GLOBAL_SHA256SUMS.txt",
+          "expected_sha256": "78c3d0c5e281b0781c69464ad0bcd9a1509af3e0bf77c003b8b9508746a611a0",
+          "verified_sha256": "78c3d0c5e281b0781c69464ad0bcd9a1509af3e0bf77c003b8b9508746a611a0",
+          "method": "unchanged current file bytes"
+        },
+        {
+          "path": "audit/narayanan01/round40/FRESH_GLOBAL_check.py",
+          "expected_sha256": "20b510f0d251e80fcb8aeda8311a28a2d976ceb23b775846b3cc5fe39e984398",
+          "verified_sha256": "20b510f0d251e80fcb8aeda8311a28a2d976ceb23b775846b3cc5fe39e984398",
+          "method": "unchanged current file bytes"
+        },
+        {
+          "path": "audit/narayanan01/round40/FRESH_GLOBAL_execution.json",
+          "expected_sha256": "b4813cd9477feef90e6da5733a14c6e18354fb2bd22c03dcc1305d6b3e3ab034",
+          "verified_sha256": "b4813cd9477feef90e6da5733a14c6e18354fb2bd22c03dcc1305d6b3e3ab034",
+          "method": "unchanged current file bytes"
+        },
+        {
+          "path": "audit/narayanan01/round40/FRESH_GLOBAL_exitcode.txt",
+          "expected_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "verified_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "method": "unchanged current file bytes"
+        },
+        {
+          "path": "audit/narayanan01/round40/FRESH_GLOBAL_final_diff_gate.json",
+          "expected_sha256": "ee5c350a3967f293260a98b282e683558e28d4736360ca640c6429224a5a1b58",
+          "verified_sha256": "ee5c350a3967f293260a98b282e683558e28d4736360ca640c6429224a5a1b58",
+          "method": "unchanged current file bytes"
+        },
+        {
+          "path": "audit/narayanan01/round40/FRESH_GLOBAL_input_hashes.json",
+          "expected_sha256": "b591a7846cd4bdaccc2aa88eddfac72ded2bcf5cdfdaef91e5d2050047285312",
+          "verified_sha256": "b591a7846cd4bdaccc2aa88eddfac72ded2bcf5cdfdaef91e5d2050047285312",
+          "method": "unchanged current file bytes"
+        },
+        {
+          "path": "audit/narayanan01/round40/FRESH_GLOBAL_integration.diff",
+          "expected_sha256": "3658076c64d4f7a5ae5b531bec4a74206087f691c38133f5abe823c636190284",
+          "verified_sha256": "3658076c64d4f7a5ae5b531bec4a74206087f691c38133f5abe823c636190284",
+          "method": "unchanged current file bytes"
+        },
+        {
+          "path": "audit/narayanan01/round40/FRESH_GLOBAL_integration_gate.json",
+          "expected_sha256": "50da4aecdbdcc352ce9c60b62a68b8640fbcbf3d6904668bba62dd821a2eed5c",
+          "verified_sha256": "50da4aecdbdcc352ce9c60b62a68b8640fbcbf3d6904668bba62dd821a2eed5c",
+          "method": "unchanged current file bytes"
+        },
+        {
+          "path": "audit/narayanan01/round40/FRESH_GLOBAL_results.json",
+          "expected_sha256": "082deae8c35cd05d0e7bf45561f74a8fc88f0e5de77e457ec0ae871d8422ab05",
+          "verified_sha256": "082deae8c35cd05d0e7bf45561f74a8fc88f0e5de77e457ec0ae871d8422ab05",
+          "method": "gzip-decompressed executed original; current compact file intentionally differs"
+        },
+        {
+          "path": "audit/narayanan01/round40/FRESH_GLOBAL_stderr.txt",
+          "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "verified_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "method": "unchanged current file bytes"
+        },
+        {
+          "path": "audit/narayanan01/round40/FRESH_GLOBAL_stdout.txt",
+          "expected_sha256": "8cf8ca256fda8258d0f9cf7c9d8a81e474ae7d9551e7890291c2086efefe26cd",
+          "verified_sha256": "8cf8ca256fda8258d0f9cf7c9d8a81e474ae7d9551e7890291c2086efefe26cd",
+          "method": "unchanged current file bytes"
+        }
+      ]
+    },
+    {
+      "manifest": "audit/narayanan01/round40/FRESH_INTERFACE_SHA256SUMS.txt",
+      "manifest_sha256": "b1ef86065e398840bac0a0a06124aff978c71558231fae34cdaaacc981f35715",
+      "entry_count": 8,
+      "entries": [
+        {
+          "path": "audit/narayanan01/round40/FRESH_INTERFACE_EXECUTION_1.json",
+          "expected_sha256": "ebc2ca8f09b8b8ef1b6e6438749c9aa85d3fe4c0a0ca0c5f77c78e31a690769a",
+          "verified_sha256": "ebc2ca8f09b8b8ef1b6e6438749c9aa85d3fe4c0a0ca0c5f77c78e31a690769a",
+          "method": "unchanged current file bytes"
+        },
+        {
+          "path": "audit/narayanan01/round40/FRESH_INTERFACE_FINAL_GATE.json",
+          "expected_sha256": "0cdd7a594d51f87bb5f01900a10d2b7c38f4df4991a76b6f186f3cab62fd86d5",
+          "verified_sha256": "0cdd7a594d51f87bb5f01900a10d2b7c38f4df4991a76b6f186f3cab62fd86d5",
+          "method": "unchanged current file bytes"
+        },
+        {
+          "path": "audit/narayanan01/round40/FRESH_INTERFACE_INTEGRATION_GATE.json",
+          "expected_sha256": "de10fd52a04d24df0da45261637bb8d28535d5e07665fe5bad50bfe3c4de7eb6",
+          "verified_sha256": "de10fd52a04d24df0da45261637bb8d28535d5e07665fe5bad50bfe3c4de7eb6",
+          "method": "unchanged current file bytes"
+        },
+        {
+          "path": "audit/narayanan01/round40/FRESH_INTERFACE_RESULT.json",
+          "expected_sha256": "f8cd51e0727dec588070784694e2aa066d486d7334208f34864993cc088bb7a9",
+          "verified_sha256": "f8cd51e0727dec588070784694e2aa066d486d7334208f34864993cc088bb7a9",
+          "method": "gzip-decompressed executed original; current compact file intentionally differs"
+        },
+        {
+          "path": "audit/narayanan01/round40/FRESH_INTERFACE_REVIEW.md",
+          "expected_sha256": "f4afacb7c0943314dad1a22b3ef7de002dc18c6929bddf18902d04b56939667f",
+          "verified_sha256": "f4afacb7c0943314dad1a22b3ef7de002dc18c6929bddf18902d04b56939667f",
+          "method": "unchanged current file bytes"
+        },
+        {
+          "path": "audit/narayanan01/round40/FRESH_INTERFACE_SOURCE_RUN_1.py",
+          "expected_sha256": "4554b3643bfc3aed3d210d4f6765431799248a9b9349bc568e15e99715ff7fed",
+          "verified_sha256": "4554b3643bfc3aed3d210d4f6765431799248a9b9349bc568e15e99715ff7fed",
+          "method": "unchanged current file bytes"
+        },
+        {
+          "path": "audit/narayanan01/round40/FRESH_INTERFACE_check.py",
+          "expected_sha256": "4554b3643bfc3aed3d210d4f6765431799248a9b9349bc568e15e99715ff7fed",
+          "verified_sha256": "4554b3643bfc3aed3d210d4f6765431799248a9b9349bc568e15e99715ff7fed",
+          "method": "unchanged current file bytes"
+        },
+        {
+          "path": "audit/narayanan01/round40/FRESH_INTERFACE_run.py",
+          "expected_sha256": "d882cfdb7dc0625222257675b24fff4f6e6dacf65f6519b118b9e0e1af2c8843",
+          "verified_sha256": "d882cfdb7dc0625222257675b24fff4f6e6dacf65f6519b118b9e0e1af2c8843",
+          "method": "unchanged current file bytes"
+        }
+      ]
+    }
+  ],
+  "all_remaining_original_manifest_files_unchanged": true,
+  "distinct_unchanged_manifest_files": 18,
+  "unchanged_manifest_file_hashes": {
+    "audit/narayanan01/round40/FRESH_GLOBAL_REVIEW.md": "9adf55150046fb7855ad27d573874f840162b0e7fb8a7a5ec090db09d7517a5d",
+    "audit/narayanan01/round40/FRESH_GLOBAL_check.py": "20b510f0d251e80fcb8aeda8311a28a2d976ceb23b775846b3cc5fe39e984398",
+    "audit/narayanan01/round40/FRESH_GLOBAL_execution.json": "b4813cd9477feef90e6da5733a14c6e18354fb2bd22c03dcc1305d6b3e3ab034",
+    "audit/narayanan01/round40/FRESH_GLOBAL_exitcode.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "audit/narayanan01/round40/FRESH_GLOBAL_input_hashes.json": "b591a7846cd4bdaccc2aa88eddfac72ded2bcf5cdfdaef91e5d2050047285312",
+    "audit/narayanan01/round40/FRESH_GLOBAL_integration.diff": "3658076c64d4f7a5ae5b531bec4a74206087f691c38133f5abe823c636190284",
+    "audit/narayanan01/round40/FRESH_GLOBAL_integration_gate.json": "50da4aecdbdcc352ce9c60b62a68b8640fbcbf3d6904668bba62dd821a2eed5c",
+    "audit/narayanan01/round40/FRESH_GLOBAL_stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "audit/narayanan01/round40/FRESH_GLOBAL_stdout.txt": "8cf8ca256fda8258d0f9cf7c9d8a81e474ae7d9551e7890291c2086efefe26cd",
+    "audit/narayanan01/round40/FRESH_GLOBAL_SHA256SUMS.txt": "78c3d0c5e281b0781c69464ad0bcd9a1509af3e0bf77c003b8b9508746a611a0",
+    "audit/narayanan01/round40/FRESH_GLOBAL_final_diff_gate.json": "ee5c350a3967f293260a98b282e683558e28d4736360ca640c6429224a5a1b58",
+    "audit/narayanan01/round40/FRESH_INTERFACE_EXECUTION_1.json": "ebc2ca8f09b8b8ef1b6e6438749c9aa85d3fe4c0a0ca0c5f77c78e31a690769a",
+    "audit/narayanan01/round40/FRESH_INTERFACE_FINAL_GATE.json": "0cdd7a594d51f87bb5f01900a10d2b7c38f4df4991a76b6f186f3cab62fd86d5",
+    "audit/narayanan01/round40/FRESH_INTERFACE_INTEGRATION_GATE.json": "de10fd52a04d24df0da45261637bb8d28535d5e07665fe5bad50bfe3c4de7eb6",
+    "audit/narayanan01/round40/FRESH_INTERFACE_REVIEW.md": "f4afacb7c0943314dad1a22b3ef7de002dc18c6929bddf18902d04b56939667f",
+    "audit/narayanan01/round40/FRESH_INTERFACE_SOURCE_RUN_1.py": "4554b3643bfc3aed3d210d4f6765431799248a9b9349bc568e15e99715ff7fed",
+    "audit/narayanan01/round40/FRESH_INTERFACE_check.py": "4554b3643bfc3aed3d210d4f6765431799248a9b9349bc568e15e99715ff7fed",
+    "audit/narayanan01/round40/FRESH_INTERFACE_run.py": "d882cfdb7dc0625222257675b24fff4f6e6dacf65f6519b118b9e0e1af2c8843"
+  },
+  "final_manuscript_sha256": "827c4b43dcb01abb617156dca1a8a3f94e097613284bf73f04974a1180bfe664",
+  "final_manuscript_unchanged": true,
+  "ordinary_sha256sum_c_on_old_manifests_against_current_compact_results": "NOT claimed; historical result entries must be verified against gzip-decompressed executed original bytes",
+  "no_record_removal_or_semantic_change": true,
+  "math_tests_rerun": false,
+  "scripts_edited": false,
+  "reviews_edited": false,
+  "old_manifests_edited": false,
+  "interface_scope": "Mechanical gzip/hash/JSON identity and historical-manifest verification only; no grading of the interface theorem."
+}

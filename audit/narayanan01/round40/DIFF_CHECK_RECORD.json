@@ -1,0 +1,13 @@
+{
+  "command": [
+    "git",
+    "diff",
+    "--cached",
+    "--check"
+  ],
+  "exit_code": 2,
+  "stdout": "audit/narayanan01/round40/FRESH_GLOBAL_integration.diff:6: trailing whitespace.\n+ \naudit/narayanan01/round40/FRESH_GLOBAL_integration.diff:24: trailing whitespace.\n+ \naudit/narayanan01/round40/GLOBAL_PORT_REVIEW.md:182: new blank line at EOF.\naudit/narayanan01/round40/INTERFACE_diagnostic.py:330: new blank line at EOF.\naudit/narayanan01/round40/ISSUE_AUDIT.md:51: new blank line at EOF.\naudit/narayanan01/round40/README.md:173: new blank line at EOF.\naudit/narayanan01/round40/ROOT_execution_issue_checks.py:103: new blank line at EOF.\naudit/narayanan01/round40/check_integrity.py:151: new blank line at EOF.\nresearch/NARAYANAN_01_ROUND40.md:635: new blank line at EOF.\n",
+  "stderr": "",
+  "classification": "Whitespace-only observations: blank context lines in the preserved review .diff and an extra final blank line in frozen/new text. No mathematical or source-content defect; immutable reviewed bytes are retained.",
+  "not_claimed": "This plain git diff check is NOT claimed to exit zero. Current semantic/format/hash integrity is checked separately."
+}

@@ -1,0 +1,42 @@
+{
+  "verdict": "APPROVE for scoped global-port integration after resolved quantifier clarification",
+  "initial_main_sha256": "2c79cbd740f776c4cd64503974ee75306567184051f637c81f4310f406dbf5f5",
+  "final_main_sha256": "9bd3cfe2cfc6036261826a540fc943d170219c0f7cd608cf699646cf384d1f93",
+  "frozen_v1_record_sha256": "5f4a3bb2404a43f727dd5b6021b85b97ea612b0c120d59b1e9161ddb41c7d022",
+  "frozen_v1_contents_hash_matches_initial_review": true,
+  "exactly_two_announced_text_replacements": true,
+  "diff_sha256": "3658076c64d4f7a5ae5b531bec4a74206087f691c38133f5abe823c636190284",
+  "reviewed_scope": [
+    "Sections 1-5: original K, full W, exact donor ledger, global-port graph, pure-group insertion, exact q28 target numbers",
+    "Section 8: global-port and source/donor deduplication qualifications",
+    "Section 10: global-port mixed/split exclusion and general residual boundary"
+  ],
+  "not_certified": [
+    "Sections 6-7 interface-region theorem and its r=2..5 extension",
+    "Section 9 remote, issue, protected-file and formalization operational claims"
+  ],
+  "resolved_finding": {
+    "severity": "P2",
+    "type": "integration quantifier precision",
+    "initial_text": "Every old row has four pool outputs.",
+    "explanation": "Read literally this overstates the property. The four-output identity and loss formula concern pool-incident rows; complete unchanged old traffic is already retained in the preceding construction. This is a local editorial scope defect, not a counterexample to the stated source-union theorem.",
+    "concrete_counterexample_to_literal_sentence": {
+      "actual_qualified_donor_source_id": "d608497de364c33aa287bede40ff3ec3c32ee032a865589bca129aa56e2303e8",
+      "K": "54/49",
+      "W": "54/49",
+      "old_odd_U_vertices": [],
+      "selected_U_pool_outputs": 0
+    },
+    "correction": "The final manuscript explicitly restricts the four-output formula to pool-incident rows and leaves all other old rows unchanged."
+  },
+  "donor_ordering": "Reviewer uses five lexicographically least adjacent unordered blocks and canonical old directions. Main permits any deterministic five distinct actual blocks. Different permitted author ordering is not asserted to be the identical certificate.",
+  "nonport_control": "Reviewer actual target ec368c5ab28bc99511dc161e4041a3e4c38dfaa4d841710d176d1a857793020d uses p=(8,15), z=10. It is not identified with a different author control.",
+  "main_target_exact_numbers_match_independent_execution": true,
+  "original_author_worksheet_hashes_unchanged": {
+    "GLOBAL_PORT_REVIEW.md": "00ceb2c59893d71f3bf6e886768986a5060a9f6d9032b2d0ec6835dee0d5f60e",
+    "CAPACITY_REVIEW.md": "cf39a17720116db96811a0e37397c6d2f604beebc785d3dc41fb8aa636bf7f6e"
+  },
+  "author_worksheet_interpretation": "The restoration rows in GLOBAL_PORT_REVIEW Sections 3-5 are its selected-pool ancestors; all other originally qualified rows remain unchanged.",
+  "independent_execution_exit_code": 0,
+  "fresh_review_sha256": "9adf55150046fb7855ad27d573874f840162b0e7fb8a7a5ec090db09d7517a5d"
+}

@@ -1,0 +1,136 @@
+{
+  "recorded_utc": "2026-12-03T22:09:32.635709+00:00",
+  "base": "c8f93757e0701681de8bf0407746680a8428fd46",
+  "executions": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "audit/narayanan01/round40/GLOBAL_PORT_diagnostic.py"
+      ],
+      "started_utc": "2026-12-03T22:09:32.175581+00:00",
+      "finished_utc": "2026-12-03T22:09:32.480133+00:00",
+      "exit_code": 0,
+      "stdout": "{\n  \"n\": 223,\n  \"purepool\": {\n    \"target\": \"recorded in JSON\",\n    \"actual_inverse_directions\": 368,\n    \"H\": \"246836864497/266393782200\",\n    \"whole_group_direct_residual\": \"19556917703/38056254600\",\n    \"lambda\": \"56555591497/246836864497\"\n  },\n  \"cases\": [\n    {\n      \"case\": \"two_ports\",\n      \"baseline\": \"7153/8820\",\n      \"increment\": \"56555591497/48380025441412\",\n      \"final\": \"884084546682203/1088550572431770\",\n      \"channel_qualified_counts\": [\n        4,\n        56,\n        56,\n        56,\n        56,\n        56,\n        56\n      ],\n      \"marked\": 2,\n      \"donor_sums\": [\n        \"227/275184\",\n        \"227/275184\"\n      ]\n    },\n    {\n      \"case\": \"two_nonports\",\n      \"baseline\": \"1/196\",\n      \"increment\": \"56555591497/48380025441412\",\n      \"final\": \"151696227997/24190012720706\",\n      \"channel_qualified_counts\": [\n        2,\n        0,\n        0,\n        0,\n        0,\n        0,\n        0\n      ],\n      \"marked\": 2,\n      \"donor_sums\": [\n        \"5/392\",\n        \"5/392\"\n      ]\n    }\n  ]\n}\n",
+      "stderr": "",
+      "script_sha256": "787d05cd4017fb3cb0e5e7facd495612341fb3ffcb08bc3b4bc0cd1521ed9ce1"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "audit/narayanan01/round40/CAPACITY_rational_check.py"
+      ],
+      "started_utc": "2026-12-03T22:09:32.480320+00:00",
+      "finished_utc": "2026-12-03T22:09:32.540196+00:00",
+      "exit_code": 0,
+      "stdout": "{\n  \"scope\": \"Exact named q28 rational arithmetic and symbolic coefficient identities only; no actual graph inventory.\",\n  \"q\": 28,\n  \"ports_per_block\": 7,\n  \"k0\": \"52/49\",\n  \"per_actual_donor_slot_reserve_over_w\": \"3/52\",\n  \"five_donor_margin_over_w\": \"1/364\",\n  \"four_donor_margin_over_w\": \"-5/91\",\n  \"full_one_channel_reserve\": \"3/364\",\n  \"whole_marked_demand_bound\": \"1/686\",\n  \"ten_donor_margin\": \"1/71344\",\n  \"one_channel_final_bound\": \"17715/17836\",\n  \"all_six_occupied_pure_channels_final_bound\": \"4245/4459\",\n  \"nonport_missing_lower\": 18,\n  \"qualification_missing_upper\": \"10\",\n  \"paired_region_final_bound\": \"72/161\",\n  \"symbolic_certificates\": {\n    \"five_donor_margin_numerator\": \"4+19(q-28)\",\n    \"one_channel_margin_numerator_at_q28_plus_t\": [\n      7,\n      264,\n      1936\n    ]\n  }\n}\n",
+      "stderr": "",
+      "script_sha256": "023a2085b4927fc2960374e3656cdf3d49556cdf6607a7ca5cc68770232dfa5e"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "audit/narayanan01/round35/reproduce_issue26.py"
+      ],
+      "started_utc": "2026-12-03T22:09:32.540304+00:00",
+      "finished_utc": "2026-12-03T22:09:32.577703+00:00",
+      "exit_code": 0,
+      "stdout": "{\n  \"scope\": \"Existing Issue #26 old ROUND21 I row, not a ROUND25 source\",\n  \"n\": 31,\n  \"old_odd_lengths\": [\n    5,\n    5,\n    5,\n    5,\n    5\n  ],\n  \"old_domino_count\": 3,\n  \"channel_G_cross_edges\": [\n    2,\n    0,\n    0,\n    0,\n    0\n  ],\n  \"channel_actual_degrees\": [\n    52,\n    60,\n    60,\n    60,\n    60\n  ],\n  \"old_K\": \"73/3\",\n  \"old_W\": \"73/3\",\n  \"W_minus_K\": \"0\",\n  \"true_collision_edges\": 4,\n  \"collision_mass\": \"1/3\",\n  \"zero_domino_inverse_odd_lengths\": [\n    5,\n    5,\n    5,\n    5,\n    5\n  ],\n  \"zero_domino_inverse_even_lengths\": [\n    6\n  ],\n  \"zero_domino_inverse_domino_count\": 0,\n  \"round27_loss\": \"2/15\",\n  \"old_surplus\": \"70/3\",\n  \"conclusion\": \"Refutes W-K>=B_s, but does not fail the ROUND27 row test.\"\n}\n",
+      "stderr": "",
+      "script_sha256": "d82d9f1d533a69dce5f6a1dd01b64c49d1b859effbb42c373e0fcc429b1735cc"
+    }
+  ],
+  "issue26": {
+    "scope": "Existing Issue #26 old ROUND21 I row, not a ROUND25 source",
+    "n": 31,
+    "old_odd_lengths": [
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "old_domino_count": 3,
+    "channel_G_cross_edges": [
+      2,
+      0,
+      0,
+      0,
+      0
+    ],
+    "channel_actual_degrees": [
+      52,
+      60,
+      60,
+      60,
+      60
+    ],
+    "old_K": "73/3",
+    "old_W": "73/3",
+    "W_minus_K": "0",
+    "true_collision_edges": 4,
+    "collision_mass": "1/3",
+    "zero_domino_inverse_odd_lengths": [
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "zero_domino_inverse_even_lengths": [
+      6
+    ],
+    "zero_domino_inverse_domino_count": 0,
+    "round27_loss": "2/15",
+    "old_surplus": "70/3",
+    "conclusion": "Refutes W-K>=B_s, but does not fail the ROUND27 row test."
+  },
+  "mutable_format_findings": [],
+  "frozen_old_snapshots": {
+    "audit/narayanan01/round10/bridge/j/frozen-v1/ETA_ZERO_J_BOUND.author.md": {
+      "sha256": "236ecd316677a9c860084e3bc41b77061b6b41b3cd3db647c02b6fdca37ee069",
+      "unchanged_from_base": true,
+      "old_control_bytes": 1
+    },
+    "audit/narayanan01/round10/bridge/ETA_ZERO_D_COVERAGE.author.md": {
+      "sha256": "b83cdb161e7c73e31001245ad50d287101a8ce7caa57adfd12c71514eee355e4",
+      "unchanged_from_base": true,
+      "old_control_bytes": 1
+    },
+    "audit/narayanan01/round10/bridge/frozen-v1/ETA_ZERO_D_COVERAGE.author.md": {
+      "sha256": "e695ec5f5cd9d0f72b1d901e9951b35736cafcf8e782d4da8cb30dacaaa9d4a2",
+      "unchanged_from_base": true,
+      "old_control_bytes": 1
+    },
+    "audit/narayanan01/round10/bridge/frozen-v1/j/frozen-v1/ETA_ZERO_J_BOUND.author.md": {
+      "sha256": "236ecd316677a9c860084e3bc41b77061b6b41b3cd3db647c02b6fdca37ee069",
+      "unchanged_from_base": true,
+      "old_control_bytes": 1
+    }
+  },
+  "issue_math_controls": {
+    "C4_usable_blocks": 1,
+    "C4_old_load": "1/4",
+    "C4_old_plus_two_new_halfrows": "5/4",
+    "e18_phi": "61/51",
+    "e18_V_weight": "3/244",
+    "K_threshold_min_difference": 85,
+    "sum_inverse_A_example": "75/139 < 5/9",
+    "I_triangle_output_length": 4,
+    "no_matching_triangle_implies": "each old vertex has at most one F-neighbor per matching pair; r_i>=L_i*m; all positive K terms zero"
+  },
+  "latest_issue": 26,
+  "issues20_26_body_sha256": {
+    "26": "80597d1828281300ed9bb394ca945735f172287b56a503ed6e6b27f58bb91528",
+    "25": "a0edb57ab19476d550c9226ebe39edad8a4fbb05c41a4ec631059fe1bc5d7b6c",
+    "24": "6ae9a8966579463e79ced6245b7655a08ca93d5656f0054a907cb0324d48ae3f",
+    "23": "8c21961069556e14a0e2dbbf17bddf58db32c714b744f1aafd35b48296a8fa72",
+    "22": "8653620d5d8d918db9c7a95ef58981edaa2b4dac7b5a2b78d7be7944c77fd671",
+    "21": "951cc813fbb01e4548436af78685a6bd5d87ad97f1af4e949c101b0d3ba0ba86",
+    "20": "88526f037d80484769f599e0d1358e7e607b5e890f63e2b490d6ce536b229f75"
+  },
+  "issue20_infrastructure_unchanged": true,
+  "lean_on_PATH": null,
+  "lake_on_PATH": null,
+  "Lean_Lake_CI_run": false,
+  "no_new_issue_defect_found": "earlier valid repairs retained with historical scope; no issue text executed"
+}
