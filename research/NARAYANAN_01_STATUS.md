@@ -1,12 +1,47 @@
 # Current continuation index — 2026-12-04 (UTC+8)
 
-The arbitrary-\(n\) symmetric 0/1 Narayanan inequality is unfinished. Current work is recorded in [ROUND35](NARAYANAN_01_ROUND35.md) and the latest [HANDOFF](../HANDOFF.md). The round-10/11 checkpoint below is retained as historical evidence.
+The arbitrary-\(n\) symmetric 0/1 Narayanan inequality is unfinished. Current work is recorded in [ROUND36](NARAYANAN_01_ROUND36.md) and the latest [HANDOFF](../HANDOFF.md). The older checkpoints below are retained as historical evidence.
+
+## ROUND36: joint residual flow is the current continuation
+
+Current proof: [ROUND36](NARAYANAN_01_ROUND36.md);
+[evidence](../audit/narayanan01/round36/README.md).
+After unique-row normalization \(f=b/W\), the exact joint residual cuts are
+\[
+\sum_{g:P_g\subseteq Z}d_g
+\le r(Z)+\sum_s\min\{f(s,Z),(u-f)(s,T\setminus Z)\}.
+\]
+The same actual old row and actual target occur once. Groups split into their
+two actual orientations; old/new overlap is deduplicated. With \(u=1\) on all
+legal I edges this is the common Hall problem. ROUND35 (35.22) is the
+restricted preclear-and-outside-only problem, not a universal necessity.
+
+A simultaneous structural partial repair is proved for qualified rows with
+one triangle whose other two vertices are F-complete to their matching,
+for all \(m\ge4\), arbitrary retained E and odd \(k\ge5\). It uses only the
+needed withdrawal and one outside pair's four actual C4 outputs, with
+increments at most \(6w/7\) each. The real theta family verifies two different
+induced supports, shared old rows, and a literal relay through another pool.
+
+A separate actual 37-vertex graph, extended unboundedly by singly bridged
+odd satellites, has a fixed missing-cap preclear cut \(1/2\nleq0\).
+Its eight affected actual rows all have \(K=W=1\).
+A complete common repair leaves its 90 pool columns at \(2/5\) and its
+48 outside columns at \(1/8\) or \(7/24\), including all qualified baseline
+ancestors at each shared column. The original I-plus-new table also fits
+directly (maximum pool load \(29/60\)); no unrestricted Hall failure or
+strict source-domain separation from all older rules is claimed.
+
+The first general gap is now the exact joint cuts on actual non-cone rows
+and unrestricted competing columns. Missing endpoints alone do not give
+legal cross patterns. General F, k=3, remaining residual paths and the main
+conjecture are unfinished. No Lean/Lake/CI run is claimed.
 
 Source-domain correction: ROUND25 forbids selected triangle cycles and 2-cycles, not ambient F-triangles. ROUND33's restricted surplus lemma requires an additional local no-matching-triangle condition, which forces \(K_k=0\) and hence adds no qualified ROUND21 row coverage. The five-C5/three-domino Issue #26 example is an old ROUND21 I row; its collision targets reconstruct different ROUND25 zero-domino sources. The C4 source-admissibility withdrawals are revoked. ROUND35 independently rechecks the ROUND29, ROUND31 and ROUND32 inverse counts, exact qualification gates and allocations over every actual directed group; their coverage witnesses are restored on those mathematical checks. See [ROUND33](NARAYANAN_01_ROUND33.md) and [ROUND34](NARAYANAN_01_ROUND34.md) for corrected scope.
 
 No new Lean/Lake/CI execution or proof of the main conjecture is asserted by these documentation corrections.
 
-## ROUND35 mathematical result and next obligation
+## ROUND35 mathematical result and historical next obligation
 
 For \(B\ge4,\ M=2B-5,\ N=4B-9\), take \(U=C_N\), \(B\) disjoint
 K4 blocks F-complete to U, and four singly bridged C5 satellites.
@@ -34,11 +69,11 @@ graph inequality itself. The missing-block cap is also proved for
 every even tour length at least four; shared claims are divided
 by their actual multiplicity.
 
-The next open step is ROUND35 (35.22): after clearing the full union
+The next step recorded at the end of ROUND35 was (35.22): after clearing the full union
 of selected pools, prove every affected-row subset can replace its
 deficit using actual legal outside columns with their full current
 residuals and shared increment caps. The explicit family satisfies
-this by construction; the general cut remains open.
+this by construction. ROUND36 now distinguishes this restricted strategy from the more general joint residual criterion, proves a structural partial-repair domain and gives a real fixed-cap failure with repair. General joint feasibility remains open.
 
 Full proofs: [ROUND35](NARAYANAN_01_ROUND35.md).
 Exact diagnostics, reviews, issue evidence and limitations:

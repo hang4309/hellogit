@@ -1,4 +1,166 @@
-# ROUND35 live handoff — 2026-12-04 (UTC+8)
+# ROUND36 live handoff — 2026-12-04 (UTC+8)
+
+Research branch: narayanan-01-20261201. Starting actual remote/local HEAD:
+a97010718ab3c9b8600b41ffe8529f49418384ef.
+Only the symmetric 0/1 target is active:
+\(\operatorname{per}(I+\operatorname{Adj}(G))\ge H(G)\) for arbitrary
+\(n\ge1\), simple undirected \(G\), \(F=\overline G\).
+\(H\) counts directed Hamilton vertex orderings, reversal separately,
+with no last-to-first requirement. **The main conjecture remains open.**
+
+Read [ROUND36](research/NARAYANAN_01_ROUND36.md) and
+[round-36 evidence](audit/narayanan01/round36/README.md) first, then
+ROUND35 §§7–9 and ROUND21/25/27/32. The ROUND35 K4 construction is retained
+as a prior result, not redone. Older round summaries below are historical
+except for explicit correction/continuation notices.
+
+## 36.1 Exact joint residual criterion
+
+Deduplicate actual old rows and new source identities first. Normalize
+every selected old complete row by \(f_{st}=b_{st}/W_s\), so its total is
+one. Let \(r_t=1-h_t-\sum_s f_{st}\) include all frozen outside traffic.
+There is no second \(W_s-1\) budget after normalization.
+
+A ROUND25 group consists of the two directions of its canonically selected
+induced odd cycle. Their actual target sets \(P_g\) agree; different groups
+have disjoint pool columns by target recovery. An already admitted direction
+is removed from the new demand, so \(d_g\in\{0,1,2\}\). Group flow of two
+splits equally into the two actual unit rows.
+
+Residual arcs are new group to actual pool column, column to old row with
+capacity \(f_{st}\), old row to legal column with capacity \(u_{st}-f_{st}\),
+and column to sink with its one actual residual \(r_t\). A column belonging
+to another group may be an intermediate vertex. The exact cuts are
+\[
+\sum_{g:P_g\subseteq Z}d_g
+\le r(Z)+\sum_s
+\min\{f(s,Z),(u-f)(s,T\setminus Z)\}
+\quad\text{for every actual target set }Z.
+\]
+With unrestricted legal I edges, \(u_{st}=1\), this is the true common
+Hall condition for the selected row union and frozen outside table.
+With prescribed missing-block caps it is only the corresponding restricted
+network. ROUND35 (35.22) additionally prescribes preclearing and disallows
+pool relays; its failure must not be called unrestricted Hall failure.
+
+## 36.2 Unbounded structural partial repair
+
+Suppose every qualified old row meeting a selected zero-domino pool has
+one triangle \((v,a,b)\), all other odd cycles induced and of length at
+least five, and \(a,b\) F-complete to its old matching \(M\).
+Retained even cycles are arbitrary. For all \(m=|M|\ge4\), the selected
+ROUND21 rows and all selected ROUND25 groups have one simultaneous flow.
+Here the same-spectrum current table is exactly the normalized selected
+I-row union; arbitrary additional frozen load requires the general residual
+criterion and is not covered by the displayed structural construction.
+
+Only root \(v\) can collide. With \(d=d_F(v,M)\), collision-pair counts
+are \(c\le2,3,1\) for \(d=2,3,4\), respectively; the last bound uses the
+fact that the two surviving neighbors lie in different matching pairs.
+Choose a noncollision pair with one missing endpoint for \(d=2,4\),
+or no root neighbors for \(d=3\). Such a pair always exists for \(m\ge4\).
+
+Put \(w=1/[12(\Phi(E)+2/3)]\), \(h_m=2/(2m-1)\).
+Withdraw only fraction \(h_m\) of each normalized old weight entering
+a new pool. The whole-row loss is at most \(4c h_m w/W_s\).
+Restore one quarter of that loss at each of the chosen pair's four
+actual directed C4 outputs. Each increment is at most \(6w/7<w\).
+A C4 with three root-neighbors has one exclusive missing-block claim
+per usable block, granting \(w\) per old direction; a double-missing
+pair grants \(2w\). Shared actual columns and every unchanged even-cycle
+baseline are included in the original column budget.
+
+At each pool column the final load is
+\((1-h_m)H_t+h_m\le1\); old rows remain exactly one.
+This is an explicit residual flow, not merely a restated max-flow criterion.
+For \(m=3\) the same recipe works except \(d=3,c=3\), treated concretely below.
+No original K qualification is replaced by an actual-degree test.
+
+## 36.3 Actual two-pool relay and actual three-pool cap failure
+
+**Theta family.** For \(b\ge3,m=2b\), use the theta support specified in
+ROUND36 §5, two universal core vertices, \(b\) singly bridged induced C4s,
+and four singly bridged C5s. It has \(n=8b+23\) vertices.
+Its two induced odd supports give \(12\cdot2^b\cdot2^4\) actual groups.
+Every qualified pool ancestor has
+\[
+r=2m-d,\quad K=W=(m+d)/(m+2),\quad d=2\text{ or }3.
+\]
+Every additional cross-block inverse has
+\(K=(5-m)_+/(m+2)=0\).
+All six actual core C4 tours and all spectator directions are covered.
+
+A boundary row with \(K=W=1\) meets eight actual groups across the two
+supports. Both its directions share actual outside replacement columns.
+The genuine chain
+\[
+g_p\to t_p\to s_+\to t_q\to s_-\to t_r\to\text{sink}
+\]
+passes through a column of the other pool. Taking \(\varepsilon=w\)
+withdraws current weight and restores both old rows; the middle column's
+net load is zero. The full all-group embedding is in ROUND36 §5.1.
+This witness has direct slack too; the relay is not claimed necessary.
+
+**Three-pool family.** The core has vertices \(v,A,B,a_i,b_i\), \(i=1,2,3\);
+edges \(va_i,a_ib_i\), the b-triangle, and both universal hubs A,B.
+Attach two induced C4s and any even \(r\ge4\) induced odd satellites of
+length at least five, each by one bridge to \(v\). Its order is
+\(17+\sum_h|S_h|\); the smallest displayed instance has 37 vertices.
+
+Per fixed spectator-direction context, all qualified pool ancestors are
+exactly eight actual rows, all \(K=W=1,w=1/24,D=24\).
+The two \((v,A,B)\) directions each lose \(12w=1/2\) if all pool edges
+are cleared; each outside edge has root adjacency word 1111 on its new C4,
+so the ROUND35 fixed missing-block cap is zero. The real singleton-row
+cut in that cap-restricted (35.22) network is \(1/2\nleq0\).
+
+A complete repair uses full current-column slack: clear all eight rows'
+pool edges; increase each of the 12 outside edges of each \((v,A,B)\)
+direction by \(w\), and each of the 16 outside edges of each
+\((b_i,A,B)\) direction by \(w/2\). Put \(1/5\) from each new row to each
+of its five targets. All old rows stay one. The 90 pool columns per
+context become \(2/5\); the 48 outside columns have final loads
+\(1/8\) (36 columns) or \(7/24\) (12 columns).
+A shared column has complete baseline \(4w\) and increments
+\(2w+2(w/2)=3w\), hence \(7/24\), counted once across all originating pools.
+
+The original normalized I table plus uniform new traffic already has
+pool maximum \(1/12+2/5=29/60\). Thus this is a genuine failure of the
+specified missing-cap preclear strategy, with strict repair, and **not**
+a joint Hall counterexample or an asserted source-domain separation from
+all earlier successful-group rules.
+
+## 36.4 What remains first, and evidence boundary
+
+The identity \(V-H=2(e_F(C,p)-|C|)\) is proved with V,H counting cross
+patterns before the two output directions. In the boundary rows above
+\(H=0\) and its contribution is already in \(K=W=1\); it is not a second
+row budget.
+
+First unresolved: establish the exact joint cuts for actual non-cone rows
+or find a genuine actual-F deficient cut with the complete inverse and
+current-capacity ledger. A long odd cycle, or a triangle lacking two
+matching-complete vertices, need not have the four legal outside outputs
+used here. The degree candidate bounds and V-H identity do not settle
+shared escape capacity. General F, k=3, uncovered residual-path classes,
+all other negative sources, and the main inequality remain open.
+
+The evidence separates analytic proofs, independent mathematical derivations,
+a fresh-context verifier and focused rational diagnostics. The named
+37-vertex check covers 138 actual columns and eight rows; it is not an
+infinite proof or a graph-order sweep. Full issue bodies/appendices and
+comments for #20–#26 were read directly; no newer issue was present at
+the recorded checks. Two stale ROUND16 HANDOFF paragraphs are now locally
+marked historical/resolved by ROUND17–18, and a missing math delimiter in
+the old ROUND23 HANDOFF summary is repaired.
+
+**No Lean/Lake/CI execution.** Narayanan01.lean remains byte-identical;
+issue #20's build/CI gap stays open. No main, CRIM, Draft PR #5, issue
+comment/closure, reset, force-push or outside contact is part of this round.
+
+---
+
+# ROUND35 handoff — 2026-12-04 (historical; continued in ROUND36)
 
 Research branch only: narayanan-01-20261201. Starting remote/local HEAD:
 1c8d25b8d7532f6b45b98682cac70b80bb433514.
@@ -705,6 +867,8 @@ For the round-15 carrier, the fourth-round MAIN alternative is unavailable: \(\D
 
 ## CRITICAL CORRECTION — Round 15 full-row clearing claim withdrawn (Round 16)
 
+**Historical ROUND16 checkpoint.** Its old statements below that the good-row bound/flow were unproved were superseded by ROUND17 §§17.1–17.2. ROUND18 replaces the good/bad split by the four-output construction, and ROUND26 closes the fixed-carrier V qualification audit. The ROUND15 twelve-output claim itself remains withdrawn; these later results do not extend to arbitrary fibers.
+
 The original round-15 claim that each fixed D source row has 12 private mixed P targets was wrong. A fixed row has one fixed matching on \(S\setminus\{v\}\); the other two matchings are different D source rows. For one fixed row, the even-endpoint construction gives only \(2\) S-pair choices × \(2\) triangle orientations = **4** private targets. The factor 3 cannot be charged to one row.
 
 Therefore the round-15 \(1/12\)-per-target full-row assignment, pairwise-disjoint 12-target sets, claimed complete Z clearing, and resulting zero external occupation of the K5 pool are **withdrawn**. See the corrected [ROUND15 status](research/NARAYANAN_01_ROUND15.md) and [ROUND16 analysis](research/NARAYANAN_01_ROUND16.md).
@@ -717,6 +881,8 @@ No Lean/Lake/CI was run. PR #5 remains Draft; main and CRIM untouched.
 
 
 ## CRITICAL ROUND-15 WITHDRAWAL + ROUND-16 REPAIR STATUS
+
+**Historical ROUND16 status, resolved for the fixed carrier by ROUND17 §§17.1–17.2 and superseded by ROUND18.** The phrases below “not yet proved feasible” and “No ... full local clearing theorem” describe that checkpoint only. ROUND26 supplies the later fixed-carrier V proof; no general cross-fiber completion is implied.
 
 The round-15 \(1/12\)-per-target full-row flow is **invalid**: a fixed D row has one fixed matching, so it has only four targets in the fixed-even-endpoint construction, not twelve. The other two matchings are different source rows. The original round-15 full-clearing conclusion is withdrawn. See corrected [ROUND15](research/NARAYANAN_01_ROUND15.md).
 
@@ -1010,7 +1176,7 @@ For a full-cover negative source with odd k>=5 vertex-disjoint odd cycles, no tr
 
 Choose two distinct roots v per source and give each output weight 1/2. Since the source has no old 2-cycles, the root plus all output-pair endpoints recover exactly Q's support U. The induced graph F[U]=C_L has exactly one cycle edge set. The target therefore recovers Q, its pairing, all retained odd cycles and the original source; only the two directed orientations of Q remain. Thus each target has at most two inverse source identities and column load at most one.
 
-The target has k−1>=4 odd cycles and no even cycle of length at least four (only 2-cycles). Round-21 allows (L_ige3), so every I output has a newly created even cycle of length (L_i+1ge4); the target spectra are disjoint. A round-22 triangle-split inverse would require the root to be F-adjacent to both endpoints of one output pair; the root's two F-neighbors in Q lie in two different pairs of Q−v, so this is impossible for L>=5. Old one-odd S/C/P and modern A/P/B outputs have at most two odd cycles. F connected excludes independent-component extension. Hence the zero-domino columns have no omitted competing traffic.
+The target has \(k-1\ge4\) odd cycles and no even cycle of length at least four (only 2-cycles). ROUND21 allows \(L_i\ge3\), so every I output has a newly created even cycle of length \(L_i+1\ge4\); the target spectra are disjoint. A ROUND22 triangle-split inverse would require the root to be F-adjacent to both endpoints of one output pair; the root's two F-neighbors in Q lie in two different pairs of Q-v, so this is impossible for \(L\ge5\). Old one-odd S/C/P and modern A/P/B outputs have at most two odd cycles. F connected excludes independent-component extension. Hence the zero-domino columns have no omitted competing traffic.
 
 ### 23.2 Nonempty residual path
 
