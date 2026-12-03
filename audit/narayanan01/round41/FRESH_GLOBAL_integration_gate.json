@@ -1,0 +1,36 @@
+[
+  {
+    "argv": [
+      "sha256sum",
+      "audit/narayanan01/round41/GLOBAL_STRUCTURE.md"
+    ],
+    "cwd": "/workspace/scratch/e98c3f1b2b18/open-math-research",
+    "exit_code": 0,
+    "stdout": "860e02b6ecba736140c9992e8dee9f596968ed682bbd2a046719cb2da3f5045e  audit/narayanan01/round41/GLOBAL_STRUCTURE.md\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "sha256sum",
+      "research/NARAYANAN_01_ROUND41.md",
+      "audit/narayanan01/round41/REVIEWED_MANUSCRIPT_v1.md"
+    ],
+    "cwd": "/workspace/scratch/e98c3f1b2b18/open-math-research",
+    "exit_code": 0,
+    "stdout": "eabf5ca56abac195a0f892ba3815f2f57e06f43dd434571d821f1c736f3ca216  research/NARAYANAN_01_ROUND41.md\nd44b884f21b79132f3ca45e839f7beb6f28476ff7b3da259c04a4575e0b67fa7  audit/narayanan01/round41/REVIEWED_MANUSCRIPT_v1.md\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--no-index",
+      "audit/narayanan01/round41/REVIEWED_MANUSCRIPT_v1.md",
+      "research/NARAYANAN_01_ROUND41.md"
+    ],
+    "cwd": "/workspace/scratch/e98c3f1b2b18/open-math-research",
+    "exit_code": 1,
+    "stdout": "diff --git a/audit/narayanan01/round41/REVIEWED_MANUSCRIPT_v1.md b/research/NARAYANAN_01_ROUND41.md\nindex 2abc721..633aebe 100644\n--- a/audit/narayanan01/round41/REVIEWED_MANUSCRIPT_v1.md\n+++ b/research/NARAYANAN_01_ROUND41.md\n@@ -398,6 +398,52 @@ reported in the audit, with every unchanged inverse channel included.\n They are finite checks of named instances; (41.16)\u2013(41.18) and \u00a7\u00a72\u20135\n provide the unbounded proofs.\n \n+### 6.1 Two recorded actual columns on one q=36 graph\n+\n+The author diagnostic uses q=36, n=279. In the all-mixed cover (41.16),\n+each of the seven pool roots has 480 structurally usable directions and\n+452 original-qualified directions. For its recorded symmetric tours,\n+\\[\n+H_t=\\frac{1508996890746589073}{1728930710436209280},\\qquad\n+\\sum_{v\\in U}(1-H_{t_{g,v}})\n+=\\frac{219933819689620207}{246990101490887040}<2.\n+\\]\n+The equal seven loads are a property of these named tours; the proof\n+of (41.18) does not assume equality.\n+\n+The named old no-same-root-exit row has r_C=10, D_C=520 and K=W=65/63.\n+The nonport rule releases y_0=7. Its recorded repair column has SEVEN\n+actual positive-flow inverse channels and no retained original-block\n+pure circle. The full unchanged baseline is\n+12590327003/160171482380; the simultaneous increment, obtained by\n+summing each marked row's actual withdrawals once, is\n+274046383292153873/392339191594113158980. Their sum is below one.\n+The two recorded marked directions are included in the global bound\n+of four; no equality with four is assumed.\n+\n+On the SAME graph another cover consists of a C12 on ports, a mixed\n+C60 on the remaining B_0/B_1 vertices, and five C36s. Inverting the\n+port circle yields an actual ports-only old C11 with\n+\\[\n+\\Phi=\\frac{16470}{4543},\\quad r_C=4,\\quad D_C=160,\\quad\n+K=W=\\frac{1652}{1647}>1.\n+\\]\n+It therefore passes the original gate. The type-0 same-root repair has\n+two marked directions and four invalid blocks in its modified C12.\n+The complete baseline is 58742619107/91341330480 and the simultaneous\n+increment is 41362463/31803069040; their sum is below one. Its retained\n+C60 has 116 structurally usable directions but ZERO qualified ones,\n+whereas each retained C36 has 68 qualified directions. No formal\n+inverse is promoted to actual occupation without its K test.\n+\n+The diagnostic checks 7102 complete actual old-row profiles arising\n+from these named columns and their pool withdrawals, not a graph-size\n+sweep. Its operation helpers are adapted from the earlier author code,\n+so it is explicitly an author transcription check. Fresh independent\n+reviewers use their own code and record their separate actual fixtures,\n+counts and identities in the audit. Distinct tours are not claimed to\n+be identical objects merely because a summary count agrees.\n+\n ## 7. The six- and seven-block interface cases\n \n These are the distinct two-interface-per-block graphs of ROUND40 \u00a76,\n@@ -405,8 +451,9 @@ not changes to the global-port graph just proved.\n \n For six joined blocks, one other core component retains at least one\n actual even circle invisible to any released core root in the joined\n-region; for roots in the separate component, more such channels are\n-invisible. The four-exit recipe in ROUND40 \u00a76.1 applies to all mixed\n+region; for a root in the separate component, at least one actual\n+circle in the joined region is invisible. The four-exit recipe in\n+ROUND40 \u00a76.1 applies to all mixed\n old circles. The new global marked count (41.8) improves its column\n bound to\n \\[\n",
+    "stderr": ""
+  }
+]

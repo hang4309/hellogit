@@ -1,8 +1,62 @@
 # Current continuation index — 2026-12-04 (UTC+8)
 
-The arbitrary-\(n\) symmetric 0/1 Narayanan inequality is unfinished. Current work is recorded in [ROUND40](NARAYANAN_01_ROUND40.md) and the latest [HANDOFF](../HANDOFF.md). The older checkpoints below are retained as historical evidence.
+The arbitrary-\(n\) symmetric 0/1 Narayanan inequality is unfinished. Current work is recorded in [ROUND41](NARAYANAN_01_ROUND41.md) and the latest [HANDOFF](../HANDOFF.md). The older checkpoints below are retained as historical evidence.
 
-## ROUND40: current occupied-slot donors and connected interface covers
+## ROUND41: all global-port mixed covers in one simultaneous flow
+
+Current proof: [ROUND41](NARAYANAN_01_ROUND41.md);
+[evidence](../audit/narayanan01/round41/README.md).
+
+On the SAME ROUND40 global-port graph for every evenq>=28,
+all original-K-qualified R21 rows and ALL R25 rows now have one
+joint legal table, including all mixed/split even covers, tours,
+directions and previously covered pure groups exactly once.
+
+Every affected old C contains one U vertex and matchingD_v+p;
+satellite K and degree vanish. The originalgate excludes e>=8.
+Each old row has at mostfour pooloutputs acrossallgroups.
+If C contains a nonport, select a nonportroot withfour actual
+exits. At one actual repaircolumn, only its3-U createdcircle can
+recover poolancestors, giving atmostfour increaseddirections.
+Every foreignnonport missing fromtheroot injects into a distinct
+unusable actualborrowblock. The complete shared deficit is at least
+(6q−44)/[2(7q−1)Phi], all increments atmost2/(21Phi), with margin
+(49q−460)/[21(7q−1)Phi]>0. All unchanged channels are counted.
+
+If C is onlyports+v, keep v andborrowunique type0 U pair.
+Fouractualexits have rootwordtwoadjacentzeros, at leastthreeinvalid
+blocks and6wdeficit; atmosttwo marked directions require<=4w/7.
+Nonport and U rootclasses are disjoint. Minimum pooloverloads are
+withdrawn, each actualrow's losses countedonce, then restored on
+four legaloutputs. This is one all-group flow, not separate proofs.
+
+A genuine one-foreign-nonport-per-cycle family qeven>=36 has
+H_t>5/7 at everyroot, hence whole-group directresidual<2, with
+no original-block pure donor. The q36 actual repair has SEVEN
+positive inversechannels, allretainedcircles mixed, and audited
+fullbaseline/withdrawals. A qualified ports-onlyC11 onthe SAME
+graph hasK=W1652/1647 and a genuine type0 repair.
+
+The separate r6/r7 two-interface graphs also close: full r6 bound
+<151/168; r7 nonport bound<5051/5460 plus the ports-only branch.
+Their old coarse-bound failures were not deficient Hall cuts.
+
+Firstopen extension: arbitrary actual columns where cross-clique
+edges remove the proven nonneighbor stock, or additional induced
+supports change the selector/marked count. Complete current deficits
+and actual joint withdrawal/relay still must meet (36.4)/(41.22).
+GeneralF,K<1sources,k3,remainingm3/nonempty-path cases and the main
+permanent inequality remain open; this auxiliary union is incomplete.
+
+Analytic proofs and finite diagnostics are separate. Fresh independent
+reviews and real execution/hash records are retained, including the
+corrected r6 wording. Root personally read issues20–26/appendices/
+comments/newitems. Lean/Lake/CI were not run. Protectedwork unchanged.
+
+## ROUND40: historical occupied-slot donors and connected interface covers
+
+The global mixed/split and r6/r7 obligations recorded below were
+subsequently closed for their auxiliary source unions in ROUND41.
 
 Current proof: [ROUND40](NARAYANAN_01_ROUND40.md);
 [evidence](../audit/narayanan01/round40/README.md).

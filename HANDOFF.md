@@ -1,4 +1,192 @@
-# ROUND40 live handoff — 2026-12-04 (UTC+8)
+# ROUND41 live handoff — 2026-12-04 (UTC+8)
+
+Research branch: narayanan-01-20261201. Actual remote/local starting HEAD:
+3cbca09c21ce742ef0540a15e6acd5af7a3f8cb2.
+Always reread the actual remote branch HEAD before continuation.
+
+The sole target remains, for every n>=1 and simple undirected G,
+\(\operatorname{per}(I+\operatorname{Adj}(G))\ge H(G)\), F the complement.
+H counts directed Hamilton vertex orderings, reversal separate, without
+a last-to-first condition. **The main conjecture remains open.**
+
+Read [ROUND41](research/NARAYANAN_01_ROUND41.md), especially §§2–5 and 9,
+and [its evidence](audit/narayanan01/round41/README.md), then original
+ROUND21/25 and the joint ROUND36 network. ROUND40's global ALL-mixed
+obligation is now closed for its specified carrier and source union.
+Do not redo pure groups, five-block interfaces, or the present complete
+global mixed theorem. Earlier round checkpoints below are historical.
+
+## 41.1 Same graph, all mixed and split groups in one table
+
+The graph is EXACTLY ROUND40's global-port graph: q even>=28,
+U=C7, seven K_q blocks B_i, seven ordinary universal ports P_i in
+each block, mark y_i seeing only u_i on U, and four single-bridge C5s.
+Write P=union P_i, |P|=49 and N_i=B_i minus P_i, |N_i|=q−7.
+Distinct N_i are anticomplete. No new graph is substituted.
+
+Simplicial marks, universal ports and the remaining clique/U structure
+prove that only U and the four satellites are induced odd supports>=5.
+Every R25 source uses all five and the original selector is U.
+All arbitrary actual even core covers E are included: mixed, split,
+short port circles, all tours and all retained/source directions.
+
+An actual pool inverse has C=v+(R minus p), matching D_v+p, m=4,
+and the four satellites. Each satellite has at most one F cross edge,
+so its original positive K term and actual degree are zero.
+Hence K=(4−r_C/L)_+/Phi. For e>=8, Phi>4 and no old inverse qualifies.
+Every changed row has Phi<4 and at most FOUR pool outputs across all
+groups; mixed tours can reduce this count. No equality is assumed.
+
+Start from the complete original-K-qualified R21 table normalized once.
+The previous pure-group allocation is replaced by this ONE joint
+all-group table. Pure directions are counted once, not as extra demand.
+No unspecified frozen same-spectrum traffic is omitted.
+
+## 41.2 Root choice removes the pure-donor requirement
+
+If C contains a nonport, choose a mark if present; otherwise choose
+an ordinary nonport. Its neighbors are ordinary, except possibly v.
+With two ordinary neighbors, a fixed D_v pair gives two patterns and
+two directions. If adjacent to v, use the two distinct D_v pairs
+containing v's two U-neighbors, one legal pattern and two directions
+from each. Thus there are four distinct actual legal exits even for C3.
+
+The exit root z is a nonport. Only the new R_* contains U vertices,
+exactly THREE. Any row increased at this actual column must recover
+six U matching endpoints, so its inverse borrowed block is a U-U
+adjacent block in R_*. Three C7 vertices span at most two edges:
+there are at most FOUR actual increased incoming directions across
+every old row, old root and originating pool.
+
+All actual even circles together still have7q vertices. Root z in N_i
+misses every foreign nonport except at most two moved into p, so its
+actual root words have at least6q−44 zeros. Each zero injects into a
+different unusable adjacent borrowed block, excluding two old-direction
+slots. With COMPLETE current L_R and B_R=2|R|w_R,
+\[
+\sum_R(B_R-L_R)\ge\frac{6q-44}{2(7q-1)\Phi}.
+\]
+All shared increments total at most4h w_R*=h/(L Phi)<=2/(21Phi),
+h=2/7. The remaining real column margin is
+\[
+\frac{49q-460}{21(7q-1)\Phi}>0.
+\]
+For a genuinely changed column the final load is<1289/1365.
+No retained pure circle, empty inverse channel or private row budget
+is used. Every unchanged qualified ancestor remains in the baseline.
+
+If C consists of v and ports only, keep root v and borrow the unique
+type-0 D_v pair, both of whose endpoints miss v. Old cyclic neighbors
+are ports, so both patterns and both directions give FOUR legal exits.
+These are outside all R25 pools. Only two U vertices remain in the
+new R_*, hence at most TWO actual increased directions reach a column.
+Its root word has two adjacent zeros: three unusable blocks for C4,
+four for larger even circles. Shared deficit>=6w, increase<=2hw=4w/7.
+This handles few-port circles, including C3. The two root classes,
+nonports and U, are disjoint; their increments cannot collide.
+
+## 41.3 One minimum-withdrawal flow and its exact scope
+
+At each actual pool t insert h=2/7 and withdraw
+delta_t=(H_t+h−1)_+, proportionally with lambda_t=delta_t/H_t<=h.
+Combine each actual old row's losses across ALL pools once:
+ell_s<=4h beta/W_s. Restore ell_s/4 on each of its four designated
+outside outputs. The column certificates above were proved before
+this withdrawal and protect all shared increments.
+Old rows remain one; each actual new direction sends1/7 to seven
+roots and remains one; all columns stay<=1.
+
+STRICT ANALYTIC: all original-qualified R21 plus ALL R25 rows on
+this same global-port graph have one legal table for every even q>=28.
+All mixed/split covers and original pure groups are simultaneously
+included. This verifies every full residual cut for this source union
+by explicit flow. It does NOT exhaust all negative sources or prove
+the permanent/Hamilton inequality even on these carriers.
+
+## 41.4 Real all-mixed competition and the interface extensions
+
+For every even q>=36, move one ordinary nonport a_i from N_i to
+the previous block's actual cycle. The seven supports
+(N_i minus a_i) union {a_(i+1)} union P_i are all genuinely mixed.
+Every legal tour brackets its foreign nonport by ports.
+For ALL these tours, at every pool root at least14q−52 actual
+directions qualify (r_C<=12). Each complete normalized weight is
+at least1/[16(q−1)], so H_t>5/7 and total group direct residual<2.
+There is no original-block pure retained donor circle.
+
+Named q36,n279 diagnostic:480usable/452qualified directions per
+pool root, H=1508996890746589073/1728930710436209280, group direct
+residual219933819689620207/246990101490887040<2.
+A true same-root-no-exit old row hasr10,D520,K=W65/63.
+Its nonport repair has SEVEN actual positive inverse channels,
+fullbaseline12590327003/160171482380, and complete final load<1.
+All channel baselines and whole-row withdrawals are included.
+
+On the same graph, a ports-only C11 ancestor of a C12-port +
+mixedC60 +fiveC36 cover has K=W1652/1647>1. Type0 same-root repair
+has fullbaseline58742619107/91341330480 and complete final load<1.
+The retainedC60 has116 formal usable directions but zero ORIGINAL-K
+qualified ones; they are not treated as real positive traffic.
+
+Separate two-interface graphs: r6 now has the sharpened full bound
+1−1/(2Phi)+h/(L Phi)<151/168, using at least one actual invisible
+circle and at most four marked directions. r7 has14globalports;
+the nonport deficit uses6q−14 zeros, giving final<5051/5460,
+while the ports-only branch above completes the dichotomy.
+Thus ALL R25+qualifiedR21 are covered also forr6/r7, every qeven>=28.
+The old coarse8/7 and9/7 estimates were failed certificates, not
+Hall cuts. No r6/r7 graph-size computation is claimed.
+
+## 41.5 First remaining obligation after this carrier closure
+
+General F can lose the foreign-nonport zero stock, or have additional
+induced supports changing the selector and marked inverse count.
+The concrete next missing capacity is the extension of
+\[
+\sum_R\frac{z_R}{2(|R|-1)\Phi}
+\ge\sum_s\Delta_{st},
+\qquad
+\sum_s\Delta_{st}\le\frac{h}{(|R_*|-1)\Phi}
+\]
+when those actual structural zeros no longer suffice. Use COMPLETE
+normalization deficits, ORIGINAL-K exclusions or real joint
+withdrawal/relay, once per actual target. Failure of this sufficient
+zero-slot certificate does not imply failure of (36.4).
+
+Keep actual column Y−X+h<=1−H and each actual row sumY=sumX, with
+0<=X<=f and legal forward capacities. No deficient u1 cut is known
+from this round. GeneralF, K<1 sources, k3 shared target layers,
+remaining m3 settings outside these carriers, unhandled nonempty
+residual paths, and the arbitrary-n main inequality remain open.
+
+## 41.6 Evidence, issues and protected state
+
+Frozen author derivations, exact actual-graph code/results, fresh
+independent reviews and execution/hash gates are in the round41 audit.
+The primary manuscript's reviewed versions are preserved. One fresh
+wording correction replaces “more invisible channels” for an r6
+separate-component root by the sufficient “at least one actual circle”.
+No mathematical bound depended on that overstatement.
+
+The primary agent directly fetched #20–#26 bodies and appendices,
+all seven comment collections and new-issue inventory; initial check
+and prepublication refresh both have latest26 and zero comments, with
+unchanged full issue bodies. Prior valid corrections were checked,
+including the distinct Issue26 OLD I row and zero-domino R25 inverse.
+The named control was actually rerun. No issue reply or closure.
+
+**Lean, Lake and CI were not run.** Neither lean nor lake is on PATH.
+No compiled new statement is claimed. Narayanan01.lean, Main.lean,
+build/workflow files, main, CRIM and Draft PR5 are unchanged.
+No reset, force push or unrelated external contact.
+
+---
+
+# ROUND40 historical handoff — 2026-12-04 (UTC+8)
+
+Historical checkpoint: its global mixed/split and r6/r7 interface
+obligations are resolved for the stated auxiliary source union by
+ROUND41 above. Its original proof scope and evidence are retained.
 
 Research branch: narayanan-01-20261201. Actual remote/local starting HEAD:
 c8f93757e0701681de8bf0407746680a8428fd46.
