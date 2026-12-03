@@ -1,4 +1,4 @@
-# Narayanan round 33: triangle-free collision surplus lemma; ROUND27 row obstruction ruled out
+# Narayanan round 33: conditional ambient-triangle-free surplus lemma (full ROUND25 row obstruction unresolved)
 
 Date: 2026-12-03 (UTC+8). Every write in this round explicitly targets `narayanan-01-20261201`. The arbitrary-n symmetric 0/1 Narayanan inequality remains open. No Lean/Lake/CI run, no main/CRIM/PR #5 write, no issue comment, and no external contact.
 
@@ -6,7 +6,7 @@ Date: 2026-12-03 (UTC+8). Every write in this round explicitly targets `narayana
 
 Starting research HEAD was verified as `4b01c20c79965120b3f6e299de3e5dc9a62f2c07`. Read HANDOFF, ROUND32, ROUND31, ROUND30, ROUND29, ROUND28, ROUND27 and ROUND21. Issues #20–#25 were fetched directly, including full bodies and all available comments; all remain open with zero comments. Issue #26 does not exist. No new comment or appended audit material was present. PR #5 remains open, Draft, unmerged. main was read-only checked at `f82d7321cad795548e12c22adcfe503092250e91`. CRIM untouched. All writes explicitly target the research branch. No reset, force-push, ref update, PR edit, issue comment/closure, or external contact.
 
-## 2. A necessary admissibility correction: the old C4 complete-join examples are not ROUND25 sources
+## 2. [WITHDRAWN by ROUND34] Earlier incorrect claim that C4 complete-join examples are not ROUND25 sources
 
 ROUND25 §2 requires the zero-domino source graph F to have **no triangles**. The explicit complete-F-join constructions in ROUND29, ROUND31 and ROUND32 violate this requirement: if Q is any odd cycle and R contains an F-edge ab, making every Q-R pair an F-edge gives a triangle v-a-b-v for every v in Q. In particular:
 - ROUND29's C5 plus C4 complete F-join;
@@ -20,7 +20,7 @@ The general abstract allocation lemmas (ROUND29's aggregate residual flow, ROUND
 
 ## 3. Triangle-free collision-surplus lemma
 
-Fix a valid ROUND25 zero-domino source graph F, so F is triangle-free. Let s be any ROUND21 k-odd I source row with matching M of size m, and let \(W_I(s)\) be its actual total I row mass. Let \(B_s\) be the total weight of its actual I edges whose targets also admit a ROUND25 zero-domino inverse (the genuine collision edges). Let \(K_k(s)\) be the ROUND21 lower bound.
+For this section only, impose the additional hypothesis that the ambient graph F is triangle-free; this is a strict subdomain of ROUND25. Let s be any ROUND21 k-odd I source row with matching M of size m, and let \(W_I(s)\) be its actual total I row mass. Let \(B_s\) be the total weight of its actual I edges whose targets also admit a ROUND25 zero-domino inverse (the genuine collision edges). Let \(K_k(s)\) be the ROUND21 lower bound.
 
 Then
 \[
@@ -89,7 +89,7 @@ If \(4L_im-4r_i<0\), then \(K_i=0\), and the genuine collision edges are a subse
 
 Thus \(W_i-K_i\ge B_i\) in every channel. Summing over all odd-cycle channels proves (33.1).
 
-## 4. ROUND27's exact row condition is automatic for every qualified row
+## 4. ROUND27's exact row condition is automatic only in the ambient-triangle-free subdomain
 
 For a zero-domino target with \(m_t=m-1\) remaining dominoes, the ROUND25 zero-domino load is at most
 \[
@@ -125,12 +125,12 @@ More generally, in a triangle-free F, if one I cross-pairing is legal for a borr
 
 ## 6. Corrections to prior round records
 
-The following explicit examples are superseded as **inadmissible ROUND25 graph witnesses**:
+The following explicit examples are restored as **admissible ROUND25 source candidates**; their detailed coverage remains unverified:
 - ROUND29 §4: C5/C4 complete-F-join family;
 - ROUND31 §5: C189/45-C4 complete-F-join family;
 - ROUND32 §3: \(C_{4b-5}\)/b-C4 complete-F-join family.
 
-Their complete-F-join creates triangles. The conditional algebraic/network statements in those records are retained, but no theorem-example or source-domain claim may rely on those families. ROUND30's general one-R argument is not withdrawn; in a triangle-free F, a C4 target has no I inverse because the root and the two complementary C4 vertices would form a triangle, so a C4 group is automatically aggregate-successful. Any deficient one-R case necessarily has q>=6.
+Their complete-F-join creates ambient triangles, which are permitted by ROUND25. The conditional algebraic/network statements are retained, but their exact source/target identities and coverage must be re-audited before any theorem-example claim relies on them. ROUND30's general one-R argument is not withdrawn. The claim that a C4 target has no I inverse and is automatically aggregate-successful is valid only under the additional ambient-triangle-free hypothesis; it is not available on the original ROUND25 domain.
 
 ## 7. Evidence status and first remaining obligation
 
