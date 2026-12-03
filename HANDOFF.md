@@ -1,6 +1,6 @@
 # ROUND34 live correction — 2026-12-04
 
-**This section supersedes ROUND33's unrestricted-domain claims below.** ROUND25 “no triangles” means no triangle is included in the selected source cycle cover; it does not mean ambient ambient F is triangle-free (an additional restriction, not part of ROUND25). ROUND21 explicitly permits triangle odd-cycle channels and arbitrary cross-edges between odd supports. The ROUND33 triangle argument is valid only under the additional graph-wide hypothesis that F has no triangles. Its equation (33.1) is false on the original ROUND25 domain: the explicit Q1=C5, three-domino example gives W_I−K_k=0 and B_s=1/3. This does not itself violate h0 B_s≤W_I−1, which remains open on the original domain.
+**This section supersedes ROUND33's unrestricted-domain claims below.** ROUND25 “no triangles” means no triangle is included in the selected source cycle cover; it does not mean ambient F is triangle-free (an additional restriction, not part of ROUND25). ROUND21 explicitly permits triangle odd-cycle channels and arbitrary cross-edges between odd supports. The ROUND33 triangle argument is valid only under the additional graph-wide hypothesis that F has no triangles. Its equation (33.1) is false on the original ROUND25 domain: the explicit Q1=C5, three-domino example gives W_I−K_k=0 and B_s=1/3. This does not itself violate h0 B_s≤W_I−1, which remains open on the original domain.
 
 The ROUND33 claim that the ROUND27 row obligation is closed for all ROUND25 sources is withdrawn. C4 complete-F-join examples from ROUND29/31/32 are admissible source candidates under the original cover definition; their previous withdrawal as inadmissible is revoked, but their flow/coverage calculations still require re-audit. The proposed B≥4, M=2B−5, U=C_(2M+1), B K4 complete-F-joined blocks and four bridged C5s is likewise source-cover-admissible; its 8B inverse count, D=8B row count, edge deletions, protected columns and all-cut claim remain unverified. See [ROUND34 audit](research/NARAYANAN_01_ROUND34.md).
 
@@ -1187,9 +1187,9 @@ If \(D_R(v)=N_G(v)\cap V(R)\) is nonempty, at least two indexed arcs are hit, be
 \]
 If the right side is at least two, the two orientation rows of the zero-domino group can be routed across the L root targets with no old-I reduction: choose \(x_v=c_v/\sum c\), send \(x_v\) from each orientation, and use \(2x_v\le c_v\).
 
-### 29.2 WITHDRAWN AS ROUND25 SOURCE: formal C5/C4 complete-F-join calculation
+### 29.2 RESTORED ROUND25 SOURCE CANDIDATE (ROUND34): formal C5/C4 complete-F-join calculation
 
-**Withdrawn as an admissible source witness by ROUND33:** the complete F-join with C4 creates F-triangles. The arithmetic below is only a formal calculation in the unrestricted auxiliary graph.
+**ROUND33 withdrawal revoked by ROUND34:** the complete F-join creates ambient F-triangles, which are permitted because ROUND25 restricts the source cycle cover, not all edges of F. The arithmetic below remains subject to full inverse/coverage re-audit.
 
 Take selected \(Q=C_5\), retained \(R=C_4\), and four further induced odd cycles \(S_j\) of arbitrary odd lengths \(s_j\ge5\). Set F[Q]=C5, F[R]=C4, and G cross-edges between Q\{v0} and R to be a perfect matching; v0 has no G-neighbor in R. Attach each S_j to the core by exactly one F bridge and make its other S_j-to-core pairs G-edges. F is connected; choose the vertex order so Q is the lexicographically selected cycle.
 
@@ -1324,7 +1324,7 @@ Therefore the directly checkable sufficient gate is
 \]
 This allocates each R its own legal inverse mass and actual source-row surplus; it does not charge the full group deficit independently to every R and does not require every inverse row to have \(K_i\ge3/2\).
 
-### 31.4 WITHDRAWN AS ROUND25 SOURCE: formal 45-C4 complete-F-join calculation
+### 31.4 RESTORED ROUND25 SOURCE CANDIDATE (ROUND34): formal 45-C4 complete-F-join calculation
 
 **Withdrawn as an admissible source witness by ROUND33:** the complete F-join with C4 creates F-triangles. The arithmetic below does not establish a Narayanan source-family witness.
 
@@ -1370,7 +1370,7 @@ For each zero-domino group g, let \(d_g=(2-C_g)_+\) be the additional aggregate 
 \]
 This is the max-flow/min-cut condition for source-to-row capacities \(a_s\), row-to-group capacities \(B_{sg}\), and group demands \(d_g\). A saturating flow is distributed over actual collision edges; it frees aggregate capacity \(d_g\) in each group while removing at most \(W_I(s)-1\) from any old-I row. The two orientation rows are then assigned across that group's root targets in proportion to their actual residual capacities. Target groups are disjoint; a row shared across groups spends its budget only once.
 
-### 32.2 WITHDRAWN AS ROUND25 SOURCE: formal b-C4 complete-F-join calculation
+### 32.2 RESTORED ROUND25 SOURCE CANDIDATE (ROUND34): formal b-C4 complete-F-join calculation
 
 **Withdrawn as an admissible source witness by ROUND33:** the complete F-join with C4 creates F-triangles. The arithmetic below does not establish a Narayanan source-family witness.
 
@@ -1441,7 +1441,7 @@ W_I(s)-h_0B_s
 \]
 Therefore every qualified ROUND21 row satisfies ROUND27's exact row condition in the triangle-free ROUND25 setting. The former universal boundary-I obligation, including d=2/3/4 candidate-count surplus, is closed for this source domain. This does not prove the arbitrary-n conjecture or the k=3 short-cycle ledger.
 
-### 33.3 C4 complete-F-join examples withdrawn
+### 33.3 [WITHDRAWN BY ROUND34] C4 complete-F-join examples withdrawn
 
 ROUND25 requires F to be triangle-free. The complete-F-join examples in ROUND29 §4 (C5/C4), ROUND31 §5 (C189/45 C4), and ROUND32 §3 (\(C_{4b-5}\)/b C4) all create triangles \(v-a-b-v\) and are not admissible ROUND25 source witnesses. Their explicit graph-family claims are withdrawn. Their abstract aggregate-flow / max-flow criteria remain conditional statements for admissible source groups.
 
