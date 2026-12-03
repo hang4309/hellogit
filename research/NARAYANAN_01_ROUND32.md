@@ -67,7 +67,7 @@ Different zero-domino groups have disjoint target columns by recovery of the sin
 
 Condition (32.1) is a concrete row-budgeted collision-flow criterion. It is not automatic for arbitrary groups; the next section supplies an unbounded family where the cut can be evaluated exactly.
 
-## 3. WITHDRAWN AS ROUND25 SOURCE: formal b-C4 complete-F-join calculation (creates F-triangles)
+## 3. [ROUND34 RESTORATION] b-C4 complete-F-join candidate (ambient F-triangles permitted)
 
 Fix any integer \(b\ge4\), and put
 \[
@@ -251,7 +251,7 @@ Not proved:
 
 No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
 
-## 7. Round-33 admissibility correction — b-C4 witness withdrawn
+## 7. [WITHDRAWN BY ROUND34] Round-33 admissibility correction — b-C4 witness withdrawn
 
 The explicit \(Q=C_{4b-5}\) plus b C4 complete-F-join family in §3 is **not an admissible ROUND25 zero-domino source** because every F-edge ab in a C4, together with any Q vertex v joined to both endpoints, forms an F-triangle. The family and its claimed strict improvement over ROUND31 as a Narayanan source witness are withdrawn. The abstract row-to-group max-flow criterion (32.1) remains valid conditionally for admissible source groups; the displayed C4 family does not witness it in the permitted domain. See ROUND33 §2.
 
