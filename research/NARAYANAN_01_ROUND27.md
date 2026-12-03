@@ -147,7 +147,7 @@ In particular, if no \((i,v,p)\) passes the exact test, then \(\ell_{\rm exact}=
 
 ## 6. Round-33 closure: triangle-free surplus pays every exact collision loss
 
-ROUND25's zero-domino source hypothesis includes that F has no triangles. Under this hypothesis the remaining row-side obligation closes. ROUND33 proves, for every ROUND21 I source row s,
+Under the additional hypothesis that the ambient graph F has no triangles (stronger than ROUND25's source-cover condition), the following restricted row-side statement closes. ROUND33 proves, for every ROUND21 I source row s,
 \[
 W_I(s)-K_k(s)\ge B_s,
 \]
@@ -191,7 +191,7 @@ The exact row-mass obligation remains \(W_I(s)-\operatorname{Loss}(s)\ge1\); the
 
 ## 10. Round-33 triangle-free surplus proof
 
-Full proof and admissibility audit: [NARAYANAN_01_ROUND33.md](NARAYANAN_01_ROUND33.md). The earlier C4 complete-F-join examples in ROUND29/31/32 are explicitly withdrawn as ROUND25 source witnesses because they create F-triangles. The general conditional flow criteria remain conditional lemmas, not those invalid examples.
+The ROUND33 result is restricted to ambient-triangle-free F. ROUND34 revokes the withdrawal of the C4 complete-F-join examples: ambient F-triangles do not violate ROUND25's source-cover condition. Their coverage calculations remain under re-audit.
 
 
 ## ROUND34 correction
