@@ -253,3 +253,7 @@ The same source-domain is already covered by ROUND25/27; ROUND30 improves preser
 ## 10. Round-33 admissibility correction — C5/C4 witness withdrawn
 
 The explicit C5/C4 complete-F-join construction in §4 is **not an admissible ROUND25 zero-domino source**. ROUND25 §2 requires F to have no triangles. A complete F-join between Q and a C4 R creates a triangle \(v-a-b-v\) for every \(v\in Q\) and every F-edge ab of R. Therefore the displayed saturated-column family and its claimed ROUND29 graph-theorem witness are withdrawn as source examples. The abstract aggregate residual estimate and two-orientation group-flow lemma remain valid conditional statements for admissible source groups. See ROUND33 §2.
+
+
+## ROUND34 source-domain qualification
+Any claim in §9 that the same source domain is already covered by ROUND25/27 is not established on the original ROUND25 domain. The ROUND33 argument relied on the stronger ambient condition that F has no triangles. ROUND25 only excludes triangle cycles from the selected source cover. The relationship of ROUND29 successful groups to ROUND30/27 remains unresolved on the original domain. See [ROUND34](NARAYANAN_01_ROUND34.md).
