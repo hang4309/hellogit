@@ -192,3 +192,7 @@ The exact row-mass obligation remains \(W_I(s)-\operatorname{Loss}(s)\ge1\); the
 ## 10. Round-33 triangle-free surplus proof
 
 Full proof and admissibility audit: [NARAYANAN_01_ROUND33.md](NARAYANAN_01_ROUND33.md). The earlier C4 complete-F-join examples in ROUND29/31/32 are explicitly withdrawn as ROUND25 source witnesses because they create F-triangles. The general conditional flow criteria remain conditional lemmas, not those invalid examples.
+
+
+## ROUND34 correction
+The ROUND33 §6 claim that the exact row condition is automatic for every qualified ROUND21 row over the full ROUND25 domain is withdrawn. The proof uses ambient graph triangle-freeness, whereas ROUND25's “no triangles” restricts the source cycle cover only. See [ROUND34](NARAYANAN_01_ROUND34.md) for the explicit counterexample to (33.1), the restricted-domain statement, and the restored open obligations.
