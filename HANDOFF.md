@@ -1,3 +1,9 @@
+# ROUND34 live correction — 2026-12-04
+
+**This section supersedes ROUND33's unrestricted-domain claims below.** ROUND25 “no triangles” means no triangle is included in the selected source cycle cover; it does not mean ambient F is triangle-free. ROUND21 explicitly permits triangle odd-cycle channels and arbitrary cross-edges between odd supports. The ROUND33 triangle argument is valid only under the additional graph-wide hypothesis that F has no triangles. Its equation (33.1) is false on the original ROUND25 domain: the explicit Q1=C5, three-domino example gives W_I−K_k=0 and B_s=1/3. This does not itself violate h0 B_s≤W_I−1, which remains open on the original domain.
+
+The ROUND33 claim that the ROUND27 row obligation is closed for all ROUND25 sources is withdrawn. C4 complete-F-join examples from ROUND29/31/32 are admissible source candidates under the original cover definition; their previous withdrawal as inadmissible is revoked, but their flow/coverage calculations still require re-audit. The proposed B≥4, M=2B−5, U=C_(2M+1), B K4 complete-F-joined blocks and four bridged C5s is likewise source-cover-admissible; its 8B inverse count, D=8B row count, edge deletions, protected columns and all-cut claim remain unverified. See [ROUND34 audit](research/NARAYANAN_01_ROUND34.md).
+
 # Narayanan 对称 0/1：第十轮交接
 
 日期：2026-12-02（UTC+8）。只用研究分支 narayanan-01-20261201。
