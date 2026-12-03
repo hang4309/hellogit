@@ -1,0 +1,41 @@
+{
+  "severity": "P2 precision issue; not a counterexample to the induced-odd-support classification",
+  "manuscript_sha256_before_revision": "de9ff64a4a6c3a9e094cc52bc1afe64d0ec3cb5e6c1df3e6c8efbb14f974d6b3",
+  "section": "5.1",
+  "quoted_sentence": "With at most two U vertices, each block segment has at most one vertex, so any such induced cycle has length at most four.",
+  "actual_graph": "the single q=28 graph constructed by FRESH_diagnostic.py",
+  "counterexample_to_segment_sentence": {
+    "vertices": [
+      0,
+      8,
+      9
+    ],
+    "induced_edges": [
+      [
+        0,
+        8
+      ],
+      [
+        0,
+        9
+      ],
+      [
+        8,
+        9
+      ]
+    ],
+    "U_vertices": [
+      0
+    ],
+    "block_segment": [
+      8,
+      9
+    ],
+    "induced_cycle_length": 3
+  },
+  "impact": "The intermediate segment assertion has an induced-triangle exception. The >=5 classification and theorem remain valid by the separate one-U clique argument in the frozen author review.",
+  "status": "repaired by drafter in hash-verified manuscript; original counterexample preserved",
+  "independent_script_sha256": "2698e3512ef8be2c6c6b8eb0211042ead9533b26e667153b20bd8c1dc6db9021",
+  "corrected_manuscript_sha256": "5d033814bfe35df8e6c1308c90c4ae705ded0dc33fc7d300760ecdc40a54a427",
+  "only_change_verified_by_old_hash_reconstruction": true
+}

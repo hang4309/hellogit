@@ -1,4 +1,207 @@
-# ROUND38 live handoff — 2026-12-04 (UTC+8)
+# ROUND39 live handoff — 2026-12-04 (UTC+8)
+
+Research branch: narayanan-01-20261201. Actual remote/local starting HEAD:
+1f1b3e2072350f69f9d57633bca91e120fc52372.
+
+The sole target is the symmetric 0/1 inequality
+\(\operatorname{per}(I+\operatorname{Adj}(G))\ge H(G)\), for every n≥1
+and simple undirected G, with F the complement. H counts directed
+Hamilton vertex orderings, reversal separately, without a last-to-first
+condition. **The main conjecture remains open.**
+
+Read [ROUND39](research/NARAYANAN_01_ROUND39.md), especially §§2–4,6–10,
+and [its audit](audit/narayanan01/round39/README.md), then ROUND38/37/36
+and the original ROUND21/25 source rules. Earlier handoffs below are
+historical checkpoints. Do not redo the common-fault-center families,
+the new seven-center family, or use a chosen-cap failure as Hall failure.
+
+## 39.1 Exact deficit/pattern duality and a same-cycle normalization reserve
+
+At a true d=4 collision root v, the collision pair p is the unique
+type-2 pair. All other pairs are type1/type0, so every legal cross
+pattern gives two actual outputs outside all R25 pools. If P counts
+legal patterns and J doubly missing patterns, the exact identity is
+\[
+r_C=4m-6-P+J+e_G(\{x,y\},p)
++e_G(C\setminus\{v,x,y\},M).
+\]
+In particular no same-root exit forces r_C>=4m−6, but this alone
+does not exclude original-qualified long old cycles. Keep the positive
+part and every other K-channel contribution.
+
+The proved shared root cap is w(P1+4P0). Its combined actual loss is
+at most n_rho*h*w/W, n_rho<=4. One type1 pattern is enough for m>=5.
+For m=3 or4 it needs W>=8/5 or8/7 respectively; two type1 patterns
+suffice. One type0 pattern works when such a pair exists.
+
+For one actual all-one cycle R, q>=6, define
+a=(q−1)Phi(E_t), d_i=e_G(r_i,D), T=sum d_i,
+s_j=d_j+d_(j+1), chi_j=e_G(p_j,R\p_j), chi*=max chi_j.
+The operated inverse has
+r_Cj=2m−4+T−s_j+chi_j.
+If
+\[
+(q-3)m+4-T-\chi_*\ge a,\qquad
+a+\min(T,4m-4)\le(m-1)(2m-3),
+\]
+then no-exit inverse blocks can remain frozen:
+\[
+A_R+B_R/(1-h)\le2q w_R.
+\]
+The proof charges the bound #noexit<=T/(m−1) to the same actual
+cycle's normalization slack >=2T/[a+min(T,4m−4)], with both old
+directions included. The second inequality follows automatically
+when m>=5 and 6<=q<=2m−4 under the first. Explicit other-channel
+qualification can relax the first inequality; it remains in W.
+
+Every remaining root has a real safe pattern. Summing actual-cycle
+budgets, withdrawing only delta=(H+h−1)+, and restoring each actual
+root's total loss proves (38.35) on this structural domain. It is not
+an assumed-exit or max-flow-only reformulation. There is a boundary
+K=W=1 realization m5,q6,a11; it is nonvacuity, not the competition
+endpoint.
+
+## 39.2 A positive other K channel pays all d=4 roots together
+
+A nonsparse pool-incident row has one unique ineligible odd cycle C
+(triangle or chorded); all other selected odd cycles are induced>=5.
+Their actual I outputs retain C and lie outside every R25 pool.
+They are disjoint from same-C repair targets, whose retained odds
+are all eligible.
+
+For an induced channel of length ell, assign each actual directed
+output increment gamma_ell*beta:
+gamma5=2 and gamma_ell=ell for ell>=7.
+The new-even-cycle usable-block count is2 for C6 and1 for longerR.
+All unchanged formal baselines plus all marked increments fit
+2|R|w_R; summing actual R protects the full column.
+
+The whole row's assigned d4 collision mass obeys B4<=1/A_C, and
+its complete normalized loss is ell_s<=h*B4/W<=h/A_C.
+Its other-channel capacity is C_s=sum_(j!=C) gamma_j W_j.
+If any other original K_j>0, the integer L_j*m−r_j>=1 forces
+at least four real outputs. For m>=4, even one positive other
+C5 channel pays every assigned d4 root/pool loss. A positive
+long channel works already at m3; indeed any actual long-channel
+output suffices by the sharper cap.
+
+Thus K_C<1 and original K>=1 imply joint compensation for m>=4.
+The no-exit deficit condition
+L_C*A_C>((L_C−4)m+6)+ is an explicit structural way to force this.
+No quantitative margin below1 is needed. m3 with long C and only
+one positive C5 retains its exact loss/cap condition.
+
+An unbounded K=W1 family makes this nonvacuous. Its n53 check has
+D_C44,D_Q4, loss1/54, cap1/6 and actual shared outputs. Its group
+direct residual215/24>2, so it is not the competitive endpoint.
+A real m3 n39 example fails only the mandatory full-withdrawal
+other-channel-cap schedule by1/753; no unrestricted cut is claimed.
+
+## 39.3 Seven different centers: genuine group deficit and other-root repair
+
+For every even q>=28 take U=C7, seven disjoint K_q blocks B_i,
+and four C5 satellites singly bridged to u0. Every ordinary block
+vertex sees all U; marked y_i sees exactly u_i. No interblock edges.
+All seven retained centers differ, with42 deleted joins across U.
+The graph has n=7q+27.
+
+Each y_i is simplicial. After removing them, the complete joins
+force every induced cycle using a block to have length<=4.
+Thus the only eligible induced odd supports are U and the four
+satellites. The original selector chooses U. All actual even
+partitions and tours of every block are included.
+
+For Hamilton pools, every usable inverse has old C_(q−1), matching
+D_v plus adjacent borrowed p, and four inactive satellite channels:
+\[
+w=1/(14q),\qquad r_C\le10,\qquad
+K\ge(8q-28)/(7q)\ge1.
+\]
+Every split pool has Phi>4=m and no original-qualified I inverse.
+The complete D table includes the double-G correction and W>K cases;
+all seven r/D/K/W signatures are in ROUND39 §6.
+
+The exact full normalized load at every Hamilton pool column is
+H(q)=A_q+2B_q+4C_q from that table, and
+\[
+H(q)\ge(14q-24)/(16q-32)>7/8,\qquad
+\mathcal R(q)=7(1-H(q))<7/8<2.
+\]
+Thus uniform and nonuniform direct addition both fail for every
+Hamilton group. At v=u_i with old cyclic neighbor y_i, no U pair
+gives either legal pattern. All legal same-root outputs are its four
+pool columns. These dense all-one rows attain r_C=4m−6=10 and
+K=W=(8q−28)/(7q), exactly1 at q28; other channels have actual degree0.
+
+Choose instead an ordinary block root z whose two cyclic neighbors
+are ordinary, and borrow a U pair. Both patterns and both directions
+give four legal outside columns: z has remaining matching degree6.
+At such a column only its unique mixed C_q can have an I inverse.
+All six pure other-block cycles have zero inverse traffic because
+z has no neighbor in those blocks. The full unchanged baseline is
+at most1/7. Preallocating h*w per actual incoming edge, h2/7,
+gives full final load at most9/49.
+
+Independently having those capacities, use the minimum overload
+delta=H+h−1>0, lambda=delta/H<=h at every Hamilton pool column.
+Each actual row has exactlyfour pool outputs; sum ell=4lambda/D
+once and add ell/4 to each chosen other-root output. All old rows
+remain1, all new actual directions have seven entries1/7, all
+columns stay<=1. This proves the full R21-qualified + allR25 union
+on every member of the graph family, all tours and directions.
+
+At q28,n223:
+H=246836864497/266393782200,
+group residual=19556917703/38056254600,
+lambda=56555591497/246836864497.
+The independent shared-column check includes four qualified old
+directions: two modified and two unchanged, full baseline1/98.
+The theorem does not assert that every alternative allocation must
+move those particular rows.
+
+## 39.4 First remaining obligation
+
+For general F, prove a shared exit inventory beyond these domains:
+the operated C may already have K_C>=1, other-channel capacity
+may be too small, same-root patterns may vanish, and the cyclic
+normalization budget may fail. A new root can then have several
+occupied inverse-cycle channels or land in another selected pool.
+The seven-center proof's six structurally absent channels cannot
+be assumed in that situation.
+
+For independently divided outside capacities C_rho the remaining
+chosen-recipe cut is (39.41)/(38.35). It is now proved on §39.1's
+domain, not universally. With all legal I edges and real pool
+relays, use (36.4); unrestricted u=1 Hall remains (39.42).
+No deficient actual u=1 cut is claimed. General F, remaining m3,
+k3, other negative sources, and unhandled residual paths remain open.
+
+## 39.5 Evidence and issue boundary
+
+Full analytic notes, named actual-F diagnostics, independent fresh
+reviews, input hashes, execution records and revisions are in the
+ROUND39 audit. Finite checks are not unbounded proofs.
+
+The primary agent personally reread #20–#26 bodies, appendices,
+comments and the issue collection. All seven had zero comments;
+no newer item was present. A surviving unmarked ROUND28 §11
+scope/closure error was corrected. Earlier valid repairs and frozen
+historical bytes remain. The old five-C5/three-domino issue example
+is an R21 row, not itself an R25 source.
+
+Fresh review caught a proof-compression omission in the main
+induced-support paragraph (the one-U case); it was repaired and
+the first draft retained. Root's auxiliary algebra-check failures
+and corrections are also retained.
+
+**Lean, Lake and CI were not run.** Neither lean nor lake is on PATH.
+Issue #20's infrastructure gap is not claimed closed. Protected
+Lean/build/workflow files, main, CRIM and Draft PR #5 are unchanged.
+No issue reply/closure, reset, force-push or unrelated external contact.
+
+---
+
+# ROUND38 historical handoff — 2026-12-04 (UTC+8)
 
 Research branch: narayanan-01-20261201. Actual remote/local starting HEAD:
 eabf2d633bbf2084b5e18d83377278a647925631.

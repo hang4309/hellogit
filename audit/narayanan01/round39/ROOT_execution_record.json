@@ -1,0 +1,31 @@
+{
+  "successful_named_executions": [
+    {
+      "command": "python3 audit/narayanan01/round39/ROOT_symbolic_checks.py",
+      "exit_code": 0,
+      "tool_chunk_id": "c4231d",
+      "result": "ROOT_symbolic_checks.json",
+      "start_time": "not captured"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 audit/narayanan01/round35/reproduce_issue26.py",
+      "exit_code": 0,
+      "tool_chunk_id": "3232a0",
+      "result": "issue26_recheck.json",
+      "start_time": "not captured"
+    }
+  ],
+  "auxiliary_failed_checks_preserved": "ROOT_symbolic_revision_record.json",
+  "integrity_bootstrap_findings": [
+    {
+      "finding": "A newly added stray-patch-plus detector also matched legitimate standalone addition signs in unchanged ROUND29 equations.",
+      "resolution": "Limited that supplemental detector to newly written Markdown; the existing mathematical lines were not edited."
+    },
+    {
+      "finding": "Integrity-report/manifest links were initially unresolved before those generated files existed.",
+      "resolution": "Created valid placeholders, generated the integrity report, and replaced the manifest with the actual final hashes."
+    }
+  ],
+  "Lean_Lake_CI_run": false,
+  "mathematical_scope": "Named checks only; all unbounded results rest on the analytic proofs."
+}

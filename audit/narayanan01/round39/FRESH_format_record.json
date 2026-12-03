@@ -1,0 +1,22 @@
+{
+  "change_utc": "2026-12-03T21:42:37.543012+00:00",
+  "executed_script_archived_as": "FRESH_executed_script.py",
+  "script_that_was_executed_sha256": "2698e3512ef8be2c6c6b8eb0211042ead9533b26e667153b20bd8c1dc6db9021",
+  "current_script_sha256": "8797806a3b3b8aeecd4af71662832a9ed5dcab2133bbc5157d5d3a830228a974",
+  "only_script_change": {
+    "before": "    output.write_text(json.dumps(result, indent=2, default=lambda x: str(x) if isinstance(x, Q) else x) + \"\\n\")",
+    "after": "    output.write_text(json.dumps(result, separators=(\",\", \":\"), default=lambda x: str(x) if isinstance(x, Q) else x) + \"\\n\")"
+  },
+  "script_reconstruction_to_executed_hash_verified": true,
+  "old_result_sha256": "cd9655220e059e9d1d60ce55e220166437192931f63de41db56a0552ca12143d",
+  "current_result_sha256": "d26fe52869aafee40809d90a0cf9e4817b0ebd7abbea1c68168bb02c01b26823",
+  "old_result_bytes": 1854408,
+  "current_result_bytes": 573228,
+  "parsed_JSON_semantic_equality": true,
+  "old_pretty_JSON_bytes_reconstruct_exactly_from_compact_JSON": true,
+  "records_removed": 0,
+  "mathematical_code_changed": false,
+  "execution_after_format_change": false,
+  "execution_record": "FRESH_execution.json",
+  "note": "The successful execution used the archived exact script. This subsequent change only compacts stored JSON and changes the corresponding output-format call for reproducibility; no mathematical rerun was performed."
+}

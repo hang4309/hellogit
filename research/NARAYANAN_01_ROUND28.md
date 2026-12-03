@@ -256,6 +256,25 @@ Its comparison is correct and is now reflected in §5, §7 and HANDOFF:
 No Lean, Lake, or CI was run.
 
 
-## 11. Round-33 closure of the boundary-row obligation
+## 11. Historical ROUND33 closure claim — withdrawn; residual copy corrected in ROUND39
 
-ROUND33 proves the triangle-free surplus inequality \(W_I(s)-K_k(s)\ge B_s\), where \(B_s\) is the actual mass of genuine zero-domino collision edges. Hence every qualified row \(K_k(s)\ge1\) satisfies \(W_I(s)-h_0B_s\ge1\), since \(h_0<1\). This closes the universal ROUND25 boundary-I row obligation within the triangle-free source class. The C4 complete-F-join examples later used in ROUND29–32 are inadmissible ROUND25 sources because they create triangles; see ROUND33 §2 and §5.
+**The former claim in this section is withdrawn.** ROUND33 incorrectly
+read the absence of triangle cycles in the selected ROUND25 source cover
+as ambient triangle-freeness of F. Ambient triangles are allowed. In
+particular the C4 complete-F-join examples in ROUND29–32 are not excluded
+for that reason; ROUND35 independently rechecks their actual inverse and
+joint-flow statements.
+
+The inequality \(W_I-K_k\ge B_s\) requires the extra local hypothesis
+that no F-triangle consists of an odd-cycle vertex and a matching pair.
+Under that hypothesis each odd-cycle vertex misses at least one endpoint
+of every matching pair, so \(r_i\ge L_i m\) and \(K_k=0\). The resulting
+qualified-row statement adds no original-\(K_k\ge1\) coverage. See
+ROUND33–35 and the ROUND39 issue audit for this scope correction.
+
+ROUND35 exhibits original-qualified rows with \(W_I=K_k=1\) and genuine
+collision mass \(B_s>0\); thus the proposed universal deletion-only
+row condition is false. General actual replacement remains open. The
+five-C5, three-domino example in Issue #26 is an old ROUND21 I row;
+each of its collision targets recovers a different zero-domino ROUND25
+row. It is not itself a ROUND25 source.

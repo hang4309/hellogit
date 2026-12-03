@@ -1,8 +1,65 @@
 # Current continuation index — 2026-12-04 (UTC+8)
 
-The arbitrary-\(n\) symmetric 0/1 Narayanan inequality is unfinished. Current work is recorded in [ROUND38](NARAYANAN_01_ROUND38.md) and the latest [HANDOFF](../HANDOFF.md). The older checkpoints below are retained as historical evidence.
+The arbitrary-\(n\) symmetric 0/1 Narayanan inequality is unfinished. Current work is recorded in [ROUND39](NARAYANAN_01_ROUND39.md) and the latest [HANDOFF](../HANDOFF.md). The older checkpoints below are retained as historical evidence.
 
-## ROUND38: current selective ledger and dense weak-neighbor repair
+## ROUND39: current deficit duality and genuine different-root repair
+
+Current proof: [ROUND39](NARAYANAN_01_ROUND39.md);
+[evidence](../audit/narayanan01/round39/README.md).
+
+The exact d4 collision identity is
+r_C=4m−6−P+J+e_G({x,y},p)+e_G(C\{v,x,y},M), with P counting
+legal patterns and J doubly missing patterns. Other K-channel positive
+parts remain. A same-actual-cycle charge converts those missing edges
+into normalized inverse-slot slack; under the explicit (39.13)/(39.15)
+budgets it freezes no-exit ancestors and proves (38.35) by actual flow.
+The simple unbounded range m>=5,6<=q<=2m−4 needs only the first budget.
+A real K=W1 row lies in this domain, so it is not just a high-margin filter.
+
+For a nonsparse row with unique ineligible old cycle C, outputs of all
+other induced channels retain C and are outside every R25 pool.
+Their shared actual caps are gamma5=2 and gamma_ell=ell for ell>=7.
+Any positive other original K channel pays the whole row's assigned
+d4-root losses for m>=4. This follows from the positive integer
+L_j*m−r_j and the complete inverse-column budget. The stated m3
+extensions and exact remaining boundary are explicit.
+
+The new competition endpoint has U=C7, seven K_q blocks qeven>=28,
+and four single-bridge C5s. In blocki its marked y_i sees onlyu_i
+on U; the seven centers differ. Simpliciality plus complete joins
+classifies every induced odd support and the original selector.
+Every Hamilton inverse passes original K; all split inverses fail K.
+Full normalization gives H(q)>7/8 at every Hamilton pool column,
+so entire group residual7(1−H)<7/8<2.
+
+Dense rows atv=u_i with cyclic neighbory_i have no legal same-root
+outside output; atq28 they haveK=W1 and no other-channel operations.
+A deterministic different root suppliesfour legal outputs. Only one
+mixed even cycle can contribute inverse traffic there; six other
+channels are structurally absent. Full baseline<=1/7 and simultaneous
+increments yield final<=9/49. Minimum overload is withdrawn, each
+actual row's four-pool loss is restoredonce, and all original-qualified
+R21 rows plus ALL R25 rows coexist, every tour/partition/direction.
+
+The named n223 graph has direct group residual
+19556917703/38056254600. Independent code checks a shared column
+with four qualified directions, including two unchanged competitors,
+and full baseline1/98. Author finite diagnostics, fresh reviews and
+precise execution/hash evidence are separate from the analytic proofs.
+
+First still open: genuinely shared capacities in arbitrary F when
+same-root patterns, the proved cyclic reserve and other-channel supply
+all fail, and moving roots leaves several occupied inverse-cycle
+channels or enters another pool. No unrestricted deficient u1cut and
+no main-conjecture proof is claimed. General F, remaining m3, k3,
+other source types and nonempty residual paths remain open.
+
+Root refreshed #20–#26 and found one still-live ROUND28 §11 scope
+error, now explicitly withdrawn. Fresh review's one-U-case wording
+correction and the unreleased symbolic-check revisions are archived.
+Lean/Lake/CI were not run; protected files and refs are unchanged.
+
+## ROUND38: historical selective ledger and dense weak-neighbor repair
 
 Current proof: [ROUND38](NARAYANAN_01_ROUND38.md);
 [evidence](../audit/narayanan01/round38/README.md).
