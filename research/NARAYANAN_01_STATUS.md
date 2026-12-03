@@ -1,8 +1,47 @@
 # Current continuation index — 2026-12-04 (UTC+8)
 
-The arbitrary-\(n\) symmetric 0/1 Narayanan inequality is unfinished. Current work is recorded in [ROUND36](NARAYANAN_01_ROUND36.md) and the latest [HANDOFF](../HANDOFF.md). The older checkpoints below are retained as historical evidence.
+The arbitrary-\(n\) symmetric 0/1 Narayanan inequality is unfinished. Current work is recorded in [ROUND37](NARAYANAN_01_ROUND37.md) and the latest [HANDOFF](../HANDOFF.md). The older checkpoints below are retained as historical evidence.
 
-## ROUND36: joint residual flow is the current continuation
+## ROUND37: current structural bridge and saturated long-cycle result
+
+Current proof: [ROUND37](NARAYANAN_01_ROUND37.md);
+[evidence](../audit/narayanan01/round37/README.md).
+For an actual pool cycle R, usable inverse-block count b_R and
+h=2/|U_g|, the structural condition b_R<=(1-h)|R| protects its
+current I load unchanged. Summing the actual even-cycle budgets gives
+H+U/(1-h)<=1; withdrawing h only from the remaining traffic and adding
+new group mass h preserves the column.
+
+At every remaining collision root with matching-complete cyclic neighbors,
+a simultaneous restoration uses two type-1 pairs for d=2,4, or a type-0
+pair for d=3,m>=4. All actual roots/channels are charged once and actual
+invalid-block resources are shared once. This extends R36 beyond triangles.
+Every induced old odd cycle of length >=5 is automatically sparse
+(C6 has two usable blocks; longer even outputs have one). Triangle
+collisions with d=2,3 are automatically sparse without universal neighbors.
+
+An unbounded K8 family has B=5t+1, m=4t, U=C_(8t-1), four singly bridged
+C5s and n=48t+27. Its saturated old inverses consume C7 and have
+r=2m-4, D=16B, W=K=1. Each Hamilton pool column has old load one,
+so direct group addition genuinely fails. The explicit short residual
+flow withdraws hw from each of a row's four pool edges and restores
+2hw at each of two mixed C8 columns. All formal baselines are protected;
+the exact mixed load is (2+4h)/(16B). All C8 tours and C4+C4 partitions
+are included; split pools have no original-qualified inverse.
+Thus all R21 K>=1 rows and all R25 rows on this F coexist.
+
+Two exact C5 families refute K-forces-a-same-root-escape even at W=K=1,
+including a dense all-ones C6 variant. They have other-root outputs and
+direct slack, so they are not claimed as deficient joint Hall cuts.
+
+First unresolved: dense actual-cycle collision roots without the two
+matching-complete cyclic neighbors, and the remaining m=3,d=3 dense
+long-cycle case. A full actual-column escape/relay theorem or a real u=1
+deficient cut is still missing. General F, k=3, unhandled residual paths
+and the main conjecture remain open. No Lean/Lake/CI was run.
+
+
+## ROUND36: historical joint-residual continuation, extended by ROUND37
 
 Current proof: [ROUND36](NARAYANAN_01_ROUND36.md);
 [evidence](../audit/narayanan01/round36/README.md).

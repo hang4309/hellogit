@@ -147,7 +147,7 @@ This proves local completion for the specified Hamilton-path carrier when \(e=6k
 
 ### Round-26 retrospective resolution of the V-column premise
 
-The §5 criterion's item 4 is now verified for the **fixed round-14 Hamilton-path carrier**: ROUND18 §4.1 classifies both possible I-inverse choices for a V target (new cycle R or new cycle C4) and proves each source fails original \(\Gamma\ge1\). The round-26 audit also checks the non-I and modern spectra. Thus the V-zero-load premise is no longer an open condition for this fixed carrier. This does not repair the separate round-16 open premises \(c_{Z_{\rm good}}(t)\ge1/8\), full post-round-9 external weights for every target orbit, or the \(1/(2e)\) cap; the round-18 all-cutoff four-target proof supersedes the round-16 route for the fixed carrier.
+The §5 criterion's item 4 is now verified for the **fixed round-14 Hamilton-path carrier**: ROUND18 §4.1 classifies both possible I-inverse choices for a V target (new cycle R or new cycle C4) and proves each source fails original \(\Gamma\ge1\). The round-26 audit also checks the non-I and modern spectra. Thus the V-zero-load premise is no longer an open condition for this fixed carrier. **ROUND37 status clarification:** the separate good-row residual and post-round-9 weight obligations described as open at the ROUND16 checkpoint were resolved for this carrier in ROUND17 (as recorded in the retrospective continuation immediately above); ROUND18's four-target proof supersedes that route. The ROUND26 V argument alone is not their proof, and no conclusion for arbitrary fibers is implied.
 
 
 ## Round-26 retrospective: full original-Gamma proof for the fixed R14 V columns
@@ -175,8 +175,8 @@ A V target is a singleton root \(v\in S\), a directed \(C_4\) on \(S\setminus\{v
    \[
    \Gamma\le q\le\frac{6(e-1)}{7e-4}+\frac e{7e-1}<1,
    \]
-   with gap \((47e-2)/[(7e-4)(7e-1)]>0\).
+   with gap \((17e-2)/[(7e-4)(7e-1)]>0\). This remaining retrospective copy is corrected in ROUND37 to agree with the ROUND27 algebraic correction.
 
 These exhaust the V-column I inverses because the target has exactly the two even-cycle candidates R and C4. Old one-odd S/C/P outputs have two odd cycles and cannot enter this T0 target; ROUND13 §2 excludes modern A/P/B; MAIN is unavailable since \(\Delta(G)\ge e-3\) while \(k=(e+4)/2<\Delta(G)+2\); F is connected, excluding independent-component extension; and R/S support identifies the fiber. Thus the 30 V columns have zero qualified external old-I load.
 
-Together with the four-target D-row flow and \(h_Z(t)\le18/(7e-1)<1/4\), this restores the fixed-carrier local K5 completion for every \(e=6k\ge18\). The round-16 eight-target route's separate post-round-9 residual premise remains unproved; ROUND18's four-target route is the valid replacement.
+Together with the four-target D-row flow and \(h_Z(t)\le18/(7e-1)<1/4\), this restores the fixed-carrier local K5 completion for every \(e=6k\ge18\). The ROUND16 checkpoint's separate post-round-9 residual premise was subsequently resolved for this fixed carrier by ROUND17; ROUND18's four-target route is the superseding proof. The historical open-status sentence is not a current unresolved obligation.

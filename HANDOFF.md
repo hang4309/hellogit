@@ -1,4 +1,184 @@
-# ROUND36 live handoff — 2026-12-04 (UTC+8)
+# ROUND37 live handoff — 2026-12-04 (UTC+8)
+
+Research branch: narayanan-01-20261201. Actual remote/local starting HEAD:
+5e092666c464e0a037bc4f7171c4aeac1610178e.
+
+The only active target is the symmetric 0/1 inequality
+\(\operatorname{per}(I+\operatorname{Adj}(G))\ge H(G)\) for arbitrary
+\(n\ge1\), simple undirected G, with \(F=\overline G\).
+H counts directed Hamilton vertex orderings, reversal separately, with
+no last-to-first requirement. **The main conjecture remains open.**
+
+Read [ROUND37](research/NARAYANAN_01_ROUND37.md), its
+[evidence](audit/narayanan01/round37/README.md), then ROUND36 §§2–5,8,
+ROUND35 §§7–9 and ROUND21/25/27/32. The older live summaries below are
+historical checkpoints; their first-gap descriptions are superseded where
+this section explicitly supplies a new result.
+
+## 37.1 Structural sparse-cycle reserve and simultaneous restoration
+
+Normalize every complete selected original-qualified I row once:
+\(f_{st}=\beta_{st}/W_s\), with \(K_k(s)\ge1\) retained as the qualification.
+At an actual pool column t, root v, actual even R of length q, put
+\[
+\epsilon_j=\mathbf1_{\{vr_j\in F\}},\qquad
+b_R=\sum_j\epsilon_{j-1}\epsilon_{j+2},\qquad
+w_R=\frac1{4(q-1)\Phi(E_t)}.
+\]
+There are at most \(2b_R\) actual inverse directions through R.
+For \(h=2/|U_g|=2/(2m-1)\), call R sparse when \(b_R\le(1-h)q\).
+
+Let U be its total sparse I load and H the other I load. The full actual
+even-cycle sum gives
+\[
+H+\frac{U}{1-h}\le1.
+\]
+Leave U unchanged, withdraw fraction h only from H, and add new group
+mass h. The pool load is \((1-h)H+U+h\le1\).
+
+For every remaining non-sparse collision root, suppose its two actual
+cyclic neighbors are F-complete to its old matching. Impose this at ALL
+such roots/channels, not only one representative. The true matching types
+give collision-pair bounds \(c\le2,3,1\) for root degrees \(d=2,3,4\).
+For d=2 or4 choose both type-1 pairs, yielding eight directed outputs.
+For d=3,m>=4 choose one type-0 pair, yielding four.
+The resulting remaining root degree is 1 or3, so these outputs are outside
+ALL ROUND25 pools.
+
+The root loss is at most \(4ch_mw_i/W_s\). Its per-output increments fit
+the shared single-missing cap \(w_i/2\), or the double-missing cap \(2w_i\).
+For m>=4 the bounds are \(2w_i/7,w_i/7,6w_i/7\); m=3,d=2 or4 also works
+with bound \(w_i/5\). Sum all roots/channels ONCE per actual row.
+Every invalid-block resource is shared by actual target and actual cycle,
+with all unchanged baselines retained. This constructs an actual common
+residual flow and verifies the selected cuts (36.4)/(36.5).
+
+The theorem's baseline is exactly the normalized selected R21 table;
+both actual rows of each selected R25 group are assigned jointly once.
+Already admitted R25 traffic cannot be omitted while being frozen.
+Additional frozen traffic or previously spent caps require the general
+current-capacity ledger and are not automatically covered.
+
+## 37.2 Induced C5 and deficient triangle progress
+
+An induced old odd cycle of length q-1>=5 forces root word
+\((1,0^{q-4},1,\eta,\theta)\) on its new actual R.
+For q=6 exactly two borrowed blocks are usable; for q>=8 exactly one.
+Therefore all such collision traffic is automatically sparse, without
+assuming matching-complete neighbors or a legal same-root escape.
+
+A triangle collision with at least one borrowed endpoint missing from
+the root has a C4 word with a zero, hence at most two usable blocks:
+it too is automatically sparse. These are exactly d=2,3 triangle
+collisions. This includes the R36 m=3,d=3,c=3 local exception.
+Dense triangles must have d=4; their restoration still requires the
+remaining matching-complete-neighbor hypothesis.
+
+More generally, a root nonneighbor on R eliminates two indexed blocks.
+Thus \(q\le2m-1\) and any root nonneighbor imply sparse reserve, including
+some chorded long old cycles. This is a structural local test, not an
+assumed joint Hall inequality.
+
+## 37.3 Exact failed local forcing route
+
+For e>=2, m=3e-1, use induced old \(C=(v,x,a,b,y)\), matching p plus an
+alternating induced path D on 2m-2 vertices. v sees only D's endpoints;
+x,a,b see every matching vertex; y sees only p. Retain e singly bridged
+C6s and four singly bridged induced odd satellites.
+Then
+\[
+r_C=4m-4,\quad D=4m+16=12(e+1),\quad K=W=1.
+\]
+The entire row has exactly four true collision outputs, all at v,p,
+but no legal root-v output at any other matching pair. Original K=1
+does not force the proposed q. The induced reserve above handles this
+local obstacle without requiring q.
+
+The dense variant adds chords va,vb and both v-p edges; take e>=3,
+m=3e-3. Then \(r_C=4m-6,\ D=4m+24,\ K=W=1\), still exactly four
+collisions and no same-root exit. Its actual C6 word is 111111.
+The other cyclic neighbor y remains non-universal.
+Both examples have direct pool slack and other-root outputs; they refute
+a local forcing inference, not unrestricted joint Hall. They are not the
+round's saturated competition endpoint.
+
+## 37.4 Genuine saturated long-old-cycle augmentation
+
+For t>=1 set \(B=5t+1,\ m=4t,\ N=8t-1\).
+Take \(U=C_N\), B disjoint K8 blocks completely F-joined to U, and four
+single-bridge C5 satellites. There are \(48t+27\) vertices.
+
+Every R25 source uses U and all four satellites. Each K8 carries either
+one actual directed C8 or two actual directed C4s. There are
+\(6300^B2^4\) groups, including \(5040^B2^4\) all-Hamilton groups.
+In a Hamilton pool,
+\[
+\Phi=4B/7,\quad w=1/(16B),\quad r_C=2m-4,\quad
+D=20m+16=16B,\quad K=W=1.
+\]
+Every column has 16B qualified old inverses, all with consumed C7,
+so its old load is exactly one. Any split block increases Phi; every
+inverse in a split pool has K<1. All such pools have zero qualified I load.
+
+Each affected row has exactly four pool outputs across four actual groups.
+Choose an interior U matching pair q avoiding both U neighbors of its root,
+one cross pattern, and both mixed-C8 directions. With h=2/N, withdraw hw
+from each of the four pool edges and add 2hw to each mixed edge.
+The row loses/gains 4hw once. At each mixed column only the two original
+old directions can be increased, sharing total increment 4hw.
+
+The mixed word has six ones and two consecutive zeros. Four borrowed blocks
+are invalid; protecting every formal unchanged inverse gives baseline
+at most \(1-8w\), so the new load is below one. The exact other K gates are
+\[
+K'=(5m-6)/(4B)<1,\qquad K''=(m+16)/(4B)<1,
+\]
+with G counts \(r'=2m+6,\ r''=6m-16\).
+Thus the exact mixed load is \((2+4h)w\).
+Its remaining matching root degree is four, so it is outside all R25 pools.
+
+Every Hamilton pool finishes at one, split pools at h, all old rows at one,
+and all new actual rows at one. This covers ALL qualified R21 and ALL R25
+rows on the graph, every tour/partition and spectator direction.
+Direct addition genuinely fails: a whole Hamilton group has zero initial
+residual for demand two. This explicit short residual augmentation succeeds
+with all legal I edges. It is not the main graph inequality.
+
+The same clique-block calculation works for even q>=8 when
+\(B=[m(q-3)+4]/(q/2)\) is integral. The q=6 uniform saturation attempt
+fails modulo three; that is only a failed parameterization.
+
+## 37.5 First remaining obligation and evidence
+
+The remaining actual-cycle problem has \(b_R>(1-h)|R|\) and a collision
+root lacking the two matching-complete cyclic neighbors, or a remaining
+m=3,d=3 dense long-cycle root. The dense C5 example shows K=1 does not
+force a same-root exit, but does not exclude other-root or cross-row
+augmentation. Establish shared exits/relays for the full actual current
+table, or exhibit a genuine deficient cut with ALL legal I edges u=1.
+A fixed-cap or preclear-cut failure is not enough.
+
+General F, k=3, unhandled residual paths and all other negative sources
+are still open. The old R35 K4 and R36 cone/direct-slack witnesses are not
+counted as new endpoints.
+
+Evidence includes analytic proofs, exploratory derivations, a fresh
+independent verifier, named actual-F rational diagnostics and complete
+reproduction data. The 75-vertex diagnostic verifies saturated, split and
+mixed targets; 47/55-vertex diagnostics verify the two local C5 obstructions.
+These finite checks are not infinite proofs.
+
+The primary agent directly read current #20–#26 bodies, appendices and
+comments; no newer item was present at the checks. Valid residual ROUND16
+status/numerator corrections are recorded in the issue audit.
+**Lean/Lake/CI were not run.** Narayanan01.lean is unchanged and #20 stays
+open. No main, CRIM, Draft PR #5, issue reply/closure, reset, force-push or
+unrelated external contact is part of this round.
+
+---
+
+
+# ROUND36 handoff — 2026-12-04 (historical; continued in ROUND37)
 
 Research branch: narayanan-01-20261201. Starting actual remote/local HEAD:
 a97010718ab3c9b8600b41ffe8529f49418384ef.

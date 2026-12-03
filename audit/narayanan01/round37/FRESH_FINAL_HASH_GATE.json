@@ -1,0 +1,34 @@
+{
+  "gate": "independent final manuscript whitespace-only hash gate",
+  "status": "passed",
+  "exit_code": 0,
+  "archive": {
+    "path": "audit/narayanan01/round37/REVIEWED_MANUSCRIPT.json",
+    "sha256": "933194b33da43d770abab2484b178eb6fe71d9c302c19ba93e537fac0338fa6e",
+    "expected_sha256_matched_before_decoding": true,
+    "decoded_content_encoding": "UTF-8",
+    "decoded_content_sha256": "4f2e1ecfedb1b044c9146551626fe20e0b6cc4650c74b836fa8dae7a6ff0e231",
+    "decoded_content_bytes": 32274,
+    "decoded_content_ends_in_exactly_two_LF": true
+  },
+  "final_manuscript": {
+    "path": "research/NARAYANAN_01_ROUND37.md",
+    "sha256": "b959cf1e39643eb8d3c81a19d8dcc75b6e82f5b120c7d77fd0769a9c87c84e86",
+    "bytes": 32273,
+    "ends_in_exactly_one_LF": true
+  },
+  "byte_comparison": {
+    "final_equals_prior_without_last_byte": true,
+    "removed_bytes_count": 1,
+    "removed_byte_hex": "0a",
+    "all_other_bytes_identical": true
+  },
+  "frozen_evidence_sha256_unchanged": {
+    "FRESH_VERIFICATION.md": "e9e42257cd1e7e6dd0351badcae0cd904ad41df8bc9d0c1e6a7bc3e83f850d9a",
+    "FRESH_EXECUTION_RECORD.json": "dcaeb8c1e4d2dd4355196df3e9eab320859a823d758ecb65b03f437bb4da8446"
+  },
+  "mathematical_text": "Unchanged. The only change is deletion of one trailing LF byte from the exact previously reviewed manuscript.",
+  "mathematical_diagnostics_rerun": false,
+  "Lean_Lake_CI_run": false,
+  "scope": "This gate transfers the prior version-specific mathematical review to the byte-identical mathematical text at the final hash. It is not a new mathematical proof or rerun."
+}
