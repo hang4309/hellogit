@@ -1,0 +1,15 @@
+ROUND38 independent verification. Only FRESH_* artifacts written by this verifier.
+Initial commands: sha256sum skill; skills.read; pwd; git status --short; rg --files selected definitions; Python SHA256 freeze. All exited 0.
+Initial independent checker run: python audit/narayanan01/round38/FRESH_actual_graph_check.py; exited 1 at reporting max(empty histogram) for a root-u0 split pool with zero structurally usable inverses. All preceding mathematical assertions had held. Fixed reporter to allow None and strengthened generic pool recognition to test retained odd inducedness. No author file changed.
+Independent actual graph checker corrected run: exit 0, elapsed 20.376 s. n67 residual 1241/903 and 72 outside columns; n77 r1 residual 24055/15428 and 184 outside columns; n77 r6 residual 12315/7714 and 176 outside columns.
+Public diagnostic reruns: python FRESH_author_many_diagnostic_copy.py > FRESH_author_many_stdout.json and python PERTURBED_focused_diagnostic.py > FRESH_author_perturbed_stdout.json both exit 0. Their full JSON results exactly equal the frozen author results. No author artifact was rewritten.
+Main frozen handoff SHA256 verified as 4239794ff870e889ce071feb0805ebf648aae969aa4d9e784fa01bb90a86af26 before read.
+Environment/final input-recheck command: lean_path=None, lake_path=None, HEAD=eabf2d633bbf2084b5e18d83377278a647925631, tracked diff empty. Exit 1 from strict initial-artifact hash assertion: MANY_FAULTS_REVIEW.md changed from 06e46b38... to 2cbdd964...; reported immediately to parent and contributor before continuing review. Follow-up complete hash scan recorded all drift in FRESH_input_hashes.json.
+Main v2 exact diff: only explicit 0<=h_t<=1 and corrected 31-signature / 11-triple label. Archived v1 text SHA256 matches original full manuscript. Both findings resolved.
+Many-fault report drift resolved: final first434 lines / 18738bytes hash exactly to initial report; 1432 bytes only appended; final full report reread and appended numbers match public rerun JSON.
+Final main, HANDOFF, research status, support report, archived v1, and cap-review hashes checked with assertions: exit0. HEAD unchanged; tracked changes limited to HANDOFF.md and research/NARAYANAN_01_STATUS.md. Lean/Lake/CI not run; no remote mutation.
+Principal commands:
+python audit/narayanan01/round38/FRESH_actual_graph_check.py
+python audit/narayanan01/round38/FRESH_author_many_diagnostic_copy.py > audit/narayanan01/round38/FRESH_author_many_stdout.json
+python audit/narayanan01/round38/PERTURBED_focused_diagnostic.py > audit/narayanan01/round38/FRESH_author_perturbed_stdout.json
+python3 audit/narayanan01/round38/FRESH_CAP_DIAGNOSTIC.py --max-q 18 > audit/narayanan01/round38/FRESH_CAP_RESULTS.json

@@ -1,4 +1,195 @@
-# ROUND37 live handoff — 2026-12-04 (UTC+8)
+# ROUND38 live handoff — 2026-12-04 (UTC+8)
+
+Research branch: narayanan-01-20261201. Actual remote/local starting HEAD:
+eabf2d633bbf2084b5e18d83377278a647925631.
+
+The only target is the symmetric 0/1 inequality
+\(\operatorname{per}(I+\operatorname{Adj}(G))\ge H(G)\) for arbitrary
+\(n\ge1\), simple undirected G, with \(F=\overline G\).
+H counts directed Hamilton vertex orderings, reversal separately,
+without a last-to-first condition. **The main conjecture remains open.**
+
+Read [ROUND38](research/NARAYANAN_01_ROUND38.md), especially §§2–3,6–10,
+and its [evidence](audit/narayanan01/round38/README.md), then ROUND37
+§§3–9, ROUND36 §§2–5, and ROUND21/25. Earlier handoffs below are
+historical checkpoints. Their first-gap descriptions are superseded
+only where the current theorem explicitly supplies a result.
+
+## 38.1 Exact selective withdrawal with independently proved exits
+
+Normalize every complete original-K-qualified actual I row once:
+\(f_{st}=\beta_{st}/W_s\), row sum one. Full current column load is H_t,
+including frozen competitors. Proposed new flow satisfies
+\(0\le h_t\le1\), with each actual two-direction group sending total two.
+Deduplicate already admitted source directions.
+
+Let A_t be the current weight of independently certified movable edges;
+freeze all other actual edges. The minimum required withdrawal and exact
+local test are
+\[
+\delta_t=(H_t+h_t-1)_+,\qquad
+\delta_t\le h_tA_t.
+\]
+Choose \(x_{st}=(\delta_t/A_t)f_{st}\), with zero withdrawal when delta=0.
+Equivalently, for frozen mass \(B_t=H_t-A_t\),
+\[
+(1-h_t)(1-H_t)\ge h_tB_t.
+\]
+The direct contribution is min(h_t,1−H_t); normalization surplus is not
+another reserve.
+
+At root/channel rho, count actual legal cross patterns kappa(q).
+A type-1 pair gives cap w/2 per actual directed output; a type-0 pair
+gives 2w. Independently outside pairs therefore supply
+\[
+C_\rho=wP_{\rho,1}+4wP_{\rho,0}.
+\]
+Every missing-block resource is shared once by actual target/cycle/block,
+including both old directions and all unchanged baselines. Check
+sum_t h_t f_(rho,t)<=C_rho before certifying the root, then restore
+its combined actual loss once. Matching-complete neighbors are sufficient,
+not necessary: for d=4 one type-1 pair with both patterns already suffices;
+for d=3,m>=4 even one pattern at a type-0 pair suffices.
+
+For previously changed tables, subtract prior claims and include all
+frozen same-spectrum traffic. The family results below start with all
+normalized original-qualified I rows and jointly assign all R25 rows once.
+
+## 38.2 Positive weak traffic can remain frozen
+
+For t>=1 let B=5t+1, m=4t+1, N=8t+1, S=20t+9=4B+5.
+Take U=C_N, B K8 blocks, four singly bridged C5s, and remove u0-z_i
+in r distinct blocks, 1<=r<=B. There are n=48t+29 vertices.
+
+All induced odd supports >=5 are still U and the satellites. All R25
+groups number 6300^B 2^4 (C8 or C4+C4 in each block); Hamilton groups
+number 5040^B 2^4. Original K excludes every split-pool inverse.
+
+For every Hamilton group, all tours and spectator directions, exact
+complete-row normalization gives total direct residual
+\[
+\mathcal R_1=2-\frac{13}{S}
++\frac{r(61S-44)}{5S(S-1)(2S-1)}<2.
+\]
+At v!=u0 the dense weak-neighbor load is r/(S−1); when r=B it tends
+to 1/4. Freeze all of it. At u0 freeze the sparse defective cycles.
+The actual H/A ledger proves delta<=hA, h=2/N. Changed rows restore
+their summed four-pool loss over eight legal outside outputs.
+A shared mixed column has full unchanged baseline <=1−4w and only
+two increased old directions, together adding <=hw. Thus all original
+qualified R21 rows and all R25 rows coexist. It is a genuine group
+deficit with selective repair, not merely an admissibility check.
+
+## 38.3 Four faults per block require moving weak edges and admit a strict repair
+
+For t>=1 set
+\[
+m=4t,\quad B=5t,\quad N=8t-1,\quad S=20t+4=4B+4.
+\]
+In every K8 choose four marked vertices Z_i and delete all u0-Z_i joins.
+The graph has n=48t+19. The same complete R25 support/selector
+classification holds; no new induced long odd cycle is omitted.
+
+For a Hamilton-pool inverse at v!=u0, borrowed adjacent pair p,
+\[
+e=4-|p\cap Z_i|,\quad
+r_C=2m-4+e,\quad K=(S-e)/(S-4)\ge1,
+\]
+\[
+D=4(S-e)+2\eta\kappa,\quad W=D/[4(S-4)],\quad f=1/D.
+\]
+Here kappa counts marked vertices two actual cyclic steps from v in
+the old C7, and eta is one exactly when v misses the D_v-partner of u0.
+Eta=0 precisely at v=u0±2. The double-G correction must not be dropped.
+At v=u0 only actual usable inverse blocks remain; with a=|p∩Z_i|,
+K=W=(S−a)/(S−4), D=4(S−a).
+All satellite channels are inactive. Every split pool has K<1 in all
+inverse channels, because its 7Phi rises by at least 16/3>4.
+
+Choose alternating Z/non-Z actual C8 tours in every block. Every occupied
+column then has only weak-neighbor old edges, with dense b_R=8:
+\[
+H_0=0,\quad H_{\pm2}=(S-4)/(S-3),\quad
+H_{\rm gen}=(2S-8)/(2S-5).
+\]
+The entire group has residual
+\[
+\mathcal R_4=1+\frac{3(N-3)}{2S-5}+\frac2{S-3}<2,
+\]
+\[
+2-\mathcal R_4=
+\frac{4S^2+27S-127}{5(S-3)(2S-5)}>0.
+\]
+Thus freezing every weak edge fails even for nonuniform insertion.
+This is a restricted-design deficit, not an unrestricted Hall failure.
+
+At v!=u0, the two type-1 U matching pairs are disjoint, so one avoids u0.
+Both actual old cyclic neighbors see that pair's endpoints, even if weak.
+Its two cross patterns and two directions give four legal outside outputs,
+with remaining root degree three. At v=u0 the actual cyclic neighbors
+are unmarked and matching-complete; choose type1 for d=2,4 and type0 for
+d=3. Four legal outside outputs again result.
+
+All weak edges now have an independently proved exit. Use A=H and
+lambda_t=delta_t/H_t<=h=2/N. Sum the four pool withdrawals of each actual
+row before dividing its loss among the four outputs.
+Every mixed column has one unique mixed C8 and one unique two-U borrowed
+pair. Exactly the original two old directions can be increased. Protecting
+ALL unchanged formal baselines gives
+\[
+H_{\rm final}\le1-4w+2hw<1,\qquad w=1/(16B).
+\]
+This proves a common table for ALL original-K-qualified R21 rows and ALL
+R25 rows, all 6300^B 2^4 groups, all tours, partitions and directions.
+The repair is same-root; necessity of other-root or intermediate-pool
+augmentation is not established by this family.
+
+## 38.4 First remaining obligation
+
+For independently preallocated actual outside root capacities C_rho,
+the exact chosen-recipe withdrawal cut is
+\[
+\sum_{t\in Z}\delta_t\le
+\sum_\rho\min\{C_\rho,\sum_{t\in Z}h_tf_{\rho t}\}
+\quad(Z\subseteq\text{actual pool columns}).
+\]
+The first unproved universal step is to supply enough real, qualified,
+normalized exits to satisfy this bound beyond the common-fault-vertex
+and local-deficit cases. K>=1 alone does not force such an exit.
+
+Failure of this chosen-root cut still allows another root/channel,
+other legal I edges, or an intermediate pool. The unrestricted u=1
+cut remains (36.5)/(38.36); no deficient actual u=1 cut is claimed.
+General F, remaining m=3 cases, k=3, other negative sources and
+nonempty residual paths are unresolved. Neither this selected-source
+theorem nor R37 nor the R36 general criterion proves the main inequality.
+
+## 38.5 Evidence, issues and publication limits
+
+The actual n=67 diagnostic yields group residual1241/903 and deficit565/903.
+It checks 3,600 old-direction records, 31 local signatures (11 distinct
+K/D/W triples), and 124 shared outside columns against every qualified
+inverse; each has exactly two increased directions. Named n=77 one-fault
+graphs have residuals24055/15428 and12315/7714. These are finite diagnostics,
+not the unbounded proofs. Fresh independent code/review and its exact
+hashes and findings are preserved in the evidence directory.
+
+Fresh review found an omitted h_t<=1 domain restriction in the first
+combined manuscript; it is now explicit. The old text and correction
+are retained in REVIEWED_MANUSCRIPT_v1.json. Neither graph family was
+affected, since h=2/N<1 throughout.
+
+The primary agent personally read current #20–#26 bodies, appendices and
+comments and checked for new items. No newer issue/comment was present.
+Existing valid repairs remain; no scope-correction audit is counted as
+the mathematical endpoint. Issue #20 remains open.
+**Lean/Lake/CI were not run; lean and lake were unavailable on PATH.**
+No main, CRIM, Draft PR #5, issue reply/closure, reset, force-push or
+unrelated external contact is part of this round.
+
+---
+
+# ROUND37 historical handoff — 2026-12-04 (UTC+8)
 
 Research branch: narayanan-01-20261201. Actual remote/local starting HEAD:
 5e092666c464e0a037bc4f7171c4aeac1610178e.

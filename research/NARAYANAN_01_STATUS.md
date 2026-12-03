@@ -1,8 +1,50 @@
 # Current continuation index — 2026-12-04 (UTC+8)
 
-The arbitrary-\(n\) symmetric 0/1 Narayanan inequality is unfinished. Current work is recorded in [ROUND37](NARAYANAN_01_ROUND37.md) and the latest [HANDOFF](../HANDOFF.md). The older checkpoints below are retained as historical evidence.
+The arbitrary-\(n\) symmetric 0/1 Narayanan inequality is unfinished. Current work is recorded in [ROUND38](NARAYANAN_01_ROUND38.md) and the latest [HANDOFF](../HANDOFF.md). The older checkpoints below are retained as historical evidence.
 
-## ROUND37: current structural bridge and saturated long-cycle result
+## ROUND38: current selective ledger and dense weak-neighbor repair
+
+Current proof: [ROUND38](NARAYANAN_01_ROUND38.md);
+[evidence](../audit/narayanan01/round38/README.md).
+
+With full current H_t, actual new 0<=h_t<=1, and independently certified
+movable load A_t, withdraw only delta_t=(H_t+h_t−1)_+.
+The exact local test is delta_t<=h_t A_t. All actual row losses across
+pools are restored once using legal pattern counts and shared actual
+missing-block caps. Matching-complete neighbors are no longer necessary
+when one certified safe matching pair exists.
+
+An unbounded one-fault-per-block family (B=5t+1,m=4t+1) has whole-group
+direct residual below two, even when every K8 is defective. Dense weak
+load tends to one quarter and can remain frozen; exact normalization
+and the good-edge proportions pay for minimal selective withdrawal.
+
+A stronger four-fault-per-block family (B=5t,m=4t,n=48t+19) has alternating
+tour groups whose every occupied incoming I edge is weak and dense.
+Their entire direct residual is
+R=1+3(N−3)/(2S−5)+2/(S−3)<2, S=20t+4,N=8t−1.
+Freezing all weak edges fails even with nonuniform new placement.
+A type-1 U pair avoiding the common missing-join vertex supplies four
+actual exits for every noncenter old root; center cases use type1/type0.
+Every mixed output protects the full formal baseline <=1−4w and shares
+its increment across exactly two old directions, total <=2hw.
+All original K-qualified R21 rows and all R25 rows coexist, for every
+actual tour, partition and retained direction.
+
+Original K and complete W are distinguished: the exact D includes
+the double-G correction 2eta*kappa. No new induced long odd support
+is created by the shared fault vertex. Full source counts remain
+6300^B 2^4 groups. The n=67 exact diagnostic gives residual1241/903,
+deficit565/903; finite scripts are not proofs of the unbounded result.
+
+First unproved: outside the new structural cases, obtain actual shared
+root capacities satisfying (38.35), or use other roots/channels or genuine
+intermediate pools in the full (36.4) network. No deficient unrestricted
+u=1 cut is claimed. The new construction does not prove that a relay is
+necessary. General F, k=3, remaining residual paths and the main conjecture
+remain open. Lean/Lake/CI were not run.
+
+## ROUND37: historical structural bridge and saturated long-cycle result
 
 Current proof: [ROUND37](NARAYANAN_01_ROUND37.md);
 [evidence](../audit/narayanan01/round37/README.md).

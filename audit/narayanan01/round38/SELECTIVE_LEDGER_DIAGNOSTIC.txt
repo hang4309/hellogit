@@ -1,0 +1,32 @@
+Shared cyclic resource diagnostics (w_R = 1 before normalization)
+q=4: words=16, max_claimants=1, max_baseline_plus_lower_caps/formal_budget=1
+q=6: words=64, max_claimants=2, max_baseline_plus_lower_caps/formal_budget=1
+q=8: words=256, max_claimants=2, max_baseline_plus_lower_caps/formal_budget=1
+q=10: words=1024, max_claimants=2, max_baseline_plus_lower_caps/formal_budget=1
+q=12: words=4096, max_claimants=2, max_baseline_plus_lower_caps/formal_budget=1
+C6 word 110110: usable_blocks=[1, 2, 4, 5], invalid_block_0_claimants=[1, 5], shared_charge=2, resource=2, naive_unshared_charge=4
+
+Uniform weak-pair thresholds (W_s = 1, w_i = 1)
+m=3, h=2/5: d2_loss_bound=8/5, one_complete_type1_pair_cap=2, d3_loss_bound=not claimed: no type-0 pair, one_type0_pattern_cap=4, d4_loss_bound=8/5
+m=4, h=2/7: d2_loss_bound=16/7, one_complete_type1_pair_cap=2, d3_loss_bound=24/7, one_type0_pattern_cap=4, d4_loss_bound=8/7
+m=5, h=2/9: d2_loss_bound=16/9, one_complete_type1_pair_cap=2, d3_loss_bound=8/3, one_type0_pattern_cap=4, d4_loss_bound=8/9
+m=9, h=2/17: d2_loss_bound=16/17, one_complete_type1_pair_cap=2, d3_loss_bound=24/17, one_type0_pattern_cap=4, d4_loss_bound=8/17
+m=20, h=2/39: d2_loss_bound=16/39, one_complete_type1_pair_cap=2, d3_loss_bound=8/13, one_type0_pattern_cap=4, d4_loss_bound=8/39
+Exceptional d2,m4,c2: 16/7 > 2; W_s >= 8/7 restores the two-pattern bound.
+
+Local-deficit controls
+type0_pairs=1: adjacency_patterns=16, missing_threshold=1, at_least_one_legal_pattern_verified
+type0_pairs=2: adjacency_patterns=256, missing_threshold=3, at_least_one_legal_pattern_verified
+type0_pairs=3: adjacency_patterns=4096, missing_threshold=5, at_least_one_legal_pattern_verified
+type0_pairs=4: adjacency_patterns=65536, missing_threshold=7, at_least_one_legal_pattern_verified
+
+Exact rational insertion-cap controls (arithmetic, not graph witnesses)
+H=1, A=1, exact_max_insertion=1
+H=1, A=4/5, exact_max_insertion=0
+H=19/20, A=4/5, exact_max_insertion=1/4
+H=0, A=0, exact_max_insertion=1
+Omitting frozen mass falsely accepts: true_delta=2/5, good_withdrawal_cap=8/25, omitted-frozen_delta=1/5.
+
+Joint root-cap arithmetic control (not an actual-F witness)
+Each singleton: 1/10 <= 1/10; two-column set: 1/5 > 3/20.
+All listed assertions completed; the analytic report supplies the unbounded proof.
