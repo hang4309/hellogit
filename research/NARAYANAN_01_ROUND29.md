@@ -90,7 +90,7 @@ Combining (29.1) and (29.2), a simple sufficient graph-structural gate is
 \]
 This is a strict unbounded group-flow theorem. It is not a rephrasing of a Hall condition: it gives an explicit source-row flow and a computable lower bound on the residual capacities from G-cross-edges.
 
-## 4. WITHDRAWN AS ROUND25 SOURCE: formal C5/C4 complete-F-join calculation (creates F-triangles)
+## 4. [ROUND34 RESTORATION] C5/C4 complete-F-join candidate (ambient F-triangles permitted)
 
 The following family realizes the mechanism and has unbounded order.
 
@@ -250,7 +250,7 @@ m(q_R-3)\ge2q_R-10+\frac{11}{2}(q_R-1)\Phi(E)
 The same source-domain is already covered by ROUND25/27; ROUND30 improves preservation of old I flow on successful groups. Full details: [NARAYANAN_01_ROUND30.md](NARAYANAN_01_ROUND30.md).
 
 
-## 10. Round-33 admissibility correction — C5/C4 witness withdrawn
+## 10. [WITHDRAWN BY ROUND34] Round-33 admissibility correction — C5/C4 witness withdrawn
 
 The explicit C5/C4 complete-F-join construction in §4 is **not an admissible ROUND25 zero-domino source**. ROUND25 §2 requires F to have no triangles. A complete F-join between Q and a C4 R creates a triangle \(v-a-b-v\) for every \(v\in Q\) and every F-edge ab of R. Therefore the displayed saturated-column family and its claimed ROUND29 graph-theorem witness are withdrawn as source examples. The abstract aggregate residual estimate and two-orientation group-flow lemma remain valid conditional statements for admissible source groups. See ROUND33 §2.
 
