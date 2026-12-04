@@ -5267,6 +5267,14 @@ partitions with the actual e-circle. Reversals remain separate.
 
 Research proof: research/NARAYANAN_01_ROUND56.md
 Evidence/arithmetic/issue intake: audit/narayanan01/round56/README.md
+Exact symbolic checker/output: audit/narayanan01/round56/check_symbolic.py and
+symbolic_output.json (same script body executed locally; all assertions passed).
+R56 proof commits: 3726d7bdc0ee8259fad89200b049076e32786acf and correction
+2998fec771c89ba6723fc276f8bb6415ab43bd32. R56 audit/checker commits:
+996e2502b3c0c0705be2176a89a89297793d55af, 63924216ee99392026a55d2014cdd988cd6ffa22,
+99072ff91324212cb33e6cb1e74fe90c84b10093, bcdbda9ea0371670a1d19dc16396f6c16e727d97,
+and final audit index 7499c3dea44239e54e06f90f68ece330c8fa97f7. R56 handoff
+commits: d7881e38ac7ab9a1d283569be83972074794ffe6 and c4ce6b17f3cdb75b833f7bec2b0a7ad4c1ac4b24.
 
 The new normalization is
 A3=(5e-4)/(2(e-1))=5/2+1/(2(e-1)), with
