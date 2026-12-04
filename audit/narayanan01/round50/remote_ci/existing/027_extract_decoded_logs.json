@@ -1,0 +1,17 @@
+{
+  "tool": "exec_command",
+  "args": {
+    "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nfrom datetime import datetime, timezone\nimport json,hashlib\nbase=Path('/workspace/scratch/99666618df81/open-math-research/audit/narayanan01/round50/remote_ci/existing')\nmanifest=[]\nfor p in sorted(base.glob('*_logs.json')):\n data=json.loads(p.read_text())\n content=data['result']['structuredContent']['content']\n raw=content.encode('utf-8')\n target=base/(data['label']+'.log')\n target.write_bytes(raw)\n manifest.append({'response_record':p.name,'log_file':target.name,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'job_id':data['args']['job_id'],'retrieved_at':data['ended_utc']})\n(base/'decoded_logs_manifest.json').write_text(json.dumps({'created_utc':datetime.now(timezone.utc).isoformat(),'logs':manifest},indent=2)+'\\n')\nprint(json.dumps(manifest,indent=2))\nPY",
+    "workdir": "/workspace/scratch/99666618df81/open-math-research/audit/narayanan01/round50/remote_ci/existing",
+    "max_output_tokens": 2200
+  },
+  "started_utc": "2026-12-04T10:04:02.637Z",
+  "ended_utc": "2026-12-04T10:04:02.866Z",
+  "result": {
+    "chunk_id": "2b436f",
+    "wall_time_seconds": 0.00003289,
+    "exit_code": 0,
+    "original_token_count": 448,
+    "output": "[\n  {\n    \"response_record\": \"013_r45_job_144969265473_logs.json\",\n    \"log_file\": \"r45_job_144969265473_logs.log\",\n    \"bytes\": 32896,\n    \"sha256\": \"657c704e7d13ea4167d9c277cd4b6d9ad0bae196fa3bf7920e7d636a44c0d345\",\n    \"job_id\": 144969265473,\n    \"retrieved_at\": \"2026-12-04T10:03:17.400Z\"\n  },\n  {\n    \"response_record\": \"014_r46_job_144969265340_logs.json\",\n    \"log_file\": \"r46_job_144969265340_logs.log\",\n    \"bytes\": 33514,\n    \"sha256\": \"2b1daf035e26d7ba9116006ed0808753efe583a102187ba022612c4c9fe0ddb7\",\n    \"job_id\": 144969265340,\n    \"retrieved_at\": \"2026-12-04T10:03:17.494Z\"\n  },\n  {\n    \"response_record\": \"015_r47_job_144969264866_logs.json\",\n    \"log_file\": \"r47_job_144969264866_logs.log\",\n    \"bytes\": 36434,\n    \"sha256\": \"4fdfc0748902e46dc7678b987c0e3deb97261fa4d076b0f5f212ef9543ff6ff1\",\n    \"job_id\": 144969264866,\n    \"retrieved_at\": \"2026-12-04T10:03:17.463Z\"\n  },\n  {\n    \"response_record\": \"016_r48_job_144969264955_logs.json\",\n    \"log_file\": \"r48_job_144969264955_logs.log\",\n    \"bytes\": 44183,\n    \"sha256\": \"03b8ab8f7d67f4b956120f4ecd1b87feb26561fd604fd5c4f59ef1591011d40f\",\n    \"job_id\": 144969264955,\n    \"retrieved_at\": \"2026-12-04T10:03:17.519Z\"\n  },\n  {\n    \"response_record\": \"025_research_job_144969265218_logs.json\",\n    \"log_file\": \"research_job_144969265218_logs.log\",\n    \"bytes\": 40525,\n    \"sha256\": \"075a5f350d35179956ee8ddc01a34c62ba77b3dca3a7bbdb4172f5f47454888a\",\n    \"job_id\": 144969265218,\n    \"retrieved_at\": \"2026-12-04T10:03:42.814Z\"\n  },\n  {\n    \"response_record\": \"026_r49_job_144969264748_logs.json\",\n    \"log_file\": \"r49_job_144969264748_logs.log\",\n    \"bytes\": 41280,\n    \"sha256\": \"34a1ef0e6f250fec6e3c8269615213417b04905c95a7183da8153a10afdaa15f\",\n    \"job_id\": 144969264748,\n    \"retrieved_at\": \"2026-12-04T10:03:43.306Z\"\n  }\n]\n"
+  }
+}

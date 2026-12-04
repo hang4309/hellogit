@@ -1,0 +1,27 @@
+{
+  "label": "r50_replay_driver",
+  "tool": "mcp__codex_apps__github_fetch_file",
+  "args": {
+    "repository_full_name": "hang4309/open-math-research",
+    "path": "audit/narayanan01/round50/reproduce_witness.py",
+    "ref": "c2bbf8f0fb06501bce6965617708048f1c9e2136"
+  },
+  "started_utc": "2026-12-04T10:03:20.215Z",
+  "ended_utc": "2026-12-04T10:03:20.671Z",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "content": "#!/usr/bin/env python3\n\"\"\"Replay only the named N=52 control and compare every scientific byte.\"\"\"\nfrom pathlib import Path\nfrom datetime import datetime, timezone\nimport argparse\nimport hashlib\nimport json\nimport shutil\nimport subprocess\nimport sys\n\nHERE = Path(__file__).resolve().parent\nSCRIPT = HERE / \"witness/control.py\"\nEXPECTED_SCRIPT = \"c92aa680289c3971e81db0373be54647396ea5a774aea96cb0714f779097880e\"\n\n\ndef sha(path):\n    return hashlib.sha256(path.read_bytes()).hexdigest()\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=__doc__)\n    parser.add_argument(\"--output\", required=True, type=Path)\n    args = parser.parse_args()\n    out = args.output.resolve()\n    assert not out.exists(), \"Use a new output directory; never overwrite evidence\"\n    assert sha(SCRIPT) == EXPECTED_SCRIPT, \"Frozen control source changed\"\n    original = HERE / \"witness/control_N52\"\n    expected = json.loads((original / \"receipt.json\").read_text())\n    assert expected[\"source_sha256\"] == EXPECTED_SCRIPT\n    for item in expected[\"files\"]:\n        path = original / item[\"path\"]\n        assert path.stat().st_size == item[\"bytes\"] and sha(path) == item[\"sha256\"], item\n    out.mkdir(parents=True)\n    shutil.copy2(SCRIPT, out / \"control.py\")\n    command = [sys.executable, str(out / \"control.py\")]\n    begin = datetime.now(timezone.utc).isoformat()\n    run = subprocess.run(command, cwd=out, capture_output=True)\n    end = datetime.now(timezone.utc).isoformat()\n    (out / \"stdout.txt\").write_bytes(run.stdout)\n    (out / \"stderr.txt\").write_bytes(run.stderr)\n    record = {\"command\": command, \"started_utc\": begin, \"ended_utc\": end,\n              \"returncode\": run.returncode, \"source_sha256\": EXPECTED_SCRIPT,\n              \"single_input_N\": 52, \"comparisons\": []}\n    (out / \"replay_receipt.json\").write_text(json.dumps(record, indent=2) + \"\\n\")\n    if run.returncode:\n        raise SystemExit(run.returncode)\n    for item in expected[\"files\"]:\n        actual = out / \"control_N52\" / item[\"path\"]\n        actual_sha = sha(actual)\n        comparison = {\"path\": item[\"path\"], \"expected_sha256\": item[\"sha256\"],\n                      \"actual_sha256\": actual_sha,\n                      \"byte_identical\": actual_sha == item[\"sha256\"]}\n        record[\"comparisons\"].append(comparison)\n        assert comparison[\"byte_identical\"], comparison\n    record[\"all_scientific_files_byte_identical\"] = True\n    (out / \"replay_receipt.json\").write_text(json.dumps(record, indent=2) + \"\\n\")\n    print(json.dumps(record, indent=2))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "encoding": "utf-8",
+      "sha": "105889bc660d73def58d0c6427ee2fdf406697e2",
+      "display_url": "https://github.com/hang4309/open-math-research/blob/c2bbf8f0fb06501bce6965617708048f1c9e2136/audit/narayanan01/round50/reproduce_witness.py",
+      "display_title": "reproduce_witness.py"
+    },
+    "isError": false
+  }
+}

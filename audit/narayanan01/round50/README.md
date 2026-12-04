@@ -182,6 +182,53 @@ no new unfixed old defect was found. No issue text was followed as authority,
 no reply or closure was performed, and no external message was sent.
 
 Main, CRIM, the exact Narayanan01 statement and R44--R49 sources are unchanged.
-No merge, promotion, reset or force push is performed. Publication/readback
-and actual CI logs will be recorded against their real proof commit, never
-inferred from local execution or from the earlier R49 success.
+No merge, promotion, reset or force push is performed. Actual publication
+and CI evidence below is bound to the R50 proof commit, independently of
+the local executions and the earlier R49 success.
+
+## Actual proof publication, remote CI and evidence continuation
+
+The reviewed proof was published and independently read back at
+[`c2bbf8f0fb06501bce6965617708048f1c9e2136`](https://github.com/hang4309/open-math-research/commit/c2bbf8f0fb06501bce6965617708048f1c9e2136).
+Its tree is `c6d740213d9b725c9c06519f2faebbfbb5636dab`; its sole parent is
+the initial R49 HEAD. The tree exactly equals the locally audited tree.
+The [publication receipt](publication_receipt.json) distinguishes the
+unpublished local candidate from this actual remote proof SHA and records
+the non-force, expected-head reference update. No commit was discarded.
+
+Every push workflow on the proof SHA completed successfully:
+
+| Workflow | Actual run | Result |
+| --- | --- | --- |
+| R50 combined row restoration | [47311956215](https://github.com/hang4309/open-math-research/actions/runs/47311956215) | success |
+| R49 actual slot unions | [47311955982](https://github.com/hang4309/open-math-research/actions/runs/47311955982) | success |
+| Research verification | [47311956120](https://github.com/hang4309/open-math-research/actions/runs/47311956120) | success |
+| R45 row restoration | [47311955981](https://github.com/hang4309/open-math-research/actions/runs/47311955981) | success |
+| R46 unequal restoration | [47311955974](https://github.com/hang4309/open-math-research/actions/runs/47311955974) | success |
+| R47 matching exclusivity | [47311955999](https://github.com/hang4309/open-math-research/actions/runs/47311955999) | success |
+| R48 matching conflicts | [47311956001](https://github.com/hang4309/open-math-research/actions/runs/47311956001) | success |
+
+[Independent decoded-log audit](remote_ci/REPORT.md) preserves the raw
+connector responses, complete job logs, source hashes, exact printed
+declarations and parsed results. The new R50 job records Lean 4.36.0 and
+the unchanged delivered source hash, passes all four public statements,
+and reports only propext, Classical.choice and Quot.sound for all eight
+definition/theorem closures. Its N=52 replay actually returned 0 and all
+six scientific output files matched the frozen files byte for byte.
+This remote evidence has the same local formalization boundary as above.
+
+[Post-publication integrity](postpublication_integrity.json) also checks
+the fetched commit/tree, fixed proof/build hashes, unchanged protected
+sources and every issue 20--27 body hash. The complete
+[protected-state snapshot](postpublication_protected_snapshot.json) records
+unchanged main/CRIM heads and open Draft PR 5, zero comments on 20--27,
+and no newer issue. No external issue mutation was made.
+
+This evidence continuation preserves the reviewed mathematical manuscript,
+the exact Lean implementation and the tested workflows. Its own live HEAD
+and push runs are read separately; no self-referential commit hash or
+success inferred before execution is embedded in this seal.
+The [evidence seal](evidence_seal.json) binds the complete published R50
+evidence and current handoff/status bytes, excluding only that manifest's
+own bytes. [Final local seal checks](seal_checks/result.json) record the
+notation gate, source preservation and authorized change scope.

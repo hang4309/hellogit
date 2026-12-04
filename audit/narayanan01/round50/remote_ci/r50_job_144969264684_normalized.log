@@ -1,0 +1,578 @@
+Current runner version: '2.338.2'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261111.635
+Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Date: 2026-11-11T01:49:01Z
+Worker ID: {8ad5c703-1184-4d8a-a0a6-0111251bfc97}
+Region: eastus2
+Cloud: Azure
+##[endgroup]
+##[group]Operating System
+Ubuntu
+26.04.1
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-26.04
+Version: 20261129.15.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+##[endgroup]
+##[group]GITHUB_TOKEN Permissions
+Contents: read
+Metadata: read
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Download action repository 'leanprover/lean-action@v1' (SHA:ba3fdfe5c4476c925da13bf11a005ddb47e47aee)
+Getting action download info
+Download action repository 'actions/cache@caa296126883cff596d87d8935842f9db880ef25' (SHA:caa296126883cff596d87d8935842f9db880ef25)
+Complete job name: coupled-row-restoration
+##[group]Run actions/checkout@v4
+with:
+  repository: hang4309/open-math-research
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+##[endgroup]
+Syncing repository: hang4309/open-math-research
+##[group]Getting Git version info
+Working directory is '/home/runner/work/open-math-research/open-math-research'
+[command]/usr/bin/git version
+git version 2.56.1
+##[endgroup]
+Temporarily overriding HOME='/home/runner/work/_temp/cb492efc-bffb-4f08-8d6c-149d74da96f5' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-math-research/open-math-research
+Deleting the contents of '/home/runner/work/open-math-research/open-math-research'
+##[group]Initializing the repository
+[command]/usr/bin/git init /home/runner/work/open-math-research/open-math-research
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/open-math-research/open-math-research/.git/
+[command]/usr/bin/git remote add origin https://github.com/hang4309/open-math-research
+##[endgroup]
+##[group]Disabling automatic garbage collection
+[command]/usr/bin/git config --local gc.auto 0
+##[endgroup]
+##[group]Setting up auth
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+[command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+##[endgroup]
+##[group]Fetching the repository
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +c2bbf8f0fb06501bce6965617708048f1c9e2136:refs/remotes/origin/narayanan-01-20261201
+From https://github.com/hang4309/open-math-research
+ * [new ref]         c2bbf8f0fb06501bce6965617708048f1c9e2136 -> origin/narayanan-01-20261201
+##[endgroup]
+##[group]Determining the checkout info
+##[endgroup]
+[command]/usr/bin/git sparse-checkout disable
+[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+##[group]Checking out the ref
+[command]/usr/bin/git checkout --progress --force -B narayanan-01-20261201 refs/remotes/origin/narayanan-01-20261201
+Switched to a new branch 'narayanan-01-20261201'
+branch 'narayanan-01-20261201' set up to track 'origin/narayanan-01-20261201'.
+##[endgroup]
+[command]/usr/bin/git log -1 --format=%H
+c2bbf8f0fb06501bce6965617708048f1c9e2136
+##[group]Run git rev-parse HEAD
+git rev-parse HEAD
+sha256sum Main.lean Narayanan01.lean Narayanan44RootWord.lean Narayanan45RowRestoration.lean Narayanan46RowRestoration.lean Narayanan47MatchingExclusivity.lean Narayanan48MatchingConflicts.lean Narayanan49MissingSlotUnion.lean Narayanan50CoupledRestoration.lean
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+c2bbf8f0fb06501bce6965617708048f1c9e2136
+97c41d8e7796901625fdc3861a4ef481d466f51ad61a018db3839b51938bc6f7  Main.lean
+7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9  Narayanan01.lean
+8add3c2e212541d4a206eacb403c00dee5d9bd16ee964d9f08f989fcc7df7de8  Narayanan44RootWord.lean
+685751d564150a2a6ec107f55acacf58e20164bbbd8cc98a0fcf0a72dd65ec19  Narayanan45RowRestoration.lean
+c7cd92dca7bde649a52d1c3bd70d0a4e3b9e62570eacc58d08726c7efbef6283  Narayanan46RowRestoration.lean
+968f19c61369cb4539f9f0f5b887f7c2c26aa22f1ae8ef9bde7df87e7a9b0752  Narayanan47MatchingExclusivity.lean
+694037dd45a4348a21d17cb039ad2ef00f03ff971da9d68db7e48fd461e1badc  Narayanan48MatchingConflicts.lean
+9561fe1f886b3f5ca69e4e0c2c6137904386c588770c87ace95e8d77255aa07e  Narayanan49MissingSlotUnion.lean
+33f9219e738025636eef088a2c17fbb5e99e22ce9401c6d1afef6b6bf7522c19  Narayanan50CoupledRestoration.lean
+##[group]Run leanprover/lean-action@v1
+with:
+  build: true
+  build-args: Narayanan50CoupledRestoration
+  test: false
+  lint: false
+  use-mathlib-cache: true
+  auto-config: true
+  mk_all-check: false
+  check-reservoir-eligibility: false
+  leanchecker: false
+  lean4checker: false
+  nanoda: false
+  nanoda-allow-sorry: true
+  axiom-audit: false
+  axiom-audit-allow: propext,Classical.choice,Quot.sound
+  use-github-cache: true
+  lake-package-directory: .
+  reinstall-transient-toolchain: false
+##[endgroup]
+##[start-action display=install elan;id=__leanprover_lean-action.__run]
+##[group]Run : Install Elan
+: Install Elan
+${GITHUB_ACTION_PATH}/scripts/install_elan.sh
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+##[endgroup]
+##[group]Elan Installation Output
+info: downloading installer
+info: downloading https://releases.lean-lang.org/lean4/v4.36.0/lean-4.36.0-linux.tar.zst
+info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.36.0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+##[endgroup]
+
+##[end-action id=__leanprover_lean-action.__run;outcome=success;conclusion=success;duration_ms=14480]
+##[start-action display=Run actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25;id=__leanprover_lean-action.cache-restore]
+##[group]Run actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+with:
+  path: ./.lake
+  key: lake-Linux-X64-f1af3c079dde05193ce999583ed74e58e2896e972355cd12e94ff826c8baeda6-2c0ad9fd8b55c03e39a13f8920031b303fb84ba44ad87f6853a94bcd8a1721cd-c2bbf8f0fb06501bce6965617708048f1c9e2136
+  restore-keys: lake-Linux-X64-f1af3c079dde05193ce999583ed74e58e2896e972355cd12e94ff826c8baeda6-2c0ad9fd8b55c03e39a13f8920031b303fb84ba44ad87f6853a94bcd8a1721cd
+  enableCrossOsArchive: false
+  fail-on-cache-miss: false
+  lookup-only: false
+##[endgroup]
+Cache hit for restore-key: lake-Linux-X64-f1af3c079dde05193ce999583ed74e58e2896e972355cd12e94ff826c8baeda6-2c0ad9fd8b55c03e39a13f8920031b303fb84ba44ad87f6853a94bcd8a1721cd-75b792cf370599aab8a231ac56c29f1f6371277c
+Received 134217728 of 2096296562 (6.4%), 119.7 MBs/sec
+Received 398458880 of 2096296562 (19.0%), 183.7 MBs/sec
+Received 583008256 of 2096296562 (27.8%), 181.1 MBs/sec
+Received 805306368 of 2096296562 (38.4%), 177.8 MBs/sec
+Received 1023410176 of 2096296562 (48.8%), 183.5 MBs/sec
+Received 1207959552 of 2096296562 (57.6%), 174.1 MBs/sec
+Received 1459617792 of 2096296562 (69.6%), 182.7 MBs/sec
+Received 1610612736 of 2096296562 (76.8%), 172.4 MBs/sec
+Received 1828716544 of 2096296562 (87.2%), 176.0 MBs/sec
+Received 2013265920 of 2096296562 (96.0%), 169.9 MBs/sec
+Received 2096296562 of 2096296562 (100.0%), 169.4 MBs/sec
+Cache Size: ~1999 MB (2096296562 B)
+[command]/usr/bin/tar -xf /home/runner/work/_temp/837c6521-c0f2-40a1-84d9-0aa2333d694e/cache.tzst -P -C /home/runner/work/open-math-research/open-math-research --use-compress-program unzstd
+Cache restored successfully
+Cache restored from key: lake-Linux-X64-f1af3c079dde05193ce999583ed74e58e2896e972355cd12e94ff826c8baeda6-2c0ad9fd8b55c03e39a13f8920031b303fb84ba44ad87f6853a94bcd8a1721cd-75b792cf370599aab8a231ac56c29f1f6371277c
+##[end-action id=__leanprover_lean-action.cache-restore;outcome=success;conclusion=success;duration_ms=61103]
+##[start-action display=configure `lean-action`;id=__leanprover_lean-action.config]
+##[group]Run : Configure Lean Action
+: Configure Lean Action
+${GITHUB_ACTION_PATH}/scripts/config.sh
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  AUTO_CONFIG: true
+  BUILD: true
+  TEST: false
+  LINT: false
+##[endgroup]
+##[group]Configure lean-action
+build: true -> will run lake build
+auto-config: true
+    -> will run lake build
+test: false -> will not run lake test
+lint: false -> will not run lake lint
+##[end-action id=__leanprover_lean-action.config;outcome=success;conclusion=success;duration_ms=34]
+##[start-action display=reinstall transient toolchain;id=__leanprover_lean-action.__run_2]
+##[end-action id=__leanprover_lean-action.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+##[start-action display=ensure all files are imported;id=__leanprover_lean-action.mk_all]
+##[end-action id=__leanprover_lean-action.mk_all;outcome=skipped;conclusion=skipped;duration_ms=0]
+##[start-action display=detect mathlib;id=__leanprover_lean-action.detect-mathlib]
+##[end-action id=__leanprover_lean-action.detect-mathlib;outcome=skipped;conclusion=skipped;duration_ms=0]
+##[start-action display=get mathlib cache;id=__leanprover_lean-action.__run_3]
+##[group]Run : Get Mathlib Cache
+: Get Mathlib Cache
+echo "::group::Mathlib Cache"
+# Use cache.mathlib.org unless the workflow sets `MATHLIB_CACHE_GET_URL`.
+# The cache client reads an empty value as a URL, so unset it to get the client's default.
+if [ -z "${MATHLIB_CACHE_GET_URL+x}" ]; then
+  export MATHLIB_CACHE_GET_URL="https://cache.mathlib.org/mathlib4"
+elif [ -z "$MATHLIB_CACHE_GET_URL" ]; then
+  unset MATHLIB_CACHE_GET_URL
+fi
+lake exe cache get
+echo "::endgroup::"
+echo
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+##[endgroup]
+##[group]Mathlib Cache
+Note: curl 8.18 runs parallel downloads without retries.
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 9117 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4
+
+Downloaded: 1 file(s) [attempted 1/9117 = 0%, 93 KB/s]
+Downloaded: 127 file(s) [attempted 127/9117 = 1%, 129 KB/s]
+Downloaded: 192 file(s) [attempted 192/9117 = 2%, 1263 KB/s]
+Downloaded: 307 file(s) [attempted 307/9117 = 3%, 1336 KB/s]
+Downloaded: 414 file(s) [attempted 414/9117 = 4%, 576 KB/s]
+Downloaded: 524 file(s) [attempted 524/9117 = 5%, 1444 KB/s]
+Downloaded: 641 file(s) [attempted 641/9117 = 7%, 1186 KB/s]
+Downloaded: 778 file(s) [attempted 778/9117 = 8%, 210 KB/s]
+Downloaded: 894 file(s) [attempted 894/9117 = 9%, 1342 KB/s]
+Downloaded: 1023 file(s) [attempted 1023/9117 = 11%, 627 KB/s]
+Downloaded: 1141 file(s) [attempted 1141/9117 = 12%, 287 KB/s]
+Downloaded: 1263 file(s) [attempted 1263/9117 = 13%, 121 KB/s]
+Downloaded: 1382 file(s) [attempted 1382/9117 = 15%, 1750 KB/s]
+Downloaded: 1487 file(s) [attempted 1487/9117 = 16%, 530 KB/s]
+Downloaded: 1564 file(s) [attempted 1564/9117 = 17%, 255 KB/s]
+Downloaded: 1643 file(s) [attempted 1643/9117 = 18%, 1093 KB/s]
+Downloaded: 1755 file(s) [attempted 1755/9117 = 19%, 1386 KB/s]
+Downloaded: 1885 file(s) [attempted 1885/9117 = 20%, 181 KB/s]
+Downloaded: 2003 file(s) [attempted 2003/9117 = 21%, 452 KB/s]
+Downloaded: 2103 file(s) [attempted 2103/9117 = 23%, 1830 KB/s]
+Downloaded: 2218 file(s) [attempted 2218/9117 = 24%, 63 KB/s]
+Downloaded: 2319 file(s) [attempted 2319/9117 = 25%, 773 KB/s]
+Downloaded: 2421 file(s) [attempted 2421/9117 = 26%, 463 KB/s]
+Downloaded: 2527 file(s) [attempted 2527/9117 = 27%, 101 KB/s]
+Downloaded: 2638 file(s) [attempted 2638/9117 = 28%, 133 KB/s]
+Downloaded: 2722 file(s) [attempted 2722/9117 = 29%, 1311 KB/s]
+Downloaded: 2795 file(s) [attempted 2795/9117 = 30%, 261 KB/s]
+Downloaded: 2832 file(s) [attempted 2832/9117 = 31%, 140 KB/s]
+Downloaded: 2876 file(s) [attempted 2876/9117 = 31%, 555 KB/s]
+Downloaded: 2932 file(s) [attempted 2932/9117 = 32%, 511 KB/s]
+Downloaded: 3017 file(s) [attempted 3017/9117 = 33%, 519 KB/s]
+Downloaded: 3135 file(s) [attempted 3135/9117 = 34%, 633 KB/s]
+Downloaded: 3255 file(s) [attempted 3255/9117 = 35%, 2509 KB/s]
+Downloaded: 3355 file(s) [attempted 3355/9117 = 36%, 53 KB/s]
+Downloaded: 3461 file(s) [attempted 3461/9117 = 37%, 1564 KB/s]
+Downloaded: 3570 file(s) [attempted 3570/9117 = 39%, 3154 KB/s]
+Downloaded: 3690 file(s) [attempted 3690/9117 = 40%, 765 KB/s]
+Downloaded: 3802 file(s) [attempted 3802/9117 = 41%, 8096 KB/s]
+Downloaded: 3916 file(s) [attempted 3916/9117 = 42%, 1766 KB/s]
+Downloaded: 4029 file(s) [attempted 4029/9117 = 44%, 1068 KB/s]
+Downloaded: 4118 file(s) [attempted 4118/9117 = 45%, 222 KB/s]
+Downloaded: 4208 file(s) [attempted 4208/9117 = 46%, 136 KB/s]
+Downloaded: 4295 file(s) [attempted 4295/9117 = 47%, 1672 KB/s]
+Downloaded: 4401 file(s) [attempted 4401/9117 = 48%, 797 KB/s]
+Downloaded: 4506 file(s) [attempted 4506/9117 = 49%, 2324 KB/s]
+Downloaded: 4626 file(s) [attempted 4626/9117 = 50%, 997 KB/s]
+Downloaded: 4725 file(s) [attempted 4725/9117 = 51%, 3522 KB/s]
+Downloaded: 4815 file(s) [attempted 4815/9117 = 52%, 358 KB/s]
+Downloaded: 4915 file(s) [attempted 4915/9117 = 53%, 1187 KB/s]
+Downloaded: 5012 file(s) [attempted 5012/9117 = 54%, 1936 KB/s]
+Downloaded: 5105 file(s) [attempted 5105/9117 = 55%, 1858 KB/s]
+Downloaded: 5204 file(s) [attempted 5204/9117 = 57%, 237 KB/s]
+Downloaded: 5311 file(s) [attempted 5311/9117 = 58%, 1483 KB/s]
+Downloaded: 5405 file(s) [attempted 5405/9117 = 59%, 1071 KB/s]
+Downloaded: 5507 file(s) [attempted 5507/9117 = 60%, 227 KB/s]
+Downloaded: 5601 file(s) [attempted 5601/9117 = 61%, 87 KB/s]
+Downloaded: 5668 file(s) [attempted 5668/9117 = 62%, 195 KB/s]
+Downloaded: 5759 file(s) [attempted 5759/9117 = 63%, 140 KB/s]
+Downloaded: 5877 file(s) [attempted 5877/9117 = 64%, 448 KB/s]
+Downloaded: 5983 file(s) [attempted 5983/9117 = 65%, 521 KB/s]
+Downloaded: 6087 file(s) [attempted 6087/9117 = 66%, 1836 KB/s]
+Downloaded: 6172 file(s) [attempted 6172/9117 = 67%, 1756 KB/s]
+Downloaded: 6267 file(s) [attempted 6267/9117 = 68%, 265 KB/s]
+Downloaded: 6367 file(s) [attempted 6367/9117 = 69%, 2895 KB/s]
+Downloaded: 6477 file(s) [attempted 6477/9117 = 71%, 1647 KB/s]
+Downloaded: 6574 file(s) [attempted 6574/9117 = 72%, 310 KB/s]
+Downloaded: 6663 file(s) [attempted 6663/9117 = 73%, 1661 KB/s]
+Downloaded: 6762 file(s) [attempted 6762/9117 = 74%, 2488 KB/s]
+Downloaded: 6869 file(s) [attempted 6869/9117 = 75%, 615 KB/s]
+Downloaded: 6927 file(s) [attempted 6927/9117 = 75%, 505 KB/s]
+Downloaded: 7002 file(s) [attempted 7002/9117 = 76%, 2639 KB/s]
+Downloaded: 7069 file(s) [attempted 7069/9117 = 77%, 170 KB/s]
+Downloaded: 7180 file(s) [attempted 7180/9117 = 78%, 394 KB/s]
+Downloaded: 7295 file(s) [attempted 7295/9117 = 80%, 3010 KB/s]
+Downloaded: 7399 file(s) [attempted 7399/9117 = 81%, 946 KB/s]
+Downloaded: 7516 file(s) [attempted 7516/9117 = 82%, 396 KB/s]
+Downloaded: 7633 file(s) [attempted 7633/9117 = 83%, 880 KB/s]
+Downloaded: 7721 file(s) [attempted 7721/9117 = 84%, 376 KB/s]
+Downloaded: 7811 file(s) [attempted 7811/9117 = 85%, 1294 KB/s]
+Downloaded: 7908 file(s) [attempted 7908/9117 = 86%, 159 KB/s]
+Downloaded: 8018 file(s) [attempted 8018/9117 = 87%, 491 KB/s]
+Downloaded: 8134 file(s) [attempted 8134/9117 = 89%, 1661 KB/s]
+Downloaded: 8268 file(s) [attempted 8268/9117 = 90%, 395 KB/s]
+Downloaded: 8372 file(s) [attempted 8372/9117 = 91%, 2688 KB/s]
+Downloaded: 8439 file(s) [attempted 8439/9117 = 92%, 1309 KB/s]
+Downloaded: 8535 file(s) [attempted 8535/9117 = 93%, 1568 KB/s]
+Downloaded: 8638 file(s) [attempted 8638/9117 = 94%, 735 KB/s]
+Downloaded: 8754 file(s) [attempted 8754/9117 = 96%, 372 KB/s]
+Downloaded: 8867 file(s) [attempted 8867/9117 = 97%, 520 KB/s]
+Downloaded: 8966 file(s) [attempted 8966/9117 = 98%, 2101 KB/s]
+Downloaded: 9080 file(s) [attempted 9080/9117 = 99%, 544 KB/s]
+Downloaded: 9117 file(s) [attempted 9117/9117 = 100%, 544 KB/s]
+Still decompressing downloaded files...
+Decompressed 9117 file(s)
+Already decompressed 9117 file(s)
+##[endgroup]
+
+##[end-action id=__leanprover_lean-action.__run_3;outcome=success;conclusion=success;duration_ms=13998]
+##[start-action display=build hang4309/open-math-research;id=__leanprover_lean-action.build]
+##[group]Run : Lake Build
+: Lake Build
+${GITHUB_ACTION_PATH}/scripts/lake_build.sh
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  BUILD_ARGS: Narayanan50CoupledRestoration
+##[endgroup]
+##[group]Lake Build Output
+⚠ [6370/6372] Built Narayanan50CoupledRestoration (1.8s)
+warning: Narayanan50CoupledRestoration.lean: imports `Mathlib.Algebra.Order.BigOperators.Group.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Narayanan50CoupledRestoration.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Piecewise` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Narayanan50CoupledRestoration.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Narayanan50CoupledRestoration.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6371/6372] Ran Narayanan50CoupledRestoration:irArts
+warning: Narayanan50CoupledRestoration.lean: imports `Mathlib.Algebra.Order.BigOperators.Group.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Narayanan50CoupledRestoration.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Piecewise` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Narayanan50CoupledRestoration.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Narayanan50CoupledRestoration.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (6372 jobs).
+##[endgroup]
+
+##[end-action id=__leanprover_lean-action.build;outcome=success;conclusion=success;duration_ms=3168]
+##[start-action display=test hang4309/open-math-research;id=__leanprover_lean-action.test]
+##[end-action id=__leanprover_lean-action.test;outcome=skipped;conclusion=skipped;duration_ms=0]
+##[start-action display=lint hang4309/open-math-research;id=__leanprover_lean-action.lint]
+##[end-action id=__leanprover_lean-action.lint;outcome=skipped;conclusion=skipped;duration_ms=0]
+##[start-action display=Run actions/cache/save@caa296126883cff596d87d8935842f9db880ef25;id=__leanprover_lean-action.__actions_cache]
+##[group]Run actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+with:
+  path: ./.lake
+  key: lake-Linux-X64-f1af3c079dde05193ce999583ed74e58e2896e972355cd12e94ff826c8baeda6-2c0ad9fd8b55c03e39a13f8920031b303fb84ba44ad87f6853a94bcd8a1721cd-c2bbf8f0fb06501bce6965617708048f1c9e2136
+  enableCrossOsArchive: false
+##[endgroup]
+[command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/open-math-research/open-math-research --files-from manifest.txt --use-compress-program zstdmt
+Failed to save: Unable to reserve cache with key lake-Linux-X64-f1af3c079dde05193ce999583ed74e58e2896e972355cd12e94ff826c8baeda6-2c0ad9fd8b55c03e39a13f8920031b303fb84ba44ad87f6853a94bcd8a1721cd-c2bbf8f0fb06501bce6965617708048f1c9e2136, another job may be creating this cache.
+##[end-action id=__leanprover_lean-action.__actions_cache;outcome=success;conclusion=success;duration_ms=12463]
+##[start-action display=check reservoir eligibility;id=__leanprover_lean-action.__run_4]
+##[end-action id=__leanprover_lean-action.__run_4;outcome=skipped;conclusion=skipped;duration_ms=0]
+##[start-action display=check environment with leanchecker;id=__leanprover_lean-action.__run_5]
+##[end-action id=__leanprover_lean-action.__run_5;outcome=skipped;conclusion=skipped;duration_ms=0]
+##[start-action display=check environment with nanoda;id=__leanprover_lean-action.nanoda]
+##[end-action id=__leanprover_lean-action.nanoda;outcome=skipped;conclusion=skipped;duration_ms=0]
+##[start-action display=audit axioms with axiom-audit;id=__leanprover_lean-action.axiom-audit]
+##[end-action id=__leanprover_lean-action.axiom-audit;outcome=skipped;conclusion=skipped;duration_ms=0]
+##[group]Run set -euo pipefail
+set -euo pipefail
+lake env lean audit/narayanan01/round50/lean_axioms.lean 2>&1 | tee narayanan50-axioms.log
+python3 audit/narayanan01/round50/check_lean_axioms.py narayanan50-axioms.log
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+##[endgroup]
+def Narayanan50CoupledRestoration.withdrawalFraction : ℝ → ℝ → ℝ :=
+fun H h => if H = 0 then 0 else max 0 (H + h - 1) / H
+def Narayanan50CoupledRestoration.totalLoss.{u_1} : {T : Type u_1} → Finset T → (T → ℝ) → (T → ℝ) → ℝ :=
+fun {T} P f rho => ∑ t ∈ P, rho t * f t
+def Narayanan50CoupledRestoration.uniformIncrement.{u_1} : {T : Type u_1} →
+  Finset T → Finset T → (T → ℝ) → (T → ℝ) → ℝ :=
+fun {T} P A f rho => Narayanan50CoupledRestoration.totalLoss P f rho / ↑A.card
+def Narayanan50CoupledRestoration.updatedRow.{u_1} : {T : Type u_1} →
+  [DecidableEq T] → Finset T → Finset T → (T → ℝ) → (T → ℝ) → T → ℝ :=
+fun {T} [DecidableEq T] P A f rho t =>
+  (f t - if t ∈ P then rho t * f t else 0) +
+    if t ∈ A then Narayanan50CoupledRestoration.uniformIncrement P A f rho else 0
+Narayanan50CoupledRestoration.withdrawal_fraction_contract : ∀ (H h : ℝ),
+  0 ≤ H →
+    H ≤ 1 →
+      0 ≤ h →
+        h ≤ 1 →
+          0 ≤ Narayanan50CoupledRestoration.withdrawalFraction H h ∧
+            Narayanan50CoupledRestoration.withdrawalFraction H h ≤ h ∧
+              H * Narayanan50CoupledRestoration.withdrawalFraction H h = max 0 (H + h - 1) ∧
+                0 ≤ H * (1 - Narayanan50CoupledRestoration.withdrawalFraction H h) + h ∧
+                  H * (1 - Narayanan50CoupledRestoration.withdrawalFraction H h) + h ≤ 1
+@Narayanan50CoupledRestoration.finite_combined_row_restoration : ∀ {T : Type u_1} [inst : DecidableEq T]
+  [inst_1 : Fintype T] (P A : Finset T) (f rho : T → ℝ),
+  Disjoint P A →
+    0 < A.card →
+      (∀ (t : T), 0 ≤ f t) →
+        (∀ t ∈ P, 0 ≤ rho t ∧ rho t ≤ 1) →
+          0 ≤ Narayanan50CoupledRestoration.uniformIncrement P A f rho ∧
+            Narayanan50CoupledRestoration.totalLoss P f rho =
+                ↑A.card * Narayanan50CoupledRestoration.uniformIncrement P A f rho ∧
+              (∀ t ∈ P, Narayanan50CoupledRestoration.updatedRow P A f rho t = (1 - rho t) * f t) ∧
+                (∀ t ∈ A,
+                    Narayanan50CoupledRestoration.updatedRow P A f rho t =
+                      f t + Narayanan50CoupledRestoration.uniformIncrement P A f rho) ∧
+                  (∀ t ∉ P, t ∉ A → Narayanan50CoupledRestoration.updatedRow P A f rho t = f t) ∧
+                    (∀ (t : T), 0 ≤ Narayanan50CoupledRestoration.updatedRow P A f rho t) ∧
+                      ∑ t, Narayanan50CoupledRestoration.updatedRow P A f rho t = ∑ t, f t
+@Narayanan50CoupledRestoration.two_pool_increment_bound : ∀ {T : Type u_1} [inst : DecidableEq T] (P1 P2 A : Finset T)
+  (f rho : T → ℝ) (c a b : ℝ),
+  Disjoint P1 P2 →
+    Disjoint (P1 ∪ P2) A →
+      P1.card = A.card →
+        P2.card = A.card →
+          0 < A.card →
+            0 ≤ c →
+              0 ≤ a ∧ a ≤ 1 →
+                0 ≤ b ∧ b ≤ 1 →
+                  (∀ t ∈ P1 ∪ P2, f t = c) →
+                    (∀ t ∈ P1, 0 ≤ rho t ∧ rho t ≤ a) →
+                      (∀ t ∈ P2, 0 ≤ rho t ∧ rho t ≤ b) →
+                        0 ≤ Narayanan50CoupledRestoration.uniformIncrement (P1 ∪ P2) A f rho ∧
+                          Narayanan50CoupledRestoration.uniformIncrement (P1 ∪ P2) A f rho ≤ (a + b) * c
+@Narayanan50CoupledRestoration.four_exit_three_halves_bound : ∀ {T : Type u_1} [inst : DecidableEq T]
+  (P1 P2 A : Finset T) (f rho : T → ℝ) (c : ℝ),
+  Disjoint P1 P2 →
+    Disjoint P1 A →
+      Disjoint P2 A →
+        P1.card = 4 →
+          P2.card = 4 →
+            A.card = 4 →
+              0 ≤ c →
+                (∀ t ∈ P1 ∪ P2, f t = c) →
+                  (∀ t ∈ P1, 0 ≤ rho t ∧ rho t ≤ 1) →
+                    (∀ t ∈ P2, 0 ≤ rho t ∧ rho t ≤ 1 / 2) →
+                      0 ≤ Narayanan50CoupledRestoration.uniformIncrement (P1 ∪ P2) A f rho ∧
+                        Narayanan50CoupledRestoration.uniformIncrement (P1 ∪ P2) A f rho ≤ 3 * c / 2
+'Narayanan50CoupledRestoration.withdrawalFraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan50CoupledRestoration.totalLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan50CoupledRestoration.uniformIncrement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan50CoupledRestoration.updatedRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan50CoupledRestoration.withdrawal_fraction_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan50CoupledRestoration.finite_combined_row_restoration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Narayanan50CoupledRestoration.two_pool_increment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan50CoupledRestoration.four_exit_three_halves_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+{
+  "public_theorems": 4,
+  "printed_definitions": 4,
+  "frozen_sha256": {
+    "Narayanan50CoupledRestoration.lean": "33f9219e738025636eef088a2c17fbb5e99e22ce9401c6d1afef6b6bf7522c19",
+    "audit/narayanan01/round50/coupled_row_public_spec.md": "01bbea0e14e08aaf8bcd3622b7b825fd7b726287c1ef4a99fd801f15a15208f6"
+  },
+  "axioms": {
+    "Narayanan50CoupledRestoration.finite_combined_row_restoration": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Narayanan50CoupledRestoration.four_exit_three_halves_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Narayanan50CoupledRestoration.totalLoss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Narayanan50CoupledRestoration.two_pool_increment_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Narayanan50CoupledRestoration.uniformIncrement": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Narayanan50CoupledRestoration.updatedRow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Narayanan50CoupledRestoration.withdrawalFraction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Narayanan50CoupledRestoration.withdrawal_fraction_contract": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "scope": "Exact proportional withdrawal and finite combined-row accounting only. Graph legality, original K, complete W/H, slot embedding and auxiliary flow remain analytical."
+}
+##[group]Run python3 audit/narayanan01/round50/reproduce_witness.py --output /tmp/round50-n52-replay
+python3 audit/narayanan01/round50/reproduce_witness.py --output /tmp/round50-n52-replay
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+{
+  "command": [
+    "/usr/bin/python3",
+    "/tmp/round50-n52-replay/control.py"
+  ],
+  "started_utc": "2026-12-04T10:03:12.788142+00:00",
+  "ended_utc": "2026-12-04T10:03:20.015136+00:00",
+  "returncode": 0,
+  "source_sha256": "c92aa680289c3971e81db0373be54647396ea5a774aea96cb0714f779097880e",
+  "single_input_N": 52,
+  "comparisons": [
+    {
+      "path": "columns.json",
+      "expected_sha256": "06f330b64c1698650664a22ae459bfb3deee7eb1904a48c5f5c8b1c28e657f61",
+      "actual_sha256": "06f330b64c1698650664a22ae459bfb3deee7eb1904a48c5f5c8b1c28e657f61",
+      "byte_identical": true
+    },
+    {
+      "path": "graph.json",
+      "expected_sha256": "439dc17ebe2bc896108c293df3d90207be7b97ba3b80c836f5b18f2296373e7d",
+      "actual_sha256": "439dc17ebe2bc896108c293df3d90207be7b97ba3b80c836f5b18f2296373e7d",
+      "byte_identical": true
+    },
+    {
+      "path": "inverse_slots.jsonl.gz",
+      "expected_sha256": "3fb3f163486bfc39465b28276c5f88b865359521f53e6ad2b872692bbbfc6226",
+      "actual_sha256": "3fb3f163486bfc39465b28276c5f88b865359521f53e6ad2b872692bbbfc6226",
+      "byte_identical": true
+    },
+    {
+      "path": "source_rows.jsonl.gz",
+      "expected_sha256": "741cc14100dba61fec487ea1e97dc054028b19cd8df09e63dc3924bf7d05b117",
+      "actual_sha256": "741cc14100dba61fec487ea1e97dc054028b19cd8df09e63dc3924bf7d05b117",
+      "byte_identical": true
+    },
+    {
+      "path": "summary.json",
+      "expected_sha256": "1cf46509b48b8e29c95d2434f19b0b2f963e866cbe452ac83e7afc498788e55b",
+      "actual_sha256": "1cf46509b48b8e29c95d2434f19b0b2f963e866cbe452ac83e7afc498788e55b",
+      "byte_identical": true
+    },
+    {
+      "path": "witness.json",
+      "expected_sha256": "e65796c69a51a0577e54d510f7590dfdcd3a871171be679387fc4d2eec1e9d9e",
+      "actual_sha256": "e65796c69a51a0577e54d510f7590dfdcd3a871171be679387fc4d2eec1e9d9e",
+      "byte_identical": true
+    }
+  ],
+  "all_scientific_files_byte_identical": true
+}
+Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/3041b700-c4e3-4a4c-b71c-8816f2beb8cb' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-math-research/open-math-research
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+http.https://github.com/.extraheader
+[command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Cleaning up orphan processes
+##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

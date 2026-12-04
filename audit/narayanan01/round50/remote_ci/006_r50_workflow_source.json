@@ -1,0 +1,27 @@
+{
+  "label": "r50_workflow_source",
+  "tool": "mcp__codex_apps__github_fetch_file",
+  "args": {
+    "repository_full_name": "hang4309/open-math-research",
+    "path": ".github/workflows/narayanan-round50.yml",
+    "ref": "c2bbf8f0fb06501bce6965617708048f1c9e2136"
+  },
+  "started_utc": "2026-12-04T10:03:01.729Z",
+  "ended_utc": "2026-12-04T10:03:02.818Z",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "content": "name: Narayanan round 50 coupled row restoration\n\non:\n  push:\n    branches: [narayanan-01-20261201]\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  coupled-row-restoration:\n    if: github.ref == 'refs/heads/narayanan-01-20261201'\n    runs-on: ubuntu-latest\n    timeout-minutes: 45\n    steps:\n      - uses: actions/checkout@v4\n      - name: Record actual research revision and exact source hashes\n        run: |\n          git rev-parse HEAD\n          sha256sum Main.lean Narayanan01.lean Narayanan44RootWord.lean Narayanan45RowRestoration.lean Narayanan46RowRestoration.lean Narayanan47MatchingExclusivity.lean Narayanan48MatchingConflicts.lean Narayanan49MissingSlotUnion.lean Narayanan50CoupledRestoration.lean\n      - uses: leanprover/lean-action@v1\n        with:\n          build: true\n          build-args: Narayanan50CoupledRestoration\n          test: false\n          lint: false\n          use-mathlib-cache: true\n      - name: Check exact combined-row contracts and axiom closures\n        shell: bash\n        run: |\n          set -euo pipefail\n          lake env lean audit/narayanan01/round50/lean_axioms.lean 2>&1 | tee narayanan50-axioms.log\n          python3 audit/narayanan01/round50/check_lean_axioms.py narayanan50-axioms.log\n      - name: Replay the one named N=52 witness with exact full ledgers\n        run: python3 audit/narayanan01/round50/reproduce_witness.py --output /tmp/round50-n52-replay\n",
+      "encoding": "utf-8",
+      "sha": "ce74d2f7ca1bae5f1e61e04688ba576bbd87c245",
+      "display_url": "https://github.com/hang4309/open-math-research/blob/c2bbf8f0fb06501bce6965617708048f1c9e2136/.github/workflows/narayanan-round50.yml",
+      "display_title": "narayanan-round50.yml"
+    },
+    "isError": false
+  }
+}

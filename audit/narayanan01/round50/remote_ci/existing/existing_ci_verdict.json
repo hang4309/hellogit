@@ -1,0 +1,833 @@
+{
+  "completed_utc": "2026-12-04T10:04:37.443392+00:00",
+  "verdict": "PASS: six exact-commit existing push workflows and all jobs succeeded",
+  "expected_head_sha": "c2bbf8f0fb06501bce6965617708048f1c9e2136",
+  "runs": [
+    {
+      "label": "research",
+      "run_id": 47311956120,
+      "job_id": 144969265218,
+      "job_name": "narayanan",
+      "run_url": "https://github.com/hang4309/open-math-research/actions/runs/47311956120",
+      "job_url": "https://github.com/hang4309/open-math-research/actions/runs/47311956120/job/144969265218",
+      "head_sha": "c2bbf8f0fb06501bce6965617708048f1c9e2136",
+      "event": "push",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "all_steps_success": true,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Record exact research revision and source hashes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Check mathematical notation and frozen evidence exceptions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run leanprover/lean-action@v1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Check original statement and exact root-word axioms",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        }
+      ],
+      "source_hashes_from_job_log": {
+        "Narayanan01.lean": "7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9",
+        "Narayanan44RootWord.lean": "8add3c2e212541d4a206eacb403c00dee5d9bd16ee964d9f08f989fcc7df7de8"
+      },
+      "printed_axiom_closure_count": 23,
+      "axiom_closures": {
+        "Narayanan01.loopedAdjacency_eq_one_add_adjMatrix": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Narayanan01.cycleWeight_eq_indicator": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Narayanan01.orderWeight_eq_indicator": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Narayanan01.sum_cycleWeight_eq_legalCount": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Narayanan01.sum_orderWeight_eq_hamiltonCount": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Narayanan01.permanent_eq_legalCount": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Narayanan01.conjecture_iff_counting": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Narayanan01.conjecture_iff_weights": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Narayanan01.hamiltonCount_one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Narayanan01.permanent_one_vertex": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Narayanan01.target_one_vertex": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Narayanan44RootWord.usable_card_eq_indicator_sum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Narayanan44RootWord.unavailable_eq_compl": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Narayanan44RootWord.unavailable_card_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Narayanan44RootWord.unavailable_direction_count_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Narayanan44RootWord.shift_mem_unavailable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Narayanan44RootWord.shift_injective": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Narayanan44RootWord.selected_double_zero_card_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Narayanan44RootWord.selected_two_directions_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Narayanan44RootWord.back_two_mem_unavailable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Narayanan44RootWord.two_invalid_starts_distinct": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Narayanan44RootWord.one_zero_two_unavailable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Narayanan44RootWord.one_zero_four_directions": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "cache_save_contention": true,
+      "log_file": "research_job_144969265218_logs.log",
+      "log_sha256": "075a5f350d35179956ee8ddc01a34c62ba77b3dca3a7bbdb4172f5f47454888a"
+    },
+    {
+      "label": "r49",
+      "run_id": 47311955982,
+      "job_id": 144969264748,
+      "job_name": "missing-slot-unions",
+      "run_url": "https://github.com/hang4309/open-math-research/actions/runs/47311955982",
+      "job_url": "https://github.com/hang4309/open-math-research/actions/runs/47311955982/job/144969264748",
+      "head_sha": "c2bbf8f0fb06501bce6965617708048f1c9e2136",
+      "event": "push",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "all_steps_success": true,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Record exact research revision and statement hashes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run leanprover/lean-action@v1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Check exact actual-slot and cluster-union contracts and axioms",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        }
+      ],
+      "source_hashes_from_job_log": {
+        "Main.lean": "97c41d8e7796901625fdc3861a4ef481d466f51ad61a018db3839b51938bc6f7",
+        "Narayanan01.lean": "7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9",
+        "Narayanan44RootWord.lean": "8add3c2e212541d4a206eacb403c00dee5d9bd16ee964d9f08f989fcc7df7de8",
+        "Narayanan45RowRestoration.lean": "685751d564150a2a6ec107f55acacf58e20164bbbd8cc98a0fcf0a72dd65ec19",
+        "Narayanan46RowRestoration.lean": "c7cd92dca7bde649a52d1c3bd70d0a4e3b9e62570eacc58d08726c7efbef6283",
+        "Narayanan47MatchingExclusivity.lean": "968f19c61369cb4539f9f0f5b887f7c2c26aa22f1ae8ef9bde7df87e7a9b0752",
+        "Narayanan48MatchingConflicts.lean": "694037dd45a4348a21d17cb039ad2ef00f03ff971da9d68db7e48fd461e1badc",
+        "Narayanan49MissingSlotUnion.lean": "9561fe1f886b3f5ca69e4e0c2c6137904386c588770c87ace95e8d77255aa07e"
+      },
+      "printed_axiom_closure_count": 4,
+      "axiom_closures": {
+        "Narayanan49MissingSlotUnion.zero_witness_subset": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Narayanan49MissingSlotUnion.zero_witness_card": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Narayanan49MissingSlotUnion.two_blocks_shared_zero_budget": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Narayanan49MissingSlotUnion.cluster_union_budget": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "cache_save_contention": true,
+      "log_file": "r49_job_144969264748_logs.log",
+      "log_sha256": "34a1ef0e6f250fec6e3c8269615213417b04905c95a7183da8153a10afdaa15f"
+    },
+    {
+      "label": "r45",
+      "run_id": 47311955981,
+      "job_id": 144969265473,
+      "job_name": "row-restoration",
+      "run_url": "https://github.com/hang4309/open-math-research/actions/runs/47311955981",
+      "job_url": "https://github.com/hang4309/open-math-research/actions/runs/47311955981/job/144969265473",
+      "head_sha": "c2bbf8f0fb06501bce6965617708048f1c9e2136",
+      "event": "push",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "all_steps_success": true,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Record exact research revision and all statement hashes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run leanprover/lean-action@v1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Check the complete finite-row restoration statement and axioms",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        }
+      ],
+      "source_hashes_from_job_log": {
+        "Narayanan01.lean": "7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9",
+        "Narayanan44RootWord.lean": "8add3c2e212541d4a206eacb403c00dee5d9bd16ee964d9f08f989fcc7df7de8",
+        "Narayanan45RowRestoration.lean": "685751d564150a2a6ec107f55acacf58e20164bbbd8cc98a0fcf0a72dd65ec19"
+      },
+      "printed_axiom_closure_count": 1,
+      "axiom_closures": {
+        "Narayanan45RowRestoration.finite_row_restoration": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "cache_save_contention": true,
+      "log_file": "r45_job_144969265473_logs.log",
+      "log_sha256": "657c704e7d13ea4167d9c277cd4b6d9ad0bae196fa3bf7920e7d636a44c0d345"
+    },
+    {
+      "label": "r46",
+      "run_id": 47311955974,
+      "job_id": 144969265340,
+      "job_name": "row-restoration",
+      "run_url": "https://github.com/hang4309/open-math-research/actions/runs/47311955974",
+      "job_url": "https://github.com/hang4309/open-math-research/actions/runs/47311955974/job/144969265340",
+      "head_sha": "c2bbf8f0fb06501bce6965617708048f1c9e2136",
+      "event": "push",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "all_steps_success": true,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Record exact research revision and statement hashes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run leanprover/lean-action@v1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Check the complete unequal finite-row statement and axioms",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        }
+      ],
+      "source_hashes_from_job_log": {
+        "Narayanan01.lean": "7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9",
+        "Narayanan44RootWord.lean": "8add3c2e212541d4a206eacb403c00dee5d9bd16ee964d9f08f989fcc7df7de8",
+        "Narayanan45RowRestoration.lean": "685751d564150a2a6ec107f55acacf58e20164bbbd8cc98a0fcf0a72dd65ec19",
+        "Narayanan46RowRestoration.lean": "c7cd92dca7bde649a52d1c3bd70d0a4e3b9e62570eacc58d08726c7efbef6283"
+      },
+      "printed_axiom_closure_count": 1,
+      "axiom_closures": {
+        "Narayanan46RowRestoration.finite_row_restoration_at_most_twice": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "cache_save_contention": true,
+      "log_file": "r46_job_144969265340_logs.log",
+      "log_sha256": "2b1daf035e26d7ba9116006ed0808753efe583a102187ba022612c4c9fe0ddb7"
+    },
+    {
+      "label": "r47",
+      "run_id": 47311955999,
+      "job_id": 144969264866,
+      "job_name": "matching-exclusivity",
+      "run_url": "https://github.com/hang4309/open-math-research/actions/runs/47311955999",
+      "job_url": "https://github.com/hang4309/open-math-research/actions/runs/47311955999/job/144969264866",
+      "head_sha": "c2bbf8f0fb06501bce6965617708048f1c9e2136",
+      "event": "push",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "all_steps_success": true,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Record exact research revision and statement hashes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run leanprover/lean-action@v1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Check actual matching predicates, complete statements and axioms",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        }
+      ],
+      "source_hashes_from_job_log": {
+        "Main.lean": "97c41d8e7796901625fdc3861a4ef481d466f51ad61a018db3839b51938bc6f7",
+        "Narayanan01.lean": "7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9",
+        "Narayanan44RootWord.lean": "8add3c2e212541d4a206eacb403c00dee5d9bd16ee964d9f08f989fcc7df7de8",
+        "Narayanan45RowRestoration.lean": "685751d564150a2a6ec107f55acacf58e20164bbbd8cc98a0fcf0a72dd65ec19",
+        "Narayanan46RowRestoration.lean": "c7cd92dca7bde649a52d1c3bd70d0a4e3b9e62570eacc58d08726c7efbef6283",
+        "Narayanan47MatchingExclusivity.lean": "968f19c61369cb4539f9f0f5b887f7c2c26aa22f1ae8ef9bde7df87e7a9b0752"
+      },
+      "printed_axiom_closure_count": 3,
+      "axiom_closures": {
+        "Narayanan47MatchingExclusivity.matching_edges_equal_of_shared": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Narayanan47MatchingExclusivity.active_type_unique": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Narayanan47MatchingExclusivity.repair_type_unique": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "cache_save_contention": true,
+      "log_file": "r47_job_144969264866_logs.log",
+      "log_sha256": "4fdfc0748902e46dc7678b987c0e3deb97261fa4d076b0f5f212ef9543ff6ff1"
+    },
+    {
+      "label": "r48",
+      "run_id": 47311956001,
+      "job_id": 144969264955,
+      "job_name": "matching-conflicts",
+      "run_url": "https://github.com/hang4309/open-math-research/actions/runs/47311956001",
+      "job_url": "https://github.com/hang4309/open-math-research/actions/runs/47311956001/job/144969264955",
+      "head_sha": "c2bbf8f0fb06501bce6965617708048f1c9e2136",
+      "event": "push",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "all_steps_success": true,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Record exact research revision and statement hashes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run leanprover/lean-action@v1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Check exact generic and six-type matching contracts and axioms",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        }
+      ],
+      "source_hashes_from_job_log": {
+        "Main.lean": "97c41d8e7796901625fdc3861a4ef481d466f51ad61a018db3839b51938bc6f7",
+        "Narayanan01.lean": "7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9",
+        "Narayanan44RootWord.lean": "8add3c2e212541d4a206eacb403c00dee5d9bd16ee964d9f08f989fcc7df7de8",
+        "Narayanan45RowRestoration.lean": "685751d564150a2a6ec107f55acacf58e20164bbbd8cc98a0fcf0a72dd65ec19",
+        "Narayanan46RowRestoration.lean": "c7cd92dca7bde649a52d1c3bd70d0a4e3b9e62570eacc58d08726c7efbef6283",
+        "Narayanan47MatchingExclusivity.lean": "968f19c61369cb4539f9f0f5b887f7c2c26aa22f1ae8ef9bde7df87e7a9b0752",
+        "Narayanan48MatchingConflicts.lean": "694037dd45a4348a21d17cb039ad2ef00f03ff971da9d68db7e48fd461e1badc"
+      },
+      "printed_axiom_closure_count": 6,
+      "axiom_closures": {
+        "Narayanan48MatchingConflicts.generic_active_type_unique": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Narayanan48MatchingConflicts.generic_repair_type_unique": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Narayanan48MatchingConflicts.six_row_conflict": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Narayanan48MatchingConflicts.six_repair_conflict": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Narayanan48MatchingConflicts.six_active_type_unique": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Narayanan48MatchingConflicts.six_repair_type_unique": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "cache_save_contention": false,
+      "log_file": "r48_job_144969264955_logs.log",
+      "log_sha256": "03b8ab8f7d67f4b956120f4ecd1b87feb26561fd604fd5c4f59ef1591011d40f"
+    }
+  ],
+  "source_hashes": {
+    "Narayanan01.lean": "7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9",
+    "Narayanan44RootWord.lean": "8add3c2e212541d4a206eacb403c00dee5d9bd16ee964d9f08f989fcc7df7de8",
+    "Main.lean": "97c41d8e7796901625fdc3861a4ef481d466f51ad61a018db3839b51938bc6f7",
+    "Narayanan45RowRestoration.lean": "685751d564150a2a6ec107f55acacf58e20164bbbd8cc98a0fcf0a72dd65ec19",
+    "Narayanan46RowRestoration.lean": "c7cd92dca7bde649a52d1c3bd70d0a4e3b9e62570eacc58d08726c7efbef6283",
+    "Narayanan47MatchingExclusivity.lean": "968f19c61369cb4539f9f0f5b887f7c2c26aa22f1ae8ef9bde7df87e7a9b0752",
+    "Narayanan48MatchingConflicts.lean": "694037dd45a4348a21d17cb039ad2ef00f03ff971da9d68db7e48fd461e1badc",
+    "Narayanan49MissingSlotUnion.lean": "9561fe1f886b3f5ca69e4e0c2c6137904386c588770c87ace95e8d77255aa07e"
+  },
+  "cross_run_source_hash_mismatches": [],
+  "all_printed_axiom_closures": {
+    "Narayanan01.loopedAdjacency_eq_one_add_adjMatrix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan01.cycleWeight_eq_indicator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan01.orderWeight_eq_indicator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan01.sum_cycleWeight_eq_legalCount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan01.sum_orderWeight_eq_hamiltonCount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan01.permanent_eq_legalCount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan01.conjecture_iff_counting": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan01.conjecture_iff_weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan01.hamiltonCount_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan01.permanent_one_vertex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan01.target_one_vertex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan44RootWord.usable_card_eq_indicator_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan44RootWord.unavailable_eq_compl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan44RootWord.unavailable_card_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan44RootWord.unavailable_direction_count_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan44RootWord.shift_mem_unavailable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan44RootWord.shift_injective": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Narayanan44RootWord.selected_double_zero_card_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan44RootWord.selected_two_directions_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan44RootWord.back_two_mem_unavailable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan44RootWord.two_invalid_starts_distinct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan44RootWord.one_zero_two_unavailable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan44RootWord.one_zero_four_directions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan49MissingSlotUnion.zero_witness_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan49MissingSlotUnion.zero_witness_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan49MissingSlotUnion.two_blocks_shared_zero_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan49MissingSlotUnion.cluster_union_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan45RowRestoration.finite_row_restoration": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan46RowRestoration.finite_row_restoration_at_most_twice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan47MatchingExclusivity.matching_edges_equal_of_shared": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan47MatchingExclusivity.active_type_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan47MatchingExclusivity.repair_type_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan48MatchingConflicts.generic_active_type_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan48MatchingConflicts.generic_repair_type_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan48MatchingConflicts.six_row_conflict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan48MatchingConflicts.six_repair_conflict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan48MatchingConflicts.six_active_type_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Narayanan48MatchingConflicts.six_repair_type_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "local_math_reruns": 0,
+  "remote_rerun_requests": 0,
+  "repository_mutations": 0
+}

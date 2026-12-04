@@ -1,6 +1,15 @@
 # ROUND50 live status — 2026-12-04 (UTC+8)
 
 Initial actual HEAD: `75b792cf370599aab8a231ac56c29f1f6371277c`.
+Reviewed proof published and read back at
+`c2bbf8f0fb06501bce6965617708048f1c9e2136`. All seven push CI runs on
+that exact SHA succeeded, including R50 47311956215, R49 union 47311955982
+and research 47311956120. Full logs, exact source/hash checks and the
+byte-identical remote N=52 replay are bound in the
+[independent CI report](../audit/narayanan01/round50/remote_ci/REPORT.md).
+The subsequent evidence-only seal preserves the proof and implementation;
+its live HEAD and CI are read separately.
+
 On the unchanged +68 graph, the revised V root allocation 3/8,3/8,1/4
 creates a real same-old-direction T10/V10 coupling. Its complete matching
 is {08,79,56}. Both four-edge pool losses are combined once, then restored

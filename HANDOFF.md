@@ -5,6 +5,18 @@ Branch: `narayanan-01-20261201`. Initial actual remote HEAD was
 R49 proof CI 47305501458 and research CI 47305501479 were directly verified
 successful. New publication/readback and CI receipts are indexed separately.
 
+Reviewed R50 proof commit, actually published and read back:
+`c2bbf8f0fb06501bce6965617708048f1c9e2136`, with tree
+`c6d740213d9b725c9c06519f2faebbfbb5636dab` and the R49 HEAD as its sole parent.
+All seven push workflows on this exact proof SHA completed successfully:
+new R50 47311956215, R49 union 47311955982, research 47311956120,
+R45 47311955981, R46 47311955974, R47 47311955999 and R48 47311956001.
+The [publication receipt](audit/narayanan01/round50/publication_receipt.json)
+and [independent CI audit](audit/narayanan01/round50/remote_ci/REPORT.md)
+bind actual remote source hashes, full logs and the named replay. Subsequent
+evidence-only continuation does not change the reviewed proof or Lean bytes;
+always reread the live branch HEAD and its own CI separately.
+
 Fixed target: arbitrary n>=1 simple undirected G, symmetric 0/1,
 per(I+Adj(G))>=H(G); H counts directed Hamilton vertex orderings, reversal
 separately, with no closing-edge condition; F=complement.
@@ -116,7 +128,9 @@ delivered source and its independently frozen contracts from empty project
 objects. Its first adapter proofs failed; the separate successful proof-only
 repair preserves every frozen signature and exact definition check. All
 public and successful wrapper theorem closures use only the standard three
-axioms. Actual final branch CI is recorded separately after publication.
+axioms. The exact proof commit's seven remote workflows also passed; the
+new R50 job printed all eight definition/theorem closures and reproduced
+all six named scientific files byte for byte. Full decoded logs are kept.
 Failed control inputs, unsupported print options, wrapper adapters, output
 parsers and notation gates are retained with their corrected executions.
 

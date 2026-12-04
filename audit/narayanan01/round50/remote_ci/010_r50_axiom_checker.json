@@ -1,0 +1,27 @@
+{
+  "label": "r50_axiom_checker",
+  "tool": "mcp__codex_apps__github_fetch_file",
+  "args": {
+    "repository_full_name": "hang4309/open-math-research",
+    "path": "audit/narayanan01/round50/check_lean_axioms.py",
+    "ref": "c2bbf8f0fb06501bce6965617708048f1c9e2136"
+  },
+  "started_utc": "2026-12-04T10:03:20.215Z",
+  "ended_utc": "2026-12-04T10:03:20.634Z",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "content": "#!/usr/bin/env python3\n\"\"\"Check real compiler declarations, frozen source/spec bytes and axiom closures.\"\"\"\nfrom pathlib import Path\nimport hashlib\nimport json\nimport re\nimport sys\n\nROOT = Path(__file__).resolve().parents[3]\nassert len(sys.argv) == 2, \"Supply actual lean_axioms compiler stdout\"\noutput = Path(sys.argv[1]).read_text()\nnamespace = \"Narayanan50CoupledRestoration.\"\ndefinitions = (\"withdrawalFraction\", \"totalLoss\", \"uniformIncrement\", \"updatedRow\")\ntheorems = (\"withdrawal_fraction_contract\", \"finite_combined_row_restoration\",\n            \"two_pool_increment_bound\", \"four_exit_three_halves_bound\")\nexpected = {namespace + name for name in definitions + theorems}\nentries = re.findall(r\"'([^']+)' depends on axioms: \\[([^\\]]*)\\]\", output)\nassert len(entries) == len(expected), (\"Repeated/missing axiom output\", entries)\nactual = {name: set(a.strip() for a in axioms.split(\",\") if a.strip())\n          for name, axioms in entries}\nassert set(actual) == expected, (\"Declaration mismatch\", actual)\nallowed = {\"propext\", \"Classical.choice\", \"Quot.sound\"}\nfor name, axioms in actual.items():\n    assert axioms <= allowed, (name, axioms)\nbindings = {\n    \"Narayanan50CoupledRestoration.lean\":\n        \"33f9219e738025636eef088a2c17fbb5e99e22ce9401c6d1afef6b6bf7522c19\",\n    \"audit/narayanan01/round50/coupled_row_public_spec.md\":\n        \"01bbea0e14e08aaf8bcd3622b7b825fd7b726287c1ef4a99fd801f15a15208f6\",\n}\nfor path, digest in bindings.items():\n    assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest, path\nfor name in definitions:\n    assert \"def \" + namespace + name in output, name\nfor name in theorems:\n    assert re.search(r\"(?m)^@?\" + re.escape(namespace + name) + r\"(?:\\.\\{[^}]*\\})?\\s\", output), name\nprint(json.dumps({\"public_theorems\": len(theorems), \"printed_definitions\": len(definitions),\n                  \"frozen_sha256\": bindings,\n                  \"axioms\": {k: sorted(v) for k, v in sorted(actual.items())},\n                  \"scope\": \"Exact proportional withdrawal and finite combined-row accounting only. Graph legality, original K, complete W/H, slot embedding and auxiliary flow remain analytical.\"}, indent=2))\n",
+      "encoding": "utf-8",
+      "sha": "4840795cac8631ed660b7f1ccdd7716b5899fdb9",
+      "display_url": "https://github.com/hang4309/open-math-research/blob/c2bbf8f0fb06501bce6965617708048f1c9e2136/audit/narayanan01/round50/check_lean_axioms.py",
+      "display_title": "check_lean_axioms.py"
+    },
+    "isError": false
+  }
+}

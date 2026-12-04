@@ -1,0 +1,449 @@
+﻿2026-12-04T10:01:21.1616112Z Current runner version: '2.338.2'
+2026-12-04T10:01:21.1637449Z ##[group]Runner Image Provisioner
+2026-12-04T10:01:21.1638224Z Hosted Compute Agent
+2026-12-04T10:01:21.1638729Z Version: 20261111.635
+2026-12-04T10:01:21.1639295Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-04T10:01:21.1639987Z Build Date: 2026-11-11T01:49:01Z
+2026-12-04T10:01:21.1640556Z Worker ID: {9adfde17-b7ec-4cdb-a43e-1456a8d7224e}
+2026-12-04T10:01:21.1641259Z Region: eastus2
+2026-12-04T10:01:21.1641910Z Cloud: Azure
+2026-12-04T10:01:21.1642669Z ##[endgroup]
+2026-12-04T10:01:21.1644616Z ##[group]Operating System
+2026-12-04T10:01:21.1645342Z Ubuntu
+2026-12-04T10:01:21.1645920Z 26.04.1
+2026-12-04T10:01:21.1646595Z LTS
+2026-12-04T10:01:21.1647067Z ##[endgroup]
+2026-12-04T10:01:21.1647618Z ##[group]Runner Image
+2026-12-04T10:01:21.1648125Z Image: ubuntu-26.04
+2026-12-04T10:01:21.1648581Z Version: 20261129.15.1
+2026-12-04T10:01:21.1649668Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-04T10:01:21.1650990Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-04T10:01:21.1651809Z ##[endgroup]
+2026-12-04T10:01:21.1652976Z ##[group]GITHUB_TOKEN Permissions
+2026-12-04T10:01:21.1654614Z Contents: read
+2026-12-04T10:01:21.1655521Z Metadata: read
+2026-12-04T10:01:21.1656074Z ##[endgroup]
+2026-12-04T10:01:21.1657869Z Secret source: Actions
+2026-12-04T10:01:21.1658730Z Cache mode: write
+2026-12-04T10:01:21.1659342Z Prepare workflow directory
+2026-12-04T10:01:21.1934310Z Prepare all required actions
+2026-12-04T10:01:21.1975110Z Getting action download info
+2026-12-04T10:01:21.3585599Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-04T10:01:21.4386987Z Download action repository 'leanprover/lean-action@v1' (SHA:ba3fdfe5c4476c925da13bf11a005ddb47e47aee)
+2026-12-04T10:01:21.7121037Z Getting action download info
+2026-12-04T10:01:21.7934803Z Download action repository 'actions/cache@caa296126883cff596d87d8935842f9db880ef25' (SHA:caa296126883cff596d87d8935842f9db880ef25)
+2026-12-04T10:01:22.1128383Z Complete job name: missing-slot-unions
+2026-12-04T10:01:22.1939297Z ##[group]Run actions/checkout@v4
+2026-12-04T10:01:22.1940377Z with:
+2026-12-04T10:01:22.1941084Z   repository: hang4309/open-math-research
+2026-12-04T10:01:22.1948953Z   token: ***
+2026-12-04T10:01:22.1949628Z   ssh-strict: true
+2026-12-04T10:01:22.1950312Z   ssh-user: git
+2026-12-04T10:01:22.1951013Z   persist-credentials: true
+2026-12-04T10:01:22.1951790Z   clean: true
+2026-12-04T10:01:22.1952573Z   sparse-checkout-cone-mode: true
+2026-12-04T10:01:22.1953407Z   fetch-depth: 1
+2026-12-04T10:01:22.1954082Z   fetch-tags: false
+2026-12-04T10:01:22.1954779Z   show-progress: true
+2026-12-04T10:01:22.1955483Z   lfs: false
+2026-12-04T10:01:22.1956136Z   submodules: false
+2026-12-04T10:01:22.1956851Z   set-safe-directory: true
+2026-12-04T10:01:22.1957652Z   allow-unsafe-pr-checkout: false
+2026-12-04T10:01:22.1958659Z ##[endgroup]
+2026-12-04T10:01:22.5513836Z Syncing repository: hang4309/open-math-research
+2026-12-04T10:01:22.5515260Z ##[group]Getting Git version info
+2026-12-04T10:01:22.5515869Z Working directory is '/home/runner/work/open-math-research/open-math-research'
+2026-12-04T10:01:22.5516523Z [command]/usr/bin/git version
+2026-12-04T10:01:22.5538435Z git version 2.56.1
+2026-12-04T10:01:22.5558451Z ##[endgroup]
+2026-12-04T10:01:22.5573530Z Temporarily overriding HOME='/home/runner/work/_temp/24b027b7-e621-45d9-9f7c-d4f2e71103c8' before making global git config changes
+2026-12-04T10:01:22.5574892Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T10:01:22.5578323Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-math-research/open-math-research
+2026-12-04T10:01:22.5642078Z Deleting the contents of '/home/runner/work/open-math-research/open-math-research'
+2026-12-04T10:01:22.5645897Z ##[group]Initializing the repository
+2026-12-04T10:01:22.5650668Z [command]/usr/bin/git init /home/runner/work/open-math-research/open-math-research
+2026-12-04T10:01:22.5804058Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-04T10:01:22.5805214Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-04T10:01:22.5806333Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-04T10:01:22.5807328Z hint: call:
+2026-12-04T10:01:22.5807859Z hint:
+2026-12-04T10:01:22.5808507Z hint: 	git config --global init.defaultBranch <name>
+2026-12-04T10:01:22.5809164Z hint:
+2026-12-04T10:01:22.5809808Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-04T10:01:22.5810730Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-04T10:01:22.5811478Z hint:
+2026-12-04T10:01:22.5811985Z hint: 	git branch -m <name>
+2026-12-04T10:01:22.5812670Z hint:
+2026-12-04T10:01:22.5813348Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-04T10:01:22.5814450Z Initialized empty Git repository in /home/runner/work/open-math-research/open-math-research/.git/
+2026-12-04T10:01:22.5826218Z [command]/usr/bin/git remote add origin https://github.com/hang4309/open-math-research
+2026-12-04T10:01:22.6039676Z ##[endgroup]
+2026-12-04T10:01:22.6040735Z ##[group]Disabling automatic garbage collection
+2026-12-04T10:01:22.6042595Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-04T10:01:22.6083728Z ##[endgroup]
+2026-12-04T10:01:22.6084729Z ##[group]Setting up auth
+2026-12-04T10:01:22.6093269Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T10:01:22.6122741Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T10:01:22.6569059Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T10:01:22.6599958Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T10:01:22.6838372Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T10:01:22.6868289Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T10:01:22.7105353Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-04T10:01:22.7143933Z ##[endgroup]
+2026-12-04T10:01:22.7144806Z ##[group]Fetching the repository
+2026-12-04T10:01:22.7152367Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +c2bbf8f0fb06501bce6965617708048f1c9e2136:refs/remotes/origin/narayanan-01-20261201
+2026-12-04T10:01:25.7447048Z From https://github.com/hang4309/open-math-research
+2026-12-04T10:01:25.7448036Z  * [new ref]         c2bbf8f0fb06501bce6965617708048f1c9e2136 -> origin/narayanan-01-20261201
+2026-12-04T10:01:25.7450885Z ##[endgroup]
+2026-12-04T10:01:25.7451481Z ##[group]Determining the checkout info
+2026-12-04T10:01:25.7455131Z ##[endgroup]
+2026-12-04T10:01:25.7461841Z [command]/usr/bin/git sparse-checkout disable
+2026-12-04T10:01:25.7512767Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-04T10:01:25.7545553Z ##[group]Checking out the ref
+2026-12-04T10:01:25.7546550Z [command]/usr/bin/git checkout --progress --force -B narayanan-01-20261201 refs/remotes/origin/narayanan-01-20261201
+2026-12-04T10:01:25.9872453Z Switched to a new branch 'narayanan-01-20261201'
+2026-12-04T10:01:25.9875549Z branch 'narayanan-01-20261201' set up to track 'origin/narayanan-01-20261201'.
+2026-12-04T10:01:25.9892913Z ##[endgroup]
+2026-12-04T10:01:25.9939535Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T10:01:25.9963993Z c2bbf8f0fb06501bce6965617708048f1c9e2136
+2026-12-04T10:01:26.0191960Z ##[group]Run git rev-parse HEAD
+2026-12-04T10:01:26.0192479Z [36;1mgit rev-parse HEAD[0m
+2026-12-04T10:01:26.0193311Z [36;1msha256sum Main.lean Narayanan01.lean Narayanan44RootWord.lean Narayanan45RowRestoration.lean Narayanan46RowRestoration.lean Narayanan47MatchingExclusivity.lean Narayanan48MatchingConflicts.lean Narayanan49MissingSlotUnion.lean[0m
+2026-12-04T10:01:26.0226317Z shell: /usr/bin/bash -e {0}
+2026-12-04T10:01:26.0226569Z ##[endgroup]
+2026-12-04T10:01:26.0301068Z c2bbf8f0fb06501bce6965617708048f1c9e2136
+2026-12-04T10:01:26.0325326Z 97c41d8e7796901625fdc3861a4ef481d466f51ad61a018db3839b51938bc6f7  Main.lean
+2026-12-04T10:01:26.0326085Z 7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9  Narayanan01.lean
+2026-12-04T10:01:26.0327251Z 8add3c2e212541d4a206eacb403c00dee5d9bd16ee964d9f08f989fcc7df7de8  Narayanan44RootWord.lean
+2026-12-04T10:01:26.0327932Z 685751d564150a2a6ec107f55acacf58e20164bbbd8cc98a0fcf0a72dd65ec19  Narayanan45RowRestoration.lean
+2026-12-04T10:01:26.0328768Z c7cd92dca7bde649a52d1c3bd70d0a4e3b9e62570eacc58d08726c7efbef6283  Narayanan46RowRestoration.lean
+2026-12-04T10:01:26.0329709Z 968f19c61369cb4539f9f0f5b887f7c2c26aa22f1ae8ef9bde7df87e7a9b0752  Narayanan47MatchingExclusivity.lean
+2026-12-04T10:01:26.0330677Z 694037dd45a4348a21d17cb039ad2ef00f03ff971da9d68db7e48fd461e1badc  Narayanan48MatchingConflicts.lean
+2026-12-04T10:01:26.0331570Z 9561fe1f886b3f5ca69e4e0c2c6137904386c588770c87ace95e8d77255aa07e  Narayanan49MissingSlotUnion.lean
+2026-12-04T10:01:26.0709738Z ##[group]Run leanprover/lean-action@v1
+2026-12-04T10:01:26.0710035Z with:
+2026-12-04T10:01:26.0710246Z   build: true
+2026-12-04T10:01:26.0710442Z   build-args: Narayanan49MissingSlotUnion
+2026-12-04T10:01:26.0710676Z   test: false
+2026-12-04T10:01:26.0710838Z   lint: false
+2026-12-04T10:01:26.0711007Z   use-mathlib-cache: true
+2026-12-04T10:01:26.0711201Z   auto-config: true
+2026-12-04T10:01:26.0711374Z   mk_all-check: false
+2026-12-04T10:01:26.0711599Z   check-reservoir-eligibility: false
+2026-12-04T10:01:26.0711832Z   leanchecker: false
+2026-12-04T10:01:26.0712012Z   lean4checker: false
+2026-12-04T10:01:26.0712185Z   nanoda: false
+2026-12-04T10:01:26.0712598Z   nanoda-allow-sorry: true
+2026-12-04T10:01:26.0712794Z   axiom-audit: false
+2026-12-04T10:01:26.0713032Z   axiom-audit-allow: propext,Classical.choice,Quot.sound
+2026-12-04T10:01:26.0713310Z   use-github-cache: true
+2026-12-04T10:01:26.0713504Z   lake-package-directory: .
+2026-12-04T10:01:26.0713772Z   reinstall-transient-toolchain: false
+2026-12-04T10:01:26.0713998Z ##[endgroup]
+2026-12-04T10:01:26.0767275Z ##[start-action display=install elan;id=__leanprover_lean-action.__run]
+2026-12-04T10:01:26.1214989Z ##[group]Run : Install Elan
+2026-12-04T10:01:26.1215364Z [36;1m: Install Elan[0m
+2026-12-04T10:01:26.1215753Z [36;1m${GITHUB_ACTION_PATH}/scripts/install_elan.sh[0m
+2026-12-04T10:01:26.1257396Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T10:01:26.1257832Z ##[endgroup]
+2026-12-04T10:01:26.1665161Z ##[group]Elan Installation Output
+2026-12-04T10:01:26.2338706Z info: downloading installer
+2026-12-04T10:01:27.1229365Z info: downloading https://releases.lean-lang.org/lean4/v4.36.0/lean-4.36.0-linux.tar.zst
+2026-12-04T10:01:32.5247464Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.36.0
+2026-12-04T10:01:40.3353965Z Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2026-12-04T10:01:40.3713812Z Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+2026-12-04T10:01:40.3751883Z ##[endgroup]
+2026-12-04T10:01:40.3752082Z 
+2026-12-04T10:01:40.3774207Z ##[end-action id=__leanprover_lean-action.__run;outcome=success;conclusion=success;duration_ms=14300]
+2026-12-04T10:01:40.3776994Z ##[start-action display=Run actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25;id=__leanprover_lean-action.cache-restore]
+2026-12-04T10:01:40.6126529Z ##[group]Run actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+2026-12-04T10:01:40.6127050Z with:
+2026-12-04T10:01:40.6127213Z   path: ./.lake
+2026-12-04T10:01:40.6127891Z   key: lake-Linux-X64-f1af3c079dde05193ce999583ed74e58e2896e972355cd12e94ff826c8baeda6-2c0ad9fd8b55c03e39a13f8920031b303fb84ba44ad87f6853a94bcd8a1721cd-c2bbf8f0fb06501bce6965617708048f1c9e2136
+2026-12-04T10:01:40.6128965Z   restore-keys: lake-Linux-X64-f1af3c079dde05193ce999583ed74e58e2896e972355cd12e94ff826c8baeda6-2c0ad9fd8b55c03e39a13f8920031b303fb84ba44ad87f6853a94bcd8a1721cd
+2026-12-04T10:01:40.6129584Z   enableCrossOsArchive: false
+2026-12-04T10:01:40.6129786Z   fail-on-cache-miss: false
+2026-12-04T10:01:40.6129977Z   lookup-only: false
+2026-12-04T10:01:40.6130149Z ##[endgroup]
+2026-12-04T10:01:40.8504271Z Cache hit for restore-key: lake-Linux-X64-f1af3c079dde05193ce999583ed74e58e2896e972355cd12e94ff826c8baeda6-2c0ad9fd8b55c03e39a13f8920031b303fb84ba44ad87f6853a94bcd8a1721cd-75b792cf370599aab8a231ac56c29f1f6371277c
+2026-12-04T10:01:42.0224080Z Received 134217728 of 2096296562 (6.4%), 127.9 MBs/sec
+2026-12-04T10:01:43.0247913Z Received 398458880 of 2096296562 (19.0%), 189.8 MBs/sec
+2026-12-04T10:01:44.3663676Z Received 671088640 of 2096296562 (32.0%), 191.4 MBs/sec
+2026-12-04T10:01:45.3858716Z Received 939524096 of 2096296562 (44.8%), 205.2 MBs/sec
+2026-12-04T10:01:46.6733333Z Received 1207959552 of 2096296562 (57.6%), 203.8 MBs/sec
+2026-12-04T10:01:47.6753614Z Received 1447034880 of 2096296562 (69.0%), 207.4 MBs/sec
+2026-12-04T10:01:48.9412989Z Received 1610612736 of 2096296562 (76.8%), 193.9 MBs/sec
+2026-12-04T10:01:49.9398753Z Received 1841299456 of 2096296562 (87.8%), 196.8 MBs/sec
+2026-12-04T10:01:51.2542872Z Received 2013265920 of 2096296562 (96.0%), 187.6 MBs/sec
+2026-12-04T10:01:51.7899001Z Received 2096296562 of 2096296562 (100.0%), 185.6 MBs/sec
+2026-12-04T10:01:51.7900854Z Cache Size: ~1999 MB (2096296562 B)
+2026-12-04T10:01:51.8002057Z [command]/usr/bin/tar -xf /home/runner/work/_temp/2f24070c-c924-49d1-82a7-66e55360553f/cache.tzst -P -C /home/runner/work/open-math-research/open-math-research --use-compress-program unzstd
+2026-12-04T10:02:42.9750748Z Cache restored successfully
+2026-12-04T10:02:43.0640131Z Cache restored from key: lake-Linux-X64-f1af3c079dde05193ce999583ed74e58e2896e972355cd12e94ff826c8baeda6-2c0ad9fd8b55c03e39a13f8920031b303fb84ba44ad87f6853a94bcd8a1721cd-75b792cf370599aab8a231ac56c29f1f6371277c
+2026-12-04T10:02:43.0791271Z ##[end-action id=__leanprover_lean-action.cache-restore;outcome=success;conclusion=success;duration_ms=62701]
+2026-12-04T10:02:43.0800886Z ##[start-action display=configure `lean-action`;id=__leanprover_lean-action.config]
+2026-12-04T10:02:43.0894734Z ##[group]Run : Configure Lean Action
+2026-12-04T10:02:43.0895001Z [36;1m: Configure Lean Action[0m
+2026-12-04T10:02:43.0895245Z [36;1m${GITHUB_ACTION_PATH}/scripts/config.sh[0m
+2026-12-04T10:02:43.0924974Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T10:02:43.0925257Z env:
+2026-12-04T10:02:43.0925420Z   AUTO_CONFIG: true
+2026-12-04T10:02:43.0925597Z   BUILD: true
+2026-12-04T10:02:43.0925787Z   TEST: false
+2026-12-04T10:02:43.0925981Z   LINT: false
+2026-12-04T10:02:43.0926155Z ##[endgroup]
+2026-12-04T10:02:43.1066329Z ##[group]Configure lean-action
+2026-12-04T10:02:43.1115835Z build: true -> will run lake build
+2026-12-04T10:02:43.1116326Z auto-config: true
+2026-12-04T10:02:43.1118143Z     -> will run lake build
+2026-12-04T10:02:43.1118819Z test: false -> will not run lake test
+2026-12-04T10:02:43.1119110Z lint: false -> will not run lake lint
+2026-12-04T10:02:43.1126886Z ##[end-action id=__leanprover_lean-action.config;outcome=success;conclusion=success;duration_ms=32]
+2026-12-04T10:02:43.1128967Z ##[start-action display=reinstall transient toolchain;id=__leanprover_lean-action.__run_2]
+2026-12-04T10:02:43.1135365Z ##[end-action id=__leanprover_lean-action.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-04T10:02:43.1137680Z ##[start-action display=ensure all files are imported;id=__leanprover_lean-action.mk_all]
+2026-12-04T10:02:43.1141016Z ##[end-action id=__leanprover_lean-action.mk_all;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-04T10:02:43.1143005Z ##[start-action display=detect mathlib;id=__leanprover_lean-action.detect-mathlib]
+2026-12-04T10:02:43.1146035Z ##[end-action id=__leanprover_lean-action.detect-mathlib;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-04T10:02:43.1147536Z ##[start-action display=get mathlib cache;id=__leanprover_lean-action.__run_3]
+2026-12-04T10:02:43.1192587Z ##[group]Run : Get Mathlib Cache
+2026-12-04T10:02:43.1192862Z [36;1m: Get Mathlib Cache[0m
+2026-12-04T10:02:43.1193074Z [36;1mecho "::group::Mathlib Cache"[0m
+2026-12-04T10:02:43.1193412Z [36;1m# Use cache.mathlib.org unless the workflow sets `MATHLIB_CACHE_GET_URL`.[0m
+2026-12-04T10:02:43.1193867Z [36;1m# The cache client reads an empty value as a URL, so unset it to get the client's default.[0m
+2026-12-04T10:02:43.1194251Z [36;1mif [ -z "${MATHLIB_CACHE_GET_URL+x}" ]; then[0m
+2026-12-04T10:02:43.1194617Z [36;1m  export MATHLIB_CACHE_GET_URL="https://cache.mathlib.org/mathlib4"[0m
+2026-12-04T10:02:43.1194981Z [36;1melif [ -z "$MATHLIB_CACHE_GET_URL" ]; then[0m
+2026-12-04T10:02:43.1195230Z [36;1m  unset MATHLIB_CACHE_GET_URL[0m
+2026-12-04T10:02:43.1195490Z [36;1mfi[0m
+2026-12-04T10:02:43.1195739Z [36;1mlake exe cache get[0m
+2026-12-04T10:02:43.1196061Z [36;1mecho "::endgroup::"[0m
+2026-12-04T10:02:43.1196370Z [36;1mecho[0m
+2026-12-04T10:02:43.1225029Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T10:02:43.1225315Z ##[endgroup]
+2026-12-04T10:02:43.1306831Z ##[group]Mathlib Cache
+2026-12-04T10:02:47.4393300Z Note: curl 8.18 runs parallel downloads without retries.
+2026-12-04T10:02:47.4393769Z Current branch: HEAD
+2026-12-04T10:02:47.4394156Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-04T10:02:47.4394956Z Attempting to download 9117 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4
+2026-12-04T10:02:47.6820780Z 
+2026-12-04T10:02:47.7814747Z Downloaded: 1 file(s) [attempted 1/9117 = 0%, 271 KB/s]
+2026-12-04T10:02:47.8814773Z Downloaded: 162 file(s) [attempted 162/9117 = 1%, 1354 KB/s]
+2026-12-04T10:02:47.9822141Z Downloaded: 306 file(s) [attempted 306/9117 = 3%, 345 KB/s]
+2026-12-04T10:02:48.0822227Z Downloaded: 450 file(s) [attempted 450/9117 = 4%, 1946 KB/s]
+2026-12-04T10:02:48.1824194Z Downloaded: 596 file(s) [attempted 596/9117 = 6%, 4877 KB/s]
+2026-12-04T10:02:48.2920653Z Downloaded: 765 file(s) [attempted 765/9117 = 8%, 1436 KB/s]
+2026-12-04T10:02:48.3935308Z Downloaded: 898 file(s) [attempted 898/9117 = 9%, 2006 KB/s]
+2026-12-04T10:02:48.4965217Z Downloaded: 979 file(s) [attempted 979/9117 = 10%, 121 KB/s]
+2026-12-04T10:02:48.5995538Z Downloaded: 1141 file(s) [attempted 1141/9117 = 12%, 2076 KB/s]
+2026-12-04T10:02:48.6995066Z Downloaded: 1289 file(s) [attempted 1289/9117 = 14%, 151 KB/s]
+2026-12-04T10:02:48.8027711Z Downloaded: 1440 file(s) [attempted 1440/9117 = 15%, 299 KB/s]
+2026-12-04T10:02:48.9028153Z Downloaded: 1594 file(s) [attempted 1594/9117 = 17%, 1332 KB/s]
+2026-12-04T10:02:49.0047537Z Downloaded: 1755 file(s) [attempted 1755/9117 = 19%, 1457 KB/s]
+2026-12-04T10:02:49.1056692Z Downloaded: 1916 file(s) [attempted 1916/9117 = 21%, 2740 KB/s]
+2026-12-04T10:02:49.2060655Z Downloaded: 2062 file(s) [attempted 2062/9117 = 22%, 949 KB/s]
+2026-12-04T10:02:49.3082644Z Downloaded: 2208 file(s) [attempted 2208/9117 = 24%, 1482 KB/s]
+2026-12-04T10:02:49.4080826Z Downloaded: 2304 file(s) [attempted 2304/9117 = 25%, 383 KB/s]
+2026-12-04T10:02:49.5137228Z Downloaded: 2442 file(s) [attempted 2442/9117 = 26%, 1351 KB/s]
+2026-12-04T10:02:49.6143706Z Downloaded: 2600 file(s) [attempted 2600/9117 = 28%, 1445 KB/s]
+2026-12-04T10:02:49.7182812Z Downloaded: 2749 file(s) [attempted 2749/9117 = 30%, 593 KB/s]
+2026-12-04T10:02:49.8178116Z Downloaded: 2899 file(s) [attempted 2899/9117 = 31%, 1679 KB/s]
+2026-12-04T10:02:49.9212893Z Downloaded: 3056 file(s) [attempted 3056/9117 = 33%, 1493 KB/s]
+2026-12-04T10:02:50.0238494Z Downloaded: 3199 file(s) [attempted 3199/9117 = 35%, 3369 KB/s]
+2026-12-04T10:02:50.1235350Z Downloaded: 3333 file(s) [attempted 3333/9117 = 36%, 1739 KB/s]
+2026-12-04T10:02:50.2363179Z Downloaded: 3489 file(s) [attempted 3489/9117 = 38%, 3078 KB/s]
+2026-12-04T10:02:50.3358190Z Downloaded: 3622 file(s) [attempted 3622/9117 = 39%, 129 KB/s]
+2026-12-04T10:02:50.4356707Z Downloaded: 3727 file(s) [attempted 3727/9117 = 40%, 373 KB/s]
+2026-12-04T10:02:50.5354607Z Downloaded: 3891 file(s) [attempted 3891/9117 = 42%, 2021 KB/s]
+2026-12-04T10:02:50.6402212Z Downloaded: 4054 file(s) [attempted 4054/9117 = 44%, 194 KB/s]
+2026-12-04T10:02:50.7397283Z Downloaded: 4200 file(s) [attempted 4200/9117 = 46%, 257 KB/s]
+2026-12-04T10:02:50.8400608Z Downloaded: 4334 file(s) [attempted 4334/9117 = 47%, 5966 KB/s]
+2026-12-04T10:02:50.9394294Z Downloaded: 4500 file(s) [attempted 4500/9117 = 49%, 914 KB/s]
+2026-12-04T10:02:51.0399195Z Downloaded: 4673 file(s) [attempted 4673/9117 = 51%, 1667 KB/s]
+2026-12-04T10:02:51.1488952Z Downloaded: 4829 file(s) [attempted 4829/9117 = 52%, 1596 KB/s]
+2026-12-04T10:02:51.2503649Z Downloaded: 4956 file(s) [attempted 4956/9117 = 54%, 4937 KB/s]
+2026-12-04T10:02:51.3591359Z Downloaded: 5037 file(s) [attempted 5037/9117 = 55%, 788 KB/s]
+2026-12-04T10:02:51.4609589Z Downloaded: 5195 file(s) [attempted 5195/9117 = 56%, 459 KB/s]
+2026-12-04T10:02:51.5628529Z Downloaded: 5340 file(s) [attempted 5340/9117 = 58%, 487 KB/s]
+2026-12-04T10:02:51.6629136Z Downloaded: 5502 file(s) [attempted 5502/9117 = 60%, 112 KB/s]
+2026-12-04T10:02:51.7629972Z Downloaded: 5680 file(s) [attempted 5680/9117 = 62%, 279 KB/s]
+2026-12-04T10:02:51.8644038Z Downloaded: 5842 file(s) [attempted 5842/9117 = 64%, 1890 KB/s]
+2026-12-04T10:02:51.9639666Z Downloaded: 5988 file(s) [attempted 5988/9117 = 65%, 504 KB/s]
+2026-12-04T10:02:52.0679114Z Downloaded: 6141 file(s) [attempted 6141/9117 = 67%, 912 KB/s]
+2026-12-04T10:02:52.1680261Z Downloaded: 6288 file(s) [attempted 6288/9117 = 68%, 3328 KB/s]
+2026-12-04T10:02:52.2711351Z Downloaded: 6373 file(s) [attempted 6373/9117 = 69%, 186 KB/s]
+2026-12-04T10:02:52.3705165Z Downloaded: 6510 file(s) [attempted 6510/9117 = 71%, 5634 KB/s]
+2026-12-04T10:02:52.4707268Z Downloaded: 6652 file(s) [attempted 6652/9117 = 72%, 321 KB/s]
+2026-12-04T10:02:52.5727817Z Downloaded: 6809 file(s) [attempted 6809/9117 = 74%, 5162 KB/s]
+2026-12-04T10:02:52.6744036Z Downloaded: 6865 file(s) [attempted 6865/9117 = 75%, 5644 KB/s]
+2026-12-04T10:02:52.7743736Z Downloaded: 7017 file(s) [attempted 7017/9117 = 76%, 990 KB/s]
+2026-12-04T10:02:52.8734687Z Downloaded: 7147 file(s) [attempted 7147/9117 = 78%, 1100 KB/s]
+2026-12-04T10:02:52.9758792Z Downloaded: 7289 file(s) [attempted 7289/9117 = 79%, 1243 KB/s]
+2026-12-04T10:02:53.0760711Z Downloaded: 7431 file(s) [attempted 7431/9117 = 81%, 552 KB/s]
+2026-12-04T10:02:53.1965363Z Downloaded: 7581 file(s) [attempted 7581/9117 = 83%, 257 KB/s]
+2026-12-04T10:02:53.2979448Z Downloaded: 7699 file(s) [attempted 7699/9117 = 84%, 3663 KB/s]
+2026-12-04T10:02:53.3986668Z Downloaded: 7803 file(s) [attempted 7803/9117 = 85%, 133 KB/s]
+2026-12-04T10:02:53.4986850Z Downloaded: 7928 file(s) [attempted 7928/9117 = 86%, 187 KB/s]
+2026-12-04T10:02:53.6016462Z Downloaded: 8058 file(s) [attempted 8058/9117 = 88%, 1366 KB/s]
+2026-12-04T10:02:53.7041819Z Downloaded: 8201 file(s) [attempted 8201/9117 = 89%, 379 KB/s]
+2026-12-04T10:02:53.8055625Z Downloaded: 8365 file(s) [attempted 8365/9117 = 91%, 2206 KB/s]
+2026-12-04T10:02:53.9059336Z Downloaded: 8499 file(s) [attempted 8499/9117 = 93%, 2324 KB/s]
+2026-12-04T10:02:54.0128436Z Downloaded: 8647 file(s) [attempted 8647/9117 = 94%, 725 KB/s]
+2026-12-04T10:02:54.1127346Z Downloaded: 8799 file(s) [attempted 8799/9117 = 96%, 2321 KB/s]
+2026-12-04T10:02:54.2127279Z Downloaded: 8931 file(s) [attempted 8931/9117 = 97%, 1543 KB/s]
+2026-12-04T10:02:54.3237344Z Downloaded: 9020 file(s) [attempted 9020/9117 = 98%, 542 KB/s]
+2026-12-04T10:02:54.3260696Z Downloaded: 9116 file(s) [attempted 9116/9117 = 99%, 576 KB/s]
+2026-12-04T10:02:54.3261214Z Downloaded: 9117 file(s) [attempted 9117/9117 = 100%, 576 KB/s]
+2026-12-04T10:02:54.3288640Z Still decompressing downloaded files...
+2026-12-04T10:02:55.0012919Z Decompressed 9117 file(s)
+2026-12-04T10:02:55.0013308Z Already decompressed 9117 file(s)
+2026-12-04T10:02:55.0450360Z ##[endgroup]
+2026-12-04T10:02:55.0450495Z 
+2026-12-04T10:02:55.0459884Z ##[end-action id=__leanprover_lean-action.__run_3;outcome=success;conclusion=success;duration_ms=11931]
+2026-12-04T10:02:55.0474382Z ##[start-action display=build hang4309/open-math-research;id=__leanprover_lean-action.build]
+2026-12-04T10:02:55.0495244Z ##[group]Run : Lake Build
+2026-12-04T10:02:55.0495519Z [36;1m: Lake Build[0m
+2026-12-04T10:02:55.0495740Z [36;1m${GITHUB_ACTION_PATH}/scripts/lake_build.sh[0m
+2026-12-04T10:02:55.0526092Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T10:02:55.0526386Z env:
+2026-12-04T10:02:55.0526580Z   BUILD_ARGS: Narayanan49MissingSlotUnion
+2026-12-04T10:02:55.0526821Z ##[endgroup]
+2026-12-04T10:02:55.0606650Z ##[group]Lake Build Output
+2026-12-04T10:02:55.8712099Z ⚠ [2417/2897] Replayed Narayanan44RootWord
+2026-12-04T10:02:55.8713596Z warning: Narayanan44RootWord.lean: imports `Mathlib.Data.ZMod.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T10:02:55.8715394Z warning: Narayanan44RootWord.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T10:02:55.8717104Z warning: Narayanan44RootWord.lean: imports `Mathlib.Data.Finset.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T10:02:55.8718770Z warning: Narayanan44RootWord.lean: imports `Mathlib.Data.Fintype.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T10:02:55.8721720Z warning: Narayanan44RootWord.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T10:02:55.8723759Z warning: Narayanan44RootWord.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T10:02:55.8724756Z ⚠ [2418/2897] Ran Narayanan44RootWord:irArts
+2026-12-04T10:02:55.8725752Z warning: Narayanan44RootWord.lean: imports `Mathlib.Data.ZMod.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T10:02:55.8726730Z warning: Narayanan44RootWord.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T10:02:55.8728114Z warning: Narayanan44RootWord.lean: imports `Mathlib.Data.Finset.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T10:02:55.8729880Z warning: Narayanan44RootWord.lean: imports `Mathlib.Data.Fintype.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T10:02:55.8731836Z warning: Narayanan44RootWord.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T10:02:55.8733951Z warning: Narayanan44RootWord.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T10:02:56.4726685Z ⚠ [6372/6374] Replayed Narayanan49MissingSlotUnion
+2026-12-04T10:02:56.4727496Z warning: Narayanan49MissingSlotUnion.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T10:02:56.4728619Z ⚠ [6373/6374] Ran Narayanan49MissingSlotUnion:irArts
+2026-12-04T10:02:56.4729241Z warning: Narayanan49MissingSlotUnion.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T10:02:56.4779509Z Build completed successfully (6374 jobs).
+2026-12-04T10:02:56.5128434Z ##[endgroup]
+2026-12-04T10:02:56.5128571Z 
+2026-12-04T10:02:56.5139562Z ##[end-action id=__leanprover_lean-action.build;outcome=success;conclusion=success;duration_ms=1466]
+2026-12-04T10:02:56.5146324Z ##[start-action display=test hang4309/open-math-research;id=__leanprover_lean-action.test]
+2026-12-04T10:02:56.5151769Z ##[end-action id=__leanprover_lean-action.test;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-04T10:02:56.5165034Z ##[start-action display=lint hang4309/open-math-research;id=__leanprover_lean-action.lint]
+2026-12-04T10:02:56.5170401Z ##[end-action id=__leanprover_lean-action.lint;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-04T10:02:56.5173256Z ##[start-action display=Run actions/cache/save@caa296126883cff596d87d8935842f9db880ef25;id=__leanprover_lean-action.__actions_cache]
+2026-12-04T10:02:56.6132559Z ##[group]Run actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+2026-12-04T10:02:56.6132961Z with:
+2026-12-04T10:02:56.6133134Z   path: ./.lake
+2026-12-04T10:02:56.6134157Z   key: lake-Linux-X64-f1af3c079dde05193ce999583ed74e58e2896e972355cd12e94ff826c8baeda6-2c0ad9fd8b55c03e39a13f8920031b303fb84ba44ad87f6853a94bcd8a1721cd-c2bbf8f0fb06501bce6965617708048f1c9e2136
+2026-12-04T10:02:56.6134907Z   enableCrossOsArchive: false
+2026-12-04T10:02:56.6135113Z ##[endgroup]
+2026-12-04T10:03:11.9869306Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/open-math-research/open-math-research --files-from manifest.txt --use-compress-program zstdmt
+2026-12-04T10:03:12.0498125Z Failed to save: Unable to reserve cache with key lake-Linux-X64-f1af3c079dde05193ce999583ed74e58e2896e972355cd12e94ff826c8baeda6-2c0ad9fd8b55c03e39a13f8920031b303fb84ba44ad87f6853a94bcd8a1721cd-c2bbf8f0fb06501bce6965617708048f1c9e2136, another job may be creating this cache.
+2026-12-04T10:03:12.2005601Z ##[end-action id=__leanprover_lean-action.__actions_cache;outcome=success;conclusion=success;duration_ms=15683]
+2026-12-04T10:03:12.2011861Z ##[start-action display=check reservoir eligibility;id=__leanprover_lean-action.__run_4]
+2026-12-04T10:03:12.2016571Z ##[end-action id=__leanprover_lean-action.__run_4;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-04T10:03:12.2019440Z ##[start-action display=check environment with leanchecker;id=__leanprover_lean-action.__run_5]
+2026-12-04T10:03:12.2023621Z ##[end-action id=__leanprover_lean-action.__run_5;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-04T10:03:12.2025580Z ##[start-action display=check environment with nanoda;id=__leanprover_lean-action.nanoda]
+2026-12-04T10:03:12.2028255Z ##[end-action id=__leanprover_lean-action.nanoda;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-04T10:03:12.2030025Z ##[start-action display=audit axioms with axiom-audit;id=__leanprover_lean-action.axiom-audit]
+2026-12-04T10:03:12.2032865Z ##[end-action id=__leanprover_lean-action.axiom-audit;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-04T10:03:12.2099409Z ##[group]Run set -euo pipefail
+2026-12-04T10:03:12.2099698Z [36;1mset -euo pipefail[0m
+2026-12-04T10:03:12.2100062Z [36;1mlake env lean audit/narayanan01/round49/lean_axioms.lean 2>&1 | tee narayanan49-axioms.log[0m
+2026-12-04T10:03:12.2100551Z [36;1mpython3 audit/narayanan01/round49/check_lean_axioms.py narayanan49-axioms.log[0m
+2026-12-04T10:03:12.2130539Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T10:03:12.2130836Z ##[endgroup]
+2026-12-04T10:03:14.1367521Z def Narayanan49MissingSlotUnion.zeroWitnessDirections : {n : ℕ} → [NeZero n] → ZMod n → Finset (ZMod n × Fin 2) :=
+2026-12-04T10:03:14.1368340Z fun {n} [NeZero n] z => {z + 1, z - 2} ×ˢ Finset.univ
+2026-12-04T10:03:14.1368756Z def Narayanan49MissingSlotUnion.clusterSlots.{u_1, u_2, u_3} : {B : Type u_1} →
+2026-12-04T10:03:14.1369109Z   {C : Type u_2} →
+2026-12-04T10:03:14.1369294Z     {S : Type u_3} →
+2026-12-04T10:03:14.1369739Z       [DecidableEq B] → [DecidableEq C] → [DecidableEq S] → (C → Finset B) → (B → Finset S) → C → Finset S :=
+2026-12-04T10:03:14.1370271Z fun {B} {C} {S} [DecidableEq B] [DecidableEq C] [DecidableEq S] blocks witnesses c => (blocks c).biUnion witnesses
+2026-12-04T10:03:14.1370879Z Narayanan49MissingSlotUnion.zero_witness_subset {n : ℕ} [NeZero n] (epsilon : ZMod n → Bool) (z : ZMod n)
+2026-12-04T10:03:14.1371293Z   (hzero : epsilon z = false) :
+2026-12-04T10:03:14.1371779Z   Narayanan49MissingSlotUnion.zeroWitnessDirections z ⊆ Narayanan44RootWord.unavailableDirections epsilon
+2026-12-04T10:03:14.1372670Z Narayanan49MissingSlotUnion.zero_witness_card {n : ℕ} [NeZero n] (hn : 4 ≤ n) (z : ZMod n) :
+2026-12-04T10:03:14.1373168Z   (Narayanan49MissingSlotUnion.zeroWitnessDirections z).card = 4
+2026-12-04T10:03:14.1373737Z Narayanan49MissingSlotUnion.two_blocks_shared_zero_budget {n : ℕ} [NeZero n] (hn : 4 ≤ n) (epsilon : ZMod n → Bool)
+2026-12-04T10:03:14.1374365Z   (z : ZMod n) (claims : Finset (ZMod n × Fin 2)) (delta : ZMod n × Fin 2 → ℝ) (w : ℝ) (hzero : epsilon z = false)
+2026-12-04T10:03:14.1374871Z   (hw : 0 ≤ w) (hstarts : ∀ alpha ∈ claims, alpha.1 = z - 1 ∨ alpha.1 = z)
+2026-12-04T10:03:14.1375267Z   (hdelta : ∀ alpha ∈ claims, 0 ≤ delta alpha ∧ delta alpha ≤ w) :
+2026-12-04T10:03:14.1375564Z   claims.card ≤ 4 ∧
+2026-12-04T10:03:14.1375790Z     0 ≤ ∑ alpha ∈ claims, delta alpha ∧
+2026-12-04T10:03:14.1376229Z       ∑ alpha ∈ claims, delta alpha ≤ ↑(Narayanan49MissingSlotUnion.zeroWitnessDirections z).card * w ∧
+2026-12-04T10:03:14.1376760Z         ↑(Narayanan49MissingSlotUnion.zeroWitnessDirections z).card * w ≤
+2026-12-04T10:03:14.1377198Z           ↑(Narayanan44RootWord.unavailableDirections epsilon).card * w
+2026-12-04T10:03:14.1377685Z Narayanan49MissingSlotUnion.cluster_union_budget.{u_1, u_2, u_3} {B : Type u_1} {C : Type u_2} {S : Type u_3}
+2026-12-04T10:03:14.1378257Z   [DecidableEq B] [DecidableEq C] [DecidableEq S] (clusters : Finset C) (blocks : C → Finset B)
+2026-12-04T10:03:14.1378781Z   (witnesses : B → Finset S) (missing : Finset S) (mass cap : B → ℝ) (w : ℝ) (hw : 0 ≤ w)
+2026-12-04T10:03:14.1379265Z   (hblocks : ∀ c ∈ clusters, ∀ d ∈ clusters, c ≠ d → Disjoint (blocks c) (blocks d))
+2026-12-04T10:03:14.1379579Z   (hslots :
+2026-12-04T10:03:14.1379765Z     ∀ c ∈ clusters,
+2026-12-04T10:03:14.1379973Z       ∀ d ∈ clusters,
+2026-12-04T10:03:14.1380163Z         c ≠ d →
+2026-12-04T10:03:14.1380437Z           Disjoint (Narayanan49MissingSlotUnion.clusterSlots blocks witnesses c)
+2026-12-04T10:03:14.1380836Z             (Narayanan49MissingSlotUnion.clusterSlots blocks witnesses d))
+2026-12-04T10:03:14.1381246Z   (hwitnesses : ∀ c ∈ clusters, ∀ b ∈ blocks c, witnesses b ⊆ missing)
+2026-12-04T10:03:14.1381627Z   (_hcap : ∀ b ∈ clusters.biUnion blocks, 0 ≤ cap b)
+2026-12-04T10:03:14.1381979Z   (hmass : ∀ b ∈ clusters.biUnion blocks, 0 ≤ mass b ∧ mass b ≤ cap b * w)
+2026-12-04T10:03:14.1382417Z   (hlocal :
+2026-12-04T10:03:14.1382863Z     ∀ c ∈ clusters, ∑ b ∈ blocks c, cap b ≤ ↑(Narayanan49MissingSlotUnion.clusterSlots blocks witnesses c).card) :
+2026-12-04T10:03:14.1383513Z   0 ≤ ∑ b ∈ clusters.biUnion blocks, mass b ∧
+2026-12-04T10:03:14.1383790Z     ∑ b ∈ clusters.biUnion blocks, mass b ≤
+2026-12-04T10:03:14.1384221Z         ↑(clusters.biUnion (Narayanan49MissingSlotUnion.clusterSlots blocks witnesses)).card * w ∧
+2026-12-04T10:03:14.1384855Z       ↑(clusters.biUnion (Narayanan49MissingSlotUnion.clusterSlots blocks witnesses)).card * w ≤ ↑missing.card * w
+2026-12-04T10:03:14.1385460Z 'Narayanan49MissingSlotUnion.zero_witness_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T10:03:14.1386036Z 'Narayanan49MissingSlotUnion.zero_witness_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T10:03:14.1386769Z 'Narayanan49MissingSlotUnion.two_blocks_shared_zero_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T10:03:14.1387406Z 'Narayanan49MissingSlotUnion.cluster_union_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T10:03:14.3416825Z {
+2026-12-04T10:03:14.3417232Z   "checked_declarations": 4,
+2026-12-04T10:03:14.3417828Z   "source_sha256": "9561fe1f886b3f5ca69e4e0c2c6137904386c588770c87ace95e8d77255aa07e",
+2026-12-04T10:03:14.3418670Z   "approved_spec_sha256": "a72b06172bb62d487d2d32d476d7ea5b36e07a41c6f2b7a46f181f7de4d56ece",
+2026-12-04T10:03:14.3419270Z   "axioms": {
+2026-12-04T10:03:14.3419636Z     "Narayanan49MissingSlotUnion.cluster_union_budget": [
+2026-12-04T10:03:14.3420086Z       "Classical.choice",
+2026-12-04T10:03:14.3420394Z       "Quot.sound",
+2026-12-04T10:03:14.3420667Z       "propext"
+2026-12-04T10:03:14.3420924Z     ],
+2026-12-04T10:03:14.3421329Z     "Narayanan49MissingSlotUnion.two_blocks_shared_zero_budget": [
+2026-12-04T10:03:14.3421844Z       "Classical.choice",
+2026-12-04T10:03:14.3422154Z       "Quot.sound",
+2026-12-04T10:03:14.3422584Z       "propext"
+2026-12-04T10:03:14.3422846Z     ],
+2026-12-04T10:03:14.3423171Z     "Narayanan49MissingSlotUnion.zero_witness_card": [
+2026-12-04T10:03:14.3423593Z       "Classical.choice",
+2026-12-04T10:03:14.3423875Z       "Quot.sound",
+2026-12-04T10:03:14.3424107Z       "propext"
+2026-12-04T10:03:14.3424356Z     ],
+2026-12-04T10:03:14.3424678Z     "Narayanan49MissingSlotUnion.zero_witness_subset": [
+2026-12-04T10:03:14.3425090Z       "Classical.choice",
+2026-12-04T10:03:14.3425341Z       "Quot.sound",
+2026-12-04T10:03:14.3425573Z       "propext"
+2026-12-04T10:03:14.3425794Z     ]
+2026-12-04T10:03:14.3426005Z   },
+2026-12-04T10:03:14.3427084Z   "scope": "Actual cyclic missing slots, a joint two-block bound, and a finite cluster-union sufficient condition only. Graph legality, K/W, actual inverse embedding and the common auxiliary table remain analytical."
+2026-12-04T10:03:14.3428277Z }
+2026-12-04T10:03:14.3530095Z Post job cleanup.
+2026-12-04T10:03:14.4211705Z [command]/usr/bin/git version
+2026-12-04T10:03:14.4248420Z git version 2.56.1
+2026-12-04T10:03:14.4276760Z Temporarily overriding HOME='/home/runner/work/_temp/d77773bb-4ed0-4b5d-b7bf-d98e6db3fc41' before making global git config changes
+2026-12-04T10:03:14.4277855Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T10:03:14.4280200Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-math-research/open-math-research
+2026-12-04T10:03:14.4313231Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T10:03:14.4342571Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T10:03:14.4616629Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T10:03:14.4643889Z http.https://github.com/.extraheader
+2026-12-04T10:03:14.4651384Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-04T10:03:14.4681824Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T10:03:14.4964493Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T10:03:14.4993806Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T10:03:14.5366021Z Cleaning up orphan processes
+2026-12-04T10:03:14.5747479Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
