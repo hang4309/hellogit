@@ -1,4 +1,48 @@
-# ROUND45 handoff — 2026-12-04 (UTC+8)
+# ROUND46 first strict checkpoint — 2026-12-04 (UTC+8)
+
+Research branch: `narayanan-01-20261201`. Actual starting remote/local HEAD:
+`be49e2c4acf40595a23bdd341bdbfc696ace957f`. Always reread the remote HEAD.
+Read [ROUND46](research/NARAYANAN_01_ROUND46.md) and
+[the evidence index](audit/narayanan01/round46/README.md), then original
+R21/R25/R36. Fixed target: arbitrary n>=1 simple undirected G, symmetric
+0/1, per(I+Adj(G))>=H(G), with directed Hamilton vertex orderings and
+reversal counted separately; F=complement. **The main conjecture is OPEN.**
+
+## 46.1 First strict result, committed before the common-flow continuation
+
+Add exactly the same-side edge 7-9 to ROUND45's +5-8 triple-core carrier.
+For every even q>=2 its induced long odd supports are exactly the four
+old core C7s, the unique core C5 T=(0,8,7,9,10), and the four satellites.
+The original selector chooses the sole core odd support. All five possible
+core-support R25 families are nonempty already at q=2; in particular the
+requested T has actual residual C8=(1,2,3,4,5,6,11,12). All actual residual
+even covers, tours and directions remain in the domain.
+
+The C5 pools have two target matching pairs and incident old rows have
+m=3. The C7 pools have three target pairs and incident old rows have m=4.
+These are disjoint actual row/column layers, including every original-I
+repair path. Complete W is computed once for each whole old row. This
+strict separation permits combining later proved flows; it is not itself
+a common-flow theorem. The first-checkpoint independent review is retained.
+
+## 46.2 Actual next obligation and verification boundary
+
+Construct a legal support-dependent C5 allocation and pay every actual
+receiving column with complete original K/W, retaining unchanged inverses.
+Check the C7 root-2 single-signature new case p=79 on the changed graph;
+the old ordinary-endpoint assertion cannot be copied literally. Do not
+redo ROUND45's bipartite-J theorem. R45's Lean row lemma assumes equal
+positive pool/exit counts and does not cover fewer repair exits.
+
+Issues 20–27 were directly refreshed, including all appendices and all
+comments. Their body hashes are unchanged, comment lists are empty, and
+no newer issue exists in the complete current listing. No new defect was
+confirmed. No new ROUND46 Lean compilation or CI is claimed at this first
+checkpoint. Preserve all old evidence, main, CRIM and Draft PR #5.
+
+---
+
+# Historical ROUND45 handoff — 2026-12-04 (UTC+8)
 
 Research branch: `narayanan-01-20261201`. Initial actual remote HEAD was
 `eace4a2ad1882f496ea6b1943094408e17736841`. The first strict geometry/qualified-

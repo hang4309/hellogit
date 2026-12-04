@@ -1,4 +1,24 @@
-# ROUND45 live status — 2026-12-04 (UTC+8)
+# ROUND46 first-checkpoint status — 2026-12-04 (UTC+8)
+
+The arbitrary-n symmetric 0/1 permanent inequality remains OPEN.
+Read [ROUND46](NARAYANAN_01_ROUND46.md), [HANDOFF](../HANDOFF.md), and
+[the evidence index](../audit/narayanan01/round46/README.md).
+
+STRICT ANALYTIC: on the exact +5-8,+7-9 carrier, the complete induced-long-
+odd list is four core C7s, one core C5 T=(0,8,7,9,10), and four satellites.
+The original selector and all actual residual even-cover domains are
+identified. All five core-support families are nonempty at q=2.
+C5 old m=3/target two-pair and C7 old m=4/target three-pair networks are
+disjoint, including all original-I residual paths. This first strict result
+is recorded before attempting to close the new C5 common-flow obligation.
+
+Direct issue refresh: bodies 20–27 unchanged; all comments empty; no newer
+issue. No new ROUND46 Lean or CI run is claimed yet. Previous results and
+frozen evidence remain unchanged. General F and the main conjecture are open.
+
+---
+
+# Historical ROUND45 status — 2026-12-04 (UTC+8)
 
 The arbitrary-n symmetric 0/1 conjecture per(I+Adj(G))>=H(G) remains OPEN.
 H counts directed Hamilton vertex orderings, reversal separately.
