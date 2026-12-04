@@ -1,0 +1,49 @@
+name: Narayanan round 57 ordinary C4 and e=26 scalar contract
+
+on:
+  push:
+    branches: [narayanan-01-20261201]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  r57-ordinary-c4:
+    if: github.ref == 'refs/heads/narayanan-01-20261201'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Record exact R57 source and frozen Lake input
+        run: |
+          git rev-parse HEAD
+          sha256sum Narayanan57OrdinaryC4.lean lakefile.lean
+
+      - uses: leanprover/lean-action@v1
+        with:
+          build: true
+          build-args: Narayanan54SharedCoreC4
+          test: false
+          lint: false
+          use-mathlib-cache: true
+
+      - name: Reject placeholders and compile exact R57 Lean contract
+        run: |
+          mkdir -p /tmp/narayanan-r57
+          if grep -nE '\\b(sorry|admit)\\b' Narayanan57OrdinaryC4.lean; then
+            echo 'Forbidden placeholder found' >&2
+            exit 1
+          fi
+          set -o pipefail
+          lake env lean Narayanan57OrdinaryC4.lean 2>&1 | tee /tmp/narayanan-r57/lean-compile.log
+          sha256sum Narayanan57OrdinaryC4.lean | tee /tmp/narayanan-r57/lean-source.sha256
+          sha256sum lakefile.lean | tee /tmp/narayanan-r57/lakefile.sha256
+
+      - name: Preserve exact R57 execution evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: narayanan-r57-ordinary-c4
+          path: /tmp/narayanan-r57
