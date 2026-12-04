@@ -5279,7 +5279,8 @@ ledger audit 95b821b9fbe8bb0dd884eec2cb6383569ea9fd9a, symbolic-check
 updates 46c42b19b56ba74a96b741c40d68b29bc0234eba and
 2444e125bf13d7b4ca4471fede6de0fbaee1f695, output a2acd5c28cf8d789720f501b16ee88040a27fe13,
 and final audit index bc9a47df7025d2cc2d22650c4a8e8490d4854e77,
-plus explicit correction-route audit 6af092344b680875efc42d0afc606260b386268b.
+plus explicit correction-route audit 6af092344b680875efc42d0afc606260b386268b
+and reconciled publication ledger 2a6ed8b8793e961eeb510017e0c3c04339306ab0.
 R56 handoff
 commits: d7881e38ac7ab9a1d283569be83972074794ffe6 and c4ce6b17f3cdb75b833f7bec2b0a7ad4c1ac4b24.
 
