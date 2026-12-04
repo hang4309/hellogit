@@ -1,3 +1,96 @@
+# R57 evidence review and seal — 2026-12-05 (UTC+8)
+
+**R57 auxiliary result: ordinary C4 + one actual even circle extends to every even e>=26.**
+The arbitrary-n Narayanan conjecture remains **OPEN**.
+
+## R57 exact result
+
+The R52.2 ordinary-C4 source-union bound is extended from e>=30 to
+every even e>=26 by replacing its coarse 32m per-edge loss count with
+the R55 shared deletion-matching allocation:
+- for each complete deletion matching D, sum_v h_D(v)<=1;
+- for each fixed borrowed pair and root, at most four distinct actual
+  outputs;
+- grouping by the actual borrowed pair and root gives
+  ell_s<=4m beta_Q/W_s;
+- the original 4m g_s legal ordinary exits remain distinct and outside
+  every R25 pool, with g_s>=e-25;
+- each long edge receives at most the factor 1+1/(e-25).
+
+The complete ordinary receiving-column bound is
+B(e)=2/9 + e(e-24)/(6(e-25)(e-13)).
+Its exact margin is
+(11e^2-460e+4550)/(18(e-25)(e-13))
+=((e-26)(11e-174)+26)/(18(e-25)(e-13))>0
+for every real e>=26. Endpoints: B(26)=8/9 (margin 1/9);
+B(28)=86/135 (margin 49/135). The result covers the ordinary
+{4,28} profile and all even e>=30.
+
+Full analytic proof:
+research/NARAYANAN_01_ROUND57.md
+Exact symbolic checker/output:
+audit/narayanan01/round57/check_symbolic.py
+audit/narayanan01/round57/symbolic_output.json
+Exact local Lean contract:
+Narayanan57OrdinaryC4.lean
+Independent workflow:
+.github/workflows/narayanan-round57.yml
+
+## R57 evidence status
+
+The independent R57 workflow run **47430932643** completed successfully
+on commit f3089b8e232130e50918790a82ac4cadc3d15acd:
+- Python 3.13.5 / SymPy 1.14.0 checker passed;
+- exact stdout matched symbolic_output.json byte-for-byte;
+- Lean 4.36.0 dependency build completed (6380 jobs);
+- Narayanan57OrdinaryC4.lean compiled successfully;
+- no sorry/admit; lakefile.lean unchanged.
+
+The later source-only Lean tactic cleanup is commit
+9e48a22b9e2ccfa6c633be9cecb522497bcb3f2d. Its exact-source R57 CI
+run 47431562260 is queued at this handoff update; do not claim that
+second run succeeded until its job is re-read. The prior successful
+run certifies the same mathematical declarations before only the
+two harmless tactic-sequencing warnings were cleaned.
+
+## e=24 first remaining obligation
+
+An actual e=24 qualified long old row with g_s=0 is now explicit:
+audit/narayanan01/round57/E24_G0_WITNESS.md.
+Its Q has eight core vertices and fifteen ordinary vertices with
+ordinary-run lengths 2,2,2,2,2,2,2,1. It has positive actual T10 pool
+withdrawal and original K>=99/82>1.
+
+That particular row has a row-specific safe-root repair: choose
+z=o_0 and borrow the same ordinary matching pair ab. Both attachment
+patterns and both directions are legal; all required edges from
+10/o_1 to a/b are present. The four outputs are outside every R25
+pool because z is ordinary. Only deleting ab leaves an all-core
+matching D={08,79}; R55 gives ell_s<=4 beta_Q/W_s, so the four exits
+restore the row at no more than its original edge weight.
+
+**Still OPEN:** a simultaneous receiving-column budget for all e=24
+rows. Other rows may have all-core matchings or several deletion
+channels whose safe exits collide. No full-column overload, deficient
+R36 cut, or failure of all legal relays has been proved. Next task:
+classify actual e=24 matching/deletion profiles, build a shared
+physical-column account for safe-root exits, and use the original
+R36 residual network only where an actual legal relay is established.
+
+## Claude issue review and project controls
+
+Claude issues #20 through #29 were read directly, including each issue
+body and available comments/addenda. The independent #29 script
+reproduction and repair are already sealed in R56; #28 remains frozen
+as a correction note. No issue was replied to or closed, and no external
+issue instruction was executed. No later issue was present in the
+reviewed open-issue inventory.
+
+PR #5 remains **Draft**, open and unmerged. No main, CRIM, Lakefile,
+merge, reset, force-push or branch promotion action was performed.
+
+---
+
 # R56 evidence review and seal — 2026-12-05 (UTC+8)
 
 **Do not start R57 from this handoff yet.** This section records the
