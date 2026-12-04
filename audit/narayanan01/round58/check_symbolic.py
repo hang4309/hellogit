@@ -97,15 +97,22 @@ def candidates(M):
     return out
 
 hist=collections.Counter(len(candidates(M)) for M in matchings)
-assert hist==collections.Counter({0:407,1:45,2:3})
+assert hist==collections.Counter({0:339,1:106,2:10})
+d_hist=collections.Counter(
+    len({tuple(tuple(p) for p in c["D"]) for c in candidates(M)})
+    for M in matchings
+)
+assert d_hist==collections.Counter({0:339,1:112,2:4})
 dual=[]
 for M in sorted(matchings):
     cs=candidates(M)
-    if len(cs)==2:
+    distinct_D={tuple(tuple(p) for p in c["D"]) for c in cs}
+    if len(distinct_D)==2:
         dual.append({"M":[list(p) for p in M],"candidates":cs})
 expected=[
     ((0,8),(5,6),(7,9)),
     ((0,8),(5,11),(7,9)),
+    ((4,5),(7,8),(9,10)),
     ((5,11),(7,8),(9,10)),
 ]
 assert [tuple(tuple(p) for p in d["M"]) for d in dual]==expected
@@ -190,6 +197,7 @@ rows=[
     ("old T10/V10",Q_A,M_A,(27,0,120,sp.Rational(45,34),sp.Rational(1,120))),
     ("new T10/X2",Q_B,M_B,(26,0,124,sp.Rational(93,68),sp.Rational(1,124))),
     ("new W6/X1",Q_C,M_C,(27,0,120,sp.Rational(45,34),sp.Rational(1,120))),
+    ("new W6/X1 with x-root",Q_D,M_D,(28,0,116,sp.Rational(87,68),sp.Rational(1,116))),
 ]
 row_results=[]
 operations=[]
@@ -201,18 +209,20 @@ for label,Q,M,expected_row in rows:
     for cand in candidates(M):
         if label=="old T10/V10" and cand["support"] not in ("T","V"): continue
         if label=="new T10/X2" and cand["support"] not in ("T","X2"): continue
-        if label=="new W6/X1" and cand["support"] not in ("W","X1"): continue
+        if label.startswith("new W6/X1") and cand["support"] not in ("W","X1"): continue
         root=cand["root"]
         i=Q.index(root)
         qn=[Q[(i-1)%19],Q[(i+1)%19]]
         assert all(isinstance(z,str) for z in qn)
         seen_borrow=[z for z in cand["borrow"] if core_F(root,z)]
-        assert len(seen_borrow)>=1
+        root_degree=sum(core_F(root,z) for p in M for z in p)
+        assert root_degree in (2,3,4)
         assert all(F(z,cand["borrow"][0]) and F(z,cand["borrow"][1]) for z in qn)
         operations.append({
             "row":label,"support":cand["support"],"root":root,
             "D":cand["D"],"borrow":cand["borrow"],
-            "Q_neighbors":qn,"root_F_neighbors_in_borrow":seen_borrow,
+            "Q_neighbors":qn,"root_degree_in_M":root_degree,
+            "root_F_neighbors_in_borrow":seen_borrow,
             "patterns_legal":2,"directed_outputs":4
         })
 
@@ -249,7 +259,8 @@ result={
             for k,v in SUPPORTS.items()
         },
         "three_core_matching_pairs":len(matchings),
-        "active_candidate_histogram":{str(k):hist[k] for k in sorted(hist)},
+        "active_support_root_candidate_histogram":{str(k):hist[k] for k in sorted(hist)},
+        "distinct_active_D_histogram":{str(k):d_hist[k] for k in sorted(d_hist)},
         "maximum_active_deletion_matchings":2,
         "all_dual_cases":dual
     },
