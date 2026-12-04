@@ -66,16 +66,40 @@ positive withdrawal, at least
 This is a genuine originally-qualified old row and actual R25 pool
 traffic, not a synthetic capacity vector.
 
+## A row-specific safe root for this witness
+
+Although g_s=0, this particular row has a reusable safe root for its
+actual loss channel. Choose z=o_0, whose cyclic Q-neighbors are 10
+(core) and o_1 (ordinary), and borrow the same ordinary pair ab. The
+two attachment patterns require respectively the cross edges
+10-a, o_1-b and 10-b, o_1-a. All four are actual F edges because a,b
+are ordinary and the ordinary clique is joined to the whole core.
+Both directions are legal, giving four distinct exits.
+
+Every such reconstructed support contains the ordinary root o_0,
+so it cannot be any original R25 all-core induced support. Further,
+p=ab is the ONLY matching pair whose deletion leaves an all-core
+matching D: deleting 08 or 79 leaves ab in D, so those deletions cannot
+reconstruct an R25 support. Thus every actual pool withdrawal of this
+old row belongs to the single deletion matching D={08,79}. Apply the
+R55 shared allocation sum_v h_D(v)<=1 and the four-outcome cap:
+    ell_s <= 4 beta_Q/W_s.
+Distribute this one loss over the four legal exits at z=o_0. Each
+receives at most beta_Q/W_s, exactly no more than the row's original
+normalized edge weight. This is a valid row-conservation repair for
+the displayed g=0 witness, without any positive g_s assumption.
+
 ## What this does and does not show
 
 It proves that the R52 policy which restores a long row uniformly over
 all ordinary roots with two ordinary cyclic neighbors cannot be extended
 to every e=24 row using only the count g>=e-25: a real qualified row has
-g=0 and positive loss.
+g=0 and positive loss. It also supplies a different, exact safe-root
+repair for this particular matching pattern.
 
-It does NOT show that there are no legal ordinary-root outputs at roots
-with one core neighbor, that a different borrowed-pair policy is
-impossible, that a safe root cannot be selected, or that an R36 relay is
-necessary. No complete receiving-column overload, deficient R36 cut, or
-failure of all legal relays has been established. Those remain the
-first open obligations for e=24.
+It does NOT prove a simultaneous receiver-column budget for all e=24
+rows. Other qualified rows may have all-core matchings or several
+possible deletion matchings, and their safe exits may collide in the
+same physical columns. No complete receiving-column overload,
+deficient R36 cut, or failure of all legal relays has been established.
+The e=24 whole-profile theorem therefore remains OPEN.
