@@ -56,7 +56,7 @@ The original I contribution satisfies
 K(s)=\frac{\max(0,1-r_s/L)}{A_s}
 \le\frac1{A_s}=\frac{6(e-1)}{7e-4}.
 \]
-The odd cycle has no two disjoint F-chords: its R-part is a path in \(F[R]=C_e\), and every possible non-cycle chord is incident with its unique S-root. Thus \(S(s)=0\). Since \(m=1\), \(P(s)=0\). The retained four-cycle lies in \(F[S]=K_5\), so \(C(s)\le4/(7e-1)\). Consequently
+The odd cycle has no two disjoint F-chords: its R-part is a path in \(F[R]=C_e\), and every possible non-cycle chord is incident with its unique S-root. Thus \(S(s)=0\). Since \(m=1\), \(P(s)=0\). The retained four-cycle may contain both R and S vertices; its C channel has at most four eligible vertex positions, so \(C(s)\le4/(7e-1)\). Consequently
 \[
 \Gamma(s)=K(s)+S(s)+C(s)+P(s)
 \le\frac{6(e-1)}{7e-4}+\frac4{7e-1}<1

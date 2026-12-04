@@ -1,77 +1,200 @@
-# ROUND52 checkpoint handoff — 2026-12-04 (UTC+8)
+# ROUND52 handoff — 2026-12-04 (UTC+8)
 
 Branch: `narayanan-01-20261201`. Actual initial remote HEAD:
 `fccb4745e281890f633c8ed183102ac2fa7dbec9`.
 R51 proof `9882c517fb5946e292169329d423a19a77a038b0` and its exact
 successful CI `47335992747` were directly read; R51 is not redone.
+The first strict new theorem was published before the wider work at
+[2992c94715d74d5e49a5c6c27bec47fa45407da3](https://github.com/hang4309/open-math-research/commit/2992c94715d74d5e49a5c6c27bec47fa45407da3).
+All eight inherited push workflows on that checkpoint succeeded.
 
 Fixed target: arbitrary n>=1 simple undirected G, symmetric 0/1,
 per(I+Adj(G))>=H(G), directed Hamilton vertex permutations, reversal
 separate, no closing edge, F=complement. **The main conjecture is OPEN.**
+Read [ROUND52](research/NARAYANAN_01_ROUND52.md), especially sections
+10--16, and [the evidence index](audit/narayanan01/round52/README.md).
 
-## 52.1 First strict new unbounded mixed-profile theorem
+## 52.1 Exact graph, original rows and one complete column ledger
 
-On the EXACT R50+x graph, retain ALL original-K-qualified R21 rows.
-The R51 section 14.3 source union can be enlarged simultaneously by
-EVERY original R25 core-C5 source with ONE actual C4 and FOUR actual
-residual even circles of lengths at least 190. No tour, partition,
-direction, or ordinary-only restriction is placed on those circles.
-See [ROUND52 sections 1--7](research/NARAYANAN_01_ROUND52.md).
+Use EXACTLY R50+x: x has core neighbors {0,5,10}, the ordinary clique
+is joined to all twelve core vertices, and the four original induced
+C5 satellites each have their original single bridge. No altered
+core, virtual long circle, imported K/W, or changed gate is allowed.
+Keep ALL original R21 directions passing their own original K>=1,
+normalized by their COMPLETE W. The new theorems below enlarge the
+whole R51 section 14.3 source union simultaneously.
 
-The complete actual Phi is 2/3+sum L/[2(L-1)]. A pool inverse hitting
-the actual C4 has original K<7/8, hence no qualified short pool loss.
-All affected actual long directions use one combined loss and the
-ordinary-root policy. At every receiver, unchanged short directions
-keep their full original W and their SAME original column. Long
-inverse W is at least k=(9lambda-117)/(8lambda-2); the per-edge
-increment is at most a beta/W with a=8/(lambda-25). The factorization
-(lambda-190)(lambda-14)+231 proves k>1+a. Consequently ALL simultaneous
-repairs fit the actual long normalization slack, with complete
-H,S0,SK,SW and no private type budgets.
+Each affected actual old direction combines all its actual pool losses
+ONCE. At every physical receiver, H includes ALL old qualified
+inverse directions, changed and unchanged, and the same raw slots
+satisfy 1-H=S0+SK+SW. No private type budget or second copy of W-1 is
+issued. Unchanged directions retain their complete W and SAME original
+column. Matching size and actual even-circle length multiset separate
+repair profiles; core versus ordinary receiver roots separate the two
+branches of Theorem 52.2.
 
-Every new-profile receiver has margin at least 77/116820. An explicit
-unbounded family on n=4N+29 vertices, every even N>=190, has genuine
-positive old loss; it is not an empty-pool extension. All four long
-circles grow while C4 stays length four.
+## 52.2 Theorem 52.1: an arbitrary actual C4 and four long circles
 
-Independent review approved the exact first draft's sections 1--7:
-[review](audit/narayanan01/round52/issue_review/R52_DRAFT001_REVIEW.md).
-The [reviewed manuscript snapshot](audit/narayanan01/round52/checkpoint/manuscript_reviewed.md)
-has SHA256 c79cb2e6e9b9e72b37ff7e812dab53c24fcdc3c4ed8ec681261d971a28ae0294.
-The named N=190 independent actual-column check reconstructed 1,528
-distinct originally qualified directions, including all eight actual
-C4 directions of total baseline 2/9 and zero increment. It retained
-all complete source W values and found positive full residual. This
-is one finite control, separate from the all-length analytical proof.
+Add EVERY original R25 core-C5 source with ONE actual C4 and FOUR
+actual even circles of lengths at least 190. The C4 may meet the core;
+there is no pure-ordinary, equal-length, partition or tour restriction.
+Both directions remain actual distinct rows.
 
-## 52.2 Exact execution status at this early checkpoint
+Write A=2/3+sum L/[2(L-1)], with common long lower bound lambda>=190.
+An inverse hitting the actual C4 has r>=2 and original K<7/8. It cannot
+cause qualified short pool loss. This does not erase the actual short
+receiver inverses. Every affected actual long direction has at most
+96 actual pool edges, at least L-25 ordinary good roots and 12 exits
+per root. Its combined per-exit increment is at most a beta/W with
+a=8/(lambda-25).
 
-The new R52 Lean contract is still under independent review. No R52
-Lean compilation or remote R52 CI is claimed by this checkpoint.
-R51's earlier successful CI is not renamed as an R52 run. New remote
-publication and CI receipts will be added only after actual readback.
+Every long receiver inverse, changed or unchanged, has complete
+W>=K>=k=(9lambda-117)/(8lambda-2). The factorization
+(lambda-190)(lambda-14)+231 proves k>1+a. Thus each repaired long
+edge fits its original raw beta; the complete receiver margin is at
+least 77/116820. All unchanged short directions remain in its H.
 
-Fresh bodies, embedded addenda, full comment arrays and issue search
-were retrieved for #20--27; all eight have zero comments and #27 is
-still latest. Independent issue verification has identified a stale
-ROUND18 mixed-P C-inverse K=0 argument and a ROUND17 placement phrase;
-precise evidence and verified corrections are being finalized.
-No issue reply or closure is made.
+An explicit family on n=4N+29 vertices, every even N>=190, has
+originally qualified positive pool loss. This is a true unbounded
+mixed family with one fixed short circle. The independent N=190
+control reconstructed 1,528 distinct qualified directions, including
+the full eight-direction short baseline 2/9 and zero short increment.
+See the [first review](audit/narayanan01/round52/issue_review/R52_DRAFT001_REVIEW.md).
 
-## 52.3 FIRST remaining obligation
+## 52.3 Theorem 52.2: an ordinary C4 and one actual long circle
 
-Advance profiles with genuine qualified losses THROUGH a short
-circle. The separate candidate ordinary C4 plus one arbitrary long
-circle has a proposed canonical short-row repair and ordinary-root
-long-row repair, now undergoing independent review; it is not yet
-part of this checkpoint theorem. Preserve complete actual W and
-combine every arriving repair on the one physical receiver.
+Add EVERY original R25 source with ONE C4 wholly inside the ordinary
+clique and ONE other actual even circle of length e>=30. All actual
+induced core supports, partitions, tours and directions are included;
+m=(|U|+1)/2 lies in {3,4,5,6}, without asserting support existence at
+every length. Here A=(7e-4)/[6(e-1)]. Both prior long-circle criteria
+and the strict empty-profile test fail for these profiles.
 
-Do not rerun the closed shifted-root family, existing long-circle
-or empty-pool domains, the C6/S_e receiver, or this new C4/four-long
-profile. No deficient full-I cut or necessary R36 relay is proved.
-Main, CRIM and Draft PR #5 remain unchanged; no merge, promotion,
-reset, force push, issue reply or closure.
+A short old inverse has Q=(v,a,b), a,b ordinary, and exact original
+K=complete W=(m+4)/(3A)>1, D_I=4(m+4), c=1/[4(m+4)]. Combine its at
+most FOUR actual pool edges into one loss ell<=4c. Borrow a canonical
+endpoint pair of the actual induced deletion path at v. Both patterns
+and both directions give four legal exits, each receiving ell/4<=c.
+
+At a physical CORE-root receiver, the actual C4 has one all-core
+adjacent block. At most TWO actual old directions can arrive. Together
+they add at most 2c<=2w4, against ONE shared set of four missing slots
+of weight 4w4. All unchanged long inverses stay in H with full W.
+The complete load is at most 1-2w4.
+
+For long old directions, ordinary-root exits give alpha=8/(e-25).
+At each ORDINARY-root receiver, every long inverse has complete
+W>=K>=kappa=(18e-234)/(7e-4)>1, and full long old load L<=e/[6(e-13)].
+The retained pure ordinary C4 has exactly EIGHT qualified directions,
+each with K=W=m/A and weight 1/(12m). Its unchanged baseline is
+C=2/(3m)<=2/9. Therefore ALL arriving long repairs satisfy
+
+    H+Delta <= 2/9+e(e-17)/[6(e-25)(e-13)] < 1,
+    11e^2-481e+4550=(e-30)(11e-151)+20>0.
+
+At e=30 the complete bound is 151/153. For 30<=e<38 the argument
+spends actual short SW and long SW together on the SAME column;
+it does not assert a separate per-long-edge raw-beta bound. The
+full ledger is S0=SK=0 and 1-H=SW_short+SW_long, with every unchanged
+short direction retained exactly. The preserved e>=38 draft is a
+valid weaker certificate, not an actual local-failure or cut witness.
+
+The explicit n=e+29 family has exact positive short-row loss 1/7
+for every even e>=30, original K=W=14(e-1)/(7e-4)>1, and four exits
+each gaining 1/28. Both old reverse directions share the same physical
+receivers. See [the second review](audit/narayanan01/round52/issue_review/TWO_CIRCLE_V2_REVIEW.md).
+
+## 52.4 Exact issue audit, computations and preserved failures
+
+Fresh #20--27 bodies, embedded addenda, full comment arrays and issue
+search were read directly and independently checked. The initial
+snapshot had zero comments for all eight and #27 remained latest.
+Only verified leftover defects were changed: ROUND18 section 3.1's
+mixed-P C inverse does not have its claimed K=0 (e=18 gives r=4,
+K=39/61,Gamma=5119/7625<1); its corrected original-Gamma bound still
+proves nonqualification. ROUND17 section 2.2's mixed C4 need not lie
+wholly in S; its corrected at-most-four-position argument keeps the
+same bound. Frozen historical evidence is preserved. The exact old
+notation-loss cause remains unknown. No issue reply or closure.
+
+Independent finite evidence consists of TWO named graphs and THREE
+complete physical columns, not an expanded graph-order sweep. The
+N=190 receiver and both e=38 receiver types retain exact per-direction
+K,W,H,S0,SK,SW. The portable replay and an independent replay both
+returned zero with byte-identical scientific outputs. Separate
+unbounded proofs, not finite extrapolation, establish both theorems.
+The earlier e>=38 draft, superseded public spec, initial failing Lean
+attempt and all exact diagnostics remain in the evidence directory.
+No complete direct-column failure, necessary R36 relay or deficient
+full-I cut is established.
+
+## 52.5 Independent exact local Lean verification
+
+The public specification has eleven definitions and twelve complete
+finite/algebraic theorem contracts. Its approved SHA256 is
+4bd8c7f1f1496bde432d8db43a9b3bcfaba60f415a91a4688b85ee5f55b718cc.
+Separate definitions, full typed wrappers and a 57-closure manifest
+were independently frozen BEFORE implementation existed. The exact
+new module has SHA256
+d0a373550abae8ba446235d80c060743d1608089fe520e28d826d4efda21450c.
+
+The independent verifier actually freshly compiled R50, R51, R52,
+independent definitions, and the original frozen contract. All five
+compiles and the original 57-closure gate returned zero; no adapter
+or statement change. Actual output prints all 22 definition bodies,
+57 declaration types and 57 closures. The only axioms are propext,
+Classical.choice, Quot.sound. All nine external package revisions
+match the pinned manifest; inherited project LEAN_PATH was excluded.
+See [local report](audit/narayanan01/round52/formal_contract/VERIFICATION_REPORT.md)
+and [execution receipt](audit/narayanan01/round52/formal_contract/verification_runs/attempt01/receipt.json).
+
+The verified statements are finite-weight ledgers and unbounded real
+inequalities, including the complete e>=30 comparison. Graph legality,
+original-K classification, source identity and physical-column
+completeness remain analytical. This is not an encoded proof of the
+graph union or of Narayanan01.Conjecture. The local receipt's checkout
+base 2992c947 did not contain the new R52 module; it identifies source
+bytes, not a successful R52 remote run on that checkpoint.
+
+## 52.6 Publication and exact remote-CI attribution
+
+The strict first theorem was published early at
+2992c94715d74d5e49a5c6c27bec47fa45407da3. Its parent was the actual
+initial fccb4745 head; the guarded non-forced update was independently
+fetched with identical tree. All eight inherited workflows succeeded.
+[Checkpoint publication](audit/narayanan01/round52/checkpoint_publication.json)
+and [direct exact-SHA CI response](audit/narayanan01/round52/checkpoint_ci_final.json)
+are preserved. None of those runs is the new R52 contract workflow.
+
+The complete continuation's publication and new R52 CI are to be
+recorded after their actual remote readback. Do not infer their
+success from the local result or from inherited checkpoint CI.
+Main, CRIM and Draft PR #5 remain outside this round's write scope;
+no merge, promotion, reset, force push, issue reply or closure.
+
+## 52.7 FIRST remaining obligation
+
+The certified union is exactly R51 section 14.3 plus Theorems 52.1
+and 52.2. Next seek a complete joint theorem for an actual C4 that
+MEETS THE CORE and one arbitrarily long remaining circle, with
+original-K-qualified positive SHORT pool loss. The ordinary C4
+argument does not cover that whole class: inverse Q geometry and
+the unchanged short receiver baseline can both differ. This is an
+open class-level obligation, not a claim that every individual such
+row lacks an older local certificate.
+
+Classify ALL affected actual short directions with their full original
+K/W and actual legal exits. Combine all arrivals once per physical
+column with every unchanged long direction. Preserve the complete
+H,S0,SK,SW ledger and spend shared capacity once. Only if a complete
+direct budget actually fails should an original R36 relay be built,
+with explicit legal arcs, capacity and conservation. No full-I cut
+obstruction follows from a local route failure.
+
+Multiple short circles and other shorter profiles outside the stated
+sufficient ranges also remain open. Do not redo the N>=60 shifted-root
+family, R51 long/empty domains, closed C6/S_e receiver, or either new
+R52 family. The arbitrary-n main conjecture remains OPEN.
 
 ---
 

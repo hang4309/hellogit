@@ -1,0 +1,696 @@
+@Narayanan52MixedProfiles.rawMass.{u_1} : {I : Type u_1} →
+  [DecidableEq.{u_1 + 1} I] → Finset.{u_1} I → (I → Real) → Real
+'Narayanan52MixedProfiles.rawMass' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@Narayanan52MixedProfiles.missingSlack.{u_1} : {I : Type u_1} →
+  [DecidableEq.{u_1 + 1} I] → Finset.{u_1} I → Finset.{u_1} I → (I → Real) → Real
+'Narayanan52MixedProfiles.missingSlack' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@Narayanan52MixedProfiles.gateSlack.{u_1} : {I : Type u_1} →
+  [DecidableEq.{u_1 + 1} I] → Finset.{u_1} I → Finset.{u_1} I → (I → Real) → Real
+'Narayanan52MixedProfiles.gateSlack' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@Narayanan52MixedProfiles.normalSlack.{u_1} : {I : Type u_1} →
+  [DecidableEq.{u_1 + 1} I] → Finset.{u_1} I → (I → Real) → (I → Real) → Real
+'Narayanan52MixedProfiles.normalSlack' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Narayanan52MixedProfiles.mixedK : Real → Real
+'Narayanan52MixedProfiles.mixedK' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Narayanan52MixedProfiles.ordinaryAlpha : Real → Real
+'Narayanan52MixedProfiles.ordinaryAlpha' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Narayanan52MixedProfiles.mixedMargin : Real → Real
+'Narayanan52MixedProfiles.mixedMargin' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Narayanan52MixedProfiles.twoCircleK : Real → Real
+'Narayanan52MixedProfiles.twoCircleK' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Narayanan52MixedProfiles.twoCircleMargin : Real → Real
+'Narayanan52MixedProfiles.twoCircleMargin' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Narayanan52MixedProfiles.twoCircleFullBound : Real → Real
+'Narayanan52MixedProfiles.twoCircleFullBound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Narayanan52MixedProfiles.twoCircleFullMargin : Real → Real
+'Narayanan52MixedProfiles.twoCircleFullMargin' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@Narayanan52MixedProfiles.exact_slot_ledger.{u_1} : ∀ {I : Type u_1} [inst : DecidableEq.{u_1 + 1} I]
+  (U L Q : Finset.{u_1} I) (w W : I → Real),
+  @LE.le.{u_1} (Finset.{u_1} I)
+      (@Preorder.toLE.{u_1} (Finset.{u_1} I)
+        (@PartialOrder.toPreorder.{u_1} (Finset.{u_1} I) (@Finset.instPartialOrder.{u_1} I)))
+      L U →
+    @LE.le.{u_1} (Finset.{u_1} I)
+        (@Preorder.toLE.{u_1} (Finset.{u_1} I)
+          (@PartialOrder.toPreorder.{u_1} (Finset.{u_1} I) (@Finset.instPartialOrder.{u_1} I)))
+        Q L →
+      @Eq.{1} Real (@Narayanan52MixedProfiles.rawMass.{u_1} I inst U w)
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+        (∀ (i : I),
+            @Membership.mem.{u_1, u_1} I (Finset.{u_1} I)
+                (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} I) I (@Finset.instSetLike.{u_1} I)) U i →
+              @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                (w i)) →
+          (∀ (i : I),
+              @Membership.mem.{u_1, u_1} I (Finset.{u_1} I)
+                  (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} I) I (@Finset.instSetLike.{u_1} I)) Q i →
+                @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                  (W i)) →
+            And
+              (@Eq.{1} Real
+                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                  (@Narayanan51ShiftedRoot.normalizedLoad.{u_1} I inst Q w W))
+                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                  (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                    (@Narayanan52MixedProfiles.missingSlack.{u_1} I inst U L w)
+                    (@Narayanan52MixedProfiles.gateSlack.{u_1} I inst L Q w))
+                  (@Narayanan52MixedProfiles.normalSlack.{u_1} I inst Q w W)))
+              (And
+                (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  (@Narayanan52MixedProfiles.missingSlack.{u_1} I inst U L w))
+                (And
+                  (@LE.le.{0} Real Real.instLE
+                    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                    (@Narayanan52MixedProfiles.gateSlack.{u_1} I inst L Q w))
+                  (And
+                    (@LE.le.{0} Real Real.instLE
+                      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                      (@Narayanan52MixedProfiles.normalSlack.{u_1} I inst Q w W))
+                    (And
+                      (@LE.le.{0} Real Real.instLE
+                        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                        (@Narayanan51ShiftedRoot.normalizedLoad.{u_1} I inst Q w W))
+                      (@LE.le.{0} Real Real.instLE (@Narayanan51ShiftedRoot.normalizedLoad.{u_1} I inst Q w W)
+                        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))))))
+'Narayanan52MixedProfiles.exact_slot_ledger' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@Narayanan52MixedProfiles.selective_normalization_repair.{u_1} : ∀ {I : Type u_1} [inst : DecidableEq.{u_1 + 1} I]
+  (U L Q C : Finset.{u_1} I) (w W d : I → Real) (a k : Real),
+  @LE.le.{u_1} (Finset.{u_1} I)
+      (@Preorder.toLE.{u_1} (Finset.{u_1} I)
+        (@PartialOrder.toPreorder.{u_1} (Finset.{u_1} I) (@Finset.instPartialOrder.{u_1} I)))
+      L U →
+    @LE.le.{u_1} (Finset.{u_1} I)
+        (@Preorder.toLE.{u_1} (Finset.{u_1} I)
+          (@PartialOrder.toPreorder.{u_1} (Finset.{u_1} I) (@Finset.instPartialOrder.{u_1} I)))
+        Q L →
+      @LE.le.{u_1} (Finset.{u_1} I)
+          (@Preorder.toLE.{u_1} (Finset.{u_1} I)
+            (@PartialOrder.toPreorder.{u_1} (Finset.{u_1} I) (@Finset.instPartialOrder.{u_1} I)))
+          C Q →
+        @Eq.{1} Real (@Narayanan52MixedProfiles.rawMass.{u_1} I inst U w)
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+          (∀ (i : I),
+              @Membership.mem.{u_1, u_1} I (Finset.{u_1} I)
+                  (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} I) I (@Finset.instSetLike.{u_1} I)) U i →
+                @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  (w i)) →
+            (∀ (i : I),
+                @Membership.mem.{u_1, u_1} I (Finset.{u_1} I)
+                    (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} I) I (@Finset.instSetLike.{u_1} I)) Q i →
+                  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                    (W i)) →
+              @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  a →
+                @LE.le.{0} Real Real.instLE
+                    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) a)
+                    k →
+                  (∀ (i : I),
+                      @Membership.mem.{u_1, u_1} I (Finset.{u_1} I)
+                          (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} I) I (@Finset.instSetLike.{u_1} I)) C i →
+                        @LE.le.{0} Real Real.instLE k (W i)) →
+                    (∀ (i : I),
+                        @Membership.mem.{u_1, u_1} I (Finset.{u_1} I)
+                            (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} I) I (@Finset.instSetLike.{u_1} I)) Q i →
+                          @LE.le.{0} Real Real.instLE
+                            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (d i)) →
+                      (∀ (i : I),
+                          @Membership.mem.{u_1, u_1} I (Finset.{u_1} I)
+                              (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} I) I (@Finset.instSetLike.{u_1} I)) Q
+                              i →
+                            i ∉ C →
+                              @Eq.{1} Real (d i)
+                                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))) →
+                        (∀ (i : I),
+                            @Membership.mem.{u_1, u_1} I (Finset.{u_1} I)
+                                (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} I) I (@Finset.instSetLike.{u_1} I)) C
+                                i →
+                              @LE.le.{0} Real Real.instLE (d i)
+                                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) a
+                                  (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) (w i)
+                                    (W i)))) →
+                          And
+                            (∀ (i : I),
+                              @Membership.mem.{u_1, u_1} I (Finset.{u_1} I)
+                                  (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} I) I (@Finset.instSetLike.{u_1} I))
+                                  Q i →
+                                @LE.le.{0} Real Real.instLE
+                                  (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                                    (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                      (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) (w i)
+                                      (W i))
+                                    (d i))
+                                  (w i))
+                            (And
+                              (@LE.le.{0} Real Real.instLE (@Narayanan51ShiftedRoot.addedLoad.{u_1} I inst Q d)
+                                (@Narayanan52MixedProfiles.normalSlack.{u_1} I inst Q w W))
+                              (And
+                                (@LE.le.{0} Real Real.instLE
+                                  (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                                    (@Narayanan51ShiftedRoot.normalizedLoad.{u_1} I inst Q w W)
+                                    (@Narayanan51ShiftedRoot.addedLoad.{u_1} I inst Q d))
+                                  (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                                        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                                        (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                          (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                                          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                                            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) a)
+                                          k))
+                                      (@Narayanan52MixedProfiles.rawMass.{u_1} I inst C w))))
+                                (@LE.le.{0} Real Real.instLE
+                                  (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                                    (@Narayanan51ShiftedRoot.normalizedLoad.{u_1} I inst Q w W)
+                                    (@Narayanan51ShiftedRoot.addedLoad.{u_1} I inst Q d))
+                                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))))
+'Narayanan52MixedProfiles.selective_normalization_repair' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@Narayanan52MixedProfiles.shared_missing_slot_repair.{u_1} : ∀ {I : Type u_1} [inst : DecidableEq.{u_1 + 1} I]
+  (U L Q C Z : Finset.{u_1} I) (w W d : I → Real) (c : Real),
+  @LE.le.{u_1} (Finset.{u_1} I)
+      (@Preorder.toLE.{u_1} (Finset.{u_1} I)
+        (@PartialOrder.toPreorder.{u_1} (Finset.{u_1} I) (@Finset.instPartialOrder.{u_1} I)))
+      L U →
+    @LE.le.{u_1} (Finset.{u_1} I)
+        (@Preorder.toLE.{u_1} (Finset.{u_1} I)
+          (@PartialOrder.toPreorder.{u_1} (Finset.{u_1} I) (@Finset.instPartialOrder.{u_1} I)))
+        Q L →
+      @LE.le.{u_1} (Finset.{u_1} I)
+          (@Preorder.toLE.{u_1} (Finset.{u_1} I)
+            (@PartialOrder.toPreorder.{u_1} (Finset.{u_1} I) (@Finset.instPartialOrder.{u_1} I)))
+          C Q →
+        @LE.le.{u_1} (Finset.{u_1} I)
+            (@Preorder.toLE.{u_1} (Finset.{u_1} I)
+              (@PartialOrder.toPreorder.{u_1} (Finset.{u_1} I) (@Finset.instPartialOrder.{u_1} I)))
+            Z (@sdiff.{u_1} (Finset.{u_1} I) (@Finset.instSDiff.{u_1} I inst) U L) →
+          @Eq.{1} Real (@Narayanan52MixedProfiles.rawMass.{u_1} I inst U w)
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+            (∀ (i : I),
+                @Membership.mem.{u_1, u_1} I (Finset.{u_1} I)
+                    (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} I) I (@Finset.instSetLike.{u_1} I)) U i →
+                  @LE.le.{0} Real Real.instLE
+                    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (w i)) →
+              (∀ (i : I),
+                  @Membership.mem.{u_1, u_1} I (Finset.{u_1} I)
+                      (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} I) I (@Finset.instSetLike.{u_1} I)) Q i →
+                    @LE.le.{0} Real Real.instLE
+                      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) (W i)) →
+                @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                    c →
+                  @LE.le.{0} Nat instLENat (@Finset.card.{u_1} I C)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
+                    @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+                        (@Finset.card.{u_1} I Z) →
+                      (∀ (i : I),
+                          @Membership.mem.{u_1, u_1} I (Finset.{u_1} I)
+                              (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} I) I (@Finset.instSetLike.{u_1} I))
+                              (@max.{u_1} (Finset.{u_1} I) (@Finset.instMax.{u_1} I inst) C Z) i →
+                            @Eq.{1} Real (w i) c) →
+                        (∀ (i : I),
+                            @Membership.mem.{u_1, u_1} I (Finset.{u_1} I)
+                                (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} I) I (@Finset.instSetLike.{u_1} I)) Q
+                                i →
+                              @LE.le.{0} Real Real.instLE
+                                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (d i)) →
+                          (∀ (i : I),
+                              @Membership.mem.{u_1, u_1} I (Finset.{u_1} I)
+                                  (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} I) I (@Finset.instSetLike.{u_1} I))
+                                  Q i →
+                                i ∉ C →
+                                  @Eq.{1} Real (d i)
+                                    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))) →
+                            (∀ (i : I),
+                                @Membership.mem.{u_1, u_1} I (Finset.{u_1} I)
+                                    (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} I) I
+                                      (@Finset.instSetLike.{u_1} I))
+                                    C i →
+                                  @LE.le.{0} Real Real.instLE (d i)
+                                    (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                      (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) (w i)
+                                      (W i))) →
+                              And
+                                (@LE.le.{0} Real Real.instLE (@Narayanan51ShiftedRoot.addedLoad.{u_1} I inst Q d)
+                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                    (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                      (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                                    c))
+                                (And
+                                  (@LE.le.{0} Real Real.instLE
+                                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                      (@OfNat.ofNat.{0} Real (nat_lit 4)
+                                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))
+                                      c)
+                                    (@Narayanan52MixedProfiles.missingSlack.{u_1} I inst U L w))
+                                  (@LE.le.{0} Real Real.instLE
+                                    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                                      (@Narayanan51ShiftedRoot.normalizedLoad.{u_1} I inst Q w W)
+                                      (@Narayanan51ShiftedRoot.addedLoad.{u_1} I inst Q d))
+                                    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                                      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                        (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                                        c))))
+'Narayanan52MixedProfiles.shared_missing_slot_repair' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Narayanan52MixedProfiles.short_gate_exclusion : ∀ (A r : Real),
+  @LT.lt.{0} Real Real.instLT
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+        (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯))
+        (@OfNat.ofNat.{0} Real (nat_lit 3) (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast ⋯)))
+      A →
+    @LE.le.{0} Real Real.instLE
+        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) r →
+      @LT.lt.{0} Real Real.instLT
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+          (@max.{0} Real Real.instMax (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+              (@OfNat.ofNat.{0} Real (nat_lit 3) (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast ⋯))
+              (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) r
+                (@OfNat.ofNat.{0} Real (nat_lit 3) (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast ⋯)))))
+          A)
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+          (@OfNat.ofNat.{0} Real (nat_lit 7) (@instOfNatAtLeastTwo.{0} Real (nat_lit 7) Real.instNatCast ⋯))
+          (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯)))
+'Narayanan52MixedProfiles.short_gate_exclusion' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Narayanan52MixedProfiles.mixed_original_gate : ∀ (x ell m r A : Real),
+  @LE.le.{0} Real Real.instLE
+      (@OfNat.ofNat.{0} Real (nat_lit 190) (@instOfNatAtLeastTwo.{0} Real (nat_lit 190) Real.instNatCast ⋯)) x →
+    @LE.le.{0} Real Real.instLE
+        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) x
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+        ell →
+      @LE.le.{0} Real Real.instLE
+          (@OfNat.ofNat.{0} Real (nat_lit 3) (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast ⋯)) m →
+        @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) r →
+          @LE.le.{0} Real Real.instLE r
+              (@OfNat.ofNat.{0} Real (nat_lit 36) (@instOfNatAtLeastTwo.{0} Real (nat_lit 36) Real.instNatCast ⋯)) →
+            @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) A →
+              @LE.le.{0} Real Real.instLE A
+                  (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                        (@OfNat.ofNat.{0} Real (nat_lit 8)
+                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯))
+                        x)
+                      (@OfNat.ofNat.{0} Real (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@OfNat.ofNat.{0} Real (nat_lit 3) (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast ⋯))
+                      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) x
+                        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))) →
+                @LE.le.{0} Real Real.instLE (Narayanan52MixedProfiles.mixedK x)
+                  (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                    (@max.{0} Real Real.instMax
+                      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) m
+                        (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                          (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) r ell)))
+                    A)
+'Narayanan52MixedProfiles.mixed_original_gate' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Narayanan52MixedProfiles.mixed_parameter_certificate : ∀ (x : Real),
+  @LE.le.{0} Real Real.instLE
+      (@OfNat.ofNat.{0} Real (nat_lit 190) (@instOfNatAtLeastTwo.{0} Real (nat_lit 190) Real.instNatCast ⋯)) x →
+    And
+      (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) x
+          (@OfNat.ofNat.{0} Real (nat_lit 25) (@instOfNatAtLeastTwo.{0} Real (nat_lit 25) Real.instNatCast ⋯))))
+      (And
+        (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+          (Narayanan52MixedProfiles.mixedK x))
+        (And
+          (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+            (Narayanan52MixedProfiles.ordinaryAlpha x))
+          (And
+            (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+              (Narayanan52MixedProfiles.mixedMargin x))
+            (And
+              (@Eq.{1} Real
+                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                  (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                      (Narayanan52MixedProfiles.ordinaryAlpha x))
+                    (Narayanan52MixedProfiles.mixedK x)))
+                (Narayanan52MixedProfiles.mixedMargin x))
+              (@LT.lt.{0} Real Real.instLT
+                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                  (Narayanan52MixedProfiles.ordinaryAlpha x))
+                (Narayanan52MixedProfiles.mixedK x))))))
+'Narayanan52MixedProfiles.mixed_parameter_certificate' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+Narayanan52MixedProfiles.two_circle_original_gate : ∀ (x ell m r A : Real),
+  @LE.le.{0} Real Real.instLE
+      (@OfNat.ofNat.{0} Real (nat_lit 30) (@instOfNatAtLeastTwo.{0} Real (nat_lit 30) Real.instNatCast ⋯)) x →
+    @LE.le.{0} Real Real.instLE
+        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) x
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+        ell →
+      @LE.le.{0} Real Real.instLE
+          (@OfNat.ofNat.{0} Real (nat_lit 3) (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast ⋯)) m →
+        @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) r →
+          @LE.le.{0} Real Real.instLE r
+              (@OfNat.ofNat.{0} Real (nat_lit 36) (@instOfNatAtLeastTwo.{0} Real (nat_lit 36) Real.instNatCast ⋯)) →
+            @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) A →
+              @LE.le.{0} Real Real.instLE A
+                  (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                        (@OfNat.ofNat.{0} Real (nat_lit 7)
+                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 7) Real.instNatCast ⋯))
+                        x)
+                      (@OfNat.ofNat.{0} Real (nat_lit 4)
+                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)))
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@OfNat.ofNat.{0} Real (nat_lit 6) (@instOfNatAtLeastTwo.{0} Real (nat_lit 6) Real.instNatCast ⋯))
+                      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) x
+                        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))) →
+                @LE.le.{0} Real Real.instLE (Narayanan52MixedProfiles.twoCircleK x)
+                  (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                    (@max.{0} Real Real.instMax
+                      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) m
+                        (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                          (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) r ell)))
+                    A)
+'Narayanan52MixedProfiles.two_circle_original_gate' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Narayanan52MixedProfiles.two_circle_parameter_certificate : ∀ (x : Real),
+  @LE.le.{0} Real Real.instLE
+      (@OfNat.ofNat.{0} Real (nat_lit 38) (@instOfNatAtLeastTwo.{0} Real (nat_lit 38) Real.instNatCast ⋯)) x →
+    And
+      (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) x
+          (@OfNat.ofNat.{0} Real (nat_lit 25) (@instOfNatAtLeastTwo.{0} Real (nat_lit 25) Real.instNatCast ⋯))))
+      (And
+        (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+          (Narayanan52MixedProfiles.twoCircleK x))
+        (And
+          (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+            (Narayanan52MixedProfiles.ordinaryAlpha x))
+          (And
+            (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+              (Narayanan52MixedProfiles.twoCircleMargin x))
+            (And
+              (@Eq.{1} Real
+                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                  (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                      (Narayanan52MixedProfiles.ordinaryAlpha x))
+                    (Narayanan52MixedProfiles.twoCircleK x)))
+                (Narayanan52MixedProfiles.twoCircleMargin x))
+              (@LT.lt.{0} Real Real.instLT
+                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                  (Narayanan52MixedProfiles.ordinaryAlpha x))
+                (Narayanan52MixedProfiles.twoCircleK x))))))
+'Narayanan52MixedProfiles.two_circle_parameter_certificate' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+Narayanan52MixedProfiles.threshold_values : And
+  (@Eq.{1} Real
+    (Narayanan52MixedProfiles.mixedK
+      (@OfNat.ofNat.{0} Real (nat_lit 190) (@instOfNatAtLeastTwo.{0} Real (nat_lit 190) Real.instNatCast ⋯)))
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@OfNat.ofNat.{0} Real (nat_lit 531) (@instOfNatAtLeastTwo.{0} Real (nat_lit 531) Real.instNatCast ⋯))
+      (@OfNat.ofNat.{0} Real (nat_lit 506) (@instOfNatAtLeastTwo.{0} Real (nat_lit 506) Real.instNatCast ⋯))))
+  (And
+    (@Eq.{1} Real
+      (Narayanan52MixedProfiles.ordinaryAlpha
+        (@OfNat.ofNat.{0} Real (nat_lit 190) (@instOfNatAtLeastTwo.{0} Real (nat_lit 190) Real.instNatCast ⋯)))
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+        (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯))
+        (@OfNat.ofNat.{0} Real (nat_lit 165) (@instOfNatAtLeastTwo.{0} Real (nat_lit 165) Real.instNatCast ⋯))))
+    (And
+      (@Eq.{1} Real
+        (Narayanan52MixedProfiles.mixedMargin
+          (@OfNat.ofNat.{0} Real (nat_lit 190) (@instOfNatAtLeastTwo.{0} Real (nat_lit 190) Real.instNatCast ⋯)))
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+          (@OfNat.ofNat.{0} Real (nat_lit 77) (@instOfNatAtLeastTwo.{0} Real (nat_lit 77) Real.instNatCast ⋯))
+          (@OfNat.ofNat.{0} Real (nat_lit 87615) (@instOfNatAtLeastTwo.{0} Real (nat_lit 87615) Real.instNatCast ⋯))))
+      (And
+        (@Eq.{1} Real
+          (Narayanan52MixedProfiles.twoCircleK
+            (@OfNat.ofNat.{0} Real (nat_lit 38) (@instOfNatAtLeastTwo.{0} Real (nat_lit 38) Real.instNatCast ⋯)))
+          (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+            (@OfNat.ofNat.{0} Real (nat_lit 225) (@instOfNatAtLeastTwo.{0} Real (nat_lit 225) Real.instNatCast ⋯))
+            (@OfNat.ofNat.{0} Real (nat_lit 131) (@instOfNatAtLeastTwo.{0} Real (nat_lit 131) Real.instNatCast ⋯))))
+        (And
+          (@Eq.{1} Real
+            (Narayanan52MixedProfiles.ordinaryAlpha
+              (@OfNat.ofNat.{0} Real (nat_lit 38) (@instOfNatAtLeastTwo.{0} Real (nat_lit 38) Real.instNatCast ⋯)))
+            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+              (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯))
+              (@OfNat.ofNat.{0} Real (nat_lit 13) (@instOfNatAtLeastTwo.{0} Real (nat_lit 13) Real.instNatCast ⋯))))
+          (And
+            (@Eq.{1} Real
+              (Narayanan52MixedProfiles.twoCircleMargin
+                (@OfNat.ofNat.{0} Real (nat_lit 38) (@instOfNatAtLeastTwo.{0} Real (nat_lit 38) Real.instNatCast ⋯)))
+              (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                (@OfNat.ofNat.{0} Real (nat_lit 58) (@instOfNatAtLeastTwo.{0} Real (nat_lit 58) Real.instNatCast ⋯))
+                (@OfNat.ofNat.{0} Real (nat_lit 975) (@instOfNatAtLeastTwo.{0} Real (nat_lit 975) Real.instNatCast ⋯))))
+            (And
+              (@Eq.{1} Real
+                (Narayanan52MixedProfiles.twoCircleFullBound
+                  (@OfNat.ofNat.{0} Real (nat_lit 30) (@instOfNatAtLeastTwo.{0} Real (nat_lit 30) Real.instNatCast ⋯)))
+                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                  (@OfNat.ofNat.{0} Real (nat_lit 151) (@instOfNatAtLeastTwo.{0} Real (nat_lit 151) Real.instNatCast ⋯))
+                  (@OfNat.ofNat.{0} Real (nat_lit 153)
+                    (@instOfNatAtLeastTwo.{0} Real (nat_lit 153) Real.instNatCast ⋯))))
+              (@Eq.{1} Real
+                (Narayanan52MixedProfiles.twoCircleFullMargin
+                  (@OfNat.ofNat.{0} Real (nat_lit 30) (@instOfNatAtLeastTwo.{0} Real (nat_lit 30) Real.instNatCast ⋯)))
+                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                  (@OfNat.ofNat.{0} Real (nat_lit 153)
+                    (@instOfNatAtLeastTwo.{0} Real (nat_lit 153) Real.instNatCast ⋯))))))))))
+'Narayanan52MixedProfiles.threshold_values' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@Narayanan52MixedProfiles.pure_ordinary_short_baseline.{u_1} : ∀ {I : Type u_1} [inst : DecidableEq.{u_1 + 1} I]
+  (S : Finset.{u_1} I) (w W : I → Real) (A m : Real),
+  @Eq.{1} Nat (@Finset.card.{u_1} I S) (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))) →
+    @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) A →
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) m →
+        (∀ (i : I),
+            @Membership.mem.{u_1, u_1} I (Finset.{u_1} I)
+                (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} I) I (@Finset.instSetLike.{u_1} I)) S i →
+              @Eq.{1} Real (w i)
+                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                    (@OfNat.ofNat.{0} Real (nat_lit 12) (@instOfNatAtLeastTwo.{0} Real (nat_lit 12) Real.instNatCast ⋯))
+                    A))) →
+          (∀ (i : I),
+              @Membership.mem.{u_1, u_1} I (Finset.{u_1} I)
+                  (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} I) I (@Finset.instSetLike.{u_1} I)) S i →
+                @Eq.{1} Real (W i)
+                  (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) m A)) →
+            @Eq.{1} Real (@Narayanan51ShiftedRoot.normalizedLoad.{u_1} I inst S w W)
+              (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                  (@OfNat.ofNat.{0} Real (nat_lit 3) (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast ⋯)) m))
+'Narayanan52MixedProfiles.pure_ordinary_short_baseline' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@Narayanan52MixedProfiles.two_circle_complete_repair.{u_1} : ∀ {I : Type u_1} [inst : DecidableEq.{u_1 + 1} I]
+  (Q C : Finset.{u_1} I) (w W d : I → Real) (x m : Real),
+  @LE.le.{u_1} (Finset.{u_1} I)
+      (@Preorder.toLE.{u_1} (Finset.{u_1} I)
+        (@PartialOrder.toPreorder.{u_1} (Finset.{u_1} I) (@Finset.instPartialOrder.{u_1} I)))
+      C Q →
+    @LE.le.{0} Real Real.instLE
+        (@OfNat.ofNat.{0} Real (nat_lit 30) (@instOfNatAtLeastTwo.{0} Real (nat_lit 30) Real.instNatCast ⋯)) x →
+      @LE.le.{0} Real Real.instLE
+          (@OfNat.ofNat.{0} Real (nat_lit 3) (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast ⋯)) m →
+        (∀ (i : I),
+            @Membership.mem.{u_1, u_1} I (Finset.{u_1} I)
+                (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} I) I (@Finset.instSetLike.{u_1} I)) Q i →
+              @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                (w i)) →
+          (∀ (i : I),
+              @Membership.mem.{u_1, u_1} I (Finset.{u_1} I)
+                  (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} I) I (@Finset.instSetLike.{u_1} I)) Q i →
+                @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                  (W i)) →
+            @Eq.{1} Nat (@Finset.card.{u_1} I (@sdiff.{u_1} (Finset.{u_1} I) (@Finset.instSDiff.{u_1} I inst) Q C))
+                (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))) →
+              (∀ (i : I),
+                  @Membership.mem.{u_1, u_1} I (Finset.{u_1} I)
+                      (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} I) I (@Finset.instSetLike.{u_1} I))
+                      (@sdiff.{u_1} (Finset.{u_1} I) (@Finset.instSDiff.{u_1} I inst) Q C) i →
+                    @Eq.{1} Real (w i)
+                      (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                        (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                          (@OfNat.ofNat.{0} Real (nat_lit 12)
+                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 12) Real.instNatCast ⋯))
+                          (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                            (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                (@OfNat.ofNat.{0} Real (nat_lit 7)
+                                  (@instOfNatAtLeastTwo.{0} Real (nat_lit 7) Real.instNatCast ⋯))
+                                x)
+                              (@OfNat.ofNat.{0} Real (nat_lit 4)
+                                (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)))
+                            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                              (@OfNat.ofNat.{0} Real (nat_lit 6)
+                                (@instOfNatAtLeastTwo.{0} Real (nat_lit 6) Real.instNatCast ⋯))
+                              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) x
+                                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))))))) →
+                (∀ (i : I),
+                    @Membership.mem.{u_1, u_1} I (Finset.{u_1} I)
+                        (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} I) I (@Finset.instSetLike.{u_1} I))
+                        (@sdiff.{u_1} (Finset.{u_1} I) (@Finset.instSDiff.{u_1} I inst) Q C) i →
+                      @Eq.{1} Real (W i)
+                        (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                          (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) m
+                          (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                            (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                (@OfNat.ofNat.{0} Real (nat_lit 7)
+                                  (@instOfNatAtLeastTwo.{0} Real (nat_lit 7) Real.instNatCast ⋯))
+                                x)
+                              (@OfNat.ofNat.{0} Real (nat_lit 4)
+                                (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)))
+                            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                              (@OfNat.ofNat.{0} Real (nat_lit 6)
+                                (@instOfNatAtLeastTwo.{0} Real (nat_lit 6) Real.instNatCast ⋯))
+                              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) x
+                                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))))) →
+                  @LE.le.{0} Real Real.instLE (@Narayanan52MixedProfiles.rawMass.{u_1} I inst C w)
+                      (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                        (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) x
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                            (@OfNat.ofNat.{0} Real (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) x
+                              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+                          (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                            (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                (@OfNat.ofNat.{0} Real (nat_lit 7)
+                                  (@instOfNatAtLeastTwo.{0} Real (nat_lit 7) Real.instNatCast ⋯))
+                                x)
+                              (@OfNat.ofNat.{0} Real (nat_lit 4)
+                                (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯)))
+                            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                              (@OfNat.ofNat.{0} Real (nat_lit 6)
+                                (@instOfNatAtLeastTwo.{0} Real (nat_lit 6) Real.instNatCast ⋯))
+                              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) x
+                                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))))) →
+                    (∀ (i : I),
+                        @Membership.mem.{u_1, u_1} I (Finset.{u_1} I)
+                            (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} I) I (@Finset.instSetLike.{u_1} I)) C i →
+                          @LE.le.{0} Real Real.instLE (Narayanan52MixedProfiles.twoCircleK x) (W i)) →
+                      (∀ (i : I),
+                          @Membership.mem.{u_1, u_1} I (Finset.{u_1} I)
+                              (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} I) I (@Finset.instSetLike.{u_1} I)) Q
+                              i →
+                            @LE.le.{0} Real Real.instLE
+                              (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (d i)) →
+                        (∀ (i : I),
+                            @Membership.mem.{u_1, u_1} I (Finset.{u_1} I)
+                                (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} I) I (@Finset.instSetLike.{u_1} I)) Q
+                                i →
+                              i ∉ C →
+                                @Eq.{1} Real (d i)
+                                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))) →
+                          (∀ (i : I),
+                              @Membership.mem.{u_1, u_1} I (Finset.{u_1} I)
+                                  (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} I) I (@Finset.instSetLike.{u_1} I))
+                                  C i →
+                                @LE.le.{0} Real Real.instLE (d i)
+                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                    (Narayanan52MixedProfiles.ordinaryAlpha x)
+                                    (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                      (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) (w i)
+                                      (W i)))) →
+                            And
+                              (@Eq.{1} Real
+                                (@Narayanan51ShiftedRoot.normalizedLoad.{u_1} I inst
+                                  (@sdiff.{u_1} (Finset.{u_1} I) (@Finset.instSDiff.{u_1} I inst) Q C) w W)
+                                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                                  (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                    (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                    (@OfNat.ofNat.{0} Real (nat_lit 3)
+                                      (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast ⋯))
+                                    m)))
+                              (And
+                                (@LE.le.{0} Real Real.instLE (@Narayanan51ShiftedRoot.normalizedLoad.{u_1} I inst C w W)
+                                  (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) x
+                                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                      (@OfNat.ofNat.{0} Real (nat_lit 6)
+                                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 6) Real.instNatCast ⋯))
+                                      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) x
+                                        (@OfNat.ofNat.{0} Real (nat_lit 13)
+                                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 13) Real.instNatCast ⋯))))))
+                                (And
+                                  (@LE.le.{0} Real Real.instLE
+                                    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                                      (@Narayanan51ShiftedRoot.normalizedLoad.{u_1} I inst Q w W)
+                                      (@Narayanan51ShiftedRoot.addedLoad.{u_1} I inst Q d))
+                                    (Narayanan52MixedProfiles.twoCircleFullBound x))
+                                  (@LT.lt.{0} Real Real.instLT
+                                    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                                      (@Narayanan51ShiftedRoot.normalizedLoad.{u_1} I inst Q w W)
+                                      (@Narayanan51ShiftedRoot.addedLoad.{u_1} I inst Q d))
+                                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))))
+'Narayanan52MixedProfiles.two_circle_complete_repair' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Narayanan52MixedProfiles.two_circle_full_parameter_certificate : ∀ (x : Real),
+  @LE.le.{0} Real Real.instLE
+      (@OfNat.ofNat.{0} Real (nat_lit 30) (@instOfNatAtLeastTwo.{0} Real (nat_lit 30) Real.instNatCast ⋯)) x →
+    And
+      (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) x
+          (@OfNat.ofNat.{0} Real (nat_lit 25) (@instOfNatAtLeastTwo.{0} Real (nat_lit 25) Real.instNatCast ⋯))))
+      (And
+        (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) x
+            (@OfNat.ofNat.{0} Real (nat_lit 13) (@instOfNatAtLeastTwo.{0} Real (nat_lit 13) Real.instNatCast ⋯))))
+        (And
+          (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+            (Narayanan52MixedProfiles.twoCircleK x))
+          (And
+            (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+              (Narayanan52MixedProfiles.twoCircleFullMargin x))
+            (And
+              (@Eq.{1} Real
+                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                  (Narayanan52MixedProfiles.twoCircleFullBound x))
+                (Narayanan52MixedProfiles.twoCircleFullMargin x))
+              (@LT.lt.{0} Real Real.instLT (Narayanan52MixedProfiles.twoCircleFullBound x)
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))))))
+'Narayanan52MixedProfiles.two_circle_full_parameter_certificate' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

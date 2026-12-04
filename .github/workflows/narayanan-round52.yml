@@ -1,0 +1,43 @@
+name: Narayanan round 52 actual short and mixed profile budgets
+
+on:
+  push:
+    branches: [narayanan-01-20261201]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  actual-mixed-column:
+    if: github.ref == 'refs/heads/narayanan-01-20261201'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record actual research revision and exact contracts
+        run: |
+          git rev-parse HEAD
+          sha256sum Narayanan01.lean Narayanan50CoupledRestoration.lean Narayanan51ShiftedRoot.lean Narayanan52MixedProfiles.lean audit/narayanan01/round52/public_spec.md audit/narayanan01/round52/formal_contract/freeze_receipt.json
+      - uses: leanprover/lean-action@v1
+        with:
+          build: true
+          build-args: Narayanan52MixedProfiles
+          test: false
+          lint: false
+          use-mathlib-cache: true
+      - name: Fresh source compilation and independently frozen complete contracts
+        run: python3 audit/narayanan01/round52/run_ci.py --output /tmp/narayanan-r52-fresh
+      - name: Replay the two named graphs and their complete physical columns
+        run: python3 audit/narayanan01/round52/reproduce_controls.py --output /tmp/narayanan-r52-controls
+      - name: Verify research notation and frozen evidence exceptions
+        run: python3 audit/narayanan01/round44/notation_lint.py
+      - name: Preserve exact execution receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: narayanan-r52-${{ github.sha }}
+          path: |
+            /tmp/narayanan-r52-fresh
+            /tmp/narayanan-r52-controls
+            !/tmp/narayanan-r52-fresh/objects

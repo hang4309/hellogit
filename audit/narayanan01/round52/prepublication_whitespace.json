@@ -1,0 +1,43 @@
+{
+  "command": [
+    "git",
+    "diff",
+    "--cached",
+    "--check"
+  ],
+  "exit_code": 2,
+  "stdout": "audit/narayanan01/round52/formal_contract/public_spec_approved.md:313: new blank line at EOF.\naudit/narayanan01/round52/formal_contract/verification_runs/attempt01/sources/public_spec_approved.md:313: new blank line at EOF.\naudit/narayanan01/round52/issue_review/final_integration/replay_execution_001/fixture/research/NARAYANAN_01_ROUND52.md:331: new blank line at EOF.\naudit/narayanan01/round52/lean_implementation/ImplementationInventory.lean:74: new blank line at EOF.\naudit/narayanan01/round52/lean_implementation/attempts/005_ImplementationInventory/ImplementationInventory.lean:74: new blank line at EOF.\naudit/narayanan01/round52/public_spec.md:313: new blank line at EOF.\naudit/narayanan01/round52/reproduce_controls.py:126: new blank line at EOF.\naudit/narayanan01/round52/spec_versions/public_spec_v1.md:238: new blank line at EOF.\n",
+  "stderr": "",
+  "preserved_reviewed_or_frozen_bytes": {
+    "audit/narayanan01/round52/formal_contract/public_spec_approved.md": "4bd8c7f1f1496bde432d8db43a9b3bcfaba60f415a91a4688b85ee5f55b718cc",
+    "audit/narayanan01/round52/formal_contract/verification_runs/attempt01/sources/public_spec_approved.md": "4bd8c7f1f1496bde432d8db43a9b3bcfaba60f415a91a4688b85ee5f55b718cc",
+    "audit/narayanan01/round52/issue_review/final_integration/replay_execution_001/fixture/research/NARAYANAN_01_ROUND52.md": "c79cb2e6e9b9e72b37ff7e812dab53c24fcdc3c4ed8ec681261d971a28ae0294",
+    "audit/narayanan01/round52/lean_implementation/ImplementationInventory.lean": "fe8a1d27bff836388c9ab6af8aa7158c3f3cb114422415a21b1bde2a00070a47",
+    "audit/narayanan01/round52/lean_implementation/attempts/005_ImplementationInventory/ImplementationInventory.lean": "fe8a1d27bff836388c9ab6af8aa7158c3f3cb114422415a21b1bde2a00070a47",
+    "audit/narayanan01/round52/public_spec.md": "4bd8c7f1f1496bde432d8db43a9b3bcfaba60f415a91a4688b85ee5f55b718cc",
+    "audit/narayanan01/round52/reproduce_controls.py": "0c4ff4380748307fbd281187f9c8d42be2d593b003c45dc6107b39be47f3a22f",
+    "audit/narayanan01/round52/spec_versions/public_spec_v1.md": "ce8208b8da546b77b2dbc6425d03e62eb7b0b6d80cfbd2d494289e9b9a0e2b8d"
+  },
+  "reason": "Only existing extra EOF blank lines in approved specifications, reviewed replay driver, frozen/replayed snapshot and implementer inventory. Preserve the exact reviewed source hashes rather than rewrite evidence.",
+  "check_other_staged_files": {
+    "command": [
+      "git",
+      "diff",
+      "--cached",
+      "--check",
+      "--",
+      ".",
+      ":(exclude)audit/narayanan01/round52/formal_contract/public_spec_approved.md",
+      ":(exclude)audit/narayanan01/round52/formal_contract/verification_runs/attempt01/sources/public_spec_approved.md",
+      ":(exclude)audit/narayanan01/round52/issue_review/final_integration/replay_execution_001/fixture/research/NARAYANAN_01_ROUND52.md",
+      ":(exclude)audit/narayanan01/round52/lean_implementation/ImplementationInventory.lean",
+      ":(exclude)audit/narayanan01/round52/lean_implementation/attempts/005_ImplementationInventory/ImplementationInventory.lean",
+      ":(exclude)audit/narayanan01/round52/public_spec.md",
+      ":(exclude)audit/narayanan01/round52/reproduce_controls.py",
+      ":(exclude)audit/narayanan01/round52/spec_versions/public_spec_v1.md"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

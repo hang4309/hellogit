@@ -1,0 +1,330 @@
+def Narayanan52MixedProfiles.rawMass.{u_1} : {I : Type u_1} → [DecidableEq I] → Finset I → (I → ℝ) → ℝ :=
+fun {I} [DecidableEq I] U w => ∑ i ∈ U, w i
+def Narayanan52MixedProfiles.missingSlack.{u_1} : {I : Type u_1} →
+  [DecidableEq I] → Finset I → Finset I → (I → ℝ) → ℝ :=
+fun {I} [DecidableEq I] U L w => Narayanan52MixedProfiles.rawMass (U \ L) w
+def Narayanan52MixedProfiles.gateSlack.{u_1} : {I : Type u_1} → [DecidableEq I] → Finset I → Finset I → (I → ℝ) → ℝ :=
+fun {I} [DecidableEq I] L Q w => Narayanan52MixedProfiles.rawMass (L \ Q) w
+def Narayanan52MixedProfiles.normalSlack.{u_1} : {I : Type u_1} → [DecidableEq I] → Finset I → (I → ℝ) → (I → ℝ) → ℝ :=
+fun {I} [DecidableEq I] Q w W => ∑ i ∈ Q, w i * (1 - 1 / W i)
+def Narayanan52MixedProfiles.mixedK : ℝ → ℝ :=
+fun x => (9 * x - 117) / (8 * x - 2)
+def Narayanan52MixedProfiles.ordinaryAlpha : ℝ → ℝ :=
+fun x => 8 / (x - 25)
+def Narayanan52MixedProfiles.mixedMargin : ℝ → ℝ :=
+fun x => (x ^ 2 - 204 * x + 2891) / ((9 * x - 117) * (x - 25))
+def Narayanan52MixedProfiles.twoCircleK : ℝ → ℝ :=
+fun x => (18 * x - 234) / (7 * x - 4)
+def Narayanan52MixedProfiles.twoCircleMargin : ℝ → ℝ :=
+fun x => (11 * x ^ 2 - 561 * x + 5782) / ((18 * x - 234) * (x - 25))
+def Narayanan52MixedProfiles.twoCircleFullBound : ℝ → ℝ :=
+fun x => 2 / 9 + x * (x - 17) / (6 * (x - 25) * (x - 13))
+def Narayanan52MixedProfiles.twoCircleFullMargin : ℝ → ℝ :=
+fun x => (11 * x ^ 2 - 481 * x + 4550) / (18 * (x - 25) * (x - 13))
+def Narayanan52IndependentSpec.rawMass.{u_1} : {I : Type u_1} → [DecidableEq I] → Finset I → (I → ℝ) → ℝ :=
+fun {I} [DecidableEq I] U w => ∑ i ∈ U, w i
+def Narayanan52IndependentSpec.missingSlack.{u_1} : {I : Type u_1} →
+  [DecidableEq I] → Finset I → Finset I → (I → ℝ) → ℝ :=
+fun {I} [DecidableEq I] U L w => Narayanan52IndependentSpec.rawMass (U \ L) w
+def Narayanan52IndependentSpec.gateSlack.{u_1} : {I : Type u_1} → [DecidableEq I] → Finset I → Finset I → (I → ℝ) → ℝ :=
+fun {I} [DecidableEq I] L Q w => Narayanan52IndependentSpec.rawMass (L \ Q) w
+def Narayanan52IndependentSpec.normalSlack.{u_1} : {I : Type u_1} →
+  [DecidableEq I] → Finset I → (I → ℝ) → (I → ℝ) → ℝ :=
+fun {I} [DecidableEq I] Q w W => ∑ i ∈ Q, w i * (1 - 1 / W i)
+def Narayanan52IndependentSpec.mixedK : ℝ → ℝ :=
+fun x => (9 * x - 117) / (8 * x - 2)
+def Narayanan52IndependentSpec.ordinaryAlpha : ℝ → ℝ :=
+fun x => 8 / (x - 25)
+def Narayanan52IndependentSpec.mixedMargin : ℝ → ℝ :=
+fun x => (x ^ 2 - 204 * x + 2891) / ((9 * x - 117) * (x - 25))
+def Narayanan52IndependentSpec.twoCircleK : ℝ → ℝ :=
+fun x => (18 * x - 234) / (7 * x - 4)
+def Narayanan52IndependentSpec.twoCircleMargin : ℝ → ℝ :=
+fun x => (11 * x ^ 2 - 561 * x + 5782) / ((18 * x - 234) * (x - 25))
+def Narayanan52IndependentSpec.twoCircleFullBound : ℝ → ℝ :=
+fun x => 2 / 9 + x * (x - 17) / (6 * (x - 25) * (x - 13))
+def Narayanan52IndependentSpec.twoCircleFullMargin : ℝ → ℝ :=
+fun x => (11 * x ^ 2 - 481 * x + 4550) / (18 * (x - 25) * (x - 13))
+Narayanan52MixedProfiles.rawMass.{u_1} {I : Type u_1} [DecidableEq I] (U : Finset I) (w : I → ℝ) : ℝ
+Narayanan52MixedProfiles.missingSlack.{u_1} {I : Type u_1} [DecidableEq I] (U L : Finset I) (w : I → ℝ) : ℝ
+Narayanan52MixedProfiles.gateSlack.{u_1} {I : Type u_1} [DecidableEq I] (L Q : Finset I) (w : I → ℝ) : ℝ
+Narayanan52MixedProfiles.normalSlack.{u_1} {I : Type u_1} [DecidableEq I] (Q : Finset I) (w W : I → ℝ) : ℝ
+Narayanan52MixedProfiles.mixedK (x : ℝ) : ℝ
+Narayanan52MixedProfiles.ordinaryAlpha (x : ℝ) : ℝ
+Narayanan52MixedProfiles.mixedMargin (x : ℝ) : ℝ
+Narayanan52MixedProfiles.twoCircleK (x : ℝ) : ℝ
+Narayanan52MixedProfiles.twoCircleMargin (x : ℝ) : ℝ
+Narayanan52MixedProfiles.twoCircleFullBound (x : ℝ) : ℝ
+Narayanan52MixedProfiles.twoCircleFullMargin (x : ℝ) : ℝ
+Narayanan52MixedProfiles.exact_slot_ledger.{u_1} {I : Type u_1} [DecidableEq I] (U L Q : Finset I) (w W : I → ℝ)
+  (hLU : L ⊆ U) (hQL : Q ⊆ L) (hmass : Narayanan52MixedProfiles.rawMass U w = 1) (hw : ∀ i ∈ U, 0 ≤ w i)
+  (hW : ∀ i ∈ Q, 1 ≤ W i) :
+  1 - Narayanan51ShiftedRoot.normalizedLoad Q w W =
+      Narayanan52MixedProfiles.missingSlack U L w + Narayanan52MixedProfiles.gateSlack L Q w +
+        Narayanan52MixedProfiles.normalSlack Q w W ∧
+    0 ≤ Narayanan52MixedProfiles.missingSlack U L w ∧
+      0 ≤ Narayanan52MixedProfiles.gateSlack L Q w ∧
+        0 ≤ Narayanan52MixedProfiles.normalSlack Q w W ∧
+          0 ≤ Narayanan51ShiftedRoot.normalizedLoad Q w W ∧ Narayanan51ShiftedRoot.normalizedLoad Q w W ≤ 1
+Narayanan52MixedProfiles.selective_normalization_repair.{u_1} {I : Type u_1} [DecidableEq I] (U L Q C : Finset I)
+  (w W d : I → ℝ) (a k : ℝ) (hLU : L ⊆ U) (hQL : Q ⊆ L) (hCQ : C ⊆ Q) (hmass : Narayanan52MixedProfiles.rawMass U w = 1)
+  (hw : ∀ i ∈ U, 0 ≤ w i) (hW : ∀ i ∈ Q, 1 ≤ W i) (ha : 0 ≤ a) (hk : 1 + a ≤ k) (hWC : ∀ i ∈ C, k ≤ W i)
+  (_hd0 : ∀ i ∈ Q, 0 ≤ d i) (hdoutside : ∀ i ∈ Q, i ∉ C → d i = 0) (hd : ∀ i ∈ C, d i ≤ a * (w i / W i)) :
+  (∀ i ∈ Q, w i / W i + d i ≤ w i) ∧
+    Narayanan51ShiftedRoot.addedLoad Q d ≤ Narayanan52MixedProfiles.normalSlack Q w W ∧
+      Narayanan51ShiftedRoot.normalizedLoad Q w W + Narayanan51ShiftedRoot.addedLoad Q d ≤
+          1 - (1 - (1 + a) / k) * Narayanan52MixedProfiles.rawMass C w ∧
+        Narayanan51ShiftedRoot.normalizedLoad Q w W + Narayanan51ShiftedRoot.addedLoad Q d ≤ 1
+Narayanan52MixedProfiles.shared_missing_slot_repair.{u_1} {I : Type u_1} [DecidableEq I] (U L Q C Z : Finset I)
+  (w W d : I → ℝ) (c : ℝ) (hLU : L ⊆ U) (hQL : Q ⊆ L) (hCQ : C ⊆ Q) (hZ : Z ⊆ U \ L)
+  (hmass : Narayanan52MixedProfiles.rawMass U w = 1) (hw : ∀ i ∈ U, 0 ≤ w i) (hW : ∀ i ∈ Q, 1 ≤ W i) (hc : 0 ≤ c)
+  (hCcard : C.card ≤ 2) (hZcard : 4 ≤ Z.card) (hconst : ∀ i ∈ C ∪ Z, w i = c) (_hd0 : ∀ i ∈ Q, 0 ≤ d i)
+  (hdoutside : ∀ i ∈ Q, i ∉ C → d i = 0) (hd : ∀ i ∈ C, d i ≤ w i / W i) :
+  Narayanan51ShiftedRoot.addedLoad Q d ≤ 2 * c ∧
+    4 * c ≤ Narayanan52MixedProfiles.missingSlack U L w ∧
+      Narayanan51ShiftedRoot.normalizedLoad Q w W + Narayanan51ShiftedRoot.addedLoad Q d ≤ 1 - 2 * c
+Narayanan52MixedProfiles.short_gate_exclusion (A r : ℝ) (hA : 8 / 3 < A) (hr : 2 ≤ r) : max 0 (3 - r / 3) / A < 7 / 8
+Narayanan52MixedProfiles.mixed_original_gate (x ell m r A : ℝ) (hx : 190 ≤ x) (hell : x - 1 ≤ ell) (hm : 3 ≤ m)
+  (_hr0 : 0 ≤ r) (hr : r ≤ 36) (hA : 0 < A) (hAbound : A ≤ (8 * x - 2) / (3 * (x - 1))) :
+  Narayanan52MixedProfiles.mixedK x ≤ max 0 (m - r / ell) / A
+Narayanan52MixedProfiles.mixed_parameter_certificate (x : ℝ) (hx : 190 ≤ x) :
+  0 < x - 25 ∧
+    1 < Narayanan52MixedProfiles.mixedK x ∧
+      0 ≤ Narayanan52MixedProfiles.ordinaryAlpha x ∧
+        0 < Narayanan52MixedProfiles.mixedMargin x ∧
+          1 - (1 + Narayanan52MixedProfiles.ordinaryAlpha x) / Narayanan52MixedProfiles.mixedK x =
+              Narayanan52MixedProfiles.mixedMargin x ∧
+            1 + Narayanan52MixedProfiles.ordinaryAlpha x < Narayanan52MixedProfiles.mixedK x
+Narayanan52MixedProfiles.two_circle_original_gate (x ell m r A : ℝ) (hx : 30 ≤ x) (hell : x - 1 ≤ ell) (hm : 3 ≤ m)
+  (_hr0 : 0 ≤ r) (hr : r ≤ 36) (hA : 0 < A) (hAbound : A ≤ (7 * x - 4) / (6 * (x - 1))) :
+  Narayanan52MixedProfiles.twoCircleK x ≤ max 0 (m - r / ell) / A
+Narayanan52MixedProfiles.two_circle_parameter_certificate (x : ℝ) (hx : 38 ≤ x) :
+  0 < x - 25 ∧
+    1 < Narayanan52MixedProfiles.twoCircleK x ∧
+      0 ≤ Narayanan52MixedProfiles.ordinaryAlpha x ∧
+        0 < Narayanan52MixedProfiles.twoCircleMargin x ∧
+          1 - (1 + Narayanan52MixedProfiles.ordinaryAlpha x) / Narayanan52MixedProfiles.twoCircleK x =
+              Narayanan52MixedProfiles.twoCircleMargin x ∧
+            1 + Narayanan52MixedProfiles.ordinaryAlpha x < Narayanan52MixedProfiles.twoCircleK x
+Narayanan52MixedProfiles.threshold_values :
+  Narayanan52MixedProfiles.mixedK 190 = 531 / 506 ∧
+    Narayanan52MixedProfiles.ordinaryAlpha 190 = 8 / 165 ∧
+      Narayanan52MixedProfiles.mixedMargin 190 = 77 / 87615 ∧
+        Narayanan52MixedProfiles.twoCircleK 38 = 225 / 131 ∧
+          Narayanan52MixedProfiles.ordinaryAlpha 38 = 8 / 13 ∧
+            Narayanan52MixedProfiles.twoCircleMargin 38 = 58 / 975 ∧
+              Narayanan52MixedProfiles.twoCircleFullBound 30 = 151 / 153 ∧
+                Narayanan52MixedProfiles.twoCircleFullMargin 30 = 2 / 153
+Narayanan52MixedProfiles.pure_ordinary_short_baseline.{u_1} {I : Type u_1} [DecidableEq I] (S : Finset I) (w W : I → ℝ)
+  (A m : ℝ) (hcard : S.card = 8) (hA : 0 < A) (hm : 0 < m) (hw : ∀ i ∈ S, w i = 1 / (12 * A))
+  (hW : ∀ i ∈ S, W i = m / A) : Narayanan51ShiftedRoot.normalizedLoad S w W = 2 / (3 * m)
+Narayanan52MixedProfiles.two_circle_complete_repair.{u_1} {I : Type u_1} [DecidableEq I] (Q C : Finset I)
+  (w W d : I → ℝ) (x m : ℝ) (hCQ : C ⊆ Q) (hx : 30 ≤ x) (hm : 3 ≤ m) (hw : ∀ i ∈ Q, 0 ≤ w i) (_hW : ∀ i ∈ Q, 1 ≤ W i)
+  (hshortcard : (Q \ C).card = 8) (hshortw : ∀ i ∈ Q \ C, w i = 1 / (12 * ((7 * x - 4) / (6 * (x - 1)))))
+  (hshortW : ∀ i ∈ Q \ C, W i = m / ((7 * x - 4) / (6 * (x - 1))))
+  (hlongraw : Narayanan52MixedProfiles.rawMass C w ≤ x / (2 * (x - 1) * ((7 * x - 4) / (6 * (x - 1)))))
+  (hlongW : ∀ i ∈ C, Narayanan52MixedProfiles.twoCircleK x ≤ W i) (_hd0 : ∀ i ∈ Q, 0 ≤ d i)
+  (hdoutside : ∀ i ∈ Q, i ∉ C → d i = 0) (hd : ∀ i ∈ C, d i ≤ Narayanan52MixedProfiles.ordinaryAlpha x * (w i / W i)) :
+  Narayanan51ShiftedRoot.normalizedLoad (Q \ C) w W = 2 / (3 * m) ∧
+    Narayanan51ShiftedRoot.normalizedLoad C w W ≤ x / (6 * (x - 13)) ∧
+      Narayanan51ShiftedRoot.normalizedLoad Q w W + Narayanan51ShiftedRoot.addedLoad Q d ≤
+          Narayanan52MixedProfiles.twoCircleFullBound x ∧
+        Narayanan51ShiftedRoot.normalizedLoad Q w W + Narayanan51ShiftedRoot.addedLoad Q d < 1
+Narayanan52MixedProfiles.two_circle_full_parameter_certificate (x : ℝ) (hx : 30 ≤ x) :
+  0 < x - 25 ∧
+    0 < x - 13 ∧
+      1 < Narayanan52MixedProfiles.twoCircleK x ∧
+        0 < Narayanan52MixedProfiles.twoCircleFullMargin x ∧
+          1 - Narayanan52MixedProfiles.twoCircleFullBound x = Narayanan52MixedProfiles.twoCircleFullMargin x ∧
+            Narayanan52MixedProfiles.twoCircleFullBound x < 1
+Narayanan52IndependentSpec.rawMass.{u_1} {I : Type u_1} [DecidableEq I] (U : Finset I) (w : I → ℝ) : ℝ
+Narayanan52IndependentSpec.missingSlack.{u_1} {I : Type u_1} [DecidableEq I] (U L : Finset I) (w : I → ℝ) : ℝ
+Narayanan52IndependentSpec.gateSlack.{u_1} {I : Type u_1} [DecidableEq I] (L Q : Finset I) (w : I → ℝ) : ℝ
+Narayanan52IndependentSpec.normalSlack.{u_1} {I : Type u_1} [DecidableEq I] (Q : Finset I) (w W : I → ℝ) : ℝ
+Narayanan52IndependentSpec.mixedK (x : ℝ) : ℝ
+Narayanan52IndependentSpec.ordinaryAlpha (x : ℝ) : ℝ
+Narayanan52IndependentSpec.mixedMargin (x : ℝ) : ℝ
+Narayanan52IndependentSpec.twoCircleK (x : ℝ) : ℝ
+Narayanan52IndependentSpec.twoCircleMargin (x : ℝ) : ℝ
+Narayanan52IndependentSpec.twoCircleFullBound (x : ℝ) : ℝ
+Narayanan52IndependentSpec.twoCircleFullMargin (x : ℝ) : ℝ
+Narayanan52IndependentAudit.rawMass_rfl.{u_1} {I : Type u_1} [DecidableEq I] (U : Finset I) (w : I → ℝ) :
+  Narayanan52MixedProfiles.rawMass U w = Narayanan52IndependentSpec.rawMass U w
+Narayanan52IndependentAudit.missingSlack_rfl.{u_1} {I : Type u_1} [DecidableEq I] (U L : Finset I) (w : I → ℝ) :
+  Narayanan52MixedProfiles.missingSlack U L w = Narayanan52IndependentSpec.missingSlack U L w
+Narayanan52IndependentAudit.gateSlack_rfl.{u_1} {I : Type u_1} [DecidableEq I] (L Q : Finset I) (w : I → ℝ) :
+  Narayanan52MixedProfiles.gateSlack L Q w = Narayanan52IndependentSpec.gateSlack L Q w
+Narayanan52IndependentAudit.normalSlack_rfl.{u_1} {I : Type u_1} [DecidableEq I] (Q : Finset I) (w W : I → ℝ) :
+  Narayanan52MixedProfiles.normalSlack Q w W = Narayanan52IndependentSpec.normalSlack Q w W
+Narayanan52IndependentAudit.mixedK_rfl (x : ℝ) : Narayanan52MixedProfiles.mixedK x = Narayanan52IndependentSpec.mixedK x
+Narayanan52IndependentAudit.ordinaryAlpha_rfl (x : ℝ) :
+  Narayanan52MixedProfiles.ordinaryAlpha x = Narayanan52IndependentSpec.ordinaryAlpha x
+Narayanan52IndependentAudit.mixedMargin_rfl (x : ℝ) :
+  Narayanan52MixedProfiles.mixedMargin x = Narayanan52IndependentSpec.mixedMargin x
+Narayanan52IndependentAudit.twoCircleK_rfl (x : ℝ) :
+  Narayanan52MixedProfiles.twoCircleK x = Narayanan52IndependentSpec.twoCircleK x
+Narayanan52IndependentAudit.twoCircleMargin_rfl (x : ℝ) :
+  Narayanan52MixedProfiles.twoCircleMargin x = Narayanan52IndependentSpec.twoCircleMargin x
+Narayanan52IndependentAudit.twoCircleFullBound_rfl (x : ℝ) :
+  Narayanan52MixedProfiles.twoCircleFullBound x = Narayanan52IndependentSpec.twoCircleFullBound x
+Narayanan52IndependentAudit.twoCircleFullMargin_rfl (x : ℝ) :
+  Narayanan52MixedProfiles.twoCircleFullMargin x = Narayanan52IndependentSpec.twoCircleFullMargin x
+Narayanan52IndependentAudit.exact_slot_ledger_contract.{u_1} {I : Type u_1} [DecidableEq I] (U L Q : Finset I)
+  (w W : I → ℝ) (hLU : L ⊆ U) (hQL : Q ⊆ L) (hmass : Narayanan52IndependentSpec.rawMass U w = 1) (hw : ∀ i ∈ U, 0 ≤ w i)
+  (hW : ∀ i ∈ Q, 1 ≤ W i) :
+  1 - Narayanan51ShiftedRoot.normalizedLoad Q w W =
+      Narayanan52IndependentSpec.missingSlack U L w + Narayanan52IndependentSpec.gateSlack L Q w +
+        Narayanan52IndependentSpec.normalSlack Q w W ∧
+    0 ≤ Narayanan52IndependentSpec.missingSlack U L w ∧
+      0 ≤ Narayanan52IndependentSpec.gateSlack L Q w ∧
+        0 ≤ Narayanan52IndependentSpec.normalSlack Q w W ∧
+          0 ≤ Narayanan51ShiftedRoot.normalizedLoad Q w W ∧ Narayanan51ShiftedRoot.normalizedLoad Q w W ≤ 1
+Narayanan52IndependentAudit.selective_normalization_repair_contract.{u_1} {I : Type u_1} [DecidableEq I]
+  (U L Q C : Finset I) (w W d : I → ℝ) (a k : ℝ) (hLU : L ⊆ U) (hQL : Q ⊆ L) (hCQ : C ⊆ Q)
+  (hmass : Narayanan52IndependentSpec.rawMass U w = 1) (hw : ∀ i ∈ U, 0 ≤ w i) (hW : ∀ i ∈ Q, 1 ≤ W i) (ha : 0 ≤ a)
+  (hak : 1 + a ≤ k) (hWC : ∀ i ∈ C, k ≤ W i) (hd : ∀ i ∈ Q, 0 ≤ d i) (houtside : ∀ i ∈ Q, i ∉ C → d i = 0)
+  (hbound : ∀ i ∈ C, d i ≤ a * (w i / W i)) :
+  (∀ i ∈ Q, w i / W i + d i ≤ w i) ∧
+    Narayanan51ShiftedRoot.addedLoad Q d ≤ Narayanan52IndependentSpec.normalSlack Q w W ∧
+      Narayanan51ShiftedRoot.normalizedLoad Q w W + Narayanan51ShiftedRoot.addedLoad Q d ≤
+          1 - (1 - (1 + a) / k) * Narayanan52IndependentSpec.rawMass C w ∧
+        Narayanan51ShiftedRoot.normalizedLoad Q w W + Narayanan51ShiftedRoot.addedLoad Q d ≤ 1
+Narayanan52IndependentAudit.shared_missing_slot_repair_contract.{u_1} {I : Type u_1} [DecidableEq I]
+  (U L Q C Z : Finset I) (w W d : I → ℝ) (c : ℝ) (hLU : L ⊆ U) (hQL : Q ⊆ L) (hCQ : C ⊆ Q) (hZ : Z ⊆ U \ L)
+  (hmass : Narayanan52IndependentSpec.rawMass U w = 1) (hw : ∀ i ∈ U, 0 ≤ w i) (hW : ∀ i ∈ Q, 1 ≤ W i) (hc : 0 ≤ c)
+  (hCcard : C.card ≤ 2) (hZcard : 4 ≤ Z.card) (hweights : ∀ i ∈ C ∪ Z, w i = c) (hd : ∀ i ∈ Q, 0 ≤ d i)
+  (houtside : ∀ i ∈ Q, i ∉ C → d i = 0) (hbound : ∀ i ∈ C, d i ≤ w i / W i) :
+  Narayanan51ShiftedRoot.addedLoad Q d ≤ 2 * c ∧
+    4 * c ≤ Narayanan52IndependentSpec.missingSlack U L w ∧
+      Narayanan51ShiftedRoot.normalizedLoad Q w W + Narayanan51ShiftedRoot.addedLoad Q d ≤ 1 - 2 * c
+Narayanan52IndependentAudit.short_gate_exclusion_contract (A r : ℝ) (hA : 8 / 3 < A) (hr : 2 ≤ r) :
+  max 0 (3 - r / 3) / A < 7 / 8
+Narayanan52IndependentAudit.mixed_original_gate_contract (x ell m r A : ℝ) (hx : 190 ≤ x) (hell : x - 1 ≤ ell)
+  (hm : 3 ≤ m) (hr0 : 0 ≤ r) (hr36 : r ≤ 36) (hA0 : 0 < A) (hA : A ≤ (8 * x - 2) / (3 * (x - 1))) :
+  Narayanan52IndependentSpec.mixedK x ≤ max 0 (m - r / ell) / A
+Narayanan52IndependentAudit.mixed_parameter_certificate_contract (x : ℝ) (hx : 190 ≤ x) :
+  0 < x - 25 ∧
+    1 < Narayanan52IndependentSpec.mixedK x ∧
+      0 ≤ Narayanan52IndependentSpec.ordinaryAlpha x ∧
+        0 < Narayanan52IndependentSpec.mixedMargin x ∧
+          1 - (1 + Narayanan52IndependentSpec.ordinaryAlpha x) / Narayanan52IndependentSpec.mixedK x =
+              Narayanan52IndependentSpec.mixedMargin x ∧
+            1 + Narayanan52IndependentSpec.ordinaryAlpha x < Narayanan52IndependentSpec.mixedK x
+Narayanan52IndependentAudit.two_circle_original_gate_contract (x ell m r A : ℝ) (hx : 30 ≤ x) (hell : x - 1 ≤ ell)
+  (hm : 3 ≤ m) (hr0 : 0 ≤ r) (hr36 : r ≤ 36) (hA0 : 0 < A) (hA : A ≤ (7 * x - 4) / (6 * (x - 1))) :
+  Narayanan52IndependentSpec.twoCircleK x ≤ max 0 (m - r / ell) / A
+Narayanan52IndependentAudit.two_circle_parameter_certificate_contract (x : ℝ) (hx : 38 ≤ x) :
+  0 < x - 25 ∧
+    1 < Narayanan52IndependentSpec.twoCircleK x ∧
+      0 ≤ Narayanan52IndependentSpec.ordinaryAlpha x ∧
+        0 < Narayanan52IndependentSpec.twoCircleMargin x ∧
+          1 - (1 + Narayanan52IndependentSpec.ordinaryAlpha x) / Narayanan52IndependentSpec.twoCircleK x =
+              Narayanan52IndependentSpec.twoCircleMargin x ∧
+            1 + Narayanan52IndependentSpec.ordinaryAlpha x < Narayanan52IndependentSpec.twoCircleK x
+Narayanan52IndependentAudit.threshold_values_contract :
+  Narayanan52IndependentSpec.mixedK 190 = 531 / 506 ∧
+    Narayanan52IndependentSpec.ordinaryAlpha 190 = 8 / 165 ∧
+      Narayanan52IndependentSpec.mixedMargin 190 = 77 / 87615 ∧
+        Narayanan52IndependentSpec.twoCircleK 38 = 225 / 131 ∧
+          Narayanan52IndependentSpec.ordinaryAlpha 38 = 8 / 13 ∧
+            Narayanan52IndependentSpec.twoCircleMargin 38 = 58 / 975 ∧
+              Narayanan52IndependentSpec.twoCircleFullBound 30 = 151 / 153 ∧
+                Narayanan52IndependentSpec.twoCircleFullMargin 30 = 2 / 153
+Narayanan52IndependentAudit.pure_ordinary_short_baseline_contract.{u_1} {I : Type u_1} [DecidableEq I] (S : Finset I)
+  (w W : I → ℝ) (A m : ℝ) (hcard : S.card = 8) (hA : 0 < A) (hm : 0 < m) (hw : ∀ i ∈ S, w i = 1 / (12 * A))
+  (hW : ∀ i ∈ S, W i = m / A) : Narayanan51ShiftedRoot.normalizedLoad S w W = 2 / (3 * m)
+Narayanan52IndependentAudit.two_circle_complete_repair_contract.{u_1} {I : Type u_1} [DecidableEq I] (Q C : Finset I)
+  (w W d : I → ℝ) (x m : ℝ) (hCQ : C ⊆ Q) (hx : 30 ≤ x) (hm : 3 ≤ m) (hw : ∀ i ∈ Q, 0 ≤ w i) (hW : ∀ i ∈ Q, 1 ≤ W i)
+  (hcard : (Q \ C).card = 8) (hwshort : ∀ i ∈ Q \ C, w i = 1 / (12 * ((7 * x - 4) / (6 * (x - 1)))))
+  (hWshort : ∀ i ∈ Q \ C, W i = m / ((7 * x - 4) / (6 * (x - 1))))
+  (hraw : Narayanan52IndependentSpec.rawMass C w ≤ x / (2 * (x - 1) * ((7 * x - 4) / (6 * (x - 1)))))
+  (hWlong : ∀ i ∈ C, Narayanan52IndependentSpec.twoCircleK x ≤ W i) (hd : ∀ i ∈ Q, 0 ≤ d i)
+  (houtside : ∀ i ∈ Q, i ∉ C → d i = 0)
+  (hbound : ∀ i ∈ C, d i ≤ Narayanan52IndependentSpec.ordinaryAlpha x * (w i / W i)) :
+  Narayanan51ShiftedRoot.normalizedLoad (Q \ C) w W = 2 / (3 * m) ∧
+    Narayanan51ShiftedRoot.normalizedLoad C w W ≤ x / (6 * (x - 13)) ∧
+      Narayanan51ShiftedRoot.normalizedLoad Q w W + Narayanan51ShiftedRoot.addedLoad Q d ≤
+          Narayanan52IndependentSpec.twoCircleFullBound x ∧
+        Narayanan51ShiftedRoot.normalizedLoad Q w W + Narayanan51ShiftedRoot.addedLoad Q d < 1
+Narayanan52IndependentAudit.two_circle_full_parameter_certificate_contract (x : ℝ) (hx : 30 ≤ x) :
+  0 < x - 25 ∧
+    0 < x - 13 ∧
+      1 < Narayanan52IndependentSpec.twoCircleK x ∧
+        0 < Narayanan52IndependentSpec.twoCircleFullMargin x ∧
+          1 - Narayanan52IndependentSpec.twoCircleFullBound x = Narayanan52IndependentSpec.twoCircleFullMargin x ∧
+            Narayanan52IndependentSpec.twoCircleFullBound x < 1
+'Narayanan52MixedProfiles.rawMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52MixedProfiles.missingSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52MixedProfiles.gateSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52MixedProfiles.normalSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52MixedProfiles.mixedK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52MixedProfiles.ordinaryAlpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52MixedProfiles.mixedMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52MixedProfiles.twoCircleK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52MixedProfiles.twoCircleMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52MixedProfiles.twoCircleFullBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52MixedProfiles.twoCircleFullMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52MixedProfiles.exact_slot_ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52MixedProfiles.selective_normalization_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52MixedProfiles.shared_missing_slot_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52MixedProfiles.short_gate_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52MixedProfiles.mixed_original_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52MixedProfiles.mixed_parameter_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52MixedProfiles.two_circle_original_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52MixedProfiles.two_circle_parameter_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52MixedProfiles.threshold_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52MixedProfiles.pure_ordinary_short_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52MixedProfiles.two_circle_complete_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52MixedProfiles.two_circle_full_parameter_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Narayanan52IndependentSpec.rawMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52IndependentSpec.missingSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52IndependentSpec.gateSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52IndependentSpec.normalSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52IndependentSpec.mixedK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52IndependentSpec.ordinaryAlpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52IndependentSpec.mixedMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52IndependentSpec.twoCircleK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52IndependentSpec.twoCircleMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52IndependentSpec.twoCircleFullBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52IndependentSpec.twoCircleFullMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52IndependentAudit.rawMass_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52IndependentAudit.missingSlack_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52IndependentAudit.gateSlack_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52IndependentAudit.normalSlack_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52IndependentAudit.mixedK_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52IndependentAudit.ordinaryAlpha_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52IndependentAudit.mixedMargin_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52IndependentAudit.twoCircleK_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52IndependentAudit.twoCircleMargin_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52IndependentAudit.twoCircleFullBound_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52IndependentAudit.twoCircleFullMargin_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52IndependentAudit.exact_slot_ledger_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52IndependentAudit.selective_normalization_repair_contract' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Narayanan52IndependentAudit.shared_missing_slot_repair_contract' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Narayanan52IndependentAudit.short_gate_exclusion_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52IndependentAudit.mixed_original_gate_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52IndependentAudit.mixed_parameter_certificate_contract' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Narayanan52IndependentAudit.two_circle_original_gate_contract' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Narayanan52IndependentAudit.two_circle_parameter_certificate_contract' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Narayanan52IndependentAudit.threshold_values_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan52IndependentAudit.pure_ordinary_short_baseline_contract' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Narayanan52IndependentAudit.two_circle_complete_repair_contract' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Narayanan52IndependentAudit.two_circle_full_parameter_certificate_contract' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

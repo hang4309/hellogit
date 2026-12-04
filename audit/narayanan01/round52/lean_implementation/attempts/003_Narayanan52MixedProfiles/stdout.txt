@@ -1,0 +1,42 @@
+/workspace/scratch/e891c16bba0c/open-math-research/Narayanan52MixedProfiles.lean:123:8: error: Type mismatch
+  add_le_add_left (hd i hi) ?m.269
+has type
+  d i + ?m.269 ≤ a * (w i / W i) + ?m.269
+but is expected to have type
+  w i / W i + d i ≤ w i / W i + a * (w i / W i)
+/workspace/scratch/e891c16bba0c/open-math-research/Narayanan52MixedProfiles.lean:430:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i ∈ ?s, ?f i / ?a
+in the target expression
+  ∑ i ∈ C, w i / W i ≤ (∑ i ∈ C, w i) / twoCircleK x
+
+I : Type u_1
+inst✝ : DecidableEq I
+Q C : Finset I
+w W d : I → ℝ
+x m : ℝ
+hCQ : C ⊆ Q
+hx : 30 ≤ x
+hm : 3 ≤ m
+hw : ∀ i ∈ Q, 0 ≤ w i
+_hW : ∀ i ∈ Q, 1 ≤ W i
+hshortcard : (Q \ C).card = 8
+hshortw : ∀ i ∈ Q \ C, w i = 1 / (12 * ((7 * x - 4) / (6 * (x - 1))))
+hshortW : ∀ i ∈ Q \ C, W i = m / ((7 * x - 4) / (6 * (x - 1)))
+hlongraw : rawMass C w ≤ x / (2 * (x - 1) * ((7 * x - 4) / (6 * (x - 1))))
+hlongW : ∀ i ∈ C, twoCircleK x ≤ W i
+_hd0 : ∀ i ∈ Q, 0 ≤ d i
+hdoutside : ∀ i ∈ Q, i ∉ C → d i = 0
+hd : ∀ i ∈ C, d i ≤ ordinaryAlpha x * (w i / W i)
+hxm1 : 0 < x - 1
+hA : 0 < (7 * x - 4) / (6 * (x - 1))
+hmpos : 0 < m
+hx25 : 0 < x - 25
+hx13 : 0 < x - 13
+hk : 1 < twoCircleK x
+left✝¹ : 0 < twoCircleFullMargin x
+left✝ : 1 - twoCircleFullBound x = twoCircleFullMargin x
+hfull : twoCircleFullBound x < 1
+hkpos : 0 < twoCircleK x
+ha : 0 ≤ ordinaryAlpha x
+hshort : Narayanan51ShiftedRoot.normalizedLoad (Q \ C) w W = 2 / (3 * m)
+⊢ ∑ i ∈ C, w i / W i ≤ (∑ i ∈ C, w i) / twoCircleK x

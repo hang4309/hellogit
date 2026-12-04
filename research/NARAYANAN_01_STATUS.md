@@ -1,14 +1,42 @@
-# ROUND52 current checkpoint — 2026-12-04
+# ROUND52 current status — 2026-12-04 (UTC+8)
 
-An independently reviewed new auxiliary source-union theorem on the exact
-R50+x graph adds every original R25 core-C5 source with one actual C4 and
-four actual even circles of lengths at least 190, retaining ALL originally
-qualified R21 rows and the existing R51 union. Short pool inverses fail
-original K; unchanged short receiver directions retain full W. One combined
-long-row loss fits the actual long raw-slot normalization surplus.
-See [ROUND52](NARAYANAN_01_ROUND52.md) and [HANDOFF](../HANDOFF.md).
-The arbitrary-n main conjecture is OPEN. This early checkpoint makes no
-new R52 Lean/CI claim; the next short-positive-loss profile is under review.
+On the EXACT R50+x graph, two independently reviewed new auxiliary
+source-union theorems retain ALL original-K-qualified R21 rows and
+the full R51 section 14.3 source union:
+
+- Core-C5 sources with one actual C4 (possibly meeting the core) and
+  four actual even circles each length >=190. Actual short pool
+  inverses fail original K; all qualified long losses are restored
+  with complete W and their raw-beta reserve. Complete column margin
+  is at least 77/116820, with unchanged short directions retained.
+- Sources with one C4 wholly in the ordinary clique and one actual
+  even circle e>=30, for every actual induced core support. Genuine
+  short losses use one shared four-slot reserve at core-root receivers.
+  Long repairs at ordinary roots retain the exact short baseline
+  2/(3m) and share the actual full short-plus-long SW. At e=30 the
+  complete column bound is 151/153.
+
+Both have explicit unbounded genuinely occupied witness families.
+Every affected actual direction combines its actual pool loss once;
+all simultaneous arrivals are accounted on the same physical column.
+See [ROUND52](NARAYANAN_01_ROUND52.md),
+[HANDOFF sections 52.1--52.7](../HANDOFF.md), and
+[the evidence index](../audit/narayanan01/round52/README.md).
+
+The first strict theorem was published early at 2992c947, with all
+eight inherited exact-SHA workflows successful. The new eleven-definition,
+twelve-theorem Lean module passed independent fresh local compilation,
+unchanged frozen full wrappers, and all 57 actual axiom closures. Only
+propext, Classical.choice and Quot.sound occur. Its source-hash-bound
+local verdict is distinct from later publication/remote-CI attribution.
+
+The formal result is finite/algebraic; graph/source/column completeness
+remains analytical. The arbitrary-n main conjecture is **OPEN**.
+The first remaining class is a C4 MEETING THE CORE and one arbitrary
+long circle with genuine original-qualified short loss, where both
+inverse geometry and retained short baseline require a complete joint
+proof. Other uncovered multiple-short profiles also remain open.
+No necessary R36 relay or deficient full-I cut is proved.
 
 ---
 

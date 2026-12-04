@@ -1,0 +1,74 @@
+import Narayanan52MixedProfiles
+
+set_option pp.universes true
+set_option pp.explicit true
+
+#check @Narayanan52MixedProfiles.rawMass
+#print axioms Narayanan52MixedProfiles.rawMass
+
+#check @Narayanan52MixedProfiles.missingSlack
+#print axioms Narayanan52MixedProfiles.missingSlack
+
+#check @Narayanan52MixedProfiles.gateSlack
+#print axioms Narayanan52MixedProfiles.gateSlack
+
+#check @Narayanan52MixedProfiles.normalSlack
+#print axioms Narayanan52MixedProfiles.normalSlack
+
+#check @Narayanan52MixedProfiles.mixedK
+#print axioms Narayanan52MixedProfiles.mixedK
+
+#check @Narayanan52MixedProfiles.ordinaryAlpha
+#print axioms Narayanan52MixedProfiles.ordinaryAlpha
+
+#check @Narayanan52MixedProfiles.mixedMargin
+#print axioms Narayanan52MixedProfiles.mixedMargin
+
+#check @Narayanan52MixedProfiles.twoCircleK
+#print axioms Narayanan52MixedProfiles.twoCircleK
+
+#check @Narayanan52MixedProfiles.twoCircleMargin
+#print axioms Narayanan52MixedProfiles.twoCircleMargin
+
+#check @Narayanan52MixedProfiles.twoCircleFullBound
+#print axioms Narayanan52MixedProfiles.twoCircleFullBound
+
+#check @Narayanan52MixedProfiles.twoCircleFullMargin
+#print axioms Narayanan52MixedProfiles.twoCircleFullMargin
+
+#check @Narayanan52MixedProfiles.exact_slot_ledger
+#print axioms Narayanan52MixedProfiles.exact_slot_ledger
+
+#check @Narayanan52MixedProfiles.selective_normalization_repair
+#print axioms Narayanan52MixedProfiles.selective_normalization_repair
+
+#check @Narayanan52MixedProfiles.shared_missing_slot_repair
+#print axioms Narayanan52MixedProfiles.shared_missing_slot_repair
+
+#check @Narayanan52MixedProfiles.short_gate_exclusion
+#print axioms Narayanan52MixedProfiles.short_gate_exclusion
+
+#check @Narayanan52MixedProfiles.mixed_original_gate
+#print axioms Narayanan52MixedProfiles.mixed_original_gate
+
+#check @Narayanan52MixedProfiles.mixed_parameter_certificate
+#print axioms Narayanan52MixedProfiles.mixed_parameter_certificate
+
+#check @Narayanan52MixedProfiles.two_circle_original_gate
+#print axioms Narayanan52MixedProfiles.two_circle_original_gate
+
+#check @Narayanan52MixedProfiles.two_circle_parameter_certificate
+#print axioms Narayanan52MixedProfiles.two_circle_parameter_certificate
+
+#check @Narayanan52MixedProfiles.threshold_values
+#print axioms Narayanan52MixedProfiles.threshold_values
+
+#check @Narayanan52MixedProfiles.pure_ordinary_short_baseline
+#print axioms Narayanan52MixedProfiles.pure_ordinary_short_baseline
+
+#check @Narayanan52MixedProfiles.two_circle_complete_repair
+#print axioms Narayanan52MixedProfiles.two_circle_complete_repair
+
+#check @Narayanan52MixedProfiles.two_circle_full_parameter_certificate
+#print axioms Narayanan52MixedProfiles.two_circle_full_parameter_certificate
+

@@ -1,0 +1,29 @@
+--- phase_a_manuscript_reviewed.md
++++ phase_b_current.md
+@@ -622,9 +622,23 @@
+ The freeze receipt is
+ [formal_contract/freeze_receipt.json](../audit/narayanan01/round52/formal_contract/freeze_receipt.json).
+ 
+-This manuscript does not by itself assert completion of a pending
+-compiler or CI job. Actual compile, axiom and remote-CI receipts are
+-recorded separately after execution and tied to their exact source SHA.
++The exact delivered implementation, SHA256
++d0a373550abae8ba446235d80c060743d1608089fe520e28d826d4efda21450c,
++has now passed independent LOCAL verification. The verifier freshly
++compiled R50, R51, R52, its separate definitions, and the original
++frozen contract from byte-checked snapshots in a new object directory.
++All five compilations and the 57-closure gate returned zero. The
++eleven independent definition equalities and twelve complete typed
++wrappers required no adapter or statement change. Actual compiler
++output includes all 22 definition bodies, all 57 declaration types,
++and all 57 axiom closures; their axiom union is exactly propext,
++Classical.choice and Quot.sound. Source bytes stayed unchanged.
++See [the independent execution report](../audit/narayanan01/round52/formal_contract/VERIFICATION_REPORT.md)
++and [fresh receipt](../audit/narayanan01/round52/formal_contract/verification_runs/attempt01/receipt.json).
++
++This source-bound local result is not remote CI on its checkout base
++2992c947, which did not yet contain the new R52 module. Remote-CI
++receipts will separately identify the actual published commit and run.
+ The graph, actual legality, selector, physical identity and entire
+ unbounded source-union theorem remain analytical; these are not
+ encoded proofs of Narayanan01.Conjecture.

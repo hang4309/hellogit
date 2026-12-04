@@ -1,0 +1,63 @@
+{
+  "git_head": "2992c94715d74d5e49a5c6c27bec47fa45407da3",
+  "passed": true,
+  "records": [
+    {
+      "label": "n190_one_receiver",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round52/issue_review/final_integration/replay_execution_001/fixture/audit/narayanan01/round52/issue_review/check_r52_draft001.py"
+      ],
+      "cwd": "/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round52/issue_review/final_integration/replay_execution_001/fixture",
+      "returncode": 0,
+      "script_sha256": "78dcbd6c61130c6b025e01f2363ab905809af7fd33a1a62dd2c7988822359940",
+      "stdout_sha256": "7bf4338b5e6eea9eb638571772ee74b04d24b5a6aacba9ac466cd3bbf0fdca95",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected_output_sha256": "7bf4338b5e6eea9eb638571772ee74b04d24b5a6aacba9ac466cd3bbf0fdca95",
+      "scientific_output_byte_identical": true
+    },
+    {
+      "label": "e38_two_receivers",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round52/issue_review/final_integration/replay_execution_001/fixture/audit/narayanan01/round52/issue_review/check_two_circle_v2.py"
+      ],
+      "cwd": "/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round52/issue_review/final_integration/replay_execution_001/fixture",
+      "returncode": 0,
+      "script_sha256": "e161f5edb24df723aa5026dec815487776902f4cc8e6bde762a1f0504b8e6877",
+      "stdout_sha256": "cd1dd4b62521c36611593666057c3cd75458010913038a880538e56e6c94208b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected_output_sha256": "cd1dd4b62521c36611593666057c3cd75458010913038a880538e56e6c94208b",
+      "scientific_output_byte_identical": true
+    }
+  ],
+  "frozen_inputs": {
+    "issue_review/check_r52_draft001.py": {
+      "expected": "78dcbd6c61130c6b025e01f2363ab905809af7fd33a1a62dd2c7988822359940",
+      "actual": "78dcbd6c61130c6b025e01f2363ab905809af7fd33a1a62dd2c7988822359940"
+    },
+    "issue_review/r52_draft001.stdout.json": {
+      "expected": "7bf4338b5e6eea9eb638571772ee74b04d24b5a6aacba9ac466cd3bbf0fdca95",
+      "actual": "7bf4338b5e6eea9eb638571772ee74b04d24b5a6aacba9ac466cd3bbf0fdca95"
+    },
+    "issue_review/check_two_circle_v2.py": {
+      "expected": "e161f5edb24df723aa5026dec815487776902f4cc8e6bde762a1f0504b8e6877",
+      "actual": "e161f5edb24df723aa5026dec815487776902f4cc8e6bde762a1f0504b8e6877"
+    },
+    "issue_review/two_circle_v2.stdout.json": {
+      "expected": "cd1dd4b62521c36611593666057c3cd75458010913038a880538e56e6c94208b",
+      "actual": "cd1dd4b62521c36611593666057c3cd75458010913038a880538e56e6c94208b"
+    },
+    "checkpoint/manuscript_reviewed.md": {
+      "expected": "c79cb2e6e9b9e72b37ff7e812dab53c24fcdc3c4ed8ec681261d971a28ae0294",
+      "actual": "c79cb2e6e9b9e72b37ff7e812dab53c24fcdc3c4ed8ec681261d971a28ae0294"
+    },
+    "mixed_geometry/DRAFT_ORDINARY_C4_ONE_LONG_V2.md": {
+      "expected": "138302fd6db6e0e6edce3777cdc936293b8b340f40dfc56b3e9cc606f296767a",
+      "actual": "138302fd6db6e0e6edce3777cdc936293b8b340f40dfc56b3e9cc606f296767a"
+    }
+  },
+  "named_graph_count": 2,
+  "physical_columns": 3,
+  "scope": "One N=190 complete receiver and two e=38 complete receivers, reproducing prior independent controls exactly. No graph-order sweep and no proof by finite extrapolation."
+}

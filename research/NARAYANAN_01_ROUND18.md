@@ -88,10 +88,26 @@ Classify the external inverse identities:
    and a 2-cycle or three 2-cycles. So it is not T2-selected.
 2. **C:** the three triangle-edge insertions have source signature
    \((e-1)\)-odd + 4-cycle + one 2-cycle. Their odd-cycle chords
-   all meet their unique S-root, so S=0. In fact \(m=1\) and
-   \(r_s\ge2(e-3)\), hence \(K=0\); also \(P=0\) and
-   \(C=4/(7e-1)\). Thus \(\Gamma=4/(7e-1)<1\): these are formal
-   C inverse identities, not qualified old rows. The possible
+   all meet their unique S-root, so S=0. Their old 2-cycle lies in S;
+   the separate V-R estimate \(r_s\ge2(e-3)\) is inapplicable.
+   With \(m=1\) and the actual retained C4,
+   \(A_s=(7e-4)/(6(e-1))\), so
+   \(K\le6(e-1)/(7e-4)\), \(P=0\), and \(C\le4/(7e-1)\).
+   Therefore
+   \[
+   \Gamma\le\frac{6(e-1)}{7e-4}+\frac4{7e-1}<1
+   \quad(e\ge18),
+   \]
+   with positive gap
+   \((7e^2-15e+14)/((7e-4)(7e-1))\).
+   These are formal C inverse identities, not qualified old rows,
+   by the original qualification bound in ROUND26 section 2.3.
+   The former \(K=0\) argument was false: the independently
+   reconstructed e=18 witness in
+   [the R52 issue audit](../audit/narayanan01/round52/issue_review/independent_checks.stdout.json)
+   has \(r_s=4\), \(K=39/61\), and \(\Gamma=5119/7625<1\).
+   The nonqualification conclusion and conservative external count
+   remain unchanged. The possible
    long-cycle insertion is the globally low-row-excluded triangle
    + even e-cycle + one-2-cycle source.
 3. **P:** one of the three pairings is the selected D row. The other

@@ -1,0 +1,14 @@
+usage: run_ci.py [-h] --output OUTPUT [--lean LEAN]
+                 [--dependency-root DEPENDENCY_ROOT]
+                 [--expected-implementation-sha256 EXPECTED_IMPLEMENTATION_SHA256]
+
+options:
+  -h, --help            show this help message and exit
+  --output OUTPUT
+  --lean LEAN           Direct Lean binary; defaults to lake env which lean.
+  --dependency-root DEPENDENCY_ROOT
+                        Pinned Lake packages directory; defaults to repository
+                        .lake/packages.
+  --expected-implementation-sha256 EXPECTED_IMPLEMENTATION_SHA256
+                        Optional independently received implementation handoff
+                        digest.

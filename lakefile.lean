@@ -19,3 +19,4 @@ lean_lib Narayanan48MatchingConflicts
 lean_lib Narayanan49MissingSlotUnion
 lean_lib Narayanan50CoupledRestoration
 lean_lib Narayanan51ShiftedRoot
+lean_lib Narayanan52MixedProfiles
