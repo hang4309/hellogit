@@ -6,7 +6,11 @@ profiles for every even e>=28, including both ordinary C4s and arbitrary
 core intersections. All original-qualified R21 directions keep their
 complete original W. Production Lean and independent fresh compilation
 of all eight contract/dependency modules have also actually passed.
-The exact new remote R55 CI is pending publication at this stage.
+The complete compatible revision is
+`91ca0f4862ae32de2b759689fcfb43e82996e61e`: all twelve workflows and
+their complete jobs succeeded at that exact SHA. R55 run `47397304941`
+and R54 run `47397304892` have independently verified downloaded
+artifacts, exact source attribution and full execution receipts.
 
 ## Proof and original gates
 
@@ -55,6 +59,9 @@ unchanged and has three exact hash-bound errata. The new lint is a scoped
 regression/prose check, not a claim of zero defects in every historical
 file. #20--28 bodies and all comment arrays are preserved; no reply or
 closure was made.
+The [postpublication refresh](postpublication_issue_refresh/README.md)
+found no new issue, update or comment and confirmed unchanged main,
+CRIM and Draft PR #5 state.
 
 ## Exact formal boundary
 
@@ -77,6 +84,16 @@ ran at the earlier checkpoint HEAD with these new files uncommitted.
 The implementation author's successful and failed self-tests remain in
 `lean_implementation/` and are not described as independent verification.
 
+The [independent remote review](remote_ci_review/REMOTE_CI_REVIEW.md) repeats these checks
+against downloaded CI bytes, including source-to-HEAD equality and
+command output hashes. R55 has 109 successful artifact-review assertions;
+the original R54 contracts have 81 on the corrected SHA. The first full
+proof's R55 success and inherited R54 Lake-integrity failure are both
+retained. The [minimal compatibility correction](integration_review/COMPATIBILITY_REPAIR.md)
+and [independent V2 review](integration_review/COMPATIBILITY_REVIEW_V2.md)
+restore exact old configuration bytes while keeping the complete new
+eight-source verification. Neither production nor frozen checks changed.
+
 The formal contracts concern finite-weight accounting, original gates
 and inequalities for unbounded real parameters. The actual graph,
 support classification, legal operation/source identities and whole
@@ -90,6 +107,7 @@ From the repository root, with SymPy 1.14.0 installed, use NEW output
 directories for each attempt:
 
 ```sh
+lake build Narayanan54SharedCoreC4
 python3 audit/narayanan01/round55/formal_contract/run_verification.py --output /tmp/narayanan-r55-fresh --lean "$(elan which lean)" --dependency-root .lake/packages --expected-implementation-sha256 7efc67d22f82310f6c034a7470dd64293f5bb16a31abc6bc7e153a8c0568bbbe
 python3 audit/narayanan01/round55/reproduce_controls.py --output /tmp/narayanan-r55-controls
 python3 audit/narayanan01/round44/notation_lint.py
@@ -102,3 +120,5 @@ Use the repository's pinned Lean 4.36.0 toolchain and the nine packages
 at their exact lake-manifest revisions. Fresh verification refuses
 existing output directories. Compiled objects and bytecode caches are
 reproducible intermediates and are excluded from publication.
+The existing R54 target prepares dependencies; the next command directly
+compiles and verifies the complete R55 module and independent harness.

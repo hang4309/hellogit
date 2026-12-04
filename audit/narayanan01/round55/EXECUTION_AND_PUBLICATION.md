@@ -111,10 +111,93 @@ No frozen contract, independent checker or production file was changed
 to make this execution pass. No formal graph-level claim or main
 conjecture proof is made.
 
-## Remote execution boundary at full-proof submission
+## Full proof publication and the first actual remote execution
 
-The new research-only R55 workflow pins the exact production hash and
-runs the same fresh eight-module verifier, four independent controls,
-legacy notation lint and the new conservative issue-repair checks.
-Its actual remote run is pending publication at this stage. A later
-evidence seal will record the exact published SHA, run, jobs and logs.
+Full mathematical proof, production Lean and all frozen contracts were
+published as 2fa296ab8ae478be688e4c6cc256fca1aebe87d0, with parent
+4fe7f12de664dc15ae1422a310712b347c5bb684 and exact tree
+4576b924f133e4eb070f20defb4870a937a3817e. API ref/commit reads and an
+independent Git fetch agree. The local same-tree commit was 0ceeb59;
+the Git-data publication advanced only the research ref with force=false
+and an expected-parent lease. `publication/full_proof_readback.json`
+preserves the actual responses.
+
+The new R55 run 47395558694, job 145260037141, actually succeeded.
+Its independently downloaded artifact has SHA256
+db116078c17b841659a6bc4718d555de94032950c517b32f1770b4b4b282e55e.
+The independent audit checked all source snapshots and command output
+hashes, all eight actual compile results, nine dependency pins, nineteen
+rfl checks, nine complete wrappers, seventy-five type/axiom closures,
+thirty-eight body prints and all four controls. All eight source-to-HEAD
+comparisons are true and before/after HEAD is that exact published SHA.
+The checker was independently rerun against the downloaded actual
+compiler output. The full job also passed the old notation lint, exact
+53+3 issue gate, thirteen tests and selected prose checks. The original
+remote audit records 109 successful assertions.
+
+The exact full-proof revision nevertheless had only eleven of twelve
+workflows succeed. R54 run 47395558385, job 145260037080, failed at its
+frozen-input check before compilation. Its downloaded artifact confirms
+the only mismatch was lakefile.lean: R54 pins the whole Lake file, and
+the newly added R55 library line changed it. No R54 mathematical source
+or frozen evidence was modified. The full failed log, ZIP and receipt
+remain sealed separately; the successful new R55 run does not erase it.
+
+## Forward compatibility correction
+
+The correction is published as 91ca0f4862ae32de2b759689fcfb43e82996e61e,
+parent 2fa296ab8ae478be688e4c6cc256fca1aebe87d0, tree
+3857cf871c7790be432fcf0ce3cb427c39e7e4e4. API and independent Git
+readback agree; publication again uses force=false and an expected-parent
+lease. No history was rewritten.
+
+Only two configuration lines change: restore the Lake file to its exact
+R54 frozen bytes and prepare dependencies using the existing R54 target.
+The unchanged R55 verifier still directly compiles every one of the eight
+sources, including the new production module and complete frozen harness.
+It does not need a registered Lake library for that direct compilation.
+Production, public specification, frozen checks and every mathematical
+source are unchanged. No R54 runner, workflow or exception was edited.
+
+The initial independent configuration review missed this cross-workflow
+frozen-input dependency. Its original report is retained; the separate
+V2 review explicitly acknowledges the miss and approves the exact minimal
+correction. The earlier successful local R55 independent execution already
+used the exact restored Lake file. The compatible revision's new remote
+R55 run is 47397304941 and R54 run is 47397304892. Both ACTUALLY completed
+successfully, as did all twelve push workflows and their complete jobs
+at this exact revision. The root independently read their actual
+head_sha, branch, run attempt and completed conclusions; those reads are
+under `publication/compatible_platform_readback.json`.
+
+The independent remote reviewer downloaded both new ZIPs and matched
+their actual byte digests to the GitHub artifact metadata. R55 again
+passed 109 recorded assertions: all eight actual source compilations,
+nine dependency pins, nineteen rfl checks, nine complete wrappers,
+seventy-five type/axiom closures, thirty-eight body prints, all source
+snapshots equal to HEAD, stable HEAD, all command/output hashes and
+four independent controls. Its complete job passed the original lint,
+exact issue gate, thirteen regression tests and selected prose gate.
+
+The corrected R54 artifact passed 81 independently observed assertions:
+the original seven sources really compiled, all nine complete contracts,
+sixty types/axiom closures and twenty-eight body prints passed, all
+original frozen inputs including the Lake file match, all nine dependency
+pins match, and all four original controls reproduce their complete
+canonical stdout. Its HEAD is stable at the same exact compatible SHA.
+The compatibility defect is resolved by this new actual execution; the
+old failed run and its separate evidence seal remain unchanged.
+
+## Final evidence seal boundary
+
+The final evidence commit adds these actual remote records and updates
+the R55 status/HANDOFF. It does not change any mathematical source,
+production Lean, frozen contract, checker, workflow or Lake configuration
+relative to the successfully verified compatible revision. The seal's
+own SHA and final branch readback are reported after publication rather
+than fabricated inside a self-referential source file.
+
+The final issue refresh at 2026-12-05 02:28 UTC+8 found all complete
+issue/comment objects and the entire repository issue/PR inventory
+unchanged. main, CRIM and Draft PR #5 remain at their original exact
+state. No issue message, reply or closure was made.

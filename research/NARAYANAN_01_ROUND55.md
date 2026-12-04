@@ -432,9 +432,35 @@ the separate axiom-audit SHA256 is
 That local execution had stable HEAD 4fe7f12, while the new production
 and two contract modules were still working-tree files. Its recorded
 source hashes, rather than the earlier commit, identify what was tested.
-The exact new remote R55 CI is pending publication at this stage. The
-first checkpoint's eleven successful inherited workflows certify that
-earlier tree and are not substituted for the new R55 workflow.
+The first checkpoint's eleven successful inherited workflows certify
+that earlier tree and are not substituted for the new R55 workflow.
+
+The full proof and implementation were actually published as
+2fa296ab8ae478be688e4c6cc256fca1aebe87d0. Its R55 run 47395558694
+succeeded, with full independent artifact verification. The inherited
+R54 run 47395558385 failed before compilation because R54's frozen
+runner also pins the exact Lake file, and the new R55 target line changed
+it. The original failure and original configuration-review miss remain
+recorded. No mathematical source or frozen evidence was changed.
+
+The minimal forward correction, independently approved, is
+91ca0f4862ae32de2b759689fcfb43e82996e61e. It restores the exact frozen
+Lake file and uses the existing R54 target only to prepare dependencies.
+The unchanged R55 runner directly compiles the same eight source files;
+no R55 target registration is needed for that complete verification.
+The exact corrected revision has all TWELVE workflows and their complete
+jobs actually successful. R55 run 47397304941 and R54 run 47397304892
+were separately downloaded and checked against their GitHub archive
+digests and exact committed sources. R55's 109 observed assertions include
+all eight source-to-HEAD matches, stable HEAD, every compiler/output hash,
+the complete frozen contracts and all four controls. R54's 81 assertions
+include its original seven-module compilation, sixty type/axiom closures,
+twenty-eight body prints, complete nine contracts, exact frozen inputs
+and four controls. The old check was not relaxed to obtain success.
+
+The complete publication chain, actual logs, source snapshots, successful
+and failed ZIPs, independent reviews and exact attribution are indexed
+in the R55 execution record and `remote_ci_review/`.
 
 The formal scope is finite weighted ledgers, exact original gates and
 unbounded real-parameter inequalities. Actual graph support completeness,

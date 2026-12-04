@@ -4,6 +4,11 @@ Actual starting API/Git HEAD: `805145cf9ff3cce775c50da097c60a4ea063ccda`.
 First strict short checkpoint ACTUALLY published and read back:
 `4fe7f12de664dc15ae1422a310712b347c5bb684`; all eleven inherited workflows
 there succeeded. R54 exact run `47376656371` remains R54 evidence.
+Full R55 proof: `2fa296ab8ae478be688e4c6cc256fca1aebe87d0`.
+Compatible complete revision: `91ca0f4862ae32de2b759689fcfb43e82996e61e`.
+All TWELVE workflows on that exact compatible SHA ACTUALLY succeeded.
+R55 run `47397304941` and R54 run `47397304892` have independently
+downloaded and verified complete jobs, logs, ZIPs and source receipts.
 PR #5 is still Draft/unmerged. No main or CRIM change.
 
 Fixed target unchanged: arbitrary n>=1 simple undirected G, symmetric
@@ -85,6 +90,9 @@ hash/line/column-bound errata. The old check missed both vocabulary and
 file scope. The conservative new check is tested and explicitly scoped;
 no whole-repository clean claim is made. Independent verification has
 93 observed successful assertions. No issue reply or closure occurred.
+The final postpublication refresh at 2026-12-05 02:28 (UTC+8) found
+all issue objects, all comments and the whole issue/PR inventory unchanged;
+main, CRIM and PR #5 retain their exact original protected state.
 
 Independent mathematical review separately approves both components,
 full union, witness, next obligation and public spec. Four independent
@@ -112,11 +120,27 @@ or production source was changed to obtain that result.
 
 This local execution used working-tree source hashes at stable HEAD
 4fe7f12; the new production and harness modules were not in that earlier
-commit. The exact new remote R55 CI remains pending publication at this
-stage. The formal scope is finite-weight/original-gate/unbounded-parameter
+commit. The remote R55 run at exact SHA 91ca0f4 subsequently repeated the
+complete eight-module verification. Every source snapshot matches HEAD,
+HEAD is stable, all commands and four controls passed, and the independent
+artifact review records 109 successful assertions. The old R54 frozen
+seven-module verification also truly passed on 91ca0f4; its separate
+downloaded artifact has 81 successful review assertions. All twelve
+complete workflow jobs on 91ca0f4 succeeded.
+
+The first full revision 2fa296a had a successful R55 run but one inherited
+R54 failure: adding an R55 Lake target violated R54's exact frozen Lake
+file hash before compilation. The minimal forward correction restores
+that file and prepares dependencies with the existing R54 target; the
+UNCHANGED R55 runner still directly compiles all eight sources. No old
+frozen check was weakened. Original failure, original review miss, V2
+review and both actual remote executions are preserved.
+
+The formal scope is finite-weight/original-gate/unbounded-parameter
 contracts; graph geometry and source-union interpretation remain analytic.
-See EXECUTION_AND_PUBLICATION.md and formal_contract/verification_runs/
-for actual commands, snapshots, return codes and attribution.
+See [execution attribution](audit/narayanan01/round55/EXECUTION_AND_PUBLICATION.md),
+the frozen local execution and independent remote CI review for all
+commands, source snapshots, return codes and original failure evidence.
 
 ## 55.7 FIRST remaining obligation
 

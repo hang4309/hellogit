@@ -1,0 +1,67 @@
+{
+  "issue_number": 22,
+  "retrieved_started_at": "2026-12-04T18:28:11.977Z",
+  "retrieved_completed_at": "2026-12-04T18:28:12.443Z",
+  "body": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "issue": {
+          "id": 6745152517,
+          "url": "https://github.com/hang4309/open-math-research/issues/22",
+          "title": "【文档/引用】ROUND12–16 与 HANDOFF 仍有 \\` 转义反引号；#21 被误称已修好；HANDOFF §15.1–15.2 未就地标撤回；ROUND16 V 列零负载引用了不存在的第十四轮结论",
+          "issue_number": 22,
+          "body": "文档\n1. 反引号转义：research/NARAYANAN_01_ROUND12.md 第 8、10、16 行；research/NARAYANAN_01_ROUND13.md 第 8、190 行；research/NARAYANAN_01_ROUND14.md 第 8、158 行；research/NARAYANAN_01_ROUND16.md 第 8 行；HANDOFF.md 第 433、483、516 行。\n   现状：代码片段写成 `` \\`…\\` ``，渲染出来是字面反斜杠加反引号。\n   改法：去掉反斜杠，改成普通行内代码。写文件时别对反引号做 shell 或字符串转义。\n2. ROUND14.md 第 10 到 11 行、HANDOFF.md 第 483 行说\"#21 报告的 round-12/HANDOFF 格式问题已在分支修好\"。\n   现状：第 1 条列的位置仍然是坏的。\n   改法：修完第 1 条再写\"已修\"；没修完之前删掉这句话。\n3. HANDOFF.md 第 518–548 行（§15.1、§15.2）。\n   现状：仍写着\"12 distinct mixed P targets per source\"\"This resolves the local matching-method obstruction\"\"Strict analytic: … 1/12 full-row flow\"，没有就地标记，撤回只出现在后面的 CRITICAL CORRECTION 一节。\n   改法：在 §15.1 和 §15.2 标题下各加一行粗体\"已撤回（见第十六轮更正）\"，并把 §15.2 的\"Strict analytic\"改成\"Withdrawn\"。\n\n数学/引用\n4. research/NARAYANAN_01_ROUND16.md 第 78 行写\"The V columns have no qualified old I ancestors by the round-14 spectrum/low-row exclusions\"，但 ROUND14 里没有关于 V 列的论证。唯一的论证在已撤回的 HANDOFF §15.1（第 538 行：e−1 奇圈 + 4 圈 + 2 圈身份 K=S=P=0、C=4/(7e−1)）。\n   改法：把这条论证完整写进 ROUND16（或 ROUND14 附录），逐项给出 K、S、P、C 的计算；在此之前，把\"V 列零外部负载\"列进 §6 的\"Not proved\"清单。（V 列身份的 K=S=P=0 本次未独立核验。）\n\n验收\n- 在 narayanan-01-20261201 分支上运行 `` grep -rnF '\\`' research/ HANDOFF.md ``，输出为空；GitHub 上渲染看不到字面的反斜杠。\n- HANDOFF 里不再有未标撤回的 §15.1/§15.2 版本。\n- ROUND16 不再引用 ROUND14 里不存在的结论；§5 第 4 条假设要么有证明，要么明确标为未证。\n\n已核过、不用改：第十三到十六轮的 Hamilton 路、z_s、切口界、坏 D 行界、每好行 8 个合法目标、H_D>1、K5 条件流判据，e=18 到 600 独立复算通过。第十五轮\"每行 12 个私有目标\"已由作者自行撤回，实为每行 4 个，复核同意。\n\n第十七轮追加（82e1fd2、556fa15、bcf4e3f、9cb083e）\n5. research/NARAYANAN_01_ROUND17.md 第 6 行附近、HANDOFF.md 新增 §17 开头：提交号写成 `` \\`82e1fd2…\\` ``（共 5 处），同第 1 条处理。\n6. HANDOFF.md 82e1fd2 新加的\"CRITICAL ROUND-15 WITHDRAWAL + ROUND-16 REPAIR STATUS\"一节写 8 目标 1/8 流\"is not yet proved feasible\"、\"No … full local clearing theorem has been established\"，但同文件 §17 宣称两者都已证明，旧一节没标作废。\n   改法：在旧那句后就地注明\"已由第十七轮 §17.1–17.2 解决\"。验收：c_Z 下界和 e≥180 局部完成只剩一个口径。\n7. HANDOFF.md §17.3 和 ROUND17.md §6 写\"3 qualified C inverses\"作严格结论；但 ROUND17 §5 说同一环型（(e−1) 奇环＋4 环＋2 环）K=S=P=0、C=4/(7e−1)<1，不满足原始 Γ≥1，即不合格。\n   改法：要么 C 逆源合格数为 0（残量下界还能变好），要么说明 §5 的 V 列排除是另一类行；§2.2 的\"至多三个\"也要统一。验收：两处说法一致，残量下界用的计数与之对得上。\n第十七轮数学已独立复核：e=18/24/30/36/180 枚举 D 行（坏行实为 252 ≤ 360）、7e−1、(7e−18)/(7e−1)>1/8、逆源清单 12/3+1/3、8 个私有目标互不重叠。未核验：第九轮 T2 选择规则、第五轮权重\"只降不升\"。跨 K5 分拆的流拼接仍未证（文档自认）。\n\n第十八轮追加（9dcfdab 到 0f7e013）\n8. 第 7 条只改了半截：§2.2 已改成三个 C 逆都是 formal、Γ=4/(7e−1)<1、不合格，但 research/NARAYANAN_01_ROUND17.md 第 62 行仍写 \"Thus at most three qualified C inverse rows remain, none T2-amplified.\"，HANDOFF.md 第 612 行仍写 \"12 S inverses, 3 qualified C inverses, 2 external P inverses; exact T2 selection exclusion for all 17\"。\n   改法：ROUND17 第 62 行改成\"三个 C 逆都是 formal 的，没有一个是合格行（Γ<1）；第十八轮的 18 个计数把它们算进去，只是保守上界\"；HANDOFF 第 612 行改成 \"3 formal (non-qualified) C inverses\" 或就地加注指向第 677 行的更正。验收：ROUND17 全文搜 \"qualified C\" 不再有\"合格\"说法，HANDOFF 前后一致。\n9. 反引号转义又新增：research/NARAYANAN_01_ROUND18.md 第 8、78 行，HANDOFF.md 第 623 行。同第 1 条处理。\n第十八轮数学已独立复核：e=12/18/24/30/36 穷举，每条 D 行恰 4 个合法 P 目标（e=18：420 行、1680 目标），不同行目标无重复；d_A≤3、d_B≤2、c_A≤3、c_B≤1、外部逆源≤18 且都能取到；18/(7e−1)<1/4。混合配对行 {x s_a, y s_b, s_c s_d} 不落进 Z（D 祖先须保留被删 R 点对作二环）。\n\n---\n## 追加：第十九、二十轮（70a2600、6d8195b、db54129、644950f，巡检 Dec 2 20:01）\n\n**数学（结论不受影响，理由要改）**\n\nA. research/NARAYANAN_01_ROUND19.md 第 110–118 行，HANDOFF.md 第 706 行附近\n   - 现状：说 V 的 I 祖先\"只有一个旧 2 环、没有旧长偶环\"，所以每条边起始权是 1/(2e)。但 V 祖先的类型是 (e−1) 奇环 + C4 + 一个 2 环，C4 本身就在偶环族 E 里。按仓库自己的 NARAYANAN_01_B_LOW_RESIDUAL_HALL.md 第 110–116 行，Φ=2/3+e/(2(e−1))=(7e−4)/(6(e−1))，每条边权是 3/[2(7e−4)]，不是 1/(2e)。\n   - 改法：理由改成用 C4 算出的 Φ，写明每条边权 ≤3/[2(7e−4)]≤1/(2e)（e≥1 时成立；例如 e=18 时是 3/244 和 1/36）。可以顺带把条件收紧成 N_V^surv≤2(7e−4)/3，并注明比 2e 更宽松。\n   - 验收：文中不再说 V 祖先\"没有旧长偶环\"，边权公式和 B_LOW_RESIDUAL_HALL 一致。\n\nB. NARAYANAN_01_ROUND19.md 第 69–77 行（§2 条件 1、3、4）\n   - 现状：条件 4 说\"所有外部当前行，包括现代 A/P/B 和跨纤维来源，都已计入外部负载界\"。但第 61 行的界 (7d_B+5)/(7e−1) 只数了旧 S/C/P，而且假定每条边 ≤1/(7e−1)。别的纤维经 T2 放大的边可能超过这个值，所以条件 2 加条件 4 推不出 ≤1/4。另外条件 1 说四个输出是\"私有\"的，条件 3 却允许一个目标最多收三个选中行，前后矛盾。\n   - 改法：条件 4 改成和 §4 一样的直接假设：\"每个用到的目标，包括全部旧来源和现代、跨纤维来源在内，外部当前负载 ≤1/4\"。条件 2 只在\"没有现代、跨纤维来源进入\"时才用来推出它。删掉\"private\"，或者改成\"每行内四个输出互不相同\"。\n   - 验收：§2、§4、§6 对外部负载的假设写法一致，\"private\"和\"最多三个\"不再冲突。\n\n**文档**\n\nC. NARAYANAN_01_ROUND19.md 第 8 行、NARAYANAN_01_ROUND20.md 第 8 行、HANDOFF.md 第 682、723 行：提交哈希又写成了 `` \\`…\\` `` 这种转义反引号，渲染出来是字面的反斜杠。改成正常的行内代码。验收：这三个文件里 grep 不到反斜杠加反引号。\n\n（未核验：第二十轮 §5.2\"成分扩展规则不进入\"在一般 K_3≥1 域里是否成立，文档自己也标的是有条件。）\n\n---\n## 追加：第二十一、二十二轮（e54c73d 到 579b9ed，巡检 Dec 2 20:20）\n\nD. 文档：research/NARAYANAN_01_ROUND21.md 第 8 行、ROUND22.md 第 8 行，还有 HANDOFF.md 新加的「Round 21」「Round 22」两节，提交哈希写成了 `` \\`…\\` ``，渲染出来是带反斜杠的字面字符。改法：去掉反斜杠，用普通反引号。验收：全仓搜不到 `` \\` ``。\n   （按 fbe2c8e 复核：第二十三轮又新增 research/NARAYANAN_01_ROUND23.md 第 8 行、HANDOFF.md 第 848 行，同样处理。）\n\nE. 文档：ROUND22.md 第 59 行写的是「This is a strict unbounded theorem for any fixed F」，第 57 行写「common injection」，但和现有表共用目标时，要靠 §4 才加上的条件（F 连通，或者证明旧的独立奇分量扩展规则在这一层没有目标）。改法：§3 改成「单独这一层的 Hall 单射，对任意 F 成立；和现有表合用时需要 §4 的排除条件」。HANDOFF 22.1 最后一句同样补上这个条件。验收：§3、§5 和 HANDOFF 22.1 对适用条件的写法一致。\n\n---\n_Generated by [Claude Code](https://claude.ai/code)_",
+          "state": "open",
+          "user": {
+            "login": "hang4309",
+            "name": "hang4309",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/241067893?v=4",
+            "id": 241067893
+          },
+          "assignees": null,
+          "labels": null,
+          "milestone": null,
+          "state_reason": null,
+          "comments": 0,
+          "created_at": "2026-12-02T12:50:49Z",
+          "updated_at": "2026-12-02T12:50:49Z",
+          "closed_at": null,
+          "display_url": "https://github.com/hang4309/open-math-research/issues/22",
+          "display_title": "【文档/引用】ROUND12–16 与 HANDOFF 仍有 \\` 转义反引号；#21 被误称已修好；HANDOFF §15.1–15.2 未就地标撤回；ROUND16 V 列零负载引用了不存在的第十四轮结论"
+        },
+        "url": "https://github.com/hang4309/open-math-research/issues/22",
+        "title": "【文档/引用】ROUND12–16 与 HANDOFF 仍有 \\` 转义反引号；#21 被误称已修好；HANDOFF §15.1–15.2 未就地标撤回；ROUND16 V 列零负载引用了不存在的第十四轮结论",
+        "display_url": "https://github.com/hang4309/open-math-research/issues/22",
+        "display_title": "【文档/引用】ROUND12–16 与 HANDOFF 仍有 \\` 转义反引号；#21 被误称已修好；HANDOFF §15.1–15.2 未就地标撤回；ROUND16 V 列零负载引用了不存在的第十四轮结论"
+      },
+      "isError": false
+    }
+  },
+  "comments": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "comments": [],
+        "url": "https://github.com/hang4309/open-math-research/issues/22",
+        "title": "hang4309/open-math-research Issue #22 comments",
+        "display_url": "https://github.com/hang4309/open-math-research/issues/22",
+        "display_title": "hang4309/open-math-research Issue #22 comments"
+      },
+      "isError": false
+    }
+  }
+}

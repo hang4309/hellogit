@@ -1,0 +1,2726 @@
+﻿2026-12-04T18:24:05.8414998Z Current runner version: '2.338.2'
+2026-12-04T18:24:05.8449917Z ##[group]Runner Image Provisioner
+2026-12-04T18:24:05.8451293Z Hosted Compute Agent
+2026-12-04T18:24:05.8452500Z Version: 20261111.635
+2026-12-04T18:24:05.8453545Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-04T18:24:05.8454845Z Build Date: 2026-11-11T01:49:01Z
+2026-12-04T18:24:05.8455933Z Worker ID: {c6612857-72ee-4e96-9c50-4386ab79d884}
+2026-12-04T18:24:05.8457042Z Region: eastus2
+2026-12-04T18:24:05.8458118Z Cloud: Azure
+2026-12-04T18:24:05.8459026Z ##[endgroup]
+2026-12-04T18:24:05.8461177Z ##[group]Operating System
+2026-12-04T18:24:05.8462358Z Ubuntu
+2026-12-04T18:24:05.8463112Z 26.04.1
+2026-12-04T18:24:05.8464713Z LTS
+2026-12-04T18:24:05.8465551Z ##[endgroup]
+2026-12-04T18:24:05.8466524Z ##[group]Runner Image
+2026-12-04T18:24:05.8467534Z Image: ubuntu-26.04
+2026-12-04T18:24:05.8468456Z Version: 20261129.15.1
+2026-12-04T18:24:05.8470563Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-04T18:24:05.8473317Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-04T18:24:05.8474840Z ##[endgroup]
+2026-12-04T18:24:05.8476683Z ##[group]GITHUB_TOKEN Permissions
+2026-12-04T18:24:05.8479590Z Contents: read
+2026-12-04T18:24:05.8480617Z Metadata: read
+2026-12-04T18:24:05.8481468Z ##[endgroup]
+2026-12-04T18:24:05.8484878Z Secret source: Actions
+2026-12-04T18:24:05.8486435Z Cache mode: write
+2026-12-04T18:24:05.8487544Z Prepare workflow directory
+2026-12-04T18:24:05.8959114Z Prepare all required actions
+2026-12-04T18:24:05.9029121Z Getting action download info
+2026-12-04T18:24:06.0914275Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-04T18:24:06.2074349Z Download action repository 'leanprover/lean-action@v1' (SHA:ba3fdfe5c4476c925da13bf11a005ddb47e47aee)
+2026-12-04T18:24:06.3416327Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-04T18:24:06.4103893Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-04T18:24:06.6531376Z Getting action download info
+2026-12-04T18:24:06.7246633Z Download action repository 'actions/cache@caa296126883cff596d87d8935842f9db880ef25' (SHA:caa296126883cff596d87d8935842f9db880ef25)
+2026-12-04T18:24:06.8778248Z Complete job name: actual-two-short-circle-column
+2026-12-04T18:24:06.9772602Z ##[group]Run actions/checkout@v4
+2026-12-04T18:24:06.9773551Z with:
+2026-12-04T18:24:06.9774060Z   repository: hang4309/open-math-research
+2026-12-04T18:24:06.9777980Z   token: ***
+2026-12-04T18:24:06.9778454Z   ssh-strict: true
+2026-12-04T18:24:06.9778924Z   ssh-user: git
+2026-12-04T18:24:06.9779397Z   persist-credentials: true
+2026-12-04T18:24:06.9779920Z   clean: true
+2026-12-04T18:24:06.9780405Z   sparse-checkout-cone-mode: true
+2026-12-04T18:24:06.9780952Z   fetch-depth: 1
+2026-12-04T18:24:06.9781409Z   fetch-tags: false
+2026-12-04T18:24:06.9782067Z   show-progress: true
+2026-12-04T18:24:06.9782540Z   lfs: false
+2026-12-04T18:24:06.9782977Z   submodules: false
+2026-12-04T18:24:06.9783455Z   set-safe-directory: true
+2026-12-04T18:24:06.9783985Z   allow-unsafe-pr-checkout: false
+2026-12-04T18:24:06.9784775Z ##[endgroup]
+2026-12-04T18:24:07.4114926Z Syncing repository: hang4309/open-math-research
+2026-12-04T18:24:07.4117960Z ##[group]Getting Git version info
+2026-12-04T18:24:07.4119583Z Working directory is '/home/runner/work/open-math-research/open-math-research'
+2026-12-04T18:24:07.4121880Z [command]/usr/bin/git version
+2026-12-04T18:24:07.4130329Z git version 2.56.1
+2026-12-04T18:24:07.4161050Z ##[endgroup]
+2026-12-04T18:24:07.4170995Z Temporarily overriding HOME='/home/runner/work/_temp/15a8cabc-f923-48bb-9aee-d392079a1a02' before making global git config changes
+2026-12-04T18:24:07.4174247Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T18:24:07.4176354Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-math-research/open-math-research
+2026-12-04T18:24:07.4441089Z Deleting the contents of '/home/runner/work/open-math-research/open-math-research'
+2026-12-04T18:24:07.4445804Z ##[group]Initializing the repository
+2026-12-04T18:24:07.4465349Z [command]/usr/bin/git init /home/runner/work/open-math-research/open-math-research
+2026-12-04T18:24:07.4548880Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-04T18:24:07.4551245Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-04T18:24:07.4553678Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-04T18:24:07.4555536Z hint: call:
+2026-12-04T18:24:07.4557098Z hint:
+2026-12-04T18:24:07.4558272Z hint: 	git config --global init.defaultBranch <name>
+2026-12-04T18:24:07.4559331Z hint:
+2026-12-04T18:24:07.4560297Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-04T18:24:07.4572556Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-04T18:24:07.4574397Z hint:
+2026-12-04T18:24:07.4575159Z hint: 	git branch -m <name>
+2026-12-04T18:24:07.4576220Z hint:
+2026-12-04T18:24:07.4577475Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-04T18:24:07.4579355Z Initialized empty Git repository in /home/runner/work/open-math-research/open-math-research/.git/
+2026-12-04T18:24:07.4583126Z [command]/usr/bin/git remote add origin https://github.com/hang4309/open-math-research
+2026-12-04T18:24:07.4648771Z ##[endgroup]
+2026-12-04T18:24:07.4650445Z ##[group]Disabling automatic garbage collection
+2026-12-04T18:24:07.4652569Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-04T18:24:07.4689051Z ##[endgroup]
+2026-12-04T18:24:07.4690559Z ##[group]Setting up auth
+2026-12-04T18:24:07.4696999Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T18:24:07.4743648Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T18:24:07.5279604Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T18:24:07.5317426Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T18:24:07.5620287Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T18:24:07.5658962Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T18:24:07.5953391Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-04T18:24:07.5995820Z ##[endgroup]
+2026-12-04T18:24:07.6004508Z ##[group]Fetching the repository
+2026-12-04T18:24:07.6006615Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +91ca0f4862ae32de2b759689fcfb43e82996e61e:refs/remotes/origin/narayanan-01-20261201
+2026-12-04T18:24:14.5288042Z From https://github.com/hang4309/open-math-research
+2026-12-04T18:24:14.5288790Z  * [new ref]         91ca0f4862ae32de2b759689fcfb43e82996e61e -> origin/narayanan-01-20261201
+2026-12-04T18:24:14.5293411Z ##[endgroup]
+2026-12-04T18:24:14.5293854Z ##[group]Determining the checkout info
+2026-12-04T18:24:14.5296370Z ##[endgroup]
+2026-12-04T18:24:14.5303003Z [command]/usr/bin/git sparse-checkout disable
+2026-12-04T18:24:14.5355663Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-04T18:24:14.5387975Z ##[group]Checking out the ref
+2026-12-04T18:24:14.5393345Z [command]/usr/bin/git checkout --progress --force -B narayanan-01-20261201 refs/remotes/origin/narayanan-01-20261201
+2026-12-04T18:24:15.0323173Z Switched to a new branch 'narayanan-01-20261201'
+2026-12-04T18:24:15.0326881Z branch 'narayanan-01-20261201' set up to track 'origin/narayanan-01-20261201'.
+2026-12-04T18:24:15.0362592Z ##[endgroup]
+2026-12-04T18:24:15.0415688Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T18:24:15.0445778Z 91ca0f4862ae32de2b759689fcfb43e82996e61e
+2026-12-04T18:24:15.0688195Z ##[group]Run git rev-parse HEAD
+2026-12-04T18:24:15.0688598Z [36;1mgit rev-parse HEAD[0m
+2026-12-04T18:24:15.0690038Z [36;1msha256sum Narayanan50CoupledRestoration.lean Narayanan51ShiftedRoot.lean Narayanan52MixedProfiles.lean Narayanan53CoreC4.lean Narayanan54SharedCoreC4.lean Narayanan55TwoShort.lean audit/narayanan01/round55/PUBLIC_SPEC.md audit/narayanan01/round55/formal_contract/freeze_receipt.json audit/narayanan01/round55/formal_contract/run_verification.py[0m
+2026-12-04T18:24:15.0733750Z shell: /usr/bin/bash -e {0}
+2026-12-04T18:24:15.0734060Z ##[endgroup]
+2026-12-04T18:24:15.0828461Z 91ca0f4862ae32de2b759689fcfb43e82996e61e
+2026-12-04T18:24:15.0859114Z 33f9219e738025636eef088a2c17fbb5e99e22ce9401c6d1afef6b6bf7522c19  Narayanan50CoupledRestoration.lean
+2026-12-04T18:24:15.0860368Z c32e7e37bcfebb070dbbabbf6624df4e3a65a483f7d0805fc54e64da397be28d  Narayanan51ShiftedRoot.lean
+2026-12-04T18:24:15.0861744Z d0a373550abae8ba446235d80c060743d1608089fe520e28d826d4efda21450c  Narayanan52MixedProfiles.lean
+2026-12-04T18:24:15.0862834Z 03c60aba943dd8363663c4d1bef77eb97d3403c439e801127b83d650e93dfd18  Narayanan53CoreC4.lean
+2026-12-04T18:24:15.0863903Z e2c9741e073f33cdcb0d6084d1f0d28bb717a87e82de5335f653944707a10790  Narayanan54SharedCoreC4.lean
+2026-12-04T18:24:15.0864983Z 7efc67d22f82310f6c034a7470dd64293f5bb16a31abc6bc7e153a8c0568bbbe  Narayanan55TwoShort.lean
+2026-12-04T18:24:15.0865723Z 7b29a95ede01584c9a367887f8e2c53aa1aa46abb2f1f8c33e8078b2dd597fb0  audit/narayanan01/round55/PUBLIC_SPEC.md
+2026-12-04T18:24:15.0866591Z 5c45ef4d6f2cbf303ed5b2cb4186aed345d366ac1652507898e735b1b9245a73  audit/narayanan01/round55/formal_contract/freeze_receipt.json
+2026-12-04T18:24:15.0868149Z fef424c4f454fe70afdcd2da4a7c9997c9cc3df0039f1e6663ae127e47e35509  audit/narayanan01/round55/formal_contract/run_verification.py
+2026-12-04T18:24:15.1163704Z ##[group]Run leanprover/lean-action@v1
+2026-12-04T18:24:15.1164078Z with:
+2026-12-04T18:24:15.1164297Z   build: true
+2026-12-04T18:24:15.1164547Z   build-args: Narayanan54SharedCoreC4
+2026-12-04T18:24:15.1164824Z   test: false
+2026-12-04T18:24:15.1165029Z   lint: false
+2026-12-04T18:24:15.1165241Z   use-mathlib-cache: true
+2026-12-04T18:24:15.1165485Z   auto-config: true
+2026-12-04T18:24:15.1165702Z   mk_all-check: false
+2026-12-04T18:24:15.1165956Z   check-reservoir-eligibility: false
+2026-12-04T18:24:15.1166232Z   leanchecker: false
+2026-12-04T18:24:15.1166456Z   lean4checker: false
+2026-12-04T18:24:15.1166674Z   nanoda: false
+2026-12-04T18:24:15.1166907Z   nanoda-allow-sorry: true
+2026-12-04T18:24:15.1167143Z   axiom-audit: false
+2026-12-04T18:24:15.1167432Z   axiom-audit-allow: propext,Classical.choice,Quot.sound
+2026-12-04T18:24:15.1167774Z   use-github-cache: true
+2026-12-04T18:24:15.1168039Z   lake-package-directory: .
+2026-12-04T18:24:15.1168357Z   reinstall-transient-toolchain: false
+2026-12-04T18:24:15.1168641Z ##[endgroup]
+2026-12-04T18:24:15.1236077Z ##[start-action display=install elan;id=__leanprover_lean-action.__run]
+2026-12-04T18:24:15.1266693Z ##[group]Run : Install Elan
+2026-12-04T18:24:15.1266992Z [36;1m: Install Elan[0m
+2026-12-04T18:24:15.1267324Z [36;1m${GITHUB_ACTION_PATH}/scripts/install_elan.sh[0m
+2026-12-04T18:24:15.1307752Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T18:24:15.1308134Z ##[endgroup]
+2026-12-04T18:24:15.1413172Z ##[group]Elan Installation Output
+2026-12-04T18:24:15.2020360Z info: downloading installer
+2026-12-04T18:24:15.7186838Z info: downloading https://releases.lean-lang.org/lean4/v4.36.0/lean-4.36.0-linux.tar.zst
+2026-12-04T18:24:19.6443528Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.36.0
+2026-12-04T18:24:27.5669281Z Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2026-12-04T18:24:27.6163206Z Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+2026-12-04T18:24:27.6194342Z ##[endgroup]
+2026-12-04T18:24:27.6194552Z 
+2026-12-04T18:24:27.6237178Z ##[end-action id=__leanprover_lean-action.__run;outcome=success;conclusion=success;duration_ms=12499]
+2026-12-04T18:24:27.6240923Z ##[start-action display=Run actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25;id=__leanprover_lean-action.cache-restore]
+2026-12-04T18:24:27.8816214Z ##[group]Run actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+2026-12-04T18:24:27.8816617Z with:
+2026-12-04T18:24:27.8816829Z   path: ./.lake
+2026-12-04T18:24:27.8817702Z   key: lake-Linux-X64-f1af3c079dde05193ce999583ed74e58e2896e972355cd12e94ff826c8baeda6-2c0ad9fd8b55c03e39a13f8920031b303fb84ba44ad87f6853a94bcd8a1721cd-91ca0f4862ae32de2b759689fcfb43e82996e61e
+2026-12-04T18:24:27.8819085Z   restore-keys: lake-Linux-X64-f1af3c079dde05193ce999583ed74e58e2896e972355cd12e94ff826c8baeda6-2c0ad9fd8b55c03e39a13f8920031b303fb84ba44ad87f6853a94bcd8a1721cd
+2026-12-04T18:24:27.8819873Z   enableCrossOsArchive: false
+2026-12-04T18:24:27.8820138Z   fail-on-cache-miss: false
+2026-12-04T18:24:27.8820378Z   lookup-only: false
+2026-12-04T18:24:27.8820607Z ##[endgroup]
+2026-12-04T18:24:28.1344364Z Cache hit for restore-key: lake-Linux-X64-f1af3c079dde05193ce999583ed74e58e2896e972355cd12e94ff826c8baeda6-2c0ad9fd8b55c03e39a13f8920031b303fb84ba44ad87f6853a94bcd8a1721cd-2fa296ab8ae478be688e4c6cc256fca1aebe87d0
+2026-12-04T18:24:29.2010732Z Received 180355072 of 2097085174 (8.6%), 170.6 MBs/sec
+2026-12-04T18:24:30.1947749Z Received 402653184 of 2097085174 (19.2%), 191.1 MBs/sec
+2026-12-04T18:24:31.1952268Z Received 671088640 of 2097085174 (32.0%), 212.7 MBs/sec
+2026-12-04T18:24:32.1983514Z Received 910163968 of 2097085174 (43.4%), 216.5 MBs/sec
+2026-12-04T18:24:33.2036823Z Received 1090519040 of 2097085174 (52.0%), 207.4 MBs/sec
+2026-12-04T18:24:34.2402760Z Received 1342177280 of 2097085174 (64.0%), 211.5 MBs/sec
+2026-12-04T18:24:35.2453133Z Received 1539309568 of 2097085174 (73.4%), 208.1 MBs/sec
+2026-12-04T18:24:36.2415626Z Received 1778384896 of 2097085174 (84.8%), 210.5 MBs/sec
+2026-12-04T18:24:37.2427264Z Received 2004877312 of 2097085174 (95.6%), 211.1 MBs/sec
+2026-12-04T18:24:37.6896493Z Received 2097085174 of 2097085174 (100.0%), 210.4 MBs/sec
+2026-12-04T18:24:37.6898503Z Cache Size: ~2000 MB (2097085174 B)
+2026-12-04T18:24:37.7014284Z [command]/usr/bin/tar -xf /home/runner/work/_temp/ff72baae-d12e-475a-a1a2-a654879f9878/cache.tzst -P -C /home/runner/work/open-math-research/open-math-research --use-compress-program unzstd
+2026-12-04T18:24:54.8578385Z Cache restored successfully
+2026-12-04T18:24:54.9604588Z Cache restored from key: lake-Linux-X64-f1af3c079dde05193ce999583ed74e58e2896e972355cd12e94ff826c8baeda6-2c0ad9fd8b55c03e39a13f8920031b303fb84ba44ad87f6853a94bcd8a1721cd-2fa296ab8ae478be688e4c6cc256fca1aebe87d0
+2026-12-04T18:24:54.9787646Z ##[end-action id=__leanprover_lean-action.cache-restore;outcome=success;conclusion=success;duration_ms=27354]
+2026-12-04T18:24:54.9799587Z ##[start-action display=configure `lean-action`;id=__leanprover_lean-action.config]
+2026-12-04T18:24:54.9825320Z ##[group]Run : Configure Lean Action
+2026-12-04T18:24:54.9825720Z [36;1m: Configure Lean Action[0m
+2026-12-04T18:24:54.9826030Z [36;1m${GITHUB_ACTION_PATH}/scripts/config.sh[0m
+2026-12-04T18:24:54.9864746Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T18:24:54.9865219Z env:
+2026-12-04T18:24:54.9865431Z   AUTO_CONFIG: true
+2026-12-04T18:24:54.9865660Z   BUILD: true
+2026-12-04T18:24:54.9865867Z   TEST: false
+2026-12-04T18:24:54.9866066Z   LINT: false
+2026-12-04T18:24:54.9866274Z ##[endgroup]
+2026-12-04T18:24:55.0102891Z ##[group]Configure lean-action
+2026-12-04T18:24:55.0163079Z build: true -> will run lake build
+2026-12-04T18:24:55.0164744Z auto-config: true
+2026-12-04T18:24:55.0165005Z     -> will run lake build
+2026-12-04T18:24:55.0165286Z test: false -> will not run lake test
+2026-12-04T18:24:55.0165872Z lint: false -> will not run lake lint
+2026-12-04T18:24:55.0175618Z ##[end-action id=__leanprover_lean-action.config;outcome=success;conclusion=success;duration_ms=37]
+2026-12-04T18:24:55.0177994Z ##[start-action display=reinstall transient toolchain;id=__leanprover_lean-action.__run_2]
+2026-12-04T18:24:55.0185016Z ##[end-action id=__leanprover_lean-action.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-04T18:24:55.0187862Z ##[start-action display=ensure all files are imported;id=__leanprover_lean-action.mk_all]
+2026-12-04T18:24:55.0192226Z ##[end-action id=__leanprover_lean-action.mk_all;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-04T18:24:55.0194217Z ##[start-action display=detect mathlib;id=__leanprover_lean-action.detect-mathlib]
+2026-12-04T18:24:55.0197852Z ##[end-action id=__leanprover_lean-action.detect-mathlib;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-04T18:24:55.0199705Z ##[start-action display=get mathlib cache;id=__leanprover_lean-action.__run_3]
+2026-12-04T18:24:55.0447841Z ##[group]Run : Get Mathlib Cache
+2026-12-04T18:24:55.0448325Z [36;1m: Get Mathlib Cache[0m
+2026-12-04T18:24:55.0448753Z [36;1mecho "::group::Mathlib Cache"[0m
+2026-12-04T18:24:55.0449433Z [36;1m# Use cache.mathlib.org unless the workflow sets `MATHLIB_CACHE_GET_URL`.[0m
+2026-12-04T18:24:55.0450374Z [36;1m# The cache client reads an empty value as a URL, so unset it to get the client's default.[0m
+2026-12-04T18:24:55.0450880Z [36;1mif [ -z "${MATHLIB_CACHE_GET_URL+x}" ]; then[0m
+2026-12-04T18:24:55.0451347Z [36;1m  export MATHLIB_CACHE_GET_URL="https://cache.mathlib.org/mathlib4"[0m
+2026-12-04T18:24:55.0452316Z [36;1melif [ -z "$MATHLIB_CACHE_GET_URL" ]; then[0m
+2026-12-04T18:24:55.0452917Z [36;1m  unset MATHLIB_CACHE_GET_URL[0m
+2026-12-04T18:24:55.0453464Z [36;1mfi[0m
+2026-12-04T18:24:55.0453888Z [36;1mlake exe cache get[0m
+2026-12-04T18:24:55.0454376Z [36;1mecho "::endgroup::"[0m
+2026-12-04T18:24:55.0454886Z [36;1mecho[0m
+2026-12-04T18:24:55.0503804Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T18:24:55.0504493Z ##[endgroup]
+2026-12-04T18:24:55.0938260Z ##[group]Mathlib Cache
+2026-12-04T18:25:00.7744784Z Note: curl 8.18 runs parallel downloads without retries.
+2026-12-04T18:25:00.7745394Z Current branch: HEAD
+2026-12-04T18:25:00.7745877Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-04T18:25:00.7746899Z Attempting to download 9117 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4
+2026-12-04T18:25:01.1077394Z 
+2026-12-04T18:25:01.2629199Z Downloaded: 1 file(s) [attempted 1/9117 = 0%, 68 KB/s]
+2026-12-04T18:25:01.3695307Z Downloaded: 2 file(s) [attempted 2/9117 = 0%, 45 KB/s]
+2026-12-04T18:25:01.4716288Z Downloaded: 74 file(s) [attempted 74/9117 = 0%, 599 KB/s]
+2026-12-04T18:25:01.5706955Z Downloaded: 192 file(s) [attempted 192/9117 = 2%, 413 KB/s]
+2026-12-04T18:25:01.6729892Z Downloaded: 294 file(s) [attempted 294/9117 = 3%, 191 KB/s]
+2026-12-04T18:25:01.7737496Z Downloaded: 412 file(s) [attempted 412/9117 = 4%, 1064 KB/s]
+2026-12-04T18:25:01.8750675Z Downloaded: 519 file(s) [attempted 519/9117 = 5%, 217 KB/s]
+2026-12-04T18:25:01.9749589Z Downloaded: 630 file(s) [attempted 630/9117 = 6%, 865 KB/s]
+2026-12-04T18:25:02.0759553Z Downloaded: 735 file(s) [attempted 735/9117 = 8%, 482 KB/s]
+2026-12-04T18:25:02.1754982Z Downloaded: 845 file(s) [attempted 845/9117 = 9%, 4447 KB/s]
+2026-12-04T18:25:02.2774309Z Downloaded: 943 file(s) [attempted 943/9117 = 10%, 684 KB/s]
+2026-12-04T18:25:02.3793182Z Downloaded: 1054 file(s) [attempted 1054/9117 = 11%, 1563 KB/s]
+2026-12-04T18:25:02.4817623Z Downloaded: 1164 file(s) [attempted 1164/9117 = 12%, 226 KB/s]
+2026-12-04T18:25:02.5814069Z Downloaded: 1266 file(s) [attempted 1266/9117 = 13%, 634 KB/s]
+2026-12-04T18:25:02.6816117Z Downloaded: 1384 file(s) [attempted 1384/9117 = 15%, 1752 KB/s]
+2026-12-04T18:25:02.7822607Z Downloaded: 1493 file(s) [attempted 1493/9117 = 16%, 742 KB/s]
+2026-12-04T18:25:02.8820173Z Downloaded: 1602 file(s) [attempted 1602/9117 = 17%, 799 KB/s]
+2026-12-04T18:25:02.9821419Z Downloaded: 1707 file(s) [attempted 1707/9117 = 18%, 514 KB/s]
+2026-12-04T18:25:03.0822597Z Downloaded: 1818 file(s) [attempted 1818/9117 = 19%, 744 KB/s]
+2026-12-04T18:25:03.1825782Z Downloaded: 1929 file(s) [attempted 1929/9117 = 21%, 840 KB/s]
+2026-12-04T18:25:03.2828785Z Downloaded: 2031 file(s) [attempted 2031/9117 = 22%, 62 KB/s]
+2026-12-04T18:25:03.3824755Z Downloaded: 2140 file(s) [attempted 2140/9117 = 23%, 3761 KB/s]
+2026-12-04T18:25:03.4840368Z Downloaded: 2251 file(s) [attempted 2251/9117 = 24%, 618 KB/s]
+2026-12-04T18:25:03.5848848Z Downloaded: 2325 file(s) [attempted 2325/9117 = 25%, 1218 KB/s]
+2026-12-04T18:25:03.6857350Z Downloaded: 2436 file(s) [attempted 2436/9117 = 26%, 976 KB/s]
+2026-12-04T18:25:03.7866940Z Downloaded: 2541 file(s) [attempted 2541/9117 = 27%, 947 KB/s]
+2026-12-04T18:25:03.8882438Z Downloaded: 2655 file(s) [attempted 2655/9117 = 29%, 661 KB/s]
+2026-12-04T18:25:03.9878705Z Downloaded: 2772 file(s) [attempted 2772/9117 = 30%, 309 KB/s]
+2026-12-04T18:25:04.0886996Z Downloaded: 2881 file(s) [attempted 2881/9117 = 31%, 1578 KB/s]
+2026-12-04T18:25:04.1891183Z Downloaded: 2991 file(s) [attempted 2991/9117 = 32%, 390 KB/s]
+2026-12-04T18:25:04.2906522Z Downloaded: 3099 file(s) [attempted 3099/9117 = 33%, 226 KB/s]
+2026-12-04T18:25:04.3903807Z Downloaded: 3209 file(s) [attempted 3209/9117 = 35%, 773 KB/s]
+2026-12-04T18:25:04.4894993Z Downloaded: 3316 file(s) [attempted 3316/9117 = 36%, 705 KB/s]
+2026-12-04T18:25:04.5909560Z Downloaded: 3431 file(s) [attempted 3431/9117 = 37%, 1311 KB/s]
+2026-12-04T18:25:04.6928006Z Downloaded: 3543 file(s) [attempted 3543/9117 = 38%, 2000 KB/s]
+2026-12-04T18:25:04.7934755Z Downloaded: 3648 file(s) [attempted 3648/9117 = 40%, 186 KB/s]
+2026-12-04T18:25:04.8934173Z Downloaded: 3757 file(s) [attempted 3757/9117 = 41%, 5221 KB/s]
+2026-12-04T18:25:04.9941887Z Downloaded: 3870 file(s) [attempted 3870/9117 = 42%, 69 KB/s]
+2026-12-04T18:25:05.0939800Z Downloaded: 3976 file(s) [attempted 3976/9117 = 43%, 627 KB/s]
+2026-12-04T18:25:05.1934767Z Downloaded: 4091 file(s) [attempted 4091/9117 = 44%, 929 KB/s]
+2026-12-04T18:25:05.2967013Z Downloaded: 4203 file(s) [attempted 4203/9117 = 46%, 1539 KB/s]
+2026-12-04T18:25:05.3971950Z Downloaded: 4309 file(s) [attempted 4309/9117 = 47%, 245 KB/s]
+2026-12-04T18:25:05.4983576Z Downloaded: 4422 file(s) [attempted 4422/9117 = 48%, 1407 KB/s]
+2026-12-04T18:25:05.6004428Z Downloaded: 4529 file(s) [attempted 4529/9117 = 49%, 4074 KB/s]
+2026-12-04T18:25:05.7006181Z Downloaded: 4640 file(s) [attempted 4640/9117 = 50%, 314 KB/s]
+2026-12-04T18:25:05.8020111Z Downloaded: 4751 file(s) [attempted 4751/9117 = 52%, 1444 KB/s]
+2026-12-04T18:25:05.9021974Z Downloaded: 4862 file(s) [attempted 4862/9117 = 53%, 1645 KB/s]
+2026-12-04T18:25:06.0015638Z Downloaded: 4968 file(s) [attempted 4968/9117 = 54%, 143 KB/s]
+2026-12-04T18:25:06.1019048Z Downloaded: 5075 file(s) [attempted 5075/9117 = 55%, 600 KB/s]
+2026-12-04T18:25:06.2015121Z Downloaded: 5182 file(s) [attempted 5182/9117 = 56%, 315 KB/s]
+2026-12-04T18:25:06.3027160Z Downloaded: 5286 file(s) [attempted 5286/9117 = 57%, 1399 KB/s]
+2026-12-04T18:25:06.4042721Z Downloaded: 5396 file(s) [attempted 5396/9117 = 59%, 307 KB/s]
+2026-12-04T18:25:06.5029946Z Downloaded: 5511 file(s) [attempted 5511/9117 = 60%, 1548 KB/s]
+2026-12-04T18:25:06.6024800Z Downloaded: 5621 file(s) [attempted 5621/9117 = 61%, 268 KB/s]
+2026-12-04T18:25:06.7052926Z Downloaded: 5732 file(s) [attempted 5732/9117 = 62%, 229 KB/s]
+2026-12-04T18:25:06.8044316Z Downloaded: 5843 file(s) [attempted 5843/9117 = 64%, 700 KB/s]
+2026-12-04T18:25:06.9097682Z Downloaded: 5952 file(s) [attempted 5952/9117 = 65%, 112 KB/s]
+2026-12-04T18:25:07.0094165Z Downloaded: 6067 file(s) [attempted 6067/9117 = 66%, 502 KB/s]
+2026-12-04T18:25:07.1107158Z Downloaded: 6165 file(s) [attempted 6165/9117 = 67%, 560 KB/s]
+2026-12-04T18:25:07.2112023Z Downloaded: 6252 file(s) [attempted 6252/9117 = 68%, 380 KB/s]
+2026-12-04T18:25:07.3114776Z Downloaded: 6344 file(s) [attempted 6344/9117 = 69%, 467 KB/s]
+2026-12-04T18:25:07.4115137Z Downloaded: 6446 file(s) [attempted 6446/9117 = 70%, 1856 KB/s]
+2026-12-04T18:25:07.5139590Z Downloaded: 6548 file(s) [attempted 6548/9117 = 71%, 736 KB/s]
+2026-12-04T18:25:07.6168816Z Downloaded: 6654 file(s) [attempted 6654/9117 = 72%, 233 KB/s]
+2026-12-04T18:25:07.7220540Z Downloaded: 6765 file(s) [attempted 6765/9117 = 74%, 2787 KB/s]
+2026-12-04T18:25:07.8186341Z Downloaded: 6869 file(s) [attempted 6869/9117 = 75%, 873 KB/s]
+2026-12-04T18:25:07.9203429Z Downloaded: 6980 file(s) [attempted 6980/9117 = 76%, 838 KB/s]
+2026-12-04T18:25:08.0223296Z Downloaded: 7090 file(s) [attempted 7090/9117 = 77%, 618 KB/s]
+2026-12-04T18:25:08.1203116Z Downloaded: 7199 file(s) [attempted 7199/9117 = 78%, 1068 KB/s]
+2026-12-04T18:25:08.2188799Z Downloaded: 7316 file(s) [attempted 7316/9117 = 80%, 412 KB/s]
+2026-12-04T18:25:08.3203081Z Downloaded: 7428 file(s) [attempted 7428/9117 = 81%, 529 KB/s]
+2026-12-04T18:25:08.4198259Z Downloaded: 7535 file(s) [attempted 7535/9117 = 82%, 172 KB/s]
+2026-12-04T18:25:08.5196559Z Downloaded: 7646 file(s) [attempted 7646/9117 = 83%, 350 KB/s]
+2026-12-04T18:25:08.6199748Z Downloaded: 7756 file(s) [attempted 7756/9117 = 85%, 4227 KB/s]
+2026-12-04T18:25:08.7214295Z Downloaded: 7857 file(s) [attempted 7857/9117 = 86%, 287 KB/s]
+2026-12-04T18:25:08.8214611Z Downloaded: 7963 file(s) [attempted 7963/9117 = 87%, 126 KB/s]
+2026-12-04T18:25:08.9226989Z Downloaded: 8077 file(s) [attempted 8077/9117 = 88%, 1805 KB/s]
+2026-12-04T18:25:09.0245910Z Downloaded: 8180 file(s) [attempted 8180/9117 = 89%, 1466 KB/s]
+2026-12-04T18:25:09.1245689Z Downloaded: 8291 file(s) [attempted 8291/9117 = 90%, 1797 KB/s]
+2026-12-04T18:25:09.2274451Z Downloaded: 8399 file(s) [attempted 8399/9117 = 92%, 1888 KB/s]
+2026-12-04T18:25:09.3295807Z Downloaded: 8504 file(s) [attempted 8504/9117 = 93%, 1250 KB/s]
+2026-12-04T18:25:09.4333616Z Downloaded: 8608 file(s) [attempted 8608/9117 = 94%, 460 KB/s]
+2026-12-04T18:25:09.5305271Z Downloaded: 8705 file(s) [attempted 8705/9117 = 95%, 3464 KB/s]
+2026-12-04T18:25:09.6306802Z Downloaded: 8820 file(s) [attempted 8820/9117 = 96%, 142 KB/s]
+2026-12-04T18:25:09.7318876Z Downloaded: 8925 file(s) [attempted 8925/9117 = 97%, 3191 KB/s]
+2026-12-04T18:25:09.8127873Z Downloaded: 9045 file(s) [attempted 9045/9117 = 99%, 474 KB/s]
+2026-12-04T18:25:09.8128593Z Downloaded: 9117 file(s) [attempted 9117/9117 = 100%, 474 KB/s]
+2026-12-04T18:25:09.8174411Z Still decompressing downloaded files...
+2026-12-04T18:25:10.7186546Z Decompressed 9117 file(s)
+2026-12-04T18:25:10.7187136Z Already decompressed 9117 file(s)
+2026-12-04T18:25:10.7799868Z ##[endgroup]
+2026-12-04T18:25:10.7800081Z 
+2026-12-04T18:25:10.7811388Z ##[end-action id=__leanprover_lean-action.__run_3;outcome=success;conclusion=success;duration_ms=15761]
+2026-12-04T18:25:10.7828296Z ##[start-action display=build hang4309/open-math-research;id=__leanprover_lean-action.build]
+2026-12-04T18:25:10.7856986Z ##[group]Run : Lake Build
+2026-12-04T18:25:10.7857410Z [36;1m: Lake Build[0m
+2026-12-04T18:25:10.7857830Z [36;1m${GITHUB_ACTION_PATH}/scripts/lake_build.sh[0m
+2026-12-04T18:25:10.7904354Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T18:25:10.7904933Z env:
+2026-12-04T18:25:10.7905277Z   BUILD_ARGS: Narayanan54SharedCoreC4
+2026-12-04T18:25:10.7905719Z ##[endgroup]
+2026-12-04T18:25:10.8022994Z ##[group]Lake Build Output
+2026-12-04T18:25:12.5377996Z ⚠ [6370/6380] Replayed Narayanan50CoupledRestoration
+2026-12-04T18:25:12.5379608Z warning: Narayanan50CoupledRestoration.lean: imports `Mathlib.Algebra.Order.BigOperators.Group.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T18:25:12.5382265Z warning: Narayanan50CoupledRestoration.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Piecewise` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T18:25:12.5384653Z warning: Narayanan50CoupledRestoration.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T18:25:12.5387550Z warning: Narayanan50CoupledRestoration.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T18:25:12.5389060Z ⚠ [6371/6380] Ran Narayanan50CoupledRestoration:irArts
+2026-12-04T18:25:12.5390508Z warning: Narayanan50CoupledRestoration.lean: imports `Mathlib.Algebra.Order.BigOperators.Group.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T18:25:12.5392318Z warning: Narayanan50CoupledRestoration.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Piecewise` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T18:25:12.5394799Z warning: Narayanan50CoupledRestoration.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T18:25:12.5397020Z warning: Narayanan50CoupledRestoration.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T18:25:12.5398533Z ⚠ [6372/6380] Replayed Narayanan51ShiftedRoot
+2026-12-04T18:25:12.5399865Z warning: Narayanan51ShiftedRoot.lean: imports `Mathlib.Data.ZMod.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T18:25:12.5401902Z warning: Narayanan51ShiftedRoot.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T18:25:12.5403440Z warning: Narayanan51ShiftedRoot.lean: imports `Mathlib.Algebra.BigOperators.Field` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T18:25:12.5404376Z ⚠ [6373/6380] Ran Narayanan51ShiftedRoot:irArts
+2026-12-04T18:25:12.5405157Z warning: Narayanan51ShiftedRoot.lean: imports `Mathlib.Data.ZMod.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T18:25:12.5406367Z warning: Narayanan51ShiftedRoot.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T18:25:12.5407618Z warning: Narayanan51ShiftedRoot.lean: imports `Mathlib.Algebra.BigOperators.Field` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T18:25:18.0465816Z ✔ [6374/6380] Built Narayanan52MixedProfiles (5.5s)
+2026-12-04T18:25:33.7743313Z ⚠ [6376/6380] Built Narayanan53CoreC4 (15s)
+2026-12-04T18:25:33.7744297Z warning: Narayanan53CoreC4.lean:119:5: Variable name `hr0` is not explicitly referenced.
+2026-12-04T18:25:33.7744852Z 
+2026-12-04T18:25:33.7745523Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-04T18:25:33.7750210Z   [apply] _hr0
+2026-12-04T18:25:33.7750420Z 
+2026-12-04T18:25:33.7750789Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-04T18:25:33.7752326Z warning: Narayanan53CoreC4.lean:214:5: Variable name `hδ` is not explicitly referenced.
+2026-12-04T18:25:33.7752870Z 
+2026-12-04T18:25:33.7753524Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-04T18:25:33.7754442Z   [apply] _hδ
+2026-12-04T18:25:33.7754636Z 
+2026-12-04T18:25:33.7754977Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-04T18:25:33.7756383Z warning: Narayanan53CoreC4.lean:388:5: Variable name `hr0` is not explicitly referenced.
+2026-12-04T18:25:33.7756917Z 
+2026-12-04T18:25:33.7757533Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-04T18:25:33.7758432Z   [apply] _hr0
+2026-12-04T18:25:33.7758659Z 
+2026-12-04T18:25:33.7759012Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-04T18:25:33.7760021Z warning: Narayanan53CoreC4.lean:402:5: Variable name `hδ` is not explicitly referenced.
+2026-12-04T18:25:33.7760575Z 
+2026-12-04T18:25:33.7761198Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-04T18:25:33.7762266Z   [apply] _hδ
+2026-12-04T18:25:33.7762432Z 
+2026-12-04T18:25:33.7762762Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-04T18:25:49.2960161Z ⚠ [6378/6380] Built Narayanan54SharedCoreC4 (15s)
+2026-12-04T18:25:49.2961281Z warning: Narayanan54SharedCoreC4.lean:214:5: Variable name `hδ` is not explicitly referenced.
+2026-12-04T18:25:49.2962087Z 
+2026-12-04T18:25:49.2962756Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-04T18:25:49.2963706Z   [apply] _hδ
+2026-12-04T18:25:49.2963833Z 
+2026-12-04T18:25:49.2964066Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-04T18:25:49.2964654Z warning: Narayanan54SharedCoreC4.lean:273:19: Variable name `hm` is not explicitly referenced.
+2026-12-04T18:25:49.2965033Z 
+2026-12-04T18:25:49.2965420Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-04T18:25:49.2965982Z   [apply] _hm
+2026-12-04T18:25:49.2966099Z 
+2026-12-04T18:25:49.2966336Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-04T18:25:49.2967256Z warning: Narayanan54SharedCoreC4.lean:301:5: Variable name `hr0` is not explicitly referenced.
+2026-12-04T18:25:49.2967626Z 
+2026-12-04T18:25:49.2968153Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-04T18:25:49.2968946Z   [apply] _hr0
+2026-12-04T18:25:49.2969153Z 
+2026-12-04T18:25:49.2969399Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-04T18:25:49.2970273Z warning: Narayanan54SharedCoreC4.lean:326:5: Variable name `hr0` is not explicitly referenced.
+2026-12-04T18:25:49.2970715Z 
+2026-12-04T18:25:49.2971145Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-04T18:25:49.2972151Z   [apply] _hr0
+2026-12-04T18:25:49.2972313Z 
+2026-12-04T18:25:49.2972667Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-04T18:25:49.2973369Z warning: Narayanan54SharedCoreC4.lean:523:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-04T18:25:49.2973893Z 
+2026-12-04T18:25:49.2974088Z Hint: Replace the deprecated name:
+2026-12-04T18:25:49.2976522Z   i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-04T18:25:49.2977459Z warning: Narayanan54SharedCoreC4.lean:531:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-04T18:25:49.2978155Z 
+2026-12-04T18:25:49.2978354Z Hint: Replace the deprecated name:
+2026-12-04T18:25:49.2979170Z   i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-04T18:25:49.2980088Z warning: Narayanan54SharedCoreC4.lean:540:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-04T18:25:49.2980780Z 
+2026-12-04T18:25:49.2980980Z Hint: Replace the deprecated name:
+2026-12-04T18:25:49.2982018Z   i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-04T18:25:49.2982852Z warning: Narayanan54SharedCoreC4.lean:544:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-04T18:25:49.2983903Z 
+2026-12-04T18:25:49.2984274Z Hint: Replace the deprecated name:
+2026-12-04T18:25:49.2985087Z   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+2026-12-04T18:25:49.2985963Z warning: Narayanan54SharedCoreC4.lean:551:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-04T18:25:49.2986905Z 
+2026-12-04T18:25:49.2987123Z Hint: Replace the deprecated name:
+2026-12-04T18:25:49.2987832Z   i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-04T18:25:49.2988920Z warning: Narayanan54SharedCoreC4.lean:555:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-04T18:25:49.2989635Z 
+2026-12-04T18:25:49.3007765Z Hint: Replace the deprecated name:
+2026-12-04T18:25:49.3008429Z   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+2026-12-04T18:25:49.3009226Z warning: Narayanan54SharedCoreC4.lean:446:32: Variable name `heta` is not explicitly referenced.
+2026-12-04T18:25:49.3009963Z 
+2026-12-04T18:25:49.3010678Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-04T18:25:49.3011524Z   [apply] _heta
+2026-12-04T18:25:49.3011848Z 
+2026-12-04T18:25:49.3012127Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-04T18:25:49.3012740Z warning: Narayanan54SharedCoreC4.lean:571:5: Variable name `hKshort` is not explicitly referenced.
+2026-12-04T18:25:49.3013133Z 
+2026-12-04T18:25:49.3013549Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-04T18:25:49.3014113Z   [apply] _hKshort
+2026-12-04T18:25:49.3014247Z 
+2026-12-04T18:25:49.3014472Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-04T18:25:49.3015068Z warning: Narayanan54SharedCoreC4.lean:1109:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-04T18:25:49.3015448Z 
+2026-12-04T18:25:49.3015568Z Hint: Replace the deprecated name:
+2026-12-04T18:25:49.3015966Z   i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-04T18:25:49.3016759Z warning: Narayanan54SharedCoreC4.lean:962:5: Variable name `hδ` is not explicitly referenced.
+2026-12-04T18:25:49.3017139Z 
+2026-12-04T18:25:49.3017547Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-04T18:25:49.3018141Z   [apply] _hδ
+2026-12-04T18:25:49.3018266Z 
+2026-12-04T18:25:49.3018492Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-04T18:25:49.3019164Z warning: Narayanan54SharedCoreC4.lean:963:5: Variable name `hδoutside` is not explicitly referenced.
+2026-12-04T18:25:49.3019541Z 
+2026-12-04T18:25:49.3019928Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-04T18:25:49.3020501Z   [apply] _hδoutside
+2026-12-04T18:25:49.3020648Z 
+2026-12-04T18:25:49.3020864Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-04T18:25:49.4043609Z Build completed successfully (6380 jobs).
+2026-12-04T18:25:49.4454269Z ##[endgroup]
+2026-12-04T18:25:49.4454484Z 
+2026-12-04T18:25:49.4466517Z ##[end-action id=__leanprover_lean-action.build;outcome=success;conclusion=success;duration_ms=38663]
+2026-12-04T18:25:49.4472500Z ##[start-action display=test hang4309/open-math-research;id=__leanprover_lean-action.test]
+2026-12-04T18:25:49.4477261Z ##[end-action id=__leanprover_lean-action.test;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-04T18:25:49.4479845Z ##[start-action display=lint hang4309/open-math-research;id=__leanprover_lean-action.lint]
+2026-12-04T18:25:49.4484371Z ##[end-action id=__leanprover_lean-action.lint;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-04T18:25:49.4486489Z ##[start-action display=Run actions/cache/save@caa296126883cff596d87d8935842f9db880ef25;id=__leanprover_lean-action.__actions_cache]
+2026-12-04T18:25:49.5680767Z ##[group]Run actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+2026-12-04T18:25:49.5681186Z with:
+2026-12-04T18:25:49.5681395Z   path: ./.lake
+2026-12-04T18:25:49.5682619Z   key: lake-Linux-X64-f1af3c079dde05193ce999583ed74e58e2896e972355cd12e94ff826c8baeda6-2c0ad9fd8b55c03e39a13f8920031b303fb84ba44ad87f6853a94bcd8a1721cd-91ca0f4862ae32de2b759689fcfb43e82996e61e
+2026-12-04T18:25:49.5683560Z   enableCrossOsArchive: false
+2026-12-04T18:25:49.5683821Z ##[endgroup]
+2026-12-04T18:25:49.7238399Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/open-math-research/open-math-research --files-from manifest.txt --use-compress-program zstdmt
+2026-12-04T18:26:09.0047364Z Failed to save: Unable to reserve cache with key lake-Linux-X64-f1af3c079dde05193ce999583ed74e58e2896e972355cd12e94ff826c8baeda6-2c0ad9fd8b55c03e39a13f8920031b303fb84ba44ad87f6853a94bcd8a1721cd-91ca0f4862ae32de2b759689fcfb43e82996e61e, another job may be creating this cache.
+2026-12-04T18:26:09.1839372Z ##[end-action id=__leanprover_lean-action.__actions_cache;outcome=success;conclusion=success;duration_ms=19735]
+2026-12-04T18:26:09.1842694Z ##[start-action display=check reservoir eligibility;id=__leanprover_lean-action.__run_4]
+2026-12-04T18:26:09.1847988Z ##[end-action id=__leanprover_lean-action.__run_4;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-04T18:26:09.1850790Z ##[start-action display=check environment with leanchecker;id=__leanprover_lean-action.__run_5]
+2026-12-04T18:26:09.1855967Z ##[end-action id=__leanprover_lean-action.__run_5;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-04T18:26:09.1858288Z ##[start-action display=check environment with nanoda;id=__leanprover_lean-action.nanoda]
+2026-12-04T18:26:09.1862067Z ##[end-action id=__leanprover_lean-action.nanoda;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-04T18:26:09.1865054Z ##[start-action display=audit axioms with axiom-audit;id=__leanprover_lean-action.axiom-audit]
+2026-12-04T18:26:09.1868784Z ##[end-action id=__leanprover_lean-action.axiom-audit;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-04T18:26:09.1930640Z ##[group]Run python3 audit/narayanan01/round55/formal_contract/run_verification.py \
+2026-12-04T18:26:09.1931308Z [36;1mpython3 audit/narayanan01/round55/formal_contract/run_verification.py \[0m
+2026-12-04T18:26:09.1932079Z [36;1m  --output /tmp/narayanan-r55-fresh \[0m
+2026-12-04T18:26:09.1932408Z [36;1m  --lean "$(elan which lean)" \[0m
+2026-12-04T18:26:09.1932788Z [36;1m  --dependency-root "$GITHUB_WORKSPACE/.lake/packages" \[0m
+2026-12-04T18:26:09.1933436Z [36;1m  --expected-implementation-sha256 7efc67d22f82310f6c034a7470dd64293f5bb16a31abc6bc7e153a8c0568bbbe[0m
+2026-12-04T18:26:09.1992288Z shell: /usr/bin/bash -e {0}
+2026-12-04T18:26:09.1992569Z ##[endgroup]
+2026-12-04T18:26:09.2704299Z {"stage": "git_head_before", "returncode": 0}
+2026-12-04T18:26:09.3169080Z {"stage": "git_status_before", "returncode": 0}
+2026-12-04T18:26:09.3618049Z {"stage": "00_lean_version", "returncode": 0}
+2026-12-04T18:26:09.4125627Z {"stage": "00b_lean_prefix", "returncode": 0}
+2026-12-04T18:26:09.4151514Z {"stage": "dep_mathlib", "returncode": 0}
+2026-12-04T18:26:09.4176267Z {"stage": "dep_plausible", "returncode": 0}
+2026-12-04T18:26:09.4197062Z {"stage": "dep_LeanSearchClient", "returncode": 0}
+2026-12-04T18:26:09.4218214Z {"stage": "dep_importGraph", "returncode": 0}
+2026-12-04T18:26:09.4238509Z {"stage": "dep_proofwidgets", "returncode": 0}
+2026-12-04T18:26:09.4258604Z {"stage": "dep_aesop", "returncode": 0}
+2026-12-04T18:26:09.4278846Z {"stage": "dep_Qq", "returncode": 0}
+2026-12-04T18:26:09.4299783Z {"stage": "dep_batteries", "returncode": 0}
+2026-12-04T18:26:09.4319943Z {"stage": "dep_Cli", "returncode": 0}
+2026-12-04T18:26:09.4423495Z {"stage": "head_blob_Narayanan50CoupledRestoration", "returncode": 0}
+2026-12-04T18:26:09.4446624Z {"stage": "head_blob_Narayanan51ShiftedRoot", "returncode": 0}
+2026-12-04T18:26:09.4470800Z {"stage": "head_blob_Narayanan52MixedProfiles", "returncode": 0}
+2026-12-04T18:26:09.4500790Z {"stage": "head_blob_Narayanan53CoreC4", "returncode": 0}
+2026-12-04T18:26:09.4526661Z {"stage": "head_blob_Narayanan54SharedCoreC4", "returncode": 0}
+2026-12-04T18:26:09.4553706Z {"stage": "head_blob_Narayanan55TwoShort", "returncode": 0}
+2026-12-04T18:26:09.4580707Z {"stage": "head_blob_IndependentDefinitions", "returncode": 0}
+2026-12-04T18:26:09.4607107Z {"stage": "head_blob_FrozenContract", "returncode": 0}
+2026-12-04T18:26:11.7663814Z {"stage": "01_Narayanan50CoupledRestoration", "returncode": 0}
+2026-12-04T18:26:14.3326658Z {"stage": "02_Narayanan51ShiftedRoot", "returncode": 0}
+2026-12-04T18:26:19.3108905Z {"stage": "03_Narayanan52MixedProfiles", "returncode": 0}
+2026-12-04T18:26:34.6988920Z {"stage": "04_Narayanan53CoreC4", "returncode": 0}
+2026-12-04T18:26:50.2751958Z {"stage": "05_Narayanan54SharedCoreC4", "returncode": 0}
+2026-12-04T18:26:57.8733820Z {"stage": "06_Narayanan55TwoShort", "returncode": 0}
+2026-12-04T18:26:59.8602941Z {"stage": "07_IndependentDefinitions", "returncode": 0}
+2026-12-04T18:27:02.1451346Z {"stage": "08_FrozenContract", "returncode": 0}
+2026-12-04T18:27:02.2466672Z {"stage": "09_axiom_audit", "returncode": 0}
+2026-12-04T18:27:02.2497271Z {"stage": "git_head_after", "returncode": 0}
+2026-12-04T18:27:02.2684930Z {
+2026-12-04T18:27:02.2685275Z   "passed": true,
+2026-12-04T18:27:02.2685542Z   "output": "/tmp/narayanan-r55-fresh"
+2026-12-04T18:27:02.2685829Z }
+2026-12-04T18:27:02.2874375Z ##[group]Run actions/setup-python@v5
+2026-12-04T18:27:02.2874880Z with:
+2026-12-04T18:27:02.2875224Z   python-version: 3.12
+2026-12-04T18:27:02.2875608Z   check-latest: false
+2026-12-04T18:27:02.2879823Z   token: ***
+2026-12-04T18:27:02.2880202Z   update-environment: true
+2026-12-04T18:27:02.2880633Z   allow-prereleases: false
+2026-12-04T18:27:02.2881024Z   freethreaded: false
+2026-12-04T18:27:02.2881375Z ##[endgroup]
+2026-12-04T18:27:02.4268645Z ##[group]Installed versions
+2026-12-04T18:27:02.4360896Z (node:11836) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-04T18:27:02.4362069Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-04T18:27:02.4362750Z Successfully set up CPython (3.12.16)
+2026-12-04T18:27:02.4363422Z ##[endgroup]
+2026-12-04T18:27:02.4572174Z ##[group]Run python3 -m pip install sympy==1.14.0
+2026-12-04T18:27:02.4572633Z [36;1mpython3 -m pip install sympy==1.14.0[0m
+2026-12-04T18:27:02.4614885Z shell: /usr/bin/bash -e {0}
+2026-12-04T18:27:02.4615154Z env:
+2026-12-04T18:27:02.4615451Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-04T18:27:02.4615930Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-04T18:27:02.4616379Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-04T18:27:02.4616945Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-04T18:27:02.4617344Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-04T18:27:02.4617739Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-04T18:27:02.4618095Z ##[endgroup]
+2026-12-04T18:27:03.1695625Z Collecting sympy==1.14.0
+2026-12-04T18:27:03.2112970Z   Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+2026-12-04T18:27:03.2363692Z Collecting mpmath<1.4,>=1.1.0 (from sympy==1.14.0)
+2026-12-04T18:27:03.2466899Z   Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+2026-12-04T18:27:03.2583242Z Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+2026-12-04T18:27:03.3158268Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 169.5 MB/s  0:00:00
+2026-12-04T18:27:03.3252080Z Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+2026-12-04T18:27:03.3299987Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 119.1 MB/s  0:00:00
+2026-12-04T18:27:03.4044958Z Installing collected packages: mpmath, sympy
+2026-12-04T18:27:10.0441372Z 
+2026-12-04T18:27:10.0452106Z Successfully installed mpmath-1.3.0 sympy-1.14.0
+2026-12-04T18:27:10.1026767Z ##[group]Run python3 audit/narayanan01/round55/reproduce_controls.py --output /tmp/narayanan-r55-controls
+2026-12-04T18:27:10.1027778Z [36;1mpython3 audit/narayanan01/round55/reproduce_controls.py --output /tmp/narayanan-r55-controls[0m
+2026-12-04T18:27:10.1063534Z shell: /usr/bin/bash -e {0}
+2026-12-04T18:27:10.1063804Z env:
+2026-12-04T18:27:10.1064092Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-04T18:27:10.1064550Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-04T18:27:10.1064996Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-04T18:27:10.1065398Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-04T18:27:10.1065809Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-04T18:27:10.1066203Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-04T18:27:10.1066543Z ##[endgroup]
+2026-12-04T18:27:15.5967701Z {
+2026-12-04T18:27:15.5968315Z   "started_utc": "2026-12-04T18:27:10.151737+00:00",
+2026-12-04T18:27:15.5968701Z   "passed": true,
+2026-12-04T18:27:15.5969070Z   "records": [
+2026-12-04T18:27:15.5969374Z     {
+2026-12-04T18:27:15.5969687Z       "script": "check_double_ordinary.py",
+2026-12-04T18:27:15.5970130Z       "argv": [
+2026-12-04T18:27:15.5970577Z         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+2026-12-04T18:27:15.5971271Z         "/tmp/narayanan-r55-controls/fixture/check_double_ordinary.py"
+2026-12-04T18:27:15.5973725Z       ],
+2026-12-04T18:27:15.5974120Z       "cwd": "/tmp/narayanan-r55-controls/fixture",
+2026-12-04T18:27:15.5974533Z       "started_utc": "2026-12-04T18:27:10.390669+00:00",
+2026-12-04T18:27:15.5974886Z       "completed_utc": "2026-12-04T18:27:12.275977+00:00",
+2026-12-04T18:27:15.5975197Z       "returncode": 0,
+2026-12-04T18:27:15.5975578Z       "stdout_sha256": "7533a364a85cc24920f2d3fd9b632b076649673674b954d950c11ceda2d39cdd",
+2026-12-04T18:27:15.5976171Z       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-04T18:27:15.5976726Z       "result_sha256": "7533a364a85cc24920f2d3fd9b632b076649673674b954d950c11ceda2d39cdd",
+2026-12-04T18:27:15.5977274Z       "expected_sha256": "7533a364a85cc24920f2d3fd9b632b076649673674b954d950c11ceda2d39cdd",
+2026-12-04T18:27:15.5977709Z       "exact_json_matches": true,
+2026-12-04T18:27:15.5977980Z       "stdout_matches": true
+2026-12-04T18:27:15.5978218Z     },
+2026-12-04T18:27:15.5978404Z     {
+2026-12-04T18:27:15.5978626Z       "script": "check_short_core_cases.py",
+2026-12-04T18:27:15.5978915Z       "argv": [
+2026-12-04T18:27:15.5979193Z         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+2026-12-04T18:27:15.5979616Z         "/tmp/narayanan-r55-controls/fixture/check_short_core_cases.py"
+2026-12-04T18:27:15.5979966Z       ],
+2026-12-04T18:27:15.5980208Z       "cwd": "/tmp/narayanan-r55-controls/fixture",
+2026-12-04T18:27:15.5980547Z       "started_utc": "2026-12-04T18:27:12.276490+00:00",
+2026-12-04T18:27:15.5980888Z       "completed_utc": "2026-12-04T18:27:12.373289+00:00",
+2026-12-04T18:27:15.5981194Z       "returncode": 0,
+2026-12-04T18:27:15.5981584Z       "stdout_sha256": "549f05a5d131781d942b9931a758da92239744c334b473f71c0539b5f0cba559",
+2026-12-04T18:27:15.5982380Z       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-04T18:27:15.5982958Z       "result_sha256": "549f05a5d131781d942b9931a758da92239744c334b473f71c0539b5f0cba559",
+2026-12-04T18:27:15.5983506Z       "expected_sha256": "549f05a5d131781d942b9931a758da92239744c334b473f71c0539b5f0cba559",
+2026-12-04T18:27:15.5983940Z       "exact_json_matches": true,
+2026-12-04T18:27:15.5984209Z       "stdout_matches": true
+2026-12-04T18:27:15.5984444Z     },
+2026-12-04T18:27:15.5984629Z     {
+2026-12-04T18:27:15.5984852Z       "script": "check_double_channel.py",
+2026-12-04T18:27:15.5985131Z       "argv": [
+2026-12-04T18:27:15.5985407Z         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+2026-12-04T18:27:15.5986129Z         "/tmp/narayanan-r55-controls/fixture/check_double_channel.py"
+2026-12-04T18:27:15.5986657Z       ],
+2026-12-04T18:27:15.5986891Z       "cwd": "/tmp/narayanan-r55-controls/fixture",
+2026-12-04T18:27:15.5987232Z       "started_utc": "2026-12-04T18:27:12.373712+00:00",
+2026-12-04T18:27:15.5987567Z       "completed_utc": "2026-12-04T18:27:15.146516+00:00",
+2026-12-04T18:27:15.5987872Z       "returncode": 0,
+2026-12-04T18:27:15.5988248Z       "stdout_sha256": "3e084b49cccb336ea0882dfffc9622241dfcb3543bc35665d88c906bbe20324f",
+2026-12-04T18:27:15.5988825Z       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-04T18:27:15.5989370Z       "result_sha256": "3e084b49cccb336ea0882dfffc9622241dfcb3543bc35665d88c906bbe20324f",
+2026-12-04T18:27:15.5989950Z       "expected_sha256": "3e084b49cccb336ea0882dfffc9622241dfcb3543bc35665d88c906bbe20324f",
+2026-12-04T18:27:15.5990395Z       "exact_json_matches": true,
+2026-12-04T18:27:15.5990667Z       "stdout_matches": true
+2026-12-04T18:27:15.5990910Z     },
+2026-12-04T18:27:15.5991105Z     {
+2026-12-04T18:27:15.5991324Z       "script": "check_long_symbols.py",
+2026-12-04T18:27:15.5991757Z       "argv": [
+2026-12-04T18:27:15.5992102Z         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+2026-12-04T18:27:15.5992522Z         "/tmp/narayanan-r55-controls/fixture/check_long_symbols.py"
+2026-12-04T18:27:15.5992860Z       ],
+2026-12-04T18:27:15.5993091Z       "cwd": "/tmp/narayanan-r55-controls/fixture",
+2026-12-04T18:27:15.5993430Z       "started_utc": "2026-12-04T18:27:15.146984+00:00",
+2026-12-04T18:27:15.5993779Z       "completed_utc": "2026-12-04T18:27:15.595858+00:00",
+2026-12-04T18:27:15.5994085Z       "returncode": 0,
+2026-12-04T18:27:15.5994571Z       "stdout_sha256": "ccee21a99ce4f0886c3c1363f1c9962987833cf9a487cd6d60c9950fa99d5ac3",
+2026-12-04T18:27:15.5995180Z       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-04T18:27:15.5995756Z       "result_sha256": "ccee21a99ce4f0886c3c1363f1c9962987833cf9a487cd6d60c9950fa99d5ac3",
+2026-12-04T18:27:15.5996326Z       "expected_sha256": "ccee21a99ce4f0886c3c1363f1c9962987833cf9a487cd6d60c9950fa99d5ac3",
+2026-12-04T18:27:15.5996765Z       "exact_json_matches": true,
+2026-12-04T18:27:15.5997036Z       "stdout_matches": true
+2026-12-04T18:27:15.5997272Z     }
+2026-12-04T18:27:15.5997459Z   ],
+2026-12-04T18:27:15.5997958Z   "scope": "Four independently authored fixed-core/named controls and exact symbolic identities; not the unbounded graph proof.",
+2026-12-04T18:27:15.5998628Z   "sympy_version": "1.14.0",
+2026-12-04T18:27:15.5998933Z   "git_head": "91ca0f4862ae32de2b759689fcfb43e82996e61e",
+2026-12-04T18:27:15.5999398Z   "runner_sha256": "6680b575115cc45ede87b7456566e09feefd07af1eb5a4316118658a099b9a47",
+2026-12-04T18:27:15.5999813Z   "input_hashes": {
+2026-12-04T18:27:15.6000255Z     "check_double_ordinary.py": "ac0503a7c4fea8ef29c02bcf4a2fffba1f7db9b083035860b39242f4236d81bf",
+2026-12-04T18:27:15.6000964Z     "double_ordinary_control_results.json": "7533a364a85cc24920f2d3fd9b632b076649673674b954d950c11ceda2d39cdd",
+2026-12-04T18:27:15.6002258Z     "check_short_core_cases.py": "e87a7316c4a5210a3457a79009a7170098f4d47b604e9a68907e72975d8958f7",
+2026-12-04T18:27:15.6003289Z     "short_core_cases_results.json": "549f05a5d131781d942b9931a758da92239744c334b473f71c0539b5f0cba559",
+2026-12-04T18:27:15.6004324Z     "check_double_channel.py": "07b776c7b8e6b8d9edded61cd6814893c55cb9a1256edbb098185382e20850ae",
+2026-12-04T18:27:15.6005452Z     "double_channel_control_results.json": "3e084b49cccb336ea0882dfffc9622241dfcb3543bc35665d88c906bbe20324f",
+2026-12-04T18:27:15.6006563Z     "check_long_symbols.py": "60c51295606cc153ecb9aa1568a1113c7b4a509f98b863919aedca1ba224e020",
+2026-12-04T18:27:15.6007572Z     "long_symbol_results.json": "ccee21a99ce4f0886c3c1363f1c9962987833cf9a487cd6d60c9950fa99d5ac3"
+2026-12-04T18:27:15.6008294Z   },
+2026-12-04T18:27:15.6008640Z   "completed_utc": "2026-12-04T18:27:15.596265+00:00"
+2026-12-04T18:27:15.6009079Z }
+2026-12-04T18:27:15.6539890Z ##[group]Run python3 audit/narayanan01/round44/notation_lint.py
+2026-12-04T18:27:15.6540958Z [36;1mpython3 audit/narayanan01/round44/notation_lint.py[0m
+2026-12-04T18:27:15.6592234Z shell: /usr/bin/bash -e {0}
+2026-12-04T18:27:15.6592642Z env:
+2026-12-04T18:27:15.6593021Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-04T18:27:15.6593498Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-04T18:27:15.6593941Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-04T18:27:15.6594339Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-04T18:27:15.6594746Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-04T18:27:15.6595138Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-04T18:27:15.6595476Z ##[endgroup]
+2026-12-04T18:27:16.2025520Z {
+2026-12-04T18:27:16.2025915Z   "scanned_files": 131,
+2026-12-04T18:27:16.2026313Z   "candidate_lines": 103,
+2026-12-04T18:27:16.2026780Z   "reviewed_exception_lines": 103,
+2026-12-04T18:27:16.2027165Z   "unresolved": [],
+2026-12-04T18:27:16.2027491Z   "stale_exceptions": []
+2026-12-04T18:27:16.2027812Z }
+2026-12-04T18:27:16.2120322Z ##[group]Run python3 audit/narayanan01/round55/issue_review/prose_spacing_lint.py
+2026-12-04T18:27:16.2120951Z [36;1mpython3 audit/narayanan01/round55/issue_review/prose_spacing_lint.py[0m
+2026-12-04T18:27:16.2121502Z [36;1mpython3 audit/narayanan01/round55/issue_review/test_prose_spacing_lint.py[0m
+2026-12-04T18:27:16.2123300Z [36;1mpython3 audit/narayanan01/round55/issue_review/prose_spacing_lint.py --check-prose research/NARAYANAN_01_ROUND49.md research/NARAYANAN_01_ROUND50.md audit/narayanan01/round48/lean_implementation/IMPLEMENTER_REPORT.md research/NARAYANAN_01_ROUND55.md audit/narayanan01/round55/README.md audit/narayanan01/round55/EXECUTION_AND_PUBLICATION.md[0m
+2026-12-04T18:27:16.2159784Z shell: /usr/bin/bash -e {0}
+2026-12-04T18:27:16.2160054Z env:
+2026-12-04T18:27:16.2160343Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-04T18:27:16.2160818Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-04T18:27:16.2161388Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-04T18:27:16.2162038Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-04T18:27:16.2162439Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-04T18:27:16.2162847Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-04T18:27:16.2163186Z ##[endgroup]
+2026-12-04T18:27:16.3017758Z {
+2026-12-04T18:27:16.3018765Z   "scope": "exact 53 issue-28 occurrences plus three independently located by the repair author; not a whole-repository clean claim",
+2026-12-04T18:27:16.3019813Z   "baseline_commit": "805145cf9ff3cce775c50da097c60a4ea063ccda",
+2026-12-04T18:27:16.3020346Z   "listed_baseline_detected": 53,
+2026-12-04T18:27:16.3020737Z   "additional_baseline_detected": 3,
+2026-12-04T18:27:16.3021172Z   "frozen_exception_occurrences": 3,
+2026-12-04T18:27:16.3021572Z   "unresolved": [],
+2026-12-04T18:27:16.3022162Z   "stale_exceptions": [],
+2026-12-04T18:27:16.3022540Z   "baseline_occurrence_coverage": [
+2026-12-04T18:27:16.3022954Z     {
+2026-12-04T18:27:16.3023229Z       "id": "issue28-01",
+2026-12-04T18:27:16.3023575Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3023936Z       "detected": true,
+2026-12-04T18:27:16.3024267Z       "baseline_hit": [
+2026-12-04T18:27:16.3024572Z         {
+2026-12-04T18:27:16.3024901Z           "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3025335Z           "line": 99,
+2026-12-04T18:27:16.3025632Z           "column": 28,
+2026-12-04T18:27:16.3025957Z           "token": "minus67",
+2026-12-04T18:27:16.3026338Z           "rule": "word-number",
+2026-12-04T18:27:16.3026743Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3027293Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3027797Z         }
+2026-12-04T18:27:16.3028050Z       ],
+2026-12-04T18:27:16.3028345Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3029134Z     },
+2026-12-04T18:27:16.3029391Z     {
+2026-12-04T18:27:16.3029686Z       "id": "issue28-02",
+2026-12-04T18:27:16.3030087Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3030493Z       "detected": true,
+2026-12-04T18:27:16.3030860Z       "baseline_hit": [
+2026-12-04T18:27:16.3031199Z         {
+2026-12-04T18:27:16.3031570Z           "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3032239Z           "line": 175,
+2026-12-04T18:27:16.3032598Z           "column": 20,
+2026-12-04T18:27:16.3032955Z           "token": "while8",
+2026-12-04T18:27:16.3033350Z           "rule": "word-number",
+2026-12-04T18:27:16.3033806Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3034441Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3034986Z         }
+2026-12-04T18:27:16.3035266Z       ],
+2026-12-04T18:27:16.3035595Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3036002Z     },
+2026-12-04T18:27:16.3036301Z     {
+2026-12-04T18:27:16.3036577Z       "id": "issue28-03",
+2026-12-04T18:27:16.3037198Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3037591Z       "detected": true,
+2026-12-04T18:27:16.3037926Z       "baseline_hit": [
+2026-12-04T18:27:16.3038268Z         {
+2026-12-04T18:27:16.3038603Z           "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3039064Z           "line": 179,
+2026-12-04T18:27:16.3039420Z           "column": 45,
+2026-12-04T18:27:16.3039814Z           "token": "possibilities12",
+2026-12-04T18:27:16.3040262Z           "rule": "word-number",
+2026-12-04T18:27:16.3040720Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3041341Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3043016Z         }
+2026-12-04T18:27:16.3043330Z       ],
+2026-12-04T18:27:16.3043674Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3044087Z     },
+2026-12-04T18:27:16.3044372Z     {
+2026-12-04T18:27:16.3044680Z       "id": "issue28-04",
+2026-12-04T18:27:16.3045093Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3045508Z       "detected": true,
+2026-12-04T18:27:16.3045845Z       "baseline_hit": [
+2026-12-04T18:27:16.3046179Z         {
+2026-12-04T18:27:16.3046526Z           "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3046946Z           "line": 250,
+2026-12-04T18:27:16.3047265Z           "column": 99,
+2026-12-04T18:27:16.3047644Z           "token": "conflicting10",
+2026-12-04T18:27:16.3048102Z           "rule": "word-number",
+2026-12-04T18:27:16.3048534Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3049167Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3049760Z         }
+2026-12-04T18:27:16.3050056Z       ],
+2026-12-04T18:27:16.3050363Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3050723Z     },
+2026-12-04T18:27:16.3051004Z     {
+2026-12-04T18:27:16.3051277Z       "id": "issue28-05",
+2026-12-04T18:27:16.3051801Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3052178Z       "detected": true,
+2026-12-04T18:27:16.3052521Z       "baseline_hit": [
+2026-12-04T18:27:16.3052846Z         {
+2026-12-04T18:27:16.3053194Z           "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3053646Z           "line": 313,
+2026-12-04T18:27:16.3053978Z           "column": 54,
+2026-12-04T18:27:16.3054327Z           "token": "Roots7",
+2026-12-04T18:27:16.3054692Z           "rule": "word-number",
+2026-12-04T18:27:16.3055134Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3055743Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3056304Z         }
+2026-12-04T18:27:16.3056581Z       ],
+2026-12-04T18:27:16.3056902Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3057297Z     },
+2026-12-04T18:27:16.3057571Z     {
+2026-12-04T18:27:16.3057862Z       "id": "issue28-06",
+2026-12-04T18:27:16.3058225Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3058603Z       "detected": true,
+2026-12-04T18:27:16.3059194Z       "baseline_hit": [
+2026-12-04T18:27:16.3059532Z         {
+2026-12-04T18:27:16.3059896Z           "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3060364Z           "line": 321,
+2026-12-04T18:27:16.3060689Z           "column": 37,
+2026-12-04T18:27:16.3061027Z           "token": "triple4",
+2026-12-04T18:27:16.3061403Z           "rule": "word-number",
+2026-12-04T18:27:16.3062004Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3062630Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3063170Z         }
+2026-12-04T18:27:16.3063461Z       ],
+2026-12-04T18:27:16.3063835Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3064242Z     },
+2026-12-04T18:27:16.3064515Z     {
+2026-12-04T18:27:16.3064805Z       "id": "issue28-07",
+2026-12-04T18:27:16.3065169Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3065549Z       "detected": true,
+2026-12-04T18:27:16.3065903Z       "baseline_hit": [
+2026-12-04T18:27:16.3066252Z         {
+2026-12-04T18:27:16.3066843Z           "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3067358Z           "line": 332,
+2026-12-04T18:27:16.3067720Z           "column": 45,
+2026-12-04T18:27:16.3068085Z           "token": "endpoint5",
+2026-12-04T18:27:16.3068481Z           "rule": "word-number",
+2026-12-04T18:27:16.3068917Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3069531Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3070096Z         }
+2026-12-04T18:27:16.3070370Z       ],
+2026-12-04T18:27:16.3070695Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3071112Z     },
+2026-12-04T18:27:16.3071392Z     {
+2026-12-04T18:27:16.3071850Z       "id": "issue28-08",
+2026-12-04T18:27:16.3072229Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3072624Z       "detected": true,
+2026-12-04T18:27:16.3072968Z       "baseline_hit": [
+2026-12-04T18:27:16.3073288Z         {
+2026-12-04T18:27:16.3073654Z           "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3074176Z           "line": 333,
+2026-12-04T18:27:16.3074510Z           "column": 10,
+2026-12-04T18:27:16.3074841Z           "token": "indexj",
+2026-12-04T18:27:16.3075238Z           "rule": "word-variable",
+2026-12-04T18:27:16.3075682Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3076269Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3076800Z         }
+2026-12-04T18:27:16.3077074Z       ],
+2026-12-04T18:27:16.3077399Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3077825Z     },
+2026-12-04T18:27:16.3078092Z     {
+2026-12-04T18:27:16.3078386Z       "id": "issue28-09",
+2026-12-04T18:27:16.3078754Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3079136Z       "detected": true,
+2026-12-04T18:27:16.3079468Z       "baseline_hit": [
+2026-12-04T18:27:16.3079771Z         {
+2026-12-04T18:27:16.3080107Z           "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3080594Z           "line": 372,
+2026-12-04T18:27:16.3080922Z           "column": 17,
+2026-12-04T18:27:16.3081278Z           "token": "deleting45",
+2026-12-04T18:27:16.3081806Z           "rule": "word-number",
+2026-12-04T18:27:16.3082230Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3082830Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3083367Z         }
+2026-12-04T18:27:16.3083650Z       ],
+2026-12-04T18:27:16.3083969Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3084396Z     },
+2026-12-04T18:27:16.3084665Z     {
+2026-12-04T18:27:16.3084936Z       "id": "issue28-10",
+2026-12-04T18:27:16.3085280Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3085649Z       "detected": true,
+2026-12-04T18:27:16.3085998Z       "baseline_hit": [
+2026-12-04T18:27:16.3086332Z         {
+2026-12-04T18:27:16.3086682Z           "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3087108Z           "line": 373,
+2026-12-04T18:27:16.3087640Z           "column": 1,
+2026-12-04T18:27:16.3087994Z           "token": "deleting57",
+2026-12-04T18:27:16.3088380Z           "rule": "word-number",
+2026-12-04T18:27:16.3088816Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3089374Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3089923Z         }
+2026-12-04T18:27:16.3090169Z       ],
+2026-12-04T18:27:16.3090449Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3090832Z     },
+2026-12-04T18:27:16.3091087Z     {
+2026-12-04T18:27:16.3091365Z       "id": "issue28-11",
+2026-12-04T18:27:16.3091876Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3092246Z       "detected": true,
+2026-12-04T18:27:16.3092585Z       "baseline_hit": [
+2026-12-04T18:27:16.3092916Z         {
+2026-12-04T18:27:16.3093267Z           "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3093712Z           "line": 762,
+2026-12-04T18:27:16.3094036Z           "column": 16,
+2026-12-04T18:27:16.3094378Z           "token": "use20",
+2026-12-04T18:27:16.3094732Z           "rule": "word-number",
+2026-12-04T18:27:16.3095300Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3095872Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3096397Z         }
+2026-12-04T18:27:16.3096665Z       ],
+2026-12-04T18:27:16.3096960Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3097374Z     },
+2026-12-04T18:27:16.3097630Z     {
+2026-12-04T18:27:16.3097897Z       "id": "issue28-12",
+2026-12-04T18:27:16.3098235Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3098581Z       "detected": true,
+2026-12-04T18:27:16.3098905Z       "baseline_hit": [
+2026-12-04T18:27:16.3099206Z         {
+2026-12-04T18:27:16.3099522Z           "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3100260Z           "line": 813,
+2026-12-04T18:27:16.3100587Z           "column": 53,
+2026-12-04T18:27:16.3100921Z           "token": "edge68",
+2026-12-04T18:27:16.3101259Z           "rule": "word-number",
+2026-12-04T18:27:16.3101856Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3102463Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3103015Z         }
+2026-12-04T18:27:16.3103295Z       ],
+2026-12-04T18:27:16.3103619Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3104033Z     },
+2026-12-04T18:27:16.3104307Z     {
+2026-12-04T18:27:16.3124338Z       "id": "issue28-13",
+2026-12-04T18:27:16.3124729Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3125099Z       "detected": true,
+2026-12-04T18:27:16.3125409Z       "baseline_hit": [
+2026-12-04T18:27:16.3125622Z         {
+2026-12-04T18:27:16.3125870Z           "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3126176Z           "line": 909,
+2026-12-04T18:27:16.3126409Z           "column": 20,
+2026-12-04T18:27:16.3126644Z           "token": "Vertex0",
+2026-12-04T18:27:16.3126902Z           "rule": "word-number",
+2026-12-04T18:27:16.3127192Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3127606Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3127960Z         }
+2026-12-04T18:27:16.3128155Z       ],
+2026-12-04T18:27:16.3128370Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3128635Z     },
+2026-12-04T18:27:16.3128827Z     {
+2026-12-04T18:27:16.3129028Z       "id": "issue28-14",
+2026-12-04T18:27:16.3129276Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3129523Z       "detected": true,
+2026-12-04T18:27:16.3129757Z       "baseline_hit": [
+2026-12-04T18:27:16.3129975Z         {
+2026-12-04T18:27:16.3130208Z           "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3130513Z           "line": 926,
+2026-12-04T18:27:16.3130737Z           "column": 24,
+2026-12-04T18:27:16.3130971Z           "token": "borrows45",
+2026-12-04T18:27:16.3131230Z           "rule": "word-number",
+2026-12-04T18:27:16.3131510Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3132317Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3132669Z         }
+2026-12-04T18:27:16.3132862Z       ],
+2026-12-04T18:27:16.3133076Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3133335Z     },
+2026-12-04T18:27:16.3133528Z     {
+2026-12-04T18:27:16.3133724Z       "id": "issue28-15",
+2026-12-04T18:27:16.3133959Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3134207Z       "detected": true,
+2026-12-04T18:27:16.3134433Z       "baseline_hit": [
+2026-12-04T18:27:16.3134640Z         {
+2026-12-04T18:27:16.3134866Z           "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3135159Z           "line": 926,
+2026-12-04T18:27:16.3135393Z           "column": 38,
+2026-12-04T18:27:16.3135624Z           "token": "retains6",
+2026-12-04T18:27:16.3135879Z           "rule": "word-number",
+2026-12-04T18:27:16.3136156Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3136516Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3136867Z         }
+2026-12-04T18:27:16.3137054Z       ],
+2026-12-04T18:27:16.3137400Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3137662Z     },
+2026-12-04T18:27:16.3137857Z     {
+2026-12-04T18:27:16.3138051Z       "id": "issue28-16",
+2026-12-04T18:27:16.3138303Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3138549Z       "detected": true,
+2026-12-04T18:27:16.3138787Z       "baseline_hit": [
+2026-12-04T18:27:16.3138996Z         {
+2026-12-04T18:27:16.3139227Z           "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3139528Z           "line": 926,
+2026-12-04T18:27:16.3139739Z           "column": 60,
+2026-12-04T18:27:16.3139973Z           "token": "neighbor7",
+2026-12-04T18:27:16.3140233Z           "rule": "word-number",
+2026-12-04T18:27:16.3140522Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3140899Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3141248Z         }
+2026-12-04T18:27:16.3141443Z       ],
+2026-12-04T18:27:16.3141814Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3142084Z     },
+2026-12-04T18:27:16.3142275Z     {
+2026-12-04T18:27:16.3142469Z       "id": "issue28-17",
+2026-12-04T18:27:16.3142740Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3143018Z       "detected": true,
+2026-12-04T18:27:16.3143252Z       "baseline_hit": [
+2026-12-04T18:27:16.3143460Z         {
+2026-12-04T18:27:16.3143690Z           "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3143980Z           "line": 931,
+2026-12-04T18:27:16.3144192Z           "column": 24,
+2026-12-04T18:27:16.3144415Z           "token": "borrows57",
+2026-12-04T18:27:16.3144658Z           "rule": "word-number",
+2026-12-04T18:27:16.3144929Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3145283Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3145615Z         }
+2026-12-04T18:27:16.3145796Z       ],
+2026-12-04T18:27:16.3146008Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3146262Z     },
+2026-12-04T18:27:16.3146462Z     {
+2026-12-04T18:27:16.3146653Z       "id": "issue28-18",
+2026-12-04T18:27:16.3146887Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3147128Z       "detected": true,
+2026-12-04T18:27:16.3147345Z       "baseline_hit": [
+2026-12-04T18:27:16.3147567Z         {
+2026-12-04T18:27:16.3147790Z           "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3148089Z           "line": 931,
+2026-12-04T18:27:16.3148299Z           "column": 38,
+2026-12-04T18:27:16.3148525Z           "token": "retains6",
+2026-12-04T18:27:16.3148762Z           "rule": "word-number",
+2026-12-04T18:27:16.3149031Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3149394Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3149717Z         }
+2026-12-04T18:27:16.3149899Z       ],
+2026-12-04T18:27:16.3150101Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3150506Z     },
+2026-12-04T18:27:16.3150695Z     {
+2026-12-04T18:27:16.3150892Z       "id": "issue28-19",
+2026-12-04T18:27:16.3151126Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3151361Z       "detected": true,
+2026-12-04T18:27:16.3151586Z       "baseline_hit": [
+2026-12-04T18:27:16.3152017Z         {
+2026-12-04T18:27:16.3152247Z           "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3152540Z           "line": 931,
+2026-12-04T18:27:16.3152760Z           "column": 60,
+2026-12-04T18:27:16.3152984Z           "token": "neighbor4",
+2026-12-04T18:27:16.3153230Z           "rule": "word-number",
+2026-12-04T18:27:16.3153495Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3153857Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3154191Z         }
+2026-12-04T18:27:16.3154370Z       ],
+2026-12-04T18:27:16.3154580Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3154830Z     },
+2026-12-04T18:27:16.3155017Z     {
+2026-12-04T18:27:16.3155213Z       "id": "issue28-20",
+2026-12-04T18:27:16.3155585Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3155822Z       "detected": true,
+2026-12-04T18:27:16.3156041Z       "baseline_hit": [
+2026-12-04T18:27:16.3156243Z         {
+2026-12-04T18:27:16.3156462Z           "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3156744Z           "line": 933,
+2026-12-04T18:27:16.3156959Z           "column": 22,
+2026-12-04T18:27:16.3157174Z           "token": "between4",
+2026-12-04T18:27:16.3157410Z           "rule": "word-number",
+2026-12-04T18:27:16.3157665Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3158008Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3158331Z         }
+2026-12-04T18:27:16.3158510Z       ],
+2026-12-04T18:27:16.3158712Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3158959Z     },
+2026-12-04T18:27:16.3159154Z     {
+2026-12-04T18:27:16.3159346Z       "id": "issue28-21",
+2026-12-04T18:27:16.3159592Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3159839Z       "detected": true,
+2026-12-04T18:27:16.3160075Z       "baseline_hit": [
+2026-12-04T18:27:16.3160286Z         {
+2026-12-04T18:27:16.3160512Z           "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3160807Z           "line": 961,
+2026-12-04T18:27:16.3161023Z           "column": 16,
+2026-12-04T18:27:16.3161247Z           "token": "block45",
+2026-12-04T18:27:16.3161491Z           "rule": "word-number",
+2026-12-04T18:27:16.3161974Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3162337Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3162683Z         }
+2026-12-04T18:27:16.3162869Z       ],
+2026-12-04T18:27:16.3163074Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3163382Z     },
+2026-12-04T18:27:16.3163579Z     {
+2026-12-04T18:27:16.3163767Z       "id": "issue28-22",
+2026-12-04T18:27:16.3164003Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3164247Z       "detected": true,
+2026-12-04T18:27:16.3164474Z       "baseline_hit": [
+2026-12-04T18:27:16.3164763Z         {
+2026-12-04T18:27:16.3164987Z           "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3165278Z           "line": 961,
+2026-12-04T18:27:16.3165490Z           "column": 36,
+2026-12-04T18:27:16.3165713Z           "token": "block57",
+2026-12-04T18:27:16.3165954Z           "rule": "word-number",
+2026-12-04T18:27:16.3166219Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3166564Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3166899Z         }
+2026-12-04T18:27:16.3167080Z       ],
+2026-12-04T18:27:16.3167281Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3167533Z     },
+2026-12-04T18:27:16.3167725Z     {
+2026-12-04T18:27:16.3167914Z       "id": "issue28-23",
+2026-12-04T18:27:16.3168142Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3168375Z       "detected": true,
+2026-12-04T18:27:16.3168599Z       "baseline_hit": [
+2026-12-04T18:27:16.3168965Z         {
+2026-12-04T18:27:16.3169209Z           "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3169516Z           "line": 975,
+2026-12-04T18:27:16.3169746Z           "column": 40,
+2026-12-04T18:27:16.3169981Z           "token": "lengthN",
+2026-12-04T18:27:16.3170238Z           "rule": "word-variable",
+2026-12-04T18:27:16.3170525Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3170896Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3171242Z         }
+2026-12-04T18:27:16.3171433Z       ],
+2026-12-04T18:27:16.3171816Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3172160Z     },
+2026-12-04T18:27:16.3172355Z     {
+2026-12-04T18:27:16.3172554Z       "id": "issue28-24",
+2026-12-04T18:27:16.3172798Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3173047Z       "detected": true,
+2026-12-04T18:27:16.3173272Z       "baseline_hit": [
+2026-12-04T18:27:16.3173492Z         {
+2026-12-04T18:27:16.3173737Z           "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3174176Z           "line": 980,
+2026-12-04T18:27:16.3174401Z           "column": 1,
+2026-12-04T18:27:16.3174629Z           "token": "misses5",
+2026-12-04T18:27:16.3174879Z           "rule": "word-number",
+2026-12-04T18:27:16.3175150Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3175518Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3175856Z         }
+2026-12-04T18:27:16.3176037Z       ],
+2026-12-04T18:27:16.3176246Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3176498Z     },
+2026-12-04T18:27:16.3176689Z     {
+2026-12-04T18:27:16.3176879Z       "id": "issue28-25",
+2026-12-04T18:27:16.3177115Z       "listed_in_issue": false,
+2026-12-04T18:27:16.3177356Z       "detected": true,
+2026-12-04T18:27:16.3177586Z       "baseline_hit": [
+2026-12-04T18:27:16.3177802Z         {
+2026-12-04T18:27:16.3178024Z           "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3178325Z           "line": 332,
+2026-12-04T18:27:16.3178546Z           "column": 19,
+2026-12-04T18:27:16.3178773Z           "token": "Root9",
+2026-12-04T18:27:16.3179012Z           "rule": "word-number",
+2026-12-04T18:27:16.3179281Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3179629Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3179965Z         }
+2026-12-04T18:27:16.3180143Z       ],
+2026-12-04T18:27:16.3180346Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3180596Z     },
+2026-12-04T18:27:16.3180776Z     {
+2026-12-04T18:27:16.3180976Z       "id": "issue28-26",
+2026-12-04T18:27:16.3181211Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3181450Z       "detected": true,
+2026-12-04T18:27:16.3181860Z       "baseline_hit": [
+2026-12-04T18:27:16.3182092Z         {
+2026-12-04T18:27:16.3182437Z           "path": "audit/narayanan01/round48/lean_implementation/IMPLEMENTER_REPORT.md",
+2026-12-04T18:27:16.3182870Z           "line": 40,
+2026-12-04T18:27:16.3183090Z           "column": 15,
+2026-12-04T18:27:16.3183318Z           "token": "versus57",
+2026-12-04T18:27:16.3183564Z           "rule": "word-number",
+2026-12-04T18:27:16.3183836Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3184210Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3184552Z         }
+2026-12-04T18:27:16.3184738Z       ],
+2026-12-04T18:27:16.3184950Z       "disposition": "frozen-erratum"
+2026-12-04T18:27:16.3185203Z     },
+2026-12-04T18:27:16.3185390Z     {
+2026-12-04T18:27:16.3185580Z       "id": "issue28-27",
+2026-12-04T18:27:16.3185813Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3186059Z       "detected": true,
+2026-12-04T18:27:16.3186277Z       "baseline_hit": [
+2026-12-04T18:27:16.3186481Z         {
+2026-12-04T18:27:16.3186816Z           "path": "audit/narayanan01/round48/lean_implementation/IMPLEMENTER_REPORT.md",
+2026-12-04T18:27:16.3187212Z           "line": 40,
+2026-12-04T18:27:16.3187594Z           "column": 30,
+2026-12-04T18:27:16.3187816Z           "token": "versus79",
+2026-12-04T18:27:16.3188056Z           "rule": "word-number",
+2026-12-04T18:27:16.3188319Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3188676Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3188998Z         }
+2026-12-04T18:27:16.3189177Z       ],
+2026-12-04T18:27:16.3189377Z       "disposition": "frozen-erratum"
+2026-12-04T18:27:16.3189619Z     },
+2026-12-04T18:27:16.3189801Z     {
+2026-12-04T18:27:16.3189986Z       "id": "issue28-28",
+2026-12-04T18:27:16.3190217Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3190451Z       "detected": true,
+2026-12-04T18:27:16.3190675Z       "baseline_hit": [
+2026-12-04T18:27:16.3190882Z         {
+2026-12-04T18:27:16.3191212Z           "path": "audit/narayanan01/round48/lean_implementation/IMPLEMENTER_REPORT.md",
+2026-12-04T18:27:16.3191789Z           "line": 40,
+2026-12-04T18:27:16.3192097Z           "column": 45,
+2026-12-04T18:27:16.3192319Z           "token": "versus0",
+2026-12-04T18:27:16.3192709Z           "rule": "word-number",
+2026-12-04T18:27:16.3192973Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3193329Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3193652Z         }
+2026-12-04T18:27:16.3193838Z       ],
+2026-12-04T18:27:16.3194038Z       "disposition": "frozen-erratum"
+2026-12-04T18:27:16.3194287Z     },
+2026-12-04T18:27:16.3194481Z     {
+2026-12-04T18:27:16.3194667Z       "id": "issue28-29",
+2026-12-04T18:27:16.3194897Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3195133Z       "detected": true,
+2026-12-04T18:27:16.3195359Z       "baseline_hit": [
+2026-12-04T18:27:16.3195563Z         {
+2026-12-04T18:27:16.3195785Z           "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3196076Z           "line": 113,
+2026-12-04T18:27:16.3196294Z           "column": 18,
+2026-12-04T18:27:16.3196525Z           "token": "edge04",
+2026-12-04T18:27:16.3196769Z           "rule": "word-number",
+2026-12-04T18:27:16.3197054Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3197392Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3197720Z         }
+2026-12-04T18:27:16.3197903Z       ],
+2026-12-04T18:27:16.3198110Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3198360Z     },
+2026-12-04T18:27:16.3198547Z     {
+2026-12-04T18:27:16.3198745Z       "id": "issue28-30",
+2026-12-04T18:27:16.3198973Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3199211Z       "detected": true,
+2026-12-04T18:27:16.3199426Z       "baseline_hit": [
+2026-12-04T18:27:16.3199636Z         {
+2026-12-04T18:27:16.3199856Z           "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3200143Z           "line": 123,
+2026-12-04T18:27:16.3200353Z           "column": 55,
+2026-12-04T18:27:16.3200577Z           "token": "minus67",
+2026-12-04T18:27:16.3200820Z           "rule": "word-number",
+2026-12-04T18:27:16.3201095Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3201437Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3201958Z         }
+2026-12-04T18:27:16.3202140Z       ],
+2026-12-04T18:27:16.3202348Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3202598Z     },
+2026-12-04T18:27:16.3202780Z     {
+2026-12-04T18:27:16.3202974Z       "id": "issue28-31",
+2026-12-04T18:27:16.3203202Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3203437Z       "detected": true,
+2026-12-04T18:27:16.3203654Z       "baseline_hit": [
+2026-12-04T18:27:16.3203870Z         {
+2026-12-04T18:27:16.3204092Z           "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3204375Z           "line": 183,
+2026-12-04T18:27:16.3204590Z           "column": 1,
+2026-12-04T18:27:16.3204814Z           "token": "Root10",
+2026-12-04T18:27:16.3205060Z           "rule": "word-number",
+2026-12-04T18:27:16.3205325Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3205891Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3206211Z         }
+2026-12-04T18:27:16.3206397Z       ],
+2026-12-04T18:27:16.3206598Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3206850Z     },
+2026-12-04T18:27:16.3207040Z     {
+2026-12-04T18:27:16.3207242Z       "id": "issue28-32",
+2026-12-04T18:27:16.3207482Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3207727Z       "detected": true,
+2026-12-04T18:27:16.3207944Z       "baseline_hit": [
+2026-12-04T18:27:16.3208161Z         {
+2026-12-04T18:27:16.3208395Z           "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3208685Z           "line": 226,
+2026-12-04T18:27:16.3208896Z           "column": 11,
+2026-12-04T18:27:16.3209115Z           "token": "Root10",
+2026-12-04T18:27:16.3209360Z           "rule": "word-number",
+2026-12-04T18:27:16.3209633Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3209997Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3210456Z         }
+2026-12-04T18:27:16.3210654Z       ],
+2026-12-04T18:27:16.3210861Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3211118Z     },
+2026-12-04T18:27:16.3211305Z     {
+2026-12-04T18:27:16.3211506Z       "id": "issue28-33",
+2026-12-04T18:27:16.3211902Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3212203Z       "detected": true,
+2026-12-04T18:27:16.3212424Z       "baseline_hit": [
+2026-12-04T18:27:16.3212638Z         {
+2026-12-04T18:27:16.3212868Z           "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3213157Z           "line": 362,
+2026-12-04T18:27:16.3213368Z           "column": 1,
+2026-12-04T18:27:16.3213586Z           "token": "Root10",
+2026-12-04T18:27:16.3213831Z           "rule": "word-number",
+2026-12-04T18:27:16.3214096Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3214445Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3214808Z         }
+2026-12-04T18:27:16.3215007Z       ],
+2026-12-04T18:27:16.3215222Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3215477Z     },
+2026-12-04T18:27:16.3215659Z     {
+2026-12-04T18:27:16.3215860Z       "id": "issue28-34",
+2026-12-04T18:27:16.3216094Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3216333Z       "detected": true,
+2026-12-04T18:27:16.3216550Z       "baseline_hit": [
+2026-12-04T18:27:16.3216762Z         {
+2026-12-04T18:27:16.3216985Z           "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3217267Z           "line": 411,
+2026-12-04T18:27:16.3217478Z           "column": 20,
+2026-12-04T18:27:16.3217694Z           "token": "Root10",
+2026-12-04T18:27:16.3217937Z           "rule": "word-number",
+2026-12-04T18:27:16.3218199Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3218540Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3218863Z         }
+2026-12-04T18:27:16.3219059Z       ],
+2026-12-04T18:27:16.3219262Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3219519Z     },
+2026-12-04T18:27:16.3219702Z     {
+2026-12-04T18:27:16.3219893Z       "id": "issue28-35",
+2026-12-04T18:27:16.3220128Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3220367Z       "detected": true,
+2026-12-04T18:27:16.3220587Z       "baseline_hit": [
+2026-12-04T18:27:16.3220795Z         {
+2026-12-04T18:27:16.3221024Z           "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3221305Z           "line": 224,
+2026-12-04T18:27:16.3221520Z           "column": 21,
+2026-12-04T18:27:16.3221923Z           "token": "actual79",
+2026-12-04T18:27:16.3222173Z           "rule": "word-number",
+2026-12-04T18:27:16.3222436Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3222778Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3223104Z         }
+2026-12-04T18:27:16.3223295Z       ],
+2026-12-04T18:27:16.3223496Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3223897Z     },
+2026-12-04T18:27:16.3224091Z     {
+2026-12-04T18:27:16.3224280Z       "id": "issue28-36",
+2026-12-04T18:27:16.3224523Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3224764Z       "detected": true,
+2026-12-04T18:27:16.3224980Z       "baseline_hit": [
+2026-12-04T18:27:16.3225193Z         {
+2026-12-04T18:27:16.3225422Z           "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3225707Z           "line": 226,
+2026-12-04T18:27:16.3225925Z           "column": 28,
+2026-12-04T18:27:16.3226150Z           "token": "If7",
+2026-12-04T18:27:16.3226389Z           "rule": "word-number",
+2026-12-04T18:27:16.3226651Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3226996Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3227318Z         }
+2026-12-04T18:27:16.3227510Z       ],
+2026-12-04T18:27:16.3227721Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3227973Z     },
+2026-12-04T18:27:16.3228162Z     {
+2026-12-04T18:27:16.3228355Z       "id": "issue28-37",
+2026-12-04T18:27:16.3228731Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3228972Z       "detected": true,
+2026-12-04T18:27:16.3229198Z       "baseline_hit": [
+2026-12-04T18:27:16.3229410Z         {
+2026-12-04T18:27:16.3229638Z           "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3229922Z           "line": 226,
+2026-12-04T18:27:16.3230139Z           "column": 36,
+2026-12-04T18:27:16.3230360Z           "token": "indexz",
+2026-12-04T18:27:16.3230615Z           "rule": "word-variable",
+2026-12-04T18:27:16.3230898Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3231250Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3231576Z         }
+2026-12-04T18:27:16.3232038Z       ],
+2026-12-04T18:27:16.3232249Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3232503Z     },
+2026-12-04T18:27:16.3232689Z     {
+2026-12-04T18:27:16.3232890Z       "id": "issue28-38",
+2026-12-04T18:27:16.3233131Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3233376Z       "detected": true,
+2026-12-04T18:27:16.3233599Z       "baseline_hit": [
+2026-12-04T18:27:16.3233812Z         {
+2026-12-04T18:27:16.3234039Z           "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3234320Z           "line": 226,
+2026-12-04T18:27:16.3234542Z           "column": 1,
+2026-12-04T18:27:16.3234759Z           "token": "most3w_R",
+2026-12-04T18:27:16.3235000Z           "rule": "word-number",
+2026-12-04T18:27:16.3235277Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3235622Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3235941Z         }
+2026-12-04T18:27:16.3236122Z       ],
+2026-12-04T18:27:16.3236345Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3236598Z     },
+2026-12-04T18:27:16.3236780Z     {
+2026-12-04T18:27:16.3236974Z       "id": "issue28-39",
+2026-12-04T18:27:16.3237215Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3237461Z       "detected": true,
+2026-12-04T18:27:16.3237688Z       "baseline_hit": [
+2026-12-04T18:27:16.3237898Z         {
+2026-12-04T18:27:16.3238118Z           "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3238411Z           "line": 236,
+2026-12-04T18:27:16.3238629Z           "column": 55,
+2026-12-04T18:27:16.3238850Z           "token": "mostc",
+2026-12-04T18:27:16.3239093Z           "rule": "word-variable",
+2026-12-04T18:27:16.3239391Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3239752Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3240081Z         }
+2026-12-04T18:27:16.3240268Z       ],
+2026-12-04T18:27:16.3240484Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3240734Z     },
+2026-12-04T18:27:16.3240923Z     {
+2026-12-04T18:27:16.3241119Z       "id": "issue28-40",
+2026-12-04T18:27:16.3241362Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3241774Z       "detected": true,
+2026-12-04T18:27:16.3242180Z       "baseline_hit": [
+2026-12-04T18:27:16.3242402Z         {
+2026-12-04T18:27:16.3242656Z           "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3242956Z           "line": 240,
+2026-12-04T18:27:16.3243179Z           "column": 57,
+2026-12-04T18:27:16.3243398Z           "token": "both4",
+2026-12-04T18:27:16.3243643Z           "rule": "word-number",
+2026-12-04T18:27:16.3243914Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3244265Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3244590Z         }
+2026-12-04T18:27:16.3244778Z       ],
+2026-12-04T18:27:16.3244995Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3245258Z     },
+2026-12-04T18:27:16.3245445Z     {
+2026-12-04T18:27:16.3245636Z       "id": "issue28-41",
+2026-12-04T18:27:16.3245874Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3246117Z       "detected": true,
+2026-12-04T18:27:16.3246336Z       "baseline_hit": [
+2026-12-04T18:27:16.3246556Z         {
+2026-12-04T18:27:16.3246916Z           "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3247220Z           "line": 296,
+2026-12-04T18:27:16.3247435Z           "column": 38,
+2026-12-04T18:27:16.3247671Z           "token": "pair68",
+2026-12-04T18:27:16.3247924Z           "rule": "word-number",
+2026-12-04T18:27:16.3248202Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3248556Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3248884Z         }
+2026-12-04T18:27:16.3249066Z       ],
+2026-12-04T18:27:16.3249284Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3249535Z     },
+2026-12-04T18:27:16.3249723Z     {
+2026-12-04T18:27:16.3249915Z       "id": "issue28-42",
+2026-12-04T18:27:16.3250145Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3250391Z       "detected": true,
+2026-12-04T18:27:16.3250618Z       "baseline_hit": [
+2026-12-04T18:27:16.3250828Z         {
+2026-12-04T18:27:16.3251058Z           "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3251356Z           "line": 313,
+2026-12-04T18:27:16.3251573Z           "column": 57,
+2026-12-04T18:27:16.3251982Z           "token": "sizeN",
+2026-12-04T18:27:16.3252260Z           "rule": "word-variable",
+2026-12-04T18:27:16.3252543Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3252886Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3253210Z         }
+2026-12-04T18:27:16.3253396Z       ],
+2026-12-04T18:27:16.3253611Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3253865Z     },
+2026-12-04T18:27:16.3254050Z     {
+2026-12-04T18:27:16.3254240Z       "id": "issue28-43",
+2026-12-04T18:27:16.3254471Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3254719Z       "detected": true,
+2026-12-04T18:27:16.3254938Z       "baseline_hit": [
+2026-12-04T18:27:16.3255149Z         {
+2026-12-04T18:27:16.3255373Z           "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3255674Z           "line": 314,
+2026-12-04T18:27:16.3255901Z           "column": 58,
+2026-12-04T18:27:16.3256126Z           "token": "sizeN",
+2026-12-04T18:27:16.3256367Z           "rule": "word-variable",
+2026-12-04T18:27:16.3256645Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3256988Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3257315Z         }
+2026-12-04T18:27:16.3257502Z       ],
+2026-12-04T18:27:16.3257708Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3257964Z     },
+2026-12-04T18:27:16.3258150Z     {
+2026-12-04T18:27:16.3258339Z       "id": "issue28-44",
+2026-12-04T18:27:16.3258575Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3258826Z       "detected": true,
+2026-12-04T18:27:16.3259049Z       "baseline_hit": [
+2026-12-04T18:27:16.3259258Z         {
+2026-12-04T18:27:16.3259478Z           "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3259774Z           "line": 337,
+2026-12-04T18:27:16.3260160Z           "column": 55,
+2026-12-04T18:27:16.3260392Z           "token": "not30",
+2026-12-04T18:27:16.3260643Z           "rule": "word-number",
+2026-12-04T18:27:16.3260925Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3261303Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3261817Z         }
+2026-12-04T18:27:16.3262017Z       ],
+2026-12-04T18:27:16.3262233Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3262501Z     },
+2026-12-04T18:27:16.3262693Z     {
+2026-12-04T18:27:16.3262890Z       "id": "issue28-45",
+2026-12-04T18:27:16.3263133Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3263392Z       "detected": true,
+2026-12-04T18:27:16.3263616Z       "baseline_hit": [
+2026-12-04T18:27:16.3263829Z         {
+2026-12-04T18:27:16.3264060Z           "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3264365Z           "line": 362,
+2026-12-04T18:27:16.3264587Z           "column": 48,
+2026-12-04T18:27:16.3264830Z           "token": "Borrowing56",
+2026-12-04T18:27:16.3265096Z           "rule": "word-number",
+2026-12-04T18:27:16.3265512Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3265892Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3266221Z         }
+2026-12-04T18:27:16.3266409Z       ],
+2026-12-04T18:27:16.3266617Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3266882Z     },
+2026-12-04T18:27:16.3267066Z     {
+2026-12-04T18:27:16.3267265Z       "id": "issue28-46",
+2026-12-04T18:27:16.3267499Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3267751Z       "detected": true,
+2026-12-04T18:27:16.3267980Z       "baseline_hit": [
+2026-12-04T18:27:16.3268199Z         {
+2026-12-04T18:27:16.3268424Z           "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3268722Z           "line": 364,
+2026-12-04T18:27:16.3268946Z           "column": 48,
+2026-12-04T18:27:16.3269174Z           "token": "replaces10",
+2026-12-04T18:27:16.3269435Z           "rule": "word-number",
+2026-12-04T18:27:16.3269705Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3270067Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3270396Z         }
+2026-12-04T18:27:16.3270585Z       ],
+2026-12-04T18:27:16.3270795Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3271057Z     },
+2026-12-04T18:27:16.3271241Z     {
+2026-12-04T18:27:16.3271435Z       "id": "issue28-47",
+2026-12-04T18:27:16.3271868Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3272128Z       "detected": true,
+2026-12-04T18:27:16.3272353Z       "baseline_hit": [
+2026-12-04T18:27:16.3272569Z         {
+2026-12-04T18:27:16.3272792Z           "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3273075Z           "line": 376,
+2026-12-04T18:27:16.3273298Z           "column": 5,
+2026-12-04T18:27:16.3273521Z           "token": "lengthN",
+2026-12-04T18:27:16.3273770Z           "rule": "word-variable",
+2026-12-04T18:27:16.3274054Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3274415Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3274737Z         }
+2026-12-04T18:27:16.3274922Z       ],
+2026-12-04T18:27:16.3275130Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3275402Z     },
+2026-12-04T18:27:16.3275593Z     {
+2026-12-04T18:27:16.3275789Z       "id": "issue28-48",
+2026-12-04T18:27:16.3276021Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3276276Z       "detected": true,
+2026-12-04T18:27:16.3276507Z       "baseline_hit": [
+2026-12-04T18:27:16.3276720Z         {
+2026-12-04T18:27:16.3276947Z           "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3277230Z           "line": 379,
+2026-12-04T18:27:16.3277456Z           "column": 41,
+2026-12-04T18:27:16.3277681Z           "token": "lengthN",
+2026-12-04T18:27:16.3277925Z           "rule": "word-variable",
+2026-12-04T18:27:16.3278197Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3278712Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3279047Z         }
+2026-12-04T18:27:16.3279236Z       ],
+2026-12-04T18:27:16.3279443Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3279703Z     },
+2026-12-04T18:27:16.3279887Z     {
+2026-12-04T18:27:16.3280084Z       "id": "issue28-49",
+2026-12-04T18:27:16.3280320Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3280564Z       "detected": true,
+2026-12-04T18:27:16.3280792Z       "baseline_hit": [
+2026-12-04T18:27:16.3281003Z         {
+2026-12-04T18:27:16.3281226Z           "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3281514Z           "line": 381,
+2026-12-04T18:27:16.3281948Z           "column": 14,
+2026-12-04T18:27:16.3282176Z           "token": "whether0",
+2026-12-04T18:27:16.3282554Z           "rule": "word-number",
+2026-12-04T18:27:16.3283109Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3283630Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3284164Z         }
+2026-12-04T18:27:16.3284624Z       ],
+2026-12-04T18:27:16.3284947Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3285411Z     },
+2026-12-04T18:27:16.3285764Z     {
+2026-12-04T18:27:16.3286108Z       "id": "issue28-50",
+2026-12-04T18:27:16.3302712Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3303148Z       "detected": true,
+2026-12-04T18:27:16.3303405Z       "baseline_hit": [
+2026-12-04T18:27:16.3303639Z         {
+2026-12-04T18:27:16.3303893Z           "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3304203Z           "line": 402,
+2026-12-04T18:27:16.3304430Z           "column": 27,
+2026-12-04T18:27:16.3304676Z           "token": "evenN",
+2026-12-04T18:27:16.3304933Z           "rule": "word-variable",
+2026-12-04T18:27:16.3305232Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3305614Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3305993Z         }
+2026-12-04T18:27:16.3306181Z       ],
+2026-12-04T18:27:16.3306399Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3306664Z     },
+2026-12-04T18:27:16.3306849Z     {
+2026-12-04T18:27:16.3307055Z       "id": "issue28-51",
+2026-12-04T18:27:16.3307303Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3307555Z       "detected": true,
+2026-12-04T18:27:16.3307782Z       "baseline_hit": [
+2026-12-04T18:27:16.3307998Z         {
+2026-12-04T18:27:16.3308233Z           "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3308536Z           "line": 487,
+2026-12-04T18:27:16.3308755Z           "column": 29,
+2026-12-04T18:27:16.3308990Z           "token": "coefficient1",
+2026-12-04T18:27:16.3309255Z           "rule": "word-number",
+2026-12-04T18:27:16.3309534Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3309901Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3310243Z         }
+2026-12-04T18:27:16.3310430Z       ],
+2026-12-04T18:27:16.3310648Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3310906Z     },
+2026-12-04T18:27:16.3311102Z     {
+2026-12-04T18:27:16.3311371Z       "id": "issue28-52",
+2026-12-04T18:27:16.3311780Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3312089Z       "detected": true,
+2026-12-04T18:27:16.3312314Z       "baseline_hit": [
+2026-12-04T18:27:16.3312535Z         {
+2026-12-04T18:27:16.3312758Z           "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3313051Z           "line": 489,
+2026-12-04T18:27:16.3313272Z           "column": 3,
+2026-12-04T18:27:16.3313503Z           "token": "coefficient1",
+2026-12-04T18:27:16.3313764Z           "rule": "word-number",
+2026-12-04T18:27:16.3314029Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3314376Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3314714Z         }
+2026-12-04T18:27:16.3314900Z       ],
+2026-12-04T18:27:16.3315101Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3315584Z     },
+2026-12-04T18:27:16.3315771Z     {
+2026-12-04T18:27:16.3315978Z       "id": "issue28-53",
+2026-12-04T18:27:16.3316219Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3316466Z       "detected": true,
+2026-12-04T18:27:16.3316686Z       "baseline_hit": [
+2026-12-04T18:27:16.3316903Z         {
+2026-12-04T18:27:16.3317142Z           "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3317444Z           "line": 487,
+2026-12-04T18:27:16.3317667Z           "column": 55,
+2026-12-04T18:27:16.3317897Z           "token": "coarse2c",
+2026-12-04T18:27:16.3318162Z           "rule": "word-number",
+2026-12-04T18:27:16.3318438Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3318810Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3319154Z         }
+2026-12-04T18:27:16.3319359Z       ],
+2026-12-04T18:27:16.3319570Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3319839Z     },
+2026-12-04T18:27:16.3320036Z     {
+2026-12-04T18:27:16.3320244Z       "id": "issue28-54",
+2026-12-04T18:27:16.3320629Z       "listed_in_issue": true,
+2026-12-04T18:27:16.3320882Z       "detected": true,
+2026-12-04T18:27:16.3321119Z       "baseline_hit": [
+2026-12-04T18:27:16.3321339Z         {
+2026-12-04T18:27:16.3321568Z           "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3321993Z           "line": 496,
+2026-12-04T18:27:16.3322222Z           "column": 30,
+2026-12-04T18:27:16.3322458Z           "token": "unintended04",
+2026-12-04T18:27:16.3322734Z           "rule": "word-number",
+2026-12-04T18:27:16.3323011Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3323374Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3323706Z         }
+2026-12-04T18:27:16.3323903Z       ],
+2026-12-04T18:27:16.3324119Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3324371Z     },
+2026-12-04T18:27:16.3324558Z     {
+2026-12-04T18:27:16.3324763Z       "id": "issue28-55",
+2026-12-04T18:27:16.3325012Z       "listed_in_issue": false,
+2026-12-04T18:27:16.3325270Z       "detected": true,
+2026-12-04T18:27:16.3325495Z       "baseline_hit": [
+2026-12-04T18:27:16.3325710Z         {
+2026-12-04T18:27:16.3325951Z           "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3326243Z           "line": 488,
+2026-12-04T18:27:16.3326463Z           "column": 36,
+2026-12-04T18:27:16.3326687Z           "token": "The3c",
+2026-12-04T18:27:16.3326941Z           "rule": "word-number",
+2026-12-04T18:27:16.3327213Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3327568Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3327910Z         }
+2026-12-04T18:27:16.3328096Z       ],
+2026-12-04T18:27:16.3328302Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3328562Z     },
+2026-12-04T18:27:16.3328750Z     {
+2026-12-04T18:27:16.3328951Z       "id": "issue28-56",
+2026-12-04T18:27:16.3329185Z       "listed_in_issue": false,
+2026-12-04T18:27:16.3329433Z       "detected": true,
+2026-12-04T18:27:16.3329662Z       "baseline_hit": [
+2026-12-04T18:27:16.3329880Z         {
+2026-12-04T18:27:16.3330101Z           "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3330391Z           "line": 500,
+2026-12-04T18:27:16.3330606Z           "column": 28,
+2026-12-04T18:27:16.3330835Z           "token": "correct18",
+2026-12-04T18:27:16.3331084Z           "rule": "word-number",
+2026-12-04T18:27:16.3331451Z           "classification": "prose-candidate",
+2026-12-04T18:27:16.3332003Z           "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3332343Z         }
+2026-12-04T18:27:16.3332530Z       ],
+2026-12-04T18:27:16.3332743Z       "disposition": "space-inserted"
+2026-12-04T18:27:16.3332994Z     }
+2026-12-04T18:27:16.3333181Z   ],
+2026-12-04T18:27:16.3333387Z   "baseline_inventory": [
+2026-12-04T18:27:16.3333609Z     {
+2026-12-04T18:27:16.3333835Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3334306Z       "line": 4,
+2026-12-04T18:27:16.3334526Z       "column": 36,
+2026-12-04T18:27:16.3334806Z       "token": "fbc369a525f854b531299f1a9b3e16c8eddd007a",
+2026-12-04T18:27:16.3335134Z       "rule": "word-number",
+2026-12-04T18:27:16.3335420Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3335754Z       "reason": "full hexadecimal object/digest"
+2026-12-04T18:27:16.3336030Z     },
+2026-12-04T18:27:16.3336221Z     {
+2026-12-04T18:27:16.3336442Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3336744Z       "line": 99,
+2026-12-04T18:27:16.3336966Z       "column": 28,
+2026-12-04T18:27:16.3337185Z       "token": "minus67",
+2026-12-04T18:27:16.3337446Z       "rule": "word-number",
+2026-12-04T18:27:16.3337732Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3338110Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3338451Z     },
+2026-12-04T18:27:16.3338642Z     {
+2026-12-04T18:27:16.3338873Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3339189Z       "line": 175,
+2026-12-04T18:27:16.3339535Z       "column": 20,
+2026-12-04T18:27:16.3339768Z       "token": "while8",
+2026-12-04T18:27:16.3340005Z       "rule": "word-number",
+2026-12-04T18:27:16.3340274Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3340623Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3340951Z     },
+2026-12-04T18:27:16.3341135Z     {
+2026-12-04T18:27:16.3341355Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3341774Z       "line": 179,
+2026-12-04T18:27:16.3341978Z       "column": 45,
+2026-12-04T18:27:16.3342208Z       "token": "possibilities12",
+2026-12-04T18:27:16.3342473Z       "rule": "word-number",
+2026-12-04T18:27:16.3342775Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3343117Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3343443Z     },
+2026-12-04T18:27:16.3343629Z     {
+2026-12-04T18:27:16.3343868Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3344153Z       "line": 250,
+2026-12-04T18:27:16.3344356Z       "column": 99,
+2026-12-04T18:27:16.3344573Z       "token": "conflicting10",
+2026-12-04T18:27:16.3344835Z       "rule": "word-number",
+2026-12-04T18:27:16.3344943Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3345105Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3345185Z     },
+2026-12-04T18:27:16.3345274Z     {
+2026-12-04T18:27:16.3345395Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3345480Z       "line": 313,
+2026-12-04T18:27:16.3345574Z       "column": 54,
+2026-12-04T18:27:16.3345675Z       "token": "Roots7",
+2026-12-04T18:27:16.3345767Z       "rule": "word-number",
+2026-12-04T18:27:16.3345876Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3346034Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3346120Z     },
+2026-12-04T18:27:16.3346209Z     {
+2026-12-04T18:27:16.3346329Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3346423Z       "line": 321,
+2026-12-04T18:27:16.3346514Z       "column": 37,
+2026-12-04T18:27:16.3346609Z       "token": "triple4",
+2026-12-04T18:27:16.3346708Z       "rule": "word-number",
+2026-12-04T18:27:16.3346819Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3346972Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3347059Z     },
+2026-12-04T18:27:16.3347139Z     {
+2026-12-04T18:27:16.3347261Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3347352Z       "line": 332,
+2026-12-04T18:27:16.3347440Z       "column": 19,
+2026-12-04T18:27:16.3347542Z       "token": "Root9",
+2026-12-04T18:27:16.3347646Z       "rule": "word-number",
+2026-12-04T18:27:16.3347756Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3347923Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3348169Z     },
+2026-12-04T18:27:16.3348249Z     {
+2026-12-04T18:27:16.3348394Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3348479Z       "line": 332,
+2026-12-04T18:27:16.3348573Z       "column": 45,
+2026-12-04T18:27:16.3348677Z       "token": "endpoint5",
+2026-12-04T18:27:16.3348771Z       "rule": "word-number",
+2026-12-04T18:27:16.3348890Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3349060Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3349142Z     },
+2026-12-04T18:27:16.3349230Z     {
+2026-12-04T18:27:16.3349347Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3349439Z       "line": 333,
+2026-12-04T18:27:16.3349531Z       "column": 10,
+2026-12-04T18:27:16.3349624Z       "token": "indexj",
+2026-12-04T18:27:16.3349732Z       "rule": "word-variable",
+2026-12-04T18:27:16.3349845Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3349997Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3350088Z     },
+2026-12-04T18:27:16.3350295Z     {
+2026-12-04T18:27:16.3350413Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3350505Z       "line": 372,
+2026-12-04T18:27:16.3350589Z       "column": 17,
+2026-12-04T18:27:16.3350693Z       "token": "deleting45",
+2026-12-04T18:27:16.3350791Z       "rule": "word-number",
+2026-12-04T18:27:16.3350896Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3351056Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3351146Z     },
+2026-12-04T18:27:16.3351226Z     {
+2026-12-04T18:27:16.3351347Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3351439Z       "line": 373,
+2026-12-04T18:27:16.3351523Z       "column": 1,
+2026-12-04T18:27:16.3351808Z       "token": "deleting57",
+2026-12-04T18:27:16.3351932Z       "rule": "word-number",
+2026-12-04T18:27:16.3352049Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3352217Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3352306Z     },
+2026-12-04T18:27:16.3352400Z     {
+2026-12-04T18:27:16.3352523Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3352608Z       "line": 408,
+2026-12-04T18:27:16.3352702Z       "column": 31,
+2026-12-04T18:27:16.3352800Z       "token": "narayanan01",
+2026-12-04T18:27:16.3352899Z       "rule": "word-number",
+2026-12-04T18:27:16.3353030Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3353137Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3353223Z     },
+2026-12-04T18:27:16.3353307Z     {
+2026-12-04T18:27:16.3353419Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3353511Z       "line": 408,
+2026-12-04T18:27:16.3353602Z       "column": 43,
+2026-12-04T18:27:16.3353697Z       "token": "round49",
+2026-12-04T18:27:16.3353797Z       "rule": "word-number",
+2026-12-04T18:27:16.3353913Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3354028Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3354122Z     },
+2026-12-04T18:27:16.3354202Z     {
+2026-12-04T18:27:16.3354325Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3354414Z       "line": 695,
+2026-12-04T18:27:16.3354499Z       "column": 11,
+2026-12-04T18:27:16.3354601Z       "token": "narayanan01",
+2026-12-04T18:27:16.3354700Z       "rule": "word-number",
+2026-12-04T18:27:16.3354818Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3354926Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3355005Z     },
+2026-12-04T18:27:16.3355096Z     {
+2026-12-04T18:27:16.3355215Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3355301Z       "line": 695,
+2026-12-04T18:27:16.3355393Z       "column": 23,
+2026-12-04T18:27:16.3355492Z       "token": "round49",
+2026-12-04T18:27:16.3355582Z       "rule": "word-number",
+2026-12-04T18:27:16.3355702Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3356009Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3356098Z     },
+2026-12-04T18:27:16.3356183Z     {
+2026-12-04T18:27:16.3356296Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3356389Z       "line": 762,
+2026-12-04T18:27:16.3356480Z       "column": 16,
+2026-12-04T18:27:16.3356570Z       "token": "use20",
+2026-12-04T18:27:16.3356668Z       "rule": "word-number",
+2026-12-04T18:27:16.3356780Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3356934Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3357021Z     },
+2026-12-04T18:27:16.3357102Z     {
+2026-12-04T18:27:16.3357223Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3357315Z       "line": 813,
+2026-12-04T18:27:16.3357401Z       "column": 53,
+2026-12-04T18:27:16.3357502Z       "token": "edge68",
+2026-12-04T18:27:16.3357604Z       "rule": "word-number",
+2026-12-04T18:27:16.3357710Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3357996Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3358087Z     },
+2026-12-04T18:27:16.3358169Z     {
+2026-12-04T18:27:16.3358295Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3358387Z       "line": 909,
+2026-12-04T18:27:16.3358472Z       "column": 20,
+2026-12-04T18:27:16.3358570Z       "token": "Vertex0",
+2026-12-04T18:27:16.3358672Z       "rule": "word-number",
+2026-12-04T18:27:16.3358777Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3358939Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3359019Z     },
+2026-12-04T18:27:16.3359105Z     {
+2026-12-04T18:27:16.3359225Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3359309Z       "line": 926,
+2026-12-04T18:27:16.3359401Z       "column": 24,
+2026-12-04T18:27:16.3359501Z       "token": "borrows45",
+2026-12-04T18:27:16.3359591Z       "rule": "word-number",
+2026-12-04T18:27:16.3359706Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3359868Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3359949Z     },
+2026-12-04T18:27:16.3360035Z     {
+2026-12-04T18:27:16.3360148Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3360241Z       "line": 926,
+2026-12-04T18:27:16.3360330Z       "column": 38,
+2026-12-04T18:27:16.3360423Z       "token": "retains6",
+2026-12-04T18:27:16.3360523Z       "rule": "word-number",
+2026-12-04T18:27:16.3360634Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3360784Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3360871Z     },
+2026-12-04T18:27:16.3360954Z     {
+2026-12-04T18:27:16.3361069Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3361160Z       "line": 926,
+2026-12-04T18:27:16.3361246Z       "column": 60,
+2026-12-04T18:27:16.3361346Z       "token": "neighbor7",
+2026-12-04T18:27:16.3361441Z       "rule": "word-number",
+2026-12-04T18:27:16.3361547Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3361928Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3362017Z     },
+2026-12-04T18:27:16.3362096Z     {
+2026-12-04T18:27:16.3362219Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3362306Z       "line": 931,
+2026-12-04T18:27:16.3362398Z       "column": 24,
+2026-12-04T18:27:16.3362496Z       "token": "borrows57",
+2026-12-04T18:27:16.3362584Z       "rule": "word-number",
+2026-12-04T18:27:16.3362690Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3362844Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3362925Z     },
+2026-12-04T18:27:16.3363010Z     {
+2026-12-04T18:27:16.3363128Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3363212Z       "line": 931,
+2026-12-04T18:27:16.3363301Z       "column": 38,
+2026-12-04T18:27:16.3363393Z       "token": "retains6",
+2026-12-04T18:27:16.3363641Z       "rule": "word-number",
+2026-12-04T18:27:16.3363754Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3363907Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3363995Z     },
+2026-12-04T18:27:16.3364080Z     {
+2026-12-04T18:27:16.3364193Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3364284Z       "line": 931,
+2026-12-04T18:27:16.3364367Z       "column": 60,
+2026-12-04T18:27:16.3364463Z       "token": "neighbor4",
+2026-12-04T18:27:16.3364556Z       "rule": "word-number",
+2026-12-04T18:27:16.3364656Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3364813Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3364898Z     },
+2026-12-04T18:27:16.3364974Z     {
+2026-12-04T18:27:16.3365090Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3365179Z       "line": 933,
+2026-12-04T18:27:16.3365263Z       "column": 22,
+2026-12-04T18:27:16.3365363Z       "token": "between4",
+2026-12-04T18:27:16.3365454Z       "rule": "word-number",
+2026-12-04T18:27:16.3365693Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3365854Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3365938Z     },
+2026-12-04T18:27:16.3366026Z     {
+2026-12-04T18:27:16.3366147Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3366231Z       "line": 961,
+2026-12-04T18:27:16.3366320Z       "column": 16,
+2026-12-04T18:27:16.3366416Z       "token": "block45",
+2026-12-04T18:27:16.3366507Z       "rule": "word-number",
+2026-12-04T18:27:16.3366616Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3366765Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3366852Z     },
+2026-12-04T18:27:16.3366937Z     {
+2026-12-04T18:27:16.3367047Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3367136Z       "line": 961,
+2026-12-04T18:27:16.3367230Z       "column": 36,
+2026-12-04T18:27:16.3367324Z       "token": "block57",
+2026-12-04T18:27:16.3367429Z       "rule": "word-number",
+2026-12-04T18:27:16.3367531Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3367691Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3367779Z     },
+2026-12-04T18:27:16.3367858Z     {
+2026-12-04T18:27:16.3367978Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3368066Z       "line": 975,
+2026-12-04T18:27:16.3368151Z       "column": 40,
+2026-12-04T18:27:16.3368245Z       "token": "lengthN",
+2026-12-04T18:27:16.3368349Z       "rule": "word-variable",
+2026-12-04T18:27:16.3368452Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3368611Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3368688Z     },
+2026-12-04T18:27:16.3368778Z     {
+2026-12-04T18:27:16.3368897Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3368981Z       "line": 980,
+2026-12-04T18:27:16.3369076Z       "column": 1,
+2026-12-04T18:27:16.3369171Z       "token": "misses5",
+2026-12-04T18:27:16.3369270Z       "rule": "word-number",
+2026-12-04T18:27:16.3369380Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3369537Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3369621Z     },
+2026-12-04T18:27:16.3369704Z     {
+2026-12-04T18:27:16.3369819Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3369911Z       "line": 1158,
+2026-12-04T18:27:16.3370002Z       "column": 17,
+2026-12-04T18:27:16.3370121Z       "token": "Narayanan49MissingSlotUnion",
+2026-12-04T18:27:16.3370222Z       "rule": "word-number",
+2026-12-04T18:27:16.3370345Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3370446Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3370542Z     },
+2026-12-04T18:27:16.3370632Z     {
+2026-12-04T18:27:16.3370847Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3371076Z       "line": 1243,
+2026-12-04T18:27:16.3371162Z       "column": 15,
+2026-12-04T18:27:16.3371272Z       "token": "narayanan01",
+2026-12-04T18:27:16.3371366Z       "rule": "word-number",
+2026-12-04T18:27:16.3371493Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3371599Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3371877Z     },
+2026-12-04T18:27:16.3371971Z     {
+2026-12-04T18:27:16.3372092Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3372180Z       "line": 1243,
+2026-12-04T18:27:16.3372276Z       "column": 27,
+2026-12-04T18:27:16.3372376Z       "token": "round49",
+2026-12-04T18:27:16.3372475Z       "rule": "word-number",
+2026-12-04T18:27:16.3372597Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3372696Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3372787Z     },
+2026-12-04T18:27:16.3372873Z     {
+2026-12-04T18:27:16.3373113Z       "path": "audit/narayanan01/round48/lean_implementation/IMPLEMENTER_REPORT.md",
+2026-12-04T18:27:16.3373288Z       "line": 11,
+2026-12-04T18:27:16.3373524Z       "column": 42,
+2026-12-04T18:27:16.3373651Z       "token": "Narayanan48MatchingConflicts",
+2026-12-04T18:27:16.3373752Z       "rule": "word-number",
+2026-12-04T18:27:16.3373881Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3373984Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3374075Z     },
+2026-12-04T18:27:16.3374157Z     {
+2026-12-04T18:27:16.3374391Z       "path": "audit/narayanan01/round48/lean_implementation/IMPLEMENTER_REPORT.md",
+2026-12-04T18:27:16.3374481Z       "line": 13,
+2026-12-04T18:27:16.3374567Z       "column": 13,
+2026-12-04T18:27:16.3374737Z       "token": "Narayanan48MatchingConflicts",
+2026-12-04T18:27:16.3374878Z       "rule": "word-number",
+2026-12-04T18:27:16.3374996Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3375106Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3375194Z     },
+2026-12-04T18:27:16.3375275Z     {
+2026-12-04T18:27:16.3375507Z       "path": "audit/narayanan01/round48/lean_implementation/IMPLEMENTER_REPORT.md",
+2026-12-04T18:27:16.3375592Z       "line": 15,
+2026-12-04T18:27:16.3375685Z       "column": 35,
+2026-12-04T18:27:16.3375810Z       "token": "Narayanan47MatchingExclusivity",
+2026-12-04T18:27:16.3375901Z       "rule": "word-number",
+2026-12-04T18:27:16.3376024Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3376129Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3376207Z     },
+2026-12-04T18:27:16.3376294Z     {
+2026-12-04T18:27:16.3376512Z       "path": "audit/narayanan01/round48/lean_implementation/IMPLEMENTER_REPORT.md",
+2026-12-04T18:27:16.3376600Z       "line": 39,
+2026-12-04T18:27:16.3376755Z       "column": 20,
+2026-12-04T18:27:16.3376864Z       "token": "Fin11",
+2026-12-04T18:27:16.3376967Z       "rule": "word-number",
+2026-12-04T18:27:16.3377094Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3377207Z       "reason": "finite type notation"
+2026-12-04T18:27:16.3377307Z     },
+2026-12-04T18:27:16.3377397Z     {
+2026-12-04T18:27:16.3377630Z       "path": "audit/narayanan01/round48/lean_implementation/IMPLEMENTER_REPORT.md",
+2026-12-04T18:27:16.3377731Z       "line": 40,
+2026-12-04T18:27:16.3377822Z       "column": 15,
+2026-12-04T18:27:16.3377930Z       "token": "versus57",
+2026-12-04T18:27:16.3378033Z       "rule": "word-number",
+2026-12-04T18:27:16.3378151Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3378329Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3378421Z     },
+2026-12-04T18:27:16.3378503Z     {
+2026-12-04T18:27:16.3378720Z       "path": "audit/narayanan01/round48/lean_implementation/IMPLEMENTER_REPORT.md",
+2026-12-04T18:27:16.3378815Z       "line": 40,
+2026-12-04T18:27:16.3378902Z       "column": 30,
+2026-12-04T18:27:16.3379006Z       "token": "versus79",
+2026-12-04T18:27:16.3379102Z       "rule": "word-number",
+2026-12-04T18:27:16.3379219Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3379531Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3379614Z     },
+2026-12-04T18:27:16.3379709Z     {
+2026-12-04T18:27:16.3379927Z       "path": "audit/narayanan01/round48/lean_implementation/IMPLEMENTER_REPORT.md",
+2026-12-04T18:27:16.3380017Z       "line": 40,
+2026-12-04T18:27:16.3380113Z       "column": 45,
+2026-12-04T18:27:16.3380214Z       "token": "versus0",
+2026-12-04T18:27:16.3380306Z       "rule": "word-number",
+2026-12-04T18:27:16.3380421Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3380576Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3380666Z     },
+2026-12-04T18:27:16.3380756Z     {
+2026-12-04T18:27:16.3380963Z       "path": "audit/narayanan01/round48/lean_implementation/IMPLEMENTER_REPORT.md",
+2026-12-04T18:27:16.3381059Z       "line": 63,
+2026-12-04T18:27:16.3381153Z       "column": 4,
+2026-12-04T18:27:16.3381248Z       "token": "attempt1",
+2026-12-04T18:27:16.3381355Z       "rule": "word-number",
+2026-12-04T18:27:16.3381588Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3381809Z       "reason": "attempt/case identifier"
+2026-12-04T18:27:16.3381898Z     },
+2026-12-04T18:27:16.3381984Z     {
+2026-12-04T18:27:16.3382198Z       "path": "audit/narayanan01/round48/lean_implementation/IMPLEMENTER_REPORT.md",
+2026-12-04T18:27:16.3382292Z       "line": 67,
+2026-12-04T18:27:16.3382380Z       "column": 4,
+2026-12-04T18:27:16.3382481Z       "token": "attempt2",
+2026-12-04T18:27:16.3382583Z       "rule": "word-number",
+2026-12-04T18:27:16.3382703Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3382813Z       "reason": "attempt/case identifier"
+2026-12-04T18:27:16.3382901Z     },
+2026-12-04T18:27:16.3382984Z     {
+2026-12-04T18:27:16.3383196Z       "path": "audit/narayanan01/round48/lean_implementation/IMPLEMENTER_REPORT.md",
+2026-12-04T18:27:16.3383281Z       "line": 78,
+2026-12-04T18:27:16.3383376Z       "column": 17,
+2026-12-04T18:27:16.3383483Z       "token": "attempt2",
+2026-12-04T18:27:16.3383581Z       "rule": "word-number",
+2026-12-04T18:27:16.3383707Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3383816Z       "reason": "attempt/case identifier"
+2026-12-04T18:27:16.3383897Z     },
+2026-12-04T18:27:16.3383984Z     {
+2026-12-04T18:27:16.3384187Z       "path": "audit/narayanan01/round48/lean_implementation/IMPLEMENTER_REPORT.md",
+2026-12-04T18:27:16.3384282Z       "line": 79,
+2026-12-04T18:27:16.3384378Z       "column": 33,
+2026-12-04T18:27:16.3384468Z       "token": "attempt2",
+2026-12-04T18:27:16.3384566Z       "rule": "word-number",
+2026-12-04T18:27:16.3384686Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3384788Z       "reason": "attempt/case identifier"
+2026-12-04T18:27:16.3384880Z     },
+2026-12-04T18:27:16.3384967Z     {
+2026-12-04T18:27:16.3385091Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3385185Z       "line": 113,
+2026-12-04T18:27:16.3385275Z       "column": 18,
+2026-12-04T18:27:16.3385375Z       "token": "edge04",
+2026-12-04T18:27:16.3385479Z       "rule": "word-number",
+2026-12-04T18:27:16.3385585Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3385748Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3385838Z     },
+2026-12-04T18:27:16.3385920Z     {
+2026-12-04T18:27:16.3386042Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3386138Z       "line": 123,
+2026-12-04T18:27:16.3386229Z       "column": 55,
+2026-12-04T18:27:16.3386332Z       "token": "minus67",
+2026-12-04T18:27:16.3386426Z       "rule": "word-number",
+2026-12-04T18:27:16.3386539Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3386697Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3386777Z     },
+2026-12-04T18:27:16.3386867Z     {
+2026-12-04T18:27:16.3386990Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3387075Z       "line": 162,
+2026-12-04T18:27:16.3387318Z       "column": 8,
+2026-12-04T18:27:16.3387423Z       "token": "narayanan01",
+2026-12-04T18:27:16.3387524Z       "rule": "word-number",
+2026-12-04T18:27:16.3387652Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3387755Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3387847Z     },
+2026-12-04T18:27:16.3387934Z     {
+2026-12-04T18:27:16.3388048Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3388139Z       "line": 162,
+2026-12-04T18:27:16.3388231Z       "column": 20,
+2026-12-04T18:27:16.3388324Z       "token": "round50",
+2026-12-04T18:27:16.3388424Z       "rule": "word-number",
+2026-12-04T18:27:16.3388539Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3388651Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3388738Z     },
+2026-12-04T18:27:16.3388821Z     {
+2026-12-04T18:27:16.3388943Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3389036Z       "line": 183,
+2026-12-04T18:27:16.3389129Z       "column": 1,
+2026-12-04T18:27:16.3389357Z       "token": "Root10",
+2026-12-04T18:27:16.3389454Z       "rule": "word-number",
+2026-12-04T18:27:16.3389571Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3389733Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3389816Z     },
+2026-12-04T18:27:16.3389908Z     {
+2026-12-04T18:27:16.3390031Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3390119Z       "line": 224,
+2026-12-04T18:27:16.3390214Z       "column": 21,
+2026-12-04T18:27:16.3390313Z       "token": "actual79",
+2026-12-04T18:27:16.3390405Z       "rule": "word-number",
+2026-12-04T18:27:16.3390519Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3390673Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3390762Z     },
+2026-12-04T18:27:16.3390850Z     {
+2026-12-04T18:27:16.3390963Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3391062Z       "line": 226,
+2026-12-04T18:27:16.3391154Z       "column": 1,
+2026-12-04T18:27:16.3391249Z       "token": "most3w_R",
+2026-12-04T18:27:16.3391352Z       "rule": "word-number",
+2026-12-04T18:27:16.3391464Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3391796Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3391910Z     },
+2026-12-04T18:27:16.3391993Z     {
+2026-12-04T18:27:16.3392121Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3392216Z       "line": 226,
+2026-12-04T18:27:16.3392302Z       "column": 11,
+2026-12-04T18:27:16.3392401Z       "token": "Root10",
+2026-12-04T18:27:16.3392499Z       "rule": "word-number",
+2026-12-04T18:27:16.3392604Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3392767Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3392858Z     },
+2026-12-04T18:27:16.3392941Z     {
+2026-12-04T18:27:16.3393062Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3393157Z       "line": 226,
+2026-12-04T18:27:16.3393260Z       "column": 28,
+2026-12-04T18:27:16.3393358Z       "token": "If7",
+2026-12-04T18:27:16.3393454Z       "rule": "word-number",
+2026-12-04T18:27:16.3393564Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3393725Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3393808Z     },
+2026-12-04T18:27:16.3393894Z     {
+2026-12-04T18:27:16.3394006Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3394099Z       "line": 226,
+2026-12-04T18:27:16.3394194Z       "column": 36,
+2026-12-04T18:27:16.3394285Z       "token": "indexz",
+2026-12-04T18:27:16.3394390Z       "rule": "word-variable",
+2026-12-04T18:27:16.3394505Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3394658Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3394747Z     },
+2026-12-04T18:27:16.3394833Z     {
+2026-12-04T18:27:16.3395102Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3395198Z       "line": 236,
+2026-12-04T18:27:16.3395287Z       "column": 55,
+2026-12-04T18:27:16.3395388Z       "token": "mostc",
+2026-12-04T18:27:16.3395492Z       "rule": "word-variable",
+2026-12-04T18:27:16.3395597Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3395761Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3395851Z     },
+2026-12-04T18:27:16.3395934Z     {
+2026-12-04T18:27:16.3396056Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3396150Z       "line": 240,
+2026-12-04T18:27:16.3396297Z       "column": 57,
+2026-12-04T18:27:16.3396437Z       "token": "both4",
+2026-12-04T18:27:16.3396536Z       "rule": "word-number",
+2026-12-04T18:27:16.3396650Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3396809Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3396891Z     },
+2026-12-04T18:27:16.3396987Z     {
+2026-12-04T18:27:16.3397106Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3397323Z       "line": 296,
+2026-12-04T18:27:16.3397420Z       "column": 38,
+2026-12-04T18:27:16.3397515Z       "token": "pair68",
+2026-12-04T18:27:16.3397616Z       "rule": "word-number",
+2026-12-04T18:27:16.3397784Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3397984Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3398134Z     },
+2026-12-04T18:27:16.3398251Z     {
+2026-12-04T18:27:16.3398410Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3398545Z       "line": 313,
+2026-12-04T18:27:16.3398683Z       "column": 57,
+2026-12-04T18:27:16.3398818Z       "token": "sizeN",
+2026-12-04T18:27:16.3398974Z       "rule": "word-variable",
+2026-12-04T18:27:16.3399135Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3399387Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3399516Z     },
+2026-12-04T18:27:16.3399633Z     {
+2026-12-04T18:27:16.3399835Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3399968Z       "line": 314,
+2026-12-04T18:27:16.3400087Z       "column": 58,
+2026-12-04T18:27:16.3400187Z       "token": "sizeN",
+2026-12-04T18:27:16.3400287Z       "rule": "word-variable",
+2026-12-04T18:27:16.3400480Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3400681Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3400766Z     },
+2026-12-04T18:27:16.3400859Z     {
+2026-12-04T18:27:16.3400991Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3401078Z       "line": 337,
+2026-12-04T18:27:16.3401175Z       "column": 55,
+2026-12-04T18:27:16.3401271Z       "token": "not30",
+2026-12-04T18:27:16.3401367Z       "rule": "word-number",
+2026-12-04T18:27:16.3401480Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3401828Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3401969Z     },
+2026-12-04T18:27:16.3402061Z     {
+2026-12-04T18:27:16.3402184Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3402280Z       "line": 362,
+2026-12-04T18:27:16.3402374Z       "column": 1,
+2026-12-04T18:27:16.3402469Z       "token": "Root10",
+2026-12-04T18:27:16.3402574Z       "rule": "word-number",
+2026-12-04T18:27:16.3402688Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3402841Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3402929Z     },
+2026-12-04T18:27:16.3403011Z     {
+2026-12-04T18:27:16.3403133Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3403226Z       "line": 362,
+2026-12-04T18:27:16.3403312Z       "column": 48,
+2026-12-04T18:27:16.3403419Z       "token": "Borrowing56",
+2026-12-04T18:27:16.3403520Z       "rule": "word-number",
+2026-12-04T18:27:16.3403627Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3403787Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3404048Z     },
+2026-12-04T18:27:16.3404139Z     {
+2026-12-04T18:27:16.3404329Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3404444Z       "line": 364,
+2026-12-04T18:27:16.3404543Z       "column": 48,
+2026-12-04T18:27:16.3404646Z       "token": "replaces10",
+2026-12-04T18:27:16.3404743Z       "rule": "word-number",
+2026-12-04T18:27:16.3404865Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3405033Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3405115Z     },
+2026-12-04T18:27:16.3405201Z     {
+2026-12-04T18:27:16.3405316Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3405411Z       "line": 376,
+2026-12-04T18:27:16.3405502Z       "column": 5,
+2026-12-04T18:27:16.3405597Z       "token": "lengthN",
+2026-12-04T18:27:16.3405705Z       "rule": "word-variable",
+2026-12-04T18:27:16.3405819Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3405984Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3406208Z     },
+2026-12-04T18:27:16.3406299Z     {
+2026-12-04T18:27:16.3406475Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3406593Z       "line": 379,
+2026-12-04T18:27:16.3406682Z       "column": 41,
+2026-12-04T18:27:16.3406782Z       "token": "lengthN",
+2026-12-04T18:27:16.3406884Z       "rule": "word-variable",
+2026-12-04T18:27:16.3406992Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3407154Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3407244Z     },
+2026-12-04T18:27:16.3407325Z     {
+2026-12-04T18:27:16.3407446Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3407538Z       "line": 381,
+2026-12-04T18:27:16.3407625Z       "column": 14,
+2026-12-04T18:27:16.3407729Z       "token": "whether0",
+2026-12-04T18:27:16.3407823Z       "rule": "word-number",
+2026-12-04T18:27:16.3407951Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3408121Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3408204Z     },
+2026-12-04T18:27:16.3408290Z     {
+2026-12-04T18:27:16.3408412Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3408497Z       "line": 402,
+2026-12-04T18:27:16.3408593Z       "column": 27,
+2026-12-04T18:27:16.3408684Z       "token": "evenN",
+2026-12-04T18:27:16.3408787Z       "rule": "word-variable",
+2026-12-04T18:27:16.3408898Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3409053Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3409144Z     },
+2026-12-04T18:27:16.3409232Z     {
+2026-12-04T18:27:16.3409345Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3409438Z       "line": 411,
+2026-12-04T18:27:16.3409532Z       "column": 20,
+2026-12-04T18:27:16.3409625Z       "token": "Root10",
+2026-12-04T18:27:16.3409730Z       "rule": "word-number",
+2026-12-04T18:27:16.3409840Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3410008Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3410094Z     },
+2026-12-04T18:27:16.3410176Z     {
+2026-12-04T18:27:16.3410298Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3410390Z       "line": 419,
+2026-12-04T18:27:16.3410477Z       "column": 32,
+2026-12-04T18:27:16.3410578Z       "token": "narayanan01",
+2026-12-04T18:27:16.3410679Z       "rule": "word-number",
+2026-12-04T18:27:16.3410805Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3410919Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3411001Z     },
+2026-12-04T18:27:16.3411091Z     {
+2026-12-04T18:27:16.3411213Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3411299Z       "line": 419,
+2026-12-04T18:27:16.3411393Z       "column": 44,
+2026-12-04T18:27:16.3411491Z       "token": "round50",
+2026-12-04T18:27:16.3411584Z       "rule": "word-number",
+2026-12-04T18:27:16.3412061Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3412171Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3412262Z     },
+2026-12-04T18:27:16.3412351Z     {
+2026-12-04T18:27:16.3412473Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3412567Z       "line": 453,
+2026-12-04T18:27:16.3412659Z       "column": 8,
+2026-12-04T18:27:16.3412757Z       "token": "narayanan01",
+2026-12-04T18:27:16.3412860Z       "rule": "word-number",
+2026-12-04T18:27:16.3412984Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3413086Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3413175Z     },
+2026-12-04T18:27:16.3413255Z     {
+2026-12-04T18:27:16.3413379Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3413472Z       "line": 453,
+2026-12-04T18:27:16.3413558Z       "column": 20,
+2026-12-04T18:27:16.3413659Z       "token": "round50",
+2026-12-04T18:27:16.3413763Z       "rule": "word-number",
+2026-12-04T18:27:16.3413888Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3414120Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3414207Z     },
+2026-12-04T18:27:16.3414296Z     {
+2026-12-04T18:27:16.3414418Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3414502Z       "line": 487,
+2026-12-04T18:27:16.3414598Z       "column": 29,
+2026-12-04T18:27:16.3414698Z       "token": "coefficient1",
+2026-12-04T18:27:16.3414792Z       "rule": "word-number",
+2026-12-04T18:27:16.3414905Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3415072Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3415155Z     },
+2026-12-04T18:27:16.3415247Z     {
+2026-12-04T18:27:16.3415362Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3415458Z       "line": 487,
+2026-12-04T18:27:16.3415551Z       "column": 55,
+2026-12-04T18:27:16.3415643Z       "token": "coarse2c",
+2026-12-04T18:27:16.3415745Z       "rule": "word-number",
+2026-12-04T18:27:16.3415866Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3416025Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3416112Z     },
+2026-12-04T18:27:16.3416200Z     {
+2026-12-04T18:27:16.3416314Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3416408Z       "line": 488,
+2026-12-04T18:27:16.3416495Z       "column": 36,
+2026-12-04T18:27:16.3416593Z       "token": "The3c",
+2026-12-04T18:27:16.3416697Z       "rule": "word-number",
+2026-12-04T18:27:16.3416803Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3416964Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3417052Z     },
+2026-12-04T18:27:16.3417134Z     {
+2026-12-04T18:27:16.3417256Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3417342Z       "line": 489,
+2026-12-04T18:27:16.3417437Z       "column": 3,
+2026-12-04T18:27:16.3417540Z       "token": "coefficient1",
+2026-12-04T18:27:16.3417637Z       "rule": "word-number",
+2026-12-04T18:27:16.3417756Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3417916Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3417998Z     },
+2026-12-04T18:27:16.3418087Z     {
+2026-12-04T18:27:16.3418207Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3418293Z       "line": 496,
+2026-12-04T18:27:16.3418389Z       "column": 30,
+2026-12-04T18:27:16.3418486Z       "token": "unintended04",
+2026-12-04T18:27:16.3418588Z       "rule": "word-number",
+2026-12-04T18:27:16.3418699Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3418851Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3418941Z     },
+2026-12-04T18:27:16.3419029Z     {
+2026-12-04T18:27:16.3419142Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3419234Z       "line": 500,
+2026-12-04T18:27:16.3419326Z       "column": 28,
+2026-12-04T18:27:16.3419583Z       "token": "correct18",
+2026-12-04T18:27:16.3419685Z       "rule": "word-number",
+2026-12-04T18:27:16.3419796Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3419955Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3420044Z     },
+2026-12-04T18:27:16.3420126Z     {
+2026-12-04T18:27:16.3420246Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3420337Z       "line": 521,
+2026-12-04T18:27:16.3420425Z       "column": 8,
+2026-12-04T18:27:16.3420528Z       "token": "narayanan01",
+2026-12-04T18:27:16.3420623Z       "rule": "word-number",
+2026-12-04T18:27:16.3420751Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3420859Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3420940Z     },
+2026-12-04T18:27:16.3421031Z     {
+2026-12-04T18:27:16.3421153Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3421238Z       "line": 521,
+2026-12-04T18:27:16.3421335Z       "column": 20,
+2026-12-04T18:27:16.3421441Z       "token": "round50",
+2026-12-04T18:27:16.3421845Z       "rule": "word-number",
+2026-12-04T18:27:16.3421975Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3422079Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3422169Z     }
+2026-12-04T18:27:16.3422258Z   ],
+2026-12-04T18:27:16.3422355Z   "current_inventory": [
+2026-12-04T18:27:16.3422447Z     {
+2026-12-04T18:27:16.3422568Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3422658Z       "line": 4,
+2026-12-04T18:27:16.3422750Z       "column": 36,
+2026-12-04T18:27:16.3422902Z       "token": "fbc369a525f854b531299f1a9b3e16c8eddd007a",
+2026-12-04T18:27:16.3422999Z       "rule": "word-number",
+2026-12-04T18:27:16.3423125Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3423243Z       "reason": "full hexadecimal object/digest"
+2026-12-04T18:27:16.3423331Z     },
+2026-12-04T18:27:16.3423415Z     {
+2026-12-04T18:27:16.3423530Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3423634Z       "line": 408,
+2026-12-04T18:27:16.3423733Z       "column": 31,
+2026-12-04T18:27:16.3423828Z       "token": "narayanan01",
+2026-12-04T18:27:16.3423931Z       "rule": "word-number",
+2026-12-04T18:27:16.3424055Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3424169Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3424262Z     },
+2026-12-04T18:27:16.3424349Z     {
+2026-12-04T18:27:16.3424468Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3424559Z       "line": 408,
+2026-12-04T18:27:16.3424644Z       "column": 43,
+2026-12-04T18:27:16.3424741Z       "token": "round49",
+2026-12-04T18:27:16.3424840Z       "rule": "word-number",
+2026-12-04T18:27:16.3424957Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3425069Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3425149Z     },
+2026-12-04T18:27:16.3425239Z     {
+2026-12-04T18:27:16.3425357Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3425446Z       "line": 695,
+2026-12-04T18:27:16.3425545Z       "column": 11,
+2026-12-04T18:27:16.3425646Z       "token": "narayanan01",
+2026-12-04T18:27:16.3425741Z       "rule": "word-number",
+2026-12-04T18:27:16.3425864Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3425976Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3426057Z     },
+2026-12-04T18:27:16.3426143Z     {
+2026-12-04T18:27:16.3426256Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3426352Z       "line": 695,
+2026-12-04T18:27:16.3426442Z       "column": 23,
+2026-12-04T18:27:16.3426532Z       "token": "round49",
+2026-12-04T18:27:16.3426635Z       "rule": "word-number",
+2026-12-04T18:27:16.3426759Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3426860Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3426953Z     },
+2026-12-04T18:27:16.3427035Z     {
+2026-12-04T18:27:16.3427158Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3427390Z       "line": 1158,
+2026-12-04T18:27:16.3427483Z       "column": 17,
+2026-12-04T18:27:16.3427614Z       "token": "Narayanan49MissingSlotUnion",
+2026-12-04T18:27:16.3427714Z       "rule": "word-number",
+2026-12-04T18:27:16.3427830Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3427939Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3428030Z     },
+2026-12-04T18:27:16.3428112Z     {
+2026-12-04T18:27:16.3428235Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3428326Z       "line": 1243,
+2026-12-04T18:27:16.3428419Z       "column": 15,
+2026-12-04T18:27:16.3428518Z       "token": "narayanan01",
+2026-12-04T18:27:16.3428611Z       "rule": "word-number",
+2026-12-04T18:27:16.3428737Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3428941Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3429067Z     },
+2026-12-04T18:27:16.3429197Z     {
+2026-12-04T18:27:16.3429374Z       "path": "research/NARAYANAN_01_ROUND49.md",
+2026-12-04T18:27:16.3429527Z       "line": 1243,
+2026-12-04T18:27:16.3429865Z       "column": 27,
+2026-12-04T18:27:16.3430012Z       "token": "round49",
+2026-12-04T18:27:16.3430172Z       "rule": "word-number",
+2026-12-04T18:27:16.3430377Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3430542Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3430677Z     },
+2026-12-04T18:27:16.3430815Z     {
+2026-12-04T18:27:16.3431196Z       "path": "audit/narayanan01/round48/lean_implementation/IMPLEMENTER_REPORT.md",
+2026-12-04T18:27:16.3431338Z       "line": 11,
+2026-12-04T18:27:16.3431466Z       "column": 42,
+2026-12-04T18:27:16.3433382Z       "token": "Narayanan48MatchingConflicts",
+2026-12-04T18:27:16.3433541Z       "rule": "word-number",
+2026-12-04T18:27:16.3433727Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3433896Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3434024Z     },
+2026-12-04T18:27:16.3434155Z     {
+2026-12-04T18:27:16.3434543Z       "path": "audit/narayanan01/round48/lean_implementation/IMPLEMENTER_REPORT.md",
+2026-12-04T18:27:16.3434688Z       "line": 13,
+2026-12-04T18:27:16.3434816Z       "column": 13,
+2026-12-04T18:27:16.3435011Z       "token": "Narayanan48MatchingConflicts",
+2026-12-04T18:27:16.3435152Z       "rule": "word-number",
+2026-12-04T18:27:16.3435351Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3435521Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3435645Z     },
+2026-12-04T18:27:16.3435775Z     {
+2026-12-04T18:27:16.3436151Z       "path": "audit/narayanan01/round48/lean_implementation/IMPLEMENTER_REPORT.md",
+2026-12-04T18:27:16.3436279Z       "line": 15,
+2026-12-04T18:27:16.3436417Z       "column": 35,
+2026-12-04T18:27:16.3436628Z       "token": "Narayanan47MatchingExclusivity",
+2026-12-04T18:27:16.3436778Z       "rule": "word-number",
+2026-12-04T18:27:16.3436978Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3437152Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3437289Z     },
+2026-12-04T18:27:16.3437432Z     {
+2026-12-04T18:27:16.3437792Z       "path": "audit/narayanan01/round48/lean_implementation/IMPLEMENTER_REPORT.md",
+2026-12-04T18:27:16.3437936Z       "line": 39,
+2026-12-04T18:27:16.3438083Z       "column": 20,
+2026-12-04T18:27:16.3438219Z       "token": "Fin11",
+2026-12-04T18:27:16.3438371Z       "rule": "word-number",
+2026-12-04T18:27:16.3438560Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3438737Z       "reason": "finite type notation"
+2026-12-04T18:27:16.3438880Z     },
+2026-12-04T18:27:16.3439007Z     {
+2026-12-04T18:27:16.3439390Z       "path": "audit/narayanan01/round48/lean_implementation/IMPLEMENTER_REPORT.md",
+2026-12-04T18:27:16.3439536Z       "line": 40,
+2026-12-04T18:27:16.3439667Z       "column": 15,
+2026-12-04T18:27:16.3439819Z       "token": "versus57",
+2026-12-04T18:27:16.3439974Z       "rule": "word-number",
+2026-12-04T18:27:16.3440141Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3440683Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3440813Z     },
+2026-12-04T18:27:16.3440946Z     {
+2026-12-04T18:27:16.3441323Z       "path": "audit/narayanan01/round48/lean_implementation/IMPLEMENTER_REPORT.md",
+2026-12-04T18:27:16.3441452Z       "line": 40,
+2026-12-04T18:27:16.3441819Z       "column": 30,
+2026-12-04T18:27:16.3441982Z       "token": "versus79",
+2026-12-04T18:27:16.3442127Z       "rule": "word-number",
+2026-12-04T18:27:16.3442306Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3442583Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3442781Z     },
+2026-12-04T18:27:16.3442923Z     {
+2026-12-04T18:27:16.3443291Z       "path": "audit/narayanan01/round48/lean_implementation/IMPLEMENTER_REPORT.md",
+2026-12-04T18:27:16.3443424Z       "line": 40,
+2026-12-04T18:27:16.3443560Z       "column": 45,
+2026-12-04T18:27:16.3443700Z       "token": "versus0",
+2026-12-04T18:27:16.3443870Z       "rule": "word-number",
+2026-12-04T18:27:16.3444266Z       "classification": "prose-candidate",
+2026-12-04T18:27:16.3444537Z       "reason": "reviewed prose stem adjacent to a number/variable"
+2026-12-04T18:27:16.3444679Z     },
+2026-12-04T18:27:16.3444816Z     {
+2026-12-04T18:27:16.3445171Z       "path": "audit/narayanan01/round48/lean_implementation/IMPLEMENTER_REPORT.md",
+2026-12-04T18:27:16.3445304Z       "line": 63,
+2026-12-04T18:27:16.3445428Z       "column": 4,
+2026-12-04T18:27:16.3445583Z       "token": "attempt1",
+2026-12-04T18:27:16.3445735Z       "rule": "word-number",
+2026-12-04T18:27:16.3445927Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3446107Z       "reason": "attempt/case identifier"
+2026-12-04T18:27:16.3446236Z     },
+2026-12-04T18:27:16.3446356Z     {
+2026-12-04T18:27:16.3446725Z       "path": "audit/narayanan01/round48/lean_implementation/IMPLEMENTER_REPORT.md",
+2026-12-04T18:27:16.3446868Z       "line": 67,
+2026-12-04T18:27:16.3447010Z       "column": 4,
+2026-12-04T18:27:16.3447162Z       "token": "attempt2",
+2026-12-04T18:27:16.3447313Z       "rule": "word-number",
+2026-12-04T18:27:16.3447524Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3447701Z       "reason": "attempt/case identifier"
+2026-12-04T18:27:16.3447830Z     },
+2026-12-04T18:27:16.3447962Z     {
+2026-12-04T18:27:16.3448326Z       "path": "audit/narayanan01/round48/lean_implementation/IMPLEMENTER_REPORT.md",
+2026-12-04T18:27:16.3448460Z       "line": 78,
+2026-12-04T18:27:16.3448605Z       "column": 17,
+2026-12-04T18:27:16.3448751Z       "token": "attempt2",
+2026-12-04T18:27:16.3448906Z       "rule": "word-number",
+2026-12-04T18:27:16.3449110Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3449276Z       "reason": "attempt/case identifier"
+2026-12-04T18:27:16.3449418Z     },
+2026-12-04T18:27:16.3449553Z     {
+2026-12-04T18:27:16.3449913Z       "path": "audit/narayanan01/round48/lean_implementation/IMPLEMENTER_REPORT.md",
+2026-12-04T18:27:16.3450060Z       "line": 79,
+2026-12-04T18:27:16.3450209Z       "column": 33,
+2026-12-04T18:27:16.3450365Z       "token": "attempt2",
+2026-12-04T18:27:16.3450522Z       "rule": "word-number",
+2026-12-04T18:27:16.3450717Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3450894Z       "reason": "attempt/case identifier"
+2026-12-04T18:27:16.3451038Z     },
+2026-12-04T18:27:16.3451166Z     {
+2026-12-04T18:27:16.3451373Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3451515Z       "line": 162,
+2026-12-04T18:27:16.3451855Z       "column": 8,
+2026-12-04T18:27:16.3452016Z       "token": "narayanan01",
+2026-12-04T18:27:16.3452171Z       "rule": "word-number",
+2026-12-04T18:27:16.3452364Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3452541Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3452668Z     },
+2026-12-04T18:27:16.3452802Z     {
+2026-12-04T18:27:16.3453017Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3453395Z       "line": 162,
+2026-12-04T18:27:16.3453543Z       "column": 20,
+2026-12-04T18:27:16.3453713Z       "token": "round50",
+2026-12-04T18:27:16.3453861Z       "rule": "word-number",
+2026-12-04T18:27:16.3454067Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3454245Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3454371Z     },
+2026-12-04T18:27:16.3454504Z     {
+2026-12-04T18:27:16.3454700Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3454845Z       "line": 419,
+2026-12-04T18:27:16.3454997Z       "column": 32,
+2026-12-04T18:27:16.3455151Z       "token": "narayanan01",
+2026-12-04T18:27:16.3455312Z       "rule": "word-number",
+2026-12-04T18:27:16.3455514Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3455683Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3455823Z     },
+2026-12-04T18:27:16.3455949Z     {
+2026-12-04T18:27:16.3456146Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3456304Z       "line": 419,
+2026-12-04T18:27:16.3456435Z       "column": 44,
+2026-12-04T18:27:16.3456781Z       "token": "round50",
+2026-12-04T18:27:16.3456934Z       "rule": "word-number",
+2026-12-04T18:27:16.3457121Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3457294Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3457424Z     },
+2026-12-04T18:27:16.3457549Z     {
+2026-12-04T18:27:16.3457748Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3457879Z       "line": 453,
+2026-12-04T18:27:16.3458017Z       "column": 8,
+2026-12-04T18:27:16.3458168Z       "token": "narayanan01",
+2026-12-04T18:27:16.3458317Z       "rule": "word-number",
+2026-12-04T18:27:16.3458521Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3458691Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3458815Z     },
+2026-12-04T18:27:16.3458946Z     {
+2026-12-04T18:27:16.3459140Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3459292Z       "line": 453,
+2026-12-04T18:27:16.3459439Z       "column": 20,
+2026-12-04T18:27:16.3459588Z       "token": "round50",
+2026-12-04T18:27:16.3459748Z       "rule": "word-number",
+2026-12-04T18:27:16.3459950Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3460112Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3460248Z     },
+2026-12-04T18:27:16.3460383Z     {
+2026-12-04T18:27:16.3460572Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3460717Z       "line": 521,
+2026-12-04T18:27:16.3460852Z       "column": 8,
+2026-12-04T18:27:16.3461016Z       "token": "narayanan01",
+2026-12-04T18:27:16.3461175Z       "rule": "word-number",
+2026-12-04T18:27:16.3461368Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3461543Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3461888Z     },
+2026-12-04T18:27:16.3462018Z     {
+2026-12-04T18:27:16.3462224Z       "path": "research/NARAYANAN_01_ROUND50.md",
+2026-12-04T18:27:16.3462367Z       "line": 521,
+2026-12-04T18:27:16.3462514Z       "column": 20,
+2026-12-04T18:27:16.3462677Z       "token": "round50",
+2026-12-04T18:27:16.3462829Z       "rule": "word-number",
+2026-12-04T18:27:16.3463042Z       "classification": "recognized-identifier",
+2026-12-04T18:27:16.3463222Z       "reason": "round/module identifier"
+2026-12-04T18:27:16.3463348Z     }
+2026-12-04T18:27:16.3463483Z   ]
+2026-12-04T18:27:16.3463629Z }
+2026-12-04T18:27:16.4086291Z test_code_is_review_candidate_not_prose_verdict (__main__.ProseSpacingTests.test_code_is_review_candidate_not_prose_verdict) ... ok
+2026-12-04T18:27:16.4086978Z test_digest_is_not_a_prose_number (__main__.ProseSpacingTests.test_digest_is_not_a_prose_number) ... ok
+2026-12-04T18:27:16.4404131Z test_every_reported_baseline_occurrence_is_detected (__main__.ProseSpacingTests.test_every_reported_baseline_occurrence_is_detected) ... ok
+2026-12-04T18:27:16.4427799Z test_frozen_exception_exactly_bound (__main__.ProseSpacingTests.test_frozen_exception_exactly_bound) ... ok
+2026-12-04T18:27:16.4429286Z test_frozen_exception_rejects_repaired_or_padded_bytes (__main__.ProseSpacingTests.test_frozen_exception_rejects_repaired_or_padded_bytes) ... ok
+2026-12-04T18:27:16.4429974Z test_generic_number_word_need_not_be_in_dictionary (__main__.ProseSpacingTests.test_generic_number_word_need_not_be_in_dictionary) ... ok
+2026-12-04T18:27:16.4430607Z test_legitimate_identifiers_not_classed_as_prose (__main__.ProseSpacingTests.test_legitimate_identifiers_not_classed_as_prose) ... ok
+2026-12-04T18:27:16.4431234Z test_normal_indices_and_math_symbols_untouched (__main__.ProseSpacingTests.test_normal_indices_and_math_symbols_untouched) ... ok
+2026-12-04T18:27:16.4432097Z test_normal_words_do_not_become_variable_joins (__main__.ProseSpacingTests.test_normal_words_do_not_become_variable_joins) ... ok
+2026-12-04T18:27:16.4432874Z test_quoted_bad_token_stays_visible_without_false_prose_verdict (__main__.ProseSpacingTests.test_quoted_bad_token_stays_visible_without_false_prose_verdict) ... ok
+2026-12-04T18:27:16.4433531Z test_reviewed_variable_suffixes (__main__.ProseSpacingTests.test_reviewed_variable_suffixes) ... ok
+2026-12-04T18:27:16.4434067Z test_scanner_has_no_rewrite_side_effects (__main__.ProseSpacingTests.test_scanner_has_no_rewrite_side_effects) ... ok
+2026-12-04T18:27:16.4434511Z test_url_masks_only_its_own_token (__main__.ProseSpacingTests.test_url_masks_only_its_own_token) ... ok
+2026-12-04T18:27:16.4434521Z 
+2026-12-04T18:27:16.4434746Z ----------------------------------------------------------------------
+2026-12-04T18:27:16.4434888Z Ran 13 tests in 0.034s
+2026-12-04T18:27:16.4434897Z 
+2026-12-04T18:27:16.4435012Z OK
+2026-12-04T18:27:16.5126926Z {
+2026-12-04T18:27:16.5127604Z   "scope": "only the explicitly selected prose files; generic candidates remain for review",
+2026-12-04T18:27:16.5128295Z   "file_sha256": {
+2026-12-04T18:27:16.5129030Z     "research/NARAYANAN_01_ROUND49.md": "c93a54ef430a63c98721a42c106b8744fac69b3c3070cade8bc8f104dc8a2bbe",
+2026-12-04T18:27:16.5130193Z     "research/NARAYANAN_01_ROUND50.md": "968f3226b276e14ea2977be3102452d068442ee350dfe4a93c05c3b2934d4925",
+2026-12-04T18:27:16.5131492Z     "audit/narayanan01/round48/lean_implementation/IMPLEMENTER_REPORT.md": "a27350d4100e6ee9b63c1251cb37e216b23819ed4e3835d618cf664667bf3d49",
+2026-12-04T18:27:16.5133071Z     "research/NARAYANAN_01_ROUND55.md": "628eda9466cc19f1630ee4bf2f353c8a7cdc6307b1f3b3cb93e882956d67976b",
+2026-12-04T18:27:16.5134228Z     "audit/narayanan01/round55/README.md": "20fdf9d82ffe6465915bfb3e2d92e07593daf6da10fffb323755a74c714e967e",
+2026-12-04T18:27:16.5135542Z     "audit/narayanan01/round55/EXECUTION_AND_PUBLICATION.md": "e79aef7ab8ebcc24faf32ecb38c254980f2dfbb411097095c2a712339a258a0d"
+2026-12-04T18:27:16.5136538Z   },
+2026-12-04T18:27:16.5136876Z   "unresolved_prose": [],
+2026-12-04T18:27:16.5137290Z   "review_candidates": [],
+2026-12-04T18:27:16.5137712Z   "bound_frozen_exceptions_used": [
+2026-12-04T18:27:16.5138143Z     {
+2026-12-04T18:27:16.5138468Z       "id": "issue28-26",
+2026-12-04T18:27:16.5138879Z       "read_as": "versus 57",
+2026-12-04T18:27:16.5139536Z       "path": "audit/narayanan01/round48/lean_implementation/IMPLEMENTER_REPORT.md"
+2026-12-04T18:27:16.5140179Z     },
+2026-12-04T18:27:16.5140455Z     {
+2026-12-04T18:27:16.5140772Z       "id": "issue28-27",
+2026-12-04T18:27:16.5141143Z       "read_as": "versus 79",
+2026-12-04T18:27:16.5141888Z       "path": "audit/narayanan01/round48/lean_implementation/IMPLEMENTER_REPORT.md"
+2026-12-04T18:27:16.5142456Z     },
+2026-12-04T18:27:16.5142718Z     {
+2026-12-04T18:27:16.5143023Z       "id": "issue28-28",
+2026-12-04T18:27:16.5143391Z       "read_as": "versus 0-10",
+2026-12-04T18:27:16.5143995Z       "path": "audit/narayanan01/round48/lean_implementation/IMPLEMENTER_REPORT.md"
+2026-12-04T18:27:16.5144651Z     }
+2026-12-04T18:27:16.5144956Z   ],
+2026-12-04T18:27:16.5145299Z   "broken_frozen_exceptions": [],
+2026-12-04T18:27:16.5145756Z   "recognized_identifier_count": 71
+2026-12-04T18:27:16.5146181Z }
+2026-12-04T18:27:16.5254299Z ##[group]Run actions/upload-artifact@v4
+2026-12-04T18:27:16.5254786Z with:
+2026-12-04T18:27:16.5255092Z   name: narayanan-r55-91ca0f4862ae32de2b759689fcfb43e82996e61e
+2026-12-04T18:27:16.5255812Z   path: /tmp/narayanan-r55-fresh
+/tmp/narayanan-r55-controls
+!/tmp/narayanan-r55-fresh/objects
+!/tmp/narayanan-r55-controls/**/__pycache__
+
+2026-12-04T18:27:16.5256431Z   if-no-files-found: warn
+2026-12-04T18:27:16.5256687Z   compression-level: 6
+2026-12-04T18:27:16.5256940Z   overwrite: false
+2026-12-04T18:27:16.5257171Z   include-hidden-files: false
+2026-12-04T18:27:16.5257419Z env:
+2026-12-04T18:27:16.5257688Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-04T18:27:16.5258131Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-04T18:27:16.5258561Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-04T18:27:16.5258956Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-04T18:27:16.5259376Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-04T18:27:16.5259772Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-04T18:27:16.5260106Z ##[endgroup]
+2026-12-04T18:27:16.6994186Z (node:11894) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-04T18:27:16.6995073Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-04T18:27:16.7266275Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-04T18:27:16.7268347Z The least common ancestor is /tmp. This will be the root directory of the artifact
+2026-12-04T18:27:16.7269275Z With the provided path, there will be 140 files uploaded
+2026-12-04T18:27:16.7270371Z Artifact name is valid!
+2026-12-04T18:27:16.7271008Z Root directory input is valid!
+2026-12-04T18:27:16.9654122Z Beginning upload of artifact content to blob storage
+2026-12-04T18:27:17.0904807Z (node:11894) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-04T18:27:17.1192966Z Uploaded bytes 163283
+2026-12-04T18:27:17.1354530Z Finished uploading artifact content to blob storage!
+2026-12-04T18:27:17.1355746Z SHA256 digest of uploaded artifact zip is 356b606e4022ef95ccc3aa9d2ca59e87d8ae93f03caa6f859768fe36158e51d0
+2026-12-04T18:27:17.1357036Z Finalizing artifact upload
+2026-12-04T18:27:17.4930422Z Artifact narayanan-r55-91ca0f4862ae32de2b759689fcfb43e82996e61e.zip successfully finalized. Artifact ID 15874127064
+2026-12-04T18:27:17.4932468Z Artifact narayanan-r55-91ca0f4862ae32de2b759689fcfb43e82996e61e has been successfully uploaded! Final size is 163283 bytes. Artifact ID is 15874127064
+2026-12-04T18:27:17.4938079Z Artifact download URL: https://github.com/hang4309/open-math-research/actions/runs/47397304941/artifacts/15874127064
+2026-12-04T18:27:17.5153733Z Post job cleanup.
+2026-12-04T18:27:17.6415362Z (node:11906) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-04T18:27:17.6416287Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-04T18:27:17.6559834Z Post job cleanup.
+2026-12-04T18:27:17.7602749Z [command]/usr/bin/git version
+2026-12-04T18:27:17.7655621Z git version 2.56.1
+2026-12-04T18:27:17.7702821Z Temporarily overriding HOME='/home/runner/work/_temp/b5500dfa-3a96-4517-b0b0-9483163963d2' before making global git config changes
+2026-12-04T18:27:17.7704126Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T18:27:17.7709080Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-math-research/open-math-research
+2026-12-04T18:27:17.7760518Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T18:27:17.7802944Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T18:27:17.8196339Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T18:27:17.8230501Z http.https://github.com/.extraheader
+2026-12-04T18:27:17.8243462Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-04T18:27:17.8283313Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T18:27:17.8652816Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T18:27:17.8698112Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T18:27:17.9179335Z Cleaning up orphan processes
+2026-12-04T18:27:17.9589278Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

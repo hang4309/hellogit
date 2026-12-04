@@ -1,0 +1,22 @@
+diff --git a/.github/workflows/narayanan-round55.yml b/.github/workflows/narayanan-round55.yml
+index 258becc..c5e20f3 100644
+--- a/.github/workflows/narayanan-round55.yml
++++ b/.github/workflows/narayanan-round55.yml
+@@ -22,7 +22,7 @@ jobs:
+       - uses: leanprover/lean-action@v1
+         with:
+           build: true
+-          build-args: Narayanan55TwoShort
++          build-args: Narayanan54SharedCoreC4
+           test: false
+           lint: false
+           use-mathlib-cache: true
+diff --git a/lakefile.lean b/lakefile.lean
+index b36f8b9..7fe332e 100644
+--- a/lakefile.lean
++++ b/lakefile.lean
+@@ -22,4 +22,3 @@ lean_lib Narayanan51ShiftedRoot
+ lean_lib Narayanan52MixedProfiles
+ lean_lib Narayanan53CoreC4
+ lean_lib Narayanan54SharedCoreC4
+-lean_lib Narayanan55TwoShort

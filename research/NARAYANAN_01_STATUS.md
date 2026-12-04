@@ -32,8 +32,15 @@ seventy-five standard-axiom closures and thirty-eight body prints.
 Production SHA256 is
 7efc67d22f82310f6c034a7470dd64293f5bb16a31abc6bc7e153a8c0568bbbe.
 That local run is attributed to working-tree source hashes, not the
-earlier checkpoint. Exact new remote CI is pending publication here.
-Graph/source geometry and the full auxiliary union remain analytic.
+earlier checkpoint. The complete proof was published as
+2fa296ab8ae478be688e4c6cc256fca1aebe87d0. A minimal forward compatibility
+correction is 91ca0f4862ae32de2b759689fcfb43e82996e61e: all TWELVE
+workflows on that exact SHA actually succeeded. R55 run 47397304941
+and R54 run 47397304892 have independently downloaded and verified
+complete artifacts. R55 has all eight sources matched to HEAD and 109
+successful review assertions; R54 retains its exact frozen inputs and
+has 81. The initial R54 Lake-integrity failure and its correction remain
+preserved. Graph/source geometry and the full auxiliary union remain analytic.
 
 FIRST remaining unbounded profile: actual {4,4,4,e}, C7 root 1, with
 K=W=8/(3A3)>1 and actual old loss>=5/72. No three-short restoration

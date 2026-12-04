@@ -1,0 +1,832 @@
+{
+  "started_utc": "2026-12-04T18:16:34.597184+00:00",
+  "passed": true,
+  "project_objects_initially_empty": true,
+  "discarded_inherited_paths": {
+    "LEAN_PATH": null,
+    "LEAN_SRC_PATH": null
+  },
+  "expected_source_compile_count": 8,
+  "expected_modules": [
+    "Narayanan50CoupledRestoration",
+    "Narayanan51ShiftedRoot",
+    "Narayanan52MixedProfiles",
+    "Narayanan53CoreC4",
+    "Narayanan54SharedCoreC4",
+    "Narayanan55TwoShort",
+    "IndependentDefinitions",
+    "FrozenContract"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/open-math-research/open-math-research",
+      "LEAN_PATH": null,
+      "LEAN_SRC_PATH": null,
+      "started_utc": "2026-12-04T18:16:34.597229+00:00",
+      "completed_utc": "2026-12-04T18:16:34.599110+00:00",
+      "returncode": 0,
+      "stdout_sha256": "cf73c22f576c3a502f7cc47ec57953d6ab4337e4e1b67f61a58f702599117982",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=normal"
+      ],
+      "cwd": "/home/runner/work/open-math-research/open-math-research",
+      "LEAN_PATH": null,
+      "LEAN_SRC_PATH": null,
+      "started_utc": "2026-12-04T18:16:34.599263+00:00",
+      "completed_utc": "2026-12-04T18:16:34.868916+00:00",
+      "returncode": 0,
+      "stdout_sha256": "b1e380477450b4211c43c262334cb49d5fed7caa2e5fbd0b77ba4c46a5b5d077",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/open-math-research/open-math-research",
+      "LEAN_PATH": null,
+      "LEAN_SRC_PATH": null,
+      "started_utc": "2026-12-04T18:16:34.870536+00:00",
+      "completed_utc": "2026-12-04T18:16:34.910249+00:00",
+      "returncode": 0,
+      "stdout_sha256": "01f8629898949bce2261924a9749745e5434241a5957e710f418ad7aff6dc7a2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+        "--print-prefix"
+      ],
+      "cwd": "/home/runner/work/open-math-research/open-math-research",
+      "LEAN_PATH": null,
+      "LEAN_SRC_PATH": null,
+      "started_utc": "2026-12-04T18:16:34.910570+00:00",
+      "completed_utc": "2026-12-04T18:16:34.949901+00:00",
+      "returncode": 0,
+      "stdout_sha256": "c4323cfd14746c5572d8dde11f97c518b0c87acb336aa63ca2b5d010fbfe9d2d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/open-math-research/open-math-research/.lake/packages/mathlib",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/open-math-research/open-math-research",
+      "LEAN_PATH": null,
+      "LEAN_SRC_PATH": null,
+      "started_utc": "2026-12-04T18:16:34.950220+00:00",
+      "completed_utc": "2026-12-04T18:16:34.952093+00:00",
+      "returncode": 0,
+      "stdout_sha256": "3d006877f3a4ba74e3d140cf9b43f17d3f50f957bdcb7c349d93d374cd25adc9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/open-math-research/open-math-research/.lake/packages/plausible",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/open-math-research/open-math-research",
+      "LEAN_PATH": null,
+      "LEAN_SRC_PATH": null,
+      "started_utc": "2026-12-04T18:16:34.952574+00:00",
+      "completed_utc": "2026-12-04T18:16:34.954148+00:00",
+      "returncode": 0,
+      "stdout_sha256": "e681ed72c87e30a518c4ed2905580cc81328b25469126ff15757fdc0db3088e0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/open-math-research/open-math-research/.lake/packages/LeanSearchClient",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/open-math-research/open-math-research",
+      "LEAN_PATH": null,
+      "LEAN_SRC_PATH": null,
+      "started_utc": "2026-12-04T18:16:34.954424+00:00",
+      "completed_utc": "2026-12-04T18:16:34.955873+00:00",
+      "returncode": 0,
+      "stdout_sha256": "8288e41d0bfdc402575961462a1cad70204708030801e1a6ddf5513dcc2220d0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/open-math-research/open-math-research/.lake/packages/importGraph",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/open-math-research/open-math-research",
+      "LEAN_PATH": null,
+      "LEAN_SRC_PATH": null,
+      "started_utc": "2026-12-04T18:16:34.956112+00:00",
+      "completed_utc": "2026-12-04T18:16:34.957526+00:00",
+      "returncode": 0,
+      "stdout_sha256": "df7e26706ddbc1a1bc56074f21e97e83ff279f023a2a00baed09cf5006ba8e80",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/open-math-research/open-math-research/.lake/packages/proofwidgets",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/open-math-research/open-math-research",
+      "LEAN_PATH": null,
+      "LEAN_SRC_PATH": null,
+      "started_utc": "2026-12-04T18:16:34.957738+00:00",
+      "completed_utc": "2026-12-04T18:16:34.959095+00:00",
+      "returncode": 0,
+      "stdout_sha256": "1fcb0d49006f641cb16bed74616d5a5d06564c8835cca0af67d2498bfdfddd07",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/open-math-research/open-math-research/.lake/packages/aesop",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/open-math-research/open-math-research",
+      "LEAN_PATH": null,
+      "LEAN_SRC_PATH": null,
+      "started_utc": "2026-12-04T18:16:34.959305+00:00",
+      "completed_utc": "2026-12-04T18:16:34.960711+00:00",
+      "returncode": 0,
+      "stdout_sha256": "d147546febce00624db2f23a1bacf24d98e04af3b3a9dab882c8c57deb20e314",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/open-math-research/open-math-research/.lake/packages/Qq",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/open-math-research/open-math-research",
+      "LEAN_PATH": null,
+      "LEAN_SRC_PATH": null,
+      "started_utc": "2026-12-04T18:16:34.960943+00:00",
+      "completed_utc": "2026-12-04T18:16:34.962276+00:00",
+      "returncode": 0,
+      "stdout_sha256": "f5580dc0a66b5a6311f631179e77d240ed8c059a0bd03c3a936783b025d61f39",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/open-math-research/open-math-research/.lake/packages/batteries",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/open-math-research/open-math-research",
+      "LEAN_PATH": null,
+      "LEAN_SRC_PATH": null,
+      "started_utc": "2026-12-04T18:16:34.962509+00:00",
+      "completed_utc": "2026-12-04T18:16:34.963864+00:00",
+      "returncode": 0,
+      "stdout_sha256": "7cbc33e46fc7810427a38fc953042416e2371e783ca598cf20252e33fe77a3f4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/open-math-research/open-math-research/.lake/packages/Cli",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/open-math-research/open-math-research",
+      "LEAN_PATH": null,
+      "LEAN_SRC_PATH": null,
+      "started_utc": "2026-12-04T18:16:34.964085+00:00",
+      "completed_utc": "2026-12-04T18:16:34.965404+00:00",
+      "returncode": 0,
+      "stdout_sha256": "90b85933cdd2bcc6a0e109e011faa17eaf18affec1d8d657064f9aa4aca86b6e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "HEAD:Narayanan50CoupledRestoration.lean"
+      ],
+      "cwd": "/home/runner/work/open-math-research/open-math-research",
+      "LEAN_PATH": "/tmp/narayanan-r55-fresh/objects:/home/runner/work/open-math-research/open-math-research/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean",
+      "LEAN_SRC_PATH": null,
+      "started_utc": "2026-12-04T18:16:34.970061+00:00",
+      "completed_utc": "2026-12-04T18:16:34.971730+00:00",
+      "returncode": 0,
+      "stdout_sha256": "33f9219e738025636eef088a2c17fbb5e99e22ce9401c6d1afef6b6bf7522c19",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "HEAD:Narayanan51ShiftedRoot.lean"
+      ],
+      "cwd": "/home/runner/work/open-math-research/open-math-research",
+      "LEAN_PATH": "/tmp/narayanan-r55-fresh/objects:/home/runner/work/open-math-research/open-math-research/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean",
+      "LEAN_SRC_PATH": null,
+      "started_utc": "2026-12-04T18:16:34.971879+00:00",
+      "completed_utc": "2026-12-04T18:16:34.973636+00:00",
+      "returncode": 0,
+      "stdout_sha256": "c32e7e37bcfebb070dbbabbf6624df4e3a65a483f7d0805fc54e64da397be28d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "HEAD:Narayanan52MixedProfiles.lean"
+      ],
+      "cwd": "/home/runner/work/open-math-research/open-math-research",
+      "LEAN_PATH": "/tmp/narayanan-r55-fresh/objects:/home/runner/work/open-math-research/open-math-research/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean",
+      "LEAN_SRC_PATH": null,
+      "started_utc": "2026-12-04T18:16:34.973780+00:00",
+      "completed_utc": "2026-12-04T18:16:34.975485+00:00",
+      "returncode": 0,
+      "stdout_sha256": "d0a373550abae8ba446235d80c060743d1608089fe520e28d826d4efda21450c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "HEAD:Narayanan53CoreC4.lean"
+      ],
+      "cwd": "/home/runner/work/open-math-research/open-math-research",
+      "LEAN_PATH": "/tmp/narayanan-r55-fresh/objects:/home/runner/work/open-math-research/open-math-research/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean",
+      "LEAN_SRC_PATH": null,
+      "started_utc": "2026-12-04T18:16:34.975632+00:00",
+      "completed_utc": "2026-12-04T18:16:34.977457+00:00",
+      "returncode": 0,
+      "stdout_sha256": "03c60aba943dd8363663c4d1bef77eb97d3403c439e801127b83d650e93dfd18",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "HEAD:Narayanan54SharedCoreC4.lean"
+      ],
+      "cwd": "/home/runner/work/open-math-research/open-math-research",
+      "LEAN_PATH": "/tmp/narayanan-r55-fresh/objects:/home/runner/work/open-math-research/open-math-research/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean",
+      "LEAN_SRC_PATH": null,
+      "started_utc": "2026-12-04T18:16:34.977602+00:00",
+      "completed_utc": "2026-12-04T18:16:34.979325+00:00",
+      "returncode": 0,
+      "stdout_sha256": "e2c9741e073f33cdcb0d6084d1f0d28bb717a87e82de5335f653944707a10790",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "HEAD:Narayanan55TwoShort.lean"
+      ],
+      "cwd": "/home/runner/work/open-math-research/open-math-research",
+      "LEAN_PATH": "/tmp/narayanan-r55-fresh/objects:/home/runner/work/open-math-research/open-math-research/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean",
+      "LEAN_SRC_PATH": null,
+      "started_utc": "2026-12-04T18:16:34.979536+00:00",
+      "completed_utc": "2026-12-04T18:16:34.981160+00:00",
+      "returncode": 0,
+      "stdout_sha256": "7efc67d22f82310f6c034a7470dd64293f5bb16a31abc6bc7e153a8c0568bbbe",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "HEAD:audit/narayanan01/round55/formal_contract/IndependentDefinitions.lean"
+      ],
+      "cwd": "/home/runner/work/open-math-research/open-math-research",
+      "LEAN_PATH": "/tmp/narayanan-r55-fresh/objects:/home/runner/work/open-math-research/open-math-research/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean",
+      "LEAN_SRC_PATH": null,
+      "started_utc": "2026-12-04T18:16:34.981319+00:00",
+      "completed_utc": "2026-12-04T18:16:34.982992+00:00",
+      "returncode": 0,
+      "stdout_sha256": "588a2a6438cf7fbae529ea3ee03491dbeb17b6428eedeac94f6071151efaa2c3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "HEAD:audit/narayanan01/round55/formal_contract/FrozenContract.lean"
+      ],
+      "cwd": "/home/runner/work/open-math-research/open-math-research",
+      "LEAN_PATH": "/tmp/narayanan-r55-fresh/objects:/home/runner/work/open-math-research/open-math-research/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean",
+      "LEAN_SRC_PATH": null,
+      "started_utc": "2026-12-04T18:16:34.983136+00:00",
+      "completed_utc": "2026-12-04T18:16:34.984836+00:00",
+      "returncode": 0,
+      "stdout_sha256": "11d8bab8cc06587fea592e2cb64351b5ae3b3501f68d76e4336e77269a125794",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+        "-o",
+        "/tmp/narayanan-r55-fresh/objects/Narayanan50CoupledRestoration.olean",
+        "/tmp/narayanan-r55-fresh/sources/Narayanan50CoupledRestoration.lean"
+      ],
+      "cwd": "/tmp/narayanan-r55-fresh/sources",
+      "LEAN_PATH": "/tmp/narayanan-r55-fresh/objects:/home/runner/work/open-math-research/open-math-research/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean",
+      "LEAN_SRC_PATH": null,
+      "started_utc": "2026-12-04T18:16:34.985837+00:00",
+      "completed_utc": "2026-12-04T18:16:36.714677+00:00",
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+        "-o",
+        "/tmp/narayanan-r55-fresh/objects/Narayanan51ShiftedRoot.olean",
+        "/tmp/narayanan-r55-fresh/sources/Narayanan51ShiftedRoot.lean"
+      ],
+      "cwd": "/tmp/narayanan-r55-fresh/sources",
+      "LEAN_PATH": "/tmp/narayanan-r55-fresh/objects:/home/runner/work/open-math-research/open-math-research/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean",
+      "LEAN_SRC_PATH": null,
+      "started_utc": "2026-12-04T18:16:36.714896+00:00",
+      "completed_utc": "2026-12-04T18:16:38.591951+00:00",
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+        "-o",
+        "/tmp/narayanan-r55-fresh/objects/Narayanan52MixedProfiles.olean",
+        "/tmp/narayanan-r55-fresh/sources/Narayanan52MixedProfiles.lean"
+      ],
+      "cwd": "/tmp/narayanan-r55-fresh/sources",
+      "LEAN_PATH": "/tmp/narayanan-r55-fresh/objects:/home/runner/work/open-math-research/open-math-research/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean",
+      "LEAN_SRC_PATH": null,
+      "started_utc": "2026-12-04T18:16:38.592170+00:00",
+      "completed_utc": "2026-12-04T18:16:41.930053+00:00",
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+        "-o",
+        "/tmp/narayanan-r55-fresh/objects/Narayanan53CoreC4.olean",
+        "/tmp/narayanan-r55-fresh/sources/Narayanan53CoreC4.lean"
+      ],
+      "cwd": "/tmp/narayanan-r55-fresh/sources",
+      "LEAN_PATH": "/tmp/narayanan-r55-fresh/objects:/home/runner/work/open-math-research/open-math-research/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean",
+      "LEAN_SRC_PATH": null,
+      "started_utc": "2026-12-04T18:16:41.930267+00:00",
+      "completed_utc": "2026-12-04T18:16:50.530681+00:00",
+      "returncode": 0,
+      "stdout_sha256": "d61539512d0b6f98c34fec4b6297ac7130912c1f285246012b7efa656511917f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+        "-o",
+        "/tmp/narayanan-r55-fresh/objects/Narayanan54SharedCoreC4.olean",
+        "/tmp/narayanan-r55-fresh/sources/Narayanan54SharedCoreC4.lean"
+      ],
+      "cwd": "/tmp/narayanan-r55-fresh/sources",
+      "LEAN_PATH": "/tmp/narayanan-r55-fresh/objects:/home/runner/work/open-math-research/open-math-research/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean",
+      "LEAN_SRC_PATH": null,
+      "started_utc": "2026-12-04T18:16:50.530867+00:00",
+      "completed_utc": "2026-12-04T18:16:59.474471+00:00",
+      "returncode": 0,
+      "stdout_sha256": "d8fc014f8acbb01dbe0bce5245746c70c8f4c33825e492ab377256c7fe950427",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+        "-o",
+        "/tmp/narayanan-r55-fresh/objects/Narayanan55TwoShort.olean",
+        "/tmp/narayanan-r55-fresh/sources/Narayanan55TwoShort.lean"
+      ],
+      "cwd": "/tmp/narayanan-r55-fresh/sources",
+      "LEAN_PATH": "/tmp/narayanan-r55-fresh/objects:/home/runner/work/open-math-research/open-math-research/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean",
+      "LEAN_SRC_PATH": null,
+      "started_utc": "2026-12-04T18:16:59.474660+00:00",
+      "completed_utc": "2026-12-04T18:17:03.928092+00:00",
+      "returncode": 0,
+      "stdout_sha256": "0b896835450cefa4550f1f84268c496282f1552b8c85375f63b0af104af9c85d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+        "-o",
+        "/tmp/narayanan-r55-fresh/objects/IndependentDefinitions.olean",
+        "/tmp/narayanan-r55-fresh/sources/IndependentDefinitions.lean"
+      ],
+      "cwd": "/tmp/narayanan-r55-fresh/sources",
+      "LEAN_PATH": "/tmp/narayanan-r55-fresh/objects:/home/runner/work/open-math-research/open-math-research/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean",
+      "LEAN_SRC_PATH": null,
+      "started_utc": "2026-12-04T18:17:03.928280+00:00",
+      "completed_utc": "2026-12-04T18:17:05.407911+00:00",
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+        "-o",
+        "/tmp/narayanan-r55-fresh/objects/FrozenContract.olean",
+        "/tmp/narayanan-r55-fresh/sources/FrozenContract.lean"
+      ],
+      "cwd": "/tmp/narayanan-r55-fresh/sources",
+      "LEAN_PATH": "/tmp/narayanan-r55-fresh/objects:/home/runner/work/open-math-research/open-math-research/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean",
+      "LEAN_SRC_PATH": null,
+      "started_utc": "2026-12-04T18:17:05.408124+00:00",
+      "completed_utc": "2026-12-04T18:17:07.078946+00:00",
+      "returncode": 0,
+      "stdout_sha256": "114a67808abba0ecb0e90b53838bd2d8ee5a251f12204c96216b714e3996108e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "/home/runner/work/open-math-research/open-math-research/audit/narayanan01/round55/formal_contract/check_axioms.py",
+        "--stdout",
+        "/tmp/narayanan-r55-fresh/08_FrozenContract.stdout.txt",
+        "--command",
+        "/tmp/narayanan-r55-fresh/08_FrozenContract.command.json",
+        "--output",
+        "/tmp/narayanan-r55-fresh/axiom_audit.json"
+      ],
+      "cwd": "/home/runner/work/open-math-research/open-math-research",
+      "LEAN_PATH": "/tmp/narayanan-r55-fresh/objects:/home/runner/work/open-math-research/open-math-research/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean",
+      "LEAN_SRC_PATH": null,
+      "started_utc": "2026-12-04T18:17:07.079167+00:00",
+      "completed_utc": "2026-12-04T18:17:07.143333+00:00",
+      "returncode": 0,
+      "stdout_sha256": "4f054a5bc83b3146ce7bbfc65d8929068f1b945ecd1d98bf6dad1f1eb58a2a19",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/open-math-research/open-math-research",
+      "LEAN_PATH": "/tmp/narayanan-r55-fresh/objects:/home/runner/work/open-math-research/open-math-research/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean",
+      "LEAN_SRC_PATH": null,
+      "started_utc": "2026-12-04T18:17:07.144015+00:00",
+      "completed_utc": "2026-12-04T18:17:07.145640+00:00",
+      "returncode": 0,
+      "stdout_sha256": "cf73c22f576c3a502f7cc47ec57953d6ab4337e4e1b67f61a58f702599117982",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "scope": "Twelve new and seven inherited definition bodies, nineteen rfl checks, nine complete theorem types, 75 standard-axiom closures; no graph theorem or arbitrary-graph conjecture.",
+  "git_head_before": "2fa296ab8ae478be688e4c6cc256fca1aebe87d0",
+  "git_worktree_status_before": "?? .lake/\n",
+  "commit_attribution_limit": "Verification compiles the saved working-tree bytes. A source is attributable to HEAD only where its separately recorded HEAD blob hash matches its snapshot hash.",
+  "freeze_receipt_sha256": "5c45ef4d6f2cbf303ed5b2cb4186aed345d366ac1652507898e735b1b9245a73",
+  "frozen_input_hashes": {
+    "audit/narayanan01/round55/formal_contract/public_spec_approved.md": {
+      "expected": "7b29a95ede01584c9a367887f8e2c53aa1aa46abb2f1f8c33e8078b2dd597fb0",
+      "actual": "7b29a95ede01584c9a367887f8e2c53aa1aa46abb2f1f8c33e8078b2dd597fb0"
+    },
+    "audit/narayanan01/round55/formal_contract/approval_handoff_receipt.json": {
+      "expected": "d2b466f77cfc6b3a5583add866db50b25e108c81456cf43f9e8e2e17b4b08644",
+      "actual": "d2b466f77cfc6b3a5583add866db50b25e108c81456cf43f9e8e2e17b4b08644"
+    },
+    "audit/narayanan01/round55/formal_contract/IndependentDefinitions.lean": {
+      "expected": "588a2a6438cf7fbae529ea3ee03491dbeb17b6428eedeac94f6071151efaa2c3",
+      "actual": "588a2a6438cf7fbae529ea3ee03491dbeb17b6428eedeac94f6071151efaa2c3"
+    },
+    "audit/narayanan01/round55/formal_contract/FrozenContract.lean": {
+      "expected": "11d8bab8cc06587fea592e2cb64351b5ae3b3501f68d76e4336e77269a125794",
+      "actual": "11d8bab8cc06587fea592e2cb64351b5ae3b3501f68d76e4336e77269a125794"
+    },
+    "audit/narayanan01/round55/formal_contract/ExpectedTypesSyntax.lean": {
+      "expected": "5c21d3ae37923dec2485185437e1baf1aa3bd4552032cf45007b36a1d2ecfa6a",
+      "actual": "5c21d3ae37923dec2485185437e1baf1aa3bd4552032cf45007b36a1d2ecfa6a"
+    },
+    "audit/narayanan01/round55/formal_contract/InheritedBodySyntax.lean": {
+      "expected": "9a8f964379a585f0c7367f948a87612d160f2cf805487988f58c427d26500d30",
+      "actual": "9a8f964379a585f0c7367f948a87612d160f2cf805487988f58c427d26500d30"
+    },
+    "audit/narayanan01/round55/formal_contract/expected_declarations.json": {
+      "expected": "ed918d842c5537787953d6a1a5911c2f2461cb4efae9e31d1c5f8193c50a5a29",
+      "actual": "ed918d842c5537787953d6a1a5911c2f2461cb4efae9e31d1c5f8193c50a5a29"
+    },
+    "audit/narayanan01/round55/formal_contract/contract_transcription_check.json": {
+      "expected": "5dde5e2f06ca65959a93242937378962c2f5205016021e5c7b4fe0074833df90",
+      "actual": "5dde5e2f06ca65959a93242937378962c2f5205016021e5c7b4fe0074833df90"
+    },
+    "audit/narayanan01/round55/formal_contract/check_axioms.py": {
+      "expected": "24258b96f0dc969e95140ebe9ebae2dd553b07b1a65afd7592a33208b4373b73",
+      "actual": "24258b96f0dc969e95140ebe9ebae2dd553b07b1a65afd7592a33208b4373b73"
+    },
+    "audit/narayanan01/round55/formal_contract/checker_controls.json": {
+      "expected": "920e61fe24a95213debfb3068bcacfbc13c8b4acce9f94132d6f52b4eab0f3b3",
+      "actual": "920e61fe24a95213debfb3068bcacfbc13c8b4acce9f94132d6f52b4eab0f3b3"
+    },
+    "audit/narayanan01/round55/formal_contract/run_verification.py": {
+      "expected": "fef424c4f454fe70afdcd2da4a7c9997c9cc3df0039f1e6663ae127e47e35509",
+      "actual": "fef424c4f454fe70afdcd2da4a7c9997c9cc3df0039f1e6663ae127e47e35509"
+    },
+    "audit/narayanan01/round55/formal_contract/lakefile_at_freeze.txt": {
+      "expected": "1c0fcb9e55a75661c6e4c51c7e1a884fbece7cf0a5f58848b8b2d9aa85ffd527",
+      "actual": "1c0fcb9e55a75661c6e4c51c7e1a884fbece7cf0a5f58848b8b2d9aa85ffd527"
+    },
+    "Narayanan50CoupledRestoration.lean": {
+      "expected": "33f9219e738025636eef088a2c17fbb5e99e22ce9401c6d1afef6b6bf7522c19",
+      "actual": "33f9219e738025636eef088a2c17fbb5e99e22ce9401c6d1afef6b6bf7522c19"
+    },
+    "Narayanan51ShiftedRoot.lean": {
+      "expected": "c32e7e37bcfebb070dbbabbf6624df4e3a65a483f7d0805fc54e64da397be28d",
+      "actual": "c32e7e37bcfebb070dbbabbf6624df4e3a65a483f7d0805fc54e64da397be28d"
+    },
+    "Narayanan52MixedProfiles.lean": {
+      "expected": "d0a373550abae8ba446235d80c060743d1608089fe520e28d826d4efda21450c",
+      "actual": "d0a373550abae8ba446235d80c060743d1608089fe520e28d826d4efda21450c"
+    },
+    "Narayanan53CoreC4.lean": {
+      "expected": "03c60aba943dd8363663c4d1bef77eb97d3403c439e801127b83d650e93dfd18",
+      "actual": "03c60aba943dd8363663c4d1bef77eb97d3403c439e801127b83d650e93dfd18"
+    },
+    "Narayanan54SharedCoreC4.lean": {
+      "expected": "e2c9741e073f33cdcb0d6084d1f0d28bb717a87e82de5335f653944707a10790",
+      "actual": "e2c9741e073f33cdcb0d6084d1f0d28bb717a87e82de5335f653944707a10790"
+    },
+    "Narayanan01.lean": {
+      "expected": "7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9",
+      "actual": "7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9"
+    },
+    "Main.lean": {
+      "expected": "97c41d8e7796901625fdc3861a4ef481d466f51ad61a018db3839b51938bc6f7",
+      "actual": "97c41d8e7796901625fdc3861a4ef481d466f51ad61a018db3839b51938bc6f7"
+    },
+    "lean-toolchain": {
+      "expected": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+      "actual": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+    },
+    "lake-manifest.json": {
+      "expected": "3837846c821d2c9c1497a26a6c047801c314e6e41ff255e1c1858c27f7092249",
+      "actual": "3837846c821d2c9c1497a26a6c047801c314e6e41ff255e1c1858c27f7092249"
+    },
+    "audit/narayanan01/round55/PUBLIC_SPEC.md": {
+      "expected": "7b29a95ede01584c9a367887f8e2c53aa1aa46abb2f1f8c33e8078b2dd597fb0",
+      "actual": "7b29a95ede01584c9a367887f8e2c53aa1aa46abb2f1f8c33e8078b2dd597fb0"
+    }
+  },
+  "lean_binary": "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+  "lean_binary_sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "dependency_inventory": [
+    {
+      "name": "mathlib",
+      "expected_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "actual_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "matches": true,
+      "build": "/home/runner/work/open-math-research/open-math-research/.lake/packages/mathlib/.lake/build/lib/lean",
+      "build_exists": true,
+      "unexpected_project_objects": []
+    },
+    {
+      "name": "plausible",
+      "expected_revision": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+      "actual_revision": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+      "matches": true,
+      "build": "/home/runner/work/open-math-research/open-math-research/.lake/packages/plausible/.lake/build/lib/lean",
+      "build_exists": true,
+      "unexpected_project_objects": []
+    },
+    {
+      "name": "LeanSearchClient",
+      "expected_revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+      "actual_revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+      "matches": true,
+      "build": "/home/runner/work/open-math-research/open-math-research/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+      "build_exists": true,
+      "unexpected_project_objects": []
+    },
+    {
+      "name": "importGraph",
+      "expected_revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+      "actual_revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+      "matches": true,
+      "build": "/home/runner/work/open-math-research/open-math-research/.lake/packages/importGraph/.lake/build/lib/lean",
+      "build_exists": true,
+      "unexpected_project_objects": []
+    },
+    {
+      "name": "proofwidgets",
+      "expected_revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+      "actual_revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+      "matches": true,
+      "build": "/home/runner/work/open-math-research/open-math-research/.lake/packages/proofwidgets/.lake/build/lib/lean",
+      "build_exists": true,
+      "unexpected_project_objects": []
+    },
+    {
+      "name": "aesop",
+      "expected_revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+      "actual_revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+      "matches": true,
+      "build": "/home/runner/work/open-math-research/open-math-research/.lake/packages/aesop/.lake/build/lib/lean",
+      "build_exists": true,
+      "unexpected_project_objects": []
+    },
+    {
+      "name": "Qq",
+      "expected_revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+      "actual_revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+      "matches": true,
+      "build": "/home/runner/work/open-math-research/open-math-research/.lake/packages/Qq/.lake/build/lib/lean",
+      "build_exists": true,
+      "unexpected_project_objects": []
+    },
+    {
+      "name": "batteries",
+      "expected_revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+      "actual_revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+      "matches": true,
+      "build": "/home/runner/work/open-math-research/open-math-research/.lake/packages/batteries/.lake/build/lib/lean",
+      "build_exists": true,
+      "unexpected_project_objects": []
+    },
+    {
+      "name": "Cli",
+      "expected_revision": "50810f72af7618bee62fe9800dc26e806c188703",
+      "actual_revision": "50810f72af7618bee62fe9800dc26e806c188703",
+      "matches": true,
+      "build": "/home/runner/work/open-math-research/open-math-research/.lake/packages/Cli/.lake/build/lib/lean",
+      "build_exists": false,
+      "unexpected_project_objects": []
+    }
+  ],
+  "all_nine_dependency_manifest_pins_match": true,
+  "unexpected_project_objects_in_core": [],
+  "excluded_project_build_paths": [
+    "/home/runner/work/open-math-research/open-math-research/.lake/build/lib/lean",
+    "/home/runner/work/open-math-research/open-math-research/.lake/build/lib/lean"
+  ],
+  "LEAN_PATH": "/tmp/narayanan-r55-fresh/objects:/home/runner/work/open-math-research/open-math-research/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/open-math-research/open-math-research/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean",
+  "expected_implementation_sha256": "7efc67d22f82310f6c034a7470dd64293f5bb16a31abc6bc7e153a8c0568bbbe",
+  "implementation_forbidden_tokens": [],
+  "implementation_sensitive_constructs": [],
+  "implementation_imports": [
+    "Narayanan54SharedCoreC4"
+  ],
+  "source_sha256_before": {
+    "Narayanan50CoupledRestoration": "33f9219e738025636eef088a2c17fbb5e99e22ce9401c6d1afef6b6bf7522c19",
+    "Narayanan51ShiftedRoot": "c32e7e37bcfebb070dbbabbf6624df4e3a65a483f7d0805fc54e64da397be28d",
+    "Narayanan52MixedProfiles": "d0a373550abae8ba446235d80c060743d1608089fe520e28d826d4efda21450c",
+    "Narayanan53CoreC4": "03c60aba943dd8363663c4d1bef77eb97d3403c439e801127b83d650e93dfd18",
+    "Narayanan54SharedCoreC4": "e2c9741e073f33cdcb0d6084d1f0d28bb717a87e82de5335f653944707a10790",
+    "Narayanan55TwoShort": "7efc67d22f82310f6c034a7470dd64293f5bb16a31abc6bc7e153a8c0568bbbe",
+    "IndependentDefinitions": "588a2a6438cf7fbae529ea3ee03491dbeb17b6428eedeac94f6071151efaa2c3",
+    "FrozenContract": "11d8bab8cc06587fea592e2cb64351b5ae3b3501f68d76e4336e77269a125794"
+  },
+  "source_head_attribution": {
+    "Narayanan50CoupledRestoration": {
+      "path": "Narayanan50CoupledRestoration.lean",
+      "head_blob_present": true,
+      "head_blob_sha256": "33f9219e738025636eef088a2c17fbb5e99e22ce9401c6d1afef6b6bf7522c19",
+      "working_tree_sha256": "33f9219e738025636eef088a2c17fbb5e99e22ce9401c6d1afef6b6bf7522c19",
+      "matches_HEAD": true
+    },
+    "Narayanan51ShiftedRoot": {
+      "path": "Narayanan51ShiftedRoot.lean",
+      "head_blob_present": true,
+      "head_blob_sha256": "c32e7e37bcfebb070dbbabbf6624df4e3a65a483f7d0805fc54e64da397be28d",
+      "working_tree_sha256": "c32e7e37bcfebb070dbbabbf6624df4e3a65a483f7d0805fc54e64da397be28d",
+      "matches_HEAD": true
+    },
+    "Narayanan52MixedProfiles": {
+      "path": "Narayanan52MixedProfiles.lean",
+      "head_blob_present": true,
+      "head_blob_sha256": "d0a373550abae8ba446235d80c060743d1608089fe520e28d826d4efda21450c",
+      "working_tree_sha256": "d0a373550abae8ba446235d80c060743d1608089fe520e28d826d4efda21450c",
+      "matches_HEAD": true
+    },
+    "Narayanan53CoreC4": {
+      "path": "Narayanan53CoreC4.lean",
+      "head_blob_present": true,
+      "head_blob_sha256": "03c60aba943dd8363663c4d1bef77eb97d3403c439e801127b83d650e93dfd18",
+      "working_tree_sha256": "03c60aba943dd8363663c4d1bef77eb97d3403c439e801127b83d650e93dfd18",
+      "matches_HEAD": true
+    },
+    "Narayanan54SharedCoreC4": {
+      "path": "Narayanan54SharedCoreC4.lean",
+      "head_blob_present": true,
+      "head_blob_sha256": "e2c9741e073f33cdcb0d6084d1f0d28bb717a87e82de5335f653944707a10790",
+      "working_tree_sha256": "e2c9741e073f33cdcb0d6084d1f0d28bb717a87e82de5335f653944707a10790",
+      "matches_HEAD": true
+    },
+    "Narayanan55TwoShort": {
+      "path": "Narayanan55TwoShort.lean",
+      "head_blob_present": true,
+      "head_blob_sha256": "7efc67d22f82310f6c034a7470dd64293f5bb16a31abc6bc7e153a8c0568bbbe",
+      "working_tree_sha256": "7efc67d22f82310f6c034a7470dd64293f5bb16a31abc6bc7e153a8c0568bbbe",
+      "matches_HEAD": true
+    },
+    "IndependentDefinitions": {
+      "path": "audit/narayanan01/round55/formal_contract/IndependentDefinitions.lean",
+      "head_blob_present": true,
+      "head_blob_sha256": "588a2a6438cf7fbae529ea3ee03491dbeb17b6428eedeac94f6071151efaa2c3",
+      "working_tree_sha256": "588a2a6438cf7fbae529ea3ee03491dbeb17b6428eedeac94f6071151efaa2c3",
+      "matches_HEAD": true
+    },
+    "FrozenContract": {
+      "path": "audit/narayanan01/round55/formal_contract/FrozenContract.lean",
+      "head_blob_present": true,
+      "head_blob_sha256": "11d8bab8cc06587fea592e2cb64351b5ae3b3501f68d76e4336e77269a125794",
+      "working_tree_sha256": "11d8bab8cc06587fea592e2cb64351b5ae3b3501f68d76e4336e77269a125794",
+      "matches_HEAD": true
+    }
+  },
+  "lakefile_sha256_at_execution": "4c7858a7bcdfe23f7e1f82a75cd1751776ea5084e68a35ab0b3069b997196f68",
+  "snapshot_sha256": {
+    "Narayanan52MixedProfiles.lean": "d0a373550abae8ba446235d80c060743d1608089fe520e28d826d4efda21450c",
+    "Narayanan50CoupledRestoration.lean": "33f9219e738025636eef088a2c17fbb5e99e22ce9401c6d1afef6b6bf7522c19",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "FrozenContract.lean": "11d8bab8cc06587fea592e2cb64351b5ae3b3501f68d76e4336e77269a125794",
+    "Narayanan53CoreC4.lean": "03c60aba943dd8363663c4d1bef77eb97d3403c439e801127b83d650e93dfd18",
+    "Narayanan51ShiftedRoot.lean": "c32e7e37bcfebb070dbbabbf6624df4e3a65a483f7d0805fc54e64da397be28d",
+    "Narayanan55TwoShort.lean": "7efc67d22f82310f6c034a7470dd64293f5bb16a31abc6bc7e153a8c0568bbbe",
+    "lake-manifest.json": "3837846c821d2c9c1497a26a6c047801c314e6e41ff255e1c1858c27f7092249",
+    "Narayanan54SharedCoreC4.lean": "e2c9741e073f33cdcb0d6084d1f0d28bb717a87e82de5335f653944707a10790",
+    "lakefile.lean": "4c7858a7bcdfe23f7e1f82a75cd1751776ea5084e68a35ab0b3069b997196f68",
+    "IndependentDefinitions.lean": "588a2a6438cf7fbae529ea3ee03491dbeb17b6428eedeac94f6071151efaa2c3",
+    "frozen_contract/check_axioms.py": "24258b96f0dc969e95140ebe9ebae2dd553b07b1a65afd7592a33208b4373b73",
+    "frozen_contract/InheritedBodySyntax.lean": "9a8f964379a585f0c7367f948a87612d160f2cf805487988f58c427d26500d30",
+    "frozen_contract/FrozenContract.lean": "11d8bab8cc06587fea592e2cb64351b5ae3b3501f68d76e4336e77269a125794",
+    "frozen_contract/approval_handoff_receipt.json": "d2b466f77cfc6b3a5583add866db50b25e108c81456cf43f9e8e2e17b4b08644",
+    "frozen_contract/checker_controls.json": "920e61fe24a95213debfb3068bcacfbc13c8b4acce9f94132d6f52b4eab0f3b3",
+    "frozen_contract/ExpectedTypesSyntax.lean": "5c21d3ae37923dec2485185437e1baf1aa3bd4552032cf45007b36a1d2ecfa6a",
+    "frozen_contract/contract_transcription_check.json": "5dde5e2f06ca65959a93242937378962c2f5205016021e5c7b4fe0074833df90",
+    "frozen_contract/run_verification.py": "fef424c4f454fe70afdcd2da4a7c9997c9cc3df0039f1e6663ae127e47e35509",
+    "frozen_contract/expected_declarations.json": "ed918d842c5537787953d6a1a5911c2f2461cb4efae9e31d1c5f8193c50a5a29",
+    "frozen_contract/public_spec_approved.md": "7b29a95ede01584c9a367887f8e2c53aa1aa46abb2f1f8c33e8078b2dd597fb0",
+    "frozen_contract/IndependentDefinitions.lean": "588a2a6438cf7fbae529ea3ee03491dbeb17b6428eedeac94f6071151efaa2c3",
+    "frozen_contract/lakefile_at_freeze.txt": "1c0fcb9e55a75661c6e4c51c7e1a884fbece7cf0a5f58848b8b2d9aa85ffd527"
+  },
+  "source_sha256_after": {
+    "Narayanan50CoupledRestoration": "33f9219e738025636eef088a2c17fbb5e99e22ce9401c6d1afef6b6bf7522c19",
+    "Narayanan51ShiftedRoot": "c32e7e37bcfebb070dbbabbf6624df4e3a65a483f7d0805fc54e64da397be28d",
+    "Narayanan52MixedProfiles": "d0a373550abae8ba446235d80c060743d1608089fe520e28d826d4efda21450c",
+    "Narayanan53CoreC4": "03c60aba943dd8363663c4d1bef77eb97d3403c439e801127b83d650e93dfd18",
+    "Narayanan54SharedCoreC4": "e2c9741e073f33cdcb0d6084d1f0d28bb717a87e82de5335f653944707a10790",
+    "Narayanan55TwoShort": "7efc67d22f82310f6c034a7470dd64293f5bb16a31abc6bc7e153a8c0568bbbe",
+    "IndependentDefinitions": "588a2a6438cf7fbae529ea3ee03491dbeb17b6428eedeac94f6071151efaa2c3",
+    "FrozenContract": "11d8bab8cc06587fea592e2cb64351b5ae3b3501f68d76e4336e77269a125794"
+  },
+  "source_inputs_unchanged_during_run": true,
+  "frozen_inputs_unchanged_after": true,
+  "git_head_after": "2fa296ab8ae478be688e4c6cc256fca1aebe87d0",
+  "git_head_stable_during_run": true,
+  "fresh_object_sha256": {
+    "Narayanan55TwoShort.olean": "adfe14a39d44d7c800bfd37de60c2f2364bf8dddff6c75b5a5c8581eb4bb0c66",
+    "FrozenContract.olean": "24d7acd29aec0d58aea78e02fd158b96c7d12165a5c93a891e2d29d89edbd135",
+    "IndependentDefinitions.olean": "c66ca1913853cee53ba89086aa93774e2c03cfb32e82149549720f1c01e2674f",
+    "Narayanan51ShiftedRoot.olean": "c15c3d1d46ad3ba6be36380712ca17ca3d5710630aa9d6d2f94df524e4f7a14a",
+    "Narayanan54SharedCoreC4.olean": "946614e07dbddac46de4e6534d5258d1818ed05ff72be7ae7b3d2811a28b7cd7",
+    "Narayanan50CoupledRestoration.olean": "f68fb0bd0a238cab2e67c3683be199a1c3620044f95b5854cbfff216b0951974",
+    "Narayanan52MixedProfiles.olean": "a3cc049113d1ae907cc18b2831f9d8b10697f526f19f713e941e3da199d6b87a",
+    "Narayanan53CoreC4.olean": "f3414d99711283e70d661d5e959629f76ec4b3cf0fe81cd629c26611514e9654"
+  },
+  "actual_source_compile_count": 8,
+  "exact_eight_objects_present": true,
+  "completed_utc": "2026-12-04T18:17:07.158177+00:00"
+}

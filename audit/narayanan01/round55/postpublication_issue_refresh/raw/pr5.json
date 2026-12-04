@@ -1,0 +1,52 @@
+{
+  "name": "pr5",
+  "retrieved_started_at": "2026-12-04T18:28:19.640Z",
+  "retrieved_completed_at": "2026-12-04T18:28:20.005Z",
+  "response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "url": "https://github.com/hang4309/open-math-research/pull/5",
+      "number": 5,
+      "state": "open",
+      "merged": false,
+      "mergeable": false,
+      "draft": true,
+      "body": "## Research update\n\nThis is an admitted research line for Bašić–Gottlieb–Krnc, arXiv:2606.16828v1, Conjecture 4:\n`G(S_n)=0` for even n; `G(S_n)=1` for n=1,3,5; and `G(S_n)=2` for odd n>=7.\n\n### Prior-art status\n\nThe staircase formula is the `k=r-1` slice of the paper's stronger square-rectair Conjecture 2, since `R^{r-1}_{r,r}=S_r`. GitHub-first search found:\n- a Lean refutation of the literal square-rectair Conjecture 2 only at the unrelated boundary `r=1,k=0`; it says nothing about the staircase slice `r>=2`;\n- Raghav's exhaustive finite boundary-word computation through length 30, which confirms the staircase values through `n=15` but is not an infinite proof;\n- no public proof or Lean theorem of the exact staircase formula in the bounded search.\n\nThe near-square Conjecture 3 is a different family. Its printed parity formula has finite counterexamples in the public sweep; this does not refute Conjecture 4.\n\n### Structural reduction\n\nA top-to-bottom row deletion at index i from `S_n` gives:\n- `S_(n-1)` when i=1;\n- `P(a,b)=(1^a,2,1^b)=S_a ⋄ [2] ⋄ S_b`, where `a=n-i`, `b=i-2`, and `a+b=n-2`, when `2<=i<=n`.\n\nThe staircase conjecture follows if the odd-sum one-domino family satisfies:\n- `G(P(a,b))=3` for `a+b=1` or `3`;\n- for odd `a+b>=5`, `G(P(a,b))=3` when `a>b`, and `=1` when `a<b`.\n\n### Four-family induction target\n\nThe exact option taxonomy reduces the remaining mex proof to four child-family lemmas:\n- `Z_L=(1^u,0,1^v,2,1^w)`: SG 2 iff middle gap `v` is even; `Z_R=(1^u,2,1^v,0,1^w)`: SG 2 iff `v` is odd, for even `u+v+w>=6`;\n- `T=(1^a,3,1^b)`: SG 2 for even `a+b>=6`;\n- `D=(1^a,2,1^b,2,1^c)`: SG 2 iff middle gap `b` is even, for odd `a+b+c>=5`;\n- even-sum `P(a,b)`: off-diagonal SG 1 if `a>b`, SG 3 if `a<b`, with diagonal values 5 at total 6 and 4 from total 8 onward.\n\n### Proved unrestricted SG-zero branches via the public P/N automaton\n\nThe full derivation is in [CRIM4_AUTOMATON_FAMILY_REDUCTION.md](https://github.com/hang4309/open-math-research/blob/main/research/CRIM4_AUTOMATON_FAMILY_REDUCTION.md). It applies the already-public 17-state P/N automaton from [Raghav's R07 CRIM solution](https://github.com/raghavs1729/Research-Math/blob/2fbe0ded702af68698f28916cbdf5a5f3521caef/2026-11-number-theory-q-series/07-other/conj-sweep/R07-crim.md); the automaton itself is not claimed as new.\n\nThe symbolic transition calculation proves, with **no restriction on total parameter parity**:\n- `Z_L(u,v,w)` is SG 0 iff its outer lengths `u,w` have opposite parity;\n- `Z_R(u,v,w)` is SG 0 iff `u,w` have the same parity;\n- `D(a,b,c)` is SG 0 iff its outer lengths `a,c` have the same parity;\n- `T(a,b)` is SG 0 iff `a,b` have opposite parity;\n- `P(a,b)` is never SG 0.\n\nThese are P/N results only: the complementary positive nimbers and exact even-sum `P` values remain open. The next mex proof obligations and response-pairing search are tracked in [CRIM4_POSITIVE_NIMBER_PROOF_PLAN.md](https://github.com/hang4309/open-math-research/blob/crim4-staircase-sg-20261129/research/CRIM4_POSITIVE_NIMBER_PROOF_PLAN.md). First T-family progress: for even `a+b>=6`, finite data identify an SG-1 option by decrementing the left 1 adjacent to the 3 when `a>b`, and otherwise decrementing the second 1 to the right of the 3. C checked all 40 even-total splits in [run 46245096213](https://github.com/hang4309/open-math-research/actions/runs/46245096213); independent Python checked the same 40 splits and candidate witnesses in [run 46245359361](https://github.com/hang4309/open-math-research/actions/runs/46245359361), independently finding the same option-value union `{0,1,3,4,5}`. This is finite evidence only; the infinite no-SG-2 response map remains open. The branch-side finite transcription checker now audits all total-parity classes through total 40; [run 46238697015](https://github.com/hang4309/open-math-research/actions/runs/46238697015) passed 37,884 parameter tuples. The complete legal-move decomposition for `T(a,b)` is now written in [CRIM4_T_FAMILY_OPTION_AUDIT.md](https://github.com/hang4309/open-math-research/blob/crim4-staircase-sg-20261129/research/CRIM4_T_FAMILY_OPTION_AUDIT.md). The five option classes are end reductions, central decrement to `P`, zero-gap `U_L/U_R`, mixed `2,3` `V_L/V_R`, and a single `4` `Q`; the infinite no-SG-2 argument is still open. The latest independent CI [run 46246815508](https://github.com/hang4309/open-math-research/actions/runs/46246815508) additionally checked that the taxonomy matches every literal boundary-word deletion across 40 T positions (840 child instances). Observed category SG sets were: end reductions `{0}`, `P` `{1,3,4,5}`, `U_L/U_R` `{1,3}`, `V_L` `{1,3}`, `V_R` `{1,3,4,5}`, and `Q` `{3}`. These remain finite observations, not infinite lemmas.\n\n### Finite verification\n\n- Unrestricted 17-state P/N automaton transcription audit: [CI run 46238697015](https://github.com/hang4309/open-math-research/actions/runs/46238697015), passed 37,884 parameter tuples through total 40: 11,480 `Z_L`, 12,341 `Z_R`, 12,341 `D`, 861 `T`, and 861 `P`.\n- One-domino mex checks: https://github.com/hang4309/open-math-research/actions/runs/46204213833\n- C exact middle-gap parity sweep: https://github.com/hang4309/open-math-research/actions/runs/46205562280\n- Independent Python exact parity sweep: https://github.com/hang4309/open-math-research/actions/runs/46205578532\n- C checks all parameter splits fitting the length-30 table: `Z_L/Z_R,T` for even one-counts 6..12; `D` for odd one-counts 5..11; and even `P` through total 12.\n- Python independently checks the smaller range and reports 219 child-family positions checked.\n\nThe new automaton audit checks only P/N status. It does not verify the positive Grundy values 1, 2, 3, 4, or 5.\n\n### Limitations\n\nAll remaining family statements above remain conjectural, supported by finite exact computation only. This is not a proof of Conjecture 4, and no Lean proof of the CRIM family lemmas has been produced. The source's parallel/perpendicular responses, balanced-rectair meld theorem and Conway-pair methods remain the next theoretical routes to test.",
+      "title": "CRIM Conjecture 4: admit staircase-domino reduction and finite verifier",
+      "base": "main",
+      "base_sha": "f82d7321cad795548e12c22adcfe503092250e91",
+      "head": "crim4-staircase-sg-20261129",
+      "head_sha": "e9800af1bcff47dffb8afcf181f580f859370f96",
+      "head_repo_id": 1114841640,
+      "head_repo_full_name": "hang4309/open-math-research",
+      "merge_commit_sha": null,
+      "user": {
+        "login": "hang4309",
+        "name": "hang4309",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/241067893?v=4",
+        "id": 241067893
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-11-28T23:20:50Z",
+      "updated_at": "2026-12-02T15:21:15Z",
+      "closed_at": null,
+      "merged_at": null,
+      "commits": 159,
+      "changed_files": 5253,
+      "additions": 2067141,
+      "deletions": 3,
+      "display_url": "https://github.com/hang4309/open-math-research/pull/5",
+      "display_title": "CRIM Conjecture 4: admit staircase-domino reduction and finite verifier"
+    },
+    "isError": false
+  }
+}
