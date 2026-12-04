@@ -11,20 +11,20 @@ noncomputable def oneCoreEdgeWeight (m d : ℕ) : ℝ :=
   1 / (4 * ((m : ℝ) + (d : ℝ)))
 
 noncomputable def longBound0 (e : ℝ) : ℝ :=
-  (2 : ℝ) / 3 + (1 + 1 / (e - 25)) * e / (5 * e - 4)
+  (2 : ℝ) / 3 + e * (e - 24) / ((e - 25) * (5 * e - 4))
 
 noncomputable def longBound1 (e : ℝ) : ℝ :=
-  (3 : ℝ) / 4 + (1 + 1 / (e - 22)) * e / (5 * e - 4)
+  (3 : ℝ) / 4 + e * (e - 21) / ((e - 22) * (5 * e - 4))
 
 noncomputable def longBound2 (e : ℝ) : ℝ :=
-  (3 : ℝ) / 4 + (1 + 1 / (e - 19)) * e / (5 * e - 4)
+  (3 : ℝ) / 4 + e * (e - 18) / ((e - 19) * (5 * e - 4))
 
 theorem A3_original_formula (e : ℝ) (he : 1 < e) :
     A3 e = (5 * e - 4) / (2 * (e - 1)) := by
   unfold A3
   have h : e - 1 ≠ 0 := ne_of_gt (by linarith)
   field_simp [h]
-  <;> ring
+  ring
 
 theorem three_A3_bounds (e : ℝ) (he : 28 ≤ e) :
     (15 : ℝ) / 2 < 3 * A3 e ∧ 3 * A3 e < 8 := by
@@ -43,7 +43,6 @@ theorem three_A3_bounds (e : ℝ) (he : 28 ≤ e) :
       have hrewrite : (3 : ℝ) * (1 / (2 * (e - 1))) =
           ((3 : ℝ) / 2) * (1 / (e - 1)) := by
         field_simp [ne_of_gt hden]
-        <;> ring
       rw [hrewrite]
       norm_num at hmul
       linarith
@@ -104,13 +103,9 @@ theorem long_bound0_le (e : ℝ) (he : 28 ≤ e) :
         ((e - 28) * (19 * e - 50)) /
           (51 * (e - 25) * (5 * e - 4)) := by
     unfold longBound0
-    have h25 : -25 + e ≠ 0 := by linarith
-    have h4 : -4 + e * 5 ≠ 0 := by nlinarith
-    have hprod : 100 - e * 129 + e ^ 2 * 5 ≠ 0 := by
-      have hfact : 100 - e * 129 + e ^ 2 * 5 = (e - 25) * (5 * e - 4) := by ring
-      rw [hfact]
-      exact mul_ne_zero (by linarith) (by nlinarith)
-    field_simp [h25, h4, hprod]
+    have hprod : (e - 25) * (5 * e - 4) ≠ 0 :=
+      mul_ne_zero (by linarith) (by nlinarith)
+    field_simp [hprod]
     <;> ring_nf
   have hnum : 0 ≤ (e - 28) * (19 * e - 50) := by
     have h1 : 0 ≤ e - 28 := by linarith
@@ -132,13 +127,9 @@ theorem long_bound1_le (e : ℝ) (he : 28 ≤ e) :
         ((e - 28) * (41 * e - 154)) /
           (204 * (e - 22) * (5 * e - 4)) := by
     unfold longBound1
-    have h22 : -22 + e ≠ 0 := by linarith
-    have h4 : -4 + e * 5 ≠ 0 := by nlinarith
-    have hprod : 88 - e * 114 + e ^ 2 * 5 ≠ 0 := by
-      have hfact : 88 - e * 114 + e ^ 2 * 5 = (e - 22) * (5 * e - 4) := by ring
-      rw [hfact]
-      exact mul_ne_zero (by linarith) (by nlinarith)
-    field_simp [h22, h4, hprod]
+    have hprod : (e - 22) * (5 * e - 4) ≠ 0 :=
+      mul_ne_zero (by linarith) (by nlinarith)
+    field_simp [hprod]
     <;> ring_nf
   have hnum : 0 ≤ (e - 28) * (41 * e - 154) := by
     have h1 : 0 ≤ e - 28 := by linarith
@@ -160,13 +151,9 @@ theorem long_bound2_le (e : ℝ) (he : 28 ≤ e) :
         (41 * e ^ 2 - 1179 * e + 3724) /
           (204 * (e - 19) * (5 * e - 4)) := by
     unfold longBound2
-    have h19 : -19 + e ≠ 0 := by linarith
-    have h4 : -4 + e * 5 ≠ 0 := by nlinarith
-    have hprod : 76 - e * 99 + e ^ 2 * 5 ≠ 0 := by
-      have hfact : 76 - e * 99 + e ^ 2 * 5 = (e - 19) * (5 * e - 4) := by ring
-      rw [hfact]
-      exact mul_ne_zero (by linarith) (by nlinarith)
-    field_simp [h19, h4, hprod]
+    have hprod : (e - 19) * (5 * e - 4) ≠ 0 :=
+      mul_ne_zero (by linarith) (by nlinarith)
+    field_simp [hprod]
     <;> ring_nf
   have hnum : 0 ≤ 41 * e ^ 2 - 1179 * e + 3724 := by
     have hfactor : 0 ≤ (e - 28) * (41 * e - 31) := by
