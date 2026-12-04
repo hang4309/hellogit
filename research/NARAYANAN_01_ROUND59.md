@@ -52,33 +52,42 @@ actual pool candidate is determined by:
 - an allowed root v of one of those six selected support types;
 - D=U\{v}, which must be exactly two pairs of M;
 - the third pair p in M, disjoint from U;
-- v must see at least one endpoint of p, a necessary condition for
-  the actual I operation.
+- the third pair p is the remaining pair of M. R36 allows root
+  matching degree d=2,3,4; in particular a d=2 candidate has zero
+  root-neighbors in p and must NOT be discarded.
 
 A complete exact enumeration of all 455 three-edge matchings on the
-twelve fixed core vertices gives:
-    407 matchings with zero candidates,
-     45 matchings with one candidate,
-      3 matchings with two candidates,
-      0 matchings with three or more candidates.
-The root-to-p test is only a necessary condition, so this is a
-conservative upper bound on actual active deletion matchings. It proves
-that every actual old row has at most two active D, even after including
-X1 and X2. It also identifies all three possible dual patterns:
+twelve fixed core vertices gives the following two separate counts:
+    support/root candidate count:
+      339 matchings with zero candidates,
+      106 matchings with one candidate,
+       10 matchings with two candidates;
+    distinct active deletion-matching count:
+      339 matchings with zero D,
+      112 matchings with one D,
+        4 matchings with two D,
+        0 matchings with three or more D.
+Six of the ten two-candidate matchings have both candidates using
+the SAME D; R55's sum over all roots for that D pays them once.
+Thus every actual old row has at most two distinct active D, even
+after including the d=2 type-zero roots of X1/X2. The four possible
+dual-D matching patterns are:
 
 | Old matching M | First active support/root; D; borrowed p | Second active support/root; D; borrowed p |
 | --- | --- | --- |
 | {08,56,79} | T10; {08,79}; 56 | V10; {56,79}; 08 |
 | {08,5x,79} | T10; {08,79}; 5x | X2 at 10; {5x,79}; 08 |
 | {5x,78,9-10} | W6; {78,9-10}; 5x | X1 at 4; {5x,9-10}; 78 |
+| {45,78,9-10} | W6; {78,9-10}; 45 | X1 at x; {45,9-10}; 78 |
 
 Therefore the old T10/V10 pair is one real case, not the unique case.
-The other two dual cases are not removed by R51's shifted-root
+The new-support dual cases are not removed by R51's shifted-root
 exclusion: that exclusion concerns an operated Q containing adjacent
-10,x, whereas the witnesses below have x in the old matching, not in Q.
+10,x. The witnesses below include x in the old matching or place x
+on Q without making it adjacent to 10.
 
-The three dual cases are not formal signatures only. The following
-three actual {4,20} old rows all have Q length 19, six core vertices,
+The four dual-D cases are not formal signatures only. The following
+four actual {4,20} old rows all have Q length 19, six core vertices,
 thirteen ordinary vertices, two actual Q-neighbors ordinary at each
 active root, and original K=W>1:
 
@@ -87,11 +96,12 @@ active root, and original K=W>1:
 | T10/V10 | 27 | 0 | 120 | 45/34 | 3/272 | 1/120 |
 | T10/X2 | 26 | 0 | 124 | 93/68 | 3/272 | 1/124 |
 | W6/X1 | 27 | 0 | 120 | 45/34 | 3/272 | 1/120 |
+| W6/X1 with x-root | 28 | 0 | 116 | 87/68 | 3/272 | 1/116 |
 
-The exact literal Q and M for all three, their actual root-neighbor
-lists and their two legal patterns/four directed outputs per support
-are in audit/narayanan01/round58/check_symbolic.py and its committed
-JSON output. In particular, the R58 §6.1 T10/V10 witness arithmetic
+The exact literal Q and M for all four, their actual root-neighbor
+lists, root matching degrees (including the d=2 X1 root), and their
+two legal patterns/four directed outputs per support are in
+audit/narayanan01/round58/check_symbolic.py and its committed JSON output. In particular, the R58 §6.1 T10/V10 witness arithmetic
 was wrong for its displayed Q,M: the correct values are r=27,J=0,
 D_I=120,K=W=45/34,f=1/120, and its four T10 pool withdrawals total
 1/30, not r=31,J=4,D_I=112,K=39/34,W=21/17,f=1/112.
