@@ -1,0 +1,372 @@
+
+SOURCE Narayanan01.lean SHA256 7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9
+
+theorem or an axiom. All graphs in this file are simple undirected graphs.
+The matrix is `I + Adj(G)`, including diagonal entries equal to one. A
+Hamilton ordering is a vertex permutation with all consecutive pairs adjacent;
+its reversal is counted separately. The one-vertex count is one.
+
+The theorems in this file only establish the statement's counting interpretation
+and the one-vertex boundary case. They do not prove the arbitrary-size inequality.
+-/
+
+namespace Narayanan01
+
+open scoped BigOperators Classical
+
+/-- Position before an edge of a list of length `n`. -/
+def leftPosition {n : ℕ} (i : Fin (n - 1)) : Fin n
+
+def leftPosition {n : ℕ} (i : Fin (n - 1)) : Fin n
+
+def rightPosition {n : ℕ} (i : Fin (n - 1)) : Fin n
+
+def IsHamiltonOrdering {n : ℕ} (G : SimpleGraph (Fin n))
+    (σ : Equiv.Perm (Fin n)) : Prop
+
+def IsLegalPermutation {n : ℕ} (G : SimpleGraph (Fin n))
+    (π : Equiv.Perm (Fin n)) : Prop
+
+noncomputable def hamiltonOrderings {n : ℕ} (G : SimpleGraph (Fin n)) :
+    Finset (Equiv.Perm (Fin n))
+
+noncomputable def legalPermutations {n : ℕ} (G : SimpleGraph (Fin n)) :
+    Finset (Equiv.Perm (Fin n))
+
+noncomputable def hamiltonCount {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ
+
+noncomputable def legalCount {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ
+
+noncomputable def loopedAdjacency {n : ℕ} (G : SimpleGraph (Fin n)) :
+    Matrix (Fin n) (Fin n) ℕ
+
+theorem loopedAdjacency_diagonal {n : ℕ} (G : SimpleGraph (Fin n)) (i : Fin n) :
+    loopedAdjacency G i i = 1
+
+theorem loopedAdjacency_symmetric {n : ℕ} (G : SimpleGraph (Fin n))
+    (i j : Fin n) : loopedAdjacency G i j = loopedAdjacency G j i
+
+theorem loopedAdjacency_eq_one_add_adjMatrix {n : ℕ}
+    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] :
+    loopedAdjacency G = 1 + G.adjMatrix ℕ
+
+noncomputable def cycleWeight {n : ℕ} (G : SimpleGraph (Fin n))
+    (π : Equiv.Perm (Fin n)) : ℕ
+
+noncomputable def orderWeight {n : ℕ} (G : SimpleGraph (Fin n))
+    (σ : Equiv.Perm (Fin n)) : ℕ
+
+theorem cycleWeight_eq_indicator {n : ℕ} (G : SimpleGraph (Fin n))
+    (π : Equiv.Perm (Fin n)) :
+    cycleWeight G π = if IsLegalPermutation G π then 1 else 0
+
+theorem orderWeight_eq_indicator {n : ℕ} (G : SimpleGraph (Fin n))
+    (σ : Equiv.Perm (Fin n)) :
+    orderWeight G σ = if IsHamiltonOrdering G σ then 1 else 0
+
+theorem sum_cycleWeight_eq_legalCount {n : ℕ} (G : SimpleGraph (Fin n)) :
+    (∑ π : Equiv.Perm (Fin n), cycleWeight G π) = legalCount G
+
+theorem sum_orderWeight_eq_hamiltonCount {n : ℕ} (G : SimpleGraph (Fin n)) :
+    (∑ σ : Equiv.Perm (Fin n), orderWeight G σ) = hamiltonCount G
+
+theorem permanent_eq_legalCount {n : ℕ} (G : SimpleGraph (Fin n)) :
+    (loopedAdjacency G).permanent = legalCount G
+
+def Conjecture : Prop
+
+def CountingConjecture : Prop
+
+def WeightConjecture : Prop
+
+theorem conjecture_iff_counting : Conjecture ↔ CountingConjecture
+
+theorem conjecture_iff_weights : Conjecture ↔ WeightConjecture
+
+theorem hamiltonCount_one (G : SimpleGraph (Fin 1)) : hamiltonCount G = 1
+
+theorem permanent_one_vertex (G : SimpleGraph (Fin 1)) :
+    (loopedAdjacency G).permanent = 1
+
+theorem target_one_vertex (G : SimpleGraph (Fin 1)) :
+    hamiltonCount G ≤ (loopedAdjacency G).permanent
+
+
+SOURCE Narayanan50CoupledRestoration.lean SHA256 33f9219e738025636eef088a2c17fbb5e99e22ce9401c6d1afef6b6bf7522c19
+
+noncomputable def withdrawalFraction (H h : ℝ) : ℝ
+
+theorem withdrawal_fraction_contract (H h : ℝ)
+    (hH0 : 0 ≤ H) (hH1 : H ≤ 1) (hh0 : 0 ≤ h) (hh1 : h ≤ 1) :
+    0 ≤ withdrawalFraction H h ∧
+    withdrawalFraction H h ≤ h ∧
+    H * withdrawalFraction H h = max 0 (H + h - 1) ∧
+    0 ≤ H * (1 - withdrawalFraction H h) + h ∧
+    H * (1 - withdrawalFraction H h) + h ≤ 1
+
+noncomputable def totalLoss (P : Finset T) (f rho : T → ℝ) : ℝ
+
+noncomputable def uniformIncrement (P A : Finset T) (f rho : T → ℝ) : ℝ
+
+noncomputable def updatedRow (P A : Finset T) (f rho : T → ℝ) (t : T) : ℝ
+
+theorem finite_combined_row_restoration [Fintype T]
+    (P A : Finset T) (f rho : T → ℝ)
+    (hdisjoint : Disjoint P A) (hpositive : 0 < A.card)
+    (hfnonnegative : ∀ t, 0 ≤ f t)
+    (hrho : ∀ t ∈ P, 0 ≤ rho t ∧ rho t ≤ 1) :
+    0 ≤ uniformIncrement P A f rho ∧
+    totalLoss P f rho = (A.card : ℝ) * uniformIncrement P A f rho ∧
+    (∀ t ∈ P, updatedRow P A f rho t = (1 - rho t) * f t) ∧
+    (∀ t ∈ A, updatedRow P A f rho t = f t + uniformIncrement P A f rho) ∧
+    (∀ t, t ∉ P → t ∉ A → updatedRow P A f rho t = f t) ∧
+    (∀ t, 0 ≤ updatedRow P A f rho t) ∧
+    (∑ t, updatedRow P A f rho t) = ∑ t, f t
+
+theorem two_pool_increment_bound
+    (P1 P2 A : Finset T) (f rho : T → ℝ) (c a b : ℝ)
+    (hdisjoint : Disjoint P1 P2) (_hrepairDisjoint : Disjoint (P1 ∪ P2) A)
+    (hcard1 : P1.card = A.card) (hcard2 : P2.card = A.card)
+    (hpositive : 0 < A.card) (hc : 0 ≤ c)
+    (_ha : 0 ≤ a ∧ a ≤ 1) (_hb : 0 ≤ b ∧ b ≤ 1)
+    (hfpool : ∀ t ∈ P1 ∪ P2, f t = c)
+    (hrho1 : ∀ t ∈ P1, 0 ≤ rho t ∧ rho t ≤ a)
+    (hrho2 : ∀ t ∈ P2, 0 ≤ rho t ∧ rho t ≤ b) :
+    0 ≤ uniformIncrement (P1 ∪ P2) A f rho ∧
+    uniformIncrement (P1 ∪ P2) A f rho ≤ (a + b) * c
+
+theorem four_exit_three_halves_bound
+    (P1 P2 A : Finset T) (f rho : T → ℝ) (c : ℝ)
+    (hdisjoint : Disjoint P1 P2) (hdisjoint1A : Disjoint P1 A)
+    (hdisjoint2A : Disjoint P2 A)
+    (hcard1 : P1.card = 4) (hcard2 : P2.card = 4) (hcardA : A.card = 4)
+    (hc : 0 ≤ c) (hfpool : ∀ t ∈ P1 ∪ P2, f t = c)
+    (hrho1 : ∀ t ∈ P1, 0 ≤ rho t ∧ rho t ≤ 1)
+    (hrho2 : ∀ t ∈ P2, 0 ≤ rho t ∧ rho t ≤ (1 / 2 : ℝ)) :
+    0 ≤ uniformIncrement (P1 ∪ P2) A f rho ∧
+    uniformIncrement (P1 ∪ P2) A f rho ≤ 3 * c / 2
+
+
+SOURCE Narayanan51ShiftedRoot.lean SHA256 c32e7e37bcfebb070dbbabbf6624df4e3a65a483f7d0805fc54e64da397be28d
+
+def ordinaryTriples {n : ℕ} [NeZero n] (C : Finset (ZMod n)) : Finset (ZMod n)
+
+noncomputable def normalizedLoad {I : Type*} [DecidableEq I]
+    (S : Finset I) (w W : I → ℝ) : ℝ
+
+noncomputable def addedLoad {I : Type*} [DecidableEq I]
+    (S : Finset I) (d : I → ℝ) : ℝ
+
+noncomputable def completeSlack {I : Type*} [DecidableEq I]
+    (S : Finset I) (w W : I → ℝ) : ℝ
+
+noncomputable def kappa (L : ℝ) : ℝ
+
+noncomputable def alpha (L : ℝ) : ℝ
+
+noncomputable def margin (L : ℝ) : ℝ
+
+theorem two_exit_three_halves_bound {T : Type*} [DecidableEq T]
+    (P1 P2 A : Finset T) (f rho : T → ℝ) (c : ℝ)
+    (hdisjoint : Disjoint P1 P2) (hdisjoint1A : Disjoint P1 A)
+    (hdisjoint2A : Disjoint P2 A)
+    (hcard1 : P1.card = 2) (hcard2 : P2.card = 2) (hcardA : A.card = 2)
+    (hc : 0 ≤ c) (hfpool : ∀ t ∈ P1 ∪ P2, f t = c)
+    (hrho1 : ∀ t ∈ P1, 0 ≤ rho t ∧ rho t ≤ 1)
+    (hrho2 : ∀ t ∈ P2, 0 ≤ rho t ∧ rho t ≤ (1 / 2 : ℝ)) :
+    0 ≤ Narayanan50CoupledRestoration.uniformIncrement (P1 ∪ P2) A f rho ∧
+    Narayanan50CoupledRestoration.uniformIncrement (P1 ∪ P2) A f rho ≤
+      3 * c / 2
+
+theorem ordinary_triples_count (n : ℕ) [NeZero n] (C : Finset (ZMod n)) :
+    n ≤ (ordinaryTriples C).card + 3 * C.card
+
+theorem counted_uniform_increment {T : Type*} [DecidableEq T]
+    (P A : Finset T) (f rho : T → ℝ) (m b g : ℕ) (c : ℝ)
+    (hm : 0 < m) (hg : 0 < g) (hc : 0 ≤ c)
+    (hP : P.card ≤ 4 * m * b) (hA : 4 * m * g ≤ A.card)
+    (hfpool : ∀ t ∈ P, f t = c)
+    (hrho : ∀ t ∈ P, 0 ≤ rho t ∧ rho t ≤ 1) :
+    0 ≤ Narayanan50CoupledRestoration.uniformIncrement P A f rho ∧
+    Narayanan50CoupledRestoration.uniformIncrement P A f rho ≤
+      ((b : ℝ) / (g : ℝ)) * c
+
+theorem complete_weighted_column {I : Type*} [DecidableEq I]
+    (S : Finset I) (w W d : I → ℝ) (a k : ℝ)
+    (hk : 1 ≤ k) (ha : 0 ≤ a)
+    (hw : ∀ i ∈ S, 0 ≤ w i) (hW : ∀ i ∈ S, k ≤ W i)
+    (hsum : ∑ i ∈ S, w i ≤ 1)
+    (hd : ∀ i ∈ S, 0 ≤ d i ∧ d i ≤ a * (w i / W i)) :
+    0 ≤ normalizedLoad S w W ∧
+    normalizedLoad S w W ≤ 1 / k ∧
+    0 ≤ addedLoad S d ∧
+    addedLoad S d ≤ a * normalizedLoad S w W ∧
+    normalizedLoad S w W + addedLoad S d ≤ (1 + a) / k ∧
+    completeSlack S w W = 1 - normalizedLoad S w W ∧
+    0 ≤ completeSlack S w W ∧
+    (1 + a ≤ k → addedLoad S d ≤ completeSlack S w W)
+
+theorem original_gate_arithmetic (L ell m r A : ℝ)
+    (hL : 128 ≤ L) (hell : L - 1 ≤ ell) (hm : 3 ≤ m)
+    (_hr0 : 0 ≤ r) (hr : r ≤ 36) (hA : 0 < A)
+    (hAbound : A ≤ 5 * L / (2 * (L - 1))) :
+    kappa L ≤ max 0 (m - r / ell) / A
+
+theorem long_circle_parameter_certificate (L : ℝ) (hL : 128 ≤ L) :
+    0 < L - 25 ∧
+    1 < kappa L ∧
+    0 ≤ alpha L ∧
+    0 < margin L ∧
+    (1 + alpha L) / kappa L = 1 - margin L ∧
+    (1 + alpha L) / kappa L < 1
+
+theorem threshold_values :
+    kappa 128 = 69 / 64 ∧
+    alpha 128 = 8 / 103 ∧
+    margin 128 = 1 / 2369 ∧
+    (1 + alpha 128) / kappa 128 = 2368 / 2369
+
+
+SOURCE Narayanan52MixedProfiles.lean SHA256 d0a373550abae8ba446235d80c060743d1608089fe520e28d826d4efda21450c
+
+noncomputable def rawMass {I : Type*} [DecidableEq I]
+    (U : Finset I) (w : I → ℝ) : ℝ
+
+noncomputable def missingSlack {I : Type*} [DecidableEq I]
+    (U L : Finset I) (w : I → ℝ) : ℝ
+
+noncomputable def gateSlack {I : Type*} [DecidableEq I]
+    (L Q : Finset I) (w : I → ℝ) : ℝ
+
+noncomputable def normalSlack {I : Type*} [DecidableEq I]
+    (Q : Finset I) (w W : I → ℝ) : ℝ
+
+noncomputable def mixedK (x : ℝ) : ℝ
+
+noncomputable def ordinaryAlpha (x : ℝ) : ℝ
+
+noncomputable def mixedMargin (x : ℝ) : ℝ
+
+noncomputable def twoCircleK (x : ℝ) : ℝ
+
+noncomputable def twoCircleMargin (x : ℝ) : ℝ
+
+noncomputable def twoCircleFullBound (x : ℝ) : ℝ
+
+noncomputable def twoCircleFullMargin (x : ℝ) : ℝ
+
+theorem exact_slot_ledger {I : Type*} [DecidableEq I]
+    (U L Q : Finset I) (w W : I → ℝ)
+    (hLU : L ⊆ U) (hQL : Q ⊆ L) (hmass : rawMass U w = 1)
+    (hw : ∀ i ∈ U, 0 ≤ w i) (hW : ∀ i ∈ Q, 1 ≤ W i) :
+    1 - Narayanan51ShiftedRoot.normalizedLoad Q w W =
+      missingSlack U L w + gateSlack L Q w + normalSlack Q w W ∧
+    0 ≤ missingSlack U L w ∧
+    0 ≤ gateSlack L Q w ∧
+    0 ≤ normalSlack Q w W ∧
+    0 ≤ Narayanan51ShiftedRoot.normalizedLoad Q w W ∧
+    Narayanan51ShiftedRoot.normalizedLoad Q w W ≤ 1
+
+theorem selective_normalization_repair {I : Type*} [DecidableEq I]
+    (U L Q C : Finset I) (w W d : I → ℝ) (a k : ℝ)
+    (hLU : L ⊆ U) (hQL : Q ⊆ L) (hCQ : C ⊆ Q)
+    (hmass : rawMass U w = 1) (hw : ∀ i ∈ U, 0 ≤ w i)
+    (hW : ∀ i ∈ Q, 1 ≤ W i) (ha : 0 ≤ a) (hk : 1 + a ≤ k)
+    (hWC : ∀ i ∈ C, k ≤ W i) (_hd0 : ∀ i ∈ Q, 0 ≤ d i)
+    (hdoutside : ∀ i ∈ Q, i ∉ C → d i = 0)
+    (hd : ∀ i ∈ C, d i ≤ a * (w i / W i)) :
+    (∀ i ∈ Q, w i / W i + d i ≤ w i) ∧
+    Narayanan51ShiftedRoot.addedLoad Q d ≤ normalSlack Q w W ∧
+    Narayanan51ShiftedRoot.normalizedLoad Q w W +
+        Narayanan51ShiftedRoot.addedLoad Q d ≤
+      1 - (1 - (1 + a) / k) * rawMass C w ∧
+    Narayanan51ShiftedRoot.normalizedLoad Q w W +
+        Narayanan51ShiftedRoot.addedLoad Q d ≤ 1
+
+theorem shared_missing_slot_repair {I : Type*} [DecidableEq I]
+    (U L Q C Z : Finset I) (w W d : I → ℝ) (c : ℝ)
+    (hLU : L ⊆ U) (hQL : Q ⊆ L) (hCQ : C ⊆ Q) (hZ : Z ⊆ U \ L)
+    (hmass : rawMass U w = 1) (hw : ∀ i ∈ U, 0 ≤ w i)
+    (hW : ∀ i ∈ Q, 1 ≤ W i) (hc : 0 ≤ c)
+    (hCcard : C.card ≤ 2) (hZcard : 4 ≤ Z.card)
+    (hconst : ∀ i ∈ C ∪ Z, w i = c) (_hd0 : ∀ i ∈ Q, 0 ≤ d i)
+    (hdoutside : ∀ i ∈ Q, i ∉ C → d i = 0)
+    (hd : ∀ i ∈ C, d i ≤ w i / W i) :
+    Narayanan51ShiftedRoot.addedLoad Q d ≤ 2 * c ∧
+    4 * c ≤ missingSlack U L w ∧
+    Narayanan51ShiftedRoot.normalizedLoad Q w W +
+      Narayanan51ShiftedRoot.addedLoad Q d ≤ 1 - 2 * c
+
+theorem short_gate_exclusion (A r : ℝ) (hA : 8 / 3 < A) (hr : 2 ≤ r) :
+    max 0 (3 - r / 3) / A < 7 / 8
+
+theorem mixed_original_gate (x ell m r A : ℝ)
+    (hx : 190 ≤ x) (hell : x - 1 ≤ ell) (hm : 3 ≤ m)
+    (_hr0 : 0 ≤ r) (hr : r ≤ 36) (hA : 0 < A)
+    (hAbound : A ≤ (8 * x - 2) / (3 * (x - 1))) :
+    mixedK x ≤ max 0 (m - r / ell) / A
+
+theorem mixed_parameter_certificate (x : ℝ) (hx : 190 ≤ x) :
+    0 < x - 25 ∧
+    1 < mixedK x ∧
+    0 ≤ ordinaryAlpha x ∧
+    0 < mixedMargin x ∧
+    1 - (1 + ordinaryAlpha x) / mixedK x = mixedMargin x ∧
+    1 + ordinaryAlpha x < mixedK x
+
+theorem two_circle_original_gate (x ell m r A : ℝ)
+    (hx : 30 ≤ x) (hell : x - 1 ≤ ell) (hm : 3 ≤ m)
+    (_hr0 : 0 ≤ r) (hr : r ≤ 36) (hA : 0 < A)
+    (hAbound : A ≤ (7 * x - 4) / (6 * (x - 1))) :
+    twoCircleK x ≤ max 0 (m - r / ell) / A
+
+theorem two_circle_parameter_certificate (x : ℝ) (hx : 38 ≤ x) :
+    0 < x - 25 ∧
+    1 < twoCircleK x ∧
+    0 ≤ ordinaryAlpha x ∧
+    0 < twoCircleMargin x ∧
+    1 - (1 + ordinaryAlpha x) / twoCircleK x = twoCircleMargin x ∧
+    1 + ordinaryAlpha x < twoCircleK x
+
+theorem threshold_values :
+    mixedK 190 = 531 / 506 ∧
+    ordinaryAlpha 190 = 8 / 165 ∧
+    mixedMargin 190 = 77 / 87615 ∧
+    twoCircleK 38 = 225 / 131 ∧
+    ordinaryAlpha 38 = 8 / 13 ∧
+    twoCircleMargin 38 = 58 / 975 ∧
+    twoCircleFullBound 30 = 151 / 153 ∧
+    twoCircleFullMargin 30 = 2 / 153
+
+theorem pure_ordinary_short_baseline {I : Type*} [DecidableEq I]
+    (S : Finset I) (w W : I → ℝ) (A m : ℝ)
+    (hcard : S.card = 8) (hA : 0 < A) (hm : 0 < m)
+    (hw : ∀ i ∈ S, w i = 1 / (12 * A))
+    (hW : ∀ i ∈ S, W i = m / A) :
+    Narayanan51ShiftedRoot.normalizedLoad S w W = 2 / (3 * m)
+
+theorem two_circle_full_parameter_certificate (x : ℝ) (hx : 30 ≤ x) :
+    0 < x - 25 ∧
+    0 < x - 13 ∧
+    1 < twoCircleK x ∧
+    0 < twoCircleFullMargin x ∧
+    1 - twoCircleFullBound x = twoCircleFullMargin x ∧
+    twoCircleFullBound x < 1
+
+theorem two_circle_complete_repair {I : Type*} [DecidableEq I]
+    (Q C : Finset I) (w W d : I → ℝ) (x m : ℝ)
+    (hCQ : C ⊆ Q) (hx : 30 ≤ x) (hm : 3 ≤ m)
+    (hw : ∀ i ∈ Q, 0 ≤ w i) (_hW : ∀ i ∈ Q, 1 ≤ W i)
+    (hshortcard : (Q \ C).card = 8)
+    (hshortw : ∀ i ∈ Q \ C, w i = 1 / (12 * ((7 * x - 4) / (6 * (x - 1)))))
+    (hshortW : ∀ i ∈ Q \ C, W i = m / ((7 * x - 4) / (6 * (x - 1))))
+    (hlongraw : rawMass C w ≤ x / (2 * (x - 1) * ((7 * x - 4) / (6 * (x - 1)))))
+    (hlongW : ∀ i ∈ C, twoCircleK x ≤ W i) (_hd0 : ∀ i ∈ Q, 0 ≤ d i)
+    (hdoutside : ∀ i ∈ Q, i ∉ C → d i = 0)
+    (hd : ∀ i ∈ C, d i ≤ ordinaryAlpha x * (w i / W i)) :
+    Narayanan51ShiftedRoot.normalizedLoad (Q \ C) w W = 2 / (3 * m) ∧
+    Narayanan51ShiftedRoot.normalizedLoad C w W ≤ x / (6 * (x - 13)) ∧
+    Narayanan51ShiftedRoot.normalizedLoad Q w W +
+      Narayanan51ShiftedRoot.addedLoad Q d ≤ twoCircleFullBound x ∧
+    Narayanan51ShiftedRoot.normalizedLoad Q w W +
+      Narayanan51ShiftedRoot.addedLoad Q d < 1

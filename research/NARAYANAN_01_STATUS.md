@@ -1,3 +1,37 @@
+# ROUND53 current status — 2026-12-04 (UTC+8)
+
+**Main conjecture OPEN.** On the exact R50+x graph and original root
+allocation, independently reviewed Theorem 53.1 adds every original
+R25 source with an actual C4 containing EXACTLY ONE core vertex and
+one actual even circle e>=28 to the entire prior R51/R52 source union.
+ALL original-K-qualified R21 directions keep their complete original W.
+
+Both genuine short-loss types are handled simultaneously. Type A uses
+one actual missing-slot reserve, complete load <=1-2w4. Type B retains
+all eight short directions and their exact baseline C<=9/28; their
+combined increment fits the one full short budget with margin 19/1008.
+Long repairs retain the true one-core short baseline <=14/45 and spend
+the same physical short-plus-long normalization saving; their complete
+bound is 14/45+e(e-15)/[6(e-22)(e-11)]<1. At e=28 it is 77/85.
+
+An explicit family for EVERY even e>=28 has exact short losses 1/7
+and 2/9; in the second row W>K. The independent e=28 control includes
+a complete long receiver with 26 simultaneous arriving directions.
+Named finite controls are distinct from the unbounded analytic proof.
+The first strict checkpoint precedes new Lean implementation/CI.
+See [ROUND53](NARAYANAN_01_ROUND53.md), [HANDOFF](../HANDOFF.md), and
+[the evidence index](../audit/narayanan01/round53/README.md).
+
+Fresh issue #20--27 bodies/addenda/comments are unchanged, no newer
+issue was found, and the verified R26 supporting-adjacency error is
+corrected without changing its valid exclusion. No issue interaction.
+Next: actual two/three-core C4 short losses, a full shared-column
+construction for all their competitors, and shorter uncovered lengths.
+No complete direct-column failure, required R36 relay or full-I cut
+has been proved. Graph geometry and the main conjecture are unformalized.
+
+---
+
 # ROUND52 current status — 2026-12-04 (UTC+8)
 
 On the EXACT R50+x graph, two independently reviewed new auxiliary

@@ -1,0 +1,30 @@
+diff --git a/research/NARAYANAN_01_ROUND26.md b/research/NARAYANAN_01_ROUND26.md
+index 8f1c740..6dbf9c4 100644
+--- a/research/NARAYANAN_01_ROUND26.md
++++ b/research/NARAYANAN_01_ROUND26.md
+@@ -25,11 +25,17 @@ The old source has:
+ - retained even skeleton \(E=\{C_4\}\);
+ - one old 2-cycle \(ab\), so m=1.
+ 
+-Each of a,b has exactly \(e-3\) G-neighbors among the remaining R-path vertices, since \(F[R]\) is precisely the chordless cycle. The root v is F-adjacent to a,b for this inverse. Hence
++Each of a,b has exactly \(e-3\) G-neighbors among the remaining R-path vertices, since \(F[R]\) is precisely the chordless cycle. The root v need not be F-adjacent to both borrowed endpoints: any additional G-edges from v to a,b only increase the cross count. Hence
+ \[
+ r_s=e_G(V(Q),V(M))\ge2(e-3)>e-1=L
+ \quad(e\ge18).
+ \]
++Round-53 correction of the supporting adjacency sentence: on the same
++e=18 carrier, v=18 and borrowed pair {0,17} give a legal inverse even
++though {18,0} is absent from F. Its actual r_s=31 still exceeds the
++displayed bound 30. The inequality and the original exclusion below
++are unchanged; see the [independent named counterexample](../audit/narayanan01/round53/issue_review/ISSUE_REVIEW.md).
++
+ The round-5 normalization is
+ \[
+ A_s=\Phi(C_4)+\frac{L+1}{2L}
+@@ -257,4 +263,4 @@ Conditional / open:
+ 
+ Issue audit follow-up: [ISSUE22_24_V_CLOSURE.md](../audit/narayanan01/round26/ISSUE22_24_V_CLOSURE.md). Issues #20–#24 remain open with zero comments. PR #5 remains Draft/unmerged.
+ 
+-No finite graph-order enumeration was used. No Lean, Lake, or CI was run.
+\ No newline at end of file
++No finite graph-order enumeration was used. No Lean, Lake, or CI was run.

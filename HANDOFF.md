@@ -1,3 +1,165 @@
+# ROUND53 handoff — 2026-12-04 (UTC+8)
+
+Branch: `narayanan-01-20261201`. Actual initial remote HEAD:
+`9e84591563543285c5bdbc82bc2cc1e2b24a1411`. R52 proof
+`530a82b48136f43f23b06a7609581c7463691c38`, proof CI `47346969354`,
+and seal CI `47348425453` were independently read; no newer initial
+commit was present. The two R52 theorems are retained, not redone.
+
+Fixed target: arbitrary n>=1 simple undirected G, symmetric 0/1,
+per(I+Adj(G))>=H(G), directed Hamilton vertex permutations, reversal
+separate, no closing edge, F=complement. **The main conjecture is OPEN.**
+Read [ROUND53](research/NARAYANAN_01_ROUND53.md) and
+[the R53 evidence index](audit/narayanan01/round53/README.md).
+
+## 53.1 First strict result and its exact scope
+
+The independently reviewed Theorem 53.1 adds EVERY original R25 source
+with one actual C4 containing EXACTLY ONE core vertex and one actual
+even circle e>=28, on the EXACT R50+x graph and original root allocation.
+It simultaneously preserves the R51 section 14.3 source union, both R52
+domains, and ALL original-K-qualified R21 directions with COMPLETE W.
+Every actual support, partition, tour and both directions are included.
+
+This is an unbounded core-intersecting short-positive-loss theorem.
+It does not close all C4 core intersections, arbitrary graph sources,
+or the main conjecture. Its first publication precedes the new Lean
+implementation and final execution seal. No R53 compile or CI success
+is claimed at this checkpoint.
+
+## 53.2 Complete short classification and actual combined loss
+
+Let A=Phi=(7e-4)/[6(e-1)] and w4=1/(12A). At each pool the core root v
+has its actual induced-path deletion matching D. If the borrowed C4
+block is mixed (type A), Q has one core vertex and the complete old
+matching has one ordinary endpoint. With delta indicating the missing
+v-to-borrowed-core edge,
+
+    K=W=(m+4-delta)/(3A)>1, c=1/[4(m+4-delta)].
+
+Only v borrowing that unique mixed block can give a pool. Combine all
+at most four pool edges into ONE loss ell<=4c. The canonical endpoint
+pair of D gives four legal nonpool exits, each receiving ell/4.
+
+For an ordinary borrowed block (type B), Q has two adjacent core
+vertices v,c and one ordinary vertex. Put d=d_D(c) and let t count its
+two cross patterns against v on D. The COMPLETE values are
+
+    r=4m-6-d, J=2m-4-d+t, D_I=2(d+t+8),
+    K=max(0,6+d-m)/(3A), W=(d+t+8)/(6A).
+
+The ORIGINAL gate is exactly d>=m-2. The same actual old direction can
+have both core-root pool supports; combine all its at most eight pool
+edges ONCE. Its ordinary triangle root borrowing its unique ordinary
+pair gives four legal nonpool exits, each gaining at most twice its
+original normalized edge weight. Actual W need not equal K.
+
+## 53.3 One complete budget per receiving column
+
+Type A receivers have a core singleton, a two-core C4 and ONE ordinary
+endpoint in the remaining matching. At most two changed directions
+arrive, adding at most 2w4, against four ACTUAL missing slots of total
+weight 4w4. Complete load is at most 1-2w4.
+
+Type B receivers have an ordinary singleton, a two-core C4 and an
+all-core remaining matching. ALL eight short inverses remain, with
+exact complete short baseline
+
+    C=1/(d+t+8)+1/(6m)+1/[2(m+2+d)]+1/[2(m+4)]<=9/28.
+
+The two possible changed directions together add at most 2/(d+t+8)
+<=2/9. The single raw short budget 8w4>=9/16 leaves at least 19/1008
+after paying BOTH C and the increment. All unchanged long directions
+keep their complete W and original columns. Full load <=1-19/1008.
+
+Long repairs retain the actual one-core C4. The one combined loss is
+spread over ordinary good-root exits with alpha=7/(e-22). At every
+physical receiver all long inverses satisfy r<=30 and
+W>=K>=18(e-11)/(7e-4)>1. The EIGHT unchanged short directions have
+exact baseline 1/(3m)+1/(3m-r_c)<=14/45, not the ordinary-C4 baseline.
+Thus the entire column, including every arrival, has bound
+
+    14/45+e(e-15)/[6(e-22)(e-11)] < 1  (e>=28).
+
+The threshold value is 77/85. This spends the ONE actual
+SW_short+SW_long=1-H with S0=SK=0. There is no separate per-long-edge
+raw-beta claim at the threshold. Actual root/core/matching signatures
+separate these receivers from each other and from the retained R52
+receivers; all competitors within each class are summed together.
+
+## 53.4 Unbounded occupied family and named finite controls
+
+For EVERY even e>=28 take q=e-3 ordinary vertices, T=(0,8,7,9,10),
+C4=(x,o0,o1,o2), and the actual long circle using the remaining six
+core vertices and ordinary vertices as specified in ROUND53 section 8.
+The original T10 aggregate h equals one. Its type A row has actual
+loss 1/7, K=W=7/(3A); its type B row has actual loss 2/9,
+K=4/(3A) and W=3/(2A)>K. Both reverse directions are distinct rows.
+The profile fails the inherited empty/long tests and is outside R52.
+
+The independent named e=28 control reconstructs three COMPLETE columns,
+each with 64 formal directions. A has 40 legal/qualified directions,
+two arrivals and increment 1/14; B has all 64, baseline 9/28 and
+increment 1/9. The independent long column has all 64, short baseline
+5/18, TWENTY-SIX arrivals and increment 5023/1752192. All full
+H,S0,SK,SW ledgers and actual pool losses are retained. The drafter's
+different long receiver has two arrivals and is recorded separately.
+These controls are finite evidence; the e-unbounded proof is analytic.
+
+## 53.5 Independent review and exact issue corrections
+
+The [independent mathematical review](audit/narayanan01/round53/issue_review/draft_review/REVIEW_V1.md)
+approves exactly the one-core-C4 e>=28 union. The reviewed draft hash
+is f845586be56d291ad2cac23621e23b099a8f7876f6261348676747dfd98f78ca.
+The [issue audit](audit/narayanan01/round53/issue_review/ISSUE_REVIEW.md)
+directly reread #20--27 bodies, addenda, all comments and the complete
+issue listing. All eight have zero comments and match both R52
+snapshots; #27 remains latest. Allegations are independently classified,
+including unverifiable historical execution and notation-cause claims.
+
+One new supporting-sentence defect F53-I1 was verified in R26 section
+2.1: a legal V-R inverse need not join its root to both borrowed
+endpoints. Its named e=18 witness has actual r=31, K=0, Gamma=4/125.
+The false adjacency sentence is corrected transparently; the valid
+r lower bound and exclusion theorem are unchanged. No issue reply or
+closure. Protected main/CRIM/PR5 state remains outside write scope.
+
+## 53.6 Formalization and publication boundary at first checkpoint
+
+The inherited exact Lean contracts and R52 execution evidence were
+independently rehashed and read. The new public specification is a
+draft awaiting independent approval, then independent freezing BEFORE
+implementation. It will formalize finite-weight complete-column
+statements and unbounded real inequalities, not graph geometry or the
+main conjecture. New compilation and remote CI are not yet claimed.
+
+The first strict reviewed result is being published now on the same
+research branch by a guarded non-forced update from the actual initial
+HEAD. Its actual SHA/readback and later exact CI evidence belong in
+the next continuation; no self-referential SHA is invented here.
+
+## 53.7 FIRST remaining obligation
+
+The new one-core-C4 domain is closed analytically for every even e>=28.
+The first remaining short-positive-loss cases have an actual C4 with
+TWO or THREE core vertices and one unbounded remaining even circle.
+The separate broader classification note records an independently
+checked original-K exclusion for all-core triangle pool inverses;
+its production integration and review report are still to be completed.
+That pool-specific exclusion does not remove short receiver baselines
+or certify the wholly-core-C4 long-only profile.
+
+For the remaining mixed cases, identify all pool supports of each
+ACTUAL old direction, combine their loss once, and derive a complete
+receiving-column budget with all unchanged W and all arriving types.
+Do not copy the one-core type-B baseline or policy into another actual
+borrowed-block geometry. No genuine complete direct-column deficit,
+necessary original R36 relay, or deficient full-I cut has been proved.
+Shorter e and other multiple-short profiles remain open. The optional
+ordinary-C4 plus three-long candidate remains unverified and unused.
+
+---
+
 # ROUND52 handoff — 2026-12-04 (UTC+8)
 
 Branch: `narayanan-01-20261201`. Actual initial remote HEAD:
