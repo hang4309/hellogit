@@ -1,0 +1,29 @@
+{
+  "repository": "hang4309/open-math-research",
+  "branch": "narayanan-01-20261201",
+  "original_head": "0e7f1e212871e97adb3f450fabfd2cf9580b6654",
+  "original_script_sha256": "c1d5c4037c6b9b82f6543cf6cb790a6a0f167764ea79f6cb82573261d3179e98",
+  "original_script_exit_code": 1,
+  "original_failure": "AssertionError at line 28: ceiling_1_at_28 expected 1127/1224",
+  "corrected_commit": "0480460bb5c77c2d1614d7e86e49286d118223b3",
+  "corrected_script_sha256": "8c87d74348636187700d9ab7e17f82aea5fb0fd9d0d709719c39221ee5144897",
+  "runtime": {
+    "python": "3.13.5",
+    "sympy": "1.14.0"
+  },
+  "corrected_script_exit_code": 0,
+  "corrected_stdout_sha256": "1d71762278cc4ebb4031c2d20c2cdaec38cdbe252005183755755865dac4938c",
+  "corrected_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "corrected_stdout_matches_symbolic_output_json_byte_for_byte": true,
+  "logs": {
+    "original_stdout": "reproduction/original_failure.stdout.log",
+    "original_stderr": "reproduction/original_failure.stderr.log",
+    "original_exit": "reproduction/original_failure.exit",
+    "corrected_stdout": "reproduction/corrected_stdout.json",
+    "corrected_stderr": "reproduction/corrected_stderr.log",
+    "corrected_exit": "reproduction/corrected_exit",
+    "environment": "reproduction/environment.txt"
+  },
+  "execution_method": "python3 /tmp/check_symbolic.py using the exact corrected source bytes fetched from the branch; stdout/stderr captured by subprocess. The corrected stdout bytes were compared with symbolic_output.json after replacing it with those exact stdout bytes.",
+  "scope": "This validates the arithmetic script only. It is not a Lean proof or a graph-level formalization."
+}
