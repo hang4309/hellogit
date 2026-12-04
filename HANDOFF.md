@@ -88,8 +88,11 @@ only propext, Classical.choice and Quot.sound. Original Narayanan01.lean
 and the original exact conjecture definition are unchanged. Twelve new
 lemmas formalize the exact root-word slots/injection, not the graph-level
 flow theorem. A separate research-branch-only workflow covers both targets.
-Remote CI is not yet observed for the publication being prepared; the
-latest actual status is recorded in the round44 evidence index.
+Remote research CI actually PASSED on
+`23fcad905943ba7336ade6eb4caf361c385be1ce`, run `47269244654`, job
+`144827481300`: both build targets, notation and all 23 axiom declarations.
+[Run](https://github.com/hang4309/open-math-research/actions/runs/47269244654).
+The final evidence-only publication retains these exact tested source hashes.
 
 ## 44.4 First remaining actual geometry
 

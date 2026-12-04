@@ -1,0 +1,39 @@
+{
+  "record_kind": "Retrospective transcription of actual tool results already present in this agent conversation; no controls were rerun to create this record.",
+  "timestamp_policy": "No execution timestamp is invented; the original tool results did not expose one.",
+  "initial_failure": {
+    "executed_python_command": "python /workspace/scratch/b2c15bdc70ea/r44_signature_control.py",
+    "shell_context": "The same exec_command first wrote the original script with a here-document, then ran the displayed Python command as its final command.",
+    "cwd": "/workspace/scratch/b2c15bdc70ea/open-math-research",
+    "tool_chunk_id": "a20dd3",
+    "observed_exit_code": 1,
+    "exit_code_scope": "Whole shell; Python was its last command, so this is the observed Python failure status.",
+    "stdout_excerpt_exact_prefix": "{\"C_exit_count\": 4, \"K\": \"2\", \"W\": \"16/5\", \"channels\": [{\"A\": \"5/9\", \"D\": 64,",
+    "stdout_excerpt_scope": "Exact prefix of the completed first-control JSON line visible in the original combined tool output; not a claim to reproduce all stdout.",
+    "traceback_excerpt": "Traceback (most recent call last):\n  File \"/workspace/scratch/b2c15bdc70ea/r44_signature_control.py\", line 64, in <module>\n    control('qualified_mixed_C', 10, (0,8,7,11,12,13,14,15,16),\n  File \"/workspace/scratch/b2c15bdc70ea/r44_signature_control.py\", line 50, in control\n    assert (details[0]['r'], details[0]['D'], K, W, pool_count, C_exit_count) == expected\nAssertionError",
+    "traceback_excerpt_scope": "Transcribed traceback lines; the caret underline is omitted.",
+    "original_mixed_expected_tuple": "(18,84,Fraction(18,11),Fraction(21,11),2,2)",
+    "original_source_fully_frozen_as_file": false,
+    "original_source_limit": "The original source was present in the actual tool-call here-document, but no separate immutable copy of that initial source file or initial raw execution-output file was saved. The working script was later edited. No historical source hash is claimed."
+  },
+  "intermediate_diagnostic": {
+    "tool_chunk_id": "cebffa",
+    "observed_exit_code": 0,
+    "method": "Read the then-current source, replaced the failing expected-tuple assertion in memory with a print of the actual tuple, and exec-compiled that diagnostic string. This was inspection, not a passing assertion run.",
+    "actual_stdout_line": "ACTUAL qualified_mixed_C (18, 78, Fraction(18, 11), Fraction(39, 22), 2, 2)",
+    "analytical_correction": "The printed literal root degrees are 2,0,2,4,16,16,16,16,6, whose sum is 78. With A=11/9 and L=9, full W=78/(4*9*11/9)=39/22."
+  },
+  "subsequent_success": {
+    "executed_python_command": "python /workspace/scratch/b2c15bdc70ea/r44_signature_control.py > /workspace/scratch/b2c15bdc70ea/r44_signature_control.stdout.jsonl",
+    "corrected_mixed_expected_tuple": "(18,78,Fraction(18,11),Fraction(39,22),2,2)",
+    "cwd": "/workspace/scratch/b2c15bdc70ea/open-math-research",
+    "tool_chunk_id": "3db90e",
+    "observed_shell_exit_code": 0,
+    "python_exit_code_separately_captured": false,
+    "python_exit_code": null,
+    "exit_code_limit": "The successful Python command was followed by sha256sum in the same shell, so the exposed shell exit_code=0 is not a separately captured Python returncode. The output file contains both named-control JSON lines, and each control prints only after all its assertions. The original combined tool result contained no Python error. This supports successful completion but does not fill the missing separate returncode record.",
+    "historically_printed_final_script_sha256": "2b534de2d23ab601737e9b0addc5f12354816810e67cb540b978bb24c835e726",
+    "retained_output_file": "/workspace/scratch/b2c15bdc70ea/r44_signature_control.stdout.jsonl"
+  },
+  "scope_note": "These are two named actual-graph controls, not graph-order enumeration or substitutes for the symbolic proof. Later independent executions, if any, must be recorded under their own observed commands and statuses."
+}

@@ -24,12 +24,13 @@ formalizes exactly twelve root-word/slot lemmas used by the analytic proof.
 | Evidence | Scope |
 | --- | --- |
 | `r44_independent_review.md` and matching controls/execution/stdout | Independent §§1–8 proof review; six named interfaces, 22 complete columns, including mixed-p and retained C4; these controls have zero withdrawal and are not positive witnesses |
+| `r44_final_integration_review.md` | Independent approval of final mathematical §§1–12 at exact manuscript hash; symbolically reconstructs the two complete N=56 histograms; no new enumeration or claimed CI execution |
 | `r44_general_extension_review.md` | Independent arbitrary finite-branch proof and cross-edge boundary; its P2 citation correction is incorporated |
 | `r44_weak_boundary_review.md` | Coauthor integration reread of the weak family and independently reconstructed cross-edge boundary; not mislabeled as a fresh review of its own derivation |
 | `fresh_witness_review.md`, `fresh_witness_check.py` | Fresh independent symbolic all-N witness proof and a distinct legal N=56 tour; no author code/data used |
 | `fresh_witness_result.json`, `fresh_witness_inverse_ledger.csv.gz`, run log, execution JSON | One repair and twelve actual withdrawal columns, 9,976 usable directions and 9,388 distinct old rows, exact original K and complete W |
 | `triple_shared_diagnostic.py`, `triple_shared_execution.json`, `author_witness_summary.json` | Author implementation, different gap layout; reproducible raw output hash, no duplicate 34.6 MB trace committed |
-| `r44_signature_control.py`, stdout JSONL | Small literal double-weak and mixed-p controls, not an unbounded proof |
+| `r44_signature_control.py`, stdout JSONL and history JSON | Small literal double-weak and mixed-p controls, not an unbounded proof |
 | `Narayanan44RootWord.lean` at repository root | Exact cyclic usable condition, absent directions, injection and one-zero lemmas; no graph theorem assumed or claimed |
 | Build/axiom records and logs | Actual Lean 4.36.0 executions; original source unchanged; both targets and all 23 declaration checks passed locally |
 | `notation_lint.py`, exceptions and result | Exact-line identifier/frozen-evidence exceptions; fixed read-as text and original frozen file hashes |
@@ -88,6 +89,12 @@ it does not rewrite historical seals or certify statements by hashing.
   a doc comment. The exact failed source and attempt-2 stdout/status are
   preserved. The later final module compiled; its source and real successful
   build/axiom logs are the basis for the reported Lean result.
+- The first mixed-p control guessed D=84 and failed; the literal sum is
+  D=78. Its original failing source was not separately frozen. The retained
+  history transcribes the actual failure; the corrected shell ended with
+  sha256sum, so its zero shell status is not mislabeled as a separately
+  captured Python exit code. Both corrected control result records were
+  printed after their assertions.
 - Earlier symbol glue is present in Git bytes; the loss-producing step is
   unknown. A first-checkpoint formatter also misread historical indexed
   vertex names; integration restores those names and adds exact exceptions.
@@ -105,6 +112,13 @@ observed deficient cut or a counterexample to the permanent inequality.
 Local execution is complete and successful: two Lake targets, both axiom
 audit commands, and the 23-declaration source/axiom checker all returned 0.
 The research-only workflow is `.github/workflows/narayanan-research.yml`.
-At this preparation checkpoint a remote run has not yet been observed.
-No remote CI success is claimed here; a subsequent execution record will
-identify the exact tested commit, run, job, result and logs.
+Remote CI was ACTUALLY observed completed successfully on commit
+`23fcad905943ba7336ade6eb4caf361c385be1ce`:
+[run 47269244654](https://github.com/hang4309/open-math-research/actions/runs/47269244654),
+job `144827481300`, completed at 2026-12-04 12:50:36 UTC+8.
+`ci_execution.json` records the exact run, source hashes and all successful
+steps. `ci_job_log.json` preserves the full decoded log losslessly, including
+the successful 2,791-job build, both source hashes and all 23 axiom results.
+The final publication adds evidence and handoff status without changing the
+tested Lean files, Lake targets, workflow or mathematical manuscript.
+No whole-graph or main-conjecture formalization is inferred from this green run.

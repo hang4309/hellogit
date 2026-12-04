@@ -33,7 +33,10 @@ EXECUTED: Lean 4.36.0 built Narayanan01 and Narayanan44RootWord; both axiom
 audits and the 23-declaration checker passed. The new twelve exact slot
 lemmas do not formalize the graph-level common-flow theorem. Original
 Narayanan01 bytes and dependency revisions are unchanged. A research-only
-CI workflow is included; actual remote status is in the evidence index.
+CI workflow actually passed on `23fcad905943ba7336ade6eb4caf361c385be1ce`
+(run `47269244654`); exact source hashes, all steps and full decoded logs
+are in the evidence index. The final evidence-only publication keeps the
+tested Lean sources unchanged.
 
 FIRST OPEN: add just edge 5-8 and two actual live roots can share the same
 D matching, with a concrete qualified row K=2,W=13/6. Its new different-root
