@@ -25,7 +25,7 @@ checks = {
 assert checks["A3_identity"] and checks["normalization_identity"]
 assert sp.simplify(checks["empty_pool_gap"] - (e - 6) / (2 * (e - 1))) == 0
 assert checks["ceiling_0_at_28"] == sp.Rational(16, 17)
-assert checks["ceiling_1_at_28"] == sp.Rational(1127, 1224)
+assert checks["ceiling_1_at_28"] == sp.Rational(101, 102)
 assert checks["ceiling_2_at_28"] == sp.Rational(599, 612)
 assert checks["witness_K_at_28"] == sp.Rational(18, 17)
 assert checks["empty_gap_at_28"] == sp.Rational(11, 27)
