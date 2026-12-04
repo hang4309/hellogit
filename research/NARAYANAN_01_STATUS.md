@@ -1,8 +1,77 @@
 # Current continuation index — 2026-12-04 (UTC+8)
 
-The arbitrary-\(n\) symmetric 0/1 Narayanan inequality is unfinished. Current work is recorded in [ROUND42](NARAYANAN_01_ROUND42.md) and the latest [HANDOFF](../HANDOFF.md). The older checkpoints below are retained as historical evidence.
+The arbitrary-\(n\) symmetric 0/1 Narayanan inequality is unfinished. Current work is recorded in [ROUND43](NARAYANAN_01_ROUND43.md) and the latest [HANDOFF](../HANDOFF.md). The older checkpoints below are retained as historical evidence.
 
-## ROUND42: actual qualification and normalization beyond foreign zeros
+## ROUND43: simultaneous flow across both actual theta supports
+
+Current proof: [ROUND43](NARAYANAN_01_ROUND43.md);
+[evidence](../audit/narayanan01/round43/README.md).
+
+STRICT ANALYTIC: take common path0-1-2-3-4, closures4-5-6-0 and4-7-8-0,
+an ordinary clique of any even q>=2 completely joined to the nine theta
+vertices, and four C5 satellites singly bridged to0. The only induced
+long odd supports are the two C7s and four satellites. Both original
+R25 selector classes, ALL residual even covers/tours/directions, and ALL
+original-qualified R21 rows admit ONE common legal flow. This auxiliary
+source union does not exhaust the negative sources or prove the conjecture.
+
+An actual signature includes root-outside-matching, not only containment.
+An old direction has four pool outputs if single-signature, eight if it
+has both signatures. Doubles have the SAME root0,2 or4 and matching
+covering the other eight theta vertices. Their eight losses belong to
+ONE row. The two pools themselves have disjoint columns; old rows and
+outside columns can be shared. Satellite original K and actual degree
+vanish for separate proved reasons. Normalize using full W, never K alone.
+
+Three exhaustive actual-cycle recipes restore the combined loss: keep
+the pool root and borrow the selected type0/common pairs; release an
+alternative branch neighbor when its other neighbor is ordinary; or
+release the leaf of an actual theta chain and borrow the original OO
+conflict pair. These give four/eight legal exits outside BOTH pools.
+The actual-chain condition makes the final recipe's selected OO block
+unique, without removing its many other qualified ancestors from H.
+
+For each actual receiving channel R, all support origins and recipes
+together give at most four or six increased actual directions. One zero
+in that SAME R gives at least four absent directions, including C4.
+Only actual overloads are withdrawn; each marked edge increases by at
+most h w_R, h=2/7. Thus6h w_R<4w_R pays all shared increments with the
+complete S_0+S_K+S_W ledger and every unchanged baseline retained.
+
+For even N>=40,q=7N-2, seven residual C_Ns give whole-group direct
+residual<7/4<2 uniformly for both supports and all actual tours.
+One example has a dual row with eight positive losses and only two
+actual marked inverse directions at its repair. A second target on the
+SAME graph has four genuinely different single-support old directions
+sharing a repair. Their original K/W and all seven channel baselines are
+positive and explicitly counted. Both have rigorous unbounded shared
+repairs and named N40 exact executions, with independent reconstruction.
+
+The frozen signature author note has a precision sidecar: at its small
+chain example, an extra qualified legal inverse edge is current baseline
+but not selected by the final type0 recipe. Final common-flow bounds are
+unaffected. Failed verification attempts and successful exact executed
+versions are preserved in the audit trail; finite tests are not proofs.
+
+FIRST OPEN: multiple-support structures beyond the two-branch theta.
+With a third short branch, a qualified row can have two alternative
+branch neighbors at its pool root: r26,K=(8L-52)/(L+1)>=1 for oddL>=9.
+The present A/B/C exhaustiveness proof stops there. A single shared
+inverse/slot bound or genuine residual relay for all three-support groups
+is not proved. General F,K<1,k3,other negative sources and nonempty
+residual paths remain open. No unrestricted legal-I deficient cut or
+main-inequality counterexample is claimed.
+
+Root personally read issues20–26/appendices/comments/newitems and checked
+existing corrections, including the distinct old/new Issue26 rows.
+Lean/Lake/CI were not run. Main/CRIM/PR5 and protected Lean/build/workflow
+files were not changed. Research-branch publication uses no reset/force.
+
+## ROUND42: historical qualification and normalization beyond foreign zeros
+
+The specific double-C7 theta task described as open in this historical
+checkpoint is now resolved by ROUND43 above. Its broader general-F
+questions and main-conjecture exclusions remain open.
 
 Current proof: [ROUND42](NARAYANAN_01_ROUND42.md);
 [evidence](../audit/narayanan01/round42/README.md).

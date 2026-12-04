@@ -1,0 +1,39 @@
+{
+  "reviewer": "Fresh structure, independent verifier",
+  "reviewed_utc": "2026-12-04T01:04:02.018381+00:00",
+  "main_file": "research/NARAYANAN_01_ROUND43.md",
+  "expected_sha256": "63806bbe6360e949afab8773eed42c1dfa5e3e40a81d93d83996af8bc47ee7a2",
+  "observed_sha256": "63806bbe6360e949afab8773eed42c1dfa5e3e40a81d93d83996af8bc47ee7a2",
+  "verdict": "PASS in stated review scope",
+  "P0": [],
+  "P1": [],
+  "P2": [
+    {
+      "location": "Frozen SIGNATURES.md section 8",
+      "finding": "The legal qualified cross-support block (0,8) at root 7 is type 1 and is not selected by the final A-single type-0 rule.",
+      "status": "Resolved by adjacent SIGNATURES_ERRATUM.md; frozen author bytes unchanged; main section 7 already avoids the overstatement.",
+      "erratum_sha256": "435aeba0cbad3bbe67a3a889c32a571d1bae69db3cdb52ba6b573d4917d9df24"
+    }
+  ],
+  "analytic_scope": [
+    "All-parameter support/selector and source classification",
+    "Actual signature matching/root exclusion and four/eight pool output counts",
+    "Exhaustive A/B/C legality, outside-both-pools and zero/C4 interfaces",
+    "Shared per-actual-R selected inverse bounds and complete current baseline",
+    "Complete original K/W and one combined row loss across both supports",
+    "Main sections 8/9 analytic scaling and selected-source distinctions",
+    "Main section 11 real third-branch r=26 qualification and open-scope boundary"
+  ],
+  "finite_scope": {
+    "q": 14,
+    "n": 43,
+    "seed_rows": 5968,
+    "complete_inverse_repair_columns": 455,
+    "full_row_profiles": 12554,
+    "complete_target_ledgers": 2075,
+    "actual_positive_restoration_columns": 9
+  },
+  "execution": "FRESH_STRUCTURE_execution.json",
+  "failed_attempt_disclosed": "FRESH_STRUCTURE_attempt1_execution.json",
+  "execution_limits": "No all-order sweep; no independent execution/import of N40 witness results; no Lean/Lake/CI, git, network, issues or protected-file writes."
+}

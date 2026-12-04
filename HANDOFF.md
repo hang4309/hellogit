@@ -1,4 +1,203 @@
-# ROUND42 live handoff — 2026-12-04 (UTC+8)
+# ROUND43 live handoff — 2026-12-04 (UTC+8)
+
+Research branch: narayanan-01-20261201. Actual starting HEAD:
+fa73944d2d500d151fa66d23f19114366a836f60.
+Always reread the actual remote HEAD before continuing.
+
+The fixed target is arbitrary n>=1, simple undirected G, symmetric 0/1:
+\(\operatorname{per}(I+\operatorname{Adj}(G))\ge H(G)\), with F=G complement.
+H counts directed Hamilton vertex orderings, reversal separately, without
+a last-to-first requirement. **The main conjecture remains OPEN.**
+
+Read [ROUND43](research/NARAYANAN_01_ROUND43.md), especially §§3–6 and 11,
+[its audit index](audit/narayanan01/round43/README.md), the original
+ROUND21/25 definitions, and the ROUND36 common residual network.
+The exact double-C7 theta obligation from ROUND42 §10 is CLOSED below.
+Do not repeat the unique-support chordal-core theorem, the R42 dense
+carrier, or this double-theta all-group closure. Earlier checkpoints
+below are historical; their then-open double-theta statement is superseded.
+
+## 43.1 Carrier, selector and actual old-row identity
+
+The theta core has common path A=(0,1,2,3,4), closures4-5-6-0 and4-7-8-0.
+Its induced long odd supports are U_B=(0,1,2,3,4,5,6) and
+U_C=(0,1,2,3,4,7,8); its third circle is even C6. Completely join an
+ordinary clique of any even size q>=2 to the nine theta vertices. Attach
+four C5 satellites, each by a SINGLE bridge to0, and order theta vertices
+first. These six are ALL induced long odd supports. Every R25 row uses
+one C7 and all four satellites; the original selector is that C7.
+For either support the residual clique is K_(q+2). ALL even covers,
+actual tours and directions, including mixed/split covers, are included.
+
+A pool target's singleton plus ALL matching endpoints recovers its C7
+and retained directed data. Actual pool columns of different groups are
+disjoint. Actual old rows and outside repair columns are not privatized.
+Every pool ancestor has m4, M=D_v+p, Q=v+(R minus p), four satellite
+old circles. Each satellite's missing count is at least39>20, giving
+original K=0; independently, the single bridge gives actual I degree0.
+For the core Q, K=(4-r/L)_+/Phi, W=D/(4L Phi); use COMPLETE W, not K.
+An even skeleton with e>=8 has no qualified pool ancestor. Unchanged
+qualified R21 rows remain in the original complete normalized table.
+
+An actual signature needs BOTH D_v subset M and v in Q. Each support
+has at most one. Two actual signatures must have the SAME root0,2 or4:
+
+- root0: M={12,34,56,78};
+- root2: M={01,34,56,78};
+- root4: M={01,23,56,78}.
+
+Here ij abbreviates a theta edge. The double row has Q=root+ordinary,
+all retained even circles ordinary, r=8-deg_T(root), and
+D=16(L-2)+4deg_T(root), K=W. A single actual old direction has FOUR pool
+outputs if single-signature and EIGHT if double-signature. The latter
+are distinct columns but ONE row account. Reversal is a different row.
+Four syntactic matching-containment pairs are false because a proposed
+root lies in M. At root2 both type0 branch borrows lead INTO pools.
+
+## 43.2 Exhaustive actual A/B/C exits and shared inverse budget
+
+A: if the old pool root v has two ordinary cyclic neighbors, keep v.
+A single-signature row borrows its unique type0 D_v pair: four exits.
+A double row borrows BOTH common-path pairs: eight exits. At root2
+these pairs are type1. Every exit is outside BOTH support pools.
+
+B: v is endpoint0/4, has the other-branch old neighbor x, and x's other
+old neighbor is ordinary. Release x and borrow the two D_v pairs
+containing v's selected-C7 neighbors. One pattern and two directions
+per pair give four exits. The retained conflict pair has an ordinary
+endpoint, proving the exits outside both pools. This includes old C3.
+
+C: the actual old chain is v-x-y, with x,y the other branch. Release
+leaf y and borrow the original ordinary-ordinary p: four exits. The
+new matching is D_v, the created R retains ACTUAL edge v-x, and y
+misses v. Old L>=5. These cases exhaust every pool-incident old row.
+
+Fix ONE actual repair target with root z, matching N and all directed
+cycles. A's possible borrowed pair is the UNIQUE D_z minus N for each
+support. B fixes its old endpoint and support and again its one missing
+D pair. C additionally requires the restored ACTUAL chain: its only
+selected OO block is the two vertices after x AWAY from v in actual R.
+Many other qualified formal OO inverses remain in H, not in the selected
+increment count. Deduplicating all support origins and recipes gives
+at most FOUR selected actual directions for a common-path root, or SIX
+for a branch root, in any actual channel R. No bound on all occupied
+ancestors by four/six is claimed.
+
+Every active R has a root-word zero. It invalidates two distinct block
+starts j+1,j-2 even for C4, hence at least FOUR absent direction slots
+in THAT R. Retain the full exact ledger
+\[
+1-H_t=S_0+S_K+S_W,
+\]
+where b_R=sum epsilon_(j-1)epsilon_(j+2), w_R=1/[4(|R|-1)Phi],
+S_0=sum2(|R|-b_R)w_R, S_K=sum(2b_R-|Q_R|)w_R, and
+S_W=sum_(R,alpha in Q_R)w_R(1-1/W_s). Q_R includes every qualified
+actual direction, including unchanged ancestors.
+
+Insert h=2/7 at each actual pool, withdraw only delta=(H+h-1)_+
+proportionally with lambda=delta/H<=h. Combine ALL pool losses ell_s
+of one actual old row once. Restore ell_s/4 or ell_s/8 over its four
+or eight designated exits. Each edge increases by at most h beta/W
+and thus at most h w_R. At every outside target, summing ALL supports,
+\[
+\Delta_t\le\sum_{R\text{ active}}6h w_R
+ <\sum_{R\text{ active}}4w_R\le1-H_t.
+\]
+Each actual new direction sends1/7 to seven pools. This is ONE complete
+legal unit-row/at-most-unit-column flow for ALL original-qualified R21
+and ALL R25 rows on the stated double-theta carrier, for every even q>=2.
+There is no support-private budget and no reused W-1. No relay is needed
+for this carrier. This auxiliary source union is incomplete for the
+main permanent inequality, even on the carrier.
+
+## 43.3 Unbounded true competition and two different sharing mechanisms
+
+For every even N>=40 set q=7N-2. Take seven residual C_Ns: six ordinary,
+one containing the alternative branch pair. Phi=7N/[2(N-1)], w=1/(14N).
+Each ordinary pool channel contributes N/[8(N-2)], so for every pool
+root, every actual tour and BOTH supports H>=3N/[4(N-2)]>3/4.
+Whole-group direct residual<=7(N-8)/[4(N-2)]<7/4<2. The other channel
+has r<=16 and original K>=(8N-40)/(7N)>=1. All seven baselines are positive.
+
+First mechanism: actual Q=(0,ordinary^(N-2)), M={12,34,56,78}, six retained
+ordinary C_Ns. Each old direction has K=W=(8N-18)/(7N), D16N-36, EIGHT
+positive losses across BOTH support pools. Restore their one combined
+loss on eight common-pair exits. At a repair via34 the ONLY marked
+inverse is block34 with TWO old directions, each dual-signature; they
+are not four rows. True shared Delta>2/[21(16N-36)] and
+Delta<=2/(49N)<S_0=4/(7N), with all seven qualified baselines retained.
+
+Second mechanism, SAME graph: target root2, matching{01,34,pOO}, one C_N
+with separated adjacent blocks56 and78, six retained ordinary C_Ns.
+Inverse56 gives two unique-U_B directions; inverse78 two unique-U_C
+directions: FOUR genuinely different rows. All have r14,D16N-72,
+K=W=(8N-36)/(7N)>=1, four positive pool withdrawals and four A exits.
+These four selected edges share the actual target. Their true increment
+exceeds4/[21(16N-72)] and is at most4/(49N)<S_0=8/(7N).
+All unchanged seven-channel baselines stay; S_K=0 in both examples.
+
+Named N40,q278,n307 exact controls:
+
+| Actual repair | H_t | Combined Delta_t | Final H_t+Delta_t |
+| --- | --- | --- | --- |
+| One dual row, two actual directions | 21730589/23903904 | 6149930009/8190150018043 | 1179627756470045513/1296533508456279072<1 |
+| Four distinct single-support directions | 18253735/20468448 | 6855491/4421523722 | 7394333599657/8277092407584<1 |
+
+Each named sibling group in the first control has total direct residual
+2349049959498239/4102090030158120<2. The counts of qualified actual
+directions are72+6*80 and64+6*80, respectively. The second control has
+eight distinct positive-withdrawal columns. Finite controls support the
+symbolic proof; they are not the all-N or all-cover proof.
+
+## 43.4 Review precision, issue evidence and execution limits
+
+The frozen main hash is
+63806bbe6360e949afab8773eed42c1dfa5e3e40a81d93d83996af8bc47ee7a2.
+Author notes, raw execution evidence, a separate unchanged-script root
+reproduction, fresh independent implementations and exact integration
+gates are indexed in the audit directory. Failed verifier executions are
+retained with their exact executed code and exit status, not hidden.
+
+Read SIGNATURES_ERRATUM.md together with the frozen signature note.
+At the weak-chain control, the extra block08 edge is legal and occupied
+but NOT selected by the final A-single recipe, which chooses type0 pair12.
+The full main and common-flow theorem do not count it as an increment.
+The control has r15,D26,K5/3,W13/6, illustrating why K is not full W.
+
+Root personally read issues20–26 including appended material, all comment
+collections and the new-item inventory, then refreshed before publication.
+Existing corrections remain; the Issue26 five-C5/three-domino object is
+an OLD R21 row, distinct from its zero-domino R25 inverse. The named
+actual-graph control was executed again. No replies or closures occurred.
+Lean/Lake/CI were NOT run; lean and lake are unavailable on PATH.
+No new compiled Lean declaration is claimed. Main/CRIM/PR5 and protected
+Lean/build/workflow bytes remain unchanged. No reset or force push.
+
+## 43.5 First precise open obligation
+
+General overlapping supports can break the proved matching and neighbor
+classification. Add a THIRD branch4-d1-d2-0 to the common path, keeping
+the ordinary complete join and four singly bridged satellites. There are
+three induced C7 supports. The real qualified row, odd L>=9,
+\[
+Q=(a_0,c_2,c_1,o_1,\ldots,o_{L-5},d_1,d_2),\quad
+M=D^B_0+p_{OO},\quad E=\varnothing,
+\]
+on q=L-3 ordinary vertices has r26 and K=(8L-52)/(L+1)>=1.
+Its pool operation is legal, while root0 has TWO other-branch cyclic
+neighbors. Thus the double-theta A/B/C exhaustiveness argument does not
+apply. No positive overload, lack of exits or deficient cut is asserted
+for this row. The next independent task is to classify actual multiple
+signatures and selected inverse blocks, then pay a SINGLE common ledger
+for all three-support groups or find genuine residual relays.
+
+The unresolved inequality is still Y_t-X_t+h_t<=S_0+S_K+S_W, with one
+row conservation sumY=sumX,0<=X<=f and legal forward capacities, as in
+(43.27)/(36.4). Arbitrary F, K<1 sources, k3, other negative sources and
+nonempty residual-path cases remain unresolved. Neither a restricted
+strategy failure nor an auxiliary Hall failure is a main counterexample.
+
+## Historical ROUND42 checkpoint — its double-theta gap is closed above
 
 Research branch: narayanan-01-20261201. Actual starting HEAD:
 0d10ff732e4351c090033745587fd3d29cb30382.

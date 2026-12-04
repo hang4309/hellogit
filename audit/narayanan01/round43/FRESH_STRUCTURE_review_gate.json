@@ -1,0 +1,63 @@
+{
+  "reviewer": "Fresh structure, independent verifier, not author",
+  "parent_provided_base": "fa73944d2d500d151fa66d23f19114366a836f60",
+  "first_author_read_gate": {
+    "command": "sha256sum audit/narayanan01/round43/COMMON_FLOW.md audit/narayanan01/round43/SIGNATURES.md",
+    "exit_code": 0,
+    "timestamp": "Not captured by the initial tool call",
+    "before_read": true,
+    "stdout": "a77271092bd0c978a3970f15fe70d80f6922e31ec5bb74b1d0ad1c6ea64711b2  audit/narayanan01/round43/COMMON_FLOW.md\ncb7436d7c5501c6d9b5f5db5700b656143e25cb6b25e0fc2ee2a9f02457762b3  audit/narayanan01/round43/SIGNATURES.md\n"
+  },
+  "first_main_read_gate": {
+    "command": "sha256sum research/NARAYANAN_01_ROUND43.md",
+    "exit_code": 0,
+    "before_read": true,
+    "stdout": "63806bbe6360e949afab8773eed42c1dfa5e3e40a81d93d83996af8bc47ee7a2  research/NARAYANAN_01_ROUND43.md\n"
+  },
+  "final_hash_method": "Python standard-library hashlib.sha256 over the named file bytes",
+  "final_hashcheck_utc": "2026-12-04T01:04:02.018381+00:00",
+  "inputs": {
+    "audit/narayanan01/round43/COMMON_FLOW.md": {
+      "expected": "a77271092bd0c978a3970f15fe70d80f6922e31ec5bb74b1d0ad1c6ea64711b2",
+      "observed": "a77271092bd0c978a3970f15fe70d80f6922e31ec5bb74b1d0ad1c6ea64711b2",
+      "match": true
+    },
+    "audit/narayanan01/round43/SIGNATURES.md": {
+      "expected": "cb7436d7c5501c6d9b5f5db5700b656143e25cb6b25e0fc2ee2a9f02457762b3",
+      "observed": "cb7436d7c5501c6d9b5f5db5700b656143e25cb6b25e0fc2ee2a9f02457762b3",
+      "match": true
+    },
+    "research/NARAYANAN_01_ROUND21.md": {
+      "expected": "32d36e812c8459f394f013cad0dae6d17d09833884f46c6b4e6d1185b226d25c",
+      "observed": "32d36e812c8459f394f013cad0dae6d17d09833884f46c6b4e6d1185b226d25c",
+      "match": true
+    },
+    "research/NARAYANAN_01_ROUND25.md": {
+      "expected": "fe4d83b02653843b5836b34bbf829b78f066acd35deefc0bab1f28e274cf703d",
+      "observed": "fe4d83b02653843b5836b34bbf829b78f066acd35deefc0bab1f28e274cf703d",
+      "match": true
+    },
+    "research/NARAYANAN_01_ROUND36.md": {
+      "expected": "fee706fcdc15583e79548846d4e54c6d4222935cace7e763a93a5e86b698196a",
+      "observed": "fee706fcdc15583e79548846d4e54c6d4222935cace7e763a93a5e86b698196a",
+      "match": true
+    },
+    "research/NARAYANAN_01_ROUND42.md": {
+      "expected": "b33a84ff63b0e24e5435886edbce99b60e31be06403e00bd2957a504eb819473",
+      "observed": "b33a84ff63b0e24e5435886edbce99b60e31be06403e00bd2957a504eb819473",
+      "match": true
+    },
+    "research/NARAYANAN_01_ROUND43.md": {
+      "expected": "63806bbe6360e949afab8773eed42c1dfa5e3e40a81d93d83996af8bc47ee7a2",
+      "observed": "63806bbe6360e949afab8773eed42c1dfa5e3e40a81d93d83996af8bc47ee7a2",
+      "match": true
+    },
+    "audit/narayanan01/round43/SIGNATURES_ERRATUM.md": {
+      "expected": "435aeba0cbad3bbe67a3a889c32a571d1bae69db3cdb52ba6b573d4917d9df24",
+      "observed": "435aeba0cbad3bbe67a3a889c32a571d1bae69db3cdb52ba6b573d4917d9df24",
+      "match": true
+    }
+  },
+  "final_hashcheck_exit_code": 0,
+  "code_imports": "stdlib only; no author/reviewer executable or results imported or read"
+}
