@@ -47,10 +47,11 @@ theorem row_cap_core_count_le_six
     ell / (4 * (m : ℝ) * (g : ℝ)) ≤ f / 3 := by
   have hmpos : 0 < (m : ℝ) := by exact_mod_cast (by omega : 0 < m)
   have hgpos : 0 < (g : ℝ) := by exact_mod_cast (by omega : 0 < g)
+  have hgR : (3 : ℝ) <= (g : ℝ) := by exact_mod_cast hg
   have hden : 0 < 4 * (m : ℝ) * (g : ℝ) := by positivity
   apply (div_le_iff₀ hden).2
   have hprod : 3 * (m : ℝ) * f <= (g : ℝ) * (m : ℝ) * f := by
-    have hmg := mul_le_mul_of_nonneg_left hg (Nat.cast_nonneg m)
+    have hmg := mul_le_mul_of_nonneg_left hgR (Nat.cast_nonneg m)
     have hmgf := mul_le_mul_of_nonneg_right hmg hf
     nlinarith
   nlinarith
@@ -63,10 +64,11 @@ theorem row_cap_seven_core_positive_g
     (hell : ell ≤ 4 * f) :
     ell / (12 * (g : ℝ)) ≤ f / 3 := by
   have hgpos : 0 < (g : ℝ) := by exact_mod_cast (by omega : 0 < g)
+  have hgR : (1 : ℝ) <= (g : ℝ) := by exact_mod_cast hg
   have hden : 0 < 12 * (g : ℝ) := by positivity
   apply (div_le_iff₀ hden).2
   have hprod : 4 * f <= 4 * (g : ℝ) * f := by
-    have hmul := mul_le_mul_of_nonneg_left hg (by positivity : 0 <= 4 * f)
+    have hmul := mul_le_mul_of_nonneg_left hgR (by positivity : 0 <= 4 * f)
     nlinarith
   nlinarith
 
@@ -89,10 +91,11 @@ theorem row_cap_seven_core_mixed_pair
     (hell : ell ≤ 4 * f) :
     ell / (8 * (r : ℝ)) ≤ f / 2 := by
   have hrpos : 0 < (r : ℝ) := by exact_mod_cast (by omega : 0 < r)
+  have hrR : (1 : ℝ) <= (r : ℝ) := by exact_mod_cast hr
   have hden : 0 < 8 * (r : ℝ) := by positivity
   apply (div_le_iff₀ hden).2
   have hprod : 4 * f <= 4 * (r : ℝ) * f := by
-    have hmul := mul_le_mul_of_nonneg_left hr (by positivity : 0 <= 4 * f)
+    have hmul := mul_le_mul_of_nonneg_left hrR (by positivity : 0 <= 4 * f)
     nlinarith
   nlinarith
 
