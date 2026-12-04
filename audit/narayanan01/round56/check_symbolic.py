@@ -29,10 +29,12 @@ assert checks["ceiling_1_at_28"] == sp.Rational(1127, 1224)
 assert checks["ceiling_2_at_28"] == sp.Rational(599, 612)
 assert checks["witness_K_at_28"] == sp.Rational(18, 17)
 assert checks["empty_gap_at_28"] == sp.Rational(11, 27)
-for key in ("ceiling_1_difference", "ceiling_2_difference"):
-    numerator, denominator = sp.together(checks[key]).as_numer_denom()
-    assert denominator.subs(e, 28) > 0
-    assert numerator.subs(e, 28) > 0
-    assert sp.diff(numerator, e).subs(e, 28) > 0
-    assert sp.diff(numerator, e, 2) > 0
+d1_expected = (e - 28) * (41 * e - 154) / (204 * (e - 22) * (5 * e - 4))
+assert sp.simplify(checks["ceiling_1_difference"] - d1_expected) == 0
+assert (41 * e - 154).subs(e, 28) > 0
+numerator, denominator = sp.together(checks["ceiling_2_difference"]).as_numer_denom()
+assert denominator.subs(e, 28) > 0
+assert numerator.subs(e, 28) > 0
+assert sp.diff(numerator, e).subs(e, 28) > 0
+assert sp.diff(numerator, e, 2) > 0
 print(json.dumps({k: str(v) for k, v in checks.items()}, indent=2))
