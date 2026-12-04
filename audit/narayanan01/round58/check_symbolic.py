@@ -29,6 +29,20 @@ F_edges = {
     (0, 11), (5, 11), (10, 11),
 }
 F_edges = {tuple(sorted(x)) for x in F_edges}
+core_vertices = set(range(12))
+O = {f"o{i}" for i in range(13)} | {"a"}
+
+def F(u, v):
+    if u in O and v in O:
+        return True
+    if u in O and v in core_vertices:
+        return True
+    if v in O and u in core_vertices:
+        return True
+    if u in core_vertices and v in core_vertices:
+        return tuple(sorted((u, v))) in F_edges
+    return False
+
 Q_core = (10, 1, 2, 3, 4, 5, 11)
 M_core = (0, 8, 7, 9, 6)
 r_missing = sum(
