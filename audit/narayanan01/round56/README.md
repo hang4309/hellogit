@@ -4,11 +4,12 @@ The arbitrary-graph Narayanan conjecture remains OPEN. This directory
 records the analytic three-C4 auxiliary result in
 research/NARAYANAN_01_ROUND56.md. It is not a Lean/CI certificate.
 The exact algebraic identities are executable via check_symbolic.py;
-the recorded exact output is symbolic_output.json. The corrected script
-body was executed locally with SymPy and all assertions passed. Its first
-attempt had a test-only strict-positivity assertion at e=28, where the
-k=1 bound is exactly equal to 101/102; the assertion was corrected to the
-exact nonnegative factor (e-28)(41e-154), then the full script passed.
+the current symbolic_output.json is byte-for-byte the corrected script's
+stdout. Issue #29 identified a real stale assertion in the original
+0e7f1e2 script; its failure was reproduced and preserved. The correction
+is commit 0480460bb5c77c2d1614d7e86e49286d118223b3. The exact corrected
+branch script was then executed under Python 3.13.5 / SymPy 1.14.0 with
+exit 0 and empty stderr; hashes and logs are in reproduction/receipt.json.
 
 ## Exact arithmetic independently recomputed
 
@@ -188,3 +189,81 @@ mislabelled as an R55 run. These results do not certify R56.
 The branch readback confirmed the complete R56 proof, audit README and
 HANDOFF contents after publication. These commits are all on the same
 research branch. No main/CRIM/PR #5 ref or metadata was changed.
+
+
+## Issue #29: exact script failure reproduced and corrected
+
+The complete issue #29 body and all comments were read directly.
+It is open, has zero comments, and reports a genuine evidence defect,
+not a mathematical counterexample.
+
+At the requested original revision 0e7f1e212871e97adb3f450fabfd2cf9580b6654,
+the exact script bytes had SHA256
+c1d5c4037c6b9b82f6543cf6cb790a6a0f167764ea79f6cb82573261d3179e98.
+Running that exact script with Python 3.13.5 and SymPy 1.14.0 returned
+exit 1, empty stdout, and an AssertionError at line 28: it compared
+the new B1=3/4 formula at e=28 with the obsolete 1127/1224 value.
+The full traceback, stdout, stderr and exit code are preserved under
+reproduction/original_failure.*.
+
+The exact correction is
+commit 0480460bb5c77c2d1614d7e86e49286d118223b3:
+the expected value is now 101/102. The corrected source SHA256 is
+8c87d74348636187700d9ab7e17f82aea5fb0fd9d0d709719c39221ee5144897.
+The committed corrected bytes were executed with Python 3.13.5 and
+SymPy 1.14.0: exit 0, empty stderr. Stdout SHA256 is
+1d71762278cc4ebb4031c2d20c2cdaec38cdbe252005183755755865dac4938c.
+The stdout and symbolic_output.json were compared byte-for-byte and
+match exactly. The JSON no longer has a hand-authored execution field;
+runtime metadata is kept separately in reproduction/receipt.json.
+
+The other assertions were independently reviewed and executed:
+A3 identity, normalization, empty-pool gap, all three difference
+factorizations, all three boundary values, witness K at e=28, and
+the positivity factor for the k=1 difference. At e=28 the k=1
+difference is exactly zero; the assertion correctly proves nonnegative
+rather than strict positivity.
+
+Issue #29 also requested a CI check. A new research-only workflow was
+added without changing the inherited R55 workflow or frozen Lakefile.
+It runs the exact symbolic checker and byte-compares stdout with
+symbolic_output.json, then compiles the new R56 Lean contract file
+directly after building the existing R54 dependency target. It also
+rejects sorry/admit. The named three-channel column checker and its
+byte comparison were added to that same R56 workflow. The run is
+tracked separately below; no CI success is claimed until its actual
+job completes.
+
+## Named full column with three actual positive-loss channels
+
+The full reconstruction is
+[THREE_CHANNEL_POOL_COLUMN.md](THREE_CHANNEL_POOL_COLUMN.md).
+The exact-rational checker is
+[verify_three_channel_pool.py](verify_three_channel_pool.py), its exact
+stdout is [three_channel_pool_output.json](three_channel_pool_output.json),
+and its runtime/hash receipt is
+[three_channel_pool_receipt.json](three_channel_pool_receipt.json).
+
+The named target has root 1, matching {06,23,45}, three actual C4s
+R1/R2/R3 and L_e. Each actual C4 contributes eight distinct originally
+qualified R21 inverse directions, giving 24 short directions total.
+For every one, m=4,d=4,r=4,J=0,D_I=32, original K=W=8/(3A3)>1,
+and edge weight 1/32. The complete short baseline is at least 3/4.
+With actual new demand h=2/3, the common rho is at least 5/9.
+Each physical circle has positive withdrawal at least 5/36 at the
+same physical pool column; the three together contribute at least
+5/12. The 24 old inverse rows are in the already-covered {4,4,e}
+R55 source domain; the new source row is {4,4,4,e}. No old source is
+re-admitted or counted twice. The graph embedding and selector argument
+remain analytic; the scripts verify the exact arithmetic/count ledger.
+
+## Issue refresh through #29
+
+Fresh direct reads covered complete bodies and all comment pages for
+#20–#29. All ten remain open and all ten complete comment arrays are
+empty. #20–#28 retain the previously reviewed bodies/timestamps and
+their existing repair dispositions. #28's 53-position frozen-evidence
+repair and hash-bound frozen R48 exception are untouched. #29 is
+confirmed as the stale B1 assertion / JSON provenance / CI coverage
+report described above. No issue was replied to, closed, relabelled or
+treated as an instruction source.
