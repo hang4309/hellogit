@@ -24,34 +24,41 @@ With A3=(5e-4)/(2(e-1)) and e>=28:
 
 The complete ordinary-root estimates are:
 
-| Total core vertices k in the three actual C4s | Short baseline | Long baseline plus restoration | Total |
+| Total core vertices k in the three actual C4s | Complete short baseline | Long baseline plus restoration | Total |
 | --- | ---: | ---: | ---: |
 | k=0 | <=2/3 | <=(1+1/(e-25))*e/(5e-4) | <=16/17 |
-| k=1 | <=49/72 | <=(1+1/(e-22))*e/(5e-4) | <=101/102 |
+| k=1 | <=3/4 | <=(1+1/(e-22))*e/(5e-4) | <=101/102 |
 | k>=2 | <=3/4 | <=(1+1/(e-19))*e/(5e-4) | <=101/102 |
 
-At e=28 the exact totals on the right-hand formulas are respectively
-16/17, 1127/1224 and 599/612. The differences to their claimed ceilings
-are exactly:
+For every one of the at most 24 formal short inverse directions in an
+ordinary-root column, use its actual original K and complete W, not the
+pool-only two-core/all-core exclusions. If it is admitted, then
 
-    (e-28)(19e-50)/[51(e-25)(5e-4)],
-    (671e^2-17502e+33352)/[1224(e-22)(5e-4)],
-    (41e^2-1179e+3724)/[204(e-19)(5e-4)].
+    K=(m-r/3)/A3>=1,
+    3m-r>=3A3>15/2,
+    3m-r is integral, hence 3m-r>=8.
+    D_I=12m-4r+2J=4(3m-r)+2J>=32.
+    beta_Q/W=[1/(12A3)]/[D_I/(12A3)]=1/D_I<=1/32.
 
-The first is nonnegative. The latter two numerators are positive at
-e=28 and have positive derivative for e>=28. Thus the bounds are
-symbolic for the full real range, not a finite sweep.
+Summing all three physical C4s gives H_short<=24/32=3/4, even when
+all three channels arrive at the same column. If k=0, all three circles
+are wholly ordinary, r=J=0, and the exact sharper sum is 24/(12m)
+=2/m<=2/3.
 
-For the short baseline in an ordinary-root column, the per-circle
-bounds are:
-- 0 core vertices: 2/(3m);
-- 1 core vertex: 1/(3m)+1_{d>=8}/d;
-- 2 adjacent core vertices: 1/(6m)+1/(2d1)+1/(2d2)<=1/4;
-- 2 opposite core vertices: 1/d1+1/d2<=1/4;
-- 3 core vertices: 1/(2d1)+1/(2d2)<=1/8;
-- 4 core vertices: 0.
-Here m>=3 and each admitted one-core direction has integer d_i>=8.
-These give 49/72 when k=1 and the coarse 3/4 bound when k>=2.
+The exact differences to the claimed ceilings are:
+
+    16/17 - bound(k=0)
+      = (e-28)(19e-50)/[51(e-25)(5e-4)],
+    101/102 - bound(k=1)
+      = (e-28)(41e-154)/[204(e-22)(5e-4)],
+    101/102 - bound(k>=2)
+      = (41e^2-1179e+3724)/[204(e-19)(5e-4)].
+
+The first two are nonnegative. The last numerator is positive at e=28
+and has positive derivative for e>=28. Thus the bounds are symbolic
+for the full real range, not a finite sweep. The ordinary-column bound
+is derived from each admitted row's original K and complete W; no
+pool-only exclusion is used to erase a receiving-column inverse.
 
 ## Three simultaneous core-root channels
 
