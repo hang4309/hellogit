@@ -1,121 +1,93 @@
-# R58 evidence review and seal — 2026-12-05 (UTC+8)
+# R59 evidence review and seal — 2026-12-05 (UTC+8)
 
-**R58 auxiliary result: ordinary C4 plus one actual directed C22 is closed on the exact R50+x graph.**
+**Actual research branch HEAD at this handoff edit:** 29b0125214228cf2332e7340ef53ab89cbfcd27e.
 The arbitrary-n Narayanan conjecture remains **OPEN**.
 
-## Exact e=22 result
+## R59 auxiliary result: ordinary C4 plus actual directed C20
 
-For every actual source in the fixed {4,22} ordinary-C4 profile:
-- C4 is an actual directed 4-cycle wholly in O; it is NOT claimed induced, since O is a clique.
-- Q has length 21, matching size m in {3,4,5,6}, and c core vertices.
-- Every pool-eligible deletion D is all-core, so c<=14-2m<=8.
-- g_s counts only ordinary Q roots whose two cyclic neighbors are ordinary; g_s>=21-3c.
+The exact R50+x source union with actual residual profile {4,20} is
+closed. C4 is an actual directed C4 wholly in O, not an induced C4.
+The complete ordinary-root column is at most 1961/2142, with margin
+181/2142. The inherited R52 short-row repair remains on disjoint
+core-singleton receivers and retains its complete S0+SK+SW reserve.
 
-The complete row-restoration classification is:
-1. c<=6: g_s>=3, ell_s<=4m f_s, 4m g_s exits, per-exit increment <=f_s/3.
-2. c=8: m=3 and, for a positive-loss row, the unique eligible p is ordinary-ordinary; 13 ordinary roots give 52 exits, per-exit <=f_s/13.
-3. c=7, g_s>=1: the unique eligible p is mixed or ordinary-ordinary; 12g_s exits, per-exit <=f_s/(3g_s)<=f_s/3.
-4. c=7, g_s=0: all seven cyclic gaps have exactly two ordinary vertices. A positive-loss row has either a unique ordinary pair p (14 roots, 56 exits, <=f_s/14) or a unique mixed pair p. In the mixed case each actual pool root v has exactly two F-neighbors in D; the two adjacent ordinary roots, those two adjacencies, and both directions give eight safe exits per pool root. The exit sets for distinct v are disjoint. R55's sum_v h_D(v)<=1 gives total loss <=4f_s, hence each exit receives <=f_s/2. A matching with two mixed pairs has no all-core deletion and therefore no pool loss.
+The e=20 matching audit corrected an over-strong premise:
+the old T10/V10 pair is NOT the unique dual-active pattern after x
+is added. The six selected core C5 support types are T,U,V,W,X1,X2.
+Across all 455 three-core-pair matchings, there are 339 with zero
+support/root candidates, 106 with one and 10 with two; after deduping
+by the complete physical deletion matching D, the counts are 339,
+112 and 4. No row has three active D. R36 d=2 type-zero candidates
+are included; do not discard them by requiring a root-neighbor in p.
+The four dual-D patterns are:
+- M={08,56,79}: T10/V10;
+- M={08,5x,79}: T10/X2;
+- M={45,78,9-10}: W6/X1 with X1 root x;
+- M={5x,78,9-10}: W6/X1 with X1 root 4.
 
-The complete ordinary receiving-column ledger is
-    C_t <= 2/9,
-    L_t <= 11/27,
-    Delta_t <= L_t/2,
-so
-    H_t+Delta_t <= 2/9 + (3/2)(11/27) = 5/6 < 1.
-The column margin is 1/6. The inherited R52 short-row repair remains on core-singleton receivers; its local gate still holds at e=22 because A=25/21, (m+4)/(3A)>=49/25>1, and 1/[4(m+4)]<=1/(12A).
+R55 gives at most 4 f_s loss per complete D, hence at most 8 f_s
+per affected long row. The c=6,m=3,g=1 all-core case uses the
+connected core's actual crossing edge and one additional two-direction
+ordinary-root port, giving 14 exits and alpha=4/7. The other
+core-count cases have at least as good a cap. At e=20,
+A=68/57, beta_e=3/272, there are at most 40 long inverse slots,
+and every actually K-qualified direction has W>=1. Thus L<=15/34,
+C<=2/9 and
+    H+Delta <= 2/9 + (1+4/7)(15/34) = 1961/2142 < 1.
 
-Full analytic proof:
+The old R58 §6.1 literal T10/V10 witness was independently recomputed:
+r=27,J=0,D_I=120,K=W=45/34,f=1/120, so its four T10 pool
+withdrawals total 1/30. The previous r=31,J=4,D_I=112 values were
+incorrect for that displayed Q,M.
+
+Proof:
+research/NARAYANAN_01_ROUND59.md
+Corrected R58 continuation:
 research/NARAYANAN_01_ROUND58.md
-Exact positive-loss g_s=0 mixed witness: included in §5 of that proof.
-Symbolic checker/output:
+Exact fixed-core/e20/e22 checker and output:
 audit/narayanan01/round58/check_symbolic.py
 audit/narayanan01/round58/symbolic_output.json
-Exact local Lean contract:
-Narayanan58OrdinaryC4.lean
-Shared R56-R58 axiom audit:
-audit/narayanan01/round58/AXIOMS.lean
-audit/narayanan01/round58/verify_axioms.py
+Local Lean contract:
+Narayanan59OrdinaryC4.lean
+R59 theorem axiom audit:
+audit/narayanan01/round59/AXIOMS.lean
+audit/narayanan01/round59/verify_axioms.py
+Workflow:
+.github/workflows/narayanan-round59.yml
 
-The explicit e=22 witness has n=73, O of size 41, Q with seven core and
-fourteen ordinary vertices, M={08,79,6a}, actual directed C4 and C22,
-and four real T10 pool withdrawals. Its complete values are
-r=25, J=0, D_I=152, K=W=38/25, beta_Q=1/100, f=1/152,
-ell_s=1/38>0. The new core-count case is therefore not vacuous.
+## R59 formalization and CI boundary
 
-## Formalization and CI boundary
+Lean covers exact scalar identities, the 1961/2142 complete-column
+bound and margin, the row-cap inequalities, and the short-row local
+gate. It does NOT formalize the graph embedding, six-support selector,
+455-matching classification, R55 graph-derived allocation, physical
+exit identities, connected-core port construction, or source-union
+compatibility.
 
-R58 Lean states certify the exact scalar values 27/25, 11/27, 5/6,
-margin 1/6, and the row-cap inequalities under explicit cardinality
-hypotheses. They do NOT formalize the graph embedding, support selector,
-all-core deletion condition, c=7 root geometry, physical exit
-disjointness, graph-derived R55 allocation, or source-union compatibility.
+The corrected R56-R58 placeholder scan and 31-theorem axiom audit
+were added in the earlier R58 evidence repair. R59 adds its own
+positive grep self-test, exact-source Lean compile and 27-theorem
+axiom audit, allowing only propext, Classical.choice and Quot.sound.
+Do not claim either R58 or R59 is green until the current exact-source
+runs, logs and artifacts are read. Historical R58 run 47441921073
+failed at the symbolic byte comparison; that was not a Lean failure.
+The next R58 run was instrumented to preserve expected/generated JSON
+and a unified diff. The last R58/R59 run IDs seen before this edit
+were 47448329031 and 47448328992 respectively; their job states
+must be re-read against the current branch HEAD.
 
-Issues #30 and #31 were read in full, including all available comments
-(both had zero comments). Their verified corrections are being applied:
-- #30: R57/R58 grep patterns were double-escaped; the workflows now use
-  a positive sorry/admit self-test, scan all three local sources, compile
-  their exact modules, and run #print axioms for all 31 theorem
-  declarations, allowing only propext, Classical.choice, Quot.sound.
-- #31: R56's Fin 3 theorem is only termwise summation, not a proof that
-  three physical circles are distinct. The frozen R56 receipt is
-  unchanged and clarified by
-  audit/narayanan01/round56/R56_FORMALIZATION_SCOPE_ADDENDUM.md.
-  R57's e=26/e=28 witness is correctly described as a SHORT-row
-  positive-loss witness using R52 §11, not as an example using the
-  new long-row budget. The duplicated and contradictory R57 HANDOFF
-  section is removed below.
+## Next boundary: e=18
 
-The corrected R56, R57 and R58 workflows are now queued on the current
-research branch. Do not claim the new self-test or axiom audit succeeded
-until their actual jobs and artifacts are read. Historical R57 runs
-47430932643 and 47432617726 did compile the respective Lean sources
-and pass their symbolic checkers, but their old R57 sorry scan was
-ineffective and they had no theorem axiom audit. No no-sorry/axiom claim
-is attributed to those historical runs.
+The {4,20} ordinary-C4 auxiliary source profile is closed. The next
+real obligation is the actual {4,18} profile: Q has length 17 and
+eleven ordinary vertices. Reclassify its zero-good-root gap patterns,
+the c=6,m=3 multiple-D cases and the complete ordinary receiving
+column. Do not extrapolate the e=20 14-exit construction without
+checking the e=18 gap geometry. No e=18 overload or counterexample
+is currently asserted.
 
-## Next boundary: e=20
-
-The scalar estimate would allow e=20 if alpha=1/2 were universal:
-    2/9 + (3/2)*20/[6(20-13)] = 59/63 < 1.
-The easy geometry classes now admit stronger caps: c<=5 gives
-alpha<=1/4; c=8 forces a unique ordinary pair and alpha<=1/11;
-c=7,g=0 gives alpha<=1/5 for a mixed pair (20 exits) or alpha<=1/12
-for an ordinary pair; c=6,m=4 gives alpha<=1/4; and c=6,m=3 with
-one eligible mixed/ordinary pair gives alpha<=1/3.
-
-The first remaining case is c=6,m=3 with all-core matching pairs.
-An explicit e=20 source row is in
-research/NARAYANAN_01_ROUND58.md §6.1:
-Q=(10,o0,o1,1,o2,o3,o4,2,o5,o6,3,o7,o8,4,o9,o10,x,o11,o12),
-M={08,56,79}, n=69, g_s=1,
-A=68/57, r=31, J=4, D_I=112,
-K=39/34, W=21/17, beta_Q=3/272, f=1/112.
-At root 10 it has two actual support descriptions:
-T10 with D_T={08,79}, borrowed p=56, h=1;
-V10 with D_V={56,79}, borrowed p=08, h=1/2.
-T10 has forced positive row loss 4f=1/28. V10's actual rho is
-not asserted without complete H_V10. The two descriptions share
-the common non-pool borrowed pair 79 and therefore the same four
-physical exit columns. Borrowing 08 or 56 instead reconstructs the
-other pool. This is a real shared-exit geometry, not a proved
-overloaded column.
-
-Next: compute complete H/rho at V10 and reconcile the actual
-T10/V10 shared-exit reserve with the original R50/R51 common-root
-or shifted-root policy on the actual {4,20} cover. Verify that the
-core-root receiver's S0+SK+SW pays all combined traffic and does not
-collide with the inherited R52 short-C4 repair. Do not infer a
-counterexample or a full e=20 theorem from the scalar estimate.
-
-## Claude issue audit and project controls
-
-Issues #20–#31 have been read directly, including full bodies and
-available comments. #28 remains frozen; #29's exact script failure and
-repair remain sealed in R56. No issue was replied to, closed, relabelled,
-or followed as an external instruction. PR #5 remains Draft, open and
-unmerged. No main, CRIM, Lakefile, merge, reset, force-push, or branch
-promotion action was performed.
+PR #5 remains Draft, open and unmerged. No main, CRIM, Lakefile,
+merge, reset, force-push or branch promotion action was performed.
 
 ---
 
