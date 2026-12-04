@@ -24,7 +24,7 @@ theorem complete_column_bound_decomposition (e : ℝ) (he : 26 ≤ e) :
   have h13 : e - 13 ≠ 0 := ne_of_gt (by linarith)
   unfold longRestorationFactor longBaselineBound completeColumnBound
   field_simp [h25, h13]
-  <;> ring
+  ring
 
 theorem complete_column_bound_margin (e : ℝ) (he : 26 ≤ e) :
     1 - completeColumnBound e =
@@ -34,7 +34,7 @@ theorem complete_column_bound_margin (e : ℝ) (he : 26 ≤ e) :
   have h13 : e - 13 ≠ 0 := ne_of_gt (by linarith)
   unfold completeColumnBound
   field_simp [h25, h13]
-  <;> ring
+  ring
 
 theorem complete_column_bound_lt_one (e : ℝ) (he : 26 ≤ e) :
     completeColumnBound e < 1 := by
