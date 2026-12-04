@@ -183,9 +183,11 @@ directions contribute H>=1/14 at each such pool, so rho=1 there.
 This one old row has the genuine combined loss
     ell_s=4*(1/28)=1/7>0.
 The canonical noncollision-pair repair and four actual legal exits
-are exactly those in R52 section 11. Thus the improved budget is
-being used on real positive loss at e=26 and e=28, not merely on a
-formal worst-case estimate.
+are exactly those in R52 section 11. This is a positive-loss SHORT-row
+witness handled by the inherited R52 section 11 short-row repair. It
+does NOT use the new long-row shared-loss budget (57.7); no named
+strictly positive long-row loss witness at e=26 or e=28 is claimed
+in this round.
 
 ## 7. Compatibility with R53/R54 and earlier source domains
 
