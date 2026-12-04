@@ -1,0 +1,19 @@
+usage: run_ci.py [-h] --output OUTPUT [--lean LEAN]
+                 [--dependency-root DEPENDENCY_ROOT]
+                 [--expected-implementation-sha256 EXPECTED_IMPLEMENTATION_SHA256]
+
+Fresh R50/R51/R52/R53 sources and the independently frozen R53 contract.
+Exactly six project modules are compiled into a newly created empty object
+directory. Only pinned external package caches and the actual Lean library are
+retained. Every attempt is immutable; an existing output is rejected.
+
+options:
+  -h, --help            show this help message and exit
+  --output OUTPUT
+  --lean LEAN           Direct compiler; defaults to lake env which lean.
+  --dependency-root DEPENDENCY_ROOT
+                        Pinned Lake packages; defaults to repository
+                        .lake/packages.
+  --expected-implementation-sha256 EXPECTED_IMPLEMENTATION_SHA256
+                        Independently received production source handoff
+                        digest.

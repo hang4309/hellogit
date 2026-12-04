@@ -1,0 +1,80 @@
+{
+  "utc": "2026-12-04T14:41:36.492310+00:00",
+  "mathematical_manuscript_sha256": "2588477fc6c326c54b56e3afce2ab5cf46853a1efc20c7fb3b2fe0a227780c78",
+  "integration_checks": {
+    "section_2_byte_identical_to_approved_v1": true,
+    "section_3_byte_identical_to_approved_v1": true,
+    "section_4_byte_identical_to_approved_v1": true,
+    "section_5_byte_identical_to_approved_v1": true,
+    "section_8_byte_identical_to_approved_v1": true,
+    "section_1_body_byte_identical": true,
+    "section_6_only_approved_uniform_addition": true,
+    "section_7_only_certification_wording": true,
+    "position_table_old_threshold_explicit": true,
+    "position_table_new_threshold_explicit": true,
+    "no_current_Lean_success_claim": true,
+    "unclosed_positional_cells_explicit": true
+  },
+  "replay_receipt_sha256": "9bd6ce2c4786f6eb969124e90ca92129e32354ade58b7e25c7798a6c7baf7365",
+  "replay_driver_observed_returncode": 0,
+  "replay_command": [
+    "python3",
+    "audit/narayanan01/round53/reproduce_controls.py",
+    "--output",
+    "audit/narayanan01/round53/issue_review/draft_review/integration_review/replay_execution001"
+  ],
+  "replay_records": [
+    {
+      "label": "independent_e28_complete_columns",
+      "returncode": 0,
+      "stdout_sha256": "2ecc2c58b7b9ac7a2456c348f13afb0b411125d4c34f565f4b178b1bd8633ce5",
+      "scientific_output_byte_identical": true
+    },
+    {
+      "label": "drafter_e28_complete_columns",
+      "returncode": 0,
+      "stdout_sha256": "240a5afdac96b88882bd77c456f17b721e645c71a06c41ca3f33134ab66c8a07",
+      "scientific_output_byte_identical": true
+    },
+    {
+      "label": "independent_fixed_twelve_core",
+      "returncode": 0,
+      "stdout_sha256": "fe5797beb787107f5fdb6a252fb813edd75a7cdf9db41ef695312f007b96e125",
+      "scientific_output_byte_identical": true
+    }
+  ],
+  "all_frozen_replay_inputs_unchanged_after_run": {
+    "core_geometry/DRAFT_ONE_CORE_C4_V1.md": true,
+    "core_geometry/check_named_e28.py": true,
+    "core_geometry/check_named_e28.stdout.json": true,
+    "core_geometry/named_e28_full_ledgers.json": true,
+    "issue_review/draft_review/check_v1_named_graph.py": true,
+    "issue_review/draft_review/draft_v1_reviewed.md": true,
+    "issue_review/draft_review/execution001/stdout.json": true,
+    "issue_review/draft_review/further_handoffs/check_fixed_core_independently.py": true,
+    "issue_review/draft_review/further_handoffs/core_execution001/stdout.json": true,
+    "root_classification/DRAFT_GENERAL_SHORT_CLASSIFICATION.md": true
+  },
+  "prior_review_seals_unchanged": [
+    {
+      "manifest": "audit/narayanan01/round53/issue_review/DELIVERY_SHA256SUMS.txt",
+      "returncode": 0,
+      "files": 35
+    },
+    {
+      "manifest": "audit/narayanan01/round53/issue_review/draft_review/V1_SHA256SUMS.txt",
+      "returncode": 0,
+      "files": 9
+    },
+    {
+      "manifest": "audit/narayanan01/round53/issue_review/draft_review/further_handoffs/SHA256SUMS.txt",
+      "returncode": 0,
+      "files": 11
+    },
+    {
+      "manifest": "audit/narayanan01/round53/issue_review/draft_review/public_spec_review/SHA256SUMS.txt",
+      "returncode": 0,
+      "files": 12
+    }
+  ]
+}

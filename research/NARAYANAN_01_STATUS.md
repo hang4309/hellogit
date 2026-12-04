@@ -12,20 +12,30 @@ all eight short directions and their exact baseline C<=9/28; their
 combined increment fits the one full short budget with margin 19/1008.
 Long repairs retain the true one-core short baseline <=14/45 and spend
 the same physical short-plus-long normalization saving; their complete
-bound is 14/45+e(e-15)/[6(e-22)(e-11)]<1. At e=28 it is 77/85.
+bound is 14/45+e(e-15)/[6(e-22)(e-11)]<=77/85<1 uniformly for e>=28.
 
 An explicit family for EVERY even e>=28 has exact short losses 1/7
 and 2/9; in the second row W>K. The independent e=28 control includes
 a complete long receiver with 26 simultaneous arriving directions.
 Named finite controls are distinct from the unbounded analytic proof.
-The first strict checkpoint precedes new Lean implementation/CI.
+The first strict checkpoint c46bdddfd922fe3d41bb88e7efead29a0cce4806
+was published before implementation; all nine inherited exact-SHA CI
+runs succeeded. The new nine-definition/five-theorem public specification
+is approved and its independent full wrappers were frozen before the
+module existed. Independent fresh compilation of all six modules and the unchanged
+37-closure gate succeeded; only the three standard axioms occur.
+The complete continuation's remote R53 CI must be bound separately to
+its own actual source SHA. Graph geometry remains analytical.
 See [ROUND53](NARAYANAN_01_ROUND53.md), [HANDOFF](../HANDOFF.md), and
 [the evidence index](../audit/narayanan01/round53/README.md).
 
 Fresh issue #20--27 bodies/addenda/comments are unchanged, no newer
 issue was found, and the verified R26 supporting-adjacency error is
 corrected without changing its valid exclusion. No issue interaction.
-Next: actual two/three-core C4 short losses, a full shared-column
+The accepted pool-specific Theorem 53.2 excludes all-core short Q by
+original K, uniformly in the other circle length; it does not discard
+nonpool short receiver directions. Next: actual two/three-core C4 short
+losses in the three remaining mixed positional cells, a full shared-column
 construction for all their competitors, and shorter uncovered lengths.
 No complete direct-column failure, required R36 relay or full-I cut
 has been proved. Graph geometry and the main conjecture are unformalized.

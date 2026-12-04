@@ -1,0 +1,114 @@
+/workspace/scratch/e891c16bba0c/open-math-research/Narayanan53CoreC4.lean:119:5: warning: Variable name `hr0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/Narayanan53CoreC4.lean:331:4: error: linarith failed to find a contradiction
+I : Type u_1
+inst✝ : DecidableEq I
+Q : Finset I
+B : Fin 4 → Finset I
+w W δ : I → ℝ
+x : ℝ
+m d t : ℕ
+hx : 28 ≤ x
+hm : 3 ≤ m
+hgate : 1 ≤ typeBOriginalK x m d
+hsub : ∀ (j : Fin 4), B j ⊆ Q
+hdisjoint : ∀ (j k : Fin 4), j ≠ k → Disjoint (B j) (B k)
+hcard : ∀ (j : Fin 4), (B j).card = 2
+hw : ∀ i ∈ Q, 0 ≤ w i
+hwshort : ∀ (j : Fin 4), ∀ i ∈ B j, w i = 1 / (12 * Phi x)
+hWshort : ∀ (j : Fin 4), ∀ i ∈ B j, W i = typeBNormalizer x m d t j
+hWrest : ∀ i ∈ Q \ typeBSlots B, 1 ≤ W i
+hrawrest : Narayanan52MixedProfiles.rawMass (Q \ typeBSlots B) w ≤ x / (2 * (x - 1) * Phi x)
+hδ : ∀ i ∈ Q, 0 ≤ δ i
+hδzero : ∀ i ∈ Q, i ∉ B 0 → δ i = 0
+hδcap : ∀ i ∈ B 0, δ i ≤ 2 * (w i / W i)
+left✝¹ : Phi x = (7 * x - 4) / (6 * (x - 1))
+left✝ : 7 / 6 < Phi x
+hPhiUpper : Phi x ≤ 32 / 27
+hPhiPos : 0 < Phi x
+hmR : 3 ≤ ↑m
+hdNat : 1 ≤ d
+hdR : 1 ≤ ↑d
+htR : 0 ≤ ↑t
+hSQ : typeBSlots B ⊆ Q
+hgroup :
+  ∀ (j : Fin 4), Narayanan51ShiftedRoot.normalizedLoad (B j) w W = 2 * (1 / (12 * Phi x) / typeBNormalizer x m d t j)
+h0 : Narayanan51ShiftedRoot.normalizedLoad (B 0) w W = 1 / (↑d + ↑t + 8)
+h1 : Narayanan51ShiftedRoot.normalizedLoad (B 1) w W = 1 / (6 * ↑m)
+h2 : Narayanan51ShiftedRoot.normalizedLoad (B 2) w W = 1 / (2 * (↑m + 2 + ↑d))
+h3 : Narayanan51ShiftedRoot.normalizedLoad (B 3) w W = 1 / (2 * (↑m + 4))
+hshortsplit :
+  Narayanan51ShiftedRoot.normalizedLoad (typeBSlots B) w W =
+    Narayanan51ShiftedRoot.normalizedLoad (B 0) w W + Narayanan51ShiftedRoot.normalizedLoad (B 1) w W +
+        Narayanan51ShiftedRoot.normalizedLoad (B 2) w W +
+      Narayanan51ShiftedRoot.normalizedLoad (B 3) w W
+hbaseline : Narayanan51ShiftedRoot.normalizedLoad (typeBSlots B) w W = typeBShortBaseline m d t
+hrawgroup : ∀ (j : Fin 4), Narayanan52MixedProfiles.rawMass (B j) w = 2 * (1 / (12 * Phi x))
+hraw : Narayanan52MixedProfiles.rawMass (typeBSlots B) w = 2 / (3 * Phi x)
+hb0 : 1 / (↑d + ↑t + 8) ≤ 1 / 9
+hb1 : 1 / (6 * ↑m) ≤ 1 / 18
+hb2 : 1 / (2 * (↑m + 2 + ↑d)) ≤ 1 / 12
+hb3 : 1 / (2 * (↑m + 4)) ≤ 1 / 14
+hshortbound : Narayanan51ShiftedRoot.normalizedLoad (typeBSlots B) w W ≤ 9 / 28
+haddsupport : Narayanan51ShiftedRoot.addedLoad Q δ = Narayanan51ShiftedRoot.addedLoad (B 0) δ
+haddgroup : Narayanan51ShiftedRoot.addedLoad Q δ ≤ 2 * (1 / (↑d + ↑t + 8))
+a✝ : 2 / (↑d + ↑t + 8) < Narayanan51ShiftedRoot.addedLoad Q δ
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/workspace/scratch/e891c16bba0c/open-math-research/Narayanan53CoreC4.lean:464:29: error: unsolved goals
+I : Type u_1
+inst✝ : DecidableEq I
+Q L SOrd SCore : Finset I
+w W δ : I → ℝ
+x m r : ℝ
+hx : 28 ≤ x
+hm : 3 ≤ m
+hr0 : 0 ≤ r
+hrmax : r ≤ 2 * m - 2
+hLQ : L ⊆ Q
+hshort : Q \ L = SOrd ∪ SCore
+hshortdisjoint : Disjoint SOrd SCore
+hcardOrd : SOrd.card = 4
+hcardCore : SCore.card = 4
+hw : ∀ i ∈ Q, 0 ≤ w i
+hwshort : ∀ i ∈ Q \ L, w i = 1 / (12 * Phi x)
+hWOrd : ∀ i ∈ SOrd, W i = m / Phi x
+hWCore : ∀ i ∈ SCore, W i = (3 * m - r) / (3 * Phi x)
+hWLong : ∀ i ∈ L, actualLongK x ≤ W i
+hrawLong : Narayanan52MixedProfiles.rawMass L w ≤ x / (2 * (x - 1) * Phi x)
+hδ : ∀ i ∈ Q, 0 ≤ δ i
+hδzero : ∀ i ∈ Q, i ∉ L → δ i = 0
+hδcap : ∀ i ∈ L, δ i ≤ ordinaryAlpha x * (w i / W i)
+hPhi : Phi x = (7 * x - 4) / (6 * (x - 1))
+left✝⁷ : 7 / 6 < Phi x
+left✝⁶ : Phi x ≤ 32 / 27
+hPhiPos : 0 < Phi x
+left✝⁵ : Phi x = (7 * x - 4) / (6 * (x - 1))
+left✝⁴ : 7 / 6 < Phi x
+left✝³ : Phi x ≤ 32 / 27
+hx22 : 0 < x - 22
+hx11 : 0 < x - 11
+hk : 1 < actualLongK x
+ha : 0 ≤ ordinaryAlpha x
+left✝² : 1 - completeColumnBound x = completeColumnMargin x
+left✝¹ : 77 / 85 - completeColumnBound x = (x - 28) * (131 * x - 1573) / (306 * (x - 22) * (x - 11))
+left✝ : 8 / 85 ≤ completeColumnMargin x
+hbound : completeColumnBound x ≤ 77 / 85
+hfull : completeColumnBound x < 1
+hmpos : 0 < m
+hcorepos : 0 < 3 * m - r
+hkpos : 0 < actualLongK x
+hOrdshort : SOrd ⊆ Q \ L
+hCoreshort : SCore ⊆ Q \ L
+hOrd : Narayanan51ShiftedRoot.normalizedLoad SOrd w W = 1 / (3 * m)
+⊢ (m * 12 - r * 4)⁻¹ * 4 = (m * 3 - r)⁻¹

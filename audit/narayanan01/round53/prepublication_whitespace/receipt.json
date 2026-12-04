@@ -1,0 +1,31 @@
+{
+  "initial_gate_returncode": 2,
+  "raw_evidence_paths_with_whitespace": [
+    "audit/narayanan01/round53/issue_review/draft_review/integration_review/vs_approved_v1.diff",
+    "audit/narayanan01/round53/issue_review/draft_review/integration_review/wording_followup.diff",
+    "audit/narayanan01/round53/issue_review/draft_review/public_spec_review/public_path_only.diff",
+    "audit/narayanan01/round53/lean_implementation/attempt_005/stdout.txt"
+  ],
+  "disposition": "Preserve immutable reviewed unified diffs and exact failed Lean stdout byte for byte. Whitespace is part of their evidence, not a production-source defect. All remaining staged files passed a separate whitespace check.",
+  "source_check_returncode": 0,
+  "commands": [
+    [
+      "git",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    [
+      "git",
+      "diff",
+      "--cached",
+      "--check",
+      "--",
+      ".",
+      ":(exclude)audit/narayanan01/round53/issue_review/draft_review/integration_review/vs_approved_v1.diff",
+      ":(exclude)audit/narayanan01/round53/issue_review/draft_review/integration_review/wording_followup.diff",
+      ":(exclude)audit/narayanan01/round53/issue_review/draft_review/public_spec_review/public_path_only.diff",
+      ":(exclude)audit/narayanan01/round53/lean_implementation/attempt_005/stdout.txt"
+    ]
+  ]
+}

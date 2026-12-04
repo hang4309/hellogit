@@ -23,9 +23,11 @@ Every actual support, partition, tour and both directions are included.
 
 This is an unbounded core-intersecting short-positive-loss theorem.
 It does not close all C4 core intersections, arbitrary graph sources,
-or the main conjecture. Its first publication precedes the new Lean
-implementation and final execution seal. No R53 compile or CI success
-is claimed at this checkpoint.
+or the main conjecture. Its first publication preceded the new Lean implementation and final
+execution seal: actual remote commit c46bdddfd922fe3d41bb88e7efead29a0cce4806.
+API and independent Git fetch confirmed its parent and identical tree.
+All nine inherited workflows on that exact SHA succeeded; they do not
+certify a new R53 Lean module.
 
 ## 53.2 Complete short classification and actual combined loss
 
@@ -81,7 +83,9 @@ Thus the entire column, including every arrival, has bound
 
     14/45+e(e-15)/[6(e-22)(e-11)] < 1  (e>=28).
 
-The threshold value is 77/85. This spends the ONE actual
+The bound is uniformly at most 77/85 for all e>=28, with equality of
+the bound at the threshold. The approved difference identity is
+(e-28)(131e-1573)/[306(e-22)(e-11)]. This spends the ONE actual
 SW_short+SW_long=1-H with S0=SK=0. There is no separate per-long-edge
 raw-beta claim at the threshold. Actual root/core/matching signatures
 separate these receivers from each other and from the retained R52
@@ -117,6 +121,10 @@ issue listing. All eight have zero comments and match both R52
 snapshots; #27 remains latest. Allegations are independently classified,
 including unverifiable historical execution and notation-cause claims.
 
+The final direct GitHub refresh again found all eight full issue objects
+and comments unchanged, no new issue, and the same main/CRIM/PR5 refs
+and draft/open/unmerged state. See [refresh report](audit/narayanan01/round53/issue_review/final_refresh/FINAL_REFRESH_REVIEW.md).
+
 One new supporting-sentence defect F53-I1 was verified in R26 section
 2.1: a legal V-R inverse need not join its root to both borrowed
 endpoints. Its named e=18 witness has actual r=31, K=0, Gamma=4/125.
@@ -124,29 +132,59 @@ The false adjacency sentence is corrected transparently; the valid
 r lower bound and exclusion theorem are unchanged. No issue reply or
 closure. Protected main/CRIM/PR5 state remains outside write scope.
 
-## 53.6 Formalization and publication boundary at first checkpoint
+## 53.6 Exact formalization and publication attribution
 
-The inherited exact Lean contracts and R52 execution evidence were
-independently rehashed and read. The new public specification is a
-draft awaiting independent approval, then independent freezing BEFORE
-implementation. It will formalize finite-weight complete-column
-statements and unbounded real inequalities, not graph geometry or the
-main conjecture. New compilation and remote CI are not yet claimed.
+The [first checkpoint](https://github.com/hang4309/open-math-research/commit/c46bdddfd922fe3d41bb88e7efead29a0cce4806)
+was published before implementation and read back from GitHub and Git.
+Its nine inherited exact-SHA workflows are all successful; the
+[publication receipt](audit/narayanan01/round53/checkpoint_publication.json)
+and [raw CI response](audit/narayanan01/round53/checkpoint_ci_final.json)
+preserve this attribution. None is a new R53 contract run.
 
-The first strict reviewed result is being published now on the same
-research branch by a guarded non-forced update from the actual initial
-HEAD. Its actual SHA/readback and later exact CI evidence belong in
-the next continuation; no self-referential SHA is invented here.
+The new [public specification](audit/narayanan01/round53/PUBLIC_SPEC.md),
+SHA256 7bdbb7b6457d5943c68984f9e855c16f2b53b36c2606e0e19ba08c8ec58a205d,
+was independently approved. Before the production module existed, the
+fresh verifier sealed nine independent definitions, nine rfl checks,
+five COMPLETE typed wrappers and an explicit 37-declaration axiom
+manifest. Freeze receipt SHA256:
+31c8991f3a1eba6033f27bbc093e59541e5adf20464c697af1c2b0c3f4ca0d43.
+The independent definition-only syntax check exited zero before
+implementation. The complete new module has SHA256
+03c60aba943dd8363663c4d1bef77eb97d3403c439e801127b83d650e93dfd18.
+A separate verifier then actually freshly compiled R50, R51, R52, R53,
+independent definitions and the ORIGINAL full frozen wrappers. All six
+compiles and the unchanged 37-closure gate exited zero. Only propext,
+Classical.choice and Quot.sound occur; all required bodies/types were
+printed. No adapter or frozen-contract change. All nine external package
+revisions match, inherited project objects are excluded, and all source
+and frozen hashes stayed unchanged. The four unused public-binder
+warnings are retained. The actual [local receipt](audit/narayanan01/round53/formal_contract/verification_runs/attempt01/receipt.json)
+has SHA256 dae9d3f53b783065fb317202b7fee37d2934ea835661c0d040567f7c44139b18.
+Its checkout base c46bdddf did not contain the then-uncommitted R53
+module: this certifies exact local source bytes, not R53 CI at that
+checkpoint. The complete continuation requires its own remote CI
+attribution and source readback, recorded by the evidence-only seal.
+
+The five public statements cover the literal original-K Nat gate, the
+complete eight-short-slot B column and its shared 19/1008 reserve,
+the actual long-gate scalar bound, the all-real e>=28 uniform parameter
+certificate, and the complete long column with both four-slot short
+groups and heterogeneous long W. Type A reuses the exact R52 missing-
+slot theorem. Graph legality, complete K/W derivation, source identity,
+physical-column completeness and the source-domain union remain analytic.
+Theorem 53.2's fixed-core incidence and graph-specific gate exclusion
+are also analytic. This is not a proof of Narayanan01.Conjecture.
 
 ## 53.7 FIRST remaining obligation
 
 The new one-core-C4 domain is closed analytically for every even e>=28.
 The first remaining short-positive-loss cases have an actual C4 with
 TWO or THREE core vertices and one unbounded remaining even circle.
-The separate broader classification note records an independently
-checked original-K exclusion for all-core triangle pool inverses;
-its production integration and review report are still to be completed.
-That pool-specific exclusion does not remove short receiver baselines
+The accepted Theorem 53.2 excludes every all-core triangle short pool
+inverse by ORIGINAL K. The remaining potentially qualified positional
+cells are (k,j,h)=(2,0,2),(2,1,1),(3,1,2), where k is the C4 core count,
+j the retained C4 core count in Q, and h the borrowed-block core count.
+This pool-specific exclusion does not remove short receiver baselines
 or certify the wholly-core-C4 long-only profile.
 
 For the remaining mixed cases, identify all pool supports of each

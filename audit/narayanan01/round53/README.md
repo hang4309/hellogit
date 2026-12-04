@@ -1,47 +1,132 @@
-# Round 53 evidence index — first strict checkpoint
+# Round 53 evidence index
 
 Branch: `narayanan-01-20261201`. Initial actual HEAD:
 `9e84591563543285c5bdbc82bc2cc1e2b24a1411`.
-The arbitrary-n main conjecture is **OPEN**.
+**The arbitrary-n main conjecture is OPEN.**
 
-## Evidence levels
+## 1. Analytical results and exact independent review
 
-1. **Analytical theorem:** [ROUND53](../../../research/NARAYANAN_01_ROUND53.md)
-   proves the one-core-C4 plus one even e>=28 source-union enlargement
-   on the exact R50+x graph, keeping every original-K-qualified R21
-   direction and its complete original W. Scope is exactly stated.
-2. **Independent mathematical review:**
-   [REVIEW_V1.md](issue_review/draft_review/REVIEW_V1.md), bound to draft
-   SHA256 f845586be56d291ad2cac23621e23b099a8f7876f6261348676747dfd98f78ca.
-   Its [sealed files](issue_review/draft_review/V1_SHA256SUMS.txt) include
-   an actual independent three-column e=28 execution. The long column
-   has 26 arriving modified directions, all summed on the same column.
-3. **Separate finite control:** [drafter package](core_geometry/README.md)
-   checks the named e=28 graph at three physical receivers with complete
-   per-direction K,W,H,S0,SK,SW. Its different long receiver has two
-   arrivals. Neither control replaces the unbounded proof.
-4. **Fresh issue audit:** [ISSUE_REVIEW.md](issue_review/ISSUE_REVIEW.md)
-   and its [sealed delivery](issue_review/DELIVERY_SHA256SUMS.txt).
-   Direct #20--27 bodies, embedded addenda, all comments, and new-item
-   inventory are preserved. F53-I1 is the verified limited R26
-   adjacency-sentence correction; its valid theorem is unchanged.
-5. **Exact inherited formal intake:** [report](contract_intake/REPORT.md)
-   rehashes actual old sources, contracts and R52 evidence and directly
-   binds proof/seal CI to their own source SHAs. It is not a new R53 run.
-6. **Broader partial draft:** [classification](root_classification/DRAFT_GENERAL_SHORT_CLASSIFICATION.md)
-   lists actual positional cases and the all-core-triangle original-K
-   exclusion. Its original draft is preserved; the independent reviewer
-   requested explicit old/new thresholds in the production table.
-7. **Public formal-spec draft:** [PUBLIC_SPEC_V1.md](core_geometry/PUBLIC_SPEC_V1.md)
-   contains definitions and full finite/algebraic statement types only.
-   At this checkpoint approval, frozen independent wrappers, actual new
-   implementation, local compile and new R53 remote CI are pending.
+[ROUND53](../../../research/NARAYANAN_01_ROUND53.md) proves the one-core-C4
+plus one actual even e>=28 source-union enlargement on the exact R50+x
+graph, keeping ALL original-K-qualified R21 directions with complete W.
+Theorem 53.2 separately excludes all-core short triangle POOL inverses by
+original K, for every actual other-circle length. It is not a complete
+repair theorem for the remaining C4 core patterns.
 
-No R36 relay is invoked because no complete direct-column deficit has
-been established. No full-I cut failure is claimed. The first remaining
-joint short-loss cases have an actual C4 with two or three core vertices.
+- [Original V1 review](issue_review/draft_review/REVIEW_V1.md) binds draft
+  f845586be56d291ad2cac23621e23b099a8f7876f6261348676747dfd98f78ca.
+- [Supplementary review](issue_review/draft_review/further_handoffs/FURTHER_REVIEW.md)
+  accepts the fixed-core exclusion and R26 supporting-sentence correction.
+- [Final mathematical integration review](issue_review/draft_review/integration_review/INTEGRATION_REVIEW.md)
+  approves the exact manuscript through section 13, SHA256
+  2588477fc6c326c54b56e3afce2ab5cf46853a1efc20c7fb3b2fe0a227780c78.
+  That complete mathematical prefix is preserved unchanged; the live
+  manuscript appends actual formal execution and publication attribution.
 
-The first strict result is committed before complete formal/evidence
-closing. Publication receipts and exact CI evidence will be added by a
-subsequent continuation, bound to the actual remote commit rather than
-an anticipated SHA. Historical sealed files are not rewritten.
+## 2. Named finite evidence, kept distinct from the unbounded proof
+
+The [independent e=28 execution](issue_review/draft_review/execution001/stdout.json)
+reconstructs THREE complete physical columns, 64 formal inverse directions
+each. Its long receiver has 26 arriving modified directions, all losses
+and competitors counted at the same column. The [drafter package](core_geometry/README.md)
+has a different long receiver with two arrivals, kept separate. Both use
+complete original K, W, H, S0, SK, SW and exact rational arithmetic.
+
+[reproduce_controls.py](reproduce_controls.py) pins the original ten inputs,
+copies unchanged checkers to a fresh fixture and actually replays the two
+named graph realizations and the fixed twelve-core incidence control.
+The [integrator replay](control_replay_local/attempt01/receipt.json) and
+[separate reviewer replay](issue_review/draft_review/integration_review/replay_execution001/receipt.json)
+both exit zero with identical scientific stdout and full ledger bytes.
+Neither varies graph order or long-circle length. These finite controls
+do not replace the e-unbounded proofs.
+
+## 3. Fresh issues, confirmed correction and protected references
+
+The [initial issue audit](issue_review/ISSUE_REVIEW.md) directly rereads
+#20--27 complete bodies, embedded additions and all comments, individually
+classifies their allegations, and preserves the exact fixed adversarial
+controls. One verified limited defect F53-I1 in R26 section 2.1 is repaired:
+the root need not be adjacent to both borrowed endpoints. The named e=18
+witness has r=31, K=0, Gamma=4/125; the valid lower bound and source
+exclusion are unchanged. The exact historical notation-loss cause and
+unwitnessed outside execution claims remain explicitly unverifiable.
+
+The [final direct refresh](issue_review/final_refresh/FINAL_REFRESH_REVIEW.md)
+compares all eight full objects and comment arrays byte for byte with
+initial reads. All remain unchanged with zero comments; the complete
+collection has 22 issues, latest #27. Main, CRIM and Draft PR #5 remain
+at their initial protected states. No issue reply or closure was made.
+
+## 4. Exact local formalization and independent actual compilation
+
+The [public specification](PUBLIC_SPEC.md), SHA256
+7bdbb7b6457d5943c68984f9e855c16f2b53b36c2606e0e19ba08c8ec58a205d,
+contains nine exact definitions and five COMPLETE theorem types. The
+[independent approval](issue_review/draft_review/public_spec_review/REVIEW.md)
+checks all assumptions and conclusions and includes targeted adverse
+abstract ledgers that show why original K and the real short baseline
+cannot be replaced by W or the ordinary-C4 value.
+
+The [freeze receipt](formal_contract/freeze_receipt.json), SHA256
+31c8991f3a1eba6033f27bbc093e59541e5adf20464c697af1c2b0c3f4ca0d43,
+records that the production module did not yet exist. Independent
+mathematical definitions, nine rfl checks, five complete typed wrappers,
+and the explicit 37-closure manifest were sealed before implementation.
+
+The [implementation handoff](lean_implementation/IMPLEMENTATION_HANDOFF.md)
+records exact production module SHA256
+03c60aba943dd8363663c4d1bef77eb97d3403c439e801127b83d650e93dfd18,
+its actual successful attempt 007 and its preserved failed attempts
+005/006. The scalar-only attempt 004 is not promoted to a full build.
+
+The [independent full verification report](formal_contract/VERIFICATION_REPORT.md)
+and [actual receipt](formal_contract/verification_runs/attempt01/receipt.json)
+records SIX successful fresh source compilations: R50, R51, R52, R53,
+independent definitions, original frozen wrappers. The original axiom
+gate actually passes all 37 closures, with only propext, Classical.choice
+and Quot.sound. No adapter, retyped contract, old project object, missing
+body/type print or omitted axiom closure is accepted. All nine dependency
+revisions and all source/frozen hashes are checked. The four unused
+public-binder warnings do not remove any binder or change a type.
+
+Actual receipt SHA256:
+dae9d3f53b783065fb317202b7fee37d2934ea835661c0d040567f7c44139b18.
+Actual contract stdout SHA256:
+cd6566df80ef3da71d2efcc57ef6795c5823e4bc8c903777effb92214470e34c.
+The local checkout base c46bdddf did not contain the then-uncommitted
+R53 source. This is source-byte local verification, not remote R53 CI
+on that checkpoint. The [portable driver](formal_contract/run_ci.py)
+performs the same six fresh compilations in CI and preserves receipts.
+
+## 5. Publication sequence and exact remote boundary
+
+The first strict theorem was uploaded before formal implementation at
+[c46bdddfd922fe3d41bb88e7efead29a0cce4806](https://github.com/hang4309/open-math-research/commit/c46bdddfd922fe3d41bb88e7efead29a0cce4806).
+[Publication receipt](checkpoint_publication.json), direct before/after
+refs and independent Git fetch bind its exact parent and source tree.
+All NINE inherited exact-SHA push workflows succeeded; see
+[raw CI response](checkpoint_ci_final.json) and
+[precise inventory](checkpoint_ci_summary.json). None is the new R53
+contract workflow.
+
+The complete continuation adds the new research-branch-only R53 workflow.
+Its own actual remote SHA, successful run/job/artifact and source-byte
+readback are to be recorded in the evidence-only continuation after the
+run occurs. No anticipated success or borrowed R52/R51 CI is claimed.
+
+## 6. Remaining obligations and evidence levels
+
+The finite-weight and real-parameter implications are formally verified.
+Graph legality, exact graph counts, source/target identity and complete
+source-domain union are analytical. The fixed-core incidence exclusion
+is likewise analytical and uses one fixed finite core table. Neither
+Theorem 53.1 nor 53.2 is encoded as a graph-level Lean theorem, and the
+main conjecture is not proved or postulated.
+
+The first remaining genuine short-loss cells have (k,j,h) equal to
+(2,0,2), (2,1,1), or (3,1,2), subject to actual legality and original K.
+A single source can meet multiple supports; one loss and one physical
+S0+SK+SW budget must include all competitors. No complete direct-column
+deficit, necessary R36 relay or deficient full-I cut is established.
+The optional ordinary-C4/three-long backup remains unused and unverified.

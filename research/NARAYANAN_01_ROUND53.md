@@ -30,8 +30,10 @@ additional actual induced supports. The original selector is unchanged.
 Sections 1--8 integrate the exact reviewed draft
 [one-core V1](../audit/narayanan01/round53/core_geometry/DRAFT_ONE_CORE_C4_V1.md),
 SHA256 f845586be56d291ad2cac23621e23b099a8f7876f6261348676747dfd98f78ca.
-Only its certification-status wording is updated here; its mathematical
-formulas, hypotheses, constructions and budgets are preserved. The
+The reviewed hypotheses, constructions and budgets are preserved. Their
+certification-status wording is updated, and section 6 adds the independently
+reviewed uniform 77/85 comparison from the approved public specification.
+The
 independent issue review and mathematical review remain separate from
 the drafter's controls and from any future Lean verification.
 
@@ -286,7 +288,13 @@ The complete simultaneous long increment is Delta<=alpha(e)L. Hence
       =[47e^2-1821e+15004]/[90(e-22)(e-11)]>0,
     47e^2-1821e+15004=(e-28)(47e-505)+864.
 
-At e=28 the complete upper bound is 77/85. All formal directions here
+The complete upper bound is uniformly at most 77/85 for EVERY e>=28,
+because
+
+    77/85 - [14/45+e(e-15)/(6(e-22)(e-11))]
+      = (e-28)(131e-1573)/[306(e-22)(e-11)] >= 0.
+
+Equality holds at e=28. All formal directions here
 are legal and qualified, so S0=SK=0. Keeping the actual split
 
     B_short=8w4, B_long=2e we,
@@ -419,17 +427,150 @@ the valid inequality and conclusion are unchanged. See
 The exact historical notation-corruption cause remains unknown. Frozen
 old evidence stays unchanged; no issue reply or closure is made.
 
-## 11. Broader positional classification: partial-result status
+## 11. Accepted partial result: all-core short-pool inverses fail original K
 
-The separate root-drafter note
-[general short classification](../audit/narayanan01/round53/root_classification/DRAFT_GENERAL_SHORT_CLASSIFICATION.md)
-records all possible C4-core/borrowed-block/Q-core counts and a proposed
-original-K exclusion of all-core triangle Q using the exact seven core
-triangles. Its fixed-twelve-core table is independent of e and q.
-This extra note is a partial draft pending its own independent review;
-it is NOT needed for Theorem 53.1 and is not promoted by the one-core
-review. The ordinary-C4 plus three-long-circle backup suggested for this
-round remains an unverified candidate and was not used in the proof.
+**Theorem 53.2 (pool-specific exclusion).** On the exact R50+x graph,
+for every actual two-circle profile {4,e}, each original R25 pool inverse
+whose short triangle Q lies wholly in the core has ORIGINAL K<1.
+This is a partial source-qualification result, not a complete column
+repair for the other C4 core patterns.
+
+The independent [supplementary review](../audit/narayanan01/round53/issue_review/draft_review/further_handoffs/FURTHER_REVIEW.md)
+accepted the following positional argument and finite-core incidence
+proof. Its reviewed draft SHA256 is
+63238ee48cd3afa58cefbc928f58286eb3b439906d78ce2d2ff26aaca4ed2acb.
+The original draft remains sealed. Its abbreviated old/new domain labels
+are expanded below to the actual e>=30/e>=28 theorem thresholds, as
+requested by that review. This does not change the all-e gate exclusion.
+
+### 11.1 Complete positional classification of short pool inverses
+
+Fix an original R25 pool from a core induced support U, |U|=2m-1,
+3<=m<=6, root v, and deletion matching D of size m-1. Its actual even
+cover is a C4 and an even circle of length e. Let k be the number of
+core vertices of the C4. Invert one ACTUAL adjacent block p, containing
+h core vertices. The remaining two C4 vertices contain j=k-h core
+vertices; the inverse Q is the triangle formed by those two vertices
+and v. A formal inverse is legal exactly when v sees both remaining
+vertices. Its complete old matching is M=D union {p}, with
+
+    |Q intersect core|=1+j, |V(M) intersect core|=2m-2+h.
+
+The entire positional list is (the geometric classification itself has no e>=28 or e>=30 restriction):
+
+| k | j in Q minus v | h in borrowed block | Status |
+| --- | --- | --- | --- |
+| 0 | 0 | 0 | Original R52 ordinary-C4 theorem requires e>=30 |
+| 1 | 0 | 1 | Theorem 53.1 type A, complete domain e>=28 |
+| 1 | 1 | 0 | Theorem 53.1 type B, original K gate and complete domain e>=28 |
+| 2 | 0 | 2 | One-core Q, all-core matching; whole source-union repair still open |
+| 2 | 1 | 1 | Two-core Q, mixed borrowed block; whole source-union repair still open |
+| 2 | 2 | 0 | All-core Q: excluded below by ORIGINAL K |
+| 3 | 1 | 2 | Two-core Q, all-core matching; whole source-union repair still open |
+| 3 | 2 | 1 | All-core Q: excluded below by ORIGINAL K |
+| 4 | 2 | 2 | All-core Q: excluded below by ORIGINAL K |
+
+This table describes positional possibilities, not existence or
+qualification of each listed cell. Opposite core positions of a C4,
+missing closing edges of Q, and actual adjacent borrowed blocks must
+still be respected. No fictitious short or long circle is substituted.
+
+For every actual triangle Q and matching M define r as its number of
+missing F cross pairs and J as its number of double-missing attachment
+patterns, before the two output directions. Then
+
+    A=2/3+e/[2(e-1)]>1,
+    D_I=4(3m-r)+2J,
+    ORIGINAL K=max(0,m-r/3)/A,
+    COMPLETE W=D_I/(12A).
+
+All satellite degrees and all their positive-part K terms are zero
+on this same graph. These are complete K and W, not copied channels.
+For each actual root z of Q and each pair {a,b} in M, the two literal
+patterns use the two OTHER Q vertices. A pattern contributes two
+directed outputs exactly when both required F cross edges exist.
+This exhausts all legal I outputs; all pool losses must subsequently
+be combined once per actual directed source.
+
+### 11.2 Exact core-triangle lemma
+
+The seven triangles of the fixed core are
+
+    068, 06(10), 0(10)x, 457, 479, 568, 578.
+
+This list follows directly from the specified adjacency lists. An
+explicit twelve-vertex adjacency/triangle table is produced by
+check_fixed_core_triangles.py; it never varies graph order or e.
+Every core triangle Q has at most seven F incidences from Q to the
+rest of the core. The two lower-degree triangles, 0(10)x and 479,
+have respectively six and five such incidences. For the other five,
+the seven incidences meet FIVE distinct external vertices:
+
+| Q | External vertex union |
+| --- | --- |
+| 068 | {1,5,7,10,x} |
+| 06(10) | {1,5,8,9,x} |
+| 457 | {3,6,8,9,x} |
+| 568 | {0,4,7,10,x} |
+| 578 | {0,4,6,9,x} |
+
+Thus ANY four core vertices disjoint from Q meet at most six of
+these incidences: when there are seven, at least one of their five
+distinct endpoints is omitted. This is a direct finite-core incidence
+argument, independent of any long-circle order or length.
+
+### 11.3 Unbounded original-K exclusion
+
+Suppose a legal short pool inverse has all three Q vertices in the
+core. Write b=2m-2+h for the number of core matching endpoints.
+Every ordinary matching endpoint is F-adjacent to Q, so
+
+    r=3b-e_F(Q, core matching endpoints).
+
+If m=3 and b=4, the four-vertex incidence lemma gives r>=6. Hence
+K<=1/A<1. If m=3 and b>=5, the total-incidence bound gives r>=8,
+and K<=1/(3A)<1. If m>=4, b>=2m-2 and
+
+    r>=3(2m-2)-7=6m-13,
+    m-r/3<=13/3-m<=1/3,
+    K<=1/(3A)<1.
+
+Thus EVERY all-core triangle pool inverse is rejected by the
+ORIGINAL gate, for every actual even e. In particular a wholly-core
+actual C4 has no originally qualified SHORT pool inverse. This says
+nothing about its long-channel occupation and does not close its
+whole profile. Legal all-core short receiver inverses outside pools
+are not discarded on this pool-specific reasoning.
+
+### 11.4 Remaining mixed positions and limits
+
+All originally qualified short pool inverses therefore have at least
+one ordinary Q vertex. The one-core-C4 domain has only the two types
+treated in Theorem 53.1 above. The genuine next cases have
+(k,j,h)=(2,0,2),(2,1,1),(3,1,2), if legal and originally qualified.
+Their distinct supports can share an actual old row or receiving
+column; the positional table does not supply private capacities.
+
+For j=0, writing xi for the number of borrowed core endpoints adjacent
+to v gives exact values
+
+    r=2m-4+h-xi, J=0,
+    D_I=4(m+4-h+xi),
+    K=W=(m+4-h+xi)/(3A).
+
+For j=1, the general two-core/one-ordinary formula in section 2 above remains valid, but its matching degrees and cross
+pattern count must be computed on the ACTUAL mixed or core borrowed
+pair. The one-core type-B receiver baseline and its four-exit policy
+cannot be imported without this new calculation.
+
+Exploration note: when Q has one core vertex and the entire matching
+is core, several borrowed pairs can reconstruct different induced
+supports at the same root. An endpoint repair chosen separately for
+each support would split one source's loss into different policies
+and can silently duplicate receiving reserves. No such choice is
+asserted as a completed proof here. The original R36 residual network
+is reserved for an actual COMPLETE direct-column failure; none has
+been proved by this note.
 
 ## 12. FIRST remaining obligation
 
@@ -444,12 +585,153 @@ and keep every unchanged short/long W on its original physical column.
 The two-core short inverse formulas remain available, but the one-core
 B receiver baseline and exit choice cannot be transferred to a mixed
 borrowed block or all-core matching without a new actual calculation.
-One shared S0+SK+SW budget must pay all types together. The three-core-Q
-exclusion proposal concerns pool qualification, not arbitrary short
-receiver qualification or a complete long-only profile certificate.
+One shared S0+SK+SW budget must pay all types together. Theorem 53.2 concerns pool qualification, not arbitrary short receiver
+qualification or a complete long-only profile certificate. The actual
+remaining positional cells are (k,j,h)=(2,0,2),(2,1,1),(3,1,2), subject
+to their own actual legality and original qualification.
 
 Only after a genuine COMPLETE direct-column deficit should an original
 R36 legal relay be constructed, with explicit arc qualification, capacity
 and conservation. No such deficit, necessary relay or deficient full-I
 cut is proved here. Shorter e and other multiple-short profiles outside
 prior certified domains remain open. The arbitrary-n conjecture is OPEN.
+
+## 13. Preserved routes, execution limits and unused backup
+
+The shorter endpoint-pair repair of the already closed ordinary-C4 R52
+case is not copied to the new B geometry: B has J>0 in the literal
+witness, so complete W>K and the four actual inverse block classes have
+different normalized weights. The proof therefore uses all eight short
+directions and their single shared normalization saving. At e=28 the
+long repair factor alpha=7/6 also prevents asserting the stronger
+per-long-edge beta comparison from the available bound; the proved
+complete-column inequality is the actual certificate. This observation
+is not an executed local deficit or a full-I cut obstruction.
+
+For remaining (2,0,2), an exploratory count splits the all-core matching
+pairs according to whether the sole core Q root sees zero, one or two
+endpoints. Different removable pairs can leave different induced support
+paths for the SAME actual source. Choosing a separate endpoint repair
+for each such support has not yielded a common actual receiver ledger;
+that proposal is not accepted as a new policy. The analogous mixed-pair
+(2,1,1) and all-core-pair (3,1,2) cases still need their own complete
+old baseline and joint arrival accounting. No failure of all possible
+legal direct policies, and no need for a relay, follows from this gap.
+
+The optional ordinary-C4 plus three long circles of lengths at least 80
+suggested for this round was not used or certified. Its proposed
+short/long numerical bounds remain candidates; the completed main
+one-core-C4 theorem already provides a core-intersecting unbounded
+positive-short-loss domain. No finite length sweep was enlarged.
+
+The issue checker attempt 001 failed because it looked for a literal
+lake-build shell command instead of the existing lean-action build
+arguments. Its exact input, traceback and corrected parser attempt 002
+are preserved separately. This was an evidence-parser failure, not a
+mathematical counterexample. Any later formal implementation failures
+will likewise remain in their actual execution records.
+
+## 14. Exact local Lean contracts and independent actual execution
+
+The approved public specification is
+[audit/narayanan01/round53/PUBLIC_SPEC.md](../audit/narayanan01/round53/PUBLIC_SPEC.md),
+SHA256 7bdbb7b6457d5943c68984f9e855c16f2b53b36c2606e0e19ba08c8ec58a205d.
+The independent verifier froze nine definitions, nine rfl checks and five
+COMPLETE typed theorem wrappers before the production module existed.
+The frozen manifest explicitly names all 37 axiom closures and every
+required definition-body/type print. Its freeze receipt SHA256 is
+31c8991f3a1eba6033f27bbc093e59541e5adf20464c697af1c2b0c3f4ca0d43.
+
+The new [Narayanan53CoreC4.lean](../Narayanan53CoreC4.lean), SHA256
+03c60aba943dd8363663c4d1bef77eb97d3403c439e801127b83d650e93dfd18,
+implements the exact nine public definition bodies and five full theorem
+signatures. The implementation agent received only the approved public
+specification, unchanged R50/R51/R52 sources and pinned dependencies; it
+was not shown the future verifier package or mathematical review records.
+
+| Exact public theorem | Verified conclusion and preserved inputs |
+| --- | --- |
+| typeB_original_gate_nat | Literal original positive-part K admission iff the discrete Nat threshold d>=m-2, for every real x>=28 and Nat m>=3 |
+| typeB_complete_column | Four disjoint two-slot groups yield the exact complete short baseline and raw mass; the same increment fits their ONE normalization saving with margin 19/1008, including every unchanged complement direction |
+| one_core_long_original_gate | The literal original gate with 0<=r<=30, ell>=x-1 and m>=3 is at least 18(x-11)/(7x-4) |
+| one_core_parameter_certificate | Exact Phi and margin identities, all needed positivity, and the uniform complete-column bound <=77/85<1 for EVERY real x>=28 |
+| one_core_complete_column | Two distinct four-slot short groups and arbitrary heterogeneous long W derive the full short/long baselines, total increment, single raw budget and complete repaired load <=77/85 |
+
+The Type A shared missing-slot statement is the unchanged R52 theorem,
+not a duplicate new R53 theorem. Neither full finite-column contract
+assumes its desired normalized short baseline or final column bound.
+Original K, complete W, full Q, actual complements and increment supports
+remain distinct in the public types.
+
+The implementer's complete attempt 007 exited zero. Attempts 005 and 006
+failed at local algebraic tactic normalization; their exact sources,
+commands and diagnostics are retained. Attempt 004 was only the scalar
+stage and is not claimed as a complete five-contract compilation.
+
+A SEPARATE verifier then actually compiled all six sources fresh, in
+order: R50, R51, R52, R53, independent definitions, and the ORIGINAL
+frozen full wrappers. All six exited zero on the exact Lean 4.36.0
+compiler, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9. No adapter
+or contract change was made. The original 37-closure checker also
+exited zero; only propext, Classical.choice and Quot.sound occur.
+All required actual bodies and types were printed. Four unused public
+binder warnings remain in R53; there are no compiler errors and every
+stderr file is empty. The source contains no sorry/admit/new axiom,
+native_decide, custom elaborator or kernel-check bypass.
+
+The [actual independent receipt](../audit/narayanan01/round53/formal_contract/verification_runs/attempt01/receipt.json)
+has SHA256 dae9d3f53b783065fb317202b7fee37d2934ea835661c0d040567f7c44139b18.
+The actual frozen-contract stdout has SHA256
+cd6566df80ef3da71d2efcc57ef6795c5823e4bc8c903777effb92214470e34c.
+The execution used a newly created empty project-object directory,
+excluded inherited project objects, checked all nine external dependency
+revisions against the pinned manifest, and verified every frozen/source
+hash before and after. Six new objects were actually produced.
+
+The receipt's local checkout base c46bdddfd922fe3d41bb88e7efead29a0cce4806
+DID NOT contain the then-uncommitted R53 implementation. This is an exact
+source-byte local verification, not a remote R53 run on that checkpoint.
+The complete continuation's own remote SHA, CI run/job/artifact and source
+readback must be reported separately in HANDOFF and the evidence index.
+
+## 15. Evidence levels, publication sequence and remaining boundary
+
+The complete mathematical text THROUGH section 13 was independently
+approved at SHA256
+2588477fc6c326c54b56e3afce2ab5cf46853a1efc20c7fb3b2fe0a227780c78;
+that exact prefix remains preserved as
+[the reviewed snapshot](../audit/narayanan01/round53/issue_review/draft_review/integration_review/manuscript_final_reviewed.md).
+Sections 14--15 append actual execution and attribution, without changing
+those mathematical bytes. The independent integrated review and original
+proof/specification seals are retained separately from the implementation
+and fresh-verifier records.
+
+The first strict result was published and doubly read back at
+c46bdddfd922fe3d41bb88e7efead29a0cce4806 before formal implementation.
+All NINE inherited exact-checkpoint push workflows succeeded. Those old
+runs are not R53 contract evidence. The complete continuation adds a
+research-branch-only R53 workflow running the fresh six-source driver,
+original frozen gate, unchanged named controls and notation check.
+Successful new CI is claimed only after its own actual remote response,
+job and artifact are inspected. See the live
+[HANDOFF](../HANDOFF.md) and [evidence index](../audit/narayanan01/round53/README.md)
+for that later publication attribution.
+
+The three portable scientific controls were actually replayed by the
+integrator and independently by the mathematical reviewer, with identical
+stdout and full saved ledger bytes. These are one named e=28 family with
+different receiver choices and the fixed twelve-core incidence check;
+no growing graph-order or length sweep was used. The final independent
+GitHub refresh again found #20--27 bodies/addenda/comments unchanged,
+no new issue, and unchanged main/CRIM/Draft PR #5. The only historical
+source fix is the independently accepted R26 supporting sentence.
+
+**Formal boundary:** graph legality, triangle r/J/W identities as graph
+counts, actual pool reconstruction and selector, original-root geometry,
+complete inverse/receiver identity, source-union compatibility and the
+fixed-core incidence lemma are analytic. The new Lean statements certify
+finite-weight and real-parameter implications under their exact stated
+hypotheses. They do not encode or prove the graph-level Theorems 53.1/53.2
+or Narayanan01.Conjecture. The arbitrary-n main conjecture remains OPEN.
+The precise first unclosed short-loss cells are stated in section 12;
+no necessary R36 relay or deficient unrestricted I cut has been shown.

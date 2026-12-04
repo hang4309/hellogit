@@ -20,3 +20,4 @@ lean_lib Narayanan49MissingSlotUnion
 lean_lib Narayanan50CoupledRestoration
 lean_lib Narayanan51ShiftedRoot
 lean_lib Narayanan52MixedProfiles
+lean_lib Narayanan53CoreC4

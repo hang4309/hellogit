@@ -1,0 +1,100 @@
+{
+  "spec_sha256": "5411307bfe7ed7ee7a7af65c15e5e57fac28ae0668bff511241aefaf1372748b",
+  "definition_count": 9,
+  "definitions": [
+    "Phi",
+    "typeBOriginalK",
+    "typeBNormalizer",
+    "typeBSlots",
+    "typeBShortBaseline",
+    "actualLongK",
+    "ordinaryAlpha",
+    "completeColumnBound",
+    "completeColumnMargin"
+  ],
+  "theorem_count": 5,
+  "complete_theorem_signatures": [
+    {
+      "name": "typeB_original_gate_nat",
+      "complete_signature_sha256": "6c5917b562c654c65835c26793cdcb121a06603f35050dbf428bfc82b95f916b",
+      "complete_signature": "theorem typeB_original_gate_nat\n    (x : \u211d) (m d : \u2115)\n    (hx : 28 \u2264 x)\n    (hm : 3 \u2264 m) :\n    (1 \u2264 typeBOriginalK x m d \u2194 m - 2 \u2264 d)"
+    },
+    {
+      "name": "typeB_complete_column",
+      "complete_signature_sha256": "843c38d032757bb269d0d7f78b8ca3d3fb43a3e4a0b43ec41e1b2cbab0a2110e",
+      "complete_signature": "theorem typeB_complete_column\n    {I : Type*} [DecidableEq I]\n    (Q : Finset I) (B : Fin 4 \u2192 Finset I)\n    (w W \u03b4 : I \u2192 \u211d) (x : \u211d) (m d t : \u2115)\n    (hx : 28 \u2264 x)\n    (hm : 3 \u2264 m)\n    (hgate : 1 \u2264 typeBOriginalK x m d)\n    (hsub : \u2200 j : Fin 4, B j \u2286 Q)\n    (hdisjoint : \u2200 j k : Fin 4, j \u2260 k \u2192 Disjoint (B j) (B k))\n    (hcard : \u2200 j : Fin 4, (B j).card = 2)\n    (hw : \u2200 i \u2208 Q, 0 \u2264 w i)\n    (hwshort : \u2200 j : Fin 4, \u2200 i \u2208 B j,\n      w i = 1 / (12 * Phi x))\n    (hWshort : \u2200 j : Fin 4, \u2200 i \u2208 B j,\n      W i = typeBNormalizer x m d t j)\n    (hWrest : \u2200 i \u2208 Q \\ typeBSlots B, 1 \u2264 W i)\n    (hrawrest :\n      Narayanan52MixedProfiles.rawMass (Q \\ typeBSlots B) w \u2264\n        x / (2 * (x - 1) * Phi x))\n    (h\u03b4 : \u2200 i \u2208 Q, 0 \u2264 \u03b4 i)\n    (h\u03b4zero : \u2200 i \u2208 Q, i \u2209 B 0 \u2192 \u03b4 i = 0)\n    (h\u03b4cap : \u2200 i \u2208 B 0, \u03b4 i \u2264 2 * (w i / W i)) :\n    Narayanan51ShiftedRoot.normalizedLoad (typeBSlots B) w W =\n      typeBShortBaseline m d t \u2227\n    Narayanan52MixedProfiles.rawMass (typeBSlots B) w =\n      2 / (3 * Phi x) \u2227\n    Narayanan51ShiftedRoot.normalizedLoad (typeBSlots B) w W \u2264\n      (9 / 28 : \u211d) \u2227\n    Narayanan51ShiftedRoot.addedLoad Q \u03b4 \u2264\n      2 / ((d : \u211d) + (t : \u211d) + 8) \u2227\n    Narayanan51ShiftedRoot.normalizedLoad (typeBSlots B) w W +\n        Narayanan51ShiftedRoot.addedLoad Q \u03b4 \u2264\n      (137 / 252 : \u211d) \u2227\n    Narayanan51ShiftedRoot.normalizedLoad (typeBSlots B) w W +\n        Narayanan51ShiftedRoot.addedLoad Q \u03b4 \u2264\n      Narayanan52MixedProfiles.rawMass (typeBSlots B) w -\n        (19 / 1008 : \u211d) \u2227\n    Narayanan51ShiftedRoot.addedLoad Q \u03b4 \u2264\n      Narayanan52MixedProfiles.normalSlack (typeBSlots B) w W -\n        (19 / 1008 : \u211d) \u2227\n    Narayanan52MixedProfiles.rawMass Q w \u2264 1 \u2227\n    Narayanan51ShiftedRoot.normalizedLoad Q w W +\n        Narayanan51ShiftedRoot.addedLoad Q \u03b4 \u2264\n      1 - (19 / 1008 : \u211d)"
+    },
+    {
+      "name": "one_core_long_original_gate",
+      "complete_signature_sha256": "45e360b64a81765eeff555ac7968592089e7f82a4a03dac5321fce1f7a12ad15",
+      "complete_signature": "theorem one_core_long_original_gate\n    (x ell m r : \u211d)\n    (hx : 28 \u2264 x)\n    (hell : x - 1 \u2264 ell)\n    (hm : 3 \u2264 m)\n    (hr0 : 0 \u2264 r)\n    (hr30 : r \u2264 30) :\n    actualLongK x \u2264 max 0 (m - r / ell) / Phi x"
+    },
+    {
+      "name": "one_core_parameter_certificate",
+      "complete_signature_sha256": "3ff80e2880cd93863fe16aa96e6517e496b4d501f6b9a923bd5cd0b7f33ac0a6",
+      "complete_signature": "theorem one_core_parameter_certificate\n    (x : \u211d) (hx : 28 \u2264 x) :\n    Phi x = (7 * x - 4) / (6 * (x - 1)) \u2227\n    (7 / 6 : \u211d) < Phi x \u2227\n    Phi x \u2264 (32 / 27 : \u211d) \u2227\n    0 < x - 22 \u2227\n    0 < x - 11 \u2227\n    1 < actualLongK x \u2227\n    0 \u2264 ordinaryAlpha x \u2227\n    1 - completeColumnBound x = completeColumnMargin x \u2227\n    (77 / 85 : \u211d) - completeColumnBound x =\n      (x - 28) * (131 * x - 1573) /\n        (306 * (x - 22) * (x - 11)) \u2227\n    (8 / 85 : \u211d) \u2264 completeColumnMargin x \u2227\n    completeColumnBound x \u2264 (77 / 85 : \u211d) \u2227\n    completeColumnBound x < 1"
+    },
+    {
+      "name": "one_core_complete_column",
+      "complete_signature_sha256": "d077d3675b96057ea6b0ce9e46714914b7cc101d4d83196524f775df9a5dae5a",
+      "complete_signature": "theorem one_core_complete_column\n    {I : Type*} [DecidableEq I]\n    (Q L SOrd SCore : Finset I)\n    (w W \u03b4 : I \u2192 \u211d) (x m r : \u211d)\n    (hx : 28 \u2264 x)\n    (hm : 3 \u2264 m)\n    (hr0 : 0 \u2264 r)\n    (hrmax : r \u2264 2 * m - 2)\n    (hLQ : L \u2286 Q)\n    (hshort : Q \\ L = SOrd \u222a SCore)\n    (hshortdisjoint : Disjoint SOrd SCore)\n    (hcardOrd : SOrd.card = 4)\n    (hcardCore : SCore.card = 4)\n    (hw : \u2200 i \u2208 Q, 0 \u2264 w i)\n    (hwshort : \u2200 i \u2208 Q \\ L, w i = 1 / (12 * Phi x))\n    (hWOrd : \u2200 i \u2208 SOrd, W i = m / Phi x)\n    (hWCore : \u2200 i \u2208 SCore, W i = (3 * m - r) / (3 * Phi x))\n    (hWLong : \u2200 i \u2208 L, actualLongK x \u2264 W i)\n    (hrawLong : Narayanan52MixedProfiles.rawMass L w \u2264\n      x / (2 * (x - 1) * Phi x))\n    (h\u03b4 : \u2200 i \u2208 Q, 0 \u2264 \u03b4 i)\n    (h\u03b4zero : \u2200 i \u2208 Q, i \u2209 L \u2192 \u03b4 i = 0)\n    (h\u03b4cap : \u2200 i \u2208 L,\n      \u03b4 i \u2264 ordinaryAlpha x * (w i / W i)) :\n    Narayanan51ShiftedRoot.normalizedLoad SOrd w W =\n      1 / (3 * m) \u2227\n    Narayanan51ShiftedRoot.normalizedLoad SCore w W =\n      1 / (3 * m - r) \u2227\n    Narayanan51ShiftedRoot.normalizedLoad (Q \\ L) w W =\n      1 / (3 * m) + 1 / (3 * m - r) \u2227\n    Narayanan51ShiftedRoot.normalizedLoad (Q \\ L) w W \u2264\n      (14 / 45 : \u211d) \u2227\n    Narayanan52MixedProfiles.rawMass (Q \\ L) w =\n      2 / (3 * Phi x) \u2227\n    Narayanan51ShiftedRoot.normalizedLoad L w W \u2264\n      x / (6 * (x - 11)) \u2227\n    Narayanan51ShiftedRoot.addedLoad Q \u03b4 \u2264\n      ordinaryAlpha x *\n        Narayanan51ShiftedRoot.normalizedLoad L w W \u2227\n    Narayanan52MixedProfiles.rawMass Q w \u2264 1 \u2227\n    Narayanan51ShiftedRoot.normalizedLoad Q w W +\n        Narayanan51ShiftedRoot.addedLoad Q \u03b4 \u2264\n      completeColumnBound x \u2227\n    Narayanan51ShiftedRoot.normalizedLoad Q w W +\n        Narayanan51ShiftedRoot.addedLoad Q \u03b4 \u2264\n      (77 / 85 : \u211d) \u2227\n    Narayanan51ShiftedRoot.normalizedLoad Q w W +\n        Narayanan51ShiftedRoot.addedLoad Q \u03b4 < 1"
+    }
+  ],
+  "typeB_bound_attaining_abstract_column": {
+    "K": "9/8",
+    "W_by_group": [
+      "81/64",
+      "81/32",
+      "27/16",
+      "63/32"
+    ],
+    "raw_short": "9/16",
+    "baseline_short": "9/28",
+    "delta": "2/9",
+    "normalSlack_short": "27/112",
+    "long_raw": "7/16",
+    "final_with_Wrest_one": "989/1008"
+  },
+  "adversarial_W_qualified_but_original_K_rejected_column": {
+    "K": "27/32",
+    "W_by_group": [
+      "9/8",
+      "81/32",
+      "45/32",
+      "63/32"
+    ],
+    "raw_short": "9/16",
+    "baseline_short": "887/2520",
+    "delta": "1/4",
+    "normalSlack_short": "1061/5040",
+    "long_raw": "7/16",
+    "final_with_Wrest_one": "5239/5040"
+  },
+  "long_bound_attaining_abstract_column": {
+    "m": 3,
+    "r": 4,
+    "Klong": "51/32",
+    "alpha": "7/6",
+    "short_baseline": "14/45",
+    "raw_long": "7/16",
+    "complete_long_baseline": "14/51",
+    "increment": "49/153",
+    "final": "77/85",
+    "margin": "8/85",
+    "underestimate_if_pure_ordinary_baseline_used": "4/45"
+  },
+  "symbolic_margin_polynomial_ascending_coefficients": [
+    15004,
+    -1821,
+    47
+  ],
+  "symbolic_uniform_comparison_ascending_coefficients": [
+    44044,
+    -5241,
+    131
+  ],
+  "Lean_executed": false,
+  "implementation_read": false,
+  "future_verifier_package_read": false,
+  "scope": "Public declaration inventory, exact boundary controls and algebraic identities; fresh Lean compilation is separate."
+}
