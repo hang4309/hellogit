@@ -1,0 +1,22 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "content": "name: Narayanan round 52 actual short and mixed profile budgets\n\non:\n  push:\n    branches: [narayanan-01-20261201]\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  actual-mixed-column:\n    if: github.ref == 'refs/heads/narayanan-01-20261201'\n    runs-on: ubuntu-latest\n    timeout-minutes: 45\n    steps:\n      - uses: actions/checkout@v4\n      - name: Record actual research revision and exact contracts\n        run: |\n          git rev-parse HEAD\n          sha256sum Narayanan01.lean Narayanan50CoupledRestoration.lean Narayanan51ShiftedRoot.lean Narayanan52MixedProfiles.lean audit/narayanan01/round52/public_spec.md audit/narayanan01/round52/formal_contract/freeze_receipt.json\n      - uses: leanprover/lean-action@v1\n        with:\n          build: true\n          build-args: Narayanan52MixedProfiles\n          test: false\n          lint: false\n          use-mathlib-cache: true\n      - name: Fresh source compilation and independently frozen complete contracts\n        run: python3 audit/narayanan01/round52/run_ci.py --output /tmp/narayanan-r52-fresh\n      - name: Replay the two named graphs and their complete physical columns\n        run: python3 audit/narayanan01/round52/reproduce_controls.py --output /tmp/narayanan-r52-controls\n      - name: Verify research notation and frozen evidence exceptions\n        run: python3 audit/narayanan01/round44/notation_lint.py\n      - name: Preserve exact execution receipts\n        if: always()\n        uses: actions/upload-artifact@v4\n        with:\n          name: narayanan-r52-${{ github.sha }}\n          path: |\n            /tmp/narayanan-r52-fresh\n            /tmp/narayanan-r52-controls\n            !/tmp/narayanan-r52-fresh/objects\n",
+    "title": "narayanan-round52.yml",
+    "modified_date": "2026-12-04T13:45:47Z",
+    "url": "https://github.com/hang4309/open-math-research/blob/530a82b48136f43f23b06a7609581c7463691c38/.github/workflows/narayanan-round52.yml",
+    "display_url": "https://github.com/hang4309/open-math-research/blob/530a82b48136f43f23b06a7609581c7463691c38/.github/workflows/narayanan-round52.yml",
+    "display_title": "narayanan-round52.yml",
+    "structuredContent": {
+      "title": "narayanan-round52.yml",
+      "content": "name: Narayanan round 52 actual short and mixed profile budgets\n\non:\n  push:\n    branches: [narayanan-01-20261201]\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  actual-mixed-column:\n    if: github.ref == 'refs/heads/narayanan-01-20261201'\n    runs-on: ubuntu-latest\n    timeout-minutes: 45\n    steps:\n      - uses: actions/checkout@v4\n      - name: Record actual research revision and exact contracts\n        run: |\n          git rev-parse HEAD\n          sha256sum Narayanan01.lean Narayanan50CoupledRestoration.lean Narayanan51ShiftedRoot.lean Narayanan52MixedProfiles.lean audit/narayanan01/round52/public_spec.md audit/narayanan01/round52/formal_contract/freeze_receipt.json\n      - uses: leanprover/lean-action@v1\n        with:\n          build: true\n          build-args: Narayanan52MixedProfiles\n          test: false\n          lint: false\n          use-mathlib-cache: true\n      - name: Fresh source compilation and independently frozen complete contracts\n        run: python3 audit/narayanan01/round52/run_ci.py --output /tmp/narayanan-r52-fresh\n      - name: Replay the two named graphs and their complete physical columns\n        run: python3 audit/narayanan01/round52/reproduce_controls.py --output /tmp/narayanan-r52-controls\n      - name: Verify research notation and frozen evidence exceptions\n        run: python3 audit/narayanan01/round44/notation_lint.py\n      - name: Preserve exact execution receipts\n        if: always()\n        uses: actions/upload-artifact@v4\n        with:\n          name: narayanan-r52-${{ github.sha }}\n          path: |\n            /tmp/narayanan-r52-fresh\n            /tmp/narayanan-r52-controls\n            !/tmp/narayanan-r52-fresh/objects\n",
+      "display_url": "https://github.com/hang4309/open-math-research/blob/530a82b48136f43f23b06a7609581c7463691c38/.github/workflows/narayanan-round52.yml"
+    }
+  },
+  "isError": false
+}

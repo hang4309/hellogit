@@ -166,11 +166,42 @@ fetched with identical tree. All eight inherited workflows succeeded.
 and [direct exact-SHA CI response](audit/narayanan01/round52/checkpoint_ci_final.json)
 are preserved. None of those runs is the new R52 contract workflow.
 
-The complete continuation's publication and new R52 CI are to be
-recorded after their actual remote readback. Do not infer their
-success from the local result or from inherited checkpoint CI.
-Main, CRIM and Draft PR #5 remain outside this round's write scope;
-no merge, promotion, reset, force push, issue reply or closure.
+The complete continuation was published and independently read back at
+[530a82b48136f43f23b06a7609581c7463691c38](https://github.com/hang4309/open-math-research/commit/530a82b48136f43f23b06a7609581c7463691c38).
+Its parent is 2992c947 and its tree is
+46190770463f1c4325f6daa40709927e252a351d. API and independent Git fetch
+confirmed the actual branch head and byte-identical full source tree.
+All NINE exact-SHA push workflows completed successfully, including
+the new R52 run
+[47346969354](https://github.com/hang4309/open-math-research/actions/runs/47346969354),
+job 145089091872. See [proof publication](audit/narayanan01/round52/proof_publication.json),
+[raw CI response](audit/narayanan01/round52/proof_ci_final.json), and
+[exact workflow inventory](audit/narayanan01/round52/proof_ci_summary.json).
+These are that proof commit's own results, not the earlier checkpoint's.
+
+The independent remote verifier read back all 25 exact-SHA inputs;
+all match their prepared hashes. It actually downloaded artifact
+15848535765 (65,632 bytes), verified its SHA256
+73d7fc42d6a24f594d3238553d831cf4b2e33f58cfde6eb6463b60b6632e7dbb
+against the API and job upload log, and inspected all 48 safe members.
+Its [remote audit](audit/narayanan01/round52/remote_ci_review/remote_530a82b4/REPORT.md)
+passed all 28 binding, integrity and execution checks. The five fresh
+compile commands, original wrappers, 57 exact axiom closures, 22 definition
+bodies and 57 types all pass. The raw contract stdout is byte-identical
+to the independent local output; both scientific control outputs are
+byte-identical to the published expected outputs. All nine pinned
+package revisions and exclusion of inherited project objects are checked.
+
+The evidence-only continuation leaves the reviewed mathematical
+manuscript, new Lean module, frozen contracts and both drivers unchanged.
+The arbitrary-n target remains OPEN; this successful CI certifies only
+the explicitly scoped auxiliary Lean contracts and named finite controls.
+
+The fresh issue/protected-reference snapshot still has #20--27 bodies
+and all comments unchanged, no issue newer than #27, and identical
+main/CRIM/PR5 state. Main, CRIM and Draft PR #5 remain outside this
+round's write scope; no merge, promotion, reset, force push, issue reply
+or closure.
 
 ## 52.7 FIRST remaining obligation
 

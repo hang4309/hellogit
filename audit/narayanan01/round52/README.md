@@ -48,9 +48,21 @@ All eight inherited push workflows succeeded on that exact commit:
 No R52 contract workflow existed at that checkpoint.
 
 The [checkpoint mathematical snapshot](checkpoint/manuscript_reviewed.md)
-remains frozen, including its original bytes. The later full proof
-publication and its new R52 CI must be read from their own exact receipts,
-not inferred from this checkpoint or from a local working-tree base.
+remains frozen, including its original bytes. The full continuation was
+published and independently read back at
+[530a82b48136f43f23b06a7609581c7463691c38](https://github.com/hang4309/open-math-research/commit/530a82b48136f43f23b06a7609581c7463691c38).
+The [proof publication receipt](proof_publication.json) binds its parent,
+exact tree, independently fetched bytes and module API readback. All
+NINE push workflows succeeded on that exact proof SHA, including the new
+R52 [run 47346969354](https://github.com/hang4309/open-math-research/actions/runs/47346969354),
+job 145089091872. See [raw final CI response](proof_ci_final.json) and
+[parsed exact workflow inventory](proof_ci_summary.json). The independent
+exact-input and raw-log/artifact review is preserved in
+[remote_530a82b4](remote_ci_review/remote_530a82b4/).
+
+The evidence-only continuation preserves the reviewed full manuscript
+SHA256 `159842aa7cb14d77607d277ecddff4514cbad5e72590c6ccdcee919a97bfee9d`,
+new Lean source, frozen contracts and both execution drivers unchanged.
 
 ## 3. Independent mathematical review and finite controls
 
@@ -105,9 +117,23 @@ of actual source directions, and full physical-column completeness
 remain analytical. `Narayanan01.Conjecture` is not proved by this module.
 
 The local receipt's checkout base `2992c947` does NOT contain the new
-module; this is a source-hash-bound local verdict. The new remote
-workflow's own actual head, run, jobs and artifact must be verified
-separately after publication.
+module; this is a source-hash-bound local verdict. The later successful
+R52 remote run is bound separately to actual proof SHA `530a82b4`,
+with its source readbacks, original job log and artifact evidence in
+[the independent remote audit](remote_ci_review/remote_530a82b4/REPORT.md).
+
+That audit actually downloaded artifact **15848535765**, 65,632 bytes,
+SHA256 `73d7fc42d6a24f594d3238553d831cf4b2e33f58cfde6eb6463b60b6632e7dbb`,
+matching both API digest and the job's upload log. All 48 members have
+safe relative paths. All 28 binding/integrity/execution checks passed,
+including five actual fresh compile commands, the original frozen
+wrappers, all 57 closures, complete type/definition prints, pinned
+package revisions and project-cache exclusion. The actual remote
+contract stdout has the same SHA256 as the independent local stdout.
+Both fixed scientific outputs are byte-identical to the exact-SHA
+published expected outputs. This audit runs the frozen output parser;
+it does not rerun Lean or enlarge the graph controls. Download transport
+secrets are not retained in public evidence.
 
 ## 5. Issue audit and verified historical corrections
 
@@ -117,6 +143,10 @@ zero comments on all eight and #27 as latest. See
 [independent issue review](issue_review/ISSUE_REVIEW.md),
 [reproduction guide](issue_review/REPRODUCE.md), and
 [correction follow-up](issue_review/historical_corrections_followup.json).
+The [later full refresh](remote_ci_review/intake_refresh/comparison.json)
+confirmed all eight bodies/addenda and complete comments unchanged,
+all 22 repository issues returned with no newer issue, and identical
+main/CRIM/PR5 state.
 
 Only two confirmed leftover defects were changed: ROUND18 section 3.1
 assigned the wrong mixed-P C-inverse estimate and K=0; its e=18 witness

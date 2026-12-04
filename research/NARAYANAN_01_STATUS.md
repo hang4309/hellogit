@@ -24,11 +24,18 @@ See [ROUND52](NARAYANAN_01_ROUND52.md),
 [the evidence index](../audit/narayanan01/round52/README.md).
 
 The first strict theorem was published early at 2992c947, with all
-eight inherited exact-SHA workflows successful. The new eleven-definition,
-twelve-theorem Lean module passed independent fresh local compilation,
-unchanged frozen full wrappers, and all 57 actual axiom closures. Only
-propext, Classical.choice and Quot.sound occur. Its source-hash-bound
-local verdict is distinct from later publication/remote-CI attribution.
+eight inherited exact-SHA workflows successful. The complete continuation
+was published and independently read back at
+[530a82b48136f43f23b06a7609581c7463691c38](https://github.com/hang4309/open-math-research/commit/530a82b48136f43f23b06a7609581c7463691c38).
+All NINE exact-SHA push workflows succeeded, including the new R52
+[run 47346969354](https://github.com/hang4309/open-math-research/actions/runs/47346969354).
+The new eleven-definition, twelve-theorem Lean module passed independent
+fresh local compilation, unchanged frozen full wrappers, and all 57
+actual axiom closures. Only propext, Classical.choice and Quot.sound
+occur. Exact remote input and execution attribution is indexed in
+[HANDOFF section 52.6](../HANDOFF.md) and the R52 evidence directory.
+The evidence-only continuation retains the proof manuscript, module,
+frozen contracts and checking drivers byte for byte.
 
 The formal result is finite/algebraic; graph/source/column completeness
 remains analytical. The arbitrary-n main conjecture is **OPEN**.

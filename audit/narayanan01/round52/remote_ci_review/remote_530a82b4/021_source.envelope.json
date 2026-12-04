@@ -1,0 +1,22 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "content": "import Mathlib.Algebra.Order.BigOperators.Group.Finset\nimport Mathlib.Basic.Real.Basic\n\n/-!\nIndependently transcribed from the public R52 specification with SHA256\n4bd8c7f1f1496bde432d8db43a9b3bcfaba60f415a91a4688b85ee5f55b718cc.\nNo Narayanan52MixedProfiles implementation was read to prepare this file.\nThese definitions deliberately import no project module.\n-/\n\nnamespace Narayanan52IndependentSpec\n\nopen scoped BigOperators\n\nnoncomputable def rawMass {I : Type*} [DecidableEq I]\n    (U : Finset I) (w : I → ℝ) : ℝ :=\n  ∑ i ∈ U, w i\n\nnoncomputable def missingSlack {I : Type*} [DecidableEq I]\n    (U L : Finset I) (w : I → ℝ) : ℝ :=\n  rawMass (U \\ L) w\n\nnoncomputable def gateSlack {I : Type*} [DecidableEq I]\n    (L Q : Finset I) (w : I → ℝ) : ℝ :=\n  rawMass (L \\ Q) w\n\nnoncomputable def normalSlack {I : Type*} [DecidableEq I]\n    (Q : Finset I) (w W : I → ℝ) : ℝ :=\n  ∑ i ∈ Q, w i * (1 - 1 / W i)\n\nnoncomputable def mixedK (x : ℝ) : ℝ :=\n  (9 * x - 117) / (8 * x - 2)\n\nnoncomputable def ordinaryAlpha (x : ℝ) : ℝ :=\n  8 / (x - 25)\n\nnoncomputable def mixedMargin (x : ℝ) : ℝ :=\n  (x ^ 2 - 204 * x + 2891) / ((9 * x - 117) * (x - 25))\n\nnoncomputable def twoCircleK (x : ℝ) : ℝ :=\n  (18 * x - 234) / (7 * x - 4)\n\nnoncomputable def twoCircleMargin (x : ℝ) : ℝ :=\n  (11 * x ^ 2 - 561 * x + 5782) / ((18 * x - 234) * (x - 25))\n\nnoncomputable def twoCircleFullBound (x : ℝ) : ℝ :=\n  2 / 9 + x * (x - 17) / (6 * (x - 25) * (x - 13))\n\nnoncomputable def twoCircleFullMargin (x : ℝ) : ℝ :=\n  (11 * x ^ 2 - 481 * x + 4550) / (18 * (x - 25) * (x - 13))\n\nend Narayanan52IndependentSpec\n",
+    "title": "IndependentDefinitions.lean",
+    "modified_date": "2026-12-04T13:45:47Z",
+    "url": "https://github.com/hang4309/open-math-research/blob/530a82b48136f43f23b06a7609581c7463691c38/audit/narayanan01/round52/formal_contract/IndependentDefinitions.lean",
+    "display_url": "https://github.com/hang4309/open-math-research/blob/530a82b48136f43f23b06a7609581c7463691c38/audit/narayanan01/round52/formal_contract/IndependentDefinitions.lean",
+    "display_title": "IndependentDefinitions.lean",
+    "structuredContent": {
+      "title": "IndependentDefinitions.lean",
+      "content": "import Mathlib.Algebra.Order.BigOperators.Group.Finset\nimport Mathlib.Basic.Real.Basic\n\n/-!\nIndependently transcribed from the public R52 specification with SHA256\n4bd8c7f1f1496bde432d8db43a9b3bcfaba60f415a91a4688b85ee5f55b718cc.\nNo Narayanan52MixedProfiles implementation was read to prepare this file.\nThese definitions deliberately import no project module.\n-/\n\nnamespace Narayanan52IndependentSpec\n\nopen scoped BigOperators\n\nnoncomputable def rawMass {I : Type*} [DecidableEq I]\n    (U : Finset I) (w : I → ℝ) : ℝ :=\n  ∑ i ∈ U, w i\n\nnoncomputable def missingSlack {I : Type*} [DecidableEq I]\n    (U L : Finset I) (w : I → ℝ) : ℝ :=\n  rawMass (U \\ L) w\n\nnoncomputable def gateSlack {I : Type*} [DecidableEq I]\n    (L Q : Finset I) (w : I → ℝ) : ℝ :=\n  rawMass (L \\ Q) w\n\nnoncomputable def normalSlack {I : Type*} [DecidableEq I]\n    (Q : Finset I) (w W : I → ℝ) : ℝ :=\n  ∑ i ∈ Q, w i * (1 - 1 / W i)\n\nnoncomputable def mixedK (x : ℝ) : ℝ :=\n  (9 * x - 117) / (8 * x - 2)\n\nnoncomputable def ordinaryAlpha (x : ℝ) : ℝ :=\n  8 / (x - 25)\n\nnoncomputable def mixedMargin (x : ℝ) : ℝ :=\n  (x ^ 2 - 204 * x + 2891) / ((9 * x - 117) * (x - 25))\n\nnoncomputable def twoCircleK (x : ℝ) : ℝ :=\n  (18 * x - 234) / (7 * x - 4)\n\nnoncomputable def twoCircleMargin (x : ℝ) : ℝ :=\n  (11 * x ^ 2 - 561 * x + 5782) / ((18 * x - 234) * (x - 25))\n\nnoncomputable def twoCircleFullBound (x : ℝ) : ℝ :=\n  2 / 9 + x * (x - 17) / (6 * (x - 25) * (x - 13))\n\nnoncomputable def twoCircleFullMargin (x : ℝ) : ℝ :=\n  (11 * x ^ 2 - 481 * x + 4550) / (18 * (x - 25) * (x - 13))\n\nend Narayanan52IndependentSpec\n",
+      "display_url": "https://github.com/hang4309/open-math-research/blob/530a82b48136f43f23b06a7609581c7463691c38/audit/narayanan01/round52/formal_contract/IndependentDefinitions.lean"
+    }
+  },
+  "isError": false
+}
