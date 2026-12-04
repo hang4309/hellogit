@@ -297,29 +297,88 @@ directed old row loses exactly
 The witness proves that the c=7, g_s=0, mixed-pair branch is real;
 it is not a vacuous case or a synthetic load vector.
 
-## 6. Compatibility, exact scope, and remaining boundary
+## 6. First e=20 boundary: the all-core, three-pair, two-support collision
 
-The source profile is the actual length multiset {4,22}, with the C4
-wholly in O. It is distinct from all previously sealed source profiles
-and from the core-intersecting C4 positional classes of R53/R54.
-Every I operation preserves the complete matching size and produced
-actual even-length multiset. The R52 source-union deduplication,
-R50/R51 selector and original K/complete-W gates remain unchanged.
-Every unchanged qualified direction stays in the complete H_t ledger.
+The easy e=20 cases already have better structural exit counts:
+- c<=5 gives g_s>=4, hence alpha<=1/4 using all 4mg_s exits;
+- c=8 forces m=3 and, for positive loss, a unique ordinary-ordinary
+  pair; its 11 ordinary roots give 44 exits, alpha<=1/11;
+- c=7,g_s>=1 has a unique eligible mixed or ordinary pair and
+  alpha<=1/(3g_s)<=1/3;
+- c=7,g_s=0 has 12 ordinary vertices in seven gaps, exactly five
+  gaps of length two and two gaps of length one. If p is
+  ordinary-ordinary, all 12 roots give 48 exits. If p is mixed,
+  each of the ten ordinary vertices in the five length-two gaps
+  has one core and one ordinary cyclic neighbor; borrow p, connect
+  the core neighbor to p's ordinary endpoint and the ordinary
+  neighbor to p's core endpoint, and keep both directions. This
+  gives 20 distinct non-pool exits, so alpha<=1/5;
+- c=6,m=4 forces the unique eligible pair to be ordinary-ordinary,
+  and g_s>=1 gives alpha<=1/4;
+- c=6,m=3 with a unique mixed or ordinary pair has alpha<=1/3.
 
-The e=22 result is a source-union theorem on the exact R50+x graph.
-It does not prove the arbitrary-n Narayanan conjecture.
+The remaining structural case is c=6,m=3 with all three matching
+pairs core-core. Then multiple actual deletion matchings can be
+pool-eligible. The R50/R51 support table has the exceptional
+T10/V10 overlap: for one matching M={08,56,79},
+    D_T={08,79}, p_T=56,
+    D_V={56,79}, p_V=08,
+and both selected induced C5 supports have the same actual root 10.
+The only common non-pool borrowed pair is 79. Borrowing 08 from the
+T-side reconstructs V10; borrowing 56 from the V-side reconstructs
+T10. Thus the two source descriptions can compete for the SAME four
+physical exits obtained by borrowing 79. Independent per-D budgets
+cannot be added as if they had private copies of those columns.
 
-The next ordinary boundary is e=20. If the e=22 restoration factor
-alpha=1/2 were available there, the scalar column bound would be
-    2/9 + (3/2)*20/[6(20-13)] = 2/9 + 5/7 = 59/63 < 1.
-This is only a conditional scalar observation: the e=20 geometric
-classification has NOT been proved, and the e=22 exit argument cannot
-be transferred by changing the circle length. The next task is to
-classify actual e=20 zero-g rows and their safe-root multiplicity,
-then exploit any remaining complete SK/SW reserve or a genuine legal
-R36 common relay. Do not mechanically enumerate small graphs in
-place of a structural proof.
+### 6.1 Exact e=20 positive-loss witness
+
+On the same R50+x graph, take O of size 37 and the actual old source
+    Q=(10,o_0,o_1,1,o_2,o_3,o_4,2,o_5,o_6,3,
+       o_7,o_8,4,o_9,o_10,x,o_11,o_12),
+    M={08,56,79}.
+The Q core vertices are {1,2,3,4,10,x}; its thirteen ordinary
+vertices lie in six cyclic gaps of lengths 2,3,2,2,2,2. Hence
+c=6 and g_s=1. Use the actual directed C4 and C20 wholly in O,
+the four satellites, and all remaining vertices; the source has
+n=69.
+
+The actual T10 and V10 supports are
+    T=(0,8,7,9,10),   V=(5,6,10,9,7).
+Their deletion matchings and borrowed pairs are exactly D_T,p_T
+and D_V,p_V above. Root 10 has ordinary Q-neighbors o_0,o_12,
+so both attachment patterns and both directions are legal for each
+pool description. The unchanged R50 allocation gives h_T10=1 and
+h_V10=1/2. The T10 pool has H>0 from this old row, so rho_T10=1
+and this row has genuine positive loss 4f there.
+
+The exact complete long-row arithmetic is
+    A=68/57, r=31, J=4, D_I=112,
+    ORIGINAL K=39/34>1, COMPLETE W=21/17,
+    beta_Q=3/272, f=1/112,
+    four T10 withdrawals = 4f = 1/28.
+The V10 pool is a second actual legal channel with demand 1/2, but
+its actual rho is NOT asserted positive without independently
+computing its complete old H. The witness establishes the exact
+multiple-deletion geometry and one forced positive loss, not a
+full-column overload.
+
+The R50/R51 common-root restoration is the natural route for this
+exception. It must be revalidated on the actual {4,20} cover with
+the extra core vertex x: if x is adjacent to 10 in Q, use the R51
+shifted-root ledger; if not, the R50 root-10 common exit is the
+candidate. In either case, explicitly prove the complete physical
+receiver's S0+SK+SW reserve pays the combined T10/V10 traffic and
+does not collide with the inherited R52 short-C4 repair. Until that
+one shared-column compatibility is checked, e=20 remains OPEN.
+
+If the e=22 factor alpha=1/2 were available at e=20, the scalar
+column estimate would be
+    2/9 + (3/2)*20/[6(20-13)] = 59/63 < 1.
+This is only conditional scalar arithmetic. The all-core
+three-pair T10/V10 collision is the first real structural obligation;
+it is not an actual overloaded column or a counterexample.
+Do not mechanically enumerate small graphs in place of the shared
+physical-column proof.
 
 ## 7. Formal boundary
 
