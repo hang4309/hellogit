@@ -1,3 +1,90 @@
+# ROUND54 handoff — first strict checkpoint — 2026-12-04 (UTC+8)
+
+Branch: `narayanan-01-20261201`. Actual initial API and Git HEAD:
+`0431d35c9c40e7db2587a9b116de8cc653c66a8b`; no newer commit was present.
+R53 proof `064c8e2f821043d7bd9194bf02550b9a534144db`, proof CI
+`47359078702` and seal CI `47361686903` are prior-round evidence.
+
+Fixed target: arbitrary n>=1 simple undirected G, symmetric 0/1,
+per(I+Adj(G))>=H(G), directed Hamilton vertex permutations, reversal
+separate, no closing edge, F=complement. **The main conjecture is OPEN.**
+
+## 54.1 First strict result, before full proof and Lean
+
+[ROUND54 Theorem 54.1](research/NARAYANAN_01_ROUND54.md) completely classifies
+(3,1,2) on the exact R50+x graph: the unique original-K-qualified short
+pool signature is Q=(5,7,z), M={49,68,10x}, with original K=4/(3A),
+complete W=3/(2A), and normalized edge weight 1/18. Only root 5 borrowing 68
+gives pools, with support {4,5,9,10,x} and original aggregate h=2/5.
+The full short baseline is 1/9 and the complete long old baseline is at
+most 3e/(7e-4). Thus H+h<=1-(19e-88)/(45(7e-4))<1 for every even e>=6.
+The pools have positive old occupation but rho=0 and no actual short loss.
+This is not a claim that the receiving columns are empty.
+
+## 54.2 Review and finite evidence
+
+Draft SHA256 db0601f87265468e25236fd784db3eaa79933bf59eec1b27daf88a54dc15702c
+was independently hash-checked and approved, with no P0/P1/P2 finding.
+[Independent review](audit/narayanan01/round54/issue_review/allcore_v1_review/REVIEW.md)
+reconstructs all six candidate matchings, 36 root/borrow tests, 18 actual
+outputs and all eight short slots. Two named full columns have exact
+H=1/9 (e=6) and H=7495/28359 (e=28), both rho=0. The proof for unbounded
+e uses the explicit fixed-core tables and symbolic inequality, not these
+finite controls. No R54 Lean compilation or new R54 CI is claimed yet.
+
+## 54.3 Original rows and full column ledger
+
+Keep ALL original R21 K>=1 rows with complete original W. The reviewed
+short pool has S0_short=0, SK_short=6w4, SW_short=2w4-1/9. All long
+S0,SK,SW remain. Each actual old direction and physical column is counted
+once; no normalization saving or original pool allocation is spent twice.
+The established one-core theorem and prior domains are not redone.
+
+## 54.4 Direct issue intake and a scoped control annotation
+
+Independent direct reads of #20--27 bodies, embedded appendices and every
+comment page match R53 exactly; all comments are empty and the complete
+listing still ends at #27. No reply, closure, or third-party action.
+The review separately verifies actual claims and records unverifiable
+historical execution/notation-cause claims rather than accepting them.
+A frozen R53 drafter helper has an overbroad C7 allocation branch. Its
+three named complete controls never exercise that branch: independently
+instrumented replay found 24 actual pools, all the same T C5, and all
+reported numerical ledgers are unchanged. Preserve the frozen checker;
+R54 uses the explicit original-four-C7 / additional-uniform distinction.
+
+## 54.5 Active mathematical continuation
+
+The two-core positional cells (2,0,2) and (2,1,1) are being treated with
+actual cross counts and combined per-row losses. Ordinary-root receivers
+with a three-core C4 may be shared by mixed short and three-core long
+repairs. These need one complete baseline-plus-all-arrivals calculation.
+No preliminary finite maximum or channel-only estimate is yet a union
+proof. Theorem 54.1 only removes the three-core SHORT withdrawal.
+
+## 54.6 Execution and publication boundary
+
+The initial [remote read](audit/narayanan01/round54/initial_remote_read.json)
+and [R54 evidence index](audit/narayanan01/round54/README.md) distinguish
+analytic proof, drafter controls, independent controls and future formal
+verification. This first checkpoint intentionally precedes the wider
+proof, public Lean contract, implementation and CI seal. Publication SHA
+and exact inherited CI attribution will be recorded after remote readback.
+No main, CRIM, Draft PR5, merge, promotion, reset or force-push is allowed.
+
+## 54.7 FIRST remaining obligation
+
+Prove an unbounded simultaneous domain containing ALL two-core C4 sources,
+with a genuine original-K-qualified positive short-loss witness for every
+sufficiently large even e. Complete the (2,0,2) real nonpool exits and
+(2,1,1) BOTH-root losses, and the common ordinary-root receiving column
+with the full old short/long W unchanged. Only after an actual complete
+column deficit may a concrete original R36 relay be considered. A local
+route failure would still not be a full-I cut. The main conjecture remains
+open; the full three-core source union also still needs its long channel.
+
+---
+
 # ROUND53 handoff — 2026-12-04 (UTC+8)
 
 Branch: `narayanan-01-20261201`. Actual initial remote HEAD:

@@ -1,3 +1,16 @@
+# Round54 first strict checkpoint — 2026-12-04 (UTC+8)
+
+The arbitrary-n symmetric 0/1 Narayanan inequality remains **OPEN**.
+On the exact R50+x graph and original allocations, Theorem 54.1 classifies
+the remaining (3,1,2) short pool inverse and proves its actual short loss
+is zero for every even e>=6, while preserving its positive qualified old
+occupation and complete baseline. The independent proof review and named
+finite ledgers are sealed; no R54 Lean/CI is claimed at this checkpoint.
+The all-two-core C4 simultaneous positive-loss domain is still in progress.
+See [ROUND54](NARAYANAN_01_ROUND54.md) and [HANDOFF](../HANDOFF.md).
+
+---
+
 # ROUND53 current status — 2026-12-04 (UTC+8)
 
 **Main conjecture OPEN.** On the exact R50+x graph and original root
