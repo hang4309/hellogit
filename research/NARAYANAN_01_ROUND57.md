@@ -12,7 +12,7 @@ permutations, reversals separately, with no closing edge; F=complement.
 **Theorem 57.1 (ordinary C4 and one actual even circle).** On the exact
 R50+x graph and unchanged R50/R51 root allocation, the R52.2 source
 union can be extended from every even e>=30 to every even e>=26 for
-the actual profile consisting of one wholly ordinary induced C4 and
+the actual profile consisting of one actual directed C4 wholly in O and
 one other actual even circle of length e. All original R21 directions
 passing the original K>=1 gate remain included with their complete W.
 All actual supports, matchings, tours, partitions and directions are
@@ -35,8 +35,9 @@ Put
 For an affected long old row s, its main odd Q has length e-1 and
 matching M of size m in {3,4,5,6}. At an active pool its deletion
 matching has at least four core vertices, so Q contains at most eight
-core vertices. Let g_s be the number of Q vertices whose two cyclic
-neighbors are ordinary. The exact cyclic-neighborhood count from R52
+core vertices. Let g_s be the number of ordinary vertices z of Q whose two cyclic
+neighbors in the actual cyclic order of Q are both ordinary. Thus g_s
+counts only ordinary roots, never core vertices. The exact cyclic-neighborhood count from R52
 gives
     g_s >= e-25.                                      (57.1)
 For e>=26 this is positive.
