@@ -234,44 +234,53 @@ each of raw weight beta, and W>=K>=1 on admitted rows, so
 The long policy is one distribution per actual old row. A row with
 zero loss is unchanged.
 
-## 5. Complete ordinary-root column bounds with THREE retained C4s
+## 5. Complete ordinary-root column bounds without pool-only exclusions
 
-Fix an ordinary singleton column and let c_i be the number of core
-vertices in its i-th actual C4. Put d_j=3m-r_j for each actual one-core
-triangle; its original gate is d_j>=8, and each admitted direction has
-weight 1/(4d_j).
+Fix an ordinary singleton receiving column. There are at most 24 formal
+short inverse directions: eight for each of the three actual C4s. For
+ANY such direction that is actually admitted by the ORIGINAL K gate,
+with its own complete m,r,J and L=3, we have
 
-The exact short baseline contributed by one C4 is bounded as follows:
+    K=max(0,m-r/3)/A3 >= 1,
+    3m-r >= 3A3 > 15/2.
 
-* c_i=0: all eight directions are all-ordinary, contributing 2/(3m).
-* c_i=1: four all-ordinary directions and, only if d>=8, four
-  one-core directions; contribution 1/(3m)+1_{d>=8}/d.
-* c_i=2 adjacent: the all-ordinary block contributes 1/(6m);
-  the two mixed blocks contribute at most 1/(2d_1)+1/(2d_2)<=1/8.
-  The opposite block is two-core and fails the original K gate.
-* c_i=2 opposite: all four blocks are one-core; their total is
-  1/d_1+1/d_2<=1/4.
-* c_i=3: only the two core-core blocks can leave one-core triangles;
-  their total is at most 1/(2d_1)+1/(2d_2)<=1/8.
-* c_i=4: every inverse triangle is two-core and is rejected by its
-  original K gate.
+Since 3m-r is an integer and 3A3<8, this forces
 
-Here m>=3, and every displayed d_j is at least 8 when admitted.
-Therefore:
-- if k=0, all three short baselines sum to 2/m<=2/3;
-- if k=1, they sum to at most 5/(3m)+1/8<=49/72;
-- if k>=2, each C4 contributes at most 1/4, so all three sum to at
-  most 3/4.
+    3m-r >= 8.
 
-Combine these with (56.3) and the long increment bound Delta_long<=L/g.
-The COMPLETE physical column, with every short and long original
-qualified inverse included, is bounded by:
+The complete original row denominator is
+
+    D_I=4Lm-4r+2J=12m-4r+2J
+       =4(3m-r)+2J >= 32.
+
+Its actual normalized edge weight is exactly
+
+    beta_Q/W = [1/(12A3)]/[D_I/(12A3)]
+             =1/D_I <=1/32.
+
+This is an ordinary receiving-column estimate from the actual original
+K and complete W. It does NOT use the pool-only two-core/all-core
+exclusions from section 2. It applies to every admitted short inverse,
+whatever the core intersection of its actual C4. Summing all three
+physical circles, including the possibility that all three channels
+arrive in this same column, gives the complete short baseline bound
+
+    H_short <=24/32=3/4.                                  (56.4)
+
+If k=0, all three C4s are wholly ordinary. Then every short inverse has
+r=J=0, W=m/A3, and exact weight 1/(12m). The sharper complete baseline is
+
+    H_short =24/(12m)=2/m<=2/3.                           (56.5)
+
+Combine these with (56.3) and Delta_long<=L/g. The COMPLETE physical
+column, retaining all three actual short baselines and the entire
+qualified long baseline, is bounded by:
 
     k=0:
       2/3 + (1+1/(e-25))*e/(5e-4) <= 16/17;
 
     k=1:
-      49/72 + (1+1/(e-22))*e/(5e-4) <= 101/102;
+      3/4 + (1+1/(e-22))*e/(5e-4) <= 101/102;
 
     k>=2:
       3/4 + (1+1/(e-19))*e/(5e-4) <= 101/102.
@@ -283,14 +292,15 @@ are respectively
       = (e-28)(19e-50)/[51(e-25)(5e-4)] >= 0,
 
     101/102 - bound(k=1)
-      = (671e^2-17502e+33352)/[1224(e-22)(5e-4)] > 0,
+      = (e-28)(41e-154)/[204(e-22)(5e-4)] >= 0,
 
     101/102 - bound(k>=2)
       = (41e^2-1179e+3724)/[204(e-19)(5e-4)] > 0.
 
-For the last two numerators, both are positive at e=28 and have
-positive derivative for e>=28. These are full-column estimates, not
-per-channel copies of residual capacity. In particular the three short
+The last numerator is positive at e=28 and has positive derivative
+for e>=28. These are full-column estimates, not per-channel copies of
+residual capacity. The proof does not use pool-only exclusions to
+discard any receiving-column inverse. In particular the three short
 baselines remain together in H while the long increment is charged once.
 
 ## 6. Source-union compatibility and the genuine positive-loss witness
