@@ -97,9 +97,11 @@ normalized weight.
 
 Equation (58.3) forces m=3. The deletion matching D has four core
 endpoints and Q already has eight core vertices, so all twelve core
-vertices are used by Q and D. The remaining matching pair p must be
-the unique ordinary-ordinary pair. No other borrowed pair can leave
-an all-core D.
+vertices are used by Q and D. For a row with positive pool loss, the
+other two matching pairs must be core-core; hence p is the unique
+ordinary-ordinary pair. If M instead has one core-core pair and two
+mixed pairs, no deletion leaves an all-core D, so ell_s=0 and no
+restoration is needed.
 
 There are exactly 13 ordinary vertices on Q. At EACH ordinary root z,
 borrow p and use both attachment patterns and both directions. This
@@ -112,16 +114,18 @@ are non-pool because their singleton root is ordinary. By (58.2),
 ### 3.3 Case c=7
 
 Again (58.3) forces m=3 and D has four core endpoints. Since Q and D
-use eleven core vertices, M can have either:
-- five core endpoints and one ordinary endpoint, in which case p is
-  the unique mixed core-ordinary pair; or
-- four core endpoints and two ordinary endpoints, in which case p
-  is the unique ordinary-ordinary pair.
+use eleven core vertices, M can have at most five core endpoints.
+For a row with positive pool loss, the other two matching pairs must
+be core-core. Therefore the unique eligible p is either:
+- mixed, with five core endpoints and one ordinary endpoint in M; or
+- ordinary-ordinary, with four core endpoints and two ordinary
+  endpoints in M (the twelfth core vertex then lies in the remaining
+  even-circle cover).
 
-A core-core p is impossible because it would make Q together with all
-six matching endpoints contain thirteen distinct core vertices.
-Thus in BOTH subcases there is exactly one eligible borrowed pair p,
-and (58.2) applies.
+A configuration with one core-core pair and two mixed pairs has no
+eligible p and hence ell_s=0. A core-core p itself cannot be eligible:
+deleting it would leave a mixed or ordinary endpoint in D. Thus every
+positive-loss c=7 row has exactly one eligible p, and (58.2) applies.
 
 If g_s>=1, use all 4m g_s=12g_s original ordinary exits. They are
 legal and outside every R25 pool. Hence
