@@ -1,0 +1,29 @@
+import Narayanan59OrdinaryC4
+
+#print axioms Narayanan59OrdinaryC4.e20_normalization
+#print axioms Narayanan59OrdinaryC4.e20_raw_long_edge
+#print axioms Narayanan59OrdinaryC4.e20_forty_long_slots
+#print axioms Narayanan59OrdinaryC4.e20_short_baseline
+#print axioms Narayanan59OrdinaryC4.e20_restoration_factor
+#print axioms Narayanan59OrdinaryC4.e20_complete_column
+#print axioms Narayanan59OrdinaryC4.e20_complete_column_margin
+#print axioms Narayanan59OrdinaryC4.e20_complete_column_strict
+#print axioms Narayanan59OrdinaryC4.e20_column_from_actual_ledgers
+#print axioms Narayanan59OrdinaryC4.e20_looser_column_bound
+#print axioms Narayanan59OrdinaryC4.e20_looser_column_strict
+#print axioms Narayanan59OrdinaryC4.e20_kappa_below_one
+#print axioms Narayanan59OrdinaryC4.e20_short_slot_weight
+#print axioms Narayanan59OrdinaryC4.e20_short_edge_below_slot
+#print axioms Narayanan59OrdinaryC4.e20_short_original_gate
+#print axioms Narayanan59OrdinaryC4.e20_short_core_receiver_spare
+#print axioms Narayanan59OrdinaryC4.cap_core_le_five
+#print axioms Narayanan59OrdinaryC4.cap_core_eight
+#print axioms Narayanan59OrdinaryC4.cap_seven_core_positive_g
+#print axioms Narayanan59OrdinaryC4.cap_seven_core_zero_mixed
+#print axioms Narayanan59OrdinaryC4.cap_seven_core_zero_ordinary
+#print axioms Narayanan59OrdinaryC4.cap_six_core_m_four
+#print axioms Narayanan59OrdinaryC4.cap_six_core_single_D
+#print axioms Narayanan59OrdinaryC4.cap_six_core_two_D_g_two
+#print axioms Narayanan59OrdinaryC4.cap_six_core_two_D_g_one
+#print axioms Narayanan59OrdinaryC4.e20_two_D_loss_bound
+#print axioms Narayanan59OrdinaryC4.e20_fourteen_exit_restoration
