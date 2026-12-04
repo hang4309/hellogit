@@ -388,11 +388,17 @@ inherited R50/R51 selector, fixed-core incidence and shared-allocation
 lemmas cited above. The new arithmetic bounds were independently
 recomputed symbolically; no finite e sweep is used.
 
-No new Lean module or CI run is claimed in this round. R55's twelve
-successful workflows and its Lean contracts verify R55 only; they do
-not certify this R56 graph-level theorem. The graph geometry, original
-source identities, pool exclusions, selector compatibility and
-source-union interpretation remain analytic, not formalized here.
+The original analytic R56 proof was not itself a Lean theorem. A
+separate arithmetic/capacity contract was subsequently added in
+Narayanan56ThreeShort.lean and independently compiled successfully by
+R56 run 47417170129 (job 145335854296), source SHA256
+f3ad7749cd880ca24ec3888e52d3ee188a8c37891c81b4424f035aca8a7c003f.
+That module formalizes the A3 bounds, original one-core integer gate,
+1/32 edge cap, 24-slot 3/4 sum, three-reserve additivity and ordinary-root
+rational ceilings. It does NOT formalize the graph geometry, original
+source identities, pool exclusions, selector compatibility, allocation
+provenance or full source-union theorem. The arbitrary-graph conjecture
+remains OPEN.
 
 No direct-column failure, necessary R36 relay, or deficient unrestricted
 full-I cut is claimed. The R36 residual-network method remains available
