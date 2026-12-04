@@ -1,211 +1,149 @@
-# R57 evidence review and seal — 2026-12-05 (UTC+8)
+# R58 evidence review and seal — 2026-12-05 (UTC+8)
 
-**R57 auxiliary result: ordinary C4 + one actual even circle is now closed for every even e>=24.**
+**R58 auxiliary result: ordinary C4 plus one actual directed C22 is closed on the exact R50+x graph.**
 The arbitrary-n Narayanan conjecture remains **OPEN**.
 
-## R57 exact result
+## Exact e=22 result
 
-### Even e>=26
+For every actual source in the fixed {4,22} ordinary-C4 profile:
+- C4 is an actual directed 4-cycle wholly in O; it is NOT claimed induced, since O is a clique.
+- Q has length 21, matching size m in {3,4,5,6}, and c core vertices.
+- Every pool-eligible deletion D is all-core, so c<=14-2m<=8.
+- g_s counts only ordinary Q roots whose two cyclic neighbors are ordinary; g_s>=21-3c.
 
-The R52.2 ordinary-C4 source-union bound is extended from e>=30 to
-every even e>=26 by replacing its coarse 32m per-edge loss count with
-the R55 shared deletion-matching allocation:
-- for each complete deletion matching D, sum_v h_D(v)<=1;
-- for each fixed borrowed pair and root, at most four distinct actual
-  outputs;
-- grouping by the actual borrowed pair and root gives
-  ell_s<=4m beta_Q/W_s;
-- the original 4m g_s legal ordinary exits remain distinct and outside
-  every R25 pool, with g_s>=e-25;
-- each long edge receives at most the factor 1+1/(e-25).
+The complete row-restoration classification is:
+1. c<=6: g_s>=3, ell_s<=4m f_s, 4m g_s exits, per-exit increment <=f_s/3.
+2. c=8: m=3 and, for a positive-loss row, the unique eligible p is ordinary-ordinary; 13 ordinary roots give 52 exits, per-exit <=f_s/13.
+3. c=7, g_s>=1: the unique eligible p is mixed or ordinary-ordinary; 12g_s exits, per-exit <=f_s/(3g_s)<=f_s/3.
+4. c=7, g_s=0: all seven cyclic gaps have exactly two ordinary vertices. A positive-loss row has either a unique ordinary pair p (14 roots, 56 exits, <=f_s/14) or a unique mixed pair p. In the mixed case each actual pool root v has exactly two F-neighbors in D; the two adjacent ordinary roots, those two adjacencies, and both directions give eight safe exits per pool root. The exit sets for distinct v are disjoint. R55's sum_v h_D(v)<=1 gives total loss <=4f_s, hence each exit receives <=f_s/2. A matching with two mixed pairs has no all-core deletion and therefore no pool loss.
 
-The complete ordinary receiving-column bound is
-B(e)=2/9 + e(e-24)/(6(e-25)(e-13)).
-Its exact margin is
-(11e^2-460e+4550)/(18(e-25)(e-13))
-=((e-26)(11e-174)+26)/(18(e-25)(e-13))>0
-for every real e>=26. Endpoints: B(26)=8/9 (margin 1/9);
-B(28)=86/135 (margin 49/135).
-
-### Exact e=24 extension
-
-A real e=24 row with g_s=0 exists, so the crude bound g>=e-25
-cannot be used. However, the twelve-core count classifies every
-affected g_s=0 row:
-- m must be 3;
-- Q has exactly eight core and fifteen ordinary vertices;
-- M has four core and two ordinary endpoints;
-- the only deletion leaving an all-core R25 support is the unique
-  ordinary-ordinary pair p.
-
-Borrow p at any ordinary Q root. Both attachment patterns and both
-directions are legal because p's endpoints are ordinary and connect
-to both Q-neighbors. The four outputs are distinct and outside all
-R25 pools. R55 gives ell_s<=4 beta_Q/W_s, so each receives at most
-the original edge weight. Rows with g_s>=1 use the original exits and
-the same per-edge bound. Thus **every e=24 long row** has increment
-at most its original normalized edge weight.
-
-At an ordinary receiver:
-- long original K>=kappa(24)=99/82>1;
-- complete long baseline L<=4/11;
-- unchanged short baseline C<=2/9;
-- total H+Delta<=2/9+2*(4/11)=94/99<1.
-
-The R52 core-singleton short four-slot reserve is unchanged. Therefore
-the entire ordinary {4,24} source profile is closed, not merely the
-explicit g=0 witness.
+The complete ordinary receiving-column ledger is
+    C_t <= 2/9,
+    L_t <= 11/27,
+    Delta_t <= L_t/2,
+so
+    H_t+Delta_t <= 2/9 + (3/2)(11/27) = 5/6 < 1.
+The column margin is 1/6. The inherited R52 short-row repair remains on core-singleton receivers; its local gate still holds at e=22 because A=25/21, (m+4)/(3A)>=49/25>1, and 1/[4(m+4)]<=1/(12A).
 
 Full analytic proof:
-research/NARAYANAN_01_ROUND57.md
-Explicit e=24 g=0 row and universal classification/safe-root proof:
-audit/narayanan01/round57/E24_G0_WITNESS.md
-Exact symbolic checker/output:
-audit/narayanan01/round57/check_symbolic.py
-audit/narayanan01/round57/symbolic_output.json
+research/NARAYANAN_01_ROUND58.md
+Exact positive-loss g_s=0 mixed witness: included in §5 of that proof.
+Symbolic checker/output:
+audit/narayanan01/round58/check_symbolic.py
+audit/narayanan01/round58/symbolic_output.json
 Exact local Lean contract:
-Narayanan57OrdinaryC4.lean
-Independent workflow:
-.github/workflows/narayanan-round57.yml
+Narayanan58OrdinaryC4.lean
+Shared R56-R58 axiom audit:
+audit/narayanan01/round58/AXIOMS.lean
+audit/narayanan01/round58/verify_axioms.py
 
-## R57 evidence status
+The explicit e=22 witness has n=73, O of size 41, Q with seven core and
+fourteen ordinary vertices, M={08,79,6a}, actual directed C4 and C22,
+and four real T10 pool withdrawals. Its complete values are
+r=25, J=0, D_I=152, K=W=38/25, beta_Q=1/100, f=1/152,
+ell_s=1/38>0. The new core-count case is therefore not vacuous.
 
-Independent R57 workflow run **47430932643** completed successfully
-on commit f3089b8e232130e50918790a82ac4cadc3d15acd:
-- Python 3.13.5 / SymPy 1.14.0 checker passed;
-- exact stdout matched symbolic_output.json byte-for-byte;
-- Lean 4.36.0 dependency build completed (6380 jobs);
-- Narayanan57OrdinaryC4.lean compiled successfully;
-- no sorry/admit; lakefile.lean unchanged.
+## Formalization and CI boundary
 
-The later R57 extension adds the exact e=24 scalar to Lean and the
-symbolic checker. Its exact-source CI run **47432502694** is queued
-on the current R57 evidence commit; do not claim the updated e=24
-Lean/checker run succeeded until its job is re-read. The prior
-successful run verifies the e>=26 theorem and shared-loss Lean
-contract; the e=24 graph classification is currently analytic.
+R58 Lean states certify the exact scalar values 27/25, 11/27, 5/6,
+margin 1/6, and the row-cap inequalities under explicit cardinality
+hypotheses. They do NOT formalize the graph embedding, support selector,
+all-core deletion condition, c=7 root geometry, physical exit
+disjointness, graph-derived R55 allocation, or source-union compatibility.
 
-## Next remaining obligation: e=22
+Issues #30 and #31 were read in full, including all available comments
+(both had zero comments). Their verified corrections are being applied:
+- #30: R57/R58 grep patterns were double-escaped; the workflows now use
+  a positive sorry/admit self-test, scan all three local sources, compile
+  their exact modules, and run #print axioms for all 31 theorem
+  declarations, allowing only propext, Classical.choice, Quot.sound.
+- #31: R56's Fin 3 theorem is only termwise summation, not a proof that
+  three physical circles are distinct. The frozen R56 receipt is
+  unchanged and clarified by
+  audit/narayanan01/round56/R56_FORMALIZATION_SCOPE_ADDENDUM.md.
+  R57's e=26/e=28 witness is correctly described as a SHORT-row
+  positive-loss witness using R52 §11, not as an example using the
+  new long-row budget. The duplicated and contradictory R57 HANDOFF
+  section is removed below.
 
-At e=22 the uniform alpha=1 complete-column estimate is
-2/9+2*(22/[6(22-13)])=28/27>1. This is failure of the current
-uniform bound only, not a counterexample or an actual deficient
-column. Next: find a sharper e=22 actual receiver reserve, a stronger
-safe-root distribution for the g=0 classification, or an actual
-R36 legal common relay with its full capacity/conservation account.
-Do not claim e=22 closed without a complete physical-column ledger.
+The corrected R56, R57 and R58 workflows are now queued on the current
+research branch. Do not claim the new self-test or axiom audit succeeded
+until their actual jobs and artifacts are read. Historical R57 runs
+47430932643 and 47432617726 did compile the respective Lean sources
+and pass their symbolic checkers, but their old R57 sorry scan was
+ineffective and they had no theorem axiom audit. No no-sorry/axiom claim
+is attributed to those historical runs.
 
-## Claude issue review and project controls
+## Next boundary: e=20
 
-Claude issues #20 through #29 were read directly, including each issue
-body and available comments/addenda. The independent #29 script
-reproduction and repair are already sealed in R56; #28 remains frozen
-as a correction note. No issue was replied to or closed, and no external
-issue instruction was executed. No later issue was present in the
-reviewed open-issue inventory.
+If alpha=1/2 were available at e=20, the scalar column estimate would
+be 2/9+(3/2)*20/[6(20-13)]=59/63<1. This is only conditional scalar
+arithmetic; the e=20 geometric row classification is not proved.
+Next: classify actual e=20 zero-g rows and safe-root multiplicities,
+then use the complete SK/SW ledger or a genuine legal R36 common relay.
+No mechanical finite sweep substitutes for that proof.
 
-PR #5 remains **Draft**, open and unmerged. No main, CRIM, Lakefile,
-merge, reset, force-push or branch promotion action was performed.
+## Claude issue audit and project controls
+
+Issues #20–#31 have been read directly, including full bodies and
+available comments. #28 remains frozen; #29's exact script failure and
+repair remain sealed in R56. No issue was replied to, closed, relabelled,
+or followed as an external instruction. PR #5 remains Draft, open and
+unmerged. No main, CRIM, Lakefile, merge, reset, force-push, or branch
+promotion action was performed.
 
 ---
 
 # R57 evidence review and seal — 2026-12-05 (UTC+8)
 
-**R57 auxiliary result: ordinary C4 + one actual even circle extends to every even e>=26.**
+**R57 auxiliary result: ordinary C4 plus one actual directed C_e wholly in O, for every even e>=24.**
 The arbitrary-n Narayanan conjecture remains **OPEN**.
 
-## R57 exact result
+## Exact result
 
-The R52.2 ordinary-C4 source-union bound is extended from e>=30 to
-every even e>=26 by replacing its coarse 32m per-edge loss count with
-the R55 shared deletion-matching allocation:
-- for each complete deletion matching D, sum_v h_D(v)<=1;
-- for each fixed borrowed pair and root, at most four distinct actual
-  outputs;
-- grouping by the actual borrowed pair and root gives
-  ell_s<=4m beta_Q/W_s;
-- the original 4m g_s legal ordinary exits remain distinct and outside
-  every R25 pool, with g_s>=e-25;
-- each long edge receives at most the factor 1+1/(e-25).
+For even e>=26, the R55 shared deletion-matching allocation replaces
+R52's coarse 32m loss count:
+    ell_s<=4m beta_Q/W_s,
+    g_s>=e-25,
+and the long restoration factor is 1+1/(e-25). The complete ordinary
+column bound is
+    B(e)=2/9 + e(e-24)/[6(e-25)(e-13)] < 1.
+At e=26, B=8/9; at e=28, B=86/135.
 
-The complete ordinary receiving-column bound is
-B(e)=2/9 + e(e-24)/(6(e-25)(e-13)).
-Its exact margin is
-(11e^2-460e+4550)/(18(e-25)(e-13))
-=((e-26)(11e-174)+26)/(18(e-25)(e-13))>0
-for every real e>=26. Endpoints: B(26)=8/9 (margin 1/9);
-B(28)=86/135 (margin 49/135). The result covers the ordinary
-{4,28} profile and all even e>=30.
+At e=24, a zero-g classification shows every positive-loss row has
+m=3, Q with eight core and fifteen ordinary vertices, and a unique
+ordinary-ordinary borrowed pair. A safe-root repair over four exits
+restores the row at no more than its original edge weight. The full
+ordinary-column bound is 94/99<1. Thus the ordinary {4,24} profile
+also closes.
 
-Full analytic proof:
+The theorem uses an ACTUAL directed C4 wholly in O, not an induced C4.
+g_s counts only ordinary vertices with two ordinary cyclic neighbors.
+The explicit e=26/e=28 positive-loss example in §6 is a SHORT-row
+witness handled by R52 §11; it is not claimed as a long-row example
+using the new R57 budget.
+
+Proof and exact evidence:
 research/NARAYANAN_01_ROUND57.md
-Exact symbolic checker/output:
+audit/narayanan01/round57/E24_G0_WITNESS.md
+Narayanan57OrdinaryC4.lean
 audit/narayanan01/round57/check_symbolic.py
 audit/narayanan01/round57/symbolic_output.json
-Exact local Lean contract:
-Narayanan57OrdinaryC4.lean
-Independent workflow:
-.github/workflows/narayanan-round57.yml
 
-## R57 evidence status
-
-The independent R57 workflow run **47430932643** completed successfully
-on commit f3089b8e232130e50918790a82ac4cadc3d15acd:
-- Python 3.13.5 / SymPy 1.14.0 checker passed;
-- exact stdout matched symbolic_output.json byte-for-byte;
-- Lean 4.36.0 dependency build completed (6380 jobs);
-- Narayanan57OrdinaryC4.lean compiled successfully;
-- no sorry/admit; lakefile.lean unchanged.
-
-The later source-only Lean tactic cleanup is commit
-9e48a22b9e2ccfa6c633be9cecb522497bcb3f2d. Its exact-source R57 CI
-run 47431562260 is queued at this handoff update; do not claim that
-second run succeeded until its job is re-read. The prior successful
-run certifies the same mathematical declarations before only the
-two harmless tactic-sequencing warnings were cleaned.
-
-## e=24 first remaining obligation
-
-An actual e=24 qualified long old row with g_s=0 is now explicit:
-audit/narayanan01/round57/E24_G0_WITNESS.md.
-Its Q has eight core vertices and fifteen ordinary vertices with
-ordinary-run lengths 2,2,2,2,2,2,2,1. It has positive actual T10 pool
-withdrawal and original K>=99/82>1.
-
-That particular row has a row-specific safe-root repair: choose
-z=o_0 and borrow the same ordinary matching pair ab. Both attachment
-patterns and both directions are legal; all required edges from
-10/o_1 to a/b are present. The four outputs are outside every R25
-pool because z is ordinary. Only deleting ab leaves an all-core
-matching D={08,79}; R55 gives ell_s<=4 beta_Q/W_s, so the four exits
-restore the row at no more than its original edge weight.
-
-**Still OPEN:** a simultaneous receiving-column budget for all e=24
-rows. Other rows may have all-core matchings or several deletion
-channels whose safe exits collide. No full-column overload, deficient
-R36 cut, or failure of all legal relays has been proved. Next task:
-classify actual e=24 matching/deletion profiles, build a shared
-physical-column account for safe-root exits, and use the original
-R36 residual network only where an actual legal relay is established.
-
-## Claude issue review and project controls
-
-Claude issues #20 through #29 were read directly, including each issue
-body and available comments/addenda. The independent #29 script
-reproduction and repair are already sealed in R56; #28 remains frozen
-as a correction note. No issue was replied to or closed, and no external
-issue instruction was executed. No later issue was present in the
-reviewed open-issue inventory.
-
-PR #5 remains **Draft**, open and unmerged. No main, CRIM, Lakefile,
-merge, reset, force-push or branch promotion action was performed.
+Historical R57 exact-source runs 47430932643 and 47432617726 both
+completed successfully for their respective source snapshots. They
+compiled the R57 Lean module and passed the committed symbolic checker.
+The old R57 placeholder grep was double-escaped and there was no
+#-print axioms audit; the corrected shared R56-R58 workflow now adds
+both checks. Do not infer the corrected audit from the historical runs.
 
 ---
 
 # R56 evidence review and seal — 2026-12-05 (UTC+8)
 
-**Do not start R57 from this handoff yet.** This section records the
-R56 evidence repair and independent verification state. The fixed
+**R56 is sealed.** The later R57 and R58 continuations are recorded
+above this historical R56 section. This section preserves the R56
+evidence repair and independent verification state. The fixed
 Narayanan target remains unchanged and the arbitrary-graph conjecture
 is **OPEN**.
 
@@ -268,11 +206,15 @@ The successful CI ran the no-sorry/admit scan and compiled it. The contract cove
 - the original one-core integer gate m+d>=8 for e>=28;
 - the one-core edge cap 1/32;
 - the total 24 short-slot cap 3/4;
-- additivity of three physically distinct circle reserves;
+- the termwise sum of three reserve inequalities via Finset.sum_le_sum;
+  physical distinctness of the three circles and nonduplication of their
+  graph-level reserves remain analytic, not Lean-formalized.
 - the three exact ordinary-root bounds 16/17, 101/102 and 101/102.
 
 This is an arithmetic/capacity-contract formalization, not a graph-level
-formalization. The graph embedding, induced C7 selector, actual cycle
+formalization. See
+[audit/narayanan01/round56/R56_FORMALIZATION_SCOPE_ADDENDUM.md](audit/narayanan01/round56/R56_FORMALIZATION_SCOPE_ADDENDUM.md)
+for the frozen-receipt clarification. The graph embedding, induced C7 selector, actual cycle
 incidence, 24 inverse identities, old-source uniqueness, R50/R51
 allocation and source-union compatibility remain analytic. The R56
 workflow compiled the arithmetic module successfully in run
