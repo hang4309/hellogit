@@ -1,3 +1,50 @@
+# ROUND47 first strict checkpoint — 2026-12-04 (UTC+8)
+
+Research branch `narayanan-01-20261201`; actual starting HEAD
+`9bc3a099ed1c1eeab9f0569287d603d32688cc92`. Always reread the live ref.
+Fixed arbitrary-n symmetric 0/1 target per(I+Adj(G))>=H(G), directed
+Hamilton vertex orderings and reversal separately, remains OPEN.
+Read [ROUND47](research/NARAYANAN_01_ROUND47.md) and
+[its evidence](audit/narayanan01/round47/README.md), then original R21/R25/R36.
+
+## 47.1 Strict complete geometry and full source domains
+
+Add ONLY 6-10 to the exact R46 carrier, retaining 5-8 and 7-9, all ordinary
+joins and four singly bridged satellites. Long induced odd supports are
+exactly four old core C7s, T=(0,8,7,9,10), U=(4,5,6,10,9), and four
+satellite C5s. Every original R25 source contains exactly one core support
+and four satellites; the original selector picks the core, including U
+when vertex 0 lies in its even skeleton. All six actual residual domains
+are retained. Both formerly exceptional C7 residuals UC and UX are now
+P4; both C5 residuals are P6. Every family is nonempty for all even q>=2.
+
+## 47.2 True shared old row, no overload claim
+
+For all even q>=6 the specified M={08,56,9-10}, E empty and
+Q=(7,o1,4,o2,3,2,1,o3,...,oq), plus four satellites, has roots 7 and 4
+with four actual T/U pool edges each in ONE old direction. Literal
+r=25,D=12q-18; original K=(6q-20)/(q+6)>=1; COMPLETE
+W=(6q-9)/(q+6)>K. Roots 9,10 are matched and inactive here. This is
+same-layer sharing only, not a failed allocation or full-I deficient cut.
+
+## 47.3 Issue refresh and checkpoint boundary
+
+Direct complete issue #20–27 bodies/appendices and all comments are unchanged;
+all comments empty, no newer issue. No new old defect confirmed. Independent
+review passed the geometry and shared-row proofs. This checkpoint claims
+no new Lean/CI execution. It is to be published/read back before the common
+proof. Historical R46 evidence below remains untouched.
+
+## 47.4 First open obligation
+
+Construct one legal simultaneous T/U allocation with actual-row loss counted
+once and all selected increments paid by each physical column's complete
+original-K/full-W ledger, including unchanged inverses. Check the current
+C7 p=6-10 case and current residuals. Do not reuse R46 K/W or assume separate
+T/U capacities. A support-dependent roots-9/10 candidate is under review.
+
+---
+
 # ROUND46 handoff — 2026-12-04 (UTC+8)
 
 Research branch: `narayanan-01-20261201`. Initial actual local/remote HEAD:

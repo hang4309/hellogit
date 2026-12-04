@@ -1,3 +1,21 @@
+# ROUND47 first strict checkpoint — 2026-12-04 (UTC+8)
+
+Main arbitrary-n symmetric 0/1 conjecture remains OPEN. Actual base:
+`9bc3a099ed1c1eeab9f0569287d603d32688cc92`.
+Read [ROUND47](NARAYANAN_01_ROUND47.md) and [HANDOFF](../HANDOFF.md).
+The exact +5-8,+7-9,+6-10 graph has four core C7s, two core C5s and four
+satellites; no other long induced odd support. All six original R25 domains
+and all actual residual covers remain; all are nonempty for even q>=2.
+The q>=6 true shared old row has eight actual T/U pool incidences, original
+K=(6q-20)/(q+6) and complete W=(6q-9)/(q+6), without an overload claim.
+
+Common T/U capacity is the next obligation. This first independently
+reviewed checkpoint precedes that proof; no new Lean or CI run is claimed.
+Direct issue refresh confirms unchanged #20–27, no comments or newer issue.
+All old evidence and protected branches/PR remain unchanged.
+
+---
+
 # ROUND46 live status — 2026-12-04 (UTC+8)
 
 The arbitrary-n symmetric 0/1 permanent inequality remains OPEN.
