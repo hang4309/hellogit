@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python",
+    "-c",
+    "import json, subprocess; command=[\"rg\", \"-n\", r\"\\b(sorry|admit|axiom|opaque)\\b\", \"Narayanan50CoupledRestoration.lean\"]; r=subprocess.run(command,capture_output=True,text=True); print(json.dumps({\"command\":command,\"exit_code\":r.returncode,\"stdout\":r.stdout,\"stderr\":r.stderr})); assert r.returncode==1, \"Forbidden declaration/proof placeholder or search error\"; print(\"No forbidden proof placeholders or axiom/opaque declarations found.\")"
+  ],
+  "cwd": "/workspace/scratch/99666618df81/open-math-research",
+  "started_at": "2026-12-04T09:45:06.868985+00:00",
+  "finished_at": "2026-12-04T09:45:06.903081+00:00",
+  "elapsed_seconds": 0.034070984002028126,
+  "exit_code": 0,
+  "stdout": "{\"command\": [\"rg\", \"-n\", \"\\\\b(sorry|admit|axiom|opaque)\\\\b\", \"Narayanan50CoupledRestoration.lean\"], \"exit_code\": 1, \"stdout\": \"\", \"stderr\": \"\"}\nNo forbidden proof placeholders or axiom/opaque declarations found.\n",
+  "stderr": ""
+}

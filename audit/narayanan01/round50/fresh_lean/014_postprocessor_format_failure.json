@@ -1,0 +1,17 @@
+{
+  "recorded_utc": "2026-12-04T09:48:50.693599+00:00",
+  "attempt_utc": "2026-12-04T09:48:19+00:00",
+  "operation": "First axiom-closure log postprocessing after successful compilation",
+  "command_argv": [
+    "python3",
+    "-"
+  ],
+  "relevant_exact_program": "closures=[line for line in out.splitlines() if 'depends on axioms:' in line]\nif len(closures)!=8: raise SystemExit('EXPECTED EXACTLY EIGHT THEOREM AXIOM CLOSURES')\nfor line in closures:\n if '[propext, Classical.choice.{u}, Quot.sound.{u}]' not in line: raise SystemExit('UNEXPECTED AXIOM CLOSURE: '+line)\n",
+  "exit_code": 1,
+  "stdout_records": [
+    "012_forbidden_source_token_scan.json",
+    "013_final_hash_recheck.json"
+  ],
+  "stderr": "UNEXPECTED AXIOM CLOSURE: 'Narayanan50CoupledRestoration.withdrawal_fraction_contract' depends on axioms: [propext,\n",
+  "classification": "Postprocessing format assumption failed because Lean wraps long axiom output over multiple lines. Compilation already succeeded; no new theorem or axiom defect was observed. Replaced by multiline parsing; this failed attempt is retained."
+}

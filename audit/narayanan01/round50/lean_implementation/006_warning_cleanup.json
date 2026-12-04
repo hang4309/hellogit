@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python",
+    "-c",
+    "from pathlib import Path; p=Path(\"Narayanan50CoupledRestoration.lean\"); s=p.read_text(); s=s.replace(\"    have hexcess : max 0 (h - 1) = 0 := max_eq_left (by linarith)\\n    simp [withdrawalFraction, hexcess, hh0, hh1]\", \"    simp [withdrawalFraction, hh0, hh1]\"); s=s.replace(\"rw [if_neg hHzero]\", \"rw [ite_eq_right hHzero]\"); p.write_text(s); print(\"Removed the unused simp input and replaced the three deprecated aliases.\")"
+  ],
+  "cwd": "/workspace/scratch/99666618df81/open-math-research",
+  "started_at": "2026-12-04T09:44:21.977766+00:00",
+  "finished_at": "2026-12-04T09:44:21.998370+00:00",
+  "elapsed_seconds": 0.020639226997445803,
+  "exit_code": 0,
+  "stdout": "Removed the unused simp input and replaced the three deprecated aliases.\n",
+  "stderr": ""
+}

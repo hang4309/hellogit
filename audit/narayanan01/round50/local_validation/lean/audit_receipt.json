@@ -1,0 +1,27 @@
+{
+  "steps": [
+    {
+      "label": "axioms50",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "audit/narayanan01/round50/lean_axioms.lean"
+      ],
+      "started_utc": "2026-12-04T09:49:08.077352+00:00",
+      "ended_utc": "2026-12-04T09:49:10.903882+00:00",
+      "returncode": 0
+    },
+    {
+      "label": "gate50",
+      "command": [
+        "python3",
+        "audit/narayanan01/round50/check_lean_axioms.py",
+        "audit/narayanan01/round50/local_validation/lean/axioms50.stdout.txt"
+      ],
+      "started_utc": "2026-12-04T09:49:10.904027+00:00",
+      "ended_utc": "2026-12-04T09:49:10.928120+00:00",
+      "returncode": 1
+    }
+  ]
+}

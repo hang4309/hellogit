@@ -1,0 +1,458 @@
+FreshR50PublicSpecWrapperProofRepair.lean:77:4: warning: Unused tactic linter: `aesop  (add safe forward delivered)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FreshR50PublicSpecWrapperProofRepair.lean:77:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+def Narayanan50CoupledRestoration.withdrawalFraction : (H h : Real) → Real :=
+fun (H h : Real) =>
+  @ite.{1} Real (@Eq.{1} Real H (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+    (Real.decidableEq H (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@Max.max.{0} Real Real.instMax (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) H h)
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+      H)
+def Narayanan50CoupledRestoration.totalLoss.{u_1} : {T : Type u_1} → (P : Finset.{u_1} T) → (f rho : T → Real) → Real :=
+fun {T : Type u_1} (P : Finset.{u_1} T) (f rho : T → Real) =>
+  @Finset.sum.{u_1, 0} T Real Real.instAddCommMonoid P fun (t : T) =>
+    @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (rho t) (f t)
+def Narayanan50CoupledRestoration.uniformIncrement.{u_1} : {T : Type u_1} →
+  (P A : Finset.{u_1} T) → (f rho : T → Real) → Real :=
+fun {T : Type u_1} (P A : Finset.{u_1} T) (f rho : T → Real) =>
+  @HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+    (@Narayanan50CoupledRestoration.totalLoss.{u_1} T P f rho)
+    (@Nat.cast.{0} Real Real.instNatCast (@Finset.card.{u_1} T A))
+def Narayanan50CoupledRestoration.updatedRow.{u_1} : {T : Type u_1} →
+  [DecidableEq.{u_1 + 1} T] → (P A : Finset.{u_1} T) → (f rho : T → Real) → (t : T) → Real :=
+fun {T : Type u_1} [inst : DecidableEq.{u_1 + 1} T] (P A : Finset.{u_1} T) (f rho : T → Real) (t : T) =>
+  @HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (f t)
+      (@ite.{1} Real
+        (@Membership.mem.{u_1, u_1} T (Finset.{u_1} T)
+          (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} T) T (@Finset.instSetLike.{u_1} T)) P t)
+        (@Finset.decidableMem.{u_1} T inst t P)
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (rho t) (f t))
+        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+    (@ite.{1} Real
+      (@Membership.mem.{u_1, u_1} T (Finset.{u_1} T)
+        (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} T) T (@Finset.instSetLike.{u_1} T)) A t)
+      (@Finset.decidableMem.{u_1} T inst t A) (@Narayanan50CoupledRestoration.uniformIncrement.{u_1} T P A f rho)
+      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+Narayanan50CoupledRestoration.withdrawal_fraction_contract : ∀ (H h : Real)
+  (hH0 : @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) H)
+  (hH1 : @LE.le.{0} Real Real.instLE H (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+  (hh0 : @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) h)
+  (hh1 : @LE.le.{0} Real Real.instLE h (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))),
+  And
+    (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+      (Narayanan50CoupledRestoration.withdrawalFraction H h))
+    (And (@LE.le.{0} Real Real.instLE (Narayanan50CoupledRestoration.withdrawalFraction H h) h)
+      (And
+        (@Eq.{1} Real
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) H
+            (Narayanan50CoupledRestoration.withdrawalFraction H h))
+          (@Max.max.{0} Real Real.instMax (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) H h)
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))))
+        (And
+          (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) H
+                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                  (Narayanan50CoupledRestoration.withdrawalFraction H h)))
+              h))
+          (@LE.le.{0} Real Real.instLE
+            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) H
+                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                  (Narayanan50CoupledRestoration.withdrawalFraction H h)))
+              h)
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))))
+@Narayanan50CoupledRestoration.finite_combined_row_restoration.{u_1} : ∀ {T : Type u_1} [inst : DecidableEq.{u_1 + 1} T]
+  [inst_1 : Fintype.{u_1} T] (P A : Finset.{u_1} T) (f rho : T → Real)
+  (hdisjoint : @Disjoint.{u_1} (Finset.{u_1} T) (@Finset.instPartialOrder.{u_1} T) (@Finset.instOrderBot.{u_1} T) P A)
+  (hpositive :
+    @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) (@Finset.card.{u_1} T A))
+  (hfnonnegative :
+    ∀ (t : T),
+      @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (f t))
+  (hrho :
+    ∀ (t : T),
+      @Membership.mem.{u_1, u_1} T (Finset.{u_1} T)
+          (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} T) T (@Finset.instSetLike.{u_1} T)) P t →
+        And
+          (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+            (rho t))
+          (@LE.le.{0} Real Real.instLE (rho t)
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))),
+  And
+    (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+      (@Narayanan50CoupledRestoration.uniformIncrement.{u_1} T P A f rho))
+    (And
+      (@Eq.{1} Real (@Narayanan50CoupledRestoration.totalLoss.{u_1} T P f rho)
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@Nat.cast.{0} Real Real.instNatCast (@Finset.card.{u_1} T A))
+          (@Narayanan50CoupledRestoration.uniformIncrement.{u_1} T P A f rho)))
+      (And
+        (∀ (t : T),
+          @Membership.mem.{u_1, u_1} T (Finset.{u_1} T)
+              (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} T) T (@Finset.instSetLike.{u_1} T)) P t →
+            @Eq.{1} Real (@Narayanan50CoupledRestoration.updatedRow.{u_1} T inst P A f rho t)
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) (rho t))
+                (f t)))
+        (And
+          (∀ (t : T),
+            @Membership.mem.{u_1, u_1} T (Finset.{u_1} T)
+                (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} T) T (@Finset.instSetLike.{u_1} T)) A t →
+              @Eq.{1} Real (@Narayanan50CoupledRestoration.updatedRow.{u_1} T inst P A f rho t)
+                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (f t)
+                  (@Narayanan50CoupledRestoration.uniformIncrement.{u_1} T P A f rho)))
+          (And
+            (∀ (t : T),
+              Not
+                  (@Membership.mem.{u_1, u_1} T (Finset.{u_1} T)
+                    (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} T) T (@Finset.instSetLike.{u_1} T)) P t) →
+                Not
+                    (@Membership.mem.{u_1, u_1} T (Finset.{u_1} T)
+                      (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} T) T (@Finset.instSetLike.{u_1} T)) A t) →
+                  @Eq.{1} Real (@Narayanan50CoupledRestoration.updatedRow.{u_1} T inst P A f rho t) (f t))
+            (And
+              (∀ (t : T),
+                @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  (@Narayanan50CoupledRestoration.updatedRow.{u_1} T inst P A f rho t))
+              (@Eq.{1} Real
+                (@Finset.sum.{u_1, 0} T Real Real.instAddCommMonoid (@Finset.univ.{u_1} T inst_1) fun (t : T) =>
+                  @Narayanan50CoupledRestoration.updatedRow.{u_1} T inst P A f rho t)
+                (@Finset.sum.{u_1, 0} T Real Real.instAddCommMonoid (@Finset.univ.{u_1} T inst_1) fun (t : T) =>
+                  f t)))))))
+@Narayanan50CoupledRestoration.two_pool_increment_bound.{u_1} : ∀ {T : Type u_1} [inst : DecidableEq.{u_1 + 1} T]
+  (P1 P2 A : Finset.{u_1} T) (f rho : T → Real) (c a b : Real)
+  (hdisjoint : @Disjoint.{u_1} (Finset.{u_1} T) (@Finset.instPartialOrder.{u_1} T) (@Finset.instOrderBot.{u_1} T) P1 P2)
+  (_hrepairDisjoint :
+    @Disjoint.{u_1} (Finset.{u_1} T) (@Finset.instPartialOrder.{u_1} T) (@Finset.instOrderBot.{u_1} T)
+      (@Max.max.{u_1} (Finset.{u_1} T) (@Finset.instMax.{u_1} T inst) P1 P2) A)
+  (hcard1 : @Eq.{1} Nat (@Finset.card.{u_1} T P1) (@Finset.card.{u_1} T A))
+  (hcard2 : @Eq.{1} Nat (@Finset.card.{u_1} T P2) (@Finset.card.{u_1} T A))
+  (hpositive :
+    @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) (@Finset.card.{u_1} T A))
+  (hc : @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) c)
+  (_ha :
+    And (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a)
+      (@LE.le.{0} Real Real.instLE a (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+  (_hb :
+    And (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) b)
+      (@LE.le.{0} Real Real.instLE b (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+  (hfpool :
+    ∀ (t : T),
+      @Membership.mem.{u_1, u_1} T (Finset.{u_1} T)
+          (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} T) T (@Finset.instSetLike.{u_1} T))
+          (@Max.max.{u_1} (Finset.{u_1} T) (@Finset.instMax.{u_1} T inst) P1 P2) t →
+        @Eq.{1} Real (f t) c)
+  (hrho1 :
+    ∀ (t : T),
+      @Membership.mem.{u_1, u_1} T (Finset.{u_1} T)
+          (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} T) T (@Finset.instSetLike.{u_1} T)) P1 t →
+        And
+          (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+            (rho t))
+          (@LE.le.{0} Real Real.instLE (rho t) a))
+  (hrho2 :
+    ∀ (t : T),
+      @Membership.mem.{u_1, u_1} T (Finset.{u_1} T)
+          (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} T) T (@Finset.instSetLike.{u_1} T)) P2 t →
+        And
+          (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+            (rho t))
+          (@LE.le.{0} Real Real.instLE (rho t) b)),
+  And
+    (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+      (@Narayanan50CoupledRestoration.uniformIncrement.{u_1} T
+        (@Max.max.{u_1} (Finset.{u_1} T) (@Finset.instMax.{u_1} T inst) P1 P2) A f rho))
+    (@LE.le.{0} Real Real.instLE
+      (@Narayanan50CoupledRestoration.uniformIncrement.{u_1} T
+        (@Max.max.{u_1} (Finset.{u_1} T) (@Finset.instMax.{u_1} T inst) P1 P2) A f rho)
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) a b) c))
+@Narayanan50CoupledRestoration.four_exit_three_halves_bound.{u_1} : ∀ {T : Type u_1} [inst : DecidableEq.{u_1 + 1} T]
+  (P1 P2 A : Finset.{u_1} T) (f rho : T → Real) (c : Real)
+  (hdisjoint : @Disjoint.{u_1} (Finset.{u_1} T) (@Finset.instPartialOrder.{u_1} T) (@Finset.instOrderBot.{u_1} T) P1 P2)
+  (hdisjoint1A :
+    @Disjoint.{u_1} (Finset.{u_1} T) (@Finset.instPartialOrder.{u_1} T) (@Finset.instOrderBot.{u_1} T) P1 A)
+  (hdisjoint2A :
+    @Disjoint.{u_1} (Finset.{u_1} T) (@Finset.instPartialOrder.{u_1} T) (@Finset.instOrderBot.{u_1} T) P2 A)
+  (hcard1 : @Eq.{1} Nat (@Finset.card.{u_1} T P1) (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+  (hcard2 : @Eq.{1} Nat (@Finset.card.{u_1} T P2) (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+  (hcardA : @Eq.{1} Nat (@Finset.card.{u_1} T A) (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+  (hc : @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) c)
+  (hfpool :
+    ∀ (t : T),
+      @Membership.mem.{u_1, u_1} T (Finset.{u_1} T)
+          (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} T) T (@Finset.instSetLike.{u_1} T))
+          (@Max.max.{u_1} (Finset.{u_1} T) (@Finset.instMax.{u_1} T inst) P1 P2) t →
+        @Eq.{1} Real (f t) c)
+  (hrho1 :
+    ∀ (t : T),
+      @Membership.mem.{u_1, u_1} T (Finset.{u_1} T)
+          (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} T) T (@Finset.instSetLike.{u_1} T)) P1 t →
+        And
+          (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+            (rho t))
+          (@LE.le.{0} Real Real.instLE (rho t)
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+  (hrho2 :
+    ∀ (t : T),
+      @Membership.mem.{u_1, u_1} T (Finset.{u_1} T)
+          (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} T) T (@Finset.instSetLike.{u_1} T)) P2 t →
+        And
+          (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+            (rho t))
+          (@LE.le.{0} Real Real.instLE (rho t)
+            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+              (@OfNat.ofNat.{0} Real (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+                  (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                    (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))))))),
+  And
+    (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+      (@Narayanan50CoupledRestoration.uniformIncrement.{u_1} T
+        (@Max.max.{u_1} (Finset.{u_1} T) (@Finset.instMax.{u_1} T inst) P1 P2) A f rho))
+    (@LE.le.{0} Real Real.instLE
+      (@Narayanan50CoupledRestoration.uniformIncrement.{u_1} T
+        (@Max.max.{u_1} (Finset.{u_1} T) (@Finset.instMax.{u_1} T inst) P1 P2) A f rho)
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@OfNat.ofNat.{0} Real (nat_lit 3)
+            (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast
+              (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))))
+          c)
+        (@OfNat.ofNat.{0} Real (nat_lit 2)
+          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+            (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+              (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))))))
+'Narayanan50CoupledRestoration.withdrawal_fraction_contract' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Narayanan50CoupledRestoration.finite_combined_row_restoration' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Narayanan50CoupledRestoration.two_pool_increment_bound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Narayanan50CoupledRestoration.four_exit_three_halves_bound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+FreshR50Spec.withdrawal_fraction_contract : ∀ (H h : Real)
+  (hH0 : @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) H)
+  (hH1 : @LE.le.{0} Real Real.instLE H (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+  (hh0 : @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) h)
+  (hh1 : @LE.le.{0} Real Real.instLE h (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))),
+  And
+    (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+      (Narayanan50CoupledRestoration.withdrawalFraction H h))
+    (And (@LE.le.{0} Real Real.instLE (Narayanan50CoupledRestoration.withdrawalFraction H h) h)
+      (And
+        (@Eq.{1} Real
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) H
+            (Narayanan50CoupledRestoration.withdrawalFraction H h))
+          (@Max.max.{0} Real Real.instMax (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) H h)
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))))
+        (And
+          (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) H
+                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                  (Narayanan50CoupledRestoration.withdrawalFraction H h)))
+              h))
+          (@LE.le.{0} Real Real.instLE
+            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) H
+                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                  (Narayanan50CoupledRestoration.withdrawalFraction H h)))
+              h)
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))))
+@FreshR50Spec.finite_combined_row_restoration.{u_1} : ∀ {T : Type u_1} [inst : DecidableEq.{u_1 + 1} T]
+  [inst_1 : Fintype.{u_1} T] (P A : Finset.{u_1} T) (f rho : T → Real)
+  (hPA : @Disjoint.{u_1} (Finset.{u_1} T) (@Finset.instPartialOrder.{u_1} T) (@Finset.instOrderBot.{u_1} T) P A)
+  (hApos :
+    @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) (@Finset.card.{u_1} T A))
+  (hf :
+    ∀ (t : T),
+      @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (f t))
+  (hrho0 :
+    ∀ (t : T),
+      @Membership.mem.{u_1, u_1} T (Finset.{u_1} T)
+          (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} T) T (@Finset.instSetLike.{u_1} T)) P t →
+        @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (rho t))
+  (hrho1 :
+    ∀ (t : T),
+      @Membership.mem.{u_1, u_1} T (Finset.{u_1} T)
+          (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} T) T (@Finset.instSetLike.{u_1} T)) P t →
+        @LE.le.{0} Real Real.instLE (rho t) (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))),
+  And
+    (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+      (@Narayanan50CoupledRestoration.uniformIncrement.{u_1} T P A f rho))
+    (And
+      (@Eq.{1} Real (@Narayanan50CoupledRestoration.totalLoss.{u_1} T P f rho)
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@Nat.cast.{0} Real Real.instNatCast (@Finset.card.{u_1} T A))
+          (@Narayanan50CoupledRestoration.uniformIncrement.{u_1} T P A f rho)))
+      (And
+        (∀ (t : T),
+          @Membership.mem.{u_1, u_1} T (Finset.{u_1} T)
+              (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} T) T (@Finset.instSetLike.{u_1} T)) P t →
+            @Eq.{1} Real (@Narayanan50CoupledRestoration.updatedRow.{u_1} T inst P A f rho t)
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) (rho t))
+                (f t)))
+        (And
+          (∀ (t : T),
+            @Membership.mem.{u_1, u_1} T (Finset.{u_1} T)
+                (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} T) T (@Finset.instSetLike.{u_1} T)) A t →
+              @Eq.{1} Real (@Narayanan50CoupledRestoration.updatedRow.{u_1} T inst P A f rho t)
+                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (f t)
+                  (@Narayanan50CoupledRestoration.uniformIncrement.{u_1} T P A f rho)))
+          (And
+            (∀ (t : T),
+              Not
+                  (@Membership.mem.{u_1, u_1} T (Finset.{u_1} T)
+                    (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} T) T (@Finset.instSetLike.{u_1} T))
+                    (@Max.max.{u_1} (Finset.{u_1} T) (@Finset.instMax.{u_1} T inst) P A) t) →
+                @Eq.{1} Real (@Narayanan50CoupledRestoration.updatedRow.{u_1} T inst P A f rho t) (f t))
+            (And
+              (∀ (t : T),
+                @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  (@Narayanan50CoupledRestoration.updatedRow.{u_1} T inst P A f rho t))
+              (@Eq.{1} Real
+                (@Finset.sum.{u_1, 0} T Real Real.instAddCommMonoid (@Finset.univ.{u_1} T inst_1) fun (t : T) =>
+                  @Narayanan50CoupledRestoration.updatedRow.{u_1} T inst P A f rho t)
+                (@Finset.sum.{u_1, 0} T Real Real.instAddCommMonoid (@Finset.univ.{u_1} T inst_1) fun (t : T) =>
+                  f t)))))))
+@FreshR50Spec.two_pool_increment_bound.{u_1} : ∀ {T : Type u_1} [inst : DecidableEq.{u_1 + 1} T]
+  (P1 P2 A : Finset.{u_1} T) (f rho : T → Real) (c a b : Real)
+  (h12 : @Disjoint.{u_1} (Finset.{u_1} T) (@Finset.instPartialOrder.{u_1} T) (@Finset.instOrderBot.{u_1} T) P1 P2)
+  (hUnionA :
+    @Disjoint.{u_1} (Finset.{u_1} T) (@Finset.instPartialOrder.{u_1} T) (@Finset.instOrderBot.{u_1} T)
+      (@Max.max.{u_1} (Finset.{u_1} T) (@Finset.instMax.{u_1} T inst) P1 P2) A)
+  (hcard1 : @Eq.{1} Nat (@Finset.card.{u_1} T P1) (@Finset.card.{u_1} T A))
+  (hcard2 : @Eq.{1} Nat (@Finset.card.{u_1} T P2) (@Finset.card.{u_1} T A))
+  (hApos :
+    @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) (@Finset.card.{u_1} T A))
+  (hc : @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) c)
+  (ha0 : @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a)
+  (ha1 : @LE.le.{0} Real Real.instLE a (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+  (hb0 : @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) b)
+  (hb1 : @LE.le.{0} Real Real.instLE b (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+  (hf :
+    ∀ (t : T),
+      @Membership.mem.{u_1, u_1} T (Finset.{u_1} T)
+          (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} T) T (@Finset.instSetLike.{u_1} T))
+          (@Max.max.{u_1} (Finset.{u_1} T) (@Finset.instMax.{u_1} T inst) P1 P2) t →
+        @Eq.{1} Real (f t) c)
+  (hrho10 :
+    ∀ (t : T),
+      @Membership.mem.{u_1, u_1} T (Finset.{u_1} T)
+          (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} T) T (@Finset.instSetLike.{u_1} T)) P1 t →
+        @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (rho t))
+  (hrho1a :
+    ∀ (t : T),
+      @Membership.mem.{u_1, u_1} T (Finset.{u_1} T)
+          (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} T) T (@Finset.instSetLike.{u_1} T)) P1 t →
+        @LE.le.{0} Real Real.instLE (rho t) a)
+  (hrho20 :
+    ∀ (t : T),
+      @Membership.mem.{u_1, u_1} T (Finset.{u_1} T)
+          (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} T) T (@Finset.instSetLike.{u_1} T)) P2 t →
+        @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (rho t))
+  (hrho2b :
+    ∀ (t : T),
+      @Membership.mem.{u_1, u_1} T (Finset.{u_1} T)
+          (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} T) T (@Finset.instSetLike.{u_1} T)) P2 t →
+        @LE.le.{0} Real Real.instLE (rho t) b),
+  And
+    (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+      (@Narayanan50CoupledRestoration.uniformIncrement.{u_1} T
+        (@Max.max.{u_1} (Finset.{u_1} T) (@Finset.instMax.{u_1} T inst) P1 P2) A f rho))
+    (@LE.le.{0} Real Real.instLE
+      (@Narayanan50CoupledRestoration.uniformIncrement.{u_1} T
+        (@Max.max.{u_1} (Finset.{u_1} T) (@Finset.instMax.{u_1} T inst) P1 P2) A f rho)
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) a b) c))
+@FreshR50Spec.four_exit_three_halves_bound.{u_1} : ∀ {T : Type u_1} [inst : DecidableEq.{u_1 + 1} T]
+  (P1 P2 A : Finset.{u_1} T) (f rho : T → Real) (c : Real)
+  (h12 : @Disjoint.{u_1} (Finset.{u_1} T) (@Finset.instPartialOrder.{u_1} T) (@Finset.instOrderBot.{u_1} T) P1 P2)
+  (h1A : @Disjoint.{u_1} (Finset.{u_1} T) (@Finset.instPartialOrder.{u_1} T) (@Finset.instOrderBot.{u_1} T) P1 A)
+  (h2A : @Disjoint.{u_1} (Finset.{u_1} T) (@Finset.instPartialOrder.{u_1} T) (@Finset.instOrderBot.{u_1} T) P2 A)
+  (hcard1 : @Eq.{1} Nat (@Finset.card.{u_1} T P1) (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+  (hcard2 : @Eq.{1} Nat (@Finset.card.{u_1} T P2) (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+  (hcardA : @Eq.{1} Nat (@Finset.card.{u_1} T A) (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+  (hc : @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) c)
+  (hf :
+    ∀ (t : T),
+      @Membership.mem.{u_1, u_1} T (Finset.{u_1} T)
+          (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} T) T (@Finset.instSetLike.{u_1} T))
+          (@Max.max.{u_1} (Finset.{u_1} T) (@Finset.instMax.{u_1} T inst) P1 P2) t →
+        @Eq.{1} Real (f t) c)
+  (hrho10 :
+    ∀ (t : T),
+      @Membership.mem.{u_1, u_1} T (Finset.{u_1} T)
+          (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} T) T (@Finset.instSetLike.{u_1} T)) P1 t →
+        @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (rho t))
+  (hrho11 :
+    ∀ (t : T),
+      @Membership.mem.{u_1, u_1} T (Finset.{u_1} T)
+          (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} T) T (@Finset.instSetLike.{u_1} T)) P1 t →
+        @LE.le.{0} Real Real.instLE (rho t) (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+  (hrho20 :
+    ∀ (t : T),
+      @Membership.mem.{u_1, u_1} T (Finset.{u_1} T)
+          (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} T) T (@Finset.instSetLike.{u_1} T)) P2 t →
+        @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (rho t))
+  (hrho2half :
+    ∀ (t : T),
+      @Membership.mem.{u_1, u_1} T (Finset.{u_1} T)
+          (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} T) T (@Finset.instSetLike.{u_1} T)) P2 t →
+        @LE.le.{0} Real Real.instLE (rho t)
+          (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+            (@OfNat.ofNat.{0} Real (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+                (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                  (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))))))),
+  And
+    (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+      (@Narayanan50CoupledRestoration.uniformIncrement.{u_1} T
+        (@Max.max.{u_1} (Finset.{u_1} T) (@Finset.instMax.{u_1} T inst) P1 P2) A f rho))
+    (@LE.le.{0} Real Real.instLE
+      (@Narayanan50CoupledRestoration.uniformIncrement.{u_1} T
+        (@Max.max.{u_1} (Finset.{u_1} T) (@Finset.instMax.{u_1} T inst) P1 P2) A f rho)
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@OfNat.ofNat.{0} Real (nat_lit 3)
+            (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast
+              (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))))
+          c)
+        (@OfNat.ofNat.{0} Real (nat_lit 2)
+          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+            (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+              (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))))))
+'FreshR50Spec.withdrawal_fraction_contract' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'FreshR50Spec.finite_combined_row_restoration' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'FreshR50Spec.two_pool_increment_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'FreshR50Spec.four_exit_three_halves_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]

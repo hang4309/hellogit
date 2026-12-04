@@ -1,0 +1,102 @@
+/workspace/scratch/99666618df81/open-math-research/audit/narayanan01/round50/lean_implementation/PrintDeclarations.lean:3:0: error: Unknown option `pp.width`
+def Narayanan50CoupledRestoration.withdrawalFraction : ℝ → ℝ → ℝ :=
+fun H h => ite.{1} (Eq.{1} H 0) 0 (HDiv.hDiv.{0, 0, 0} (max.{0} 0 (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} H h) 1)) H)
+def Narayanan50CoupledRestoration.totalLoss.{u_1} : {T : Type u_1} → Finset.{u_1} T → (T → ℝ) → (T → ℝ) → ℝ :=
+fun {T} P f rho => ∑ t ∈ P, HMul.hMul.{0, 0, 0} (rho t) (f t)
+def Narayanan50CoupledRestoration.uniformIncrement.{u_1} : {T : Type u_1} →
+  Finset.{u_1} T → Finset.{u_1} T → (T → ℝ) → (T → ℝ) → ℝ :=
+fun {T} P A f rho => HDiv.hDiv.{0, 0, 0} (Narayanan50CoupledRestoration.totalLoss.{u_1} P f rho) ↑(Finset.card.{u_1} A)
+def Narayanan50CoupledRestoration.updatedRow.{u_1} : {T : Type u_1} →
+  [DecidableEq.{u_1 + 1} T] → Finset.{u_1} T → Finset.{u_1} T → (T → ℝ) → (T → ℝ) → T → ℝ :=
+fun {T} [DecidableEq.{u_1 + 1} T] P A f rho t =>
+  HAdd.hAdd.{0, 0, 0}
+    (HSub.hSub.{0, 0, 0} (f t) (ite.{1} (Membership.mem.{u_1, u_1} P t) (HMul.hMul.{0, 0, 0} (rho t) (f t)) 0))
+    (ite.{1} (Membership.mem.{u_1, u_1} A t) (Narayanan50CoupledRestoration.uniformIncrement.{u_1} P A f rho) 0)
+Narayanan50CoupledRestoration.withdrawal_fraction_contract : ∀ (H h : ℝ),
+  LE.le.{0} 0 H →
+    LE.le.{0} H 1 →
+      LE.le.{0} 0 h →
+        LE.le.{0} h 1 →
+          LE.le.{0} 0 (Narayanan50CoupledRestoration.withdrawalFraction H h) ∧
+            LE.le.{0} (Narayanan50CoupledRestoration.withdrawalFraction H h) h ∧
+              Eq.{1} (HMul.hMul.{0, 0, 0} H (Narayanan50CoupledRestoration.withdrawalFraction H h))
+                  (max.{0} 0 (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} H h) 1)) ∧
+                LE.le.{0} 0
+                    (HAdd.hAdd.{0, 0, 0}
+                      (HMul.hMul.{0, 0, 0} H
+                        (HSub.hSub.{0, 0, 0} 1 (Narayanan50CoupledRestoration.withdrawalFraction H h)))
+                      h) ∧
+                  LE.le.{0}
+                    (HAdd.hAdd.{0, 0, 0}
+                      (HMul.hMul.{0, 0, 0} H
+                        (HSub.hSub.{0, 0, 0} 1 (Narayanan50CoupledRestoration.withdrawalFraction H h)))
+                      h)
+                    1
+@Narayanan50CoupledRestoration.finite_combined_row_restoration.{u_1} : ∀ {T : Type u_1} [inst : DecidableEq.{u_1 + 1} T]
+  [inst_1 : Fintype.{u_1} T] (P A : Finset.{u_1} T) (f rho : T → ℝ),
+  Disjoint.{u_1} P A →
+    LT.lt.{0} 0 (Finset.card.{u_1} A) →
+      (∀ (t : T), LE.le.{0} 0 (f t)) →
+        (∀ (t : T), Membership.mem.{u_1, u_1} P t → LE.le.{0} 0 (rho t) ∧ LE.le.{0} (rho t) 1) →
+          LE.le.{0} 0 (Narayanan50CoupledRestoration.uniformIncrement.{u_1} P A f rho) ∧
+            Eq.{1} (Narayanan50CoupledRestoration.totalLoss.{u_1} P f rho)
+                (HMul.hMul.{0, 0, 0} (↑(Finset.card.{u_1} A))
+                  (Narayanan50CoupledRestoration.uniformIncrement.{u_1} P A f rho)) ∧
+              (∀ (t : T),
+                  Membership.mem.{u_1, u_1} P t →
+                    Eq.{1} (Narayanan50CoupledRestoration.updatedRow.{u_1} P A f rho t)
+                      (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (rho t)) (f t))) ∧
+                (∀ (t : T),
+                    Membership.mem.{u_1, u_1} A t →
+                      Eq.{1} (Narayanan50CoupledRestoration.updatedRow.{u_1} P A f rho t)
+                        (HAdd.hAdd.{0, 0, 0} (f t) (Narayanan50CoupledRestoration.uniformIncrement.{u_1} P A f rho))) ∧
+                  (∀ t ∉ P, t ∉ A → Eq.{1} (Narayanan50CoupledRestoration.updatedRow.{u_1} P A f rho t) (f t)) ∧
+                    (∀ (t : T), LE.le.{0} 0 (Narayanan50CoupledRestoration.updatedRow.{u_1} P A f rho t)) ∧
+                      Eq.{1} (∑ t, Narayanan50CoupledRestoration.updatedRow.{u_1} P A f rho t) (∑ t, f t)
+@Narayanan50CoupledRestoration.two_pool_increment_bound.{u_1} : ∀ {T : Type u_1} [inst : DecidableEq.{u_1 + 1} T]
+  (P1 P2 A : Finset.{u_1} T) (f rho : T → ℝ) (c a b : ℝ),
+  Disjoint.{u_1} P1 P2 →
+    Disjoint.{u_1} (P1 ∪ P2) A →
+      Eq.{1} (Finset.card.{u_1} P1) (Finset.card.{u_1} A) →
+        Eq.{1} (Finset.card.{u_1} P2) (Finset.card.{u_1} A) →
+          LT.lt.{0} 0 (Finset.card.{u_1} A) →
+            LE.le.{0} 0 c →
+              LE.le.{0} 0 a ∧ LE.le.{0} a 1 →
+                LE.le.{0} 0 b ∧ LE.le.{0} b 1 →
+                  (∀ (t : T), Membership.mem.{u_1, u_1} (P1 ∪ P2) t → Eq.{1} (f t) c) →
+                    (∀ (t : T), Membership.mem.{u_1, u_1} P1 t → LE.le.{0} 0 (rho t) ∧ LE.le.{0} (rho t) a) →
+                      (∀ (t : T), Membership.mem.{u_1, u_1} P2 t → LE.le.{0} 0 (rho t) ∧ LE.le.{0} (rho t) b) →
+                        LE.le.{0} 0 (Narayanan50CoupledRestoration.uniformIncrement.{u_1} (P1 ∪ P2) A f rho) ∧
+                          LE.le.{0} (Narayanan50CoupledRestoration.uniformIncrement.{u_1} (P1 ∪ P2) A f rho)
+                            (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} a b) c)
+@Narayanan50CoupledRestoration.four_exit_three_halves_bound.{u_1} : ∀ {T : Type u_1} [inst : DecidableEq.{u_1 + 1} T]
+  (P1 P2 A : Finset.{u_1} T) (f rho : T → ℝ) (c : ℝ),
+  Disjoint.{u_1} P1 P2 →
+    Disjoint.{u_1} P1 A →
+      Disjoint.{u_1} P2 A →
+        Eq.{1} (Finset.card.{u_1} P1) 4 →
+          Eq.{1} (Finset.card.{u_1} P2) 4 →
+            Eq.{1} (Finset.card.{u_1} A) 4 →
+              LE.le.{0} 0 c →
+                (∀ (t : T), Membership.mem.{u_1, u_1} (P1 ∪ P2) t → Eq.{1} (f t) c) →
+                  (∀ (t : T), Membership.mem.{u_1, u_1} P1 t → LE.le.{0} 0 (rho t) ∧ LE.le.{0} (rho t) 1) →
+                    (∀ (t : T), Membership.mem.{u_1, u_1} P2 t → LE.le.{0} 0 (rho t) ∧ LE.le.{0} (rho t) (1 / 2)) →
+                      LE.le.{0} 0 (Narayanan50CoupledRestoration.uniformIncrement.{u_1} (P1 ∪ P2) A f rho) ∧
+                        LE.le.{0} (Narayanan50CoupledRestoration.uniformIncrement.{u_1} (P1 ∪ P2) A f rho)
+                          (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 c) 2)
+'Narayanan50CoupledRestoration.withdrawalFraction' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan50CoupledRestoration.totalLoss' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan50CoupledRestoration.uniformIncrement' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan50CoupledRestoration.updatedRow' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan50CoupledRestoration.withdrawal_fraction_contract' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Narayanan50CoupledRestoration.finite_combined_row_restoration' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Narayanan50CoupledRestoration.two_pool_increment_bound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Narayanan50CoupledRestoration.four_exit_three_halves_bound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

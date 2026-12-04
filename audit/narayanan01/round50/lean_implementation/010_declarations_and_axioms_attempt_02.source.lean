@@ -1,0 +1,20 @@
+import Narayanan50CoupledRestoration
+
+#print Narayanan50CoupledRestoration.withdrawalFraction
+#print Narayanan50CoupledRestoration.totalLoss
+#print Narayanan50CoupledRestoration.uniformIncrement
+#print Narayanan50CoupledRestoration.updatedRow
+
+#check @Narayanan50CoupledRestoration.withdrawal_fraction_contract
+#check @Narayanan50CoupledRestoration.finite_combined_row_restoration
+#check @Narayanan50CoupledRestoration.two_pool_increment_bound
+#check @Narayanan50CoupledRestoration.four_exit_three_halves_bound
+
+#print axioms Narayanan50CoupledRestoration.withdrawalFraction
+#print axioms Narayanan50CoupledRestoration.totalLoss
+#print axioms Narayanan50CoupledRestoration.uniformIncrement
+#print axioms Narayanan50CoupledRestoration.updatedRow
+#print axioms Narayanan50CoupledRestoration.withdrawal_fraction_contract
+#print axioms Narayanan50CoupledRestoration.finite_combined_row_restoration
+#print axioms Narayanan50CoupledRestoration.two_pool_increment_bound
+#print axioms Narayanan50CoupledRestoration.four_exit_three_halves_bound

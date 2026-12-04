@@ -1,0 +1,27 @@
+{
+  "label": "Independent N52 original-R21 audit, exact public input",
+  "N": 52,
+  "core_vertices": [0,1,2,3,4,5,6,7,8,9,10],
+  "core_F_edges": [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0],[4,7],[7,8],[8,0],[4,9],[9,10],[10,0],[5,8],[7,9],[6,10],[5,7],[6,8]],
+  "ordinary_first": 11,
+  "q_formula": "5*N-6",
+  "ordinary_graph": "clique, complete to core",
+  "pure_even_cycles": 4,
+  "pure_even_cycle_length": 52,
+  "satellites": {"count":4,"cycle_length":5,"bridge_from":0,"bridge_to":"least vertex"},
+  "root": 10,
+  "old_Q_prefix": [10,"z0","z1",1,"z2","z3",2,"z4","z5",3,"z6","z7",4],
+  "old_Q_suffix": "z8 through z_(N-7), inclusive",
+  "old_matching": [[0,8],[7,9],[5,6]],
+  "column_groups": [
+    {"borrow":[5,6],"kind":"T","new_h":"1"},
+    {"borrow":[0,8],"kind":"V","new_h":"1/2"},
+    {"borrow":[7,9],"kind":"exit","new_h":"0"}
+  ],
+  "directions": "rotation identified; reversal distinct",
+  "inverse_rule": "each actual even circle, every adjacent block, both reconstructed old odd directions",
+  "qualification": "original R21 K>=1, without tolerance",
+  "normalization": "complete actual original-R21 row W, all odd channels, roots, matching pairs, two attachment patterns, two new output directions",
+  "no_size_sweep": true,
+  "no_max_flow": true
+}

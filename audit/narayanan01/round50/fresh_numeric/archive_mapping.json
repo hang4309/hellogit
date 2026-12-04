@@ -1,0 +1,44 @@
+{
+  "purpose": "Deterministic lossless archive of frozen independent results; all old freeze files and original raw files remain unchanged.",
+  "raw_originals_to_exclude_from_git_only": [
+    "independent_rows.json",
+    "independent_columns.json"
+  ],
+  "restore_in_fresh_checkout": "gzip -dk independent_rows.json.gz independent_columns.json.gz",
+  "files": [
+    {
+      "original_path": "independent_rows.json",
+      "original_sha256": "2994dfa8eb343314eeb74572bd8eb59f303e732c50a017d3039ffdbd0d079f82",
+      "original_bytes": 31816671,
+      "gzip_path": "independent_rows.json.gz",
+      "gzip_sha256": "3f414b6c7c360d1091609c7b6eddfc45e43613f8e1a71c02a9961606ca5e9fd0",
+      "gzip_bytes": 737451,
+      "gzip_compresslevel": 9,
+      "gzip_mtime": 0,
+      "gzip_filename_header": "",
+      "deterministic_second_encoding_equal": true,
+      "decompressed_bytes": 31816671,
+      "decompressed_sha256": "2994dfa8eb343314eeb74572bd8eb59f303e732c50a017d3039ffdbd0d079f82",
+      "round_trip_byte_for_byte_equal": true,
+      "original_preserved": true,
+      "original_matches_precomparison_freeze": true
+    },
+    {
+      "original_path": "independent_columns.json",
+      "original_sha256": "08527c9fe70a0abb8087bdf060c9015edbce2ddfd86e878d025039abbe0e6ea8",
+      "original_bytes": 2677303,
+      "gzip_path": "independent_columns.json.gz",
+      "gzip_sha256": "7465e4f6e6c9ce99c7bfc994e723d0ea830c56061c11447f50e2c8ea053bc967",
+      "gzip_bytes": 311796,
+      "gzip_compresslevel": 9,
+      "gzip_mtime": 0,
+      "gzip_filename_header": "",
+      "deterministic_second_encoding_equal": true,
+      "decompressed_bytes": 2677303,
+      "decompressed_sha256": "08527c9fe70a0abb8087bdf060c9015edbce2ddfd86e878d025039abbe0e6ea8",
+      "round_trip_byte_for_byte_equal": true,
+      "original_preserved": true,
+      "original_matches_precomparison_freeze": true
+    }
+  ]
+}

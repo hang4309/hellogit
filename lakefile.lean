@@ -17,3 +17,4 @@ lean_lib Narayanan46RowRestoration
 lean_lib Narayanan47MatchingExclusivity
 lean_lib Narayanan48MatchingConflicts
 lean_lib Narayanan49MissingSlotUnion
+lean_lib Narayanan50CoupledRestoration

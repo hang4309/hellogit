@@ -1,0 +1,26 @@
+{
+  "correction": "Parser now permits the literal leading @ printed by #check @ on implicit-argument declarations. Same already-successful compiler output and unchanged Lean source.",
+  "steps": [
+    {
+      "label": "gate50_corrected",
+      "command": [
+        "python3",
+        "audit/narayanan01/round50/check_lean_axioms.py",
+        "audit/narayanan01/round50/local_validation/lean/axioms50.stdout.txt"
+      ],
+      "started_utc": "2026-12-04T09:49:34.446785+00:00",
+      "ended_utc": "2026-12-04T09:49:34.485112+00:00",
+      "returncode": 0
+    },
+    {
+      "label": "notation_current",
+      "command": [
+        "python3",
+        "audit/narayanan01/round44/notation_lint.py"
+      ],
+      "started_utc": "2026-12-04T09:49:34.485269+00:00",
+      "ended_utc": "2026-12-04T09:49:34.827036+00:00",
+      "returncode": 0
+    }
+  ]
+}

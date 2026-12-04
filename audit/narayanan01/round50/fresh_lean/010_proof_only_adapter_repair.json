@@ -1,0 +1,36 @@
+{
+  "written_utc": "2026-12-04T09:47:29.679923+00:00",
+  "original_frozen_wrapper_sha256": "8e06c65c1f742a169bb0d3bb13dc8de08aa92a9d7b3e12e2ce18a4e8f5070239",
+  "proof_repair_wrapper_sha256": "3f757987bec0ff954cc95b9586de8d4cdd93bc79df95cad3a8a8d86ee49ccc63",
+  "path": "/workspace/scratch/99666618df81/open-math-research/audit/narayanan01/round50/fresh_lean/FreshR50PublicSpecWrapperProofRepair.lean",
+  "original_preserved": true,
+  "source_unchanged": true,
+  "definition_checks_identical_bytes": true,
+  "definition_checks_prefix_sha256": "291dd45b41fa04bdd82fa1d5d318c1332f6674b5b37964dfa27e76b05f3257d4",
+  "theorem_signature_checks": {
+    "withdrawal_fraction_contract": {
+      "signature_identical_bytes": true,
+      "signature_sha256": "2db6bb8bf9b91f634e07d85337cbfab1df84ee60af6ff7ce3a22b4fa55e5e74f",
+      "signature": "theorem withdrawal_fraction_contract\n    (H h : ℝ)\n    (hH0 : 0 ≤ H) (hH1 : H ≤ 1)\n    (hh0 : 0 ≤ h) (hh1 : h ≤ 1) :\n    0 ≤ Narayanan50CoupledRestoration.withdrawalFraction H h ∧\n    Narayanan50CoupledRestoration.withdrawalFraction H h ≤ h ∧\n    H * Narayanan50CoupledRestoration.withdrawalFraction H h =\n      max 0 (H + h - 1) ∧\n    0 ≤ H * (1 - Narayanan50CoupledRestoration.withdrawalFraction H h) + h ∧\n    H * (1 - Narayanan50CoupledRestoration.withdrawalFraction H h) + h ≤ 1 := by\n"
+    },
+    "finite_combined_row_restoration": {
+      "signature_identical_bytes": true,
+      "signature_sha256": "10fb7bf9034c76cbc9f67e191daef3ad54ac41805fe43e5b0e7d5719b7840f19",
+      "signature": "theorem finite_combined_row_restoration\n    {T : Type*} [DecidableEq T] [Fintype T]\n    (P A : Finset T) (f rho : T → ℝ)\n    (hPA : Disjoint P A)\n    (hApos : 0 < A.card)\n    (hf : ∀ t, 0 ≤ f t)\n    (hrho0 : ∀ t ∈ P, 0 ≤ rho t)\n    (hrho1 : ∀ t ∈ P, rho t ≤ 1) :\n    0 ≤ Narayanan50CoupledRestoration.uniformIncrement P A f rho ∧\n    Narayanan50CoupledRestoration.totalLoss P f rho =\n      (A.card : ℝ) * Narayanan50CoupledRestoration.uniformIncrement P A f rho ∧\n    (∀ t ∈ P,\n      Narayanan50CoupledRestoration.updatedRow P A f rho t = (1 - rho t) * f t) ∧\n    (∀ t ∈ A,\n      Narayanan50CoupledRestoration.updatedRow P A f rho t =\n        f t + Narayanan50CoupledRestoration.uniformIncrement P A f rho) ∧\n    (∀ t, t ∉ P ∪ A →\n      Narayanan50CoupledRestoration.updatedRow P A f rho t = f t) ∧\n    (∀ t, 0 ≤ Narayanan50CoupledRestoration.updatedRow P A f rho t) ∧\n    (∑ t : T, Narayanan50CoupledRestoration.updatedRow P A f rho t) =\n      ∑ t : T, f t := by\n"
+    },
+    "two_pool_increment_bound": {
+      "signature_identical_bytes": true,
+      "signature_sha256": "1622b77e695ef19693ec2f3e2e2d62fe7834f320598437f305b1285d9eea3a87",
+      "signature": "theorem two_pool_increment_bound\n    {T : Type*} [DecidableEq T]\n    (P1 P2 A : Finset T) (f rho : T → ℝ) (c a b : ℝ)\n    (h12 : Disjoint P1 P2)\n    (hUnionA : Disjoint (P1 ∪ P2) A)\n    (hcard1 : P1.card = A.card)\n    (hcard2 : P2.card = A.card)\n    (hApos : 0 < A.card)\n    (hc : 0 ≤ c)\n    (ha0 : 0 ≤ a) (ha1 : a ≤ 1)\n    (hb0 : 0 ≤ b) (hb1 : b ≤ 1)\n    (hf : ∀ t ∈ P1 ∪ P2, f t = c)\n    (hrho10 : ∀ t ∈ P1, 0 ≤ rho t)\n    (hrho1a : ∀ t ∈ P1, rho t ≤ a)\n    (hrho20 : ∀ t ∈ P2, 0 ≤ rho t)\n    (hrho2b : ∀ t ∈ P2, rho t ≤ b) :\n    0 ≤ Narayanan50CoupledRestoration.uniformIncrement (P1 ∪ P2) A f rho ∧\n    Narayanan50CoupledRestoration.uniformIncrement (P1 ∪ P2) A f rho ≤\n      (a + b) * c := by\n"
+    },
+    "four_exit_three_halves_bound": {
+      "signature_identical_bytes": true,
+      "signature_sha256": "3b7690c20a5958140febf4ac7f9971a9caae1a0fc6c621fef34ef9076753ad0d",
+      "signature": "theorem four_exit_three_halves_bound\n    {T : Type*} [DecidableEq T]\n    (P1 P2 A : Finset T) (f rho : T → ℝ) (c : ℝ)\n    (h12 : Disjoint P1 P2)\n    (h1A : Disjoint P1 A)\n    (h2A : Disjoint P2 A)\n    (hcard1 : P1.card = 4)\n    (hcard2 : P2.card = 4)\n    (hcardA : A.card = 4)\n    (hc : 0 ≤ c)\n    (hf : ∀ t ∈ P1 ∪ P2, f t = c)\n    (hrho10 : ∀ t ∈ P1, 0 ≤ rho t)\n    (hrho11 : ∀ t ∈ P1, rho t ≤ 1)\n    (hrho20 : ∀ t ∈ P2, 0 ≤ rho t)\n    (hrho2half : ∀ t ∈ P2, rho t ≤ (1 / 2 : ℝ)) :\n    0 ≤ Narayanan50CoupledRestoration.uniformIncrement (P1 ∪ P2) A f rho ∧\n    Narayanan50CoupledRestoration.uniformIncrement (P1 ∪ P2) A f rho ≤\n      3 * c / 2 := by\n"
+    }
+  },
+  "change_scope": "Only the proof bodies for three wrappers changed. The frozen first attempt and all logs are retained. Explicit conjunction construction and complement-of-union conversion replace failed generic automation. No mathematical hypothesis, conclusion, definition, or exact-definition check changed.",
+  "exit_code": 0,
+  "stdout": "Proof-only repair written with every theorem signature and definition check preserved byte-for-byte.",
+  "stderr": ""
+}

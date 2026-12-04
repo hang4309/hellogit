@@ -1,3 +1,154 @@
+# ROUND50 handoff — 2026-12-04 (UTC+8)
+
+Branch: `narayanan-01-20261201`. Initial actual remote HEAD was
+`75b792cf370599aab8a231ac56c29f1f6371277c`; no newer R49 seal was present.
+R49 proof CI 47305501458 and research CI 47305501479 were directly verified
+successful. New publication/readback and CI receipts are indexed separately.
+
+Fixed target: arbitrary n>=1 simple undirected G, symmetric 0/1,
+per(I+Adj(G))>=H(G); H counts directed Hamilton vertex orderings, reversal
+separately, with no closing-edge condition; F=complement.
+**The main conjecture is OPEN.** Read [ROUND50](research/NARAYANAN_01_ROUND50.md),
+[the evidence index](audit/narayanan01/round50/README.md), original R21/R25/R36,
+and the exact R45/R46/R49/R50 local Lean contracts.
+
+## 50.1 Precise progress and domain
+
+On the SAME R49 +68 graph, keep the eight old types and add V10=(56,79).
+Each V direction uses roots 7,9,10 with weights 3/8,3/8,1/4; its aggregate
+pool masses are 3/4,3/4,1/2. Other C5 and C7 allocations are unchanged.
+The revised explicit common table covers all original-K-qualified R21
+rows and all complete original R25 rows, for every even q>=2 and every
+actual residual cover/tour/direction. R49 already covered this source/graph
+domain; R50 handles real simultaneous losses on one old direction, rather
+than extending the graph domain or proving the main conjecture.
+
+## 50.2 One combined actual-row loss, not one account per type
+
+All 36 complete-D pairs were checked structurally. The only real coexistence
+is T10/V10, forcing M={08,79,56}, the same root 10 and same operated Q.
+Root 10's core neighbors 0,6,9 are matched, so both Q-neighbors are ordinary.
+T10 borrows 56 into its four actual pools, V10 borrows 08 into its four.
+Their one shared repair borrows 79, retains {08,56}, and has four real exits.
+The two pool sets and the exit set are disjoint physical edge sets.
+
+At EACH actual pool use its full H and
+rho=max(0,H+h-1)/H for H>0, otherwise 0. Then 0<=rho<=h. For one old
+normalized direction with c=beta/W, combine BOTH losses once:
+
+    ell=c*sum_(P_T)rho+c*sum_(P_V)rho <= 4c+2c=6c.
+
+Add ell/4 at each common exit. Every old row keeps its full unit mass;
+each selected increment is <=3c/2<=3w_R/2, using original K>=1 and full W.
+No group, edge, column or residual path is copied by type labels.
+
+## 50.3 Whole columns, active-pool exclusion and shared slots
+
+A common-exit column retains {08,56}; only actual block 79 can contribute,
+with at most two old directions. Its total <=3w_R uses ONE four-direction
+reserve from root 10 missing 7. The reconstructed support is not an induced
+C5. Original T10->V10 and new V10->T10 returns are exactly the coupled rows
+just redirected, so no repair enters a positive-new-mass pool.
+
+Single-active T10/V10 retain their borrows 08/56. V10's weak neighbor 0 gives
+a=2,d<=4, but h=1/2 still bounds each exit by w_R. When their two real blocks
+meet one column, use the SAME-circle union of missing-8/missing-5 witnesses
+(at least four slots), or each DIFFERENT actual circle's own weighted budget.
+These columns retain 79 and are disjoint from the coupled receiving class.
+
+U9/V9 still share one root-9 column and one missing-5 reserve; their bound
+improves to (7/2)w_R<=4w_R. The three remaining real inactive returns retain
+their complete H. C7, including pair 68 and U_D's full residual graph, is
+unchanged and lies in the separate m=4/three-pair target layer. Every receiver
+uses the full identity 1-H=S0+SK+SW; all unchanged qualified inverse directions
+and all actual circles remain included.
+
+## 50.4 Unbounded genuine double-positive loss on the SAME direction
+
+For every even N>=52 take q=5N-6, M={08,79,56}, four pure C_Ns and
+Q of length N-1 with core 10,1,2,3,4 separated by at least two ordinary points.
+The explicit Q and complete proof are in ROUND50 §7. Exact values:
+
+    r_Q=23, D=12N-104, K=W=(6N-52)/(5N)>=1, c=1/(12N-104).
+
+Each satellite has r=29 because its bridge goes to matched 0; its original
+K term and actual degree are separately zero. Core 4's exact matching
+neighbors are {5,7,9}; A is a path and there is no edge 04.
+Each actual T10 pool has rho=1. EACH actual V10 pool separately has
+
+    H>=4N/(6N-10)>1/2,
+    (N+5)/(4N)<=rho<=1/2.
+
+Thus the one old direction has both loss summands strictly positive, with
+5(N+1)c/N<=ell<=6c. Reverse Q is a second actual direction with the same
+actual pool sets and total loss, not another type account for the first.
+
+Only the named N=52 numerical control was run: twelve physical columns,
+6,240 inverse slots and 5,528 distinct reconstructed old directions, with
+original K and complete W throughout. All twelve H+S0+SK+SW ledgers equal1.
+Different attachment patterns have different complete H. Each common exit
+has six literal inverse directions rejected by original K, giving SK=3/260.
+Both losses are positive and all four final exit loads are <1. The public
+replay reproduced all six scientific files byte for byte, including the full
+compressed source/slot ledgers. This is finite evidence, not the proof.
+A fresh context-free verifier independently reconstructed the same twelve
+physical columns from the original definitions before reading these results.
+Its frozen calculation matched all full and per-circle ledgers, coefficients
+and the combined restoration exactly: 553 comparisons, no discrepancy.
+
+## 50.5 Exact formalization and evidence boundary
+
+`Narayanan50CoupledRestoration.lean` has source SHA256
+33f9219e738025636eef088a2c17fbb5e99e22ce9401c6d1afef6b6bf7522c19.
+The approved spec SHA256 is
+01bbea0e14e08aaf8bcd3622b7b825fd7b726287c1ef4a99fd801f15a15208f6.
+Its four public statements prove exact proportional withdrawal including
+H=0; one complete finite-row restoration with arbitrary old weights;
+two disjoint pools' heterogeneous combined increment bound; and the four-exit
+3/2 corollary. They do not formalize graph legality, selectors, actual inverse
+embedding, K/W/H, or the all-cover auxiliary construction. Those remain
+analytical. Main/Narayanan01 and R44--R49 source bytes are unchanged.
+
+The implementer compiled the exact module and printed all definitions,
+types and axiom closures with pinned Lean 4.36.0. Root's eight-target build
+and corrected exact-declaration gate passed. A fresh verifier compiled the
+delivered source and its independently frozen contracts from empty project
+objects. Its first adapter proofs failed; the separate successful proof-only
+repair preserves every frozen signature and exact definition check. All
+public and successful wrapper theorem closures use only the standard three
+axioms. Actual final branch CI is recorded separately after publication.
+Failed control inputs, unsupported print options, wrapper adapters, output
+parsers and notation gates are retained with their corrected executions.
+
+## 50.6 Issues and protected work
+
+All #20--#27 bodies, additions and full comment pages were directly read,
+as was the all-state later-item inventory. The eight body hashes were
+unchanged from R49, comments were empty and no later item was present at
+the recorded check. Independent rechecks found no new unfixed old defect.
+The R50 manuscript's wrong core-4 neighbor list and the reviewer's extra-04
+control input were caught and corrected; original evidence is preserved.
+The corrected fixed control uses exactly the frozen R49 core's 18 edges.
+No external issue instruction, reply or closure was performed.
+Main, CRIM and Draft PR #5 remain untouched; no merge, promotion, reset or
+force push. All publication/evidence updates belong to this research branch.
+
+## 50.7 First unclosed obligation
+
+The prescribed SAME-direction two-type construction is CLOSED at the stated
+auxiliary level. The next general problem is to produce a common legal exit
+distribution for an arbitrary coupled old row's SINGLE actual net loss, and
+prove its physical receiving-block clusters fit the UNION of actual missing
+slots or the full remaining SK/SW, simultaneously with all other rows.
+If a selected direct restoration does not fit, one must build genuine R36
+residual chains or establish its complete cut inequalities. A failed fixed
+root/borrow or union cap is not failure of all root choices or unrestricted
+I redistribution. No full-I deficient cut, universal coupling theorem or
+proof/counterexample of the arbitrary-n permanent inequality is claimed.
+Do not restart the closed +57/+68 support table or enlarge finite sweeps.
+
+---
+
 # ROUND49 handoff — 2026-12-04 (UTC+8)
 
 Research branch: `narayanan-01-20261201`. Actual initial local/remote HEAD:

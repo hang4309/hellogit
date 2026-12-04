@@ -1,0 +1,229 @@
+{
+  "spec_sha256": "01bbea0e14e08aaf8bcd3622b7b825fd7b726287c1ef4a99fd801f15a15208f6",
+  "started_at": "2026-12-04T09:39:38.847841+00:00",
+  "ended_at": "2026-12-04T09:39:38.848537+00:00",
+  "valid_scalar_controls": [
+    {
+      "H": "0",
+      "h": "0",
+      "rho": "0",
+      "removed": "0",
+      "final_column": "0"
+    },
+    {
+      "H": "0",
+      "h": "1/8",
+      "rho": "0",
+      "removed": "0",
+      "final_column": "1/8"
+    },
+    {
+      "H": "0",
+      "h": "1/2",
+      "rho": "0",
+      "removed": "0",
+      "final_column": "1/2"
+    },
+    {
+      "H": "0",
+      "h": "1",
+      "rho": "0",
+      "removed": "0",
+      "final_column": "1"
+    },
+    {
+      "H": "1/8",
+      "h": "0",
+      "rho": "0",
+      "removed": "0",
+      "final_column": "1/8"
+    },
+    {
+      "H": "1/8",
+      "h": "1/8",
+      "rho": "0",
+      "removed": "0",
+      "final_column": "1/4"
+    },
+    {
+      "H": "1/8",
+      "h": "1/2",
+      "rho": "0",
+      "removed": "0",
+      "final_column": "5/8"
+    },
+    {
+      "H": "1/8",
+      "h": "1",
+      "rho": "1",
+      "removed": "1/8",
+      "final_column": "1"
+    },
+    {
+      "H": "1/2",
+      "h": "0",
+      "rho": "0",
+      "removed": "0",
+      "final_column": "1/2"
+    },
+    {
+      "H": "1/2",
+      "h": "1/8",
+      "rho": "0",
+      "removed": "0",
+      "final_column": "5/8"
+    },
+    {
+      "H": "1/2",
+      "h": "1/2",
+      "rho": "0",
+      "removed": "0",
+      "final_column": "1"
+    },
+    {
+      "H": "1/2",
+      "h": "1",
+      "rho": "1",
+      "removed": "1/2",
+      "final_column": "1"
+    },
+    {
+      "H": "1",
+      "h": "0",
+      "rho": "0",
+      "removed": "0",
+      "final_column": "1"
+    },
+    {
+      "H": "1",
+      "h": "1/8",
+      "rho": "1/8",
+      "removed": "1/8",
+      "final_column": "1"
+    },
+    {
+      "H": "1",
+      "h": "1/2",
+      "rho": "1/2",
+      "removed": "1/2",
+      "final_column": "1"
+    },
+    {
+      "H": "1",
+      "h": "1",
+      "rho": "1",
+      "removed": "1",
+      "final_column": "1"
+    }
+  ],
+  "valid_row_controls": [
+    {
+      "name": "heterogeneous_unequal_counts",
+      "P": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "A": [
+        5,
+        6
+      ],
+      "loss": "199/210",
+      "increment": "199/420",
+      "old_sum": "3289/630",
+      "new_sum": "3289/630",
+      "minimum_new_weight": "0"
+    },
+    {
+      "name": "empty_pool",
+      "P": [],
+      "A": [
+        5,
+        6
+      ],
+      "loss": "0",
+      "increment": "0",
+      "old_sum": "3289/630",
+      "new_sum": "3289/630",
+      "minimum_new_weight": "0"
+    },
+    {
+      "name": "all_zero_losses",
+      "P": [
+        0,
+        3
+      ],
+      "A": [
+        5
+      ],
+      "loss": "0",
+      "increment": "0",
+      "old_sum": "3289/630",
+      "new_sum": "3289/630",
+      "minimum_new_weight": "0"
+    },
+    {
+      "name": "overlapping_labels_actual_union",
+      "P": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "A": [
+        5,
+        6
+      ],
+      "loss": "199/210",
+      "increment": "199/420",
+      "old_sum": "3289/630",
+      "new_sum": "3289/630",
+      "minimum_new_weight": "0"
+    }
+  ],
+  "two_pool": {
+    "c": "2/7",
+    "saturated_increment": "3/7",
+    "mixed_increment": "37/112",
+    "cap": "3/7"
+  },
+  "hypothesis_deletion_mutations": {
+    "H_upper_bound_is_needed": {
+      "H": "2",
+      "h": "1/2",
+      "rho": "3/4",
+      "violates_rho_le_h": true
+    },
+    "h_upper_bound_is_needed_at_H_zero": {
+      "H": "0",
+      "h": "2",
+      "removed": "0",
+      "claimed_excess": "1",
+      "mass_identity_fails": true
+    },
+    "duplicating_labels_does_not_conserve_one_row": {
+      "actual_union_sum": "1",
+      "duplicated_label_sum": "2",
+      "old_sum": "1",
+      "violation": true
+    },
+    "empty_exit_set_breaks_conservation": {
+      "new_sum": "0",
+      "old_sum": "1",
+      "violation": true
+    },
+    "pool_exit_overlap_breaks_public_pool_formula": {
+      "updated_at_pool": "1",
+      "claimed_formula": "0",
+      "violation": true
+    },
+    "coefficient_upper_bound_is_needed": {
+      "negative_pool_weight": "-1",
+      "violation": true
+    }
+  },
+  "scope": "Independent rational probes, not universal proof, Lean check, graph enumeration, or hidden holdout."
+}

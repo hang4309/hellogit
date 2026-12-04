@@ -1,3 +1,35 @@
+# ROUND50 live status — 2026-12-04 (UTC+8)
+
+Initial actual HEAD: `75b792cf370599aab8a231ac56c29f1f6371277c`.
+On the unchanged +68 graph, the revised V root allocation 3/8,3/8,1/4
+creates a real same-old-direction T10/V10 coupling. Its complete matching
+is {08,79,56}. Both four-edge pool losses are combined once, then restored
+on four actual common borrow-79 exits retaining {08,56}. The derived
+increment <=3w_R/2 per inverse direction and <=3w_R per physical receiver
+uses one actual four-slot resource. Single-type common-column slots, U9/V9,
+full inactive-pool H, all original K/W and the unchanged C7 layer are kept.
+The explicit all-q/all-cover auxiliary construction is complete; its graph
+and source domain was already covered by R49. The new result is the coupled
+restoration mechanism and its reusable finite sufficient conditions.
+
+For every even N>=52 the specified five-circle family has
+r=23,D=12N-104,K=W=(6N-52)/(5N). Each actual V10 pool has
+H>=4N/(6N-10)>1/2, so the SAME old direction has both losses strictly
+positive. One N=52 full-ledger control and its byte-exact replay are retained;
+they do not substitute for the unbounded analytical proof.
+Four new local Lean statements concern exact withdrawal and combined finite
+row accounting only. Actual fresh verification and remote CI are recorded in
+[the evidence index](../audit/narayanan01/round50/README.md), with failures
+and corrected attempts kept distinct. Graph embedding remains analytical.
+
+**The arbitrary-n symmetric 0/1 permanent inequality remains OPEN.** Read
+[ROUND50](NARAYANAN_01_ROUND50.md) and [HANDOFF §50.7](../HANDOFF.md).
+The first general gap is simultaneous common legal exits and physical
+union-slot/full-residual budgets for arbitrary coupled rows, possibly using
+real R36 residual chains. No all-root impossibility or full-I cut is claimed.
+
+---
+
 # ROUND49 live status — 2026-12-04 (UTC+8)
 
 Initial actual HEAD `fbc369a525f854b531299f1a9b3e16c8eddd007a`; first strict

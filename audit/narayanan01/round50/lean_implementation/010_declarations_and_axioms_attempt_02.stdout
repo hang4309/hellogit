@@ -1,0 +1,77 @@
+def Narayanan50CoupledRestoration.withdrawalFraction : ℝ → ℝ → ℝ :=
+fun H h => if H = 0 then 0 else max 0 (H + h - 1) / H
+def Narayanan50CoupledRestoration.totalLoss.{u_1} : {T : Type u_1} → Finset T → (T → ℝ) → (T → ℝ) → ℝ :=
+fun {T} P f rho => ∑ t ∈ P, rho t * f t
+def Narayanan50CoupledRestoration.uniformIncrement.{u_1} : {T : Type u_1} →
+  Finset T → Finset T → (T → ℝ) → (T → ℝ) → ℝ :=
+fun {T} P A f rho => Narayanan50CoupledRestoration.totalLoss P f rho / ↑A.card
+def Narayanan50CoupledRestoration.updatedRow.{u_1} : {T : Type u_1} →
+  [DecidableEq T] → Finset T → Finset T → (T → ℝ) → (T → ℝ) → T → ℝ :=
+fun {T} [DecidableEq T] P A f rho t =>
+  (f t - if t ∈ P then rho t * f t else 0) +
+    if t ∈ A then Narayanan50CoupledRestoration.uniformIncrement P A f rho else 0
+Narayanan50CoupledRestoration.withdrawal_fraction_contract : ∀ (H h : ℝ),
+  0 ≤ H →
+    H ≤ 1 →
+      0 ≤ h →
+        h ≤ 1 →
+          0 ≤ Narayanan50CoupledRestoration.withdrawalFraction H h ∧
+            Narayanan50CoupledRestoration.withdrawalFraction H h ≤ h ∧
+              H * Narayanan50CoupledRestoration.withdrawalFraction H h = max 0 (H + h - 1) ∧
+                0 ≤ H * (1 - Narayanan50CoupledRestoration.withdrawalFraction H h) + h ∧
+                  H * (1 - Narayanan50CoupledRestoration.withdrawalFraction H h) + h ≤ 1
+@Narayanan50CoupledRestoration.finite_combined_row_restoration : ∀ {T : Type u_1} [inst : DecidableEq T]
+  [inst_1 : Fintype T] (P A : Finset T) (f rho : T → ℝ),
+  Disjoint P A →
+    0 < A.card →
+      (∀ (t : T), 0 ≤ f t) →
+        (∀ t ∈ P, 0 ≤ rho t ∧ rho t ≤ 1) →
+          0 ≤ Narayanan50CoupledRestoration.uniformIncrement P A f rho ∧
+            Narayanan50CoupledRestoration.totalLoss P f rho =
+                ↑A.card * Narayanan50CoupledRestoration.uniformIncrement P A f rho ∧
+              (∀ t ∈ P, Narayanan50CoupledRestoration.updatedRow P A f rho t = (1 - rho t) * f t) ∧
+                (∀ t ∈ A,
+                    Narayanan50CoupledRestoration.updatedRow P A f rho t =
+                      f t + Narayanan50CoupledRestoration.uniformIncrement P A f rho) ∧
+                  (∀ t ∉ P, t ∉ A → Narayanan50CoupledRestoration.updatedRow P A f rho t = f t) ∧
+                    (∀ (t : T), 0 ≤ Narayanan50CoupledRestoration.updatedRow P A f rho t) ∧
+                      ∑ t, Narayanan50CoupledRestoration.updatedRow P A f rho t = ∑ t, f t
+@Narayanan50CoupledRestoration.two_pool_increment_bound : ∀ {T : Type u_1} [inst : DecidableEq T] (P1 P2 A : Finset T)
+  (f rho : T → ℝ) (c a b : ℝ),
+  Disjoint P1 P2 →
+    Disjoint (P1 ∪ P2) A →
+      P1.card = A.card →
+        P2.card = A.card →
+          0 < A.card →
+            0 ≤ c →
+              0 ≤ a ∧ a ≤ 1 →
+                0 ≤ b ∧ b ≤ 1 →
+                  (∀ t ∈ P1 ∪ P2, f t = c) →
+                    (∀ t ∈ P1, 0 ≤ rho t ∧ rho t ≤ a) →
+                      (∀ t ∈ P2, 0 ≤ rho t ∧ rho t ≤ b) →
+                        0 ≤ Narayanan50CoupledRestoration.uniformIncrement (P1 ∪ P2) A f rho ∧
+                          Narayanan50CoupledRestoration.uniformIncrement (P1 ∪ P2) A f rho ≤ (a + b) * c
+@Narayanan50CoupledRestoration.four_exit_three_halves_bound : ∀ {T : Type u_1} [inst : DecidableEq T]
+  (P1 P2 A : Finset T) (f rho : T → ℝ) (c : ℝ),
+  Disjoint P1 P2 →
+    Disjoint P1 A →
+      Disjoint P2 A →
+        P1.card = 4 →
+          P2.card = 4 →
+            A.card = 4 →
+              0 ≤ c →
+                (∀ t ∈ P1 ∪ P2, f t = c) →
+                  (∀ t ∈ P1, 0 ≤ rho t ∧ rho t ≤ 1) →
+                    (∀ t ∈ P2, 0 ≤ rho t ∧ rho t ≤ 1 / 2) →
+                      0 ≤ Narayanan50CoupledRestoration.uniformIncrement (P1 ∪ P2) A f rho ∧
+                        Narayanan50CoupledRestoration.uniformIncrement (P1 ∪ P2) A f rho ≤ 3 * c / 2
+'Narayanan50CoupledRestoration.withdrawalFraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan50CoupledRestoration.totalLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan50CoupledRestoration.uniformIncrement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan50CoupledRestoration.updatedRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan50CoupledRestoration.withdrawal_fraction_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan50CoupledRestoration.finite_combined_row_restoration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Narayanan50CoupledRestoration.two_pool_increment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan50CoupledRestoration.four_exit_three_halves_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
