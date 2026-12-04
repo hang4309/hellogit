@@ -1,8 +1,71 @@
 # Current continuation index — 2026-12-04 (UTC+8)
 
-The arbitrary-\(n\) symmetric 0/1 Narayanan inequality is unfinished. Current work is recorded in [ROUND41](NARAYANAN_01_ROUND41.md) and the latest [HANDOFF](../HANDOFF.md). The older checkpoints below are retained as historical evidence.
+The arbitrary-\(n\) symmetric 0/1 Narayanan inequality is unfinished. Current work is recorded in [ROUND42](NARAYANAN_01_ROUND42.md) and the latest [HANDOFF](../HANDOFF.md). The older checkpoints below are retained as historical evidence.
 
-## ROUND41: all global-port mixed covers in one simultaneous flow
+## ROUND42: actual qualification and normalization beyond foreign zeros
+
+Current proof: [ROUND42](NARAYANAN_01_ROUND42.md);
+[evidence](../audit/narayanan01/round42/README.md).
+
+STRICT ANALYTIC: for every odd ell>=5, take an induced U=C_ell,
+an arbitrary nonempty chordal ordinary core completely joined to U,
+independent marks with one U neighbor and clique ordinary neighborhoods,
+and four singly bridged C5 satellites. ALL original-qualified R21 rows
+and ALL R25 rows admit ONE common actual table, including every even
+cover/tour/direction and all pure/mixed/split groups simultaneously.
+The source union remains incomplete for the main inequality.
+
+The exact root-word count b_R=sum epsilon_(j-1)epsilon_(j+2) gives
+1-H=S_0+S_K+S_W, separating actual structural absence, ORIGINAL K
+exclusion and complete normalized occupied-slot deficit. Every unchanged
+ancestor is retained; W-1 is not a second budget. A mark-root created
+circle has at least four absent directions against at most four marked
+increments. A same-U-root circle has at least four absent directions
+against at most two marked increments. These local bounds remove the
+foreign-zero-stock condition and include the ell5/m3 type1 boundary.
+All pool withdrawals of an actual row are combined once and restored
+on its four designated legal exits, with disjoint output root classes.
+
+A dense C7 specialization adds21(q-8)^2 ordinary cross-block edges,
+making the ordinary core a clique while marks remain simplicial.
+For mark-free old C5 and ordinary p in14/5<Phi<=16/5, an ordinary-root
+override creates an all-one-word C6. Ten actual non-U-U directions fail
+TOTAL ORIGINAL K; the unique U-U block supplies at most two increased
+directions, r4,D64,K=W16/(5Phi). Two distinct ineligible slots alone
+pay them. The branch is simultaneous with all other groups/fallbacks.
+
+A separate sufficient certificate uses22 distinct already occupied
+C38 directions, each with deficit>w6/37; eleven per marked edge give
+11/37>2/7. It retains every baseline and does not also spend the K slots.
+
+For every evenq>=128, C6+fourC38+J (j=7q-158), the entire group has
+direct residual<=7/5<2 for ALL actual tours. Spaced marks give exact
+S_0=24w_J<2/737<3/896<=the TRUE shared repair increment. This strictly
+exceeds R41's foreign-zero method; it is not just a failed coarse bound.
+The named q128 repair has six positive-flow inverse channels and final
+load about0.67432934. Independent reconstruction and a distinct all-mixed
+cover agree with the claimed inequalities. Same-root alternatives still
+exist; no unrestricted Hall failure or main counterexample is claimed.
+
+FIRST OPEN: multiple selected supports or weak ordinary neighbors may
+destroy the proved inverse multiplicity, zero-other-K gate or donor
+cross edges. The total actual increments must fit the complete ledger
+plus genuine shared withdrawal/relay in(42.25)/(36.4). The proposed
+two-overlapping-C7 theta joined to a clique is explicitly UNPROVED.
+K<1,k3,general m3 outside these carriers, other negative sources and
+nonempty residual-path cases remain outside the theorem.
+
+Two fresh independent reviews approve the frozen main; actual source
+hashes/commands/results/exit statuses are retained. Root personally read
+issues20–26/appendices/comments/newitems, refreshed them and rechecked
+the old/new Issue26 distinction. Lean/Lake/CI were not run. Protected
+main/CRIM/PR5 and Lean/build/workflow files are unchanged.
+
+## ROUND41: historical all-global-port mixed-cover closure
+
+The foreign-zero-stock extension recorded below is now resolved on
+ROUND42's broader chordal-core carrier. General-F and multiple-support
+shared capacity remain open, as specified above.
 
 Current proof: [ROUND41](NARAYANAN_01_ROUND41.md);
 [evidence](../audit/narayanan01/round41/README.md).

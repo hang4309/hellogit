@@ -1,0 +1,110 @@
+{
+  "recorded_utc": "2026-12-03T23:46:52.122772+00:00",
+  "base": "0d10ff732e4351c090033745587fd3d29cb30382",
+  "issue26_execution": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "audit/narayanan01/round35/reproduce_issue26.py"
+    ],
+    "started_utc": "2026-12-03T23:46:52.085738+00:00",
+    "finished_utc": "2026-12-03T23:46:52.122692+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"scope\": \"Existing Issue #26 old ROUND21 I row, not a ROUND25 source\",\n  \"n\": 31,\n  \"old_odd_lengths\": [\n    5,\n    5,\n    5,\n    5,\n    5\n  ],\n  \"old_domino_count\": 3,\n  \"channel_G_cross_edges\": [\n    2,\n    0,\n    0,\n    0,\n    0\n  ],\n  \"channel_actual_degrees\": [\n    52,\n    60,\n    60,\n    60,\n    60\n  ],\n  \"old_K\": \"73/3\",\n  \"old_W\": \"73/3\",\n  \"W_minus_K\": \"0\",\n  \"true_collision_edges\": 4,\n  \"collision_mass\": \"1/3\",\n  \"zero_domino_inverse_odd_lengths\": [\n    5,\n    5,\n    5,\n    5,\n    5\n  ],\n  \"zero_domino_inverse_even_lengths\": [\n    6\n  ],\n  \"zero_domino_inverse_domino_count\": 0,\n  \"round27_loss\": \"2/15\",\n  \"old_surplus\": \"70/3\",\n  \"conclusion\": \"Refutes W-K>=B_s, but does not fail the ROUND27 row test.\"\n}\n",
+    "stderr": "",
+    "script_sha256": "d82d9f1d533a69dce5f6a1dd01b64c49d1b859effbb42c373e0fcc429b1735cc"
+  },
+  "issue26": {
+    "scope": "Existing Issue #26 old ROUND21 I row, not a ROUND25 source",
+    "n": 31,
+    "old_odd_lengths": [
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "old_domino_count": 3,
+    "channel_G_cross_edges": [
+      2,
+      0,
+      0,
+      0,
+      0
+    ],
+    "channel_actual_degrees": [
+      52,
+      60,
+      60,
+      60,
+      60
+    ],
+    "old_K": "73/3",
+    "old_W": "73/3",
+    "W_minus_K": "0",
+    "true_collision_edges": 4,
+    "collision_mass": "1/3",
+    "zero_domino_inverse_odd_lengths": [
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "zero_domino_inverse_even_lengths": [
+      6
+    ],
+    "zero_domino_inverse_domino_count": 0,
+    "round27_loss": "2/15",
+    "old_surplus": "70/3",
+    "conclusion": "Refutes W-K>=B_s, but does not fail the ROUND27 row test."
+  },
+  "mutable_format_findings": [],
+  "frozen_historical_checks": {
+    "audit/narayanan01/round10/bridge/j/frozen-v1/ETA_ZERO_J_BOUND.author.md": {
+      "sha256": "236ecd316677a9c860084e3bc41b77061b6b41b3cd3db647c02b6fdca37ee069",
+      "unchanged": true,
+      "historical_control_bytes": 1
+    },
+    "audit/narayanan01/round10/bridge/ETA_ZERO_D_COVERAGE.author.md": {
+      "sha256": "b83cdb161e7c73e31001245ad50d287101a8ce7caa57adfd12c71514eee355e4",
+      "unchanged": true,
+      "historical_control_bytes": 1
+    },
+    "audit/narayanan01/round10/bridge/frozen-v1/ETA_ZERO_D_COVERAGE.author.md": {
+      "sha256": "e695ec5f5cd9d0f72b1d901e9951b35736cafcf8e782d4da8cb30dacaaa9d4a2",
+      "unchanged": true,
+      "historical_control_bytes": 1
+    },
+    "audit/narayanan01/round10/bridge/frozen-v1/j/frozen-v1/ETA_ZERO_J_BOUND.author.md": {
+      "sha256": "236ecd316677a9c860084e3bc41b77061b6b41b3cd3db647c02b6fdca37ee069",
+      "unchanged": true,
+      "historical_control_bytes": 1
+    }
+  },
+  "body_sha256": {
+    "20": "88526f037d80484769f599e0d1358e7e607b5e890f63e2b490d6ce536b229f75",
+    "21": "951cc813fbb01e4548436af78685a6bd5d87ad97f1af4e949c101b0d3ba0ba86",
+    "22": "8653620d5d8d918db9c7a95ef58981edaa2b4dac7b5a2b78d7be7944c77fd671",
+    "23": "8c21961069556e14a0e2dbbf17bddf58db32c714b744f1aafd35b48296a8fa72",
+    "24": "6ae9a8966579463e79ced6245b7655a08ca93d5656f0054a907cb0324d48ae3f",
+    "25": "a0edb57ab19476d550c9226ebe39edad8a4fbb05c41a4ec631059fe1bc5d7b6c",
+    "26": "80597d1828281300ed9bb394ca945735f172287b56a503ed6e6b27f58bb91528"
+  },
+  "latest_issue": 26,
+  "all_seven_comment_collections_empty": true,
+  "exact_controls": {
+    "C4_usable_blocks": 1,
+    "C4_old_load": "1/4",
+    "C4_old_plus_two_new_halfrows": "5/4",
+    "retained_C4_V_weight_at_e18": "3/244",
+    "K_threshold_min_difference": 85,
+    "W_threshold_comparison": "75/139 < 5/9",
+    "triangle_old_cycle_new_even_length": 4,
+    "no_matching_triangle_consequence": "r_i >= L_i*m; all original positive K terms vanish"
+  },
+  "Narayanan01_lean_sha256": "7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9",
+  "lean_on_PATH": null,
+  "lake_on_PATH": null,
+  "Lean_Lake_CI_run": false,
+  "scope": "Primary-agent read and finite controls; no new issue-driven mathematical repair needed."
+}

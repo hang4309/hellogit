@@ -1,4 +1,184 @@
-# ROUND41 live handoff — 2026-12-04 (UTC+8)
+# ROUND42 live handoff — 2026-12-04 (UTC+8)
+
+Research branch: narayanan-01-20261201. Actual starting HEAD:
+0d10ff732e4351c090033745587fd3d29cb30382.
+Always reread the actual remote branch HEAD before continuation.
+
+The sole target remains, for every n>=1 and simple undirected G,
+\(\operatorname{per}(I+\operatorname{Adj}(G))\ge H(G)\), F the complement.
+H counts directed Hamilton vertex orderings, reversals separately,
+with no last-to-first requirement. **The main conjecture is OPEN.**
+
+Read [ROUND42](research/NARAYANAN_01_ROUND42.md), especially §§1–7 and 10,
+and [its evidence](audit/narayanan01/round42/README.md), then the original
+ROUND21/25 definitions and ROUND36 common residual network. Do not redo
+the global-port or six/seven-interface closures, nor the present dense
+ordinary-core family. Every earlier checkpoint below is historical.
+
+## 42.1 Exact actual-column ledger
+
+For an actual directed even circle R=(a_j), root z and root word epsilon,
+the usable borrowed-block count is exactly
+b_R=sum_j epsilon_(j-1) epsilon_(j+2), including actual C4 three-edge arcs.
+Each usable block has TWO old directions. Put w_R=1/[4(|R|-1)Phi].
+Let Q_R include every structurally valid, ORIGINAL-K-qualified actual
+direction, including all unchanged ancestors. Complete normalization
+f_st=beta_st/W_s is performed once per actual old row. Then
+\[
+1-H_t=S_0+S_K+S_W,
+\]
+where S_0=sum_R 2(|R|-b_R)w_R,
+S_K=sum_R(2b_R-|Q_R|)w_R, and
+S_W=sum_R sum_(alpha in Q_R) w_R(1-1/W_(s_alpha)).
+These are actual slots at ONE current column, not private row budgets.
+All original K positive parts and every actual W operation remain.
+The inverse missing-edge partition (42.5) is also exact.
+
+## 42.2 A broader common-flow theorem, every odd ell>=5
+
+Take induced U=C_ell, any nonempty finite chordal ordinary graph H_core
+completely joined to U, and independent marks Y. Each mark has exactly
+one U neighbor and a clique neighborhood in H_core. Attach four C5s by
+single bridges to a fixed U vertex; put U first in the vertex order.
+Marks are simplicial; the only induced long odd supports are U and the
+four satellites. The ORIGINAL R25 selector is U, also for ell=5.
+All actual core even covers/tours/directions are included.
+
+Each pool ancestor has C=v+(R minus p), M=D_v+p and m=(ell+1)/2.
+Its four satellite channels have ORIGINAL K=0 AND actual I degree0.
+An old row has at most four pool outputs over ALL groups. Changed
+rows are normalized by their complete W, not by K or a partial degree.
+
+If C has a mark, release its least mark. Four actual exits exist even
+when it is adjacent to v and even for old C3. The created R_* contains
+three U vertices. Any increased pool ancestor must borrow a U-U block
+there, so there are at most FOUR increased actual directions globally.
+At least two of the three U positions are root-word zeros. They give
+at least four absent direction slots IN R_*. Thus complete slack>=4w,
+all increments<=4h w, h=2/ell. No foreign-zero stock is needed.
+
+If C is mark-free, keep v and borrow ANY canonical D_v pair. Four exits
+exist; that pair has at least one endpoint missing from v. One zero
+forbids two distinct starts j+1,j-2 modulo every even output length>=4,
+giving at least four absent directions. Only one U-U block can recover
+a pool ancestor, so at most TWO directions increase, by at most2h w.
+This includes ell=5/m=3; a type-0 pair is not assumed. Outputs are
+outside every pool, and the mark/U root classes are disjoint.
+
+At every pool insert h, withdraw only delta=(H+h-1)_+ proportionally
+with lambda=delta/H<=h. Combine ALL losses of one actual row once:
+ell_s<=4h beta_s/W_s. Restore ell_s/4 on its four designated exits.
+The above global inverse bounds prove every shared column bound.
+Each actual new direction has ell edges of weight1/ell. Pure, mixed
+and split groups are inserted in ONE replacement table, counted once.
+
+STRICT ANALYTIC: ALL original-K-qualified R21 rows plus ALL R25 rows
+on these carriers have a common legal unit-row/at-most-unit-column
+table. This auxiliary union does not exhaust all negative sources,
+even on the carriers; it does not prove the permanent inequality.
+
+## 42.3 Dense ordinary edges and two independent real certificates
+
+In the R41 C7 carrier, set O_i=B_i minus its mark and seven ports.
+Add every O_i--O_j edge for i!=j: exactly21(q-8)^2 ordinary nonport
+cross edges. All ordinary vertices become a clique; the marks and
+selector are unchanged. This violates R41's anticomplete-nonport
+hypothesis. The theorem above covers ALL groups on this new graph.
+
+An additional row-defined override handles mark-free old C5, ordinary
+conflict pair p, and 14/5<Phi<=16/5. Release the least ordinary vertex
+not cyclically adjacent to v and borrow a fixed D_v pair. The actual
+new C6 has all-one root word, b=6, and a UNIQUE U-U borrowed block.
+Non-U-U inverses have r>=6 and total ORIGINAL K<1; the two U-U
+directions have r4,D64,K=W16/(5Phi), hence normalized weight1/64.
+There are exactly TEN ineligible actual direction slots and at most
+TWO increased ones. Assign a different ineligible slot to each:
+10w_6 pays all increments<=4w_6/7, with zero structural reserve in C6.
+This ordinary-root branch is disjoint from both fallbacks and therefore
+works simultaneously with every other group in the full graph.
+
+The general same-configuration window is
+4-6/L<Phi<=4-4/L, with D=16L-16 for U-U inverses. It requires
+ordinary-clique edges, ordinary p, zero OTHER K channels and the proved
+fixed-U recovery. Do not export it to arbitrary F or multiple supports.
+
+Separately, a retained all-ordinary C38 at the same repair column has
+76 positively occupied actual directions, r0,D592,K=W4/Phi>5/4.
+Each CURRENT slot deficit is >w_6/37. Eleven distinct blocks supply
+one old direction to each of the two marked edges, 22 slots total;
+11/37>2/7. This alone pays both increments. It is an ALTERNATIVE to
+the K-excluded-slot certificate; neither spends W-1 again or removes
+any unchanged baseline. Same-block, cross-block and port ordinary p
+are covered; p with a mark uses the independent fallback.
+
+## 42.4 Unbounded true competition and exact zero-stock failure
+
+For every even q>=128 use one ordinary C6, four ordinary C38s and a
+giant J containing all seven marks, |J|=j=7q-158. All four C38s may be
+genuinely mixed across original blocks. Phi=1167/370+1/[2(j-1)].
+At every pool root, all actual tours/directions have
+H>=103/144+(2j-52)/[16(j-1)]>=4/5, hence whole-group direct residual
+<=7/5<2. The giant count excludes BOTH closure failures and blocks
+meeting marks, and verifies ORIGINAL K with r<=54 and full degree.
+
+Both old directions have four positive pool losses with lambda>=3/28;
+the actual common repair receives Delta>=3/896. Space the giant's
+marks by at least three ordinary vertices. The nonport repair root
+then has exactly six zeros and exactly twelve invalid blocks globally:
+S_0=24w_J=6/[(j-1)Phi]<2/737<3/896<=Delta.
+This is the EXACT weighted structural reserve versus a TRUE shared
+increment. Qualification exclusion or occupied normalization supplies
+the missing capacity, with all six channel baselines retained.
+
+Named q128,n923 diagnostic: group residual about1.11769666;
+S_0=555/215066 about0.00258060;
+Delta=1217288088273563070509/259699972852269376470688 about0.00468729;
+final load about0.67432934. All SIX actual inverse channels have positive
+flow. An independently chosen all-mixed cover has 1440 qualified giant
+directions rather than1444 and also satisfies S_0<Delta and final<1.
+The old C5 also has legal same-root alternatives. This is not a failure
+of every strategy, unrestricted I Hall, or the main conjecture.
+
+## 42.5 Evidence and the first still-open obligation
+
+The frozen main, author proofs and diagnostic, separate root rerun,
+two fresh independent implementations, complete raw outputs, execution
+records, hash gates and issue audit are in the evidence directory.
+Both reviewers approve the exact main hash
+b33a84ff63b0e24e5435886edbce99b60e31be06403e00bd2957a504eb819473.
+The final main received analytic integration review after the recorded
+independent executions. Finite fixtures are not infinite proofs.
+
+Root personally reread #20–#26 bodies/appendices/comments and new-item
+inventory, refreshed them before publication, and re-executed the named
+Issue26 control. The inventory still ends at26 with no comments on
+these seven issues. The five-C5/three-domino object is the OLD R21 row;
+the zero-domino R25 inverse is a DIFFERENT row. Existing valid historical
+repairs remain; no new issue-driven historical edit was needed.
+Lean/Lake/CI were NOT run; lean/lake are unavailable on PATH. Protected
+files, main, CRIM and Draft PR5 are unchanged; no reset/force push.
+
+FIRST OPEN: several selected supports or weak ordinary neighbors can
+invalidate the unique-U inverse count, zero-other-K gate or donor cross
+edges. Prove a shared injection or genuine relay paying the TOTAL actual
+increments by S_0+S_K+S_W plus real withdrawals, with each actual row
+conserved once, as in (42.25)/(36.4). A failed static component is not
+a full-I deficient cut. No such cut is produced in ROUND42.
+
+Concrete independent next route, NOT PROVED: two induced C7s in a theta
+sharing the five-vertex path(a0,...,a4), closed through b1,b2 or c1,c2,
+joined completely to a growing ordinary clique, plus four satellites.
+The third theta cycle is C6; both overlapping odd supports can be
+selected in different actual R25 rows. Classify the actual marked
+inverse blocks and ORIGINAL K first, then seek one shared slot injection
+or short alternating relay. The earlier R36 theta/cone result does not
+close this denser all-cover, long-old-circle obligation.
+
+Original K<1 sources, k3 shared layers, general m3 outside the stated
+carriers, other negative classes, nonempty residual paths and arbitrary-n
+the main symmetric 0/1 inequality remain unresolved.
+
+# ROUND41 historical handoff — 2026-12-04 (UTC+8)
 
 Research branch: narayanan-01-20261201. Actual remote/local starting HEAD:
 3cbca09c21ce742ef0540a15e6acd5af7a3f8cb2.
