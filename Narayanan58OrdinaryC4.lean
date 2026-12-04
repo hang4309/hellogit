@@ -30,9 +30,6 @@ theorem e22_column_from_actual_ledgers
     (hL : L ≤ e22LongBaseline)
     (hDelta : Delta ≤ L / 2) :
     C + L + Delta ≤ e22WorstColumn := by
-  have hLnonneg : 0 ≤ L := by
-    norm_num [e22LongBaseline] at hL
-    linarith
   calc
     C + L + Delta ≤ e22ShortBaseline + L + L / 2 := by linarith
     _ ≤ e22ShortBaseline + e22LongBaseline +
