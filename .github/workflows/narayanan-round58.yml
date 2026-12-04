@@ -49,9 +49,9 @@ jobs:
 
       - name: Compile R56-R58 contracts, self-test source gate, and audit theorem axioms
         run: |
-          mkdir -p /tmp/narayanan-R58
-          printf 'theorem sorry_probe : True := by exact sorry\n' > /tmp/narayanan-R58/sorry_probe.lean
-          if ! grep -nE '\b(sorry|admit)\b' /tmp/narayanan-R58/sorry_probe.lean; then
+          mkdir -p /tmp/narayanan-r58
+          printf 'theorem sorry_probe : True := by exact sorry\n' > /tmp/narayanan-r58/sorry_probe.lean
+          if ! grep -nE '\b(sorry|admit)\b' /tmp/narayanan-r58/sorry_probe.lean; then
             echo 'The sorry/admit gate failed its positive self-test' >&2
             exit 1
           fi
@@ -61,16 +61,16 @@ jobs:
           fi
           mkdir -p .lake/build/lib/lean
           for module in Narayanan56ThreeShort Narayanan57OrdinaryC4 Narayanan58OrdinaryC4; do
-            lake env lean -o ".lake/build/lib/lean/$module.olean" "$module.lean" 2>&1 | tee "/tmp/narayanan-R58/$module.compile.log"
+            lake env lean -o ".lake/build/lib/lean/$module.olean" "$module.lean" 2>&1 | tee "/tmp/narayanan-r58/$module.compile.log"
           done
-          lake env lean audit/narayanan01/round58/AXIOMS.lean 2>&1 | tee /tmp/narayanan-R58/axioms.log
-          python3 audit/narayanan01/round58/verify_axioms.py /tmp/narayanan-R58/axioms.log | tee /tmp/narayanan-R58/axioms.json
-          sha256sum Narayanan56ThreeShort.lean Narayanan57OrdinaryC4.lean Narayanan58OrdinaryC4.lean | tee /tmp/narayanan-R58/lean-sources.sha256
-          sha256sum lakefile.lean | tee /tmp/narayanan-R58/lakefile.sha256
+          lake env lean audit/narayanan01/round58/AXIOMS.lean 2>&1 | tee /tmp/narayanan-r58/axioms.log
+          python3 audit/narayanan01/round58/verify_axioms.py /tmp/narayanan-r58/axioms.log | tee /tmp/narayanan-r58/axioms.json
+          sha256sum Narayanan56ThreeShort.lean Narayanan57OrdinaryC4.lean Narayanan58OrdinaryC4.lean | tee /tmp/narayanan-r58/lean-sources.sha256
+          sha256sum lakefile.lean | tee /tmp/narayanan-r58/lakefile.sha256
 
       - name: Preserve exact R58 execution evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: narayanan-R58-axiom-audit
-          path: /tmp/narayanan-R58
+          name: narayanan-r58-axiom-audit
+          path: /tmp/narayanan-r58
