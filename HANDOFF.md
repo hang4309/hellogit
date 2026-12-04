@@ -5253,3 +5253,66 @@ Strict analytic: the general pattern identities; the surplus inequality with the
 Not established by ROUND33: universal preservation of qualified I rows under ROUND27; a general mixed-source replacement; a global shared-cut theorem; k=3 shared short-cycle columns; the arbitrary-n Narayanan inequality.
 
 The concrete B-family counts and replacement were unverified at the end of ROUND34. See the ROUND35 continuation for their subsequent evidence status. No finite graph-order enumeration, Lean, Lake, or CI run is claimed here.
+
+
+## Round 56 — three actual C4s and one unbounded even circle
+
+**The arbitrary-graph Narayanan conjecture remains OPEN.** R56 adds an
+analytic auxiliary source-union theorem on exact R50+x: every original
+R25 source with actual profile {4,4,4,e}, for every even e>=28, is
+included together with the unchanged R50/R51 root allocations and every
+original-K-qualified R21 row normalized by its complete W. The three
+actual C4s may have arbitrary core intersections, actual tours and
+partitions with the actual e-circle. Reversals remain separate.
+
+Research proof: research/NARAYANAN_01_ROUND56.md
+Evidence/arithmetic/issue intake: audit/narayanan01/round56/README.md
+
+The new normalization is
+A3=(5e-4)/(2(e-1))=5/2+1/(2(e-1)), with
+24w4+2e*we=1. The original one-core short-row gate is exactly
+m+d_M(v)>=8, and f<=1/32<=w4. Two-core and all-core exclusions are
+applied only to pool inverses; all other original-K-qualified receiving
+inverses and their complete W remain in the full H,S0,SK,SW ledger.
+
+Short losses from all actual pools of one old row are combined once and
+sent to one globally chosen four-exit set outside every R25 pool. A
+physical receiving column may receive all three actual C4 channels.
+Each actual circle has at most two arriving reverse directions and
+pays only from its own disjoint four- or six-slot S0_R reserve. The
+three physical-circle slot identities are distinct, so
+Delta_short<=S0 in the one complete column identity.
+
+Long losses are combined once per actual old row and distributed over
+4m*g ordinary exits. For total retained C4 core count k, the safe-root
+bounds are g>=e-25 (k=0), e-22 (k=1), e-19 (k>=2); if k>8 no active
+pool matching exists and the row has zero loss. The complete ordinary
+column bounds are <=16/17 for k=0 and <=101/102 for k>=1, with exact
+symbolic factorizations recorded in the R56 proof. No R36 relay is
+needed by this direct certificate.
+
+The C7_56 root-1 family q=e+7,n=e+39,M={06,23,45,o0o1} is a genuine
+unbounded positive-loss witness: h=2/3, K=W=8/(3A3)>1,
+H>=3/4 at each of four actual pools, rho>=5/9 and total row loss
+ell>=5/72. The old m=3 empty-pool estimate fails by
+(e-6)/(2(e-1))>0.
+
+Issue intake: #20–28 bodies/addenda and complete comment arrays were
+directly refreshed. All nine remain open with empty comment arrays.
+#20–27 match the sealed R55 intake; #28 remains the same 53-position
+spacing report with no new feedback. Existing repair dispositions and
+the independent scoped #28 review are indexed in the R56 audit README.
+No issue was replied to or closed; no frozen R48/R55 evidence was changed.
+
+Formal/evidence boundary: no new Lean module, Lake edit, workflow or
+R56 CI run is claimed. R55 runs 47397304941 and 47397304892, its
+twelve successful workflows, and the 109/81 independent assertion
+audits remain attributable only to R55 compatible SHA
+91ca0f4862ae32de2b759689fcfb43e82996e61e and evidence seal
+eb5203f7cf3089b27ba6b1ab4247a55afde5d937. They do not verify R56.
+The graph/source/selector argument remains analytic.
+
+Next explicit residuals: ordinary {4,28}; the smaller-e {4,4,e}
+range e<=26; and other earlier excluded short profiles. R56 does not
+claim these. No main, CRIM or Draft PR #5 changes; no merge, force-push,
+reset, issue reply or promotion of the main conjecture.
