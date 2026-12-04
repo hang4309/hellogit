@@ -38,19 +38,29 @@ comparison, the named-column checker/output comparison, and direct
 compilation of Narayanan56ThreeShort.lean. The old R55 workflow and
 frozen Lakefile were not changed.
 
-At the time of this update, the corrected workflow run
-47412478199 is queued, job 145319384361; it has not yet produced
-a Lean or R56 CI result. Do not report it as passed. The inherited
-R55-compatible Lakefile SHA256 remains
+The independent R56 workflow PASSED: run 47417170129, job 145335854296,
+on exact source commit a6bc04b0f9b2d848ebe575698b8a6f6889bddea9.
+It ran on Ubuntu 24.04 with Python 3.13.5 / SymPy 1.14.0, passed both
+symbolic checkers and both byte-for-byte output comparisons, built the
+existing R54 dependency target (6380 jobs), passed the no-sorry/admit
+scan, and directly compiled Narayanan56ThreeShort.lean successfully.
+Lean source SHA256:
+f3ad7749cd880ca24ec3888e52d3ee188a8c37891c81b4424f035aca8a7c003f.
+The frozen Lakefile SHA256 remains
 1c0fcb9e55a75661c6e4c51c7e1a884fbece7cf0a5f58848b8b2d9aa85ffd527.
-No frozen Lake configuration or prior checker was modified to conceal
-the setup failure.
+No Lakefile, R55 workflow, or frozen checker was modified.
+
+Execution history is preserved: initial Python-image failure 47410244735;
+Lean proof-engineering failures 47413259120, 47414905318, 47415643714,
+47416315882; successful final R56 run 47417170129. Every failed attempt
+has its own full log and receipt in audit/narayanan01/round56/reproduction/.
+The failed runs were corrected, not deleted or relabelled.
 
 ## R56 exact Lean contract scope
 
 New source: Narayanan56ThreeShort.lean, SHA256
-8ed71a72089bf27d63403c495b817a9e2940cd9b270862a60b3fbfd2e25a03ba.
-It contains no sorry or admit. The intended direct CI compile covers:
+f3ad7749cd880ca24ec3888e52d3ee188a8c37891c81b4424f035aca8a7c003f.
+The successful CI ran the no-sorry/admit scan and compiled it. The contract covers:
 - the original one-core integer gate m+d>=8 for e>=28;
 - the one-core edge cap 1/32;
 - the total 24 short-slot cap 3/4;
@@ -5434,12 +5444,22 @@ H>=3/4 at each of four actual pools, rho>=5/9 and total row loss
 ell>=5/72. The old m=3 empty-pool estimate fails by
 (e-6)/(2(e-1))>0.
 
-Issue intake: #20–28 bodies/addenda and complete comment arrays were
-directly refreshed. All nine remain open with empty comment arrays.
-#20–27 match the sealed R55 intake; #28 remains the same 53-position
-spacing report with no new feedback. Existing repair dispositions and
-the independent scoped #28 review are indexed in the R56 audit README.
-No issue was replied to or closed; no frozen R48/R55 evidence was changed.
+A separately named full physical pool column proves THREE simultaneous
+actual positive-loss short channels: root 1, matching {06,23,45}, three
+actual C4s R1/R2/R3 and L_e. Each circle has eight distinct original
+K-qualified inverse directions, each with m=4,d=4,r=4,J=0,D_I=32,
+K=W=8/(3A3)>1 and weight 1/32. Thus H>=3/4, h=2/3, rho>=5/9;
+each channel loses at least 5/36 and all three at least 5/12 at the
+same physical target. The 24 old inverse rows are prior {4,4,e} R55
+ancestors; the new source is {4,4,4,e}. See THREE_CHANNEL_POOL_COLUMN.md.
+
+Issue intake: #20–29 bodies/addenda and complete comment arrays were
+directly refreshed. All ten remain open with empty comment arrays.
+No issue #30 appeared in the open-issue inventory. #20–27 match the
+sealed R55 intake; #28 remains the same 53-position spacing report and
+frozen evidence is untouched. #29's stale B1 assertion, JSON provenance
+and missing CI coverage were confirmed and corrected; see the R56 audit
+README and reproduction receipts. No issue was replied to or closed.
 
 Formal/evidence boundary: no new Lean module, Lake edit or R56
 mathematical CI contract is claimed. R55 compatible run 47397304941
