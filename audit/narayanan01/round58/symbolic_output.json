@@ -26,6 +26,7 @@
       "root_F_neighbors_in_borrow": [
         6
       ],
+      "root_degree_in_M": 3,
       "row": "old T10/V10",
       "support": "T"
     },
@@ -54,6 +55,7 @@
       "root_F_neighbors_in_borrow": [
         0
       ],
+      "root_degree_in_M": 3,
       "row": "old T10/V10",
       "support": "V"
     },
@@ -82,6 +84,7 @@
       "root_F_neighbors_in_borrow": [
         11
       ],
+      "root_degree_in_M": 3,
       "row": "new T10/X2",
       "support": "T"
     },
@@ -110,6 +113,7 @@
       "root_F_neighbors_in_borrow": [
         0
       ],
+      "root_degree_in_M": 3,
       "row": "new T10/X2",
       "support": "X2"
     },
@@ -138,6 +142,7 @@
       "root_F_neighbors_in_borrow": [
         5
       ],
+      "root_degree_in_M": 3,
       "row": "new W6/X1",
       "support": "W"
     },
@@ -166,7 +171,64 @@
       "root_F_neighbors_in_borrow": [
         7
       ],
+      "root_degree_in_M": 3,
       "row": "new W6/X1",
+      "support": "X1"
+    },
+    {
+      "D": [
+        [
+          7,
+          8
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "Q_neighbors": [
+        "o12",
+        "o0"
+      ],
+      "borrow": [
+        4,
+        5
+      ],
+      "directed_outputs": 4,
+      "patterns_legal": 2,
+      "root": 6,
+      "root_F_neighbors_in_borrow": [
+        5
+      ],
+      "root_degree_in_M": 3,
+      "row": "new W6/X1 with x-root",
+      "support": "W"
+    },
+    {
+      "D": [
+        [
+          4,
+          5
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "Q_neighbors": [
+        "o1",
+        "o2"
+      ],
+      "borrow": [
+        7,
+        8
+      ],
+      "directed_outputs": 4,
+      "patterns_legal": 2,
+      "root": 11,
+      "root_F_neighbors_in_borrow": [],
+      "root_degree_in_M": 2,
+      "row": "new W6/X1 with x-root",
       "support": "X1"
     }
   ],
@@ -187,10 +249,10 @@
     "short_edge_upper": "1/28"
   },
   "e20_core_matching_classification": {
-    "active_candidate_histogram": {
-      "0": 407,
-      "1": 45,
-      "2": 3
+    "active_support_root_candidate_histogram": {
+      "0": 339,
+      "1": 106,
+      "2": 10
     },
     "all_dual_cases": [
       {
@@ -304,6 +366,60 @@
       {
         "M": [
           [
+            4,
+            5
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "candidates": [
+          {
+            "D": [
+              [
+                7,
+                8
+              ],
+              [
+                9,
+                10
+              ]
+            ],
+            "borrow": [
+              4,
+              5
+            ],
+            "root": 6,
+            "support": "W"
+          },
+          {
+            "D": [
+              [
+                4,
+                5
+              ],
+              [
+                9,
+                10
+              ]
+            ],
+            "borrow": [
+              7,
+              8
+            ],
+            "root": 11,
+            "support": "X1"
+          }
+        ]
+      },
+      {
+        "M": [
+          [
             5,
             11
           ],
@@ -356,6 +472,11 @@
         ]
       }
     ],
+    "distinct_active_D_histogram": {
+      "0": 339,
+      "1": 112,
+      "2": 4
+    },
     "induced_core_C5_supports": {
       "T": {
         "allowed_roots": [
@@ -643,6 +764,68 @@
       ],
       "label": "new W6/X1",
       "r": 27
+    },
+    {
+      "D_I": 116,
+      "J": 0,
+      "K": "87/68",
+      "M": [
+        [
+          4,
+          5
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "Q": [
+        6,
+        "o0",
+        "o1",
+        11,
+        "o2",
+        "o3",
+        3,
+        "o4",
+        "o5",
+        2,
+        "o6",
+        "o7",
+        1,
+        "o8",
+        "o9",
+        0,
+        "o10",
+        "o11",
+        "o12"
+      ],
+      "Q_core": [
+        6,
+        11,
+        3,
+        2,
+        1,
+        0
+      ],
+      "W": "87/68",
+      "beta": "3/272",
+      "f": "1/116",
+      "g": 1,
+      "gaps": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      "label": "new W6/X1 with x-root",
+      "r": 28
     }
   ],
   "e22": {
