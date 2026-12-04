@@ -63,6 +63,24 @@ for the full real range, not a finite sweep. The ordinary-column bound
 is derived from each admitted row's original K and complete W; no
 pool-only exclusion is used to erase a receiving-column inverse.
 
+## Corrected route: keep pool exclusions out of receiving columns
+
+The first R56 draft tried to bound ordinary-root short baselines by
+classifying two-core/all-core triangles and rejecting them with the
+pool-specific core-incidence exclusion. That inference was not valid for
+general receiving-column inverses. It is withdrawn and superseded by
+research commit 2040c6b9be390c56e7377761177e014fd25a44a1.
+
+The corrected proof uses only the original receiving-row K and complete W:
+K>=1 forces the integer 3m-r>=8, then D_I=12m-4r+2J>=32 and the actual
+normalized edge is exactly 1/D_I<=1/32. This applies to every admitted
+short inverse without regard to its core intersection. All 24 formal
+directions contribute at most 3/4; k=0 has the separately justified
+all-ordinary exact baseline 2/m<=2/3. The old k=1 49/72 estimate is
+superseded by the safe 3/4 bound, making the complete-column total
+exactly 101/102 at e=28. The pool-only exclusions remain confined to
+pool source classification. No receiving-column inverse is erased.
+
 ## Three simultaneous core-root channels
 
 For each actual physical C4 R, the R55 inverse reconstruction still
