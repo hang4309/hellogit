@@ -166,17 +166,24 @@ mislabelled as an R55 run. These results do not certify R56.
 
 ## R56 publication ledger
 
-- Research proof file: commit 3726d7bdc0ee8259fad89200b049076e32786acf;
-  the explicit inactive-row correction is commit
-  2998fec771c89ba6723fc276f8bb6415ab43bd32.
-- Initial R56 audit intake: commit
-  996e2502b3c0c0705be2176a89a89297793d55af; CI attribution update:
-  commit 63924216ee99392026a55d2014cdd988cd6ffa22.
-- Exact symbolic checker: commit 99072ff91324212cb33e6cb1e74fe90c84b10093;
-  recorded output: commit bcdbda9ea0371670a1d19dc16396f6c16e727d97.
-- HANDOFF R56 insertion: commit d7881e38ac7ab9a1d283569be83972074794ffe6;
-  final R55 CI attribution correction: commit
-  c4ce6b17f3cdb75b833f7bec2b0a7ad4c1ac4b24.
+- Research proof file: initial commit
+  3726d7bdc0ee8259fad89200b049076e32786acf; inactive-row correction
+  2998fec771c89ba6723fc276f8bb6415ab43bd32; corrected ordinary-column
+  original-K/complete-W proof 2040c6b9be390c56e7377761177e014fd25a44a1.
+- Audit README: initial issue/arithmetic intake
+  996e2502b3c0c0705be2176a89a89297793d55af; R55 CI attribution
+  63924216ee99392026a55d2014cdd988cd6ffa22; ordinary-column ledger
+  audit 95b821b9fbe8bb0dd884eec2cb6383569ea9fd9a; correction-route
+  audit 6af092344b680875efc42d0afc606260b386268b.
+- Symbolic checker: initial 99072ff91324212cb33e6cb1e74fe90c84b10093;
+  complete 24-slot baseline 46c42b19b56ba74a96b741c40d68b29bc0234eba;
+  corrected equality-boundary assertion 2444e125bf13d7b4ca4471fede6de0fbaee1f695.
+  Output: initial bcdbda9ea0371670a1d19dc16396f6c16e727d97;
+  corrected exact output a2acd5c28cf8d789720f501b16ee88040a27fe13.
+- HANDOFF: R56 insertion d7881e38ac7ab9a1d283569be83972074794ffe6;
+  R55 sealed-CI correction c4ce6b17f3cdb75b833f7bec2b0a7ad4c1ac4b24;
+  corrected ordinary-column ledger 8fbdd76f6d1563976d465a5e9a8ae7ffa68ba116;
+  final audit/commit index 2ff78d820dee9ed35bc889b6ccf645cc2152e776.
 
 The branch readback confirmed the complete R56 proof, audit README and
 HANDOFF contents after publication. These commits are all on the same
