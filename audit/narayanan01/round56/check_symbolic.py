@@ -6,7 +6,7 @@ import sympy as sp
 e = sp.symbols("e", real=True)
 A3 = (5 * e - 4) / (2 * (e - 1))
 B0 = sp.Rational(2, 3) + (1 + 1 / (e - 25)) * e / (5 * e - 4)
-B1 = sp.Rational(49, 72) + (1 + 1 / (e - 22)) * e / (5 * e - 4)
+B1 = sp.Rational(3, 4) + (1 + 1 / (e - 22)) * e / (5 * e - 4)
 B2 = sp.Rational(3, 4) + (1 + 1 / (e - 19)) * e / (5 * e - 4)
 
 checks = {
