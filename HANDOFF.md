@@ -5269,11 +5269,16 @@ Research proof: research/NARAYANAN_01_ROUND56.md
 Evidence/arithmetic/issue intake: audit/narayanan01/round56/README.md
 Exact symbolic checker/output: audit/narayanan01/round56/check_symbolic.py and
 symbolic_output.json (same script body executed locally; all assertions passed).
-R56 proof commits: 3726d7bdc0ee8259fad89200b049076e32786acf and correction
-2998fec771c89ba6723fc276f8bb6415ab43bd32. R56 audit/checker commits:
+R56 proof commits: 3726d7bdc0ee8259fad89200b049076e32786acf,
+2998fec771c89ba6723fc276f8bb6415ab43bd32, and ordinary-column K/W
+correction 2040c6b9be390c56e7377761177e014fd25a44a1. R56 audit/checker commits:
 996e2502b3c0c0705be2176a89a89297793d55af, 63924216ee99392026a55d2014cdd988cd6ffa22,
 99072ff91324212cb33e6cb1e74fe90c84b10093, bcdbda9ea0371670a1d19dc16396f6c16e727d97,
-and final audit index 7499c3dea44239e54e06f90f68ece330c8fa97f7. R56 handoff
+and final audit index 7499c3dea44239e54e06f90f68ece330c8fa97f7, ordinary-column
+ledger audit 95b821b9fbe8bb0dd884eec2cb6383569ea9fd9a, symbolic-check
+updates 46c42b19b56ba74a96b741c40d68b29bc0234eba and
+2444e125bf13d7b4ca4471fede6de0fbaee1f695, output a2acd5c28cf8d789720f501b16ee88040a27fe13,
+and final audit index bc9a47df7025d2cc2d22650c4a8e8490d4854e77. R56 handoff
 commits: d7881e38ac7ab9a1d283569be83972074794ffe6 and c4ce6b17f3cdb75b833f7bec2b0a7ad4c1ac4b24.
 
 The new normalization is
@@ -5290,6 +5295,13 @@ Each actual circle has at most two arriving reverse directions and
 pays only from its own disjoint four- or six-slot S0_R reserve. The
 three physical-circle slot identities are distinct, so
 Delta_short<=S0 in the one complete column identity.
+
+At ordinary-root columns NO pool-only two-core/all-core exclusion is
+used. Each of the at most 24 short inverse directions is tested with its
+own original K and complete W: K>=1 forces integer 3m-r>=8, hence
+D_I=12m-4r+2J>=32 and normalized weight<=1/32. All three short circles
+therefore contribute at most 24/32=3/4; for k=0 the exact sharper
+baseline is 2/m<=2/3. The k=1 total is exactly 101/102 at e=28.
 
 Long losses are combined once per actual old row and distributed over
 4m*g ordinary exits. For total retained C4 core count k, the safe-root
