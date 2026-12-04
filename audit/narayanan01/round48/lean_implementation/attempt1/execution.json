@@ -1,0 +1,73 @@
+{
+  "source_sha256": "a087c7b5f4be71d4dde71a4827a12a6dddef2fd7d6b5815e5640b3f7cb08a69d",
+  "spec_sha256": "f3be3774ef637fea91bd63d6747cb99ad81a67cd7b56f5c6fd5bd165e16cdc46",
+  "steps": [
+    {
+      "label": "version",
+      "command": [
+        "/workspace/scratch/b2c15bdc70ea/toolchain/lean-4.36.0-linux/bin/lean",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/b2c15bdc70ea",
+      "started_utc": "2026-12-04T07:59:55.407670+00:00",
+      "finished_utc": "2026-12-04T07:59:55.633033+00:00",
+      "exit_status": 0
+    },
+    {
+      "label": "dependency_path",
+      "command": [
+        "/workspace/scratch/b2c15bdc70ea/toolchain/lean-4.36.0-linux/bin/lake",
+        "env",
+        "printenv",
+        "LEAN_PATH"
+      ],
+      "cwd": "/workspace/scratch/b2c15bdc70ea/open-math-research",
+      "started_utc": "2026-12-04T07:59:55.633424+00:00",
+      "finished_utc": "2026-12-04T08:00:00.856191+00:00",
+      "exit_status": 0
+    },
+    {
+      "label": "compile_olean",
+      "command": [
+        "/workspace/scratch/b2c15bdc70ea/toolchain/lean-4.36.0-linux/bin/lean",
+        "--root",
+        "/workspace/scratch/b2c15bdc70ea",
+        "-o",
+        "/workspace/scratch/b2c15bdc70ea/r48_matching_implementation/build/Narayanan48MatchingConflicts.olean",
+        "/workspace/scratch/b2c15bdc70ea/Narayanan48MatchingConflicts.lean"
+      ],
+      "cwd": "/workspace/scratch/b2c15bdc70ea",
+      "started_utc": "2026-12-04T08:00:00.856676+00:00",
+      "finished_utc": "2026-12-04T08:00:14.927818+00:00",
+      "exit_status": 0
+    },
+    {
+      "label": "check_axioms",
+      "command": [
+        "/workspace/scratch/b2c15bdc70ea/toolchain/lean-4.36.0-linux/bin/lean",
+        "--root",
+        "/workspace/scratch/b2c15bdc70ea",
+        "/workspace/scratch/b2c15bdc70ea/r48_matching_implementation/ImplementationCheck.lean"
+      ],
+      "cwd": "/workspace/scratch/b2c15bdc70ea",
+      "started_utc": "2026-12-04T08:00:14.928983+00:00",
+      "finished_utc": "2026-12-04T08:00:16.871222+00:00",
+      "exit_status": 0
+    }
+  ],
+  "LEAN_PATH": [
+    "/workspace/scratch/b2c15bdc70ea/r48_matching_implementation/build",
+    "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/Cli/.lake/build/lib/lean",
+    "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/batteries/.lake/build/lib/lean",
+    "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/Qq/.lake/build/lib/lean",
+    "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/aesop/.lake/build/lib/lean",
+    "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/proofwidgets/.lake/build/lib/lean",
+    "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/importGraph/.lake/build/lib/lean",
+    "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+    "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/plausible/.lake/build/lib/lean",
+    "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/mathlib/.lake/build/lib/lean",
+    "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/build/lib/lean",
+    "/workspace/scratch/b2c15bdc70ea/toolchain/lean-4.36.0-linux/lib/lean"
+  ],
+  "check_sha256": "35620e21c7a38e7f00390aa27613a5835bede5b3f0924a5e4e3446e0725abaf5"
+}

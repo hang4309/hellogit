@@ -1,0 +1,25 @@
+import Narayanan48MatchingConflicts
+
+#print Narayanan48MatchingConflicts.EdgeConflict
+#print Narayanan48MatchingConflicts.RowConflict
+#print Narayanan48MatchingConflicts.GenericActive
+#print Narayanan48MatchingConflicts.GenericRepair
+#print Narayanan48MatchingConflicts.rootLabel
+#print Narayanan48MatchingConflicts.rootVertex
+#print Narayanan48MatchingConflicts.borrowedPair
+#print Narayanan48MatchingConflicts.retainedPair
+#print Narayanan48MatchingConflicts.deletionMatching
+#print Narayanan48MatchingConflicts.Active
+#print Narayanan48MatchingConflicts.Repair
+#check Narayanan48MatchingConflicts.generic_active_type_unique
+#check Narayanan48MatchingConflicts.generic_repair_type_unique
+#check Narayanan48MatchingConflicts.six_row_conflict
+#check Narayanan48MatchingConflicts.six_repair_conflict
+#check Narayanan48MatchingConflicts.six_active_type_unique
+#check Narayanan48MatchingConflicts.six_repair_type_unique
+#print axioms Narayanan48MatchingConflicts.generic_active_type_unique
+#print axioms Narayanan48MatchingConflicts.generic_repair_type_unique
+#print axioms Narayanan48MatchingConflicts.six_row_conflict
+#print axioms Narayanan48MatchingConflicts.six_repair_conflict
+#print axioms Narayanan48MatchingConflicts.six_active_type_unique
+#print axioms Narayanan48MatchingConflicts.six_repair_type_unique

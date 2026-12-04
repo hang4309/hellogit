@@ -1,57 +1,158 @@
-# ROUND48 first-checkpoint handoff — 2026-12-04 (UTC+8)
+# ROUND48 handoff — 2026-12-04 (UTC+8)
 
-Research branch: `narayanan-01-20261201`. Actual initial local/remote HEAD:
-`193f84e458e65ea3d7d5cbf7a4412cb7c494f8d3`. Always reread the actual remote
-HEAD. This is the first strict checkpoint, before the common-capacity proof.
+Research branch: `narayanan-01-20261201`. Initial actual local/remote HEAD:
+`193f84e458e65ea3d7d5cbf7a4412cb7c494f8d3`. First strict checkpoint committed
+and read back BEFORE the common proof:
+`3e3909a102abfbc13c6fb8f0ae1fb6d89b387684`. Always reread actual remote HEAD.
 
 Fixed target: arbitrary n>=1 simple undirected G, symmetric 0/1,
 per(I+Adj(G))>=H(G); directed Hamilton vertex orderings, reversal separately,
 no closing-edge requirement; F=complement. **The main conjecture is OPEN.**
 Read [ROUND48](research/NARAYANAN_01_ROUND48.md),
 [the evidence index](audit/narayanan01/round48/README.md), original R21/R25/R36,
-and the precise existing R44–R47 local Lean contracts.
+and the exact local Lean contracts. Do not redo the exact added-57 auxiliary
+common table proved below; the general first remaining obligation is §48.7.
 
-## 48.1 Exact geometry, full original R25 and actual residual covers
+## 48.1 Complete new supports, actual original R25 and all residual covers
 
-Add ONLY 57 to R47. The long induced odd supports are exactly the four old
-core C7s, T=(0,8,7,9,10), U=(4,5,6,10,9), new V=(5,6,10,9,7), and four
-satellites. A new long induced cycle through 57 excludes 4,8 and A interiors;
-the remaining theta yields only V. All seven core supports intersect pairwise.
-Every original R25 source is exactly one core plus all four satellite C5s;
-the original support selector chooses that core. Every actual residual even
-cover/tour/direction remains in scope, nonempty for every even q>=2.
-V leaves P6=(8,0,1,2,3,4). U_D now leaves triangle(5,7,8)+tail56, not P4;
-its spanning path proves nonemptiness only, without replacing the residual graph.
+Add ONLY 57 to R47. The long induced odd supports are exactly four old
+core C7s, T=(0,8,7,9,10), U=(4,5,6,10,9), V=(5,6,10,9,7), and four
+satellites. The new-edge theta proof is analytical. All seven core supports
+intersect pairwise, so every full original R25 source is exactly one core
+and all four satellites; its ORIGINAL selector chooses that core.
+Every even q>=2 and EVERY actual residual even cover, tour and direction
+is retained. V leaves P6=(8,0,1,2,3,4). U_D leaves triangle(5,7,8)+tail56,
+not the old P4; a spanning path is used only to establish nonemptiness.
 
-## 48.2 The real shared row and cross-pool return
+## 48.2 Actual cross-pool return is a rule failure
 
-For even q>=6, M={79,08,56}, Q=(10,o1,1,2,3,4,o2,...,oq), E empty plus
+For even q>=6, M={79,08,56}, Q=(10,o1,1,2,3,4,o2,...,oq), E empty and
 four satellites gives r=23,D=12q-12, ORIGINAL K=(6q-16)/(q+6)>=1,
-COMPLETE W=(6q-6)/(q+6). T10 and V10 have four actual pool edges each.
-The natural T10 borrow08 returns to V10 pools; V10 borrow56 returns to T10
-pools. This is a pool-free-rule failure, not a full-I cut or main counterexample.
+COMPLETE W=(6q-6)/(q+6). T10 and V10 have four ACTUAL pool edges each.
+Natural T10 borrow08 returns to V10 pools, and V10 borrow56 to T10 pools.
+This refutes calling those exits pool-free; it is not a full-I cut or main
+counterexample. The new allocation below leaves this complete old row
+unchanged, including its eight genuine T/V pool edges.
 
-## 48.3 First strict matching subresult
+## 48.3 One common table for all q and all actual covers
 
-Choose U6/U10, V6/V9, T8/T9 with fixed borrows 9-10/56, 9-10/57, 79/78.
-The full actual D matchings rule out every pair of active types on one old
-row. Retained pairs alone do NOT suffice for U6/V6 versus T8. Same-root
-retained-pair conflicts give one selected type per receiving column.
-All exits avoid ALL pools, including inactive ones: V9 versus U9 additionally
-uses p outside original V, since matching equality would force p=45.
-Actual ordinary neighbors give d=a=4; weak neighbors give d=0,2,4 and
-usually a=2, but V9 weak 4 sees BOTH 57 endpoints and gives a=4.
-Every affected row has 0<d<=2a. These are real attachment counts, not signatures.
+Each new T direction uses halves at 8,9; U at 6,10; V at 6,9. Each active
+actual group pool receives h=1. Fixed repair types are:
 
-## 48.4 Current boundary and evidence
+| Type | Full D | Borrow | Retain | Possible weak neighbor |
+| --- | --- | --- | --- | --- |
+| U6 | {45,9-10} | 9-10 | 45 | 0 |
+| U10 | {49,56} | 56 | 49 | 0 |
+| V6 | {57,9-10} | 9-10 | 57 | 0 |
+| V9 | {57,6-10} | 57 | 6-10 | 4 |
+| T8 | {79,0-10} | 79 | 0-10 | 5 |
+| T9 | {78,0-10} | 78 | 0-10 | 4 |
 
-The complete six-type row restoration, one-column capacity and new C7 p=57
-case still await integration and review. No full common theorem is asserted
-at this checkpoint. No new Lean/Lake/CI execution is claimed yet. Root and
-independent reviewer read complete #20–#27 bodies/appendices/all comments;
-no new text/comment/issue or genuine old defect appeared. Old evidence and
-Main/CRIM/Draft PR #5 are protected; no replies, closures, merge, reset or
-force push. Continue from the actual checkpoint SHA after remote read-back.
+The fifteen actual matching/root conflicts give one active type per old
+row. U6/V6 versus T8 uses FULL D (9-10 conflicts with 79); retained pairs
+alone are insufficient. Same-root retained-pair conflicts give one selected
+repair type per physical column. All exits avoid ALL pools, including
+inactive roots; V9 versus U9 additionally needs p outside V (p=45 is impossible).
+Actual ordinary neighbors give d=a=4. Weak neighbors give d=0,2,4 and
+usually a=2; V9 weak 4 sees both 57 endpoints, so a=4 and d<=a.
+
+Withdraw occupied old active-pool mass, combine ell=d beta/W ONCE per
+actual old direction, and share it over its a actual exits. All old rows
+remain nonnegative unit rows and all other directions stay unchanged.
+Full original K>=1 and whole W imply per-exit increments <=2w_R (<=w_R
+for V9). At a physical receiving column there is one fixed actual borrowed
+block on one actual circle, with at most two old directions. Its missed
+root endpoint supplies four absent directions on that SAME circle. Thus
+Delta<=S0, with Delta<=S0/2 for V9, and the complete identity
+1-H=S0+SK+SW gives final slack>=SK+SW (>=S0/2+SK+SW for V9).
+No old inverse or normalized W is omitted and no column is split by support.
+
+C7 keeps thirds at roots 1,2,3, with actual A-only 4/4 or 8/8 exits and
+Delta<=(2/3)S0 on CURRENT K/W. New single-root-2 pair p=57 is compatible
+only with closure 9-10, repair {01,34,57}. Matching size separates its old
+m=4/target-three-pair layer from the C5 m=3/two-pair layer. Together this
+proves a legal unit-row/at-most-unit-column table for ALL original-qualified
+R21 plus ALL original R25 sources on this exact graph, for all even q>=2
+and all actual covers. Other negative source classes are not claimed covered.
+
+## 48.4 New unbounded positive and nonempty families
+
+For new V, even N>=10, q=5N-6 admits four pure C_Ns and one mixed C_N
+carrying its residual P6. At ALL five V pool roots, ordinary inverses have
+r=2,D=12N-20,original K=W=(6N-10)/(5N), so H>=4N/(6N-10)>2/3.
+Their five direct residuals sum to <5/3<2. Every direct root allocation
+therefore requires positive old-mass movement; this is an analytic family.
+
+New V6 positive-repair family, every even q>=4, zero-based O:
+M={57,9-10,1-o0}, Q=(6,0,8,o1,2,3,4,o2,...,o(q-1)), E empty plus satellites.
+It has r=20,D=12q-12, ORIGINAL K=(6q-10)/(q+6)>=1, W=(6q-6)/(q+6)>K.
+At V6 weak 0 gives d=4,a=2. The actual target root 6,N={57,1-o0},
+R=(0,8,o1,2,3,4,o2,...,o(q-1),9,10) receives TOTAL Delta=1/(3q-3)>0.
+For even q>=6, S0=8/(q+6) and S0-Delta=(23q-30)/[(q+6)(3q-3)]>0;
+at q=4, S0=7/10 and the difference is 53/90. H/SK/SW remain whole.
+
+The current C7 p=57 case is also actually nonempty for every even q>=4:
+M={01,34,9-10,57}, Q=(2,o1,6,o2,8,o3,...,oq), E empty plus satellites.
+Here r=16,D=16q-2, ORIGINAL K=(8q-8)/(q+4), COMPLETE W=(8q-1)/(q+4).
+It has four actual U_D pool edges and four actual outside repair exits.
+Its full H was not evaluated; this last family is not claimed to force withdrawal.
+
+## 48.5 Fresh finite controls and actual archive reproduction
+
+A new context-free verifier, without predicted answers or prior verifier
+code, reconstructed only three named controls. At q=2 all seven supports
+and 228 directed residual covers give 3648 original groups/7296 rows,
+including all two-C4 covers. At supplied q=6, K=5/3,W=5/2,D=60 and the
+opposite-pool returns are actual. At q=4 the V6 receiving column has
+20 formal directions,6 actual,4 original-qualified,2 selected. The 08
+block has K=4/5,W=7/5 and is correctly excluded; 9-14 has two unchanged
+qualified directions at 1/34 each; 9-10 has two selected at 1/36 each.
+Complete H=35/306,S0=7/10,SK=1/10,SW=131/1530,Delta=1/9;
+final load 23/102,remaining 79/102. Each affected row loses 1/9 once.
+
+All complete ledgers are losslessly archived once. Root actually reran the
+canonical archived script on those same inputs: all three complete
+mathematical summaries and seven compressed ledgers were byte-identical.
+Finite verification does not replace any all-q proof. Full issue 20–27
+bodies/appendices/all comments are unchanged, empty comments, no newer
+issue and no newly confirmed old defect; no issue reply or closure.
+
+## 48.6 Exact Lean and actual execution boundary
+
+New Narayanan48MatchingConflicts formalizes only matching-conflict sufficient
+conditions and six-type instances: arbitrary index/vertex types, FULL D subset
+of M, Q disjoint matching endpoints, injective Fin11 core, and the receiving
+matching N's OWN independent pairwise-disjoint premise. It proves two generic
+uniqueness implications, two concrete conflict certificates and two concrete
+uniqueness instances. No private-capacity or six-type-conflict assumption is
+passed by callers. The source SHA256 is
+694037dd45a4348a21d17cb039ad2ef00f03ff971da9d68db7e48fd461e1badc.
+
+Implementation and independent semantic review are complete. Root actually
+built six research targets and checked all 34 public declaration closures;
+all 13 recorded commands exited 0. Every closure uses only propext,
+Classical.choice,Quot.sound. Existing R44–R47 exact contracts/bytes are unchanged.
+A fresh-context verifier independently recompiled public R47/new R48 to its
+own objects, excluded repo project objects, compiled a self-written exact
+interface wrapper and confirmed fresh imports with --deps: all exited 0,
+all six actual closures standard. Four advisory wrapper warnings are retained.
+Remote research-CI results are recorded separately in the evidence index;
+local execution is not called remote success.
+Geometry/selector/I legality/K/W/common capacity remain analytical, and the
+main conjecture is not formalized as a proved theorem.
+
+## 48.7 First unclosed obligation
+
+The exact +58,+79,+6-10,+57 original R21/R25 auxiliary common table is closed.
+The reusable sufficient matching-conflict and all-pool-exclusion conditions
+are now explicit. The next obstruction to handle is a support family where
+no such root choice works and actual active types coexist in one old row,
+or several selected borrowed blocks reach one physical column/another pool.
+Restore TOTAL row loss once; pay ALL actual inverse blocks using that column's
+single complete S0+SK+SW or a legitimate original-R36 residual chain.
+No actual full-I deficient cut has been established. General F, other negative
+source classes and the arbitrary-n inequality remain open. Protect old
+evidence/Main/CRIM/Draft PR #5; no merge, promotion, reset or force push.
 
 ---
 

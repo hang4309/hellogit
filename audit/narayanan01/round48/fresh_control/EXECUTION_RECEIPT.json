@@ -1,0 +1,28 @@
+{
+  "role": "Fresh-context mechanical verifier, inherited Astra Pro; no model override",
+  "repository": "/workspace/scratch/b2c15bdc70ea/open-math-research",
+  "verified_initial_HEAD": "193f84e458e65ea3d7d5cbf7a4412cb7c494f8d3",
+  "repository_mutations": "None performed by this verifier",
+  "frozen_script": "/workspace/scratch/b2c15bdc70ea/r48_fresh/verify_r48.py",
+  "frozen_script_sha256": "f4be9b5c82f5063b449de0d28ac7570105ea2a931095ab3d3db4ec9c45d00d45",
+  "hash_communicated_before_execution": true,
+  "script_changed_after_freeze": false,
+  "command": "python /workspace/scratch/b2c15bdc70ea/r48_fresh/verify_r48.py --out /workspace/scratch/b2c15bdc70ea/r48_fresh/run1",
+  "working_directory": "/workspace/scratch/b2c15bdc70ea",
+  "observed_exit_code": 0,
+  "execution_count": 1,
+  "output_capture": "exec_command and write_stdin tool output; stdout/stderr were not separately redirected in this original execution",
+  "observed_output_lines": [
+    "Running named control A",
+    "Completed named control A",
+    "Running named control B",
+    "Completed named control B",
+    "Running named control C",
+    "Completed named control C",
+    "{\"A_sources\": 7296, \"A_groups\": 3648, \"B_K\": \"5/3\", \"B_W\": \"5/2\", \"C_H\": \"35/306\", \"C_S0\": \"7/10\", \"C_SK\": \"1/10\", \"C_SW\": \"131/1530\", \"C_increment\": \"1/9\", \"C_final\": \"23/102\", \"C_residual\": \"79/102\"}"
+  ],
+  "observed_error_diagnostics": "None in the returned tool output",
+  "inputs": "Only the specified A(q=2), B(q=6), C(q=4) controls; no q or graph-order sweep",
+  "evidence_scope": "Finite evidence only; not an all-q theorem and not a proof of the arbitrary-n Narayanan conjecture",
+  "provenance": "Original R21/R25/R36 definitions and public R44-R47 exact Lean contracts only; no prior verifier script/evidence, ROUND48 draft, other agent calculation, or expected numerical answer was read or imported"
+}

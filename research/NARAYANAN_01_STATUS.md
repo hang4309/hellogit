@@ -1,14 +1,48 @@
-# ROUND48 first-checkpoint status — 2026-12-04 (UTC+8)
+# ROUND48 live status — 2026-12-04 (UTC+8)
 
 Initial actual HEAD `193f84e458e65ea3d7d5cbf7a4412cb7c494f8d3`.
-[ROUND48](NARAYANAN_01_ROUND48.md) records the exact added-57 geometry,
-full original R25 selector/residual domain, unbounded shared T10/V10 row,
-actual cross-pool-return failure and six-type matching/exits sublemma.
-All even q>=2 are in the source description; the qualified shared witness
-uses even q>=6 and complete original K/W. U_D's changed triangular residual
-is retained in full. The common six-type column theorem and this round's
-Lean/Lake/research CI are pending at this first checkpoint. The main
-arbitrary-n symmetric 0/1 inequality remains OPEN. No issue writes.
+First strict checkpoint `3e3909a102abfbc13c6fb8f0ae1fb6d89b387684` was
+committed/read back BEFORE the common proof. See [ROUND48](NARAYANAN_01_ROUND48.md),
+[HANDOFF §48](../HANDOFF.md) and [evidence](../audit/narayanan01/round48/README.md).
+The arbitrary-n symmetric 0/1 permanent inequality remains OPEN.
+
+For the exact R47 carrier plus ONLY 57, complete induced-long-odd geometry is
+four core C7s and T/U/new V, plus four satellites. Every original R25 source
+is one core and four satellites with its original selector. V leaves P6;
+U_D leaves triangle(5,7,8)+tail56. ALL actual covers/tours/directions remain.
+
+A simultaneous analytical table is proved for ALL original-K-qualified R21
+plus ALL original R25 sources, every even q>=2. New half-root choices
+U6/U10,V6/V9,T8/T9 use fixed borrows 9-10/56,9-10/57,79/78. Actual FULL-D
+matching conflicts give one active type per old row and one selected fixed
+block per physical receiving column. Each total old-direction loss is restored
+once on actual legal all-pool-free exits. Full K/W and all unchanged inverse
+traffic give Delta<=S0 (V9<=S0/2); current C7 gives Delta<=(2/3)S0 and handles
+new actual p=57. Matching sizes separate the layers without duplicating a column.
+
+The supplied unbounded T10/V10 row has r=23,D=12q-12,
+K=(6q-16)/(q+6),W=(6q-6)/(q+6), and four actual pool edges per support.
+Natural borrow08/56 returns to the opposite pool: rule failure, not full-I cut.
+New V groups analytically force positive withdrawal; new V6 weak family has
+r=20,D=12q-12,K=(6q-10)/(q+6),W=(6q-6)/(q+6),Delta=1/(3q-3)>0.
+New C7 p=57 has an unbounded real qualified 4/4 family with current complete
+K=(8q-8)/(q+4),W=(8q-1)/(q+4); no uncomputed positive-withdrawal claim.
+
+Fresh independent named q=2/q=6/q=4 controls and root's actual canonical
+rerun preserve full original selectors, all original K gates/full W and
+complete inverse ledgers. At the V6 q=4 column H=35/306,Delta=1/9,
+final 23/102,residual 79/102; two unchanged qualified directions remain.
+
+NEW Lean matching-conflict module has exactly six public theorems with
+approved generic conditions and concrete full-D certificates. Root's six
+actual target builds/all 34 declaration axiom gates passed. The actual
+fresh-object and research-CI records are maintained in the evidence index;
+local success is not called remote success. Full graph flow remains analytical.
+All issues 20–27 bodies/appends/comments were read directly; no new defect
+or newer issue. Protected sources/old evidence/branches/PR remain untouched.
+The first remaining obligation is joint actual-row/column accounting when
+no matching-conflict root selection exists, possibly using real cross-pool
+residual chains. No main-conjecture or full-I-cut claim is made.
 
 ---
 

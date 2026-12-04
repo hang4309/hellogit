@@ -1,0 +1,13 @@
+/workspace/scratch/b2c15bdc70ea/Narayanan48MatchingConflicts.lean:121:8: warning: automatically included section variable(s) unused in theorem `_private.Narayanan48MatchingConflicts.0.Narayanan48MatchingConflicts.edgeConflict_symm`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/b2c15bdc70ea/Narayanan48MatchingConflicts.lean:159:34: warning: This simp argument is unused:
+  Finset.mem_biUnion
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [RowConflict, rootVertex, rootLabel, deletionMatching, borrowedPair, retainedPair]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

@@ -1,0 +1,98 @@
+def Narayanan48MatchingConflicts.EdgeConflict.{u_2} : {V : Type u_2} →
+  Narayanan48MatchingConflicts.Edge V → Narayanan48MatchingConflicts.Edge V → Prop :=
+fun {V} e f => e ≠ f ∧ ∃ x ∈ e, x ∈ f
+def Narayanan48MatchingConflicts.RowConflict.{u_1, u_2} : {I : Type u_1} →
+  {V : Type u_2} → [DecidableEq V] → (I → V) → (I → Finset (Narayanan48MatchingConflicts.Edge V)) → I → I → Prop :=
+fun {I} {V} [DecidableEq V] root D i j =>
+  root j ∈ (D i).biUnion id ∨
+    root i ∈ (D j).biUnion id ∨ ∃ e ∈ D i, ∃ f ∈ D j, Narayanan48MatchingConflicts.EdgeConflict e f
+def Narayanan48MatchingConflicts.GenericActive.{u_1, u_2} : {I : Type u_1} →
+  {V : Type u_2} →
+    (I → V) →
+      (I → Finset (Narayanan48MatchingConflicts.Edge V)) →
+        Finset (Narayanan48MatchingConflicts.Edge V) → Finset V → I → Prop :=
+fun {I} {V} root D M Q i => root i ∈ Q ∧ D i ⊆ M
+def Narayanan48MatchingConflicts.GenericRepair.{u_1, u_2} : {I : Type u_1} →
+  {V : Type u_2} →
+    (I → V) → (I → Narayanan48MatchingConflicts.Edge V) → Finset (Narayanan48MatchingConflicts.Edge V) → V → I → Prop :=
+fun {I} {V} root C N v i => v = root i ∧ C i ∈ N
+def Narayanan48MatchingConflicts.rootLabel : Narayanan48MatchingConflicts.Kind → Fin 11 :=
+fun x =>
+  match x with
+  | Narayanan48MatchingConflicts.Kind.U6 => 6
+  | Narayanan48MatchingConflicts.Kind.V6 => 6
+  | Narayanan48MatchingConflicts.Kind.U10 => 10
+  | Narayanan48MatchingConflicts.Kind.V9 => 9
+  | Narayanan48MatchingConflicts.Kind.T9 => 9
+  | Narayanan48MatchingConflicts.Kind.T8 => 8
+def Narayanan48MatchingConflicts.borrowedPair.{u_2} : {V : Type u_2} →
+  [DecidableEq V] → (Fin 11 → V) → Narayanan48MatchingConflicts.Kind → Narayanan48MatchingConflicts.Edge V :=
+fun {V} [DecidableEq V] c x =>
+  match x with
+  | Narayanan48MatchingConflicts.Kind.U6 => {c 9, c 10}
+  | Narayanan48MatchingConflicts.Kind.V6 => {c 9, c 10}
+  | Narayanan48MatchingConflicts.Kind.U10 => {c 5, c 6}
+  | Narayanan48MatchingConflicts.Kind.V9 => {c 5, c 7}
+  | Narayanan48MatchingConflicts.Kind.T8 => {c 7, c 9}
+  | Narayanan48MatchingConflicts.Kind.T9 => {c 7, c 8}
+def Narayanan48MatchingConflicts.retainedPair.{u_2} : {V : Type u_2} →
+  [DecidableEq V] → (Fin 11 → V) → Narayanan48MatchingConflicts.Kind → Narayanan48MatchingConflicts.Edge V :=
+fun {V} [DecidableEq V] c x =>
+  match x with
+  | Narayanan48MatchingConflicts.Kind.U6 => {c 4, c 5}
+  | Narayanan48MatchingConflicts.Kind.U10 => {c 4, c 9}
+  | Narayanan48MatchingConflicts.Kind.V6 => {c 5, c 7}
+  | Narayanan48MatchingConflicts.Kind.V9 => {c 6, c 10}
+  | Narayanan48MatchingConflicts.Kind.T8 => {c 0, c 10}
+  | Narayanan48MatchingConflicts.Kind.T9 => {c 0, c 10}
+def Narayanan48MatchingConflicts.deletionMatching.{u_2} : {V : Type u_2} →
+  [DecidableEq V] → (Fin 11 → V) → Narayanan48MatchingConflicts.Kind → Finset (Narayanan48MatchingConflicts.Edge V) :=
+fun {V} [DecidableEq V] c k =>
+  {Narayanan48MatchingConflicts.borrowedPair c k, Narayanan48MatchingConflicts.retainedPair c k}
+def Narayanan48MatchingConflicts.Active.{u_2} : {V : Type u_2} →
+  [DecidableEq V] →
+    (Fin 11 → V) → Finset (Narayanan48MatchingConflicts.Edge V) → Finset V → Narayanan48MatchingConflicts.Kind → Prop :=
+fun {V} [DecidableEq V] c M Q k =>
+  Narayanan48MatchingConflicts.GenericActive (Narayanan48MatchingConflicts.rootVertex c)
+    (Narayanan48MatchingConflicts.deletionMatching c) M Q k
+def Narayanan48MatchingConflicts.Repair.{u_2} : {V : Type u_2} →
+  [DecidableEq V] →
+    (Fin 11 → V) → Finset (Narayanan48MatchingConflicts.Edge V) → V → Narayanan48MatchingConflicts.Kind → Prop :=
+fun {V} [DecidableEq V] c N v k =>
+  Narayanan48MatchingConflicts.GenericRepair (Narayanan48MatchingConflicts.rootVertex c)
+    (Narayanan48MatchingConflicts.retainedPair c) N v k
+Narayanan48MatchingConflicts.generic_active_type_unique.{u_1, u_2} {I : Type u_1} {V : Type u_2} [DecidableEq V]
+  (root : I → V) (D : I → Finset (Narayanan48MatchingConflicts.Edge V))
+  (hconflict : ∀ (i j : I), i ≠ j → Narayanan48MatchingConflicts.RowConflict root D i j)
+  (M : Finset (Narayanan48MatchingConflicts.Edge V)) (hM : (↑M).Pairwise Disjoint) (Q : Finset V)
+  (hQM : Disjoint Q (M.biUnion id)) {i j : I} (hi : Narayanan48MatchingConflicts.GenericActive root D M Q i)
+  (hj : Narayanan48MatchingConflicts.GenericActive root D M Q j) : i = j
+Narayanan48MatchingConflicts.generic_repair_type_unique.{u_1, u_2} {I : Type u_1} {V : Type u_2} [DecidableEq V]
+  (root : I → V) (C : I → Narayanan48MatchingConflicts.Edge V)
+  (hconflict : ∀ (i j : I), i ≠ j → root i = root j → Narayanan48MatchingConflicts.EdgeConflict (C i) (C j))
+  (N : Finset (Narayanan48MatchingConflicts.Edge V)) (hN : (↑N).Pairwise Disjoint) (v : V) {i j : I}
+  (hi : Narayanan48MatchingConflicts.GenericRepair root C N v i)
+  (hj : Narayanan48MatchingConflicts.GenericRepair root C N v j) : i = j
+Narayanan48MatchingConflicts.six_row_conflict.{u_2} {V : Type u_2} [DecidableEq V] (c : Fin 11 → V)
+  (hc : Function.Injective c) {i j : Narayanan48MatchingConflicts.Kind} (hne : i ≠ j) :
+  Narayanan48MatchingConflicts.RowConflict (Narayanan48MatchingConflicts.rootVertex c)
+    (Narayanan48MatchingConflicts.deletionMatching c) i j
+Narayanan48MatchingConflicts.six_repair_conflict.{u_2} {V : Type u_2} [DecidableEq V] (c : Fin 11 → V)
+  (hc : Function.Injective c) {i j : Narayanan48MatchingConflicts.Kind} (hne : i ≠ j)
+  (hroot : Narayanan48MatchingConflicts.rootVertex c i = Narayanan48MatchingConflicts.rootVertex c j) :
+  Narayanan48MatchingConflicts.EdgeConflict (Narayanan48MatchingConflicts.retainedPair c i)
+    (Narayanan48MatchingConflicts.retainedPair c j)
+Narayanan48MatchingConflicts.six_active_type_unique.{u_2} {V : Type u_2} [DecidableEq V] (c : Fin 11 → V)
+  (hc : Function.Injective c) (M : Finset (Narayanan48MatchingConflicts.Edge V)) (hM : (↑M).Pairwise Disjoint)
+  (Q : Finset V) (hQM : Disjoint Q (M.biUnion id)) {i j : Narayanan48MatchingConflicts.Kind}
+  (hi : Narayanan48MatchingConflicts.Active c M Q i) (hj : Narayanan48MatchingConflicts.Active c M Q j) : i = j
+Narayanan48MatchingConflicts.six_repair_type_unique.{u_2} {V : Type u_2} [DecidableEq V] (c : Fin 11 → V)
+  (hc : Function.Injective c) (N : Finset (Narayanan48MatchingConflicts.Edge V)) (hN : (↑N).Pairwise Disjoint) (v : V)
+  {i j : Narayanan48MatchingConflicts.Kind} (hi : Narayanan48MatchingConflicts.Repair c N v i)
+  (hj : Narayanan48MatchingConflicts.Repair c N v j) : i = j
+'Narayanan48MatchingConflicts.generic_active_type_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan48MatchingConflicts.generic_repair_type_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan48MatchingConflicts.six_row_conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan48MatchingConflicts.six_repair_conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan48MatchingConflicts.six_active_type_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan48MatchingConflicts.six_repair_type_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

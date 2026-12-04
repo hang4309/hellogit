@@ -1,0 +1,28 @@
+def Narayanan47MatchingExclusivity.Active.{u_1} : {V : Type u_1} →
+  [DecidableEq V] →
+    (Fin 11 → V) →
+      Finset (Narayanan47MatchingExclusivity.Edge V) → Finset V → Narayanan47MatchingExclusivity.Kind → Prop :=
+fun {V} [DecidableEq V] c M Q k =>
+  Narayanan47MatchingExclusivity.rootVertex c k ∈ Q ∧
+    Narayanan47MatchingExclusivity.retainedPair c k ∈ M ∧ Narayanan47MatchingExclusivity.borrowedPair c k ∈ M
+def Narayanan47MatchingExclusivity.Repair.{u_1} : {V : Type u_1} →
+  [DecidableEq V] →
+    (Fin 11 → V) → Finset (Narayanan47MatchingExclusivity.Edge V) → V → Narayanan47MatchingExclusivity.Kind → Prop :=
+fun {V} [DecidableEq V] c N v k =>
+  v = Narayanan47MatchingExclusivity.rootVertex c k ∧ Narayanan47MatchingExclusivity.retainedPair c k ∈ N
+Narayanan47MatchingExclusivity.matching_edges_equal_of_shared.{u_1} {V : Type u_1} [DecidableEq V]
+  (M : Finset (Narayanan47MatchingExclusivity.Edge V)) (hM : (↑M).Pairwise Disjoint)
+  {e f : Narayanan47MatchingExclusivity.Edge V} (he : e ∈ M) (hf : f ∈ M) {x : V} (hxe : x ∈ e) (hxf : x ∈ f) : e = f
+Narayanan47MatchingExclusivity.active_type_unique.{u_1} {V : Type u_1} [DecidableEq V] (c : Fin 11 → V)
+  (hc : Function.Injective c) (M : Finset (Narayanan47MatchingExclusivity.Edge V)) (hM : (↑M).Pairwise Disjoint)
+  (Q : Finset V) (hQM : Disjoint Q (M.biUnion id)) {k l : Narayanan47MatchingExclusivity.Kind}
+  (hk : Narayanan47MatchingExclusivity.Active c M Q k) (hl : Narayanan47MatchingExclusivity.Active c M Q l) : k = l
+Narayanan47MatchingExclusivity.repair_type_unique.{u_1} {V : Type u_1} [DecidableEq V] (c : Fin 11 → V)
+  (hc : Function.Injective c) (N : Finset (Narayanan47MatchingExclusivity.Edge V)) (hN : (↑N).Pairwise Disjoint) (v : V)
+  {k l : Narayanan47MatchingExclusivity.Kind} (hk : Narayanan47MatchingExclusivity.Repair c N v k)
+  (hl : Narayanan47MatchingExclusivity.Repair c N v l) : k = l
+'Narayanan47MatchingExclusivity.matching_edges_equal_of_shared' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Narayanan47MatchingExclusivity.active_type_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan47MatchingExclusivity.repair_type_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

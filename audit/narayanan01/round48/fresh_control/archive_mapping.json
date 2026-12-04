@@ -1,0 +1,76 @@
+{
+  "archive_verification_command": "python archive_bundle.py verify .",
+  "full_result": {
+    "archive": "run1/verification_results.json.gz",
+    "compressed_sha256": "40748fac8c29809f639b9b3cbe6af0940c23e52d9bbb283fadb1b010def4a1a5",
+    "original": "run1/verification_results.json",
+    "restore": "gzip decompress without text normalization",
+    "uncompressed_sha256": "696c7a3d8a003be8c8068d66fb896b54e7e97616dfc116673ba182290cde7e00"
+  },
+  "ledgers": [
+    {
+      "path": "run1/control_A_full_source_ledger.jsonl.gz",
+      "sha256": "1f1899b08b81821d170ad4261e7bbf64c23997e6039c5315495405f5e690f01d",
+      "transfer": "copied byte-for-byte; not recompressed"
+    },
+    {
+      "path": "run1/control_A_residual_covers.jsonl.gz",
+      "sha256": "9993541217f7e8a0173dbdd73aafe288c5db8faef4eeebd2bc31d665883f3846",
+      "transfer": "copied byte-for-byte; not recompressed"
+    },
+    {
+      "path": "run1/control_B_actual_targets.jsonl.gz",
+      "sha256": "5e418b41f36703779399f3e99b09db1d526df2404f7d8e14d2282685d587ecd6",
+      "transfer": "copied byte-for-byte; not recompressed"
+    },
+    {
+      "path": "run1/control_B_full_I_operations.jsonl.gz",
+      "sha256": "7b5e1e2adf8e280550f5087803fd2f6913cdb8237df9ded69145fb97cfbc8868",
+      "transfer": "copied byte-for-byte; not recompressed"
+    },
+    {
+      "path": "run1/control_C_all_inverse_row_operations.jsonl.gz",
+      "sha256": "008274ef9e8bd4c8c7aef715756b42c9985b52cfdd39bf696c648bd7883974aa",
+      "transfer": "copied byte-for-byte; not recompressed"
+    },
+    {
+      "path": "run1/control_C_all_inverse_row_targets.jsonl.gz",
+      "sha256": "335ecf3990f7561bdd4ed73765569ca5943e0d7990898c25dce549a879f1bf30",
+      "transfer": "copied byte-for-byte; not recompressed"
+    },
+    {
+      "path": "run1/control_C_full_inverse_ledger.jsonl.gz",
+      "sha256": "d45a7e3e73784afba866be0a4c1209306715c3977b2f329d4b8f559f5f113811",
+      "transfer": "copied byte-for-byte; not recompressed"
+    }
+  ],
+  "original_manifest_preserved_at": "run1/SHA256SUMS.txt",
+  "original_run_directory": "/workspace/scratch/b2c15bdc70ea/r48_fresh/run1",
+  "purpose": "Lossless compact delivery of the one frozen named-control run.",
+  "report_path_convention": "FRESH_VERIFICATION.md describes original run1 paths; the mapping below explains the compact archive.",
+  "scope": "No numerical re-execution and no new graph input is performed by archive packaging.",
+  "summaries": [
+    {
+      "bytes": 16591,
+      "original": "run1/control_A_summary.json",
+      "restore_python": "(json.dumps(results['A'], ensure_ascii=False, sort_keys=True, indent=2) + '\\n').encode('utf-8')",
+      "result_key": "A",
+      "sha256": "bc672a95839d7af4a30008ec8256504bdb514d2a799dd44efb939c99b526171c"
+    },
+    {
+      "bytes": 38690,
+      "original": "run1/control_B_summary.json",
+      "restore_python": "(json.dumps(results['B'], ensure_ascii=False, sort_keys=True, indent=2) + '\\n').encode('utf-8')",
+      "result_key": "B",
+      "sha256": "695d8022c1cc1cbfc2ca58c2a512c6b1087972fbd9b66f945e87fdb32c2be459"
+    },
+    {
+      "bytes": 50890,
+      "original": "run1/control_C_summary.json",
+      "restore_python": "(json.dumps(results['C'], ensure_ascii=False, sort_keys=True, indent=2) + '\\n').encode('utf-8')",
+      "result_key": "C",
+      "sha256": "33b181f7eb1a9c09d4c8f5a8100df22bfa7cf2fc9d6cac8b1b2e577b31d9855e"
+    }
+  ],
+  "verifier": "verify_r48.py is copied byte-for-byte; run the same three public controls with its --out argument."
+}

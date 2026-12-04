@@ -1,0 +1,71 @@
+{
+  "command": [
+    "python3",
+    "/workspace/scratch/b2c15bdc70ea/open-math-research/audit/narayanan01/round48/fresh_control/verify_r48.py",
+    "--out",
+    "/workspace/scratch/b2c15bdc70ea/r48_public_rerun"
+  ],
+  "cwd": "/workspace/scratch/b2c15bdc70ea/open-math-research",
+  "started_utc": "2026-12-04T08:04:50.222483+00:00",
+  "finished_utc": "2026-12-04T08:04:54.593404+00:00",
+  "exit_code": 0,
+  "verifier_sha256": "f4be9b5c82f5063b449de0d28ac7570105ea2a931095ab3d3db4ec9c45d00d45",
+  "named_controls_only": [
+    "A q=2",
+    "B q=6",
+    "C q=4"
+  ],
+  "mathematical_byte_comparisons": [
+    {
+      "file": "control_A_summary.json",
+      "identical": true,
+      "sha256": "bc672a95839d7af4a30008ec8256504bdb514d2a799dd44efb939c99b526171c"
+    },
+    {
+      "file": "control_B_summary.json",
+      "identical": true,
+      "sha256": "695d8022c1cc1cbfc2ca58c2a512c6b1087972fbd9b66f945e87fdb32c2be459"
+    },
+    {
+      "file": "control_C_summary.json",
+      "identical": true,
+      "sha256": "33b181f7eb1a9c09d4c8f5a8100df22bfa7cf2fc9d6cac8b1b2e577b31d9855e"
+    },
+    {
+      "file": "control_A_full_source_ledger.jsonl.gz",
+      "identical": true,
+      "sha256": "1f1899b08b81821d170ad4261e7bbf64c23997e6039c5315495405f5e690f01d"
+    },
+    {
+      "file": "control_A_residual_covers.jsonl.gz",
+      "identical": true,
+      "sha256": "9993541217f7e8a0173dbdd73aafe288c5db8faef4eeebd2bc31d665883f3846"
+    },
+    {
+      "file": "control_B_actual_targets.jsonl.gz",
+      "identical": true,
+      "sha256": "5e418b41f36703779399f3e99b09db1d526df2404f7d8e14d2282685d587ecd6"
+    },
+    {
+      "file": "control_B_full_I_operations.jsonl.gz",
+      "identical": true,
+      "sha256": "7b5e1e2adf8e280550f5087803fd2f6913cdb8237df9ded69145fb97cfbc8868"
+    },
+    {
+      "file": "control_C_all_inverse_row_operations.jsonl.gz",
+      "identical": true,
+      "sha256": "008274ef9e8bd4c8c7aef715756b42c9985b52cfdd39bf696c648bd7883974aa"
+    },
+    {
+      "file": "control_C_all_inverse_row_targets.jsonl.gz",
+      "identical": true,
+      "sha256": "335ecf3990f7561bdd4ed73765569ca5943e0d7990898c25dce549a879f1bf30"
+    },
+    {
+      "file": "control_C_full_inverse_ledger.jsonl.gz",
+      "identical": true,
+      "sha256": "d45a7e3e73784afba866be0a4c1209306715c3977b2f329d4b8f559f5f113811"
+    }
+  ],
+  "scope": "Same three named controls; all three complete mathematical summaries and all seven compressed ledgers reproduced byte-for-byte. Aggregate metadata records a different canonical script path; no equality of path-dependent metadata is claimed. No duplicate ledger is archived."
+}
