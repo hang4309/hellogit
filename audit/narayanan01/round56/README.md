@@ -1,0 +1,120 @@
+# R56 evidence and independent arithmetic audit
+
+The arbitrary-graph Narayanan conjecture remains OPEN. This directory
+records the analytic three-C4 auxiliary result in
+research/NARAYANAN_01_ROUND56.md. It is not a Lean/CI certificate.
+
+## Exact arithmetic independently recomputed
+
+With A3=(5e-4)/(2(e-1)) and e>=28:
+
+- A3=5/2+1/(2(e-1)) lies in (5/2,68/27].
+- 3A3 lies in (15/2,68/9), so the integer original one-core gate
+  m+d>=3A3 is exactly m+d>=8.
+- w4=1/(12A3)>1/32, so every admitted one-core short edge
+  f=1/[4(m+d)] is at most w4.
+- The C7_56 root-1 witness has K=W=8/(3A3)>=18/17>1.
+- Its four actual pools each have H>=3/4, hence rho>=5/9 and
+  ell>=4*(1/32)*(5/9)=5/72.
+- The old m=3 empty-pool comparison fails by exactly
+  (e-6)/(2(e-1))>0.
+
+The complete ordinary-root estimates are:
+
+| Total core vertices k in the three actual C4s | Short baseline | Long baseline plus restoration | Total |
+| --- | ---: | ---: | ---: |
+| k=0 | <=2/3 | <=(1+1/(e-25))*e/(5e-4) | <=16/17 |
+| k=1 | <=49/72 | <=(1+1/(e-22))*e/(5e-4) | <=101/102 |
+| k>=2 | <=3/4 | <=(1+1/(e-19))*e/(5e-4) | <=101/102 |
+
+At e=28 the exact totals on the right-hand formulas are respectively
+16/17, 1127/1224 and 599/612. The differences to their claimed ceilings
+are exactly:
+
+    (e-28)(19e-50)/[51(e-25)(5e-4)],
+    (671e^2-17502e+33352)/[1224(e-22)(5e-4)],
+    (41e^2-1179e+3724)/[204(e-19)(5e-4)].
+
+The first is nonnegative. The latter two numerators are positive at
+e=28 and have positive derivative for e>=28. Thus the bounds are
+symbolic for the full real range, not a finite sweep.
+
+For the short baseline in an ordinary-root column, the per-circle
+bounds are:
+- 0 core vertices: 2/(3m);
+- 1 core vertex: 1/(3m)+1_{d>=8}/d;
+- 2 adjacent core vertices: 1/(6m)+1/(2d1)+1/(2d2)<=1/4;
+- 2 opposite core vertices: 1/d1+1/d2<=1/4;
+- 3 core vertices: 1/(2d1)+1/(2d2)<=1/8;
+- 4 core vertices: 0.
+Here m>=3 and each admitted one-core direction has integer d_i>=8.
+These give 49/72 when k=1 and the coarse 3/4 bound when k>=2.
+
+## Three simultaneous core-root channels
+
+For each actual physical C4 R, the R55 inverse reconstruction still
+gives at most two arriving reverse directions. O/A and type-1 C rows
+use four actual missing slots; type-0 C rows use six. The fixed-core
+matching table bounds the number c of collision pairs by 1, 2 or 3
+respectively. Since f<=w4, each actual circle pays its own increment
+from its own S0_R. The formal slot key includes the actual circle, so
+three simultaneous channels use disjoint missing-slot sets. The complete
+column identity remains 1-H=S0+SK+SW over all three C4s and the long
+circle; SK and SW are not privately reissued.
+
+The pool-only two-core/all-core exclusions are not applied to general
+receiving-column inverses. Those remain in H whenever their original K
+passes. This distinction is essential.
+
+## Issue #20–28 intake
+
+Fresh direct reads in this round covered the complete bodies/addenda and
+all comment arrays of #20–28. All nine issues remain open and all nine
+comment arrays are empty. No reply, close, label change or external
+instruction was executed. #20–27 bodies and timestamps match the R55
+sealed intake; #28 remains the same 53-position documentation report,
+with no new comment or appended allegation.
+
+The preserved R55 issue audit gives these dispositions, which were
+cross-checked against its current source report:
+- #20: original Lean-target/CI evidence chain; later R55 compilation
+  and CI attribution are separate and do not rewrite the issue's scope.
+- #21: mutable control-character/notation repairs; frozen historical
+  copies retain hash-bound exceptions.
+- #22: false private-target and unsupported V-column claims withdrawn
+  or made conditional; formal C inverses distinguished from qualified.
+- #23: new even-cycle minimum corrected to four.
+- #24: E-safety uses actual three-edge arcs and explicitly handles C4/C6.
+- #25: K-only threshold marked subsumed; W comparison is conditional and
+  not promoted to a new actual source-domain result.
+- #26: original-domain counterexample and C4 admissibility restored;
+  F-triangle-free statements are restricted to that smaller domain.
+- #27: ROUND40 uses A with its full Phi contribution; historical
+  corruption cause remains unverified.
+- #28: exactly 53 baseline joins were corrected in mutable R49/R50 text
+  by space-only changes; three frozen R48 positions remain exact
+  hash-bound errata. The independent document review approved this
+  scoped repair, not a repository-wide clean bill of health.
+
+This round does not rerun the historical mathematics or re-certify old
+CI. The #28 frozen spacing repair and its independent review are not
+modified. No issue was answered or closed.
+
+## Publication and formal boundary
+
+The R56 theorem is analytic. No new Lean module, Lake configuration,
+workflow or CI run is claimed. The R55 CI receipts and 109/81 assertion
+audits remain attributable only to their exact R55 compatible SHA
+91ca0f4862ae32de2b759689fcfb43e82996e61e and evidence seal
+eb5203f7cf3089b27ba6b1ab4247a55afde5d937. They do not verify R56.
+
+The graph/support classification, source identity, selector compatibility,
+pool exclusions and full source-union interpretation are not formalized.
+The R56 proof uses the unchanged R50/R51 allocations, the R53/R54 fixed-core
+incidence facts and the R54 shared-allocation bound. Any future Lean work
+must use a fresh exact contract and actually compile; no old frozen Lake
+configuration was changed.
+
+The next explicitly listed residual profiles remain the ordinary
+{4,28} case, the smaller-e {4,4,e} range e<=26, and other earlier
+excluded short profiles. The new {4,4,4,e>=28} result does not claim them.
