@@ -3,6 +3,9 @@
 The arbitrary-graph Narayanan conjecture remains OPEN. This directory
 records the analytic three-C4 auxiliary result in
 research/NARAYANAN_01_ROUND56.md. It is not a Lean/CI certificate.
+The exact algebraic identities are executable via check_symbolic.py;
+the recorded exact output is symbolic_output.json. The same script body
+was executed locally with SymPy and all assertions passed.
 
 ## Exact arithmetic independently recomputed
 
@@ -131,3 +134,22 @@ has run 47399444436 (job 145273582839), completed/success, with artifact
 15876994270. All three run records and artifact metadata were read directly.
 The R55 compatible run and the seal run are distinct; the R54 run is not
 mislabelled as an R55 run. These results do not certify R56.
+
+
+## R56 publication ledger
+
+- Research proof file: commit 3726d7bdc0ee8259fad89200b049076e32786acf;
+  the explicit inactive-row correction is commit
+  2998fec771c89ba6723fc276f8bb6415ab43bd32.
+- Initial R56 audit intake: commit
+  996e2502b3c0c0705be2176a89a89297793d55af; CI attribution update:
+  commit 63924216ee99392026a55d2014cdd988cd6ffa22.
+- Exact symbolic checker: commit 99072ff91324212cb33e6cb1e74fe90c84b10093;
+  recorded output: commit bcdbda9ea0371670a1d19dc16396f6c16e727d97.
+- HANDOFF R56 insertion: commit d7881e38ac7ab9a1d283569be83972074794ffe6;
+  final R55 CI attribution correction: commit
+  c4ce6b17f3cdb75b833f7bec2b0a7ad4c1ac4b24.
+
+The branch readback confirmed the complete R56 proof, audit README and
+HANDOFF contents after publication. These commits are all on the same
+research branch. No main/CRIM/PR #5 ref or metadata was changed.
