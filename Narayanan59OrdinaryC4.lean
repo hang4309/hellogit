@@ -152,11 +152,10 @@ theorem cap_six_core_two_D_g_one :
   norm_num
 
 theorem e20_two_D_loss_bound
-    (f ell : ℝ)
-    (hf : 0 ≤ f)
-    (hD1 : ell ≤ 4 * f)
-    (hD2 : ell ≤ 4 * f) :
-    ell ≤ 8 * f := by
+    (f ell1 ell2 : ℝ)
+    (hD1 : ell1 ≤ 4 * f)
+    (hD2 : ell2 ≤ 4 * f) :
+    ell1 + ell2 ≤ 8 * f := by
   linarith
 
 theorem e20_fourteen_exit_restoration
