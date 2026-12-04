@@ -76,12 +76,37 @@ is attributed to those historical runs.
 
 ## Next boundary: e=20
 
-If alpha=1/2 were available at e=20, the scalar column estimate would
-be 2/9+(3/2)*20/[6(20-13)]=59/63<1. This is only conditional scalar
-arithmetic; the e=20 geometric row classification is not proved.
-Next: classify actual e=20 zero-g rows and safe-root multiplicities,
-then use the complete SK/SW ledger or a genuine legal R36 common relay.
-No mechanical finite sweep substitutes for that proof.
+The scalar estimate would allow e=20 if alpha=1/2 were universal:
+    2/9 + (3/2)*20/[6(20-13)] = 59/63 < 1.
+The easy geometry classes now admit stronger caps: c<=5 gives
+alpha<=1/4; c=8 forces a unique ordinary pair and alpha<=1/11;
+c=7,g=0 gives alpha<=1/5 for a mixed pair (20 exits) or alpha<=1/12
+for an ordinary pair; c=6,m=4 gives alpha<=1/4; and c=6,m=3 with
+one eligible mixed/ordinary pair gives alpha<=1/3.
+
+The first remaining case is c=6,m=3 with all-core matching pairs.
+An explicit e=20 source row is in
+research/NARAYANAN_01_ROUND58.md §6.1:
+Q=(10,o0,o1,1,o2,o3,o4,2,o5,o6,3,o7,o8,4,o9,o10,x,o11,o12),
+M={08,56,79}, n=69, g_s=1,
+A=68/57, r=31, J=4, D_I=112,
+K=39/34, W=21/17, beta_Q=3/272, f=1/112.
+At root 10 it has two actual support descriptions:
+T10 with D_T={08,79}, borrowed p=56, h=1;
+V10 with D_V={56,79}, borrowed p=08, h=1/2.
+T10 has forced positive row loss 4f=1/28. V10's actual rho is
+not asserted without complete H_V10. The two descriptions share
+the common non-pool borrowed pair 79 and therefore the same four
+physical exit columns. Borrowing 08 or 56 instead reconstructs the
+other pool. This is a real shared-exit geometry, not a proved
+overloaded column.
+
+Next: compute complete H/rho at V10 and reconcile the actual
+T10/V10 shared-exit reserve with the original R50/R51 common-root
+or shifted-root policy on the actual {4,20} cover. Verify that the
+core-root receiver's S0+SK+SW pays all combined traffic and does not
+collide with the inherited R52 short-C4 repair. Do not infer a
+counterexample or a full e=20 theorem from the scalar estimate.
 
 ## Claude issue audit and project controls
 
