@@ -205,55 +205,91 @@ remain covered only by their own R53/R54 results. No receiving inverse
 is discarded using a pool-only exclusion. No R36 relay, deficient
 full-I cut, or private column reserve is invoked.
 
-## 8. Formal and evidence boundary
+## 8. e=24: universal zero-g classification and safe-root repair
+
+The e=24 boundary also closes, despite a genuine g_s=0 row. The
+reason is a structural dichotomy using the exact twelve-core limit.
+
+For any affected long old row, m is in {3,4,5,6}. An actual R25 pool
+requires the deletion matching D=M\\{p} to consist entirely of core
+endpoints, because its reconstructed induced odd support lies wholly
+in the twelve-vertex core. Thus Q contains at most
+    c <= 12-2(m-1)=14-2m
+core vertices, and at least
+    o=23-c>=9+2m
+ordinary vertices.
+
+If g_s=0, every ordinary run between consecutive core vertices has
+length at most two. Hence o<=2c<=28-4m, so
+    9+2m<=28-4m, i.e. 6m<=19.
+Since m>=3, necessarily m=3. Then c<=8 and o>=15; o<=2c
+forces c=8,o=15. The matching M has six endpoints, four core and
+two ordinary. Since an active deletion D must be all-core, p is
+exactly the unique ordinary-ordinary pair. Thus every affected
+e=24 row with g_s=0 has the same matching type as the explicit
+witness; every other affected row has g_s>=1.
+
+For g_s>=1, the original 4m g_s ordinary exits and R55 shared
+allocation give per-exit increment
+    ell_s/(4m g_s) <= beta_Q/(g_s W_s) <= beta_Q/W_s.
+
+For g_s=0, use the unique ordinary pair p and any ordinary root z.
+Both attachment patterns and both directions are legal because p's
+two endpoints are ordinary and therefore F-adjacent to both cyclic
+Q-neighbors, whether those neighbors are core or ordinary. The four
+outputs are distinct and outside every R25 pool because z is
+ordinary. Only deleting p leaves an all-core D; all other deletions
+leave the ordinary pair in D and cannot be a pool. The R55 shared
+allocation gives the one complete row loss ell_s<=4 beta_Q/W_s.
+Distributing it over these four exits again gives at most beta_Q/W_s
+per edge.
+
+Consequently, for EVERY affected e=24 long row, each arriving long
+edge receives increment no greater than its original normalized edge
+weight. The complete ordinary-column long increment is therefore
+Delta_p<=L_p over the same 2e originally-qualified long inverse slots.
+The original long gate is still strict:
+    kappa(24)=(18*24-234)/(7*24-4)=99/82>1,
+and
+    L_p<=24/[6(24-13)]=4/11.
+The unchanged short baseline satisfies C_p<=2/9. Thus every ordinary
+receiving column obeys
+    H_p+Delta_p <= 2/9 + 2*(4/11) = 94/99 < 1.
+Core-singleton short receivers retain the original R52 shared
+four-slot reserve (52.21)--(52.22), independent of this long-row
+repair. The R52 source-union compatibility and all original K and
+complete-W gates are unchanged.
+
+The explicit g_s=0 row and its safe-root outputs are recorded in
+[audit/narayanan01/round57/E24_G0_WITNESS.md](../audit/narayanan01/round57/E24_G0_WITNESS.md).
+This is a whole auxiliary source-union result for ordinary {4,24},
+not merely a repair of the displayed row.
+
+## 9. Formal and evidence boundary
 
 Narayanan57OrdinaryC4.lean formalizes:
-- the exact scalar complete-column bound and its positive margin for
-  every real e>=26;
+- the exact e>=26 complete-column bound and positive margin for every
+  real e>=26;
 - the exact e=26 and e=28 values;
 - the short baseline 2/(3m)<=2/9 for m>=3;
 - the abstract shared-pair/root loss lemma under explicit hypotheses
   (pair/root partition, disjoint actual outputs, at most four outcomes,
   sum_v h_D(v)<=1, and rho<=h_D(v)).
 
-It does NOT formalize the graph embedding, R50/R51 root allocations,
-the R55 allocation identity on the actual graph, the selector,
-actual source/target uniqueness, graph-derived g_s>=e-25, actual
-inverse legality, or R53/R54 source-union compatibility. Those remain
-analytic and are stated explicitly above. A successful Lean compile
-certifies only the exact local contract, not the graph-level theorem
-or arbitrary-n conjecture.
+The e=24 column arithmetic is the exact rational inequality 94/99<1;
+the graph-derived zero-g classification and safe-root argument above
+are analytic. Lean does NOT formalize the graph embedding, R50/R51
+root allocations, the R55 allocation identity on the actual graph,
+the selector, actual source/target uniqueness, the core-count
+classification, actual inverse legality, or R53/R54 source-union
+compatibility. A successful Lean compile certifies only its exact
+local contract, not the graph-level theorem or arbitrary-n conjecture.
 
-The lower next length e=24 is not covered: (57.1) only gives
-g_s>=-1, so the ordinary-exit argument supplies no positive uniform
-exit count. This is not a counterexample and does not prove an
-overload. The next task is an actual e=24 row with g_s=0, or a
-verified reusable safe-root / original R36 legal common relay.
-The main conjecture remains OPEN.
-
-
-## 9. Actual e=24 zero-exit witness
-
-The next boundary has now been made concrete. On the same R50+x graph,
-there is an actual qualified old row with long Q of length 23, eight
-core vertices and fifteen ordinary vertices, whose ordinary runs are
-2,2,2,2,2,2,2,1. Thus g_s=0. It has a real T10 pool withdrawal with
-h=1 and positive old occupation; its original long K is at least
-kappa(24)=99/82>1. The explicit Q, matching, C4, satellite cover,
-selector and pool are recorded in
-[audit/narayanan01/round57/E24_G0_WITNESS.md](../audit/narayanan01/round57/E24_G0_WITNESS.md).
-
-The witness also has a row-specific safe-root repair: at z=o_0, borrow
-the same ordinary pair ab. Both patterns and both directions are legal
-because every required cross edge from 10/o_1 to a/b is present in F.
-The four exits are outside every R25 pool because z is ordinary.
-Deleting either core pair 08 or 79 leaves ab in the matching, so only
-p=ab can have pool withdrawals. The R55 shared bound then gives
-ell_s<=4 beta_Q/W_s, exactly restored over those four exits at no more
-than the old edge weight per exit.
-
-This repairs the displayed g=0 row, but not yet the whole e=24 profile:
-a simultaneous receiving-column budget for all rows is still missing.
-Other rows may have all-core matchings or multiple deletion channels
-whose safe exits collide. No complete-column deficit or deficient R36
-cut has been proved. The e=24 whole-profile theorem remains OPEN.
+The next boundary is e=22. The e=24 proof does not automatically
+extend: the scalar bound with alpha=1 is
+2/9+2*(22/[6(22-13)])=28/27>1.
+This is only failure of the present uniform bound, not a counterexample
+or a deficient actual column. The next task is to find a stronger
+actual receiver reserve, a sharper e=22 safe-root distribution, or
+an actual R36 legal common relay. The arbitrary-n main conjecture
+remains OPEN.
