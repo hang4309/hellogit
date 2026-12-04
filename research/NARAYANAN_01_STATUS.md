@@ -1,3 +1,17 @@
+# ROUND48 first-checkpoint status — 2026-12-04 (UTC+8)
+
+Initial actual HEAD `193f84e458e65ea3d7d5cbf7a4412cb7c494f8d3`.
+[ROUND48](NARAYANAN_01_ROUND48.md) records the exact added-57 geometry,
+full original R25 selector/residual domain, unbounded shared T10/V10 row,
+actual cross-pool-return failure and six-type matching/exits sublemma.
+All even q>=2 are in the source description; the qualified shared witness
+uses even q>=6 and complete original K/W. U_D's changed triangular residual
+is retained in full. The common six-type column theorem and this round's
+Lean/Lake/research CI are pending at this first checkpoint. The main
+arbitrary-n symmetric 0/1 inequality remains OPEN. No issue writes.
+
+---
+
 # ROUND47 live status — 2026-12-04 (UTC+8)
 
 The arbitrary-n symmetric 0/1 permanent inequality remains OPEN. H counts

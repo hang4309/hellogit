@@ -1,3 +1,60 @@
+# ROUND48 first-checkpoint handoff — 2026-12-04 (UTC+8)
+
+Research branch: `narayanan-01-20261201`. Actual initial local/remote HEAD:
+`193f84e458e65ea3d7d5cbf7a4412cb7c494f8d3`. Always reread the actual remote
+HEAD. This is the first strict checkpoint, before the common-capacity proof.
+
+Fixed target: arbitrary n>=1 simple undirected G, symmetric 0/1,
+per(I+Adj(G))>=H(G); directed Hamilton vertex orderings, reversal separately,
+no closing-edge requirement; F=complement. **The main conjecture is OPEN.**
+Read [ROUND48](research/NARAYANAN_01_ROUND48.md),
+[the evidence index](audit/narayanan01/round48/README.md), original R21/R25/R36,
+and the precise existing R44–R47 local Lean contracts.
+
+## 48.1 Exact geometry, full original R25 and actual residual covers
+
+Add ONLY 57 to R47. The long induced odd supports are exactly the four old
+core C7s, T=(0,8,7,9,10), U=(4,5,6,10,9), new V=(5,6,10,9,7), and four
+satellites. A new long induced cycle through 57 excludes 4,8 and A interiors;
+the remaining theta yields only V. All seven core supports intersect pairwise.
+Every original R25 source is exactly one core plus all four satellite C5s;
+the original support selector chooses that core. Every actual residual even
+cover/tour/direction remains in scope, nonempty for every even q>=2.
+V leaves P6=(8,0,1,2,3,4). U_D now leaves triangle(5,7,8)+tail56, not P4;
+its spanning path proves nonemptiness only, without replacing the residual graph.
+
+## 48.2 The real shared row and cross-pool return
+
+For even q>=6, M={79,08,56}, Q=(10,o1,1,2,3,4,o2,...,oq), E empty plus
+four satellites gives r=23,D=12q-12, ORIGINAL K=(6q-16)/(q+6)>=1,
+COMPLETE W=(6q-6)/(q+6). T10 and V10 have four actual pool edges each.
+The natural T10 borrow08 returns to V10 pools; V10 borrow56 returns to T10
+pools. This is a pool-free-rule failure, not a full-I cut or main counterexample.
+
+## 48.3 First strict matching subresult
+
+Choose U6/U10, V6/V9, T8/T9 with fixed borrows 9-10/56, 9-10/57, 79/78.
+The full actual D matchings rule out every pair of active types on one old
+row. Retained pairs alone do NOT suffice for U6/V6 versus T8. Same-root
+retained-pair conflicts give one selected type per receiving column.
+All exits avoid ALL pools, including inactive ones: V9 versus U9 additionally
+uses p outside original V, since matching equality would force p=45.
+Actual ordinary neighbors give d=a=4; weak neighbors give d=0,2,4 and
+usually a=2, but V9 weak 4 sees BOTH 57 endpoints and gives a=4.
+Every affected row has 0<d<=2a. These are real attachment counts, not signatures.
+
+## 48.4 Current boundary and evidence
+
+The complete six-type row restoration, one-column capacity and new C7 p=57
+case still await integration and review. No full common theorem is asserted
+at this checkpoint. No new Lean/Lake/CI execution is claimed yet. Root and
+independent reviewer read complete #20–#27 bodies/appendices/all comments;
+no new text/comment/issue or genuine old defect appeared. Old evidence and
+Main/CRIM/Draft PR #5 are protected; no replies, closures, merge, reset or
+force push. Continue from the actual checkpoint SHA after remote read-back.
+
+---
+
 # ROUND47 handoff — 2026-12-04 (UTC+8)
 
 Research branch: `narayanan-01-20261201`. Initial actual local/remote HEAD:
