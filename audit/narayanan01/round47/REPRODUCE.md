@@ -1,8 +1,8 @@
 # Reproduce the published ROUND47 evidence
 
 These commands assume a checkout of the published research commit and its
-Lean4.36.0 dependencies. Use new output directories; the verifier intentionally
-does not overwrite a prior output directory. No network data or graph sweep
+Lean4.36.0 dependencies. Use new output directories to preserve earlier
+records: the verifier writes into the supplied directory. No network data or graph sweep
 is involved in the named numerical control. The repository must retain pinned
 commit9bc3a099ed1c1eeab9f0569287d603d32688cc92 for its original definitions.
 

@@ -124,11 +124,52 @@ R45 restoration run 47286251804,R46 restoration run 47286251696. These historica
 runs do not contain the new R47 target. The NEW branch-only workflow
 `narayanan-round47.yml` builds the exact matching-exclusivity target,
 prints its actual definitions/types/axioms and checks pinned source bytes.
-The current proof-commit remote run has not yet been observed in this
-working evidence index; actual run/job/decoded-log records will replace
-this pending statement after execution.
+All FOUR workflows actually PASSED on proof commit
+`e7e71241f1cc0b5ef8ed2ba61a63fcf399aadeac`:
+
+| Workflow | Actual run | Actual job | Scope |
+| --- | ---: | ---: | --- |
+| Research verification | 47288423088 | 144890663183 | Original/R44 builds, notation, 23 declarations |
+| R45 row restoration | 47288423057 | 144890663276 | R45 build/type/axiom gate, 1 declaration |
+| R46 unequal restoration | 47288422998 | 144890662456 | R46 build/type/axiom gate, 1 declaration |
+| NEW R47 matching exclusivity | 47288423107 | 144890662788 | Exact predicates/types, source pin and 3 declarations |
+
+Every job step completed successfully. `remote_ci/proof_head_runs.json`
+contains actual run/head/job/step metadata. `remote_ci/log_manifest.json`
+identifies four COMPLETE decoded logs, losslessly compressed, with decoded
+and archive hashes. They bind the tested SHA, exact source hashes and real
+build/gate outputs; nonfatal environment/cache warnings remain in the logs.
+No output was reconstructed from a local run. The final evidence-only
+continuation preserves the reviewed manuscript, Lean sources and tested
+workflows byte-for-byte; final live HEAD is separately reread.
 
 All old manuscripts/evidence/seals are protected. Live HANDOFF/status and
 lakefile advance; historical seals are verified at their published commits,
 never rewritten to accommodate live-document changes. No main/CRIM/PR5
 mutation, merge, promotion, reset, force-push, issue message or closure.
+
+
+## 6. Published bytes and precise provenance
+
+`protected_inputs_check.json` compares 1,136 preexisting files with actual
+R46 HEAD and verifies its 84-entry seal AT THAT PUBLISHED COMMIT. Live
+HANDOFF/status/lakefile may advance; prior raw evidence and seals do not.
+`protected_remote_state.json` directly verifies main at
+f82d7321cad795548e12c22adcfe503092250e91 and CRIM/PR5 at
+e9800af1bcff47dffb8afcf181f580f859370f96, Draft/open/unmerged.
+
+`notation_refresh/` retains the actual live-summary spacing failure and
+successful correction after the earlier local-build run. Only newly added
+HANDOFF/status/index prose was changed; neither the reviewed mathematical
+manuscript nor a frozen evidence file was edited. `REPRODUCE.md` accurately
+states that the archived numerical script writes into its supplied directory;
+use a fresh output directory to preserve prior execution records.
+
+`final_publication_checks.json` pins the actual proof commit and confirms
+byte equality of its mathematical/formalization/build inputs during this
+final evidence-only continuation. `SHA256SUMS.txt` and `verify_seal.py` bind
+all current R47 evidence plus the reviewed manuscript, exact Lean sources,
+workflows and live handoff/status. Run the seal at this published commit;
+later live-document updates must not rewrite this historical inventory.
+The seal checks bytes, lossless archives and stored-record structure only;
+it does not prove the graph theorem or turn the finite control into one.

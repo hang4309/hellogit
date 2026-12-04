@@ -131,9 +131,14 @@ and all 28 public-declaration axiom checks passed. A fresh verifier separately
 compiled the new source and its own public-table/type wrapper, also passed.
 All checked closures use only propext, Classical.choice, Quot.sound under
 Lean 4.36.0. Actual failed API/package-root/PATH attempts remain in evidence.
-The new research-only workflow is ready; current proof-commit remote CI
-has not yet been observed in this working handoff. The evidence index will
-pin actual run/job/log SHAs; historical checkpoint runs are not new-module CI.
+REMOTE CI actually PASSED on proof commit
+`e7e71241f1cc0b5ef8ed2ba61a63fcf399aadeac`: research run 47288423088,
+R45 run 47288423057, R46 run 47288422998, and NEW R47 run 47288423107.
+Every job step succeeded; complete decoded logs bind this SHA, exact source
+hashes, actual builds and 23+1+1+3 project declaration gates. This evidence-only
+continuation preserves the reviewed manuscript, Lean code and tested workflows
+byte-for-byte. Final live HEAD must still be reread; this SHA names the tested
+proof, not an invented final-HEAD self-reference.
 
 ## 47.6 First unclosed obligation
 

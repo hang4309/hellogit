@@ -33,8 +33,12 @@ New Lean proves the exact finite-matching necessary-signature exclusivity,
 with independent M/N matching premises and no private-column assumption.
 Implementer, root five-target/28-declaration checks and fresh public-spec
 wrapper actually passed. Graph geometry/I/K/W/common capacity is not Lean
-formalized. New research-only CI is prepared; proof-commit remote status
-will be recorded from actual run/job/log results, not inferred locally.
+formalized. Remote research CI actually PASSED at proof commit
+`e7e71241f1cc0b5ef8ed2ba61a63fcf399aadeac`: research 47288423088,
+R45 47288423057, R46 47288422998, NEW R47 47288423107. All job steps
+succeeded and complete decoded logs are archived. This evidence-only update
+keeps the reviewed manuscript, exact Lean sources and tested workflows
+unchanged. Final live HEAD is read separately.
 
 First next obligation: compatible extra support types/blocks sharing one
 actual old row or physical column, beyond this exact carrier. Bound their
