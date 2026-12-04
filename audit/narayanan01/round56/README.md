@@ -4,8 +4,11 @@ The arbitrary-graph Narayanan conjecture remains OPEN. This directory
 records the analytic three-C4 auxiliary result in
 research/NARAYANAN_01_ROUND56.md. It is not a Lean/CI certificate.
 The exact algebraic identities are executable via check_symbolic.py;
-the recorded exact output is symbolic_output.json. The same script body
-was executed locally with SymPy and all assertions passed.
+the recorded exact output is symbolic_output.json. The corrected script
+body was executed locally with SymPy and all assertions passed. Its first
+attempt had a test-only strict-positivity assertion at e=28, where the
+k=1 bound is exactly equal to 101/102; the assertion was corrected to the
+exact nonnegative factor (e-28)(41e-154), then the full script passed.
 
 ## Exact arithmetic independently recomputed
 
