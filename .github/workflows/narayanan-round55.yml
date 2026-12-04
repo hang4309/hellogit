@@ -1,0 +1,59 @@
+name: Narayanan round 55 two actual short circles
+
+on:
+  push:
+    branches: [narayanan-01-20261201]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  actual-two-short-circle-column:
+    if: github.ref == 'refs/heads/narayanan-01-20261201'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record actual research revision and exact public contracts
+        run: |
+          git rev-parse HEAD
+          sha256sum Narayanan50CoupledRestoration.lean Narayanan51ShiftedRoot.lean Narayanan52MixedProfiles.lean Narayanan53CoreC4.lean Narayanan54SharedCoreC4.lean Narayanan55TwoShort.lean audit/narayanan01/round55/PUBLIC_SPEC.md audit/narayanan01/round55/formal_contract/freeze_receipt.json audit/narayanan01/round55/formal_contract/run_verification.py
+      - uses: leanprover/lean-action@v1
+        with:
+          build: true
+          build-args: Narayanan55TwoShort
+          test: false
+          lint: false
+          use-mathlib-cache: true
+      - name: Fresh eight-module compilation and original frozen complete contracts
+        run: |
+          python3 audit/narayanan01/round55/formal_contract/run_verification.py \
+            --output /tmp/narayanan-r55-fresh \
+            --lean "$(elan which lean)" \
+            --dependency-root "$GITHUB_WORKSPACE/.lake/packages" \
+            --expected-implementation-sha256 7efc67d22f82310f6c034a7470dd64293f5bb16a31abc6bc7e153a8c0568bbbe
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install exact symbolic-control dependency
+        run: python3 -m pip install sympy==1.14.0
+      - name: Replay four independent fixed-core and complete-column controls
+        run: python3 audit/narayanan01/round55/reproduce_controls.py --output /tmp/narayanan-r55-controls
+      - name: Verify research notation and frozen evidence exceptions
+        run: python3 audit/narayanan01/round44/notation_lint.py
+      - name: Verify exact issue repair and conservative prose regression tests
+        run: |
+          python3 audit/narayanan01/round55/issue_review/prose_spacing_lint.py
+          python3 audit/narayanan01/round55/issue_review/test_prose_spacing_lint.py
+          python3 audit/narayanan01/round55/issue_review/prose_spacing_lint.py --check-prose research/NARAYANAN_01_ROUND49.md research/NARAYANAN_01_ROUND50.md audit/narayanan01/round48/lean_implementation/IMPLEMENTER_REPORT.md research/NARAYANAN_01_ROUND55.md audit/narayanan01/round55/README.md audit/narayanan01/round55/EXECUTION_AND_PUBLICATION.md
+      - name: Preserve exact execution receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: narayanan-r55-${{ github.sha }}
+          path: |
+            /tmp/narayanan-r55-fresh
+            /tmp/narayanan-r55-controls
+            !/tmp/narayanan-r55-fresh/objects
+            !/tmp/narayanan-r55-controls/**/__pycache__

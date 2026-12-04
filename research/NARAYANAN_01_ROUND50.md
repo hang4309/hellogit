@@ -110,7 +110,7 @@ The graph is unchanged from R49: core PATH A=(0,1,2,3,4), closures 4-5-6-0,
 4-7-8-0,4-9-10-0, extra edges 58,79,6-10,57,68, an even ordinary clique O
 of size q>=2 joined to every core vertex, and four induced C5 satellites
 singly bridged to 0. Core labels precede satellite labels.
-There is NO core edge04; in particular A alone is not a core C5.
+There is NO core edge 04; in particular A alone is not a core C5.
 
 R49's structural classification and full source/selector proof are retained:
 the eight pairwise-intersecting core long odd supports are four C7s and
@@ -120,7 +120,7 @@ the eight pairwise-intersecting core long odd supports are four C7s and
 
 Every complete original R25 source consists of one core support, all four
 satellites, and ANY actual residual even cover with its actual tours and
-directions. In particular the U_D residual remains K4 minus67, not a path
+directions. In particular the U_D residual remains K4 minus 67, not a path
 restriction. This round does not rerun the closed support enumeration.
 
 Keep the old eight named types, add V10=(borrow 56,retain 79), and change only
@@ -180,7 +180,7 @@ not merely matching-compatible, as shown next and in the unbounded family.
 
 ## 4. Literal pool edges, one common exit set, and heterogeneous loss
 
-Root10 has exact core neighbors {0,6,9}, all matched in the coupled M.
+Root 10 has exact core neighbors {0,6,9}, all matched in the coupled M.
 It has no satellite neighbor. Therefore both cyclic neighbors x,y on Q
 are ordinary, and are distinct even if Q is a triangle. Every matching
 pair consequently has two legal attachment patterns and two actual output
@@ -221,9 +221,9 @@ loss is never restored separately for the two type names. Reversing Q
 is a different actual source, not another account for this source.
 
 For a fixed common-exit target, its matching is {08,56} and its borrowed
-block is the unique actual79 on one actual circle R. Inverse reconstruction
+block is the unique actual 79 on one actual circle R. Inverse reconstruction
 gives at most two old Q directions, so ALL selected increments sum to at
-most3w_R. Root10 misses 7. If7 has indexz on R, the actual unavailable starts
+most 3w_R. Root 10 misses 7. If 7 has index z on R, the actual unavailable starts
 z+1,z-2 are distinct for every |R|>=4 and give ONE four-direction reserve:
 
     Delta_t <= 3w_R <= 4w_R <= S0_R.                     (50.7)
@@ -233,11 +233,11 @@ The single reserve is used once for both types and both inverse directions.
 ## 5. Single active T10/V10 rows and common physical receivers
 
 If a row has only T10, retain the original fixed borrow 08. R49 gives
-d<=a=4, and rho_T<=1, so its increment per exit is at mostc<=w_R.
+d<=a=4, and rho_T<=1, so its increment per exit is at most c<=w_R.
 
 For a row having only V10, its root 10 weak-neighbor set, after removing
 the endpoints of D={56,79}, is exactly {0}. With two ordinary Q-neighbors,
-its pool degree d and fixed-borrow 56 exit degree a are both4. With one
+its pool degree d and fixed-borrow 56 exit degree a are both 4. With one
 weak neighbor 0 and one ordinary neighbor, 0 sees only endpoint 6 of 56,
 so a=2 while d<=4. Two weak neighbors are impossible because neighbors
 are distinct. Thus d<=2a and a>0 when d>0. Since rho_V10<=1/2,
@@ -293,7 +293,7 @@ by the corresponding one four-direction witness. All actual weak and
 double-weak patterns from R49 remain included.
 
 The C7 layer is unchanged from R49 §10: aggregate h=2/3, original closures
-J={56,78,9-10,58}, the current extra pair68 and U_D residual all included.
+J={56,78,9-10,58}, the current extra pair 68 and U_D residual all included.
 At a double root 2 signature its eight actual pool edges are merged into
 one loss and restored over eight actual exits once. On a physical circle
 the common injective shift budgets all selected double-zero blocks jointly;
@@ -310,8 +310,8 @@ This is an explicit construction; no maximum-flow computation is used.
 
 ## 7. Unbounded same-row double-positive witness
 
-Let N>=52 be even and q=5N-6. Split O into four sets of sizeN, each with
-one chosen directed pure C_N, and Z={z_0,...,z_(N-7)} of sizeN-6. Take
+Let N>=52 be even and q=5N-6. Split O into four sets of size N, each with
+one chosen directed pure C_N, and Z={z_0,...,z_(N-7)} of size N-6. Take
 
     M={08,79,56},
     Q=(10,z_0,z_1,1,z_2,z_3,2,z_4,z_5,3,z_6,z_7,4,
@@ -334,7 +334,7 @@ The G-cross nonneighbor counts against all six matching vertices are:
 |4|5,7,9|3|
 
 Ordinary vertices miss none. Thus r_Q=23 exactly. Every satellite has only
-its one bridge to the matching vertex 0, so r_sat=29, not30. Its original
+its one bridge to the matching vertex 0, so r_sat=29, not 30. Its original
 positive-part K term and its actual I degree are separately zero.
 
 At any release vertex of Q its two cyclic neighbors include at most one
@@ -359,9 +359,9 @@ This proves original admission, not just a large observed actual W.
 All other odd channels were explicitly included and vanish. Every actual
 Q-channel edge has normalized weight c=1/(12N-104).
 
-Root10 has two ordinary neighbors z_(N-7),z_0. Borrowing56 gives four
+Root 10 has two ordinary neighbors z_(N-7),z_0. Borrowing 56 gives four
 actual T10 pools; borrowing 08 gives four actual V10 pools; borrowing 79
-gives four actual common exits. Each operation replaces10 by the borrowed
+gives four actual common exits. Each operation replaces 10 by the borrowed
 pair, produces a mixed C_N, and retains the four pure C_Ns and satellites.
 Every pool is therefore a FULL original R25 group, with induced T or V and
 the original selected core support. All actual tours/directions are kept.
@@ -373,12 +373,12 @@ the presence of this old row alone. The following independent pure-channel
 lower bound establishes it for each actual pool.
 
 Consume any adjacent block on any of its four pure C_Ns. The inverse Q
-has lengthN-1, with only the pool root as a core vertex; the old matching
+has length N-1, with only the pool root as a core vertex; the old matching
 is the two induced-C5 deletion pairs plus the ordinary borrowed block.
 The root sees exactly two of the four core matching endpoints, so r=2.
-The four retained even circles all have lengthN. Satellite channels again
+The four retained even circles all have length N. Satellite channels again
 have original K contribution and actual degree zero (their r may be 29 or 30,
-depending on whether0 is matched). The exact inverse calculation is
+depending on whether 0 is matched). The exact inverse calculation is
 
     D_pure=12N-20,
     K_pure=W_pure=(6N-10)/(5N)>=1,
@@ -399,7 +399,7 @@ that all other inverse directions have zero load. In particular
     (5N+5)c/N <= ell_T+ell_V <= 6c.                     (50.12)
 
 Thus the SAME actual old direction loses strictly positive mass in BOTH
-types for every requested evenN>=52. It is restored ONCE, over the common
+types for every requested even N>=52. It is restored ONCE, over the common
 four exits. Its two directions each reach the same chosen actual exit, so
 
     2*(ell_T+ell_V)/4 <= 3c <= 3w_R < 4w_R,
@@ -408,7 +408,7 @@ four exits. Its two directions each reach the same chosen actual exit, so
 Here ell_V is the actual four-pool loss for that direction; reversing Q
 preserves its actual pool set and complete W, so both directions have
 the same loss. The complete receiving column still includes every other
-qualified inverse. Root10 misses 7, supplying the same four-slot reserve
+qualified inverse. Root 10 misses 7, supplying the same four-slot reserve
 used in (50.7), not a separate reserve for the T and V labels.
 
 ## 8. Named control, formalization and execution boundary
@@ -484,20 +484,20 @@ The original conjecture statement and R44--R49 modules are unchanged.
 - Applying the original borrow 08/56 repair separately sends each coupled
   loss back into the other active pool. Those returns are exactly the rows
   redirected through 79; their two accounts cannot each restore a full row.
-- R46 with only the uniform coefficient1 would give a coarse2c per exit
-  for eight losses and four exits. The3c/2 bound uses the actual second
-  coefficient1/2; it is derived from both losses, not assumed as a cap.
+- R46 with only the uniform coefficient 1 would give a coarse 2c per exit
+  for eight losses and four exits. The 3c/2 bound uses the actual second
+  coefficient 1/2; it is derived from both losses, not assumed as a cap.
 - The common exit's reconstructed support has seven edges. A local audit
   script initially expected six and failed; both the failed receipt and
   its correction are retained. Either count above five excludes an induced
   C5, so the analytical non-pool conclusion is unaffected.
 - The first manuscript listed core 4's matching neighbors as0,5,7; the
   exact set is 5,7,9. Its missing count 3 and the derived r,D,K,W are unchanged.
-  The reviewer also found an unintended04 edge in its own local control
+  The reviewer also found an unintended 04 edge in its own local control
   input. That edge did not enter the 36 matching tests or root 10 checks,
   but the original run is not treated as an exact-graph control. The input
   correction and repeated fixed controls are recorded separately; the
-  witness program used the correct18-edge core from its first run.
+  witness program used the correct 18-edge core from its first run.
 - Checking only a matching signature does not prove positive pool traffic,
   original K admission, or legal exits. Sections 4 and 7 supply these facts.
 - Failure of one root choice, one fixed borrow, or one union-slot cap does

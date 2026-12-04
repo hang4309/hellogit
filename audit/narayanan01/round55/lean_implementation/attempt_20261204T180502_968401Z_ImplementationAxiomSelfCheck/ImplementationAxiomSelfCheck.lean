@@ -1,0 +1,20 @@
+import Narayanan55TwoShort
+
+#check Narayanan55TwoShort.parameter_certificate
+#print axioms Narayanan55TwoShort.parameter_certificate
+#check Narayanan55TwoShort.one_core_gate_and_normalization
+#print axioms Narayanan55TwoShort.one_core_gate_and_normalization
+#check Narayanan55TwoShort.two_core_original_exclusion
+#print axioms Narayanan55TwoShort.two_core_original_exclusion
+#check Narayanan55TwoShort.shared_pool_loss
+#print axioms Narayanan55TwoShort.shared_pool_loss
+#check Narayanan55TwoShort.two_circle_counted_missing_repair
+#print axioms Narayanan55TwoShort.two_circle_counted_missing_repair
+#check Narayanan55TwoShort.actual_long_gate_lower
+#print axioms Narayanan55TwoShort.actual_long_gate_lower
+#check Narayanan55TwoShort.one_core_short_baseline
+#print axioms Narayanan55TwoShort.one_core_short_baseline
+#check Narayanan55TwoShort.complete_long_column
+#print axioms Narayanan55TwoShort.complete_long_column
+#check Narayanan55TwoShort.double_channel_positive
+#print axioms Narayanan55TwoShort.double_channel_positive

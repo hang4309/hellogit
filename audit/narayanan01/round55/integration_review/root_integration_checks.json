@@ -1,0 +1,65 @@
+{
+  "started_utc": "2026-12-04T18:10:15.395148+00:00",
+  "scope": "Root integration checks only; independent configuration review is separate.",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "audit/narayanan01/round44/notation_lint.py"
+      ],
+      "cwd": "/workspace/scratch/3fbf090eb133/open-math-research",
+      "returncode": 0,
+      "stdout_sha256": "93570497c63da8d3dd7ec2f7c91a5902243bb571ccdb2efef4b69d48cdb4a8dc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "python3",
+        "audit/narayanan01/round55/issue_review/prose_spacing_lint.py"
+      ],
+      "cwd": "/workspace/scratch/3fbf090eb133/open-math-research",
+      "returncode": 0,
+      "stdout_sha256": "0689ae7198bde2f303cf9f31d1b13677a2707265c9b0b0996c3b10e166f0f0f2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "python3",
+        "audit/narayanan01/round55/issue_review/test_prose_spacing_lint.py"
+      ],
+      "cwd": "/workspace/scratch/3fbf090eb133/open-math-research",
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "5fb2cd3952dca71af8941cd81362984a3b0bb0434c714fee96a66a62b4b7f184"
+    },
+    {
+      "argv": [
+        "python3",
+        "audit/narayanan01/round55/issue_review/prose_spacing_lint.py",
+        "--check-prose",
+        "research/NARAYANAN_01_ROUND49.md",
+        "research/NARAYANAN_01_ROUND50.md",
+        "audit/narayanan01/round48/lean_implementation/IMPLEMENTER_REPORT.md",
+        "research/NARAYANAN_01_ROUND55.md",
+        "audit/narayanan01/round55/README.md",
+        "audit/narayanan01/round55/EXECUTION_AND_PUBLICATION.md"
+      ],
+      "cwd": "/workspace/scratch/3fbf090eb133/open-math-research",
+      "returncode": 0,
+      "stdout_sha256": "6a7306a3c23c59cbf5e29ffbc297dcd6bf6c9e7c67cc1f30e837699510b473a1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "input_hashes": {
+    ".github/workflows/narayanan-round55.yml": "fac74739e23f00b30a860eb264eaad39d44a50152b1c07e04f116f8168ec04d1",
+    "lakefile.lean": "4c7858a7bcdfe23f7e1f82a75cd1751776ea5084e68a35ab0b3069b997196f68",
+    "Narayanan55TwoShort.lean": "7efc67d22f82310f6c034a7470dd64293f5bb16a31abc6bc7e153a8c0568bbbe",
+    "HANDOFF.md": "c525453c667336fa7b4be9966a33d593fc09e98b724ec781ea5be0ec11ef9df6",
+    "research/NARAYANAN_01_ROUND55.md": "628eda9466cc19f1630ee4bf2f353c8a7cdc6307b1f3b3cb93e882956d67976b",
+    "research/NARAYANAN_01_STATUS.md": "05412380360651f3fb5a11db309be1e27435ed3e20135eb217542ae6b11bc912",
+    "audit/narayanan01/round55/README.md": "20fdf9d82ffe6465915bfb3e2d92e07593daf6da10fffb323755a74c714e967e",
+    "audit/narayanan01/round55/EXECUTION_AND_PUBLICATION.md": "e79aef7ab8ebcc24faf32ecb38c254980f2dfbb411097095c2a712339a258a0d"
+  },
+  "passed": true,
+  "completed_utc": "2026-12-04T18:10:16.002873+00:00"
+}

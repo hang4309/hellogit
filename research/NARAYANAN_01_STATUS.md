@@ -1,12 +1,45 @@
-# ROUND55 first strict checkpoint — 2026-12-05 (UTC+8)
+# ROUND55 current status — 2026-12-05 (UTC+8)
 
-**Main conjecture OPEN.** The first new result restores every affected
-short R21 direction for the actual two-ordinary-C4 plus e>=28 profile,
-with original K, complete W and a full two-short-channel receiving
-ledger. The T10 family has genuine loss 1/7 for every even e>=28.
-This is a short restoration lemma, not yet a complete new source-union
-theorem. Full long restoration and formal evidence remain in progress.
-See [ROUND55](NARAYANAN_01_ROUND55.md) and [HANDOFF](../HANDOFF.md).
+**Main conjecture OPEN.** Independently reviewed Theorem 55.2 adds ALL
+actual {4,4,e} profiles, every even e>=28, on exact R50+x and original
+allocations to the complete prior R51--R54 auxiliary union. Both real
+C4s may have arbitrary core intersections. Every original-qualified
+R21 direction retains complete W; each row is one and each physical
+column at most one.
+
+The new A=(11e-8)/(6(e-1)) rejects every two-core Q pool inverse by its
+original K. All short restoration uses core roots, sharing actual
+missing slots from both physical C4s. Long restoration uses ordinary
+roots and the new combined loss bound ell<=4mf from the shared original
+allocation. The complete long columns retain both short baselines and
+have uniform bounds 116/135,251/306,449/450 according to total retained
+core count 0,1,>=2. No private duplicate column capacity is used.
+
+The T10 loss is exactly 1/7 for every even e>=28. A shared T10/V10
+column has four actual arriving directions through two different C4s,
+with both losses strictly positive for every e>=28. Independent exact
+controls and full proof/union reviews are recorded. Issue #28's 53 joins
+are precisely repaired or frozen with hash-bound errata, without any
+change to mathematical bytes other than ASCII spacing.
+
+First strict checkpoint 4fe7f12de664dc15ae1422a310712b347c5bb684 was
+actually published before the full theorem and Lean; its 11 inherited
+workflows succeeded. The twelve-definition / nine-full-theorem public
+specification and independent pre-implementation freeze are complete.
+Production Lean and the independent fresh eight-module compilation have
+ACTUALLY passed: nineteen definition rfl checks, nine complete wrappers,
+seventy-five standard-axiom closures and thirty-eight body prints.
+Production SHA256 is
+7efc67d22f82310f6c034a7470dd64293f5bb16a31abc6bc7e153a8c0568bbbe.
+That local run is attributed to working-tree source hashes, not the
+earlier checkpoint. Exact new remote CI is pending publication here.
+Graph/source geometry and the full auxiliary union remain analytic.
+
+FIRST remaining unbounded profile: actual {4,4,4,e}, C7 root 1, with
+K=W=8/(3A3)>1 and actual old loss>=5/72. No three-short restoration
+is claimed. Smaller current-profile e<=26 and arbitrary G remain open.
+See [ROUND55](NARAYANAN_01_ROUND55.md), [HANDOFF](../HANDOFF.md), and
+[the evidence index](../audit/narayanan01/round55/README.md).
 
 ---
 

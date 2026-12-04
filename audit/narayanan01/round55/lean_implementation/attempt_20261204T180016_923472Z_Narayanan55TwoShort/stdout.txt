@@ -1,0 +1,38 @@
+/workspace/scratch/3fbf090eb133/open-math-research/Narayanan55TwoShort.lean:113:2: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/scratch/3fbf090eb133/open-math-research/Narayanan55TwoShort.lean:113:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/workspace/scratch/3fbf090eb133/open-math-research/Narayanan55TwoShort.lean:148:50: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x ∈ ?s ×ˢ ?t, ?f x
+in the target expression
+  ∑ x ∈ pairs.product roots, ∑ i ∈ B x.1 x.2, rho i = ∑ p ∈ pairs, ∑ v ∈ roots, ∑ t ∈ B p v, rho t
+
+P : Type u_1
+V : Type u_2
+I : Type u_3
+inst✝² : DecidableEq P
+inst✝¹ : DecidableEq V
+inst✝ : DecidableEq I
+pairs : Finset P
+roots : Finset V
+S : Finset I
+B : P → V → Finset I
+h : P → V → ℝ
+rho : I → ℝ
+f : ℝ
+hf : 0 ≤ f
+hpartition : S = (pairs.product roots).biUnion fun z => B z.1 z.2
+hdisjoint : ∀ z ∈ pairs.product roots, ∀ z' ∈ pairs.product roots, z ≠ z' → Disjoint (B z.1 z.2) (B z'.1 z'.2)
+hcard : ∀ p ∈ pairs, ∀ v ∈ roots, (B p v).card ≤ 4
+hh : ∀ p ∈ pairs, ∀ v ∈ roots, 0 ≤ h p v
+hsum : ∀ p ∈ pairs, ∑ v ∈ roots, h p v ≤ 1
+hrho : ∀ p ∈ pairs, ∀ v ∈ roots, ∀ t ∈ B p v, 0 ≤ rho t ∧ rho t ≤ h p v
+⊢ ∑ x ∈ pairs.product roots, ∑ i ∈ B x.1 x.2, rho i = ∑ p ∈ pairs, ∑ v ∈ roots, ∑ t ∈ B p v, rho t
+/workspace/scratch/3fbf090eb133/open-math-research/Narayanan55TwoShort.lean:193:5: warning: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

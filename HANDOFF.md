@@ -1,46 +1,140 @@
-# ROUND55 handoff — first strict checkpoint, 2026-12-05 (UTC+8)
+# ROUND55 handoff — full theorem and independently compiled contracts, 2026-12-05 (UTC+8)
 
 Actual starting API/Git HEAD: `805145cf9ff3cce775c50da097c60a4ea063ccda`.
-No later R54 submission was present. R54 exact run `47376656371` and
-all eleven workflows at that SHA were read as successful. PR #5 remains
-Draft and unmerged. Those executions do not certify new R55 mathematics.
+First strict short checkpoint ACTUALLY published and read back:
+`4fe7f12de664dc15ae1422a310712b347c5bb684`; all eleven inherited workflows
+there succeeded. R54 exact run `47376656371` remains R54 evidence.
+PR #5 is still Draft/unmerged. No main or CRIM change.
 
 Fixed target unchanged: arbitrary n>=1 simple undirected G, symmetric
 0/1, per(I+Adj(G))>=H(G), directed Hamilton permutations, reversals
 separate, no closing edge, F=complement. **Main conjecture OPEN.**
 
-## 55.1 First strict result
+## 55.1 Complete new auxiliary theorem
 
-[ROUND55](research/NARAYANAN_01_ROUND55.md) Lemma 55.1 restores ALL affected
-short old directions for two actual ordinary C4s and one actual even
-circle e>=28, on exact R50+x with original R50/R51 root allocations.
-It keeps original K, complete W and both reverse rows. At a receiver,
-the second actual ordinary C4 stays in H and contributes 2/(m+5);
-it contributes no additional repair. Exact short baseline is
-1/[2(m+4)]+2/(m+5), with 4w4 missing and 2w4 original-rejected slots.
-One shared actual reserve covers all short arrivals.
+[ROUND55](research/NARAYANAN_01_ROUND55.md) Theorem 55.2 closes EVERY
+actual {4,4,e} profile for EVERY even e>=28 on exact R50+x and ORIGINAL
+R50/R51 root allocations. Both C4s may have arbitrary actual core
+intersections, tours and partitions. All prior R51--R54 source domains
+and ALL original K>=1 R21 directions are retained with COMPLETE W.
+This is an auxiliary source-union theorem, not an arbitrary-G proof.
 
-The literal T10 family q=e+1,n=e+33 has K=W=7/(3A), A=(11e-8)/(6(e-1)),
-f=1/28, exactly four h=rho=1 pools and actual loss 1/7. Both reverse
-rows add 1/14 to each physical exit. The independent e=28 literal
-control reconstructs complete 72-slot columns, all K/W and all arrivals.
-The short proof and separate-author review are archived in R55.
+A=(11e-8)/(6(e-1)), with TWO real short channels in each full ledger.
+The independently approved joint proof SHA256 is
+c60bd64fdcd53acb3def4fc52f57e6227dafc2b32543a2af1a97cbec82734328.
+Its component proofs, all actual positive witnesses and independent
+reviews are under [round55](audit/narayanan01/round55/README.md).
 
-## 55.7 FIRST remaining obligation at this checkpoint
+## 55.2 All short losses and one physical two-channel reserve
 
-Complete the long-row restoration and ONE simultaneous whole-source
-union for {4,4,e}, retaining the two real short baselines. The first
-short lemma alone is NOT a complete admission theorem. A separate long
-draft using the shared original allocation bound is being reviewed;
-no R55 Lean/CI is claimed yet. Investigate one ordinary/one core-touching
-C4 and whether a physical column receives both short channels. Keep
-all actual rows and columns once; no private full-column reserves.
+The new original gate rejects all two-core Q POOL inverses: the two
+complete matching degrees a,b<=4 imply K<=5/(3A)<1. The R53 all-core-Q
+POOL exclusion persists. These pool facts never erase a receiver's
+unchanged old ancestor. All affected short Q have one core root v and
+two ordinary vertices, with K=W=(m+d_M(v))/(3A), qualification exactly
+m+d_M(v)>=6, and f=1/[4(m+d_M(v))].
 
-Issue #28 is being repaired separately with 53 exact before/after
-records, frozen-byte errata and a conservative tested prose check;
-#20--27 were directly refreshed. No issue reply or closure is authorized.
-Do not redo R54's closed {4,e} domain. No main/CRIM/PR #5 modification,
-merge, promotion, force push or reset.
+Complete M has one ordinary pair, one mixed pair, or all-core pairs.
+Use respectively the canonical endpoint choice or the old global
+noncollision (v,M) choice. Every actual row combines all pool loss once
+and restores it over four legal nonpool CORE-root exits. At one physical
+C4 the unique core block recovers at most two reverse arriving rows;
+BOTH physical C4s may arrive, totaling four directions. Their own actual
+4- or 6-slot missing subsets are disjoint and pay the aggregate
+Delta<=sum_R S0_R<=S0 in the ONE ledger 1-H=S0+SK+SW.
+
+## 55.3 Shared long loss and all old short baselines
+
+The exact original allocation satisfies sum_v h_D(v)<=1 for each
+complete deletion matching D. Grouping actual pool edges first by the
+borrowed pair proves ONE combined ell_s<=4m beta/W. The long policy
+uses every ordinary root with both neighbors ordinary, all matching
+pairs, both patterns and both directions. It receives no short repair.
+
+For total retained C4 core count k=0,1,>=2 the per-edge alpha is
+1/(e-25),1/(e-22),1/(e-19). Complete ordinary-root column bounds are
+respectively 116/135,251/306,449/450. k=0 keeps both exact short baselines
+summing to 4/(3m); k=1 keeps the real integer-gated baseline
+1/m+1_{d>=6}/d; k>=2 proves each final long edge fits its own raw weight.
+ALL original K decisions and complete W remain. In k=0 the coarse K
+bound is only 9/10 at e=28, so rejected long directions stay in SK.
+
+## 55.4 Genuine unbounded losses, including two real channels together
+
+The original T10 family q=e+1,n=e+33 has K=W=7/(3A)>1, f=1/28,
+four actual h=rho=1 pools and ell_T=1/7 for EVERY even e>=28.
+
+A real shared receiver has root 10, matching {79,o0o1}, C4s
+(0,8,o2,o3) and (5,6,o4,o5), and the actual long cover in the witness.
+Inverting their core blocks reconstructs the distinct T and V rows.
+The COMPLETE V-pool load obeys H_V>=31/84+(e-8)/(6(e-4))>1/2,
+so ell_V=(1/7)(1-1/(2H_V))>0. Two reverse rows from EACH short channel
+arrive at the same column. This is not an assumed second occupancy.
+The independent e=28 reconstruction gives ell_V=49795111/10346975107,
+Delta=763967206/10346975107 and full final load
+19460398498702348559/55207462258631867184<1.
+
+## 55.5 Audit issue repair and execution evidence
+
+#20--28 complete bodies/addenda/all comments were directly read. #20--27
+are unchanged; #28 has no comments at intake. All 53 listed baseline
+positions are confirmed. R49/R50 receive 53 ASCII spaces total, including
+three extra confirmed joins. Their non-space bytes remain identical.
+The R48 report's three joins remain byte-for-byte frozen with exact
+hash/line/column-bound errata. The old check missed both vocabulary and
+file scope. The conservative new check is tested and explicitly scoped;
+no whole-repository clean claim is made. Independent verification has
+93 observed successful assertions. No issue reply or closure occurred.
+
+Independent mathematical review separately approves both components,
+full union, witness, next obligation and public spec. Four independent
+controls were truly replayed in a fresh fixture from pinned sources;
+they are finite diagnostics, not the unbounded proof. Early weak e>=34
+sufficiency and initial public-test fixture failures remain preserved.
+
+## 55.6 Formal specification and CURRENT execution boundary
+
+PUBLIC_SPEC SHA256:
+7b29a95ede01584c9a367887f8e2c53aa1aa46abb2f1f8c33e8078b2dd597fb0.
+The fresh verifier froze 12 new+7 reused definition bodies, 19 rfl checks,
+9 FULL typed wrappers, 75 types/axioms and 38 body prints BEFORE production.
+Freeze receipt SHA256:
+5c45ef4d6f2cbf303ed5b2cb4186aed345d366ac1652507898e735b1b9245a73.
+
+Production Narayanan55TwoShort.lean SHA256:
+7efc67d22f82310f6c034a7470dd64293f5bb16a31abc6bc7e153a8c0568bbbe.
+The independent verifier ACTUALLY compiled all EIGHT modules in a fresh
+empty project-object directory. All nine dependency revisions match;
+all nineteen rfl checks, nine complete wrappers, seventy-five type/axiom
+closures and thirty-eight definition-body prints passed. The closures
+contain only propext, Classical.choice and Quot.sound. No frozen contract
+or production source was changed to obtain that result.
+
+This local execution used working-tree source hashes at stable HEAD
+4fe7f12; the new production and harness modules were not in that earlier
+commit. The exact new remote R55 CI remains pending publication at this
+stage. The formal scope is finite-weight/original-gate/unbounded-parameter
+contracts; graph geometry and source-union interpretation remain analytic.
+See EXECUTION_AND_PUBLICATION.md and formal_contract/verification_runs/
+for actual commands, snapshots, return codes and attribution.
+
+## 55.7 FIRST remaining obligation
+
+After the complete two-short theorem, the next explicit unbounded gap
+is ACTUAL {4,4,4,e}: THREE ordinary C4s and one unbounded even circle.
+[FIRST_REMAINING_PROFILE.md](audit/narayanan01/round55/FIRST_REMAINING_PROFILE.md)
+gives C7_56 root 1, q=e+7,n=e+39, M={06,23,45,o0o1},
+A_3=(5e-4)/(2(e-1)), K=W=8/(3A_3)>1, f=1/32. The three actual short
+channels give H>=3/4, original h=2/3, each rho>=5/9 and actual ell>=5/72.
+This next family is NOT restored here. Recompute its ORIGINAL gates,
+all complete W and THREE physical-channel ledgers; do not paste the
+R55 two-short integer gate or give another private full-column reserve.
+The current two-short range e<=26 and earlier excluded short profiles
+also remain open. No R36 necessity or deficient full-I cut is claimed.
+
+Do not redo R54 {4,e} or R55 {4,4,e>=28}. Preserve frozen evidence and
+original root choices. No main/CRIM/PR #5 modification, merge, promotion,
+force push, reset or issue reply/closure.
 
 ---
 

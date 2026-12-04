@@ -1,0 +1,25 @@
+{
+  "status": "implementer helper self-test; not independent verification",
+  "public_spec_sha256": "7b29a95ede01584c9a367887f8e2c53aa1aa46abb2f1f8c33e8078b2dd597fb0",
+  "source": "/workspace/scratch/3fbf090eb133/open-math-research/audit/narayanan01/round55/lean_implementation/scalar_helper/ScalarHelper.lean",
+  "source_sha256": "59fc203ea42170f9c5f526253f78f2a64a580cbd9b03537eeced7aa475e305c5",
+  "integration_fragment": "/workspace/scratch/3fbf090eb133/open-math-research/audit/narayanan01/round55/lean_implementation/scalar_helper/ScalarProofs.inc",
+  "integration_fragment_sha256": "8854681e91582036b6e46ae442ef68d48693af335a52021cadb81c2533a93761",
+  "successful_attempt": "/workspace/scratch/3fbf090eb133/open-math-research/audit/narayanan01/round55/lean_implementation/scalar_helper/attempt_20261204T180224_389862Z",
+  "compile_result": {
+    "label": "implementer helper self-test, not independent verification",
+    "command": [
+      "/workspace/scratch/b2c15bdc70ea/toolchain/lean-4.36.0-linux/bin/lean",
+      "-o",
+      "/workspace/scratch/3fbf090eb133/open-math-research/audit/narayanan01/round55/lean_implementation/scalar_helper/objects/ScalarHelper.olean",
+      "/workspace/scratch/3fbf090eb133/open-math-research/audit/narayanan01/round55/lean_implementation/scalar_helper/ScalarHelper.lean"
+    ],
+    "cwd": "/workspace/scratch/3fbf090eb133/open-math-research",
+    "LEAN_PATH": "/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/lean_implementation/objects:/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/proofwidgets/.lake/build/lib/lean",
+    "source_sha256": "59fc203ea42170f9c5f526253f78f2a64a580cbd9b03537eeced7aa475e305c5",
+    "started_utc": "2026-12-04T18:02:24.390116+00:00",
+    "returncode": 0,
+    "completed_utc": "2026-12-04T18:02:28.293953+00:00"
+  },
+  "integration_instructions": "Insert ScalarProofs.inc within namespace Narayanan55TwoShort after the existing private phi_facts. The fragment defines private complete_bound_ceilings and full public parameter_certificate and double_channel_positive. Do not duplicate definitions or phi_facts from the standalone source."
+}

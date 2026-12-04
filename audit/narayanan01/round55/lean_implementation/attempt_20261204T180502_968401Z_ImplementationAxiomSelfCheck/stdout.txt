@@ -1,0 +1,83 @@
+Narayanan55TwoShort.parameter_certificate (x : ℝ) (hx : 28 ≤ x) :
+  Narayanan55TwoShort.Phi x = (11 * x - 8) / (6 * (x - 1)) ∧
+    11 / 6 < Narayanan55TwoShort.Phi x ∧
+      Narayanan55TwoShort.Phi x ≤ 50 / 27 ∧
+        0 < Narayanan55TwoShort.Phi x ∧
+          16 / (12 * Narayanan55TwoShort.Phi x) + Narayanan55TwoShort.longRawMass x = 1 ∧
+            (∀ (j : Fin 3),
+                0 < Narayanan55TwoShort.longK x j ∧
+                  0 ≤ Narayanan55TwoShort.longAlpha x j ∧
+                    Narayanan55TwoShort.completeBound x j ≤ Narayanan55TwoShort.completeCeiling j ∧
+                      Narayanan55TwoShort.completeCeiling j < 1) ∧
+              1 < Narayanan55TwoShort.longK x 1 ∧ 1 + Narayanan55TwoShort.longAlpha x 2 < Narayanan55TwoShort.longK x 2
+'Narayanan55TwoShort.parameter_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan55TwoShort.one_core_gate_and_normalization (x : ℝ) (m d : ℕ) (hx : 28 ≤ x) (hm : 3 ≤ m) :
+  Narayanan55TwoShort.oneCoreOriginalK x m d = Narayanan55TwoShort.oneCoreW x m d ∧
+    (1 ≤ Narayanan55TwoShort.oneCoreOriginalK x m d ↔ 6 ≤ m + d) ∧
+      1 / (12 * Narayanan55TwoShort.Phi x) / Narayanan55TwoShort.oneCoreW x m d = 1 / (4 * (↑m + ↑d))
+'Narayanan55TwoShort.one_core_gate_and_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan55TwoShort.two_core_original_exclusion (x : ℝ) (m a b : ℕ) (hx : 28 ≤ x) (hm : 3 ≤ m) (ha : a ≤ 4)
+  (hb : b ≤ 4) : Narayanan55TwoShort.twoCoreOriginalK x m a b < 1
+'Narayanan55TwoShort.two_core_original_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan55TwoShort.shared_pool_loss.{u_1, u_2, u_3} {P : Type u_1} {V : Type u_2} {I : Type u_3} [DecidableEq P]
+  [DecidableEq V] [DecidableEq I] (pairs : Finset P) (roots : Finset V) (S : Finset I) (B : P → V → Finset I)
+  (h : P → V → ℝ) (rho : I → ℝ) (f : ℝ) (hf : 0 ≤ f) (hpartition : S = (pairs.product roots).biUnion fun z => B z.1 z.2)
+  (hdisjoint : ∀ z ∈ pairs.product roots, ∀ z' ∈ pairs.product roots, z ≠ z' → Disjoint (B z.1 z.2) (B z'.1 z'.2))
+  (hcard : ∀ p ∈ pairs, ∀ v ∈ roots, (B p v).card ≤ 4) (hh : ∀ p ∈ pairs, ∀ v ∈ roots, 0 ≤ h p v)
+  (hsum : ∀ p ∈ pairs, ∑ v ∈ roots, h p v ≤ 1)
+  (hrho : ∀ p ∈ pairs, ∀ v ∈ roots, ∀ t ∈ B p v, 0 ≤ rho t ∧ rho t ≤ h p v) :
+  0 ≤ ∑ t ∈ S, rho t * f ∧ ∑ t ∈ S, rho t * f ≤ 4 * ↑pairs.card * f
+'Narayanan55TwoShort.shared_pool_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan55TwoShort.two_circle_counted_missing_repair.{u_1} {I : Type u_1} [DecidableEq I] (U L Q : Finset I)
+  (B N : Fin 2 → Finset I) (w W delta : I → ℝ) (c : Fin 2 → ℕ) (w0 : ℝ) (hL : L ⊆ U) (hQ : Q ⊆ L)
+  (hw : ∀ i ∈ U, 0 ≤ w i) (hw0 : 0 ≤ w0) (hW : ∀ i ∈ Q, 1 ≤ W i) (hraw : Narayanan52MixedProfiles.rawMass U w = 1)
+  (hB : ∀ (j : Fin 2), B j ⊆ Q) (hBd : ∀ (j k : Fin 2), j ≠ k → Disjoint (B j) (B k)) (hN : ∀ (j : Fin 2), N j ⊆ U \ L)
+  (hNd : ∀ (j k : Fin 2), j ≠ k → Disjoint (N j) (N k)) (hBc : ∀ (j : Fin 2), (B j).card ≤ 2)
+  (hNc : ∀ (j : Fin 2), 2 * c j ≤ (N j).card) (hwN : ∀ (j : Fin 2), ∀ i ∈ N j, w i = w0) (hd : ∀ i ∈ Q, 0 ≤ delta i)
+  (hdzero : ∀ i ∈ Q, (∀ (j : Fin 2), i ∉ B j) → delta i = 0) (hdcap : ∀ (j : Fin 2), ∀ i ∈ B j, delta i ≤ ↑(c j) * w0) :
+  1 - Narayanan51ShiftedRoot.normalizedLoad Q w W =
+      Narayanan52MixedProfiles.missingSlack U L w + Narayanan52MixedProfiles.gateSlack L Q w +
+        Narayanan52MixedProfiles.normalSlack Q w W ∧
+    Narayanan51ShiftedRoot.addedLoad Q delta ≤ Narayanan52MixedProfiles.missingSlack U L w ∧
+      Narayanan51ShiftedRoot.normalizedLoad Q w W + Narayanan51ShiftedRoot.addedLoad Q delta ≤ 1
+'Narayanan55TwoShort.two_circle_counted_missing_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan55TwoShort.actual_long_gate_lower (x m r : ℝ) (j : Fin 3) (hx : 28 ≤ x) (hm : 3 ≤ m) (hr : 0 ≤ r)
+  (hrcap : r ≤ if j = 0 then 36 else if j = 1 then 30 else 25) :
+  Narayanan55TwoShort.longK x j ≤ Narayanan55TwoShort.longOriginalK x m r ∧ (j ≠ 0 → 1 < Narayanan55TwoShort.longK x j)
+'Narayanan55TwoShort.actual_long_gate_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan55TwoShort.one_core_short_baseline (x : ℝ) (m d : ℕ) (hx : 28 ≤ x) (hm : 3 ≤ m) (hd : m + 2 ≤ d) :
+  (1 ≤ ↑d / (3 * Narayanan55TwoShort.Phi x) ↔ 6 ≤ d) ∧
+    0 ≤ Narayanan55TwoShort.shortMassBound x 1 m d ∧ Narayanan55TwoShort.shortMassBound x 1 m d ≤ 1 / 2
+'Narayanan55TwoShort.one_core_short_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan55TwoShort.complete_long_column.{u_1} {I : Type u_1} [DecidableEq I] (U : Finset I) (K W w delta r : I → ℝ)
+  (x C : ℝ) (j : Fin 3) (m d : ℕ) (hx : 28 ≤ x) (hm : 3 ≤ m) (hd : m + 2 ≤ d) (hC0 : 0 ≤ C)
+  (hC : C ≤ Narayanan55TwoShort.shortMassBound x j m d) (hw : ∀ i ∈ U, 0 ≤ w i)
+  (hraw : Narayanan52MixedProfiles.rawMass U w = Narayanan55TwoShort.longRawMass x)
+  (hr : ∀ i ∈ U, 0 ≤ r i ∧ r i ≤ if j = 0 then 36 else if j = 1 then 30 else 25)
+  (hK : ∀ i ∈ U, K i = Narayanan55TwoShort.longOriginalK x (↑m) (r i))
+  (hW : ∀ i ∈ Narayanan55TwoShort.qualified U K, K i ≤ W i) (hd0 : ∀ i ∈ Narayanan55TwoShort.qualified U K, 0 ≤ delta i)
+  (hdelta : ∀ i ∈ Narayanan55TwoShort.qualified U K, delta i ≤ Narayanan55TwoShort.longAlpha x j * (w i / W i)) :
+  1 - (C + Narayanan51ShiftedRoot.normalizedLoad (Narayanan55TwoShort.qualified U K) w W) =
+      4 / (3 * Narayanan55TwoShort.Phi x) - C +
+          Narayanan52MixedProfiles.gateSlack U (Narayanan55TwoShort.qualified U K) w +
+        Narayanan52MixedProfiles.normalSlack (Narayanan55TwoShort.qualified U K) w W ∧
+    0 ≤ 4 / (3 * Narayanan55TwoShort.Phi x) - C ∧
+      Narayanan51ShiftedRoot.addedLoad (Narayanan55TwoShort.qualified U K) delta ≤
+          1 - (C + Narayanan51ShiftedRoot.normalizedLoad (Narayanan55TwoShort.qualified U K) w W) ∧
+        C + Narayanan51ShiftedRoot.normalizedLoad (Narayanan55TwoShort.qualified U K) w W +
+              Narayanan51ShiftedRoot.addedLoad (Narayanan55TwoShort.qualified U K) delta ≤
+            Narayanan55TwoShort.completeBound x j ∧
+          C + Narayanan51ShiftedRoot.normalizedLoad (Narayanan55TwoShort.qualified U K) w W +
+                Narayanan51ShiftedRoot.addedLoad (Narayanan55TwoShort.qualified U K) delta ≤
+              Narayanan55TwoShort.completeCeiling j ∧
+            Narayanan55TwoShort.completeCeiling j < 1
+'Narayanan55TwoShort.complete_long_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan55TwoShort.double_channel_positive (x H : ℝ) (hx : 28 ≤ x) (hH : H ≤ 1)
+  (hlower : 31 / 84 + (x - 8) / (6 * (x - 4)) ≤ H) :
+  1 / 2 < H ∧
+    0 < Narayanan50CoupledRestoration.withdrawalFraction H (1 / 2) ∧
+      Narayanan50CoupledRestoration.withdrawalFraction H (1 / 2) ≤ 1 / 2 ∧
+        0 < Narayanan50CoupledRestoration.withdrawalFraction H (1 / 2) / 7 ∧
+          1 / 14 < (1 + Narayanan50CoupledRestoration.withdrawalFraction H (1 / 2)) / 14 ∧
+            (1 + Narayanan50CoupledRestoration.withdrawalFraction H (1 / 2)) / 14 ≤ 3 / 28
+'Narayanan55TwoShort.double_channel_positive' depends on axioms: [propext, Classical.choice, Quot.sound]

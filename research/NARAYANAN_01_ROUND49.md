@@ -96,7 +96,7 @@ The entire actual residual graph is the join of O with the graph below:
 | V | P6=(8,0,1,2,3,4) | (8,0,1,2,3,4) |
 | W | P6=(5,4,3,2,1,0) | (5,4,3,2,1,0) |
 
-The U_D residual is now K4 minus67, not R48's triangle-with-tail.
+The U_D residual is now K4 minus 67, not R48's triangle-with-tail.
 Every actual long-even cycle cover of these EXACT graphs is included;
 its circles need not be induced, and their tours/directions remain
 unrestricted. Replacing the U_D residual by the displayed spanning path
@@ -172,11 +172,11 @@ remaining possible core endpoints of p are 0,1,2,3. If p has two ordinary
 ends then d=4. If p={0,o} or {3,o}, d=2. If p={1,o} or {2,o}, d=0. A
 wholly core p is one of 01,12,23, and all give d=0. This is exhaustive:
 4 sees only 3 and ordinary vertices outside the origin support and Q's
-two weak vertices, while8 sees only 0 and ordinary vertices there.
+two weak vertices, while 8 sees only 0 and ordinary vertices there.
 
 For W6/W8 with neighbors 0,5, the corresponding available core endpoints
 are 1,2,3,4. Again two ordinary ends give d=4; p={1,o} or {4,o} gives d=2;
-p={2,o} or {3,o} gives d=0; the wholly core possibilities12,23,34 give
+p={2,o} or {3,o} gives d=0; the wholly core possibilities 12,23,34 give
 d=0. Here 0 sees only 1 plus ordinary vertices and 5 sees only 4 plus ordinary
 vertices in that remaining domain. In particular positive double-weak
 pool flow requires an ordinary-containing p; formal D signatures alone
@@ -247,7 +247,7 @@ by matching size.
 
 | Repair type | Other possible same-root pools | Exact conclusion |
 | --- | --- | --- |
-| U9 | V9:{57,6-10}; T9:{78,0-10}; W9:{78,6-10} |V9 would need p=57 meeting origin at 5; T9 has a conflicting10-partner; W9 occurs precisely when p=78|
+| U9 | V9:{57,6-10}; T9:{78,0-10}; W9:{78,6-10} |V9 would need p=57 meeting origin at 5; T9 has a conflicting 10-partner; W9 occurs precisely when p=78|
 | U10 | T10:{08,79}; V10:{56,79}; W10:{68,79} |49 is in none and conflicts with 79; no return|
 | V7 | T7:{08,9-10}; W7:{68,9-10} |T7 occurs precisely when p=08; W7 would need p=68 meeting origin at 6|
 | V9 | U9:{45,6-10}; T9:{78,0-10}; W9:{78,6-10} |p=45 meets origin at 5; T9 conflicts at 10; p=78 meets origin at 7; no return|
@@ -310,7 +310,7 @@ This is a certificate feature to budget, not a deficient cut.
 Receiving signatures at different roots are different actual columns.
 At root 10, U10 retains 49 and T10 retains 79; these distinct edges share 9,
 so one actual matching cannot support both. At root 9, T9 retains 0-10,
-which conflicts with the 6-10 retained by U9 and V9. Roots7,6,8 each
+which conflicts with the 6-10 retained by U9 and V9. Roots 7,6,8 each
 have only one selected receiving type, V7,W6,W8 respectively.
 
 The exceptional pair is U9/V9: BOTH retain 6-10. Thus one physical
@@ -318,7 +318,7 @@ root-9 column with N={6-10,p} can receive both types. If both actually
 occur then p avoids the union of their origin supports, and the actual
 selected borrowed blocks are 45 and 57. Since they share vertex 5, they
 lie on the SAME actual even circle R and occupy the two sides of 5;
-the circle contains the consecutive triple4-5-7 or its reverse. There
+the circle contains the consecutive triple 4-5-7 or its reverse. There
 cannot be a third selected type or additional occurrence of either
 block in another circle. Each block reconstructs at most two old
 directions. The two old matching sets differ, so their rows are distinct;
@@ -329,8 +329,8 @@ For U9 and V9, §3 gives d/a<=1 in every possible neighbor pattern. Thus
 restoring its one combined pool loss equally gives increment at most
 beta_s/W_s<=w_R per selected inverse direction, using ORIGINAL K>=1
 and the COMPLETE W_s. Both types together give at most four directions,
-so Delta_t<=4w_R. Root9 misses their COMMON endpoint5. On the SAME R,
-if 5 has indexj, starts j+1 and j-2 are unavailable. They are distinct for
+so Delta_t<=4w_R. Root 9 misses their COMMON endpoint 5. On the SAME R,
+if 5 has index j, starts j+1 and j-2 are unavailable. They are distinct for
 every |R|>=4, even C4, and yield four missing direction slots. Hence
 
     Delta_t <=4w_R <= S0_R <= S0(t).
@@ -369,8 +369,8 @@ directions, root 9, matching N={6-10,1-o0}, and ONE actual even circle
 Its length is q+6. Every listed edge is a core edge or an ordinary join/
 clique edge. Together with the root, N and satellites it covers all
 q+31 vertices exactly once. The two adjacent blocks 45 and 57 are genuine
-inverse blocks: deleting45 leaves endpoints o1,7 adjacent to root 9;
-deleting57 leaves endpoints 4,o2 adjacent to root 9.
+inverse blocks: deleting 45 leaves endpoints o1,7 adjacent to root 9;
+deleting 57 leaves endpoints 4,o2 adjacent to root 9.
 
 The U9 inverse has M_U={6-10,1-o0,45}; the V9 inverse has
 M_V={6-10,1-o0,57}. Each has empty E, L=q+5, and six core vertices on
@@ -759,7 +759,7 @@ by
 These data are pairwise vertex-disjoint and cover all q+31=5N+25 vertices:
 root 9 and matched 6,10 use three core vertices; R uses the other eight;
 p uses two ordinary vertices; the five even circles use 5N vertices;
-the satellites use20. The target has exactly two matching pairs and four
+the satellites use 20. The target has exactly two matching pairs and four
 retained odd circles, as required for an m=3 original I output.
 
 The target is outside every original R25 pool. With two matching pairs,
@@ -810,7 +810,7 @@ fixed actual adjacent block of R.
 Every ordinary vertex of Q sees all six matching endpoints. Each core Q
 vertex sees both ordinary endpoints a,b of p, so its missing count comes
 only from the four matched core endpoints. The following tables count
-those core matching adjacencies explicitly; the new edge68 is included.
+those core matching adjacencies explicitly; the new edge 68 is included.
 
 For Q_U, the four matched core vertices are {6,10,4,5}:
 
@@ -906,7 +906,7 @@ apart from the four retained pure-ordinary circles. The original R25
 source consists of U, the four satellites, and {C_U,R_1,...,R_4}, with
 no matching pairs. All vertices are covered exactly once. Its selected
 odd cycles are induced and have length 5, and U is the lexicographically
-first odd support. Vertex0 is in an even circle and does not compete in
+first odd support. Vertex 0 is in an even circle and does not compete in
 the original odd-support selector. The other pattern and either output
 direction satisfy the same original R25 tests.
 
@@ -923,14 +923,14 @@ incidences with complete actual residual covers for BOTH supports, not
 just matching signatures. Reversing U or V supplies the two new source
 directions of each actual group.
 
-The selected U9 repair borrows45 and retains6-10. Its weak neighbor7 sees
+The selected U9 repair borrows 45 and retains 6-10. Its weak neighbor 7 sees
 BOTH endpoints 4 and 5, and its other neighbor is ordinary. Thus its exact
 selected exit count is a=4. One of these four outputs is the target t
 from §12.2: insert 4,5 between z_(N-9) and 7.
 
-The selected V9 repair borrows57 and retains6-10. Its weak neighbor4 sees
+The selected V9 repair borrows 57 and retains 6-10. Its weak neighbor 4 sees
 BOTH endpoints 5 and 7, so again a=4. One of these four outputs is the SAME
-target t: insert 5,7 between4 and z_0. All matching, retained circle, tour
+target t: insert 5,7 between 4 and z_0. All matching, retained circle, tour
 and direction data of t agree, not merely its length profile.
 
 Thus each of the four old directions has the actual local counts d=a=4.
@@ -958,7 +958,7 @@ The complete old row retains unit mass and nonnegativity. This is a
 literal equal-cardinality repair, not two loss accounts for two labels.
 
 At the fixed receiving target t there are precisely two selected old
-directions for block45 and two for block57. The combined increase FROM
+directions for block 45 and two for block 57. The combined increase FROM
 THESE TWO ACTUAL BLOCKS is therefore
 
     Delta_(45,57)=4f=4/(12N-88)=1/(3N-22)>0.
@@ -972,12 +972,12 @@ W of these four selected rows.
 
 ### 12.7. The ONE shared missing-5 budget and the complete column ledger
 
-All five actual even circles in t have lengthN. Thus
+All five actual even circles in t have length N. Thus
 
     Phi(E_t)=5N/[2(N-1)], w_R=1/(10N).
 
 In the ZERO-BASED mixed-circle order of §12.2, vertex 5 is at index 1. Root 9
-misses5. The two unavailable adjacent-block starts caused by this single
+misses 5. The two unavailable adjacent-block starts caused by this single
 zero are
 
     1+1=2 and 1-2=N-1 modulo N.
