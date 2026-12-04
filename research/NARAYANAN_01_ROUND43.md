@@ -394,7 +394,7 @@ it does not cover all negative sources, even on this graph.
 
 ## 7. Real weak-chain boundary and why a formal-block bound fails
 
-On q=4 take ordinary vertices9,10,11,12 and the actual old row
+On q=4 take ordinary vertices 9,10,11,12 and the actual old row
 \[
 Q=(0,8,7,9,10),\quad
 M=\{12,34,56,(11,12)\},\quad E=\varnothing,
@@ -415,7 +415,7 @@ z=7,\quad N=\{12,34,56\},\quad R=(0,8,11,12,9,10).
 \tag{43.17}
 \]
 Its selected chain-restoring OO inverse is unique. The different
-actual inverse through block08 has
+actual inverse through block 08 has
 Q'=(7,11,12,9,10), matching N+08 and a U_C signature at 7,
 with r=6,D=56,K=W=14/3. Both actual directions of both rows exist.
 
@@ -449,7 +449,7 @@ H_t\ge\frac{3N}{4(N-2)}>\frac34,\qquad
 The entire group's direct residual is insufficient, uniformly over tours.
 
 The other-branch channel has r<=16 for every structurally usable inverse.
-If the borrow contains0,1,2 branch vertices, upper bounds are respectively
+If the borrow contains 0,1,2 branch vertices, upper bounds are respectively
 16,11,6; ordinary vertices miss no matching endpoint. Hence its original
 K>=(8N-40)/(7N)>=1. There are at least 2N-8 usable directions. All seven
 channels therefore have actual positive old flow.
@@ -468,9 +468,9 @@ K=W=\frac{8N-18}{7N}>1,\quad f=1/D.
 \]
 Its eight pool columns have positive withdrawals, four from each support.
 By (43.19), every lambda_t>1/21. Restore the one combined loss on the
-eight actual outside exits obtained by borrowing12 or 34.
+eight actual outside exits obtained by borrowing 12 or 34.
 
-At a fixed repair via34, N_t={12,56,78}; only the actual34 block can
+At a fixed repair via 34, N_t={12,56,78}; only the actual 34 block can
 restore a pool-incident inverse. Both supports contain the current
 singleton0, forcing the old pool root to be0. The two actual old
 directions are the ONLY marked incoming rows; each has both support
@@ -480,7 +480,7 @@ origins. They are not four separate rows. The true increment satisfies
 \le\frac2{49N}<S_0(t)=\frac4{7N}.
 \tag{43.22}
 \]
-The two adjacent zero positions3,4 forbid exactly four blocks. All
+The two adjacent zero positions 3,4 forbid exactly four blocks. All
 retained words are all-one. Every usable repair inverse qualifies:
 r<=12 in the created channel and r=3 in retained ordinary channels.
 Thus S_K=0 here, all seven baselines are positive, and H_t+Delta_t<1.
@@ -511,10 +511,10 @@ Let one actual C_N contain BOTH adjacent blocks56 and 78 and N-4
 ordinary vertices. Separate these theta blocks by at least three ordinary
 vertices in each cyclic gap. Retain six all-ordinary C_Ns.
 
-Inversely borrowing56 gives a single-U_B row; borrowing78 gives a
+Inversely borrowing 56 gives a single-U_B row; borrowing 78 gives a
 single-U_C row. Each has two old directions. These are FOUR different
 actual rows, not one double row with two labels. Their pool root 2 has
-ordinary cyclic neighbors. Its unique type 0 pair is respectively56 or 78,
+ordinary cyclic neighbors. Its unique type 0 pair is respectively 56 or 78,
 so recipe A returns all four rows to this SAME actual target.
 
 For each marked row, r=14. Its theta vertices are not separated by
@@ -538,7 +538,7 @@ exits. The actual shared increment obeys
 The target has exactly four zeros in two separated adjacent pairs,
 giving eight invalid blocks, so S_0=16w_R=8/(7N)>Delta_t.
 
-Every usable created-channel inverse has r14: borrowing0,1 or 2 branch
+Every usable created-channel inverse has r=14: borrowing 0,1 or 2 branch
 vertices gives the same missing total. Retained ordinary inverses have
 r=2. They all qualify for N>=40. All seven old baselines stay positive;
 S_K=0. This proves real competition between distinct support-origin rows,

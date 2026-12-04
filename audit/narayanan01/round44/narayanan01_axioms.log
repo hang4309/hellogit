@@ -1,0 +1,17 @@
+def Narayanan01.Conjecture : Prop :=
+∀ (n : ℕ), 1 ≤ n → ∀ (G : SimpleGraph (Fin n)), Narayanan01.hamiltonCount G ≤ (Narayanan01.loopedAdjacency G).permanent
+def Narayanan01.CountingConjecture : Prop :=
+∀ (n : ℕ), 1 ≤ n → ∀ (G : SimpleGraph (Fin n)), Narayanan01.hamiltonCount G ≤ Narayanan01.legalCount G
+def Narayanan01.WeightConjecture : Prop :=
+∀ (n : ℕ), 1 ≤ n → ∀ (G : SimpleGraph (Fin n)), ∑ σ, Narayanan01.orderWeight G σ ≤ ∑ π, Narayanan01.cycleWeight G π
+'Narayanan01.loopedAdjacency_eq_one_add_adjMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.cycleWeight_eq_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.orderWeight_eq_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.sum_cycleWeight_eq_legalCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.sum_orderWeight_eq_hamiltonCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.permanent_eq_legalCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.conjecture_iff_counting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.conjecture_iff_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.hamiltonCount_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.permanent_one_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.target_one_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]

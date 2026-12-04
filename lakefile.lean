@@ -7,3 +7,7 @@ require mathlib from git
   "https://github.com/leanprover-community/mathlib4.git" @ "v4.36.0"
 
 @[default_target] lean_lib Main
+
+-- Research-only targets; the existing Main target is unchanged.
+lean_lib Narayanan01
+lean_lib Narayanan44RootWord

@@ -1,37 +1,107 @@
-# ROUND44 first checkpoint — 2026-12-04 (UTC+8)
+# ROUND44 live handoff — 2026-12-04 (UTC+8)
 
-Research branch: `narayanan-01-20261201`. Initial actual HEAD:
-`9a88bb9d8c14d08493346e685a6ac658bc4db934`. Reread the remote HEAD.
+Research branch: `narayanan-01-20261201`. Initial actual HEAD was
+`9a88bb9d8c14d08493346e685a6ac658bc4db934`; the first strict checkpoint was
+published and read back at `f485e86035c3e9961f969cdbc63fd956cfc29755`.
+Always reread the actual remote HEAD before continuing.
+
 Fixed target: arbitrary n>=1, simple undirected G, symmetric 0/1,
-per(I+Adj(G))>=H(G), with directed Hamilton vertex orderings and
-reversal counted separately; F is the complement. The main conjecture is OPEN.
+per(I+Adj(G))>=H(G), with directed Hamilton vertex orderings and reversal
+counted separately; F is the complement. **The main conjecture is OPEN.**
+Read [ROUND44](research/NARAYANAN_01_ROUND44.md), especially §§3,5,7–12,
+and [its evidence index](audit/narayanan01/round44/README.md), then the
+original R21/R25 definitions and R36 network. The prior double-C7 result
+and the R43 three-support/double-weak obligation are now superseded below.
 
-Read [ROUND44](research/NARAYANAN_01_ROUND44.md) §§1–5 first, then
-R43 §§3–6,11 and original R21/R25/R36. This is an intermediate checkpoint,
-not a completed three-support common-flow theorem. Do not redo double C7.
+## 44.1 Closed strict subdomain: arbitrarily many disjoint short closures
 
-Strict new results: three-support formal signatures are at most two;
-two signatures share root 0,2 or 4 and the matching in (44.5). A formal
-double row has zero or eight actual pool edges; live double rows have
-only ordinary cyclic root neighbors. Any live weak-neighbor row borrows
-p with an ordinary endpoint, and can have two rather than four pool edges.
-For the actual R43 double-weak row, D=16L-80, K=(8L-52)/(L+1),
-complete W=(8L-40)/(L+1), and a canonical C release has four legal
-outside exits. Its per-edge restoration is at most (2/7) beta/W.
+Keep common path 0-1-2-3-4; attach any finite b>=3 disjoint paths
+4-u_i-v_i-0, completely join an ordinary clique of even size q>=2,
+and add four C5s singly bridged to 0. ALL original-K-qualified R21 rows
+and ALL R25 rows, including every actual residual even cover/tour/direction,
+admit ONE simultaneous legal unit-row/at-most-unit-column flow.
+This specified auxiliary source union does not exhaust the main problem.
 
-The R40 post-(40.14) line used Phi where original qualification requires
-A. The mutable manuscript now derives Phi=3q/(q-1), A=7q/[2(q-1)] and
-r_J<=q/2-4. At q=28 the correct value is 10, versus the erroneous literal
-Phi value 24. The exclusion conclusion and numerical bounds are unchanged.
-Issues 20–27 were read including appendices and all comments (all empty).
-Earlier valid corrections remain; frozen audit bytes and old seals stay.
-Scalar/word gluing is confirmed in committed bytes, but the precise
-loss-generating step is not evidenced. A new notation gate is in preparation.
+Formal signatures require both D containment and root outside matching.
+At most two exist and their root is the same common vertex 0,2 or 4.
+A weak neighbor sees neither endpoint of an alternative branch pair:
+formal double rows therefore have either zero or eight pool edges, and
+live doubles have only ordinary root neighbors. A live weak row has an
+ordinary endpoint in p; mixed p can give TWO pool edges and TWO C exits.
 
-NEXT: finish exhaustive A/B/C classification for mixed p, deduplicate
-all selected incoming directions at each actual R, and prove the shared
-column slack with complete original K and W. At this checkpoint no new
-Lean/Lake/CI execution has completed; issue20's build coverage remains open.
+A keeps the root and uses the type-0/common pairs; B releases a weak
+neighbor with an ordinary continuation; C releases the actual weak-chain
+end and borrows p. Exits are legal, outside ALL pools, and a_s>=d_s.
+Withdraw only actual pool overload; combine all losses of one actual old
+direction once and restore on its exits. The per-edge increase is at most
+h w_R, h=2/7, with complete W and all unchanged old traffic retained.
+
+At every receiving target the matching classification gives either
+only selected two-zero blocks, or a SINGLE selected block for the whole
+target. In the former case j->j+1 injects all selected starts into
+unavailable starts in the SAME actual circle; each image has two absent
+direction slots. In the latter case one zero supplies four absent slots.
+Thus, with the exact original ledger 1-H=S_0+S_K+S_W,
+
+    Delta_t <= (2/7) S_0(t),
+    1-H_t-Delta_t >= (5/7) S_0(t)+S_K(t)+S_W(t) >= 0.
+
+This covers arbitrary finite b. A fourth branch of the same form is no
+longer the next obstruction. No occupied inverse or W-1 reserve is spent twice.
+
+## 44.2 Genuine positive competition, including the two-weak row
+
+For every even N>=56, q=7N-4, use six ordinary C_Ns and one mixed C_N.
+A repair at root 2 with matching {01,34,p_OO} and three separated branch
+pairs has SIX different selected old directions, one support each.
+Their r=24,D=16N-112,K=W=(8N-56)/(7N)>=1. All have positive losses into
+four actual pools; their common repair increment is strictly positive.
+At N=56 all six rows have K=W=1. The independent full thirteen-column
+control keeps 9,976 usable inverse directions, including actual W>K rows:
+
+    H=25213059/28627760, Delta=25743/16299752,
+    final slack=20015238713/170052984080 > 0.
+
+The literal R43 (43.28) row has r=26,D=16L-80,
+K=(8L-52)/(L+1), full W=(8L-40)/(L+1), not K=W.
+Its unbounded positive-withdrawal extension uses even N>=60 and six
+ordinary retained C_Ns. Then D=16N-96,K=(8N-60)/(7N),W=(8N-48)/(7N).
+The fixed C repair receives exactly two selected directions, has
+S_0=6/(7N), and S_0-Delta>=40/(49N)>0. Both unbounded results are analytic;
+finite controls are evidence, not their proofs.
+
+## 44.3 Confirmed corrections, real Lean execution and CI status
+
+R40 after (40.14) requires A=7q/[2(q-1)], not Phi=3q/(q-1).
+The original K gate is r_J<=q/2-4; at q=28 it is 10, not 24.
+The earlier exclusion and numeric conclusions survive. Issues 20–27,
+including appended bodies and all comments, were directly read; all eight
+comment lists were empty. Confirmed scalar/word glue in mutable manuscripts
+is corrected. Frozen evidence bytes/seals are unchanged; exact-line sidecar
+corrections and a notation lint now cover this former validation gap.
+The precise loss-generating step is unknown. Historical indexed vertex
+names accidentally scalarized at the first checkpoint were restored.
+
+Actual Lean 4.36.0: `lake build Narayanan01 Narayanan44RootWord` exited 0.
+Both actual axiom audits and the 23-declaration checker exited 0, allowing
+only propext, Classical.choice and Quot.sound. Original Narayanan01.lean
+and the original exact conjecture definition are unchanged. Twelve new
+lemmas formalize the exact root-word slots/injection, not the graph-level
+flow theorem. A separate research-branch-only workflow covers both targets.
+Remote CI is not yet observed for the publication being prepared; the
+latest actual status is recorded in the round44 evidence index.
+
+## 44.4 First remaining actual geometry
+
+Add only cross-branch edge 5-8 to the triple carrier. At q=8 the actual row
+Q=(6,11,8,12,13), M={01,23,45,(14,15)}, E={(7,16,9,10,17,18)} plus satellites
+has live roots 6 for U_B and 8 for U_*=(0,1,2,3,4,5,8), sharing D={01,23,45}.
+Both roots have four legal pool outputs; r=8,D=52,A=6/5,K=2,W=13/6.
+This breaks the same-root signature classification. It is NOT a deficient
+cut or a positive-overload assertion. Next classify different-root overlaps,
+prove their legal exits, and pay all selected increments in one full ledger.
+General F, K<1 sources, k=3 mixed layers, other negative sources and
+unhandled nonempty residual paths remain open. Do not claim the conjecture solved.
 
 ---
 
@@ -56,7 +126,7 @@ below are historical; their then-open double-theta statement is superseded.
 
 ## 43.1 Carrier, selector and actual old-row identity
 
-The theta core has common path A=(0,1,2,3,4), closures4-5-6-0 and 4-7-8-0.
+The theta core has common path A=(0,1,2,3,4), closures 4-5-6-0 and 4-7-8-0.
 Its induced long odd supports are U_B=(0,1,2,3,4,5,6) and
 U_C=(0,1,2,3,4,7,8); its third circle is even C6. Completely join an
 ordinary clique of any even size q>=2 to the nine theta vertices. Attach
@@ -159,8 +229,8 @@ has r<=16 and original K>=(8N-40)/(7N)>=1. All seven baselines are positive.
 First mechanism: actual Q=(0,ordinary^(N-2)), M={12,34,56,78}, six retained
 ordinary C_Ns. Each old direction has K=W=(8N-18)/(7N), D=16N-36, EIGHT
 positive losses across BOTH support pools. Restore their one combined
-loss on eight common-pair exits. At a repair via34 the ONLY marked
-inverse is block34 with TWO old directions, each dual-signature; they
+loss on eight common-pair exits. At a repair via 34 the ONLY marked
+inverse is block 34 with TWO old directions, each dual-signature; they
 are not four rows. True shared Delta>2/[21(16N-36)] and
 Delta<=2/(49N)<S_0=4/(7N), with all seven qualified baselines retained.
 
@@ -196,7 +266,7 @@ gates are indexed in the audit directory. Failed verifier executions are
 retained with their exact executed code and exit status, not hidden.
 
 Read SIGNATURES_ERRATUM.md together with the frozen signature note.
-At the weak-chain control, the extra block08 edge is legal and occupied
+At the weak-chain control, the extra block 08 edge is legal and occupied
 but NOT selected by the final A-single recipe, which chooses type 0 pair12.
 The full main and common-flow theorem do not count it as an increment.
 The control has r=15,D=26,K=5/3,W=13/6, illustrating why K is not full W.
@@ -711,7 +781,7 @@ lie in two distinct D_v pairs, each providing one legal pattern and
 two directions. Every released root is outside selector U, so these
 are outside EVERY R25 pool. Reversal stays separate.
 
-The other7−r components leave at least 7−r actual inverse cycles
+The other 7−r components leave at least 7−r actual inverse cycles
 with zero usable blocks. At most r cycles can be active, even with
 arbitrary mixed covers. Complete actual-cycle budget:
 \[
@@ -935,7 +1005,7 @@ remain 1, all new actual directions have seven entries 1/7, all
 columns stay<=1. This proves the full R21-qualified + all R25 union
 on every member of the graph family, all tours and directions.
 
-At q=28,n223:
+At q=28,n=223:
 H=246836864497/266393782200,
 group residual=19556917703/38056254600,
 lambda=56555591497/246836864497.
@@ -1697,9 +1767,9 @@ H 仍计有向 Hamilton 顶点全排列，相邻位置要有 G 边，反向分�
 
 奇 L≥5。F[Q] 是无弦 C_L，外部六点仅有二环 ab、cd、fg；Q 到六点的跨边全有，唯缺 q0a。G 的两个块之间恰有该桥。旧源 o=(Q,{ab,cd,fg}) 原资格成立，d_I=12L−4、η=0，原非 I 邻集确实为空；这一限定通道阻塞仍然真实。
 
-取 e=L+1、R=(a,b,q=1,…,q_(L−1))，关联 B=((q=0,c,d),R,fg)。五点支持 {q=0,c,d,f,g} 是共点双三角，无四环、无 Hamilton 五环，因此本地 B-I 与现代 P 逆像都为空。三条 D 列的全部本地 B 逆度是4、2、2，已经计两个三角身份和两个方向。A、B*的原谱不占这些 D 列。
+取 e=L+1、R=(a,b,q1,…,q_(L−1))，关联 B=((q0,c,d),R,fg)。五点支持 {q0,c,d,f,g} 是共点双三角，无四环、无 Hamilton 五环，因此本地 B-I 与现代 P 逆像都为空。三条 D 列的全部本地 B 逆度是4、2、2，已经计两个三角身份和两个方向。A、B*的原谱不占这些 D 列。
 
-旧 I 祖先逐个恢复并按原 Γ 筛选。根 q=0 除 L=5 的额外删块外，仅有原 Q 的两个方向。根 c/d 有借 ab 的 E 型，以及删 Q 连续二点的 Q 型。Q 型奇环写成 (c,X_B,a,b,Y_A)，A+B=L−3，其精确数据为
+旧 I 祖先逐个恢复并按原 Γ 筛选。根 q0 除 L=5 的额外删块外，仅有原 Q 的两个方向。根 c/d 有借 ab 的 E 型，以及删 Q 连续二点的 Q 型。Q 型奇环写成 (c,X_B,a,b,Y_A)，A+B=L−3，其精确数据为
 
     Γ_AB = 8/(L+1) + S_AB + 8/(7L+6),
     η_AB = S_AB + 12/(7L+6).

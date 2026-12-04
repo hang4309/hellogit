@@ -190,7 +190,7 @@ two distinct indexed blocks unusable, so \(b_R\le2\).
 Since \(2\le4(1-2/5)\), this R is sparse.
 
 A genuine collision has \(d=d_F(v,M)\in\{2,3,4\}\) and its borrowed pair
-contains \(d-2\) root neighbors. Thus triangle collisions with d=2 or3
+contains \(d-2\) root neighbors. Thus triangle collisions with d=2 or 3
 are covered here **without** either cyclic neighbor being matching-complete.
 Only the d=4 triangle case can have a dense all-ones C4.
 
@@ -247,7 +247,7 @@ put both path ends in the same pair. For d=4, a successful type-2
 deletion leaves two type-1 pairs, so there is only one possible type-2
 collision pair. These statements use the original exact collision test.
 
-For d=2 or4, use the two type-1 pairs. Their eight outputs have respectively
+For d=2 or 4, use the two type-1 pairs. Their eight outputs have respectively
 one or three remaining root neighbors in the matching. For d=3, a type-0
 pair exists when m>=4; its four outputs have three remaining root neighbors.
 Every chosen output is therefore outside **all** ROUND25 pools.
@@ -261,7 +261,7 @@ over all selected groups and all non-sparse outputs. With
 \ell_{s,i,v}\le \frac{4c h_mw_i}{W_s}.
 \tag{37.9}
 \]
-For d=2 or4 divide this loss equally among the eight chosen outputs.
+For d=2 or 4 divide this loss equally among the eight chosen outputs.
 For d=3 divide it among the four chosen outputs.
 
 The ROUND35 actual-column cap gives at least \(w_i/2\) for a borrowed
@@ -281,7 +281,7 @@ missing endpoints, two invalid blocks are distinct and exclusive, giving
  \quad(d=3,\ m\ge4).
 \tag{37.10}
 \]
-For m=3 and d=2 or4, c<=1 and each eight-way increment is at most
+For m=3 and d=2 or 4, c<=1 and each eight-way increment is at most
 \(w_i/5<w_i/2\). No d=3,m=3 type-0 choice is claimed.
 
 The entire row loss is \(\sum_{i,v}\ell_{s,i,v}\), paid once. Different
@@ -306,7 +306,7 @@ nothing already spent is reissued.
 **Theorem.** Let F be connected. Use the baseline and full two-row groups
 of §2. Classify each actual R of each selected pool by (37.5).
 At every non-sparse collision root assume the two actual cyclic neighbors
-are matching-complete, and assume either m>=4 or m=3 with d=2 or4.
+are matching-complete, and assume either m>=4 or m=3 with d=2 or 4.
 Then the selected old I rows and selected ROUND25 rows have a common
 unit-row/unit-column table, on their actual legal edges.
 

@@ -1,0 +1,52 @@
+{
+  "record_kind": "Retrospective transcription of preserved actual tool results, not a new execution",
+  "task": "/root/triple_flow",
+  "command": "python /workspace/scratch/b2c15bdc70ea/triple_shared_diagnostic.py",
+  "working_directory_parameter": null,
+  "working_directory_note": "No workdir parameter was passed to the actual exec_command call. The default session workspace applied; no explicit pwd was recorded with this execution.",
+  "execution_start_timestamp": null,
+  "execution_finish_timestamp": null,
+  "timestamp_note": "No precise wall-clock timestamps were returned in these tool results. None are inferred or fabricated.",
+  "script_sha256_observed_after_execution": "2b2af5331581c4035ccb501ec554bb4f968f8f4a97a77d8b33c741dd3aa63889",
+  "script_hash_note": "The script was not edited between the execution and this observed hash. The hash was printed by a later actual sha256sum call.",
+  "calls": [
+    {
+      "tool": "tools.exec_command",
+      "arguments": {
+        "cmd": "python /workspace/scratch/b2c15bdc70ea/triple_shared_diagnostic.py",
+        "yield_time_ms": 1000,
+        "max_output_tokens": 4000
+      },
+      "result": {
+        "chunk_id": "b19121",
+        "wall_time_seconds": 1.001283943,
+        "session_id": 59542,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    {
+      "tool": "tools.write_stdin",
+      "arguments": {
+        "session_id": 59542,
+        "chars": "",
+        "yield_time_ms": 1000,
+        "max_output_tokens": 4000
+      },
+      "result": {
+        "chunk_id": "5b638c",
+        "wall_time_seconds": 0.311589914,
+        "exit_code": 0,
+        "original_token_count": 144,
+        "output": "{\n  \"N\": 56,\n  \"q\": 388,\n  \"n\": 419,\n  \"H\": \"25213059/28627760\",\n  \"S0\": \"3/98\",\n  \"SK\": \"0/1\",\n  \"SW\": \"2538341/28627760\",\n  \"Delta\": \"25743/16299752\",\n  \"final_load\": \"150037745367/170052984080\",\n  \"marked_actual_directions\": 6,\n  \"actual_pool_columns\": 12,\n  \"qualified_directions_per_channel\": [\n    88,\n    112,\n    112,\n    112,\n    112,\n    112,\n    112\n  ],\n  \"pool_H_values\": [\n    \"41581/46200\"\n  ],\n  \"pool_lambda_values\": [\n    \"8581/41581\"\n  ],\n  \"full_W_row_records\": 9388,\n  \"output_sha256\": \"64ca19d4c3b0b97a00de9f25fdd7a84a67acd3ad0f84e342ce1c222d91cae749\"\n}\n"
+      }
+    }
+  ],
+  "observed_exit_code": 0,
+  "elapsed_runtime_seconds": null,
+  "runtime_note": "The two wall_time_seconds values are tool-call waiting durations, not an observed total process runtime. They are not added or relabeled as runtime.",
+  "streams_note": "The command tool returned a combined output field. Separate stdout/stderr files were not captured during this first execution. The complete returned text is preserved above.",
+  "raw_output_path_at_execution": "/workspace/scratch/b2c15bdc70ea/triple_shared_N56.json",
+  "raw_output_sha256_returned_by_program": "64ca19d4c3b0b97a00de9f25fdd7a84a67acd3ad0f84e342ce1c222d91cae749",
+  "rerun_performed_for_this_record": false
+}

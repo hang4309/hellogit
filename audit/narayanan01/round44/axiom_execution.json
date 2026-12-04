@@ -1,0 +1,40 @@
+{
+  "utc": "2026-12-04T04:32:38.996452+00:00",
+  "executions": [
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "audit/narayanan01/lean_axioms.lean"
+      ],
+      "returncode": 0,
+      "stdout_file": "narayanan01_axioms.log",
+      "stdout_sha256": "bc529bb51102600d6ed94cc31e2d01dbd3f694824b418f065f4c8d147c2c68dd",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "audit/narayanan01/round44/lean_axioms.lean"
+      ],
+      "returncode": 0,
+      "stdout_file": "rootword_axioms.log",
+      "stdout_sha256": "b951bbceaeaaa01264ca39c9051a67a689feede135aa2b840d24de82336b9715",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "audit/narayanan01/round44/check_lean_axioms.py",
+        "/workspace/scratch/b2c15bdc70ea/open-math-research/audit/narayanan01/round44/narayanan01_axioms.log",
+        "/workspace/scratch/b2c15bdc70ea/open-math-research/audit/narayanan01/round44/rootword_axioms.log"
+      ],
+      "returncode": 0,
+      "stdout_file": "axiom_gate.log",
+      "stderr": ""
+    }
+  ]
+}

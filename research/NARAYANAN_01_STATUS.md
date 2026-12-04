@@ -1,25 +1,59 @@
-# ROUND44 checkpoint status — 2026-12-04 (UTC+8)
+# ROUND44 live status — 2026-12-04 (UTC+8)
 
-Read [ROUND44](NARAYANAN_01_ROUND44.md) and the top of HANDOFF first.
-Strict analytic: corrected original R40 A/Phi threshold; exact formal/live
-three-support signatures; ordinary-endpoint necessity for weak pool rows;
-and complete D, K, W plus four C exits for the actual double-weak family.
-The full three-support common-column theorem is still under review at this
-checkpoint. The main conjecture remains OPEN. No new Lean/Lake/CI run has
-yet completed. Existing frozen evidence is unchanged.
+The arbitrary-n symmetric 0/1 inequality per(I+Adj(G))>=H(G) remains OPEN;
+H counts directed Hamilton vertex orderings, reversal separately.
+Read [ROUND44](NARAYANAN_01_ROUND44.md), [HANDOFF](../HANDOFF.md) and
+[the evidence index](../audit/narayanan01/round44/README.md) first.
+
+STRICT ANALYTIC: all original-K-qualified R21 rows and all R25 rows admit
+one common legal unit-row/at-most-unit-column flow on the common-path
+carrier with any finite b>=3 disjoint length-three closures, an ordinary
+complete join of even q>=2, and four singly bridged C5 satellites.
+All actual residual covers/tours/directions and all selected supports are
+simultaneous. Matching exclusions reduce each target to all two-zero
+selected blocks or one selected block; j->j+1 injects the former into
+unavailable starts. Full K/W and every unchanged ancestor are retained:
+Delta <= (2/7)S_0, final slack >= (5/7)S_0+S_K+S_W. The auxiliary source
+union is incomplete for the main conjecture.
+
+The actual double-weak row is covered by legal C exits, including mixed
+p with two rather than four outputs. A symbolic N>=60 family has genuine
+positive withdrawal and a common repair. A separate symbolic N>=56
+family has three supports contributing six different old directions to
+one column; at N=56 all six have K=W=1. Independent complete-column
+reconstruction records 9,976 usable directions and positive final slack.
+
+CONFIRMED ERRATA: R40 after (40.14) needs A, not Phi; q=28 gives threshold
+10 rather than the erroneous literal 24. The earlier proved exclusion
+survives. Issues 20–27 were read with all appendices/comments. Confirmed
+mutable notation defects are corrected and checked; frozen evidence and
+old seals are unchanged, with corrected readings in an exact-line sidecar.
+
+EXECUTED: Lean 4.36.0 built Narayanan01 and Narayanan44RootWord; both axiom
+audits and the 23-declaration checker passed. The new twelve exact slot
+lemmas do not formalize the graph-level common-flow theorem. Original
+Narayanan01 bytes and dependency revisions are unchanged. A research-only
+CI workflow is included; actual remote status is in the evidence index.
+
+FIRST OPEN: add just edge 5-8 and two actual live roots can share the same
+D matching, with a concrete qualified row K=2,W=13/6. Its new different-root
+shared-capacity problem is unproved; no deficient cut is claimed. General
+F, original K<1, k=3, other negative layers and residual paths remain open.
 
 ---
 
-# Current continuation index — 2026-12-04 (UTC+8)
+# Historical continuation index through ROUND43
 
-The arbitrary-\(n\) symmetric 0/1 Narayanan inequality is unfinished. Current work is recorded in [ROUND43](NARAYANAN_01_ROUND43.md) and the latest [HANDOFF](../HANDOFF.md). The older checkpoints below are retained as historical evidence.
+The R43 third-branch/double-weak obligation below is superseded by ROUND44.
+Older checkpoints remain historical; their local then-open obligations do
+not replace the current boundary above.
 
 ## ROUND43: simultaneous flow across both actual theta supports
 
 Current proof: [ROUND43](NARAYANAN_01_ROUND43.md);
 [evidence](../audit/narayanan01/round43/README.md).
 
-STRICT ANALYTIC: take common path0-1-2-3-4, closures4-5-6-0 and 4-7-8-0,
+STRICT ANALYTIC: take common path0-1-2-3-4, closures 4-5-6-0 and 4-7-8-0,
 an ordinary clique of any even q>=2 completely joined to the nine theta
 vertices, and four C5 satellites singly bridged to 0. The only induced
 long odd supports are the two C7s and four satellites. Both original
@@ -189,7 +223,7 @@ Firstopen extension: arbitrary actual columns where cross-clique
 edges remove the proven nonneighbor stock, or additional induced
 supports change the selector/marked count. Complete current deficits
 and actual joint withdrawal/relay still must meet (36.4)/(41.22).
-General F,K<1sources,k=3,remaining m=3/nonempty-path cases and the main
+General F,K<1 sources,k=3,remaining m=3/nonempty-path cases and the main
 permanent inequality remain open; this auxiliary union is incomplete.
 
 Analytic proofs and finite diagnostics are separate. Fresh independent

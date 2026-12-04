@@ -1,0 +1,37 @@
+name: Narayanan research verification
+
+on:
+  push:
+    branches: [narayanan-01-20261201]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  narayanan:
+    if: github.ref == 'refs/heads/narayanan-01-20261201'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record exact research revision and source hashes
+        run: |
+          git rev-parse HEAD
+          sha256sum Narayanan01.lean Narayanan44RootWord.lean
+      - name: Check mathematical notation and frozen evidence exceptions
+        run: python3 audit/narayanan01/round44/notation_lint.py
+      - uses: leanprover/lean-action@v1
+        with:
+          build: true
+          build-args: Narayanan01 Narayanan44RootWord
+          test: false
+          lint: false
+          use-mathlib-cache: true
+      - name: Check original statement and exact root-word axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean audit/narayanan01/lean_axioms.lean 2>&1 | tee narayanan01-axioms.log
+          lake env lean audit/narayanan01/round44/lean_axioms.lean 2>&1 | tee narayanan44-axioms.log
+          python3 audit/narayanan01/round44/check_lean_axioms.py narayanan01-axioms.log narayanan44-axioms.log

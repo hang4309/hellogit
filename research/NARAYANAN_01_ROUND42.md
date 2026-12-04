@@ -468,7 +468,7 @@ Hall fails, or that the main conjecture has a counterexample.
 
 ## 8. Named actual-F execution and independent review scope
 
-The author diagnostic constructs one q=128,n=923 graph, adding302400
+The author diagnostic constructs one q=128,n=923 graph, adding 302400
 ordinary cross edges. Its chosen old row has
 C=(0,17,18,19,20), p={15,16}, K=W=109076/107533, r=4,D=64.
 The repair root is 18, the actual new C6 is(0,17,1,2,19,20), and the
@@ -503,7 +503,7 @@ above separately permits all four to be mixed.
 
 WITNESS_diagnostic.py adapts earlier author operation helpers and is
 explicitly an author transcription, not an independent implementation.
-Its captured execution exits0 with empty stderr. It calculates19420
+Its captured execution exits 0 with empty stderr. It calculates 19420
 complete old-row profiles from the named columns and withdrawal columns,
 at ONE graph order. The primary agent reran the byte-identical script
 in a separate output directory: exit 0, empty stderr, byte-identical
