@@ -1,0 +1,42 @@
+name: Narayanan round 51 shifted root and full column slack
+
+on:
+  push:
+    branches: [narayanan-01-20261201]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  shifted-root-and-column:
+    if: github.ref == 'refs/heads/narayanan-01-20261201'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record actual revision and exact source
+        run: |
+          git rev-parse HEAD
+          sha256sum Narayanan01.lean Narayanan50CoupledRestoration.lean Narayanan51ShiftedRoot.lean audit/narayanan01/round51_resumed/public_spec.md
+      - uses: leanprover/lean-action@v1
+        with:
+          build: true
+          build-args: Narayanan51ShiftedRoot
+          test: false
+          lint: false
+          use-mathlib-cache: true
+      - name: Fresh compilation and independently frozen exact contracts
+        run: python3 audit/narayanan01/round51_resumed/run_ci.py --output /tmp/narayanan-r51-fresh
+      - name: Replay the one named N=60 complete-ledger control
+        run: python3 audit/narayanan01/round51_resumed/reproduce_witness.py --output /tmp/narayanan-r51-witness
+      - name: Check research notation against frozen exceptions
+        run: python3 audit/narayanan01/round44/notation_lint.py
+      - name: Preserve exact execution receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: narayanan-r51-${{ github.sha }}
+          path: |
+            /tmp/narayanan-r51-fresh
+            /tmp/narayanan-r51-witness

@@ -144,5 +144,28 @@ publication to 342bd92dd00871d880482a2ad67ae71cb1bcff34.
 Further publication and remote CI receipts are recorded only AFTER actual
 GitHub readback. A local successful build is not a remote CI result.
 
+The [full proof publication](proof_publication.json) is
+9882c517fb5946e292169329d423a19a77a038b0, independently fetched as the
+same tree bcab01b60d2440ccb3681828e71d9ea99314a16d. The
+[actual exact-commit CI inventory](proof_ci.json) records all EIGHT push
+workflows completed successfully, each with the requested proof head SHA.
+The new R51 workflow is
+[run 47335992747](https://github.com/hang4309/open-math-research/actions/runs/47335992747).
+It runs the explicitly fresh project compiler and frozen-input checks;
+inherited workflow successes are not all called fresh source builds.
+The [independent remote audit](formal_audit/publication_ci_review/REPORT.md)
+and its [machine-readable verification](formal_audit/publication_ci_review/remote_9882c517/REMOTE_VERIFICATION.json)
+directly inspect the exact run's downloaded artifact. Four source compiles
+and the frozen checker exited zero; all 28 closures and six frozen hashes
+passed; the current project-cache path was actually removed. All four
+replayed scientific files are equal after decompression. The artifact ZIP
+digest agrees with GitHub and its 30-member manifest; text evidence is
+preserved without committing compiled objects or temporary download URLs.
+
+The [remote archive readback](archive_remote_readback.json) read all 27
+parts from the published Git commit and verified all 395 original file
+hashes after in-memory decompression. Subsequent evidence-only changes
+preserve the accepted proof, specification, Lean module and CI runner.
+
 Only narayanan-01-20261201 advances. Main, CRIM and Draft PR #5 remain
 protected. No issue reply/closure, merge, promotion, reset or force push.

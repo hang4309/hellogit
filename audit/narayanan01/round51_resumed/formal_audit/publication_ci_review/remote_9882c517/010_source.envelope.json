@@ -1,0 +1,22 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "content": "name: Narayanan round 51 shifted root and full column slack\n\non:\n  push:\n    branches: [narayanan-01-20261201]\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  shifted-root-and-column:\n    if: github.ref == 'refs/heads/narayanan-01-20261201'\n    runs-on: ubuntu-latest\n    timeout-minutes: 45\n    steps:\n      - uses: actions/checkout@v4\n      - name: Record actual revision and exact source\n        run: |\n          git rev-parse HEAD\n          sha256sum Narayanan01.lean Narayanan50CoupledRestoration.lean Narayanan51ShiftedRoot.lean audit/narayanan01/round51_resumed/public_spec.md\n      - uses: leanprover/lean-action@v1\n        with:\n          build: true\n          build-args: Narayanan51ShiftedRoot\n          test: false\n          lint: false\n          use-mathlib-cache: true\n      - name: Fresh compilation and independently frozen exact contracts\n        run: python3 audit/narayanan01/round51_resumed/run_ci.py --output /tmp/narayanan-r51-fresh\n      - name: Replay the one named N=60 complete-ledger control\n        run: python3 audit/narayanan01/round51_resumed/reproduce_witness.py --output /tmp/narayanan-r51-witness\n      - name: Check research notation against frozen exceptions\n        run: python3 audit/narayanan01/round44/notation_lint.py\n      - name: Preserve exact execution receipts\n        if: always()\n        uses: actions/upload-artifact@v4\n        with:\n          name: narayanan-r51-${{ github.sha }}\n          path: |\n            /tmp/narayanan-r51-fresh\n            /tmp/narayanan-r51-witness\n",
+    "title": "narayanan-round51.yml",
+    "modified_date": "2026-12-04T12:37:36Z",
+    "url": "https://github.com/hang4309/open-math-research/blob/9882c517fb5946e292169329d423a19a77a038b0/.github/workflows/narayanan-round51.yml",
+    "display_url": "https://github.com/hang4309/open-math-research/blob/9882c517fb5946e292169329d423a19a77a038b0/.github/workflows/narayanan-round51.yml",
+    "display_title": "narayanan-round51.yml",
+    "structuredContent": {
+      "title": "narayanan-round51.yml",
+      "content": "name: Narayanan round 51 shifted root and full column slack\n\non:\n  push:\n    branches: [narayanan-01-20261201]\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  shifted-root-and-column:\n    if: github.ref == 'refs/heads/narayanan-01-20261201'\n    runs-on: ubuntu-latest\n    timeout-minutes: 45\n    steps:\n      - uses: actions/checkout@v4\n      - name: Record actual revision and exact source\n        run: |\n          git rev-parse HEAD\n          sha256sum Narayanan01.lean Narayanan50CoupledRestoration.lean Narayanan51ShiftedRoot.lean audit/narayanan01/round51_resumed/public_spec.md\n      - uses: leanprover/lean-action@v1\n        with:\n          build: true\n          build-args: Narayanan51ShiftedRoot\n          test: false\n          lint: false\n          use-mathlib-cache: true\n      - name: Fresh compilation and independently frozen exact contracts\n        run: python3 audit/narayanan01/round51_resumed/run_ci.py --output /tmp/narayanan-r51-fresh\n      - name: Replay the one named N=60 complete-ledger control\n        run: python3 audit/narayanan01/round51_resumed/reproduce_witness.py --output /tmp/narayanan-r51-witness\n      - name: Check research notation against frozen exceptions\n        run: python3 audit/narayanan01/round44/notation_lint.py\n      - name: Preserve exact execution receipts\n        if: always()\n        uses: actions/upload-artifact@v4\n        with:\n          name: narayanan-r51-${{ github.sha }}\n          path: |\n            /tmp/narayanan-r51-fresh\n            /tmp/narayanan-r51-witness\n",
+      "display_url": "https://github.com/hang4309/open-math-research/blob/9882c517fb5946e292169329d423a19a77a038b0/.github/workflows/narayanan-round51.yml"
+    }
+  },
+  "isError": false
+}

@@ -1,0 +1,13 @@
+{
+  "attempted_contents_API": [
+    "038_frozen_complete_sources.envelope.json",
+    "039_frozen_inverse_slots.envelope.json"
+  ],
+  "attempted_blob_API": [
+    "041_complete_blob.envelope.json",
+    "042_inverse_blob.envelope.json"
+  ],
+  "results": "All four binary-source fetches rejected by documented UTF-8-only generic GitHub Fetch transport; no contents received.",
+  "comparison_method": "Use exact git show target-commit:path bytes, verify their Git blob SHA1 against independently fetched directory entries at that same remote commit, then compare actual artifact bytes and decompressed content.",
+  "effect_on_mathematical_or_CI_result": "None; source identity is content-addressed, verified against remote directory, and the actual workflow artifact was downloaded successfully."
+}

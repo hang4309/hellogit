@@ -1,0 +1,22 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "content": "import Narayanan50CoupledRestoration\nimport Mathlib.Data.ZMod.Basic\n\n/-!\nIndependently written mathematical definitions from the public specification\n8e31cd0c226523ef7458d358eeaba61a7a6d676bb95b6f0ad68445255a0f5e1d.\nWritten before any implementation of Narayanan51ShiftedRoot was inspected.\n-/\n\nnamespace Narayanan51IndependentSpec\n\nopen scoped BigOperators\n\nnoncomputable def ordinaryTriples {n : ℕ} [NeZero n]\n    (C : Finset (ZMod n)) : Finset (ZMod n) := by\n  classical\n  exact Finset.univ.filter (fun i => i ∉ C ∧ i - 1 ∉ C ∧ i + 1 ∉ C)\n\nnoncomputable def normalizedLoad {I : Type*} [DecidableEq I]\n    (S : Finset I) (w W : I → ℝ) : ℝ :=\n  ∑ i ∈ S, w i / W i\n\nnoncomputable def addedLoad {I : Type*} [DecidableEq I]\n    (S : Finset I) (d : I → ℝ) : ℝ :=\n  ∑ i ∈ S, d i\n\nnoncomputable def completeSlack {I : Type*} [DecidableEq I]\n    (S : Finset I) (w W : I → ℝ) : ℝ :=\n  (1 - ∑ i ∈ S, w i) + ∑ i ∈ S, w i * (1 - 1 / W i)\n\nnoncomputable def kappa (L : ℝ) : ℝ := (6 * L - 78) / (5 * L)\n\nnoncomputable def alpha (L : ℝ) : ℝ := 8 / (L - 25)\n\nnoncomputable def margin (L : ℝ) : ℝ :=\n  (L ^ 2 - 143 * L + 1950) / ((6 * L - 78) * (L - 25))\n\nend Narayanan51IndependentSpec\n",
+    "title": "IndependentDefinitions.lean",
+    "modified_date": "2026-12-04T12:37:36Z",
+    "url": "https://github.com/hang4309/open-math-research/blob/9882c517fb5946e292169329d423a19a77a038b0/audit/narayanan01/round51_resumed/formal_audit/new_contract/IndependentDefinitions.lean",
+    "display_url": "https://github.com/hang4309/open-math-research/blob/9882c517fb5946e292169329d423a19a77a038b0/audit/narayanan01/round51_resumed/formal_audit/new_contract/IndependentDefinitions.lean",
+    "display_title": "IndependentDefinitions.lean",
+    "structuredContent": {
+      "title": "IndependentDefinitions.lean",
+      "content": "import Narayanan50CoupledRestoration\nimport Mathlib.Data.ZMod.Basic\n\n/-!\nIndependently written mathematical definitions from the public specification\n8e31cd0c226523ef7458d358eeaba61a7a6d676bb95b6f0ad68445255a0f5e1d.\nWritten before any implementation of Narayanan51ShiftedRoot was inspected.\n-/\n\nnamespace Narayanan51IndependentSpec\n\nopen scoped BigOperators\n\nnoncomputable def ordinaryTriples {n : ℕ} [NeZero n]\n    (C : Finset (ZMod n)) : Finset (ZMod n) := by\n  classical\n  exact Finset.univ.filter (fun i => i ∉ C ∧ i - 1 ∉ C ∧ i + 1 ∉ C)\n\nnoncomputable def normalizedLoad {I : Type*} [DecidableEq I]\n    (S : Finset I) (w W : I → ℝ) : ℝ :=\n  ∑ i ∈ S, w i / W i\n\nnoncomputable def addedLoad {I : Type*} [DecidableEq I]\n    (S : Finset I) (d : I → ℝ) : ℝ :=\n  ∑ i ∈ S, d i\n\nnoncomputable def completeSlack {I : Type*} [DecidableEq I]\n    (S : Finset I) (w W : I → ℝ) : ℝ :=\n  (1 - ∑ i ∈ S, w i) + ∑ i ∈ S, w i * (1 - 1 / W i)\n\nnoncomputable def kappa (L : ℝ) : ℝ := (6 * L - 78) / (5 * L)\n\nnoncomputable def alpha (L : ℝ) : ℝ := 8 / (L - 25)\n\nnoncomputable def margin (L : ℝ) : ℝ :=\n  (L ^ 2 - 143 * L + 1950) / ((6 * L - 78) * (L - 25))\n\nend Narayanan51IndependentSpec\n",
+      "display_url": "https://github.com/hang4309/open-math-research/blob/9882c517fb5946e292169329d423a19a77a038b0/audit/narayanan01/round51_resumed/formal_audit/new_contract/IndependentDefinitions.lean"
+    }
+  },
+  "isError": false
+}

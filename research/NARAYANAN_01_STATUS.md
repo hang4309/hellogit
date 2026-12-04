@@ -5,6 +5,11 @@ The strict shifted-root checkpoint was published first at
 342bd92dd00871d880482a2ad67ae71cb1bcff34, with all seven exact-commit
 push workflows successful. Final proof/CI evidence is indexed in the
 [R51 evidence directory](../audit/narayanan01/round51_resumed/README.md).
+The complete continuation was published and read back at
+9882c517fb5946e292169329d423a19a77a038b0. All eight push workflows on
+that exact SHA succeeded, including the new R51 fresh compilation and
+single-control replay. The evidence-only continuation leaves the frozen
+manuscript and new Lean source unchanged.
 
 The graph is exactly R50+x with x's core neighborhood {0,5,10}. The
 supplied coupled row has two T10 and two V10 pool edges, zero borrow-79

@@ -11,6 +11,13 @@ and [exact CI inventory](audit/narayanan01/round51_resumed/checkpoint_ci.json).
 Read the current remote HEAD and its own CI rather than assuming the
 checkpoint remains the latest revision.
 
+The full reviewed continuation was published and independently read back at
+[9882c517fb5946e292169329d423a19a77a038b0](https://github.com/hang4309/open-math-research/commit/9882c517fb5946e292169329d423a19a77a038b0).
+All EIGHT exact-SHA push workflows succeeded, including the new R51 run
+[47335992747](https://github.com/hang4309/open-math-research/actions/runs/47335992747).
+See section 51.6 for the proof/readback/CI binding. The later evidence-only
+seal preserves the reviewed manuscript and new Lean source byte for byte.
+
 Fixed target: arbitrary n>=1 simple undirected G, symmetric 0/1,
 per(I+Adj(G))>=H(G), directed Hamilton vertex permutations, reversals
 separate, no closing edge, F=complement. **The main conjecture is OPEN.**
@@ -180,6 +187,37 @@ are explicit in the archive README.
 Main and CRIM remain unchanged. PR #5 was directly read as open, Draft,
 unmerged, on its CRIM branch. No issue reply/closure, merge, promotion,
 reset or force push was made.
+
+## 51.6 Actual proof publication and remote CI
+
+The proof commit is 9882c517fb5946e292169329d423a19a77a038b0,
+tree bcab01b60d2440ccb3681828e71d9ea99314a16d,
+parent 342bd92dd00871d880482a2ad67ae71cb1bcff34.
+Both GitHub API readback and an independent Git fetch confirmed that tree.
+The frozen manuscript hash is
+957db9e1c6169cb557e3fc872f0e0587439acc9dd5b1c035fdff10e3f61a4b9e.
+
+The [publication receipt](audit/narayanan01/round51_resumed/proof_publication.json)
+and [exact eight-run CI inventory](audit/narayanan01/round51_resumed/proof_ci.json)
+record the real run heads and jobs. All eight push workflows completed
+successfully on that proof SHA. The new R51 workflow runs explicit fresh
+R50/R51/independent-definition/adapter compilation in empty project-object
+storage, excludes the current project's build cache, and checks six frozen
+input hashes before the accepted 28-closure gate. Dependency caches are
+allowed. Inherited workflow success is not relabeled as fresh compilation.
+The [independent remote CI audit](audit/narayanan01/round51_resumed/formal_audit/publication_ci_review/REPORT.md)
+downloaded the exact run's artifact and verified all command/output hashes,
+28 standard-only closures, actual cache exclusion and all four decompressed
+replay ledgers. Its raw logs, text receipts and hashed archive-member manifest
+are committed; compiled objects and temporary transport URLs are excluded.
+
+The named N=60 replay remains a single finite diagnostic. The
+[remote archive readback](audit/narayanan01/round51_resumed/archive_remote_readback.json)
+verified every one of the 27 fetched archive parts and all 395 original
+files against the manifest, without executing the old alternative graphs.
+The final issue refresh still found #27 latest, with no body or comment
+updates. Main and the CRIM branch retained their original SHAs; PR #5 was
+again read as open, Draft and unmerged.
 
 ## 51.7 FIRST unclosed obligation
 
