@@ -199,16 +199,18 @@ gives the one combined row-loss bound
 No active support, tour, direction or pool receives another copy of the
 same row loss. The total number k of core vertices in the THREE retained
 actual C4s is an invariant of this long row. At least four further core
-vertices lie in a pool deletion matching, so Q has at most 8-k core
-positions. If b_s is its actual number of core vertices, the number g_s
-of ordinary Q vertices whose two cyclic neighbors are ordinary satisfies
+vertices lie in a pool deletion matching, so an actually affected row
+must have k<=8 and Q has at most 8-k core positions. If k>8, no pool
+matching can exist and the row has zero loss, so it is left unchanged.
+If b_s is the actual number of core vertices of Q, the number g_s of
+ordinary Q vertices whose two cyclic neighbors are ordinary satisfies
 
     g_s >= e-1-3 b_s,
     g_s >= e-25  if k=0,
     g_s >= e-22  if k=1,
-    g_s >= e-19  if k>=2.
+    g_s >= e-19  if 2<=k<=8.
 
-All are positive for e>=28. Borrow every actual matching pair at every
+All active-row bounds are positive for e>=28. Borrow every actual matching pair at every
 such root, with both patterns and both directions. These are 4m g_s
 distinct legal exits. An ordinary root sees all remaining matching
 endpoints, so none is an R25 pool. Distribute the ONE ell_s uniformly
