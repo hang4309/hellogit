@@ -1,3 +1,17 @@
+# ROUND52 current checkpoint — 2026-12-04
+
+An independently reviewed new auxiliary source-union theorem on the exact
+R50+x graph adds every original R25 core-C5 source with one actual C4 and
+four actual even circles of lengths at least 190, retaining ALL originally
+qualified R21 rows and the existing R51 union. Short pool inverses fail
+original K; unchanged short receiver directions retain full W. One combined
+long-row loss fits the actual long raw-slot normalization surplus.
+See [ROUND52](NARAYANAN_01_ROUND52.md) and [HANDOFF](../HANDOFF.md).
+The arbitrary-n main conjecture is OPEN. This early checkpoint makes no
+new R52 Lean/CI claim; the next short-positive-loss profile is under review.
+
+---
+
 # ROUND51 resumed live status — 2026-12-04 (UTC+8)
 
 Actual initial remote HEAD: fdd33b81fcf151e9174118bbe93706e3501a25a8.

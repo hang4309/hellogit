@@ -1,0 +1,294 @@
+{
+  "created_utc": "2026-12-04T13:15:35.619037+00:00",
+  "role": "Read-only R52 initial contract/environment intake; no implementation, source compilation, witness replay, workflow mutation or commit.",
+  "git_head": "fccb4745e281890f633c8ed183102ac2fa7dbec9",
+  "source_sha256": {
+    "Narayanan01.lean": "7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9",
+    "Narayanan50CoupledRestoration.lean": "33f9219e738025636eef088a2c17fbb5e99e22ce9401c6d1afef6b6bf7522c19",
+    "Narayanan51ShiftedRoot.lean": "c32e7e37bcfebb070dbbabbf6624df4e3a65a483f7d0805fc54e64da397be28d",
+    "lakefile.lean": "1eb425f7846025e5803e4cb6208d22ca1c3b26be851781f3ff1b27b0d6e4a4d7",
+    "lake-manifest.json": "3837846c821d2c9c1497a26a6c047801c314e6e41ff255e1c1858c27f7092249",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "research/NARAYANAN_01_ROUND21.md": "32d36e812c8459f394f013cad0dae6d17d09833884f46c6b4e6d1185b226d25c",
+    "research/NARAYANAN_01_ROUND25.md": "fe4d83b02653843b5836b34bbf829b78f066acd35deefc0bab1f28e274cf703d",
+    "research/NARAYANAN_01_ROUND36.md": "fee706fcdc15583e79548846d4e54c6d4222935cace7e763a93a5e86b698196a",
+    "research/NARAYANAN_01_ROUND51.md": "957db9e1c6169cb557e3fc872f0e0587439acc9dd5b1c035fdff10e3f61a4b9e",
+    "audit/narayanan01/round51_resumed/run_ci.py": "b7f46f1bf789ef95b4de13ce5ebdb964a668e38b89041c2570ae8ad1b8afd54b"
+  },
+  "existing_r51_remote_success": {
+    "run": {
+      "id": 47335992747,
+      "head_sha": "9882c517fb5946e292169329d423a19a77a038b0",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "html_url": "https://github.com/hang4309/open-math-research/actions/runs/47335992747"
+    },
+    "job": {
+      "id": 145051370771,
+      "run_id": 47335992747,
+      "head_sha": "9882c517fb5946e292169329d423a19a77a038b0",
+      "name": "shifted-root-and-column",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "job_steps": [
+      {
+        "name": "Set up job",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "conclusion": "success"
+      },
+      {
+        "name": "Record actual revision and exact source",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run leanprover/lean-action@v1",
+        "conclusion": "success"
+      },
+      {
+        "name": "Fresh compilation and independently frozen exact contracts",
+        "conclusion": "success"
+      },
+      {
+        "name": "Replay the one named N=60 complete-ledger control",
+        "conclusion": "success"
+      },
+      {
+        "name": "Check research notation against frozen exceptions",
+        "conclusion": "success"
+      },
+      {
+        "name": "Preserve exact execution receipts",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "conclusion": "success"
+      }
+    ],
+    "artifact": {
+      "id": 15840603882,
+      "name": "narayanan-r51-9882c517fb5946e292169329d423a19a77a038b0",
+      "size_in_bytes": 841241,
+      "digest": "sha256:4ef12cfd80cd61ccff080880ce4db433795b4e49511cbedb31932baa411192d2",
+      "workflow_run": {
+        "id": 47335992747,
+        "repository_id": 1114841640,
+        "head_repository_id": 1114841640,
+        "head_branch": "narayanan-01-20261201",
+        "head_sha": "9882c517fb5946e292169329d423a19a77a038b0"
+      }
+    },
+    "fresh_receipt_sha256": "425fee541f3cc47c38c5cc39ac1094d2b512876d4412333697053fc56ee3ec18",
+    "fresh_receipt_git_head": "9882c517fb5946e292169329d423a19a77a038b0",
+    "passed": true,
+    "project_objects_initially_empty": true,
+    "commands": [
+      {
+        "name": "01_r50",
+        "returncode": 0
+      },
+      {
+        "name": "02_r51",
+        "returncode": 0
+      },
+      {
+        "name": "03_definitions",
+        "returncode": 0
+      },
+      {
+        "name": "04_contract",
+        "returncode": 0
+      },
+      {
+        "name": "05_axiom_gate",
+        "returncode": 0
+      }
+    ],
+    "removed_project_build_paths": [
+      "/home/runner/work/open-math-research/open-math-research/.lake/build/lib/lean"
+    ],
+    "source_bindings": {
+      "Narayanan50CoupledRestoration.lean": {
+        "expected": "33f9219e738025636eef088a2c17fbb5e99e22ce9401c6d1afef6b6bf7522c19",
+        "actual": "33f9219e738025636eef088a2c17fbb5e99e22ce9401c6d1afef6b6bf7522c19",
+        "matches": true
+      },
+      "Narayanan51ShiftedRoot.lean": {
+        "expected": "c32e7e37bcfebb070dbbabbf6624df4e3a65a483f7d0805fc54e64da397be28d",
+        "actual": "c32e7e37bcfebb070dbbabbf6624df4e3a65a483f7d0805fc54e64da397be28d",
+        "matches": true
+      },
+      "audit/narayanan01/round51_resumed/formal_audit/new_contract/IndependentDefinitions.lean": {
+        "expected": "8e82c0975824868fdc5c4ad6f1c3987fcaa2aeef444b4a6d81a21e5bc9217631",
+        "actual": "8e82c0975824868fdc5c4ad6f1c3987fcaa2aeef444b4a6d81a21e5bc9217631",
+        "matches": true
+      },
+      "audit/narayanan01/round51_resumed/formal_audit/new_contract/FrozenContractAdapter.lean": {
+        "expected": "e2ea052bbd893af2cd87f68dac481c472d5da4f15de46085d1d9bf9b1e231ac8",
+        "actual": "e2ea052bbd893af2cd87f68dac481c472d5da4f15de46085d1d9bf9b1e231ac8",
+        "matches": true
+      }
+    },
+    "frozen_bindings": {
+      "audit/narayanan01/round51_resumed/formal_audit/new_contract/public_spec_approved.md": {
+        "expected": "8e31cd0c226523ef7458d358eeaba61a7a6d676bb95b6f0ad68445255a0f5e1d",
+        "actual": "8e31cd0c226523ef7458d358eeaba61a7a6d676bb95b6f0ad68445255a0f5e1d",
+        "matches": true
+      },
+      "audit/narayanan01/round51_resumed/formal_audit/new_contract/IndependentDefinitions.lean": {
+        "expected": "8e82c0975824868fdc5c4ad6f1c3987fcaa2aeef444b4a6d81a21e5bc9217631",
+        "actual": "8e82c0975824868fdc5c4ad6f1c3987fcaa2aeef444b4a6d81a21e5bc9217631",
+        "matches": true
+      },
+      "audit/narayanan01/round51_resumed/formal_audit/new_contract/FrozenContract.lean": {
+        "expected": "efbc6dee3328b067e66b241baae23088c2301a126e5f052170f988c8bb9227c3",
+        "actual": "efbc6dee3328b067e66b241baae23088c2301a126e5f052170f988c8bb9227c3",
+        "matches": true
+      },
+      "audit/narayanan01/round51_resumed/formal_audit/new_contract/check_axioms.py": {
+        "expected": "b9f5eed2742d04fc22e93814a173504552553063b3c588443607ceee03cfcfb2",
+        "actual": "b9f5eed2742d04fc22e93814a173504552553063b3c588443607ceee03cfcfb2",
+        "matches": true
+      },
+      "audit/narayanan01/round51_resumed/public_spec.md": {
+        "expected": "8e31cd0c226523ef7458d358eeaba61a7a6d676bb95b6f0ad68445255a0f5e1d",
+        "actual": "8e31cd0c226523ef7458d358eeaba61a7a6d676bb95b6f0ad68445255a0f5e1d",
+        "matches": true
+      },
+      "audit/narayanan01/round51_resumed/formal_audit/new_contract/FrozenContractAdapter.lean": {
+        "expected": "e2ea052bbd893af2cd87f68dac481c472d5da4f15de46085d1d9bf9b1e231ac8",
+        "actual": "e2ea052bbd893af2cd87f68dac481c472d5da4f15de46085d1d9bf9b1e231ac8",
+        "matches": true
+      }
+    },
+    "axiom_record": {
+      "compiler_returncode": 0,
+      "stdout_sha256": "59c3e0de13b4972e5897a333515d102631e5fd6dad0963461f7e2efdf499e791",
+      "expected_closure_count": 28,
+      "actual_closure_count": 28,
+      "missing_closures": [],
+      "unexpected_closures": [],
+      "duplicate_closures": [],
+      "unexpected_axioms": {},
+      "passed": true
+    },
+    "axioms_seen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "scope": "Fresh R50/R51 local finite algebra contracts; no encoded graph theorem"
+  },
+  "environment": {
+    "path_lean": null,
+    "path_lake": null,
+    "path_elan": null,
+    "current_checkout_lake_exists": false,
+    "lean_binary": "/workspace/scratch/b2c15bdc70ea/toolchain/lean-4.36.0-linux/bin/lean",
+    "version_observed": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "dependency_packages": [
+      {
+        "name": "mathlib",
+        "source_path": "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/mathlib",
+        "expected_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "actual_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "revision_matches": true,
+        "build_path": "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/mathlib/.lake/build/lib/lean",
+        "build_exists": true
+      },
+      {
+        "name": "plausible",
+        "source_path": "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/plausible",
+        "expected_revision": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "actual_revision": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "revision_matches": true,
+        "build_path": "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/plausible/.lake/build/lib/lean",
+        "build_exists": true
+      },
+      {
+        "name": "LeanSearchClient",
+        "source_path": "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/LeanSearchClient",
+        "expected_revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "actual_revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "revision_matches": true,
+        "build_path": "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "build_exists": true
+      },
+      {
+        "name": "importGraph",
+        "source_path": "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/importGraph",
+        "expected_revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "actual_revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "revision_matches": true,
+        "build_path": "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/importGraph/.lake/build/lib/lean",
+        "build_exists": true
+      },
+      {
+        "name": "proofwidgets",
+        "source_path": "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/proofwidgets",
+        "expected_revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "actual_revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "revision_matches": true,
+        "build_path": "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/proofwidgets/.lake/build/lib/lean",
+        "build_exists": true
+      },
+      {
+        "name": "aesop",
+        "source_path": "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/aesop",
+        "expected_revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "actual_revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "revision_matches": true,
+        "build_path": "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/aesop/.lake/build/lib/lean",
+        "build_exists": true
+      },
+      {
+        "name": "Qq",
+        "source_path": "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/Qq",
+        "expected_revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "actual_revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "revision_matches": true,
+        "build_path": "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/Qq/.lake/build/lib/lean",
+        "build_exists": true
+      },
+      {
+        "name": "batteries",
+        "source_path": "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/batteries",
+        "expected_revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "actual_revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "revision_matches": true,
+        "build_path": "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/batteries/.lake/build/lib/lean",
+        "build_exists": true
+      },
+      {
+        "name": "Cli",
+        "source_path": "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/Cli",
+        "expected_revision": "50810f72af7618bee62fe9800dc26e806c188703",
+        "actual_revision": "50810f72af7618bee62fe9800dc26e806c188703",
+        "revision_matches": true,
+        "build_path": "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/Cli/.lake/build/lib/lean",
+        "build_exists": false
+      }
+    ],
+    "fresh_source_build_executed": false,
+    "proposed_command_location": "REPORT.md \u00a76"
+  },
+  "scope": {
+    "R51_public_definition_count": 7,
+    "R51_public_theorem_count": 7,
+    "graph_theorem_encoded": false,
+    "main_conjecture_proved": false,
+    "R52_contract_frozen_or_approved_here": false
+  },
+  "all_current_R51_compiled_source_hashes_match_old_artifact": true,
+  "all_current_R51_frozen_hash_gates_match": true,
+  "all_cached_dependency_revisions_match_manifest": true
+}

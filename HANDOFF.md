@@ -1,3 +1,80 @@
+# ROUND52 checkpoint handoff — 2026-12-04 (UTC+8)
+
+Branch: `narayanan-01-20261201`. Actual initial remote HEAD:
+`fccb4745e281890f633c8ed183102ac2fa7dbec9`.
+R51 proof `9882c517fb5946e292169329d423a19a77a038b0` and its exact
+successful CI `47335992747` were directly read; R51 is not redone.
+
+Fixed target: arbitrary n>=1 simple undirected G, symmetric 0/1,
+per(I+Adj(G))>=H(G), directed Hamilton vertex permutations, reversal
+separate, no closing edge, F=complement. **The main conjecture is OPEN.**
+
+## 52.1 First strict new unbounded mixed-profile theorem
+
+On the EXACT R50+x graph, retain ALL original-K-qualified R21 rows.
+The R51 section 14.3 source union can be enlarged simultaneously by
+EVERY original R25 core-C5 source with ONE actual C4 and FOUR actual
+residual even circles of lengths at least 190. No tour, partition,
+direction, or ordinary-only restriction is placed on those circles.
+See [ROUND52 sections 1--7](research/NARAYANAN_01_ROUND52.md).
+
+The complete actual Phi is 2/3+sum L/[2(L-1)]. A pool inverse hitting
+the actual C4 has original K<7/8, hence no qualified short pool loss.
+All affected actual long directions use one combined loss and the
+ordinary-root policy. At every receiver, unchanged short directions
+keep their full original W and their SAME original column. Long
+inverse W is at least k=(9lambda-117)/(8lambda-2); the per-edge
+increment is at most a beta/W with a=8/(lambda-25). The factorization
+(lambda-190)(lambda-14)+231 proves k>1+a. Consequently ALL simultaneous
+repairs fit the actual long normalization slack, with complete
+H,S0,SK,SW and no private type budgets.
+
+Every new-profile receiver has margin at least 77/116820. An explicit
+unbounded family on n=4N+29 vertices, every even N>=190, has genuine
+positive old loss; it is not an empty-pool extension. All four long
+circles grow while C4 stays length four.
+
+Independent review approved the exact first draft's sections 1--7:
+[review](audit/narayanan01/round52/issue_review/R52_DRAFT001_REVIEW.md).
+The [reviewed manuscript snapshot](audit/narayanan01/round52/checkpoint/manuscript_reviewed.md)
+has SHA256 c79cb2e6e9b9e72b37ff7e812dab53c24fcdc3c4ed8ec681261d971a28ae0294.
+The named N=190 independent actual-column check reconstructed 1,528
+distinct originally qualified directions, including all eight actual
+C4 directions of total baseline 2/9 and zero increment. It retained
+all complete source W values and found positive full residual. This
+is one finite control, separate from the all-length analytical proof.
+
+## 52.2 Exact execution status at this early checkpoint
+
+The new R52 Lean contract is still under independent review. No R52
+Lean compilation or remote R52 CI is claimed by this checkpoint.
+R51's earlier successful CI is not renamed as an R52 run. New remote
+publication and CI receipts will be added only after actual readback.
+
+Fresh bodies, embedded addenda, full comment arrays and issue search
+were retrieved for #20--27; all eight have zero comments and #27 is
+still latest. Independent issue verification has identified a stale
+ROUND18 mixed-P C-inverse K=0 argument and a ROUND17 placement phrase;
+precise evidence and verified corrections are being finalized.
+No issue reply or closure is made.
+
+## 52.3 FIRST remaining obligation
+
+Advance profiles with genuine qualified losses THROUGH a short
+circle. The separate candidate ordinary C4 plus one arbitrary long
+circle has a proposed canonical short-row repair and ordinary-root
+long-row repair, now undergoing independent review; it is not yet
+part of this checkpoint theorem. Preserve complete actual W and
+combine every arriving repair on the one physical receiver.
+
+Do not rerun the closed shifted-root family, existing long-circle
+or empty-pool domains, the C6/S_e receiver, or this new C4/four-long
+profile. No deficient full-I cut or necessary R36 relay is proved.
+Main, CRIM and Draft PR #5 remain unchanged; no merge, promotion,
+reset, force push, issue reply or closure.
+
+---
+
 # ROUND51 resumed handoff — 2026-12-04 (UTC+8)
 
 Branch: `narayanan-01-20261201`. Actual initial remote HEAD:
