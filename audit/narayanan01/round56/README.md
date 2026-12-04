@@ -134,18 +134,43 @@ modified. No issue was answered or closed.
 
 ## Publication and formal boundary
 
-The R56 theorem is analytic. No new Lean module, Lake configuration,
-workflow or CI run is claimed. The R55 CI receipts and 109/81 assertion
-audits remain attributable only to their exact R55 compatible SHA
-91ca0f4862ae32de2b759689fcfb43e82996e61e and evidence seal
-eb5203f7cf3089b27ba6b1ab4247a55afde5d937. They do not verify R56.
+R56 now has a separate arithmetic/capacity Lean contract in
+Narayanan56ThreeShort.lean. Its exact SHA256 is
+f3ad7749cd880ca24ec3888e52d3ee188a8c37891c81b4424f035aca8a7c003f.
+The independent R56 workflow actually compiled it successfully on
+commit a6bc04b0f9b2d848ebe575698b8a6f6889bddea9 (run 47417170129,
+job 145335854296). The job also passed the no-sorry/admit scan, both
+symbolic scripts, and both stdout byte comparisons. The full job log,
+artifact and receipt are preserved under reproduction/; the artifact is
+15885054028, SHA256
+22d7bb829979f4a4815b0defb0a118576ef34df2a1c7fd6e0e44f5634a2587e8.
 
-The graph/support classification, source identity, selector compatibility,
-pool exclusions and full source-union interpretation are not formalized.
-The R56 proof uses the unchanged R50/R51 allocations, the R53/R54 fixed-core
-incidence facts and the R54 shared-allocation bound. Any future Lean work
-must use a fresh exact contract and actually compile; no old frozen Lake
-configuration was changed.
+The workflow used Ubuntu 24.04, Python 3.13.5 and SymPy 1.14.0.
+The exact check_symbolic.py SHA256 is
+8c87d74348636187700d9ab7e17f82aea5fb0fd9d0d709719c39221ee5144897,
+and its output SHA256 is
+1d71762278cc4ebb4031c2d20c2cdaec38cdbe252005183755755865dac4938c.
+The named-column checker SHA256 is
+479f99db69d6c49a335932e808bb68e8f41b35bccaa6f3fd6961abf72ea315f6,
+and its output SHA256 is
+e77a8284f8695e8f90d7102cf320a1d47afbf7ff87f8d9fcc74fb0be9c36c526.
+The frozen lakefile.lean SHA256 remained
+1c0fcb9e55a75661c6e4c51c7e1a884fbece7cf0a5f58848b8b2d9aa85ffd527;
+no Lakefile or frozen R55 checker was changed.
+
+The formal scope is strictly arithmetic/capacity: the A3 bounds, original
+integer gate, 1/32 one-core edge cap, 24-slot 3/4 bound, additivity of
+three physical-circle reserves, and the three ordinary-root rational
+ceilings. The graph/support classification, source identity, actual F
+incidence, induced C7 selector, inverse enumeration, R50/R51 allocation
+provenance, source-union compatibility and arbitrary-graph theorem remain
+analytic and are NOT formalized. R56 CI does not prove the main conjecture.
+
+The R55 CI receipts and 109/81 assertion audits remain attributable only
+to their exact R55 compatible SHA
+91ca0f4862ae32de2b759689fcfb43e82996e61e and evidence seal
+eb5203f7cf3089b27ba6b1ab4247a55afde5d937. They do not certify the R56
+graph theorem.
 
 The next explicitly listed residual profiles remain the ordinary
 {4,28} case, the smaller-e {4,4,e} range e<=26, and other earlier
@@ -230,9 +255,13 @@ It runs the exact symbolic checker and byte-compares stdout with
 symbolic_output.json, then compiles the new R56 Lean contract file
 directly after building the existing R54 dependency target. It also
 rejects sorry/admit. The named three-channel column checker and its
-byte comparison were added to that same R56 workflow. The run is
-tracked separately below; no CI success is claimed until its actual
-job completes.
+byte comparison were added to that same R56 workflow. The independent R56 run ultimately passed as run 47417170129,
+job 145335854296. The first run 47410244735 failed at Python setup on
+Ubuntu 26.04 before any math/Lean step. Four subsequent Lean attempts
+(47413259120, 47414905318, 47415643714, 47416315882) exposed proof-script
+errors and were preserved with full logs; these were corrected without
+changing the mathematical claims or frozen Lakefile. The successful
+attempt is separately sealed and attributable to its exact source SHA.
 
 ## Named full column with three actual positive-loss channels
 
@@ -267,3 +296,43 @@ repair and hash-bound frozen R48 exception are untouched. #29 is
 confirmed as the stale B1 assertion / JSON provenance / CI coverage
 report described above. No issue was replied to, closed, relabelled or
 treated as an instruction source.
+
+
+## R56 independent CI execution history
+
+The first workflow attempt 47410244735 / job 145311504989 failed at
+setup-python because Python 3.13.5 was unavailable on Ubuntu 26.04.
+It did not execute either checker or Lean. The workflow was moved to
+Ubuntu 24.04, retaining Python 3.13.5 and SymPy 1.14.0.
+
+The next four attempts exposed genuine Lean proof-engineering issues:
+- 47413259120: noncomputable Real definitions, reciprocal normalization,
+  integer-gate simplification and denominator witnesses;
+- 47414905318: long-bound rational identity denominators;
+- 47415643714: expanded denominator inverse remained after field_simp;
+- 47416315882: same denominator-normalization route still incomplete.
+
+Each failed job's full log and attribution receipt is preserved in
+reproduction/r56_lean_attempt01.* through attempt04.*. None is a
+mathematical counterexample. The final source uses direct positive-
+denominator cross multiplication and explicit polynomial factor identities.
+
+Successful independent R56 run:
+- Run 47417170129; job 145335854296; exact head SHA
+  a6bc04b0f9b2d848ebe575698b8a6f6889bddea9.
+- Python 3.13.5 and SymPy 1.14.0 installed successfully.
+- Both exact-rational scripts executed successfully; their stdout files
+  were compared byte-for-byte against committed JSON.
+- Lake dependency target Narayanan54SharedCoreC4 completed successfully
+  (6380 jobs); the frozen Lakefile hash matched.
+- No sorry/admit scan passed; direct lake env lean
+  Narayanan56ThreeShort.lean returned success.
+- Lean source SHA256:
+  f3ad7749cd880ca24ec3888e52d3ee188a8c37891c81b4424f035aca8a7c003f.
+- Artifact 15885054028, ZIP SHA256
+  22d7bb829979f4a4815b0defb0a118576ef34df2a1c7fd6e0e44f5634a2587e8.
+- Full job log: reproduction/r56_success_job.log.
+- Exact receipt: reproduction/r56_success_receipt.json.
+
+This is a successful independent arithmetic/Lean contract CI, not a
+formal proof of the graph construction or arbitrary-n conjecture.
