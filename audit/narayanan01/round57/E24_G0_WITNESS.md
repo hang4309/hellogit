@@ -89,17 +89,69 @@ receives at most beta_Q/W_s, exactly no more than the row's original
 normalized edge weight. This is a valid row-conservation repair for
 the displayed g=0 witness, without any positive g_s assumption.
 
-## What this does and does not show
+## Universal classification of the e=24 zero-g case
 
-It proves that the R52 policy which restores a long row uniformly over
-all ordinary roots with two ordinary cyclic neighbors cannot be extended
-to every e=24 row using only the count g>=e-25: a real qualified row has
-g=0 and positive loss. It also supplies a different, exact safe-root
-repair for this particular matching pattern.
+The displayed row is not an isolated accident. Consider ANY affected
+long old row at e=24. Its matching size is m in {3,4,5,6}. If it has an
+actual active pool, the deletion matching D=M minus {p} consists of
+2(m-1) core endpoints, because the reconstructed R25 support is wholly
+inside the twelve-vertex core. Therefore Q has at most
+    c <= 12-2(m-1) = 14-2m
+core vertices and at least
+    o = 23-c >= 9+2m
+ordinary vertices.
 
-It does NOT prove a simultaneous receiver-column budget for all e=24
-rows. Other qualified rows may have all-core matchings or several
-possible deletion matchings, and their safe exits may collide in the
-same physical columns. No complete receiving-column overload,
-deficient R36 cut, or failure of all legal relays has been established.
-The e=24 whole-profile theorem therefore remains OPEN.
+If g=0, every ordinary run between consecutive core vertices has
+length at most two, so o<=2c<=28-4m. Combining gives
+    9+2m <= 28-4m, hence 6m<=19.
+Since m>=3, necessarily m=3. Then c<=8 and o>=15; o<=2c forces
+c=8 and o=15. The matching M has six endpoints, exactly four core
+and two ordinary. Since an active deletion D must be all-core, its
+borrowed pair p is exactly the unique ordinary-ordinary pair in M.
+Thus EVERY actual e=24 affected row with g=0 has precisely the safe
+matching pattern treated above. Every other affected row has g>=1.
+
+For a g>=1 row, retain the original R52 ordinary exits and the R55
+shared loss bound. Its loss ell_s<=4m beta_Q/W_s is spread over
+4m g exits, so every exit receives at most beta_Q/(g W_s)<=beta_Q/W_s.
+
+For a g=0 row, use the unique ordinary pair p and any ordinary root z.
+Both attachment patterns and both directions are legal, since each
+endpoint of p is ordinary and hence F-adjacent to both Q-neighbors,
+whether those neighbors are core or ordinary. The four exits are
+distinct and non-pool because z is ordinary. Only this p can leave an
+all-core deletion matching; all other deletions leave the ordinary
+pair in D and cannot be R25 pools. By sum_v h_D(v)<=1 and the four
+outcomes per root, the ONE complete loss is at most 4 beta_Q/W_s.
+Spread it over these four safe exits. Again each exit receives at most
+the original edge weight beta_Q/W_s.
+
+Consequently, for EVERY affected e=24 long row, whether g is zero or
+positive, every legal ordinary-root exit gets increment at most its
+own original normalized edge weight. Thus the complete long-column
+increment obeys Delta_p<=L_p, using the same complete set of 2e
+originally-qualified long inverse slots.
+
+At e=24 the original long gate is still strict:
+    kappa(24)=(18*24-234)/(7*24-4)=99/82>1,
+and the complete long baseline is
+    L_p<=24/[6(24-13)]=4/11.
+The unchanged short baseline is C_p<=2/9. Hence every ordinary
+receiving column satisfies
+    H_p+Delta_p<=2/9+2*(4/11)=94/99<1.
+Core-singleton short receivers retain the R52 shared four-slot reserve
+(52.21)--(52.22), which is independent of this long-row restoration.
+The R52 source-union compatibility and all original K/complete-W gates
+are unchanged. This closes the entire ordinary {4,24} source profile.
+
+## Scope
+
+The e=24 argument uses the actual twelve-core count, the actual
+all-core condition for a selected R25 support, the R55 shared
+deletion-matching allocation, and the four legal outputs for an
+ordinary borrowed pair. It is not a finite enumeration and not a
+generic claim about arbitrary matching patterns outside this source
+domain.
+
+The arbitrary-n Narayanan conjecture remains OPEN. The next boundary is
+e=22; the e=24 g=0 classification does not by itself settle it.
