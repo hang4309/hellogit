@@ -243,8 +243,17 @@ kappa(24)=99/82>1. The explicit Q, matching, C4, satellite cover,
 selector and pool are recorded in
 [audit/narayanan01/round57/E24_G0_WITNESS.md](../audit/narayanan01/round57/E24_G0_WITNESS.md).
 
-This only defeats the direct uniform two-ordinary-neighbor exit count.
-It does not show that roots with one core neighbor have no legal
-outputs, that no safe-root policy exists, or that an R36 relay is
-necessary. No complete-column deficit or deficient R36 cut has been
-proved. The e=24 repair remains OPEN.
+The witness also has a row-specific safe-root repair: at z=o_0, borrow
+the same ordinary pair ab. Both patterns and both directions are legal
+because every required cross edge from 10/o_1 to a/b is present in F.
+The four exits are outside every R25 pool because z is ordinary.
+Deleting either core pair 08 or 79 leaves ab in the matching, so only
+p=ab can have pool withdrawals. The R55 shared bound then gives
+ell_s<=4 beta_Q/W_s, exactly restored over those four exits at no more
+than the old edge weight per exit.
+
+This repairs the displayed g=0 row, but not yet the whole e=24 profile:
+a simultaneous receiving-column budget for all rows is still missing.
+Other rows may have all-core matchings or multiple deletion channels
+whose safe exits collide. No complete-column deficit or deficient R36
+cut has been proved. The e=24 whole-profile theorem remains OPEN.
