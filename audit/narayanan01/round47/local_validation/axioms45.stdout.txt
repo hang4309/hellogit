@@ -1,0 +1,15 @@
+Narayanan45RowRestoration.finite_row_restoration.{u_1} {T : Type u_1} [DecidableEq T] [Fintype T] (P A : Finset T)
+  (f lambda : T → ℝ) (c h : ℝ) (hdisjoint : Disjoint P A) (hcard : P.card = A.card) (hpositive : 0 < A.card)
+  (hc : 0 ≤ c) (hh : 0 ≤ h ∧ h ≤ 1) (hlambda : ∀ t ∈ P, 0 ≤ lambda t ∧ lambda t ≤ h)
+  (hfnonnegative : ∀ (t : T), 0 ≤ f t) (hfpool : ∀ t ∈ P, f t = c) :
+  0 ≤ Narayanan45RowRestoration.repairIncrement P A lambda c ∧
+    Narayanan45RowRestoration.repairIncrement P A lambda c ≤ h * c ∧
+      ∑ t ∈ P, lambda t * f t = ↑A.card * Narayanan45RowRestoration.repairIncrement P A lambda c ∧
+        (∀ t ∈ P, Narayanan45RowRestoration.restoredRow P A f lambda c t = (1 - lambda t) * f t) ∧
+          (∀ t ∈ A,
+              Narayanan45RowRestoration.restoredRow P A f lambda c t =
+                f t + Narayanan45RowRestoration.repairIncrement P A lambda c) ∧
+            (∀ t ∉ P, t ∉ A → Narayanan45RowRestoration.restoredRow P A f lambda c t = f t) ∧
+              (∀ (t : T), 0 ≤ Narayanan45RowRestoration.restoredRow P A f lambda c t) ∧
+                ∑ t, Narayanan45RowRestoration.restoredRow P A f lambda c t = ∑ t, f t
+'Narayanan45RowRestoration.finite_row_restoration' depends on axioms: [propext, Classical.choice, Quot.sound]

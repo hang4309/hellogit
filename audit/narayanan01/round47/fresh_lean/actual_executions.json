@@ -1,0 +1,81 @@
+[
+  {
+    "argv": [
+      "lake",
+      "env",
+      "lean",
+      "--help"
+    ],
+    "cwd": "/workspace/scratch/b2c15bdc70ea/open-math-research",
+    "exit_code": 127,
+    "stdout": "",
+    "stderr": "/bin/bash: line 1: lake: command not found\n",
+    "note": "Real initial environment probe before explicit toolchain PATH; no claim of compile failure."
+  },
+  {
+    "name": "version",
+    "argv": [
+      "/workspace/scratch/b2c15bdc70ea/toolchain/lean-4.36.0-linux/bin/lake",
+      "env",
+      "lean",
+      "--version"
+    ],
+    "cwd": "/workspace/scratch/b2c15bdc70ea/open-math-research",
+    "PATH_prepend": "/workspace/scratch/b2c15bdc70ea/toolchain/lean-4.36.0-linux/bin",
+    "environment_overrides": {},
+    "exit_code": 0,
+    "stdout": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)\n",
+    "stderr": ""
+  },
+  {
+    "name": "compile_new_module",
+    "argv": [
+      "/workspace/scratch/b2c15bdc70ea/toolchain/lean-4.36.0-linux/bin/lake",
+      "env",
+      "lean",
+      "--root=/workspace/scratch/b2c15bdc70ea/r47_fresh/lean",
+      "-o",
+      "/workspace/scratch/b2c15bdc70ea/r47_fresh/lean/Narayanan47MatchingExclusivity.olean",
+      "/workspace/scratch/b2c15bdc70ea/r47_fresh/lean/Narayanan47MatchingExclusivity.lean"
+    ],
+    "cwd": "/workspace/scratch/b2c15bdc70ea/open-math-research",
+    "PATH_prepend": "/workspace/scratch/b2c15bdc70ea/toolchain/lean-4.36.0-linux/bin",
+    "environment_overrides": {},
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "read_lean_path",
+    "argv": [
+      "/workspace/scratch/b2c15bdc70ea/toolchain/lean-4.36.0-linux/bin/lake",
+      "env",
+      "printenv",
+      "LEAN_PATH"
+    ],
+    "cwd": "/workspace/scratch/b2c15bdc70ea/open-math-research",
+    "PATH_prepend": "/workspace/scratch/b2c15bdc70ea/toolchain/lean-4.36.0-linux/bin",
+    "environment_overrides": {},
+    "exit_code": 0,
+    "stdout": "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/build/lib/lean:/workspace/scratch/b2c15bdc70ea/toolchain/lean-4.36.0-linux/lib/lean\n",
+    "stderr": ""
+  },
+  {
+    "name": "check_public_types_and_axioms",
+    "argv": [
+      "/workspace/scratch/b2c15bdc70ea/toolchain/lean-4.36.0-linux/bin/lean",
+      "--root=/workspace/scratch/b2c15bdc70ea/r47_fresh/lean",
+      "-o",
+      "/workspace/scratch/b2c15bdc70ea/r47_fresh/lean/FreshTypesAndAxioms.olean",
+      "/workspace/scratch/b2c15bdc70ea/r47_fresh/lean/FreshTypesAndAxioms.lean"
+    ],
+    "cwd": "/workspace/scratch/b2c15bdc70ea/open-math-research",
+    "PATH_prepend": "/workspace/scratch/b2c15bdc70ea/toolchain/lean-4.36.0-linux/bin",
+    "environment_overrides": {
+      "LEAN_PATH": "/workspace/scratch/b2c15bdc70ea/r47_fresh/lean:/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/build/lib/lean:/workspace/scratch/b2c15bdc70ea/toolchain/lean-4.36.0-linux/lib/lean"
+    },
+    "exit_code": 0,
+    "stdout": "def Narayanan47MatchingExclusivity.Active.{u_1} : {V : Type u_1} \u2192\n  [DecidableEq V] \u2192 (Fin 11 \u2192 V) \u2192 Finset (Edge V) \u2192 Finset V \u2192 Kind \u2192 Prop :=\nfun {V} [DecidableEq V] c M Q k => rootVertex c k \u2208 Q \u2227 retainedPair c k \u2208 M \u2227 borrowedPair c k \u2208 M\ndef Narayanan47MatchingExclusivity.Repair.{u_1} : {V : Type u_1} \u2192\n  [DecidableEq V] \u2192 (Fin 11 \u2192 V) \u2192 Finset (Edge V) \u2192 V \u2192 Kind \u2192 Prop :=\nfun {V} [DecidableEq V] c N v k => v = rootVertex c k \u2227 retainedPair c k \u2208 N\n@matching_edges_equal_of_shared : \u2200 {V : Type u_1} [DecidableEq V] (M : Finset (Edge V)),\n  (\u2191M).Pairwise Disjoint \u2192 \u2200 {e f : Edge V}, e \u2208 M \u2192 f \u2208 M \u2192 \u2200 {x : V}, x \u2208 e \u2192 x \u2208 f \u2192 e = f\n@active_type_unique : \u2200 {V : Type u_1} [inst : DecidableEq V] (c : Fin 11 \u2192 V),\n  Function.Injective c \u2192\n    \u2200 (M : Finset (Edge V)),\n      (\u2191M).Pairwise Disjoint \u2192\n        \u2200 (Q : Finset V), Disjoint Q (M.biUnion id) \u2192 \u2200 {k l : Kind}, Active c M Q k \u2192 Active c M Q l \u2192 k = l\n@repair_type_unique : \u2200 {V : Type u_1} [inst : DecidableEq V] (c : Fin 11 \u2192 V),\n  Function.Injective c \u2192\n    \u2200 (N : Finset (Edge V)), (\u2191N).Pairwise Disjoint \u2192 \u2200 (v : V) {k l : Kind}, Repair c N v k \u2192 Repair c N v l \u2192 k = l\n@FreshIndependentR47Check.uniqueActive_under_exact_public_assumptions : \u2200 {V : Type u_1} [inst : DecidableEq V]\n  (c : Fin 11 \u2192 V),\n  Function.Injective c \u2192\n    \u2200 (M : Finset (Finset V)),\n      (\u2191M).Pairwise Disjoint \u2192\n        \u2200 (Q : Finset V),\n          Disjoint Q (M.biUnion id) \u2192\n            \u2200 {k l : Kind},\n              FreshIndependentR47Check.publicActive c M Q k \u2192 FreshIndependentR47Check.publicActive c M Q l \u2192 k = l\n@FreshIndependentR47Check.uniqueRepair_under_exact_public_assumptions : \u2200 {V : Type u_1} [inst : DecidableEq V]\n  (c : Fin 11 \u2192 V),\n  Function.Injective c \u2192\n    \u2200 (N : Finset (Finset V)),\n      (\u2191N).Pairwise Disjoint \u2192\n        \u2200 (v : V) {k l : Kind},\n          FreshIndependentR47Check.publicRepair c N v k \u2192 FreshIndependentR47Check.publicRepair c N v l \u2192 k = l\n'Narayanan47MatchingExclusivity.matching_edges_equal_of_shared' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Narayanan47MatchingExclusivity.active_type_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Narayanan47MatchingExclusivity.repair_type_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FreshIndependentR47Check.uniqueActive_under_exact_public_assumptions' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'FreshIndependentR47Check.uniqueRepair_under_exact_public_assumptions' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+    "stderr": ""
+  }
+]

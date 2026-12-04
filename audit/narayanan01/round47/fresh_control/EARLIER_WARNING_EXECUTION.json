@@ -1,0 +1,20 @@
+{
+  "purpose": "Preserve initial real run before raw string literal correction; the canonical full ledger is only the final executed output.",
+  "initial_execution": {
+    "argv": [
+      "python",
+      "verify_round47.py",
+      "--repo",
+      "/workspace/scratch/b2c15bdc70ea/open-math-research",
+      "--output",
+      "/workspace/scratch/b2c15bdc70ea/r47_fresh/result"
+    ],
+    "cwd": "/workspace/scratch/b2c15bdc70ea/r47_fresh",
+    "exit_code": 0,
+    "stdout": "{\n  \"Delta_combined_increment\": \"2/17\",\n  \"H_all_qualified_normalized_baseline\": \"32/255\",\n  \"S0_structurally_missing_slot_mass\": \"4/5\",\n  \"SK_original_K_disqualification_mass\": \"0/1\",\n  \"SW_whole_row_normalization_release\": \"19/255\",\n  \"changed_actual_directed_rows\": 2,\n  \"final_load\": \"62/255\",\n  \"final_slack\": \"193/255\",\n  \"finite_control_passed\": true,\n  \"formal_inverse_slots\": 20,\n  \"named_column_new_R25_mass\": \"0/1\",\n  \"named_column_withdrawal\": \"0/1\",\n  \"original_K_qualified_actual_directed_rows\": 4,\n  \"original_column_residual_1_minus_H\": \"223/255\",\n  \"residual_identity_verified\": true,\n  \"structurally_legal_actual_directed_rows\": 4\n}\n",
+    "stderr": "/workspace/scratch/b2c15bdc70ea/r47_fresh/verify_round47.py:638: SyntaxWarning: invalid escape sequence '\\q'\n  '$$S_0=16/20=4/5,\\quad S_K=0,$$',\n/workspace/scratch/b2c15bdc70ea/r47_fresh/verify_round47.py:641: SyntaxWarning: invalid escape sequence '\\D'\n  '$$\\Delta=2(1/17)=2/17,\\quad H+\\Delta=62/255,\\quad 1-H-\\Delta=193/255>0.$$', '',\n",
+    "code_snapshot": "/workspace/scratch/b2c15bdc70ea/r47_fresh/pre_warning_verifier.py",
+    "code_sha256": "c36616290ad8e86316e71215d25203fa5d37aaf3038019b0c95a4e7141ae0113"
+  },
+  "correction": "Prefix the two math-string literals with r; no mathematical computation changes."
+}

@@ -1,0 +1,10 @@
+import Narayanan47MatchingExclusivity
+
+#print Narayanan47MatchingExclusivity.Active
+#print Narayanan47MatchingExclusivity.Repair
+#check Narayanan47MatchingExclusivity.matching_edges_equal_of_shared
+#check Narayanan47MatchingExclusivity.active_type_unique
+#check Narayanan47MatchingExclusivity.repair_type_unique
+#print axioms Narayanan47MatchingExclusivity.matching_edges_equal_of_shared
+#print axioms Narayanan47MatchingExclusivity.active_type_unique
+#print axioms Narayanan47MatchingExclusivity.repair_type_unique

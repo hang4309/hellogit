@@ -1,0 +1,33 @@
+/workspace/scratch/b2c15bdc70ea/Narayanan47MatchingExclusivity.lean:25:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.7 ∈ { val := ?m.8, nodup := ?m.9 }
+in the target expression
+  x✝ ∈ { val := ↑Kind.enumList, nodup := Kind.enumList_nodup }
+
+x✝ : Kind
+⊢ x✝ ∈ { val := ↑Kind.enumList, nodup := Kind.enumList_nodup }
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    Kind.enumList_nodup
+  has type
+    Kind.enumList.Nodup
+  but is expected to have type
+    (↑Kind.enumList).Nodup
+  in the application
+    { val := ↑Kind.enumList, nodup := Kind.enumList_nodup }
+/workspace/scratch/b2c15bdc70ea/Narayanan47MatchingExclusivity.lean:65:34: error(lean.invalidField): Invalid field `Pairwise`: The environment does not contain `Finset.Pairwise`, so it is not possible to project the field `Pairwise` from an expression
+  M
+of type `Finset (Edge V)`
+/workspace/scratch/b2c15bdc70ea/Narayanan47MatchingExclusivity.lean:83:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Narayanan47MatchingExclusivity.mate_eq_of_root_eq`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/b2c15bdc70ea/Narayanan47MatchingExclusivity.lean:101:34: error(lean.invalidField): Invalid field `Pairwise`: The environment does not contain `Finset.Pairwise`, so it is not possible to project the field `Pairwise` from an expression
+  N
+of type `Finset (Edge V)`
+/workspace/scratch/b2c15bdc70ea/Narayanan47MatchingExclusivity.lean:118:34: error(lean.invalidField): Invalid field `Pairwise`: The environment does not contain `Finset.Pairwise`, so it is not possible to project the field `Pairwise` from an expression
+  M
+of type `Finset (Edge V)`

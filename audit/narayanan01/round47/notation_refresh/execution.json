@@ -1,0 +1,31 @@
+{
+  "scope": "Live R47 handoff/status/index spacing fixes only. Final reviewed manuscript and every frozen evidence/source byte unchanged. Earlier local_validation notation record predates these live-doc additions.",
+  "steps": [
+    {
+      "label": "before_spacing_fix",
+      "command": [
+        "python3",
+        "audit/narayanan01/round44/notation_lint.py"
+      ],
+      "actual_exit_code": 1,
+      "source_sha256": {
+        "HANDOFF.md": "31e8c0671db7c602f678a2e1eb95948e6ff3e17ac62e9f7e812db1573392c33f",
+        "research/NARAYANAN_01_STATUS.md": "c7b962f5b8a02d3f595abf2e542ebe1dd214ce8ea163aa8f3329c6a2f6427a87",
+        "audit/narayanan01/round47/README.md": "45a715ce33d9f3a99312ed2af2d5361196f9953c6cfb0e849fae33e5ce0eb83b"
+      }
+    },
+    {
+      "label": "after_spacing_fix",
+      "command": [
+        "python3",
+        "audit/narayanan01/round44/notation_lint.py"
+      ],
+      "actual_exit_code": 0,
+      "source_sha256": {
+        "HANDOFF.md": "c984ba5aa0a6525953ba649ba708c22899edae319d7a9208690a50462224e863",
+        "research/NARAYANAN_01_STATUS.md": "f3b6eb056a0ca392e43f6673e9952bf09df006579fcf16e3baa148007b142dd5",
+        "audit/narayanan01/round47/README.md": "11cc3133068b472fdd2495e578eeceafd7075a7b92a6b46929f1097d6cb5b7a4"
+      }
+    }
+  ]
+}

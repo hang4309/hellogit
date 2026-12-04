@@ -1,0 +1,43 @@
+def Narayanan47MatchingExclusivity.Active.{u_1} : {V : Type u_1} →
+  [DecidableEq V] → (Fin 11 → V) → Finset (Edge V) → Finset V → Kind → Prop :=
+fun {V} [DecidableEq V] c M Q k => rootVertex c k ∈ Q ∧ retainedPair c k ∈ M ∧ borrowedPair c k ∈ M
+def Narayanan47MatchingExclusivity.Repair.{u_1} : {V : Type u_1} →
+  [DecidableEq V] → (Fin 11 → V) → Finset (Edge V) → V → Kind → Prop :=
+fun {V} [DecidableEq V] c N v k => v = rootVertex c k ∧ retainedPair c k ∈ N
+@matching_edges_equal_of_shared : ∀ {V : Type u_1} [DecidableEq V] (M : Finset (Edge V)),
+  (↑M).Pairwise Disjoint → ∀ {e f : Edge V}, e ∈ M → f ∈ M → ∀ {x : V}, x ∈ e → x ∈ f → e = f
+@active_type_unique : ∀ {V : Type u_1} [inst : DecidableEq V] (c : Fin 11 → V),
+  Function.Injective c →
+    ∀ (M : Finset (Edge V)),
+      (↑M).Pairwise Disjoint →
+        ∀ (Q : Finset V), Disjoint Q (M.biUnion id) → ∀ {k l : Kind}, Active c M Q k → Active c M Q l → k = l
+@repair_type_unique : ∀ {V : Type u_1} [inst : DecidableEq V] (c : Fin 11 → V),
+  Function.Injective c →
+    ∀ (N : Finset (Edge V)), (↑N).Pairwise Disjoint → ∀ (v : V) {k l : Kind}, Repair c N v k → Repair c N v l → k = l
+@FreshIndependentR47Check.uniqueActive_under_exact_public_assumptions : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (c : Fin 11 → V),
+  Function.Injective c →
+    ∀ (M : Finset (Finset V)),
+      (↑M).Pairwise Disjoint →
+        ∀ (Q : Finset V),
+          Disjoint Q (M.biUnion id) →
+            ∀ {k l : Kind},
+              FreshIndependentR47Check.publicActive c M Q k → FreshIndependentR47Check.publicActive c M Q l → k = l
+@FreshIndependentR47Check.uniqueRepair_under_exact_public_assumptions : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (c : Fin 11 → V),
+  Function.Injective c →
+    ∀ (N : Finset (Finset V)),
+      (↑N).Pairwise Disjoint →
+        ∀ (v : V) {k l : Kind},
+          FreshIndependentR47Check.publicRepair c N v k → FreshIndependentR47Check.publicRepair c N v l → k = l
+'Narayanan47MatchingExclusivity.matching_edges_equal_of_shared' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Narayanan47MatchingExclusivity.active_type_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan47MatchingExclusivity.repair_type_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreshIndependentR47Check.uniqueActive_under_exact_public_assumptions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FreshIndependentR47Check.uniqueRepair_under_exact_public_assumptions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

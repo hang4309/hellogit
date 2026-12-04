@@ -1,18 +1,47 @@
-# ROUND47 first strict checkpoint — 2026-12-04 (UTC+8)
+# ROUND47 live status — 2026-12-04 (UTC+8)
 
-Main arbitrary-n symmetric 0/1 conjecture remains OPEN. Actual base:
-`9bc3a099ed1c1eeab9f0569287d603d32688cc92`.
-Read [ROUND47](NARAYANAN_01_ROUND47.md) and [HANDOFF](../HANDOFF.md).
-The exact +5-8,+7-9,+6-10 graph has four core C7s, two core C5s and four
-satellites; no other long induced odd support. All six original R25 domains
-and all actual residual covers remain; all are nonempty for even q>=2.
-The q>=6 true shared old row has eight actual T/U pool incidences, original
-K=(6q-20)/(q+6) and complete W=(6q-9)/(q+6), without an overload claim.
+The arbitrary-n symmetric 0/1 permanent inequality remains OPEN. H counts
+directed Hamilton vertex orderings, reversal separately. Read
+[ROUND47](NARAYANAN_01_ROUND47.md), [HANDOFF](../HANDOFF.md),
+[the evidence index](../audit/narayanan01/round47/README.md).
+Initial actual HEAD 9bc3a099ed1c1eeab9f0569287d603d32688cc92;
+first strict checkpoint b372de34242cca6473cc848df4ff5b651aa8f1c3 was
+committed/read back before the common-flow continuation.
 
-Common T/U capacity is the next obligation. This first independently
-reviewed checkpoint precedes that proof; no new Lean or CI run is claimed.
-Direct issue refresh confirms unchanged #20–27, no comments or newer issue.
-All old evidence and protected branches/PR remain unchanged.
+STRICT ANALYTIC: the exact +5-8,+7-9,+6-10 carrier, every even q>=2,
+ALL actual residual covers/tours/directions. Complete induced support list:
+four core C7s,T,U and four satellites. Original selector/full-cover conditions
+force one core support plus four satellites. All six groups are nonempty.
+
+ALL original-K-qualified R21 plus ALL original R25 rows have ONE legal
+unit-row/at-most-unit-column table. T/U each use halves at 9,10 with
+support-dependent borrows78,08,45,56. Actual matching endpoints prove
+one active type per old row and one repair type per physical column.
+Complete old loss is restored once; one actual block, at most two old
+directions and four same-circle missing slots give Delta<=S0. Full K/W,
+all unchanged inverses and SK/SW stay in the ledger. The current C7 p=6-10
+case is checked separately with Delta<=(2/3)S0; matching layers then combine.
+
+Unbounded proofs show positive withdrawal is necessary for any direct T/U
+root allocation, and that the old R46 T10 borrow79 really has no legal
+exit on a qualified family. New borrow08 works; its named receiving column
+has positive Delta=2/(6q-7) with strict analytically quantified S0 margin.
+A fresh ONE q=4 control preserves unchanged qualified rows and observes
+H=32/255,Delta=2/17,final slack 193/255. Its published rerun is byte-identical.
+
+New Lean proves the exact finite-matching necessary-signature exclusivity,
+with independent M/N matching premises and no private-column assumption.
+Implementer, root five-target/28-declaration checks and fresh public-spec
+wrapper actually passed. Graph geometry/I/K/W/common capacity is not Lean
+formalized. New research-only CI is prepared; proof-commit remote status
+will be recorded from actual run/job/log results, not inferred locally.
+
+First next obligation: compatible extra support types/blocks sharing one
+actual old row or physical column, beyond this exact carrier. Bound their
+combined loss/increment with full original K/W and one S0+SK+SW account.
+No full-I deficient cut or permanent counterexample is established.
+Issues 20–27 unchanged,comments empty,no new issue; old evidence/main/CRIM/PR5
+remain protected. No merge,promotion,reset,force-push or issue message.
 
 ---
 
