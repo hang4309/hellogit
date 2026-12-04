@@ -18,6 +18,7 @@ jobs:
 
       - name: Record exact R57 sources and frozen Lake input
         run: |
+          set -euo pipefail
           git rev-parse HEAD
           sha256sum Narayanan57OrdinaryC4.lean audit/narayanan01/round57/check_symbolic.py audit/narayanan01/round57/symbolic_output.json lakefile.lean
 
@@ -30,6 +31,7 @@ jobs:
 
       - name: Execute exact committed R57 checker and byte-compare output
         run: |
+          set -euo pipefail
           mkdir -p /tmp/narayanan-r57
           python3 --version | tee /tmp/narayanan-r57/python-version.txt
           python3 -c 'import sympy; print("SymPy", sympy.__version__)' | tee /tmp/narayanan-r57/sympy-version.txt
@@ -49,7 +51,21 @@ jobs:
 
       - name: Compile R56-R58 contracts, self-test source gate, and audit theorem axioms
         run: |
+          set -euo pipefail
           mkdir -p /tmp/narayanan-r57
+          printf 'theorem compile_probe : True := by exact missing_identifier\n' > /tmp/narayanan-r57/compile_probe.lean
+          if lake env lean /tmp/narayanan-r57/compile_probe.lean 2>&1 | tee /tmp/narayanan-r57/compile_probe.log; then
+            echo 'A deliberately invalid Lean source unexpectedly compiled' >&2
+            exit 1
+          fi
+          python3 - <<'PY' > /tmp/narayanan-r57/axiom_reject_probe.log
+          for i in range(31):
+              print(f'theorem probe_{i} axioms: [sorryAx]')
+          PY
+          if python3 audit/narayanan01/round58/verify_axioms.py /tmp/narayanan-r57/axiom_reject_probe.log > /tmp/narayanan-r57/axiom_reject_probe.json; then
+            echo 'A synthetic sorryAx dependency was unexpectedly accepted' >&2
+            exit 1
+          fi
           printf 'theorem sorry_probe : True := by exact sorry\n' > /tmp/narayanan-r57/sorry_probe.lean
           if ! grep -nE '\b(sorry|admit)\b' /tmp/narayanan-r57/sorry_probe.lean; then
             echo 'The sorry/admit gate failed its positive self-test' >&2
