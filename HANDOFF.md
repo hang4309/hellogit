@@ -1,5 +1,116 @@
 # R57 evidence review and seal — 2026-12-05 (UTC+8)
 
+**R57 auxiliary result: ordinary C4 + one actual even circle is now closed for every even e>=24.**
+The arbitrary-n Narayanan conjecture remains **OPEN**.
+
+## R57 exact result
+
+### Even e>=26
+
+The R52.2 ordinary-C4 source-union bound is extended from e>=30 to
+every even e>=26 by replacing its coarse 32m per-edge loss count with
+the R55 shared deletion-matching allocation:
+- for each complete deletion matching D, sum_v h_D(v)<=1;
+- for each fixed borrowed pair and root, at most four distinct actual
+  outputs;
+- grouping by the actual borrowed pair and root gives
+  ell_s<=4m beta_Q/W_s;
+- the original 4m g_s legal ordinary exits remain distinct and outside
+  every R25 pool, with g_s>=e-25;
+- each long edge receives at most the factor 1+1/(e-25).
+
+The complete ordinary receiving-column bound is
+B(e)=2/9 + e(e-24)/(6(e-25)(e-13)).
+Its exact margin is
+(11e^2-460e+4550)/(18(e-25)(e-13))
+=((e-26)(11e-174)+26)/(18(e-25)(e-13))>0
+for every real e>=26. Endpoints: B(26)=8/9 (margin 1/9);
+B(28)=86/135 (margin 49/135).
+
+### Exact e=24 extension
+
+A real e=24 row with g_s=0 exists, so the crude bound g>=e-25
+cannot be used. However, the twelve-core count classifies every
+affected g_s=0 row:
+- m must be 3;
+- Q has exactly eight core and fifteen ordinary vertices;
+- M has four core and two ordinary endpoints;
+- the only deletion leaving an all-core R25 support is the unique
+  ordinary-ordinary pair p.
+
+Borrow p at any ordinary Q root. Both attachment patterns and both
+directions are legal because p's endpoints are ordinary and connect
+to both Q-neighbors. The four outputs are distinct and outside all
+R25 pools. R55 gives ell_s<=4 beta_Q/W_s, so each receives at most
+the original edge weight. Rows with g_s>=1 use the original exits and
+the same per-edge bound. Thus **every e=24 long row** has increment
+at most its original normalized edge weight.
+
+At an ordinary receiver:
+- long original K>=kappa(24)=99/82>1;
+- complete long baseline L<=4/11;
+- unchanged short baseline C<=2/9;
+- total H+Delta<=2/9+2*(4/11)=94/99<1.
+
+The R52 core-singleton short four-slot reserve is unchanged. Therefore
+the entire ordinary {4,24} source profile is closed, not merely the
+explicit g=0 witness.
+
+Full analytic proof:
+research/NARAYANAN_01_ROUND57.md
+Explicit e=24 g=0 row and universal classification/safe-root proof:
+audit/narayanan01/round57/E24_G0_WITNESS.md
+Exact symbolic checker/output:
+audit/narayanan01/round57/check_symbolic.py
+audit/narayanan01/round57/symbolic_output.json
+Exact local Lean contract:
+Narayanan57OrdinaryC4.lean
+Independent workflow:
+.github/workflows/narayanan-round57.yml
+
+## R57 evidence status
+
+Independent R57 workflow run **47430932643** completed successfully
+on commit f3089b8e232130e50918790a82ac4cadc3d15acd:
+- Python 3.13.5 / SymPy 1.14.0 checker passed;
+- exact stdout matched symbolic_output.json byte-for-byte;
+- Lean 4.36.0 dependency build completed (6380 jobs);
+- Narayanan57OrdinaryC4.lean compiled successfully;
+- no sorry/admit; lakefile.lean unchanged.
+
+The later R57 extension adds the exact e=24 scalar to Lean and the
+symbolic checker. Its exact-source CI run **47432502694** is queued
+on the current R57 evidence commit; do not claim the updated e=24
+Lean/checker run succeeded until its job is re-read. The prior
+successful run verifies the e>=26 theorem and shared-loss Lean
+contract; the e=24 graph classification is currently analytic.
+
+## Next remaining obligation: e=22
+
+At e=22 the uniform alpha=1 complete-column estimate is
+2/9+2*(22/[6(22-13)])=28/27>1. This is failure of the current
+uniform bound only, not a counterexample or an actual deficient
+column. Next: find a sharper e=22 actual receiver reserve, a stronger
+safe-root distribution for the g=0 classification, or an actual
+R36 legal common relay with its full capacity/conservation account.
+Do not claim e=22 closed without a complete physical-column ledger.
+
+## Claude issue review and project controls
+
+Claude issues #20 through #29 were read directly, including each issue
+body and available comments/addenda. The independent #29 script
+reproduction and repair are already sealed in R56; #28 remains frozen
+as a correction note. No issue was replied to or closed, and no external
+issue instruction was executed. No later issue was present in the
+reviewed open-issue inventory.
+
+PR #5 remains **Draft**, open and unmerged. No main, CRIM, Lakefile,
+merge, reset, force-push or branch promotion action was performed.
+
+---
+
+# R57 evidence review and seal — 2026-12-05 (UTC+8)
+
 **R57 auxiliary result: ordinary C4 + one actual even circle extends to every even e>=26.**
 The arbitrary-n Narayanan conjecture remains **OPEN**.
 
