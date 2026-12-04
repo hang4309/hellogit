@@ -118,3 +118,16 @@ configuration was changed.
 The next explicitly listed residual profiles remain the ordinary
 {4,28} case, the smaller-e {4,4,e} range e<=26, and other earlier
 excluded short profiles. The new {4,4,4,e>=28} result does not claim them.
+
+
+## R55 CI identity disambiguation
+
+The exact R55 compatible revision 91ca0f4862ae32de2b759689fcfb43e82996e61e
+has R55 run 47397304941 (job 145266146143), completed/success, with
+artifact 15874127064. The inherited R54 run 47397304892 (job
+145266146232) also completed/success, with artifact 15876116675.
+The final R55 evidence-seal commit eb5203f7cf3089b27ba6b1ab4247a55afde5d937
+has run 47399444436 (job 145273582839), completed/success, with artifact
+15876994270. All three run records and artifact metadata were read directly.
+The R55 compatible run and the seal run are distinct; the R54 run is not
+mislabelled as an R55 run. These results do not certify R56.
