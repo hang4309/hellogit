@@ -22,4 +22,3 @@ lean_lib Narayanan51ShiftedRoot
 lean_lib Narayanan52MixedProfiles
 lean_lib Narayanan53CoreC4
 lean_lib Narayanan54SharedCoreC4
-lean_lib Narayanan55TwoShort
