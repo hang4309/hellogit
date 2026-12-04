@@ -1,37 +1,146 @@
-# ROUND45 first checkpoint — 2026-12-04 (UTC+8)
+# ROUND45 handoff — 2026-12-04 (UTC+8)
 
-Research branch: `narayanan-01-20261201`. Initial actual HEAD:
-`eace4a2ad1882f496ea6b1943094408e17736841`. Reread the actual remote HEAD.
+Research branch: `narayanan-01-20261201`. Initial actual remote HEAD was
+`eace4a2ad1882f496ea6b1943094408e17736841`. The first strict geometry/qualified-
+row checkpoint was committed and read back at
+`1d889ba3b104056c60fa9eabfc6c97c95531df0c` BEFORE completing the common proof.
+Always reread the actual remote HEAD before continuing.
+
 Fixed target: arbitrary n>=1 simple undirected G, symmetric 0/1,
 per(I+Adj(G))>=H(G); H counts directed Hamilton vertex orderings,
-reversals separately, F=complement. The main conjecture is OPEN.
+reversal separately, with no last-to-first requirement; F=complement.
+**The main conjecture remains OPEN.** Read [ROUND45](research/NARAYANAN_01_ROUND45.md)
+and [its evidence index](audit/narayanan01/round45/README.md), then original
+R21/R25/R36. Do not redo the already closed disjoint-short-branch common flow.
 
-Read [ROUND45](research/NARAYANAN_01_ROUND45.md) first, then R44 §§5,7–12
-and original R21/R25/R36. Do not repeat the closed disjoint-short-branch theorem.
+## 45.1 Closed common flow on the added-edge graph and arbitrary bipartite closures
 
-STRICT NEW STRUCTURE: adding ONLY edge 5-8 to the triple core gives exactly
-four induced C7 supports: U_B,U_C,U_D,U_X=A union {5,8}, and the four C5
-satellites. R25 uses one core support plus all satellites. Residues are
-O joined to two disjoint edges for B/C, to path 6-5-8-7 for D, and to
-edge 9-10 plus isolated 6,7 for X. The X support has no actual R25 group
-at q=2; all four classes occur for every even q>=4. All actual residual
-even covers/tours/directions remain in scope, without clique replacement.
+Adding ONLY 5-8 to the eleven-vertex triple core produces exactly FOUR
+induced C7 supports: A union 56,78,9-10,58, with A=(0,1,2,3,4), and four
+singly bridged C5 satellites. R25 uses one core C7 plus all satellites, with
+the original lexicographic selector. The ordinary clique O is completely
+joined to the core. All even q>=2 and ALL actual residual even covers,
+tours and directions are covered. The 58 support has no R25 group at q=2;
+no such group is invented.
 
-The actual q=8 different-root row is verified again: roots 6 and 8 share
-D={01,23,45}; r=8,D_Q=52,A=6/5,K=2,W=13/6; each has four legal pool
-outputs. One directed row owns their combined eight-edge loss account.
-This is a classification boundary, not an overload or deficient cut.
+More generally, replace the closures by arbitrary nonempty finite
+J subset B×C, with core edges A, 4-B, 0-C and J only. All vertex parts are
+disjoint; |B|+|C| is even and at least two; q is even and at least two;
+retain the same four satellites and core-before-satellite selector order.
+The induced core long odd supports are exactly A union {b,c}, bc in J.
+The same theorem holds for every actual residual even cover, including the
+possibility that a support has no such cover at small q. Sufficient
+nonempty range: q>=max(4,|B|+|C|-2).
 
-Issues 20–27 bodies/appendices/all comments were reread; bodies unchanged,
-all comments empty, no newer issue found. Prior verified corrections stand;
-no frozen audit bytes or seals changed. R44 final-head research CI run
-47269895598 was reread as success. No R45 Lean/CI execution yet at this checkpoint.
+THE LEGAL NEW ALLOCATION: every new R25 directed row sends 1/3 to each of
+its legal roots 1,2,3. This changes only the choice of flow on original R36
+edges; it changes neither sources nor selector nor allowed pools. Aggregate
+new mass is h=2/3 at each active pool. Keep every original-K-qualified R21
+row with its COMPLETE normalized weights beta/W, including all unchanged
+ancestors. One active old row has only one active root, one support at
+root 1 or 3, and one or two supports at root 2. Its actual cyclic neighbors
+are ordinary. Use the A-only exits: borrow 4b at root 1, 0c at root 3,
+bc at a single root 2, and BOTH 01 and 34 at a double root 2. Counts are
+4/4 or 8/8 pool edges/exits. Combine an old directed row's losses ONCE.
 
-NEXT: independently finish the proposed R36 allocation using roots 1,2,3
-with each new direction assigning 1/3 to each, preserve all actual old rows
-and their complete W, and prove one all-cover column budget. This candidate
-is not yet asserted as a theorem here. Distinguish its result from the old
-uniform seven-root recipe and from the unrestricted I relation or main target.
+All selected exits are outside every pool. At any actual receiving column,
+all selected blocks are either double-zero blocks, or the unique missing
+common pair. The shift j->j+1 injects ALL selected double-zero starts into
+unavailable starts in the same actual circle; no support-private capacity
+is used. With the complete original ledger,
+
+    Delta_t <= (2/3) S_0(t),
+    1-H_t-Delta_t >= (1/3) S_0(t)+S_K(t)+S_W(t) >= 0.
+
+This gives ONE legal simultaneous unit-row/at-most-unit-column table for
+ALL original-qualified R21 plus ALL R25 sources on this specified family.
+That auxiliary union is incomplete for the main permanent inequality.
+The old uniform seven-root allocation is a separate unproved rule.
+
+## 45.2 True different roots, partial activity, and unbounded overlap retained
+
+The exact requested q=8 row has Q=(6,11,8,12,13), M={01,23,45,(14,15)},
+E={(7,16,9,10,17,18)}, plus four satellites. Its roots 6 and 8 share
+D={01,23,45}; r=8,D_Q=52,A=6/5,K=2,W=13/6, with four ACTUAL pool edges
+each. A second real row Q=(6,11,8,7,12,13,14), M={01,23,45,(9,15)},
+E={(10,16,17,18)} has K=18/13,W=3/2 and pool counts 4+2. Thus formal
+signatures need not both be fully live. Local uniform-twin exits give
+at least as many legal exits as actual pool edges; no common-column theorem
+for that uniform recipe is claimed.
+
+Those twin rows have every vertex of A matched, so no output can release
+an active internal root. Their complete normalized old rows are RETAINED;
+they have zero withdrawal under the new legal allocation. For arbitrary J,
+the total number of different-root signatures can be unbounded: a t-leaf
+star with odd t, q=t+3 has an actual row with t roots sharing D and original
+K=4. This does not contradict the active-internal-root bound of two.
+
+## 45.3 Positive withdrawal is analytic, with a complete independent named control
+
+On the new +5-8 graph, for every even N>=56 let q=7N-4 and use six ordinary
+C_N channels plus one mixed C_N. Every group's full seven-root direct
+residual is less than 7/4<2; actual withdrawal is necessary. The active
+pool loads satisfy H>3/4 and lambda>5/9. At a root-2 repair with matching
+{01,34,p_OO} and three separated actual blocks 56,78,9-10, exactly SIX old
+directions increase. B/C rows have r=23,D=16N-108,K=W=(8N-54)/(7N);
+D rows have r=24,D=16N-112,K=W=(8N-56)/(7N). The extra 58 edge is not an
+actual adjacent block in that tour. Uniform analytic bounds give
+
+    0 < Delta <= 2/(7N), S_0=12/(7N), S_0-Delta >= 10/(7N).
+
+The fresh independent N=56 implementation reconstructs the complete repair
+column and twelve actual pool columns, retaining original K and complete W
+on all channels. Actual W>K ancestors occur. Its 4,988 compact block records
+represent 9,976 direction incidences, not distinct graph-order cases.
+The exact repair data are
+
+    H=4966826563/5639668720,
+    Delta=69747472872240832833/14527474034949042156584,
+    final slack=121482237703045448675086647/1060941428772328548695329520>0.
+
+The named controls are evidence; the all-q/all-cover and positive-withdrawal
+claims are proved analytically. No q sweep or enumeration substitutes for proof.
+
+## 45.4 Issues, Lean and actual execution scope
+
+Issues 20–27 were directly reread with all appended text and all comments;
+all bodies match frozen R44 hashes, all comments are empty, and no newer
+issue was found. No new substantive correction was confirmed. R40's A/Phi
+and q=28 threshold correction stands. Frozen audit bytes and seals are not
+modified. The P2 formal-candidate 45/47 wording was corrected before the
+final common theorem: those two blocks cannot both be actually selected.
+
+`Narayanan45RowRestoration.lean` proves the exact equal-size finite-row
+withdrawal/restoration lemma: actual loss sum, derived per-exit cap,
+nonnegative updated entries and equality of complete row sums. It does not
+formalize graph/support/selector classification or the graph-level theorem,
+nor the separate a>d local twin recipe. Original Narayanan01 and R44 source
+bytes, original target statement, dependency revisions and default Main
+are unchanged. Local Lean 4.36.0 built all three explicit targets, and the
+original 11 + R44 12 + R45 1 exact axiom declarations passed the gates.
+Only propext, Classical.choice and Quot.sound occur. Actual outputs/status
+are retained; build module-import warnings are not represented as errors.
+
+Research-branch CI for this new proof is to be observed after publication;
+its actual head/run/job/logs will be recorded in the evidence index. The
+first R45 checkpoint's existing research CI already succeeded, run
+47273629900. That earlier run did not contain the new R45 Lean module.
+
+## 45.5 First unclosed obligation: an actual C5 selector after a same-side edge
+
+Further B-C cross edges are already covered. Add instead the same-side
+edge 7-9 to the current graph. T=(0,8,7,9,10) is an induced C5; at q=2 the
+residual C8=(1,2,3,4,5,6,11,12), plus the four satellite C5s, gives an actual
+original R25 full source selected at T. None of 1,2,3 belongs to T, so the
+present allocation cannot be applied. This is a scope/rule boundary, NOT
+a deficient cut in the complete original I network or a main counterexample.
+
+NEXT: classify the C5/C7 selector and the interacting m=3/m=4 pool layers
+with such same-side edges; find a common legal allocation using full K/W
+and all actual inverse directions, or exhibit the first genuine residual
+obstruction. General F, original K<1 rows, k=3 layers, other negative source
+classes and unhandled nonempty residual paths remain open. No main/CRIM/PR5
+edit, merge, promotion, reset, force-push, issue reply or issue closure.
 
 ---
 

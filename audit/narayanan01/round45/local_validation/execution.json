@@ -1,0 +1,97 @@
+{
+  "cwd": "/workspace/scratch/b2c15bdc70ea/open-math-research",
+  "git_head_before_run": "eace4a2ad1882f496ea6b1943094408e17736841",
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "source_sha256": {
+    "Narayanan01.lean": "7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9",
+    "Narayanan44RootWord.lean": "8add3c2e212541d4a206eacb403c00dee5d9bd16ee964d9f08f989fcc7df7de8",
+    "Narayanan45RowRestoration.lean": "685751d564150a2a6ec107f55acacf58e20164bbbd8cc98a0fcf0a72dd65ec19",
+    "lakefile.lean": "188a7c7304d6c0e0cd93c6512d28b2add4ebff1466f383942a69ea927c744a97",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "lake-manifest.json": "3837846c821d2c9c1497a26a6c047801c314e6e41ff255e1c1858c27f7092249"
+  },
+  "steps": [
+    {
+      "label": "build",
+      "command": [
+        "lake",
+        "build",
+        "Narayanan01",
+        "Narayanan44RootWord",
+        "Narayanan45RowRestoration"
+      ],
+      "started_utc": "2026-12-04T05:41:50.779944+00:00",
+      "finished_utc": "2026-12-04T05:42:02.672045+00:00",
+      "returncode": 0
+    },
+    {
+      "label": "notation",
+      "command": [
+        "python3",
+        "audit/narayanan01/round44/notation_lint.py"
+      ],
+      "started_utc": "2026-12-04T05:42:02.672412+00:00",
+      "finished_utc": "2026-12-04T05:42:02.944097+00:00",
+      "returncode": 0
+    },
+    {
+      "label": "axioms01",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "audit/narayanan01/lean_axioms.lean"
+      ],
+      "started_utc": "2026-12-04T05:42:02.944460+00:00",
+      "finished_utc": "2026-12-04T05:42:04.679866+00:00",
+      "returncode": 0
+    },
+    {
+      "label": "axioms44",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "audit/narayanan01/round44/lean_axioms.lean"
+      ],
+      "started_utc": "2026-12-04T05:42:04.680311+00:00",
+      "finished_utc": "2026-12-04T05:42:06.308705+00:00",
+      "returncode": 0
+    },
+    {
+      "label": "axioms45",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "audit/narayanan01/round45/lean_axioms.lean"
+      ],
+      "started_utc": "2026-12-04T05:42:06.309456+00:00",
+      "finished_utc": "2026-12-04T05:42:08.508312+00:00",
+      "returncode": 0
+    },
+    {
+      "label": "gate44",
+      "command": [
+        "python3",
+        "audit/narayanan01/round44/check_lean_axioms.py",
+        "/workspace/scratch/b2c15bdc70ea/r45_local_validation_run1/axioms01.stdout.txt",
+        "/workspace/scratch/b2c15bdc70ea/r45_local_validation_run1/axioms44.stdout.txt"
+      ],
+      "started_utc": "2026-12-04T05:42:08.508757+00:00",
+      "finished_utc": "2026-12-04T05:42:08.532506+00:00",
+      "returncode": 0
+    },
+    {
+      "label": "gate45",
+      "command": [
+        "python3",
+        "audit/narayanan01/round45/check_lean_axioms.py",
+        "/workspace/scratch/b2c15bdc70ea/r45_local_validation_run1/axioms45.stdout.txt"
+      ],
+      "started_utc": "2026-12-04T05:42:08.532782+00:00",
+      "finished_utc": "2026-12-04T05:42:08.555332+00:00",
+      "returncode": 0
+    }
+  ]
+}

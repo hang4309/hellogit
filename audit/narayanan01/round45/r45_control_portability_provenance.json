@@ -1,0 +1,13 @@
+{
+  "change_scope": "Only two optional provenance SHA256 reads in the result dictionary; missing sibling draft files now emit JSON null. No mathematical code changed.",
+  "old_source_sha256": "0d31be9327554f3e8f499fa9ace44e5edc9867a7c8e8fdb5aae1aa32112d36e9",
+  "new_source_sha256": "711a37f14401d60216a958e11899f46bde3f76347a1e17a4b066de845a8129e4",
+  "exact_unified_diff": "--- old/r45_independent_review_control.py\n+++ new/r45_independent_review_control.py\n@@ -168,4 +168,4 @@\n     'scope': 'One fixed 11-vertex core; one fixed matching-placeholder core; one named actual q=8 row. No q/order sweep.',\n-    'root_draft_sha256_at_run': sha256(ROOT_DRAFT.read_bytes()).hexdigest(),\n-    'geometry_draft_sha256_at_run': sha256(GEOMETRY_DRAFT.read_bytes()).hexdigest(),\n+    'root_draft_sha256_at_run': sha256(ROOT_DRAFT.read_bytes()).hexdigest() if ROOT_DRAFT.is_file() else None,\n+    'geometry_draft_sha256_at_run': sha256(GEOMETRY_DRAFT.read_bytes()).hexdigest() if GEOMETRY_DRAFT.is_file() else None,\n     'induced_odd_core_supports': induced,\n",
+  "portable_execution_directory": "r45_independent_control_portable_run",
+  "portable_execution_sha256": "e7a550ebb240bcf9fa88af4f1af027f49c973cef567b45e53f1d036d50562b0a",
+  "prior_retained_rerun_hashes_unchanged": {
+    "execution.json": "47052aa04788e2f13962d32dfe05d16e1a276618d78d32f0c0620d33c57e09f0",
+    "stdout.json": "9d135b9dc27a17df159bbd137171c486e81a76d82d0c0d3dccd4b9d3a011cd98",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

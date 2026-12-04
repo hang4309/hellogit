@@ -11,3 +11,4 @@ require mathlib from git
 -- Research-only targets; the existing Main target is unchanged.
 lean_lib Narayanan01
 lean_lib Narayanan44RootWord
+lean_lib Narayanan45RowRestoration

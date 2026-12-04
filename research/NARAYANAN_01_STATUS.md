@@ -1,16 +1,59 @@
-# ROUND45 first checkpoint status — 2026-12-04 (UTC+8)
+# ROUND45 live status — 2026-12-04 (UTC+8)
 
-Read [ROUND45](NARAYANAN_01_ROUND45.md) and HANDOFF first. The exact
-cross-edge carrier has four core C7s, four satellite C5s, three different
-residual graph types, and no U_X R25 group when q=2. The actual q=8 row
-has two different live roots sharing D, with K=2 and complete W=13/6.
-A three-internal-root common-flow candidate is under independent review.
-The arbitrary-n symmetric 0/1 conjecture remains OPEN. No R45 Lean/CI run
-has yet completed. Old frozen evidence is unchanged.
+The arbitrary-n symmetric 0/1 conjecture per(I+Adj(G))>=H(G) remains OPEN.
+H counts directed Hamilton vertex orderings, reversal separately.
+Read [ROUND45](NARAYANAN_01_ROUND45.md), [HANDOFF](../HANDOFF.md), and
+[the evidence index](../audit/narayanan01/round45/README.md).
+The first strict checkpoint was committed/read back at
+`1d889ba3b104056c60fa9eabfc6c97c95531df0c` before continuing the proof.
+
+STRICT ANALYTIC: on the +5-8 cross-edge carrier, and more generally arbitrary
+finite bipartite closure incidence J, ALL original-K-qualified R21 rows and
+ALL R25 rows admit ONE common legal unit-row/at-most-unit-column table.
+Every even q>=2 and every ACTUAL residual even cover/tour/direction is
+included; nonexistent small-q groups are not added. Give each new direction
+1/3 at each legal internal root 1,2,3, with aggregate h=2/3. Keep complete
+W and every unchanged inverse. Legal A-only exits restore one old row's
+combined losses once; actual selected blocks share the same column budget:
+
+    Delta <= (2/3)S_0,
+    final slack >= (1/3)S_0+S_K+S_W >= 0.
+
+Total formal different-root overlap can be unbounded in actual K=4 rows.
+Only active internal-root overlap is at most two. The named q=8 true twin
+has K=2,W=13/6 and four pools per root; a second true twin has K=18/13,W=3/2
+and 4+2 pools. Both complete old rows are retained with zero withdrawal
+under the new allocation. The uniform seven-root recipe is still unproved.
+
+The new +5-8 all-even-N>=56 analytic family requires positive withdrawal:
+full seven-root direct residual <7/4<2. Six marked old directions share one
+repair; B/C have r=23 and D has r=24. All have original K>=1 and complete W.
+An independent exact N=56 repair-plus-twelve-pool reconstruction observes
+W>K rows, preserves all unchanged inverse traffic, and obtains final slack
+121482237703045448675086647/1060941428772328548695329520>0.
+
+EXECUTED LOCALLY: Lean 4.36.0 builds Narayanan01, Narayanan44RootWord and
+Narayanan45RowRestoration; all 24 exact declarations pass the axiom gates.
+The new theorem proves complete equal-size finite-row restoration, not the
+graph theorem or the separate a>d uniform-twin recipe. The original target,
+old Lean sources, default Main and frozen audit evidence are unchanged.
+Research CI for the new module will be recorded after actual publication;
+checkpoint CI run 47273629900 passed without this new module.
+
+ISSUES: #20–27 full bodies/appendices/comments reread; unchanged bodies,
+empty comments, no newer issue. No new substantive erratum. Previous R40
+A/Phi correction remains in force.
+
+FIRST OPEN: a same-side 7-9 edge creates actual selected C5 T=(0,8,7,9,10)
+with a legal q=2 residual C8 and four satellites. T omits 1,2,3, so the
+present rule is inapplicable. This is not a full-I deficient cut or a main
+counterexample. Classify interacting C5/C7 selectors and m=3/m=4 pool layers
+next. General F, original K<1, k=3, other negative layers and residual paths
+remain open. The R44 boundary below is historical and is superseded by R45.
 
 ---
 
-# ROUND44 live status — 2026-12-04 (UTC+8)
+# Historical ROUND44 status — 2026-12-04 (UTC+8)
 
 The arbitrary-n symmetric 0/1 inequality per(I+Adj(G))>=H(G) remains OPEN;
 H counts directed Hamilton vertex orderings, reversal separately.

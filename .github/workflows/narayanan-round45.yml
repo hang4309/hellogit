@@ -1,0 +1,34 @@
+name: Narayanan round 45 row restoration
+
+on:
+  push:
+    branches: [narayanan-01-20261201]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  row-restoration:
+    if: github.ref == 'refs/heads/narayanan-01-20261201'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record exact research revision and all statement hashes
+        run: |
+          git rev-parse HEAD
+          sha256sum Narayanan01.lean Narayanan44RootWord.lean Narayanan45RowRestoration.lean
+      - uses: leanprover/lean-action@v1
+        with:
+          build: true
+          build-args: Narayanan45RowRestoration
+          test: false
+          lint: false
+          use-mathlib-cache: true
+      - name: Check the complete finite-row restoration statement and axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean audit/narayanan01/round45/lean_axioms.lean 2>&1 | tee narayanan45-axioms.log
+          python3 audit/narayanan01/round45/check_lean_axioms.py narayanan45-axioms.log
