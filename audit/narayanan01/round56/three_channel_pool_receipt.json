@@ -1,0 +1,29 @@
+{
+  "script_path": "audit/narayanan01/round56/verify_three_channel_pool.py",
+  "script_sha256": "479f99db69d6c49a335932e808bb68e8f41b35bccaa6f3fd6961abf72ea315f6",
+  "script_blob_sha": "1321e023b9985846b4fc7da52c0c6d578461d5c4",
+  "python": "3.13.5",
+  "sympy": "1.14.0",
+  "exit_code": 0,
+  "stdout_sha256": "e77a8284f8695e8f90d7102cf320a1d47afbf7ff87f8d9fcc74fb0be9c36c526",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_file": "three_channel_pool_output.json",
+  "stderr_file": "reproduction/three_channel_stderr.log",
+  "exit_file": "reproduction/three_channel_exit",
+  "environment_file": "reproduction/three_channel_environment.txt",
+  "reconstructed_column": {
+    "root": 1,
+    "matching": ["06", "23", "45"],
+    "actual_short_cycles": ["R1", "R2", "R3"],
+    "long_cycle": "L_e",
+    "ordinary_vertices": "o0 through o_(e+6)",
+    "e_range": "all even e >= 28",
+    "source_demand": "2/3",
+    "short_inverse_directions": 24,
+    "directions_per_circle": 8,
+    "per_circle_positive_withdrawal_lower_bound": "5/36",
+    "total_three_channel_positive_withdrawal_lower_bound": "5/12"
+  },
+  "interpretation": "This is one named full physical pool column. Three distinct actual C4 circles each have eight distinct originally qualified R21 inverse directions, all with positive withdrawal at this same target. These 24 old inverse rows belong to the prior {4,4,e} old-source domain; the new R25 source row is the {4,4,4,e} source. No source is double-counted.",
+  "formal_boundary": "The symbolic arithmetic and inverse-count table are executable; the graph embedding, selector, and source-to-target identity proof remain analytic and are not established by this script."
+}
