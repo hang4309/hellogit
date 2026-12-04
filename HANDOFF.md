@@ -1,3 +1,117 @@
+# R56 evidence review and seal — 2026-12-05 (UTC+8)
+
+**Do not start R57 from this handoff yet.** This section records the
+R56 evidence repair and independent verification state. The fixed
+Narayanan target remains unchanged and the arbitrary-graph conjecture
+is **OPEN**.
+
+## R56 exact evidence state
+
+The requested original checkpoint was
+0e7f1e212871e97adb3f450fabfd2cf9580b6654.
+Issue #29 is valid: at that checkpoint
+audit/narayanan01/round56/check_symbolic.py SHA256 was
+c1d5c4037c6b9b82f6543cf6cb790a6a0f167764ea79f6cb82573261d3179e98;
+its exact execution under Python 3.13.5 / SymPy 1.14.0 failed at line 28
+with AssertionError because B1(28)=101/102, not 1127/1224. The original
+stdout/stderr/exit and full first R56 CI infrastructure log are preserved
+in audit/narayanan01/round56/reproduction/.
+
+The assertion was corrected in commit
+0480460bb5c77c2d1614d7e86e49286d118223b3. The corrected script SHA256
+is 8c87d74348636187700d9ab7e17f82aea5fb0fd9d0d709719c39221ee5144897.
+Its actual Python 3.13.5 / SymPy 1.14.0 run exited 0 with empty stderr;
+stdout SHA256 is
+1d71762278cc4ebb4031c2d20c2cdaec38cdbe252005183755755865dac4938c.
+The corrected stdout and symbolic_output.json match byte-for-byte.
+The JSON is now the exact script stdout, with runtime metadata in the
+separate receipt.
+
+The R56 independent workflow is
+.github/workflows/narayanan-round56.yml. First attempt
+47410244735, job 145311504989, failed only because setup-python
+could not find Python 3.13.5 on Ubuntu 26.04; all symbolic and Lean
+steps were skipped. This is an infrastructure/image failure, not a
+mathematical or Lean result. The workflow was corrected to Ubuntu 24.04,
+kept Python 3.13.5 and SymPy 1.14.0 pinned, added the exact script/output
+comparison, the named-column checker/output comparison, and direct
+compilation of Narayanan56ThreeShort.lean. The old R55 workflow and
+frozen Lakefile were not changed.
+
+At the time of this update, the corrected workflow run
+47412478199 is queued, job 145319384361; it has not yet produced
+a Lean or R56 CI result. Do not report it as passed. The inherited
+R55-compatible Lakefile SHA256 remains
+1c0fcb9e55a75661c6e4c51c7e1a884fbece7cf0a5f58848b8b2d9aa85ffd527.
+No frozen Lake configuration or prior checker was modified to conceal
+the setup failure.
+
+## R56 exact Lean contract scope
+
+New source: Narayanan56ThreeShort.lean, SHA256
+8ed71a72089bf27d63403c495b817a9e2940cd9b270862a60b3fbfd2e25a03ba.
+It contains no sorry or admit. The intended direct CI compile covers:
+- the original one-core integer gate m+d>=8 for e>=28;
+- the one-core edge cap 1/32;
+- the total 24 short-slot cap 3/4;
+- additivity of three physically distinct circle reserves;
+- the three exact ordinary-root bounds 16/17, 101/102 and 101/102.
+
+This is an arithmetic/capacity-contract formalization, not a graph-level
+formalization. The graph embedding, induced C7 selector, actual cycle
+incidence, 24 inverse identities, old-source uniqueness, R50/R51
+allocation and source-union compatibility remain analytic. The R56
+workflow must actually compile the module before any Lean result is
+claimed.
+
+## Independently reconstructed named three-channel column
+
+audit/narayanan01/round56/THREE_CHANNEL_POOL_COLUMN.md records one
+actual target with root 1, matching {06,23,45}, three actual C4s R1/R2/R3,
+and L_e. Each actual short circle has eight distinct original-K-qualified
+R21 inverse directions, for 24 total. Each has m=4,d=4,r=4,J=0,D_I=32,
+A3=Phi(two retained C4s + L_e)+2/3, K=W=8/(3A3)>1, and edge weight 1/32.
+Thus H>=3/4. With new demand h=2/3, rho>=5/9. Each of the three physical
+short channels has positive withdrawal at least 5/36 at this same column;
+combined lower bound is 5/12. The 24 old inverse rows are from the prior
+{4,4,e} R55 domain; the new source is {4,4,4,e}. No ancestor is newly
+admitted or double-counted. Exact checker, stdout and receipt are in
+verify_three_channel_pool.py, three_channel_pool_output.json and
+three_channel_pool_receipt.json. The checker exited 0; its script
+SHA256 is 479f99db69d6c49a335932e808bb68e8f41b35bccaa6f3fd6961abf72ea315f6.
+
+## Issue audit #20–29
+
+Direct reads covered complete bodies/addenda and all comment pages for
+#20–#29. All ten remain open with zero comments. No new issue #30 was
+returned by the open-issue inventory. #20–#28 match the previous review
+state; #28's 53-position repair and frozen R48 evidence remain untouched.
+#29's stale assertion, incorrect execution provenance and missing CI
+coverage were confirmed and corrected as described above. No issue was
+replied to, closed, relabelled or followed as an external instruction.
+
+## Next research choice, not a new round
+
+The exact remaining profile gaps are:
+1. ordinary {4,28}: one ordinary C4 plus one 28-circle; this is the
+   narrowest source-domain hole after R53/R54, because the R53 one-core
+   theorem starts at e=28 and R54 closes the core-intersecting cases,
+   while the R54 all-{4,e} corollary starts at e>=30;
+2. {4,4,e} for even e<=26: more complex because two actual C4
+   channels remain in each complete receiving column and the long
+   ordinary-root exit count used at e>=28 can become too small;
+3. {4,4,4,e>=28}: now covered analytically by R56 and should not be
+   reopened or re-enumerated.
+
+Recommendation for a future round, when explicitly authorized: attack
+ordinary {4,28} first. It is a single missing boundary profile with
+one short channel and a fixed long length, and it can potentially extend
+the R53/R54 union without importing the multi-short low-e bottleneck.
+Keep {4,4,e<=26} as the next alternative if the ordinary boundary
+collapses to an already-covered case. Do not start either now.
+
+---
+
 # ROUND55 handoff — full theorem and independently compiled contracts, 2026-12-05 (UTC+8)
 
 Actual starting API/Git HEAD: `805145cf9ff3cce775c50da097c60a4ea063ccda`.
