@@ -37,8 +37,8 @@ matching M of size m in {3,4,5,6}. At an active pool its deletion
 matching has at least four core vertices, so Q contains at most eight
 core vertices. Let g_s be the number of ordinary vertices z of Q whose two cyclic
 neighbors in the actual cyclic order of Q are both ordinary. Thus g_s
-counts only ordinary roots, never core vertices. The exact cyclic-neighborhood count from R52
-gives
+counts only ordinary roots, never core vertices. The exact
+cyclic-neighborhood count from R52 gives
     g_s >= e-25.                                      (57.1)
 For e>=26 this is positive.
 
