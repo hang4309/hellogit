@@ -1,0 +1,34 @@
+name: Narayanan round 49 missing slot unions
+
+on:
+  push:
+    branches: [narayanan-01-20261201]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  missing-slot-unions:
+    if: github.ref == 'refs/heads/narayanan-01-20261201'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record exact research revision and statement hashes
+        run: |
+          git rev-parse HEAD
+          sha256sum Main.lean Narayanan01.lean Narayanan44RootWord.lean Narayanan45RowRestoration.lean Narayanan46RowRestoration.lean Narayanan47MatchingExclusivity.lean Narayanan48MatchingConflicts.lean Narayanan49MissingSlotUnion.lean
+      - uses: leanprover/lean-action@v1
+        with:
+          build: true
+          build-args: Narayanan49MissingSlotUnion
+          test: false
+          lint: false
+          use-mathlib-cache: true
+      - name: Check exact actual-slot and cluster-union contracts and axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean audit/narayanan01/round49/lean_axioms.lean 2>&1 | tee narayanan49-axioms.log
+          python3 audit/narayanan01/round49/check_lean_axioms.py narayanan49-axioms.log

@@ -1,0 +1,52 @@
+def Narayanan49MissingSlotUnion.zeroWitnessDirections : {n : ℕ} → [NeZero n] → ZMod n → Finset (ZMod n × Fin 2) :=
+fun {n} [NeZero n] z => {z + 1, z - 2} ×ˢ Finset.univ
+def Narayanan49MissingSlotUnion.clusterSlots.{u_1, u_2, u_3} : {B : Type u_1} →
+  {C : Type u_2} →
+    {S : Type u_3} →
+      [DecidableEq B] → [DecidableEq C] → [DecidableEq S] → (C → Finset B) → (B → Finset S) → C → Finset S :=
+fun {B} {C} {S} [DecidableEq B] [DecidableEq C] [DecidableEq S] blocks witnesses c => (blocks c).biUnion witnesses
+@Narayanan49MissingSlotUnion.zero_witness_subset : ∀ {n : ℕ} [inst : NeZero n] (epsilon : ZMod n → Bool) (z : ZMod n),
+  epsilon z = false →
+    Narayanan49MissingSlotUnion.zeroWitnessDirections z ⊆ Narayanan44RootWord.unavailableDirections epsilon
+@Narayanan49MissingSlotUnion.zero_witness_card : ∀ {n : ℕ} [inst : NeZero n],
+  4 ≤ n → ∀ (z : ZMod n), (Narayanan49MissingSlotUnion.zeroWitnessDirections z).card = 4
+@Narayanan49MissingSlotUnion.two_blocks_shared_zero_budget : ∀ {n : ℕ} [inst : NeZero n],
+  4 ≤ n →
+    ∀ (epsilon : ZMod n → Bool) (z : ZMod n) (claims : Finset (ZMod n × Fin 2)) (delta : ZMod n × Fin 2 → ℝ) (w : ℝ),
+      epsilon z = false →
+        0 ≤ w →
+          (∀ alpha ∈ claims, alpha.1 = z - 1 ∨ alpha.1 = z) →
+            (∀ alpha ∈ claims, 0 ≤ delta alpha ∧ delta alpha ≤ w) →
+              claims.card ≤ 4 ∧
+                0 ≤ ∑ alpha ∈ claims, delta alpha ∧
+                  ∑ alpha ∈ claims, delta alpha ≤ ↑(Narayanan49MissingSlotUnion.zeroWitnessDirections z).card * w ∧
+                    ↑(Narayanan49MissingSlotUnion.zeroWitnessDirections z).card * w ≤
+                      ↑(Narayanan44RootWord.unavailableDirections epsilon).card * w
+@Narayanan49MissingSlotUnion.cluster_union_budget : ∀ {B : Type u_1} {C : Type u_2} {S : Type u_3}
+  [inst : DecidableEq B] [inst_1 : DecidableEq C] [inst_2 : DecidableEq S] (clusters : Finset C) (blocks : C → Finset B)
+  (witnesses : B → Finset S) (missing : Finset S) (mass cap : B → ℝ) (w : ℝ),
+  0 ≤ w →
+    (∀ c ∈ clusters, ∀ d ∈ clusters, c ≠ d → Disjoint (blocks c) (blocks d)) →
+      (∀ c ∈ clusters,
+          ∀ d ∈ clusters,
+            c ≠ d →
+              Disjoint (Narayanan49MissingSlotUnion.clusterSlots blocks witnesses c)
+                (Narayanan49MissingSlotUnion.clusterSlots blocks witnesses d)) →
+        (∀ c ∈ clusters, ∀ b ∈ blocks c, witnesses b ⊆ missing) →
+          (∀ b ∈ clusters.biUnion blocks, 0 ≤ cap b) →
+            (∀ b ∈ clusters.biUnion blocks, 0 ≤ mass b ∧ mass b ≤ cap b * w) →
+              (∀ c ∈ clusters,
+                  ∑ b ∈ blocks c, cap b ≤ ↑(Narayanan49MissingSlotUnion.clusterSlots blocks witnesses c).card) →
+                0 ≤ ∑ b ∈ clusters.biUnion blocks, mass b ∧
+                  ∑ b ∈ clusters.biUnion blocks, mass b ≤
+                      ↑(clusters.biUnion (Narayanan49MissingSlotUnion.clusterSlots blocks witnesses)).card * w ∧
+                    ↑(clusters.biUnion (Narayanan49MissingSlotUnion.clusterSlots blocks witnesses)).card * w ≤
+                      ↑missing.card * w
+'Narayanan49MissingSlotUnion.zero_witness_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan49MissingSlotUnion.zero_witness_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan49MissingSlotUnion.two_blocks_shared_zero_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan49MissingSlotUnion.cluster_union_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreshR49Interface.required_zero_witness_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreshR49Interface.required_zero_witness_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreshR49Interface.required_two_blocks_shared_zero_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreshR49Interface.required_cluster_union_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

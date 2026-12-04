@@ -1,0 +1,211 @@
+def Narayanan49MissingSlotUnion.zeroWitnessDirections : {n : ℕ} → [NeZero n] → ZMod n → Finset (ZMod n × Fin 2) :=
+fun {n} [NeZero n] z => {z + 1, z - 2} ×ˢ Finset.univ
+def Narayanan49MissingSlotUnion.clusterSlots.{u_1, u_2, u_3} : {B : Type u_1} →
+  {C : Type u_2} →
+    {S : Type u_3} →
+      [DecidableEq B] → [DecidableEq C] → [DecidableEq S] → (C → Finset B) → (B → Finset S) → C → Finset S :=
+fun {B} {C} {S} [DecidableEq B] [DecidableEq C] [DecidableEq S] blocks witnesses c => (blocks c).biUnion witnesses
+Narayanan49MissingSlotUnion.zero_witness_subset {n : ℕ} [NeZero n] (epsilon : ZMod n → Bool) (z : ZMod n)
+  (hzero : epsilon z = false) :
+  Narayanan49MissingSlotUnion.zeroWitnessDirections z ⊆ Narayanan44RootWord.unavailableDirections epsilon
+Narayanan49MissingSlotUnion.zero_witness_card {n : ℕ} [NeZero n] (hn : 4 ≤ n) (z : ZMod n) :
+  (Narayanan49MissingSlotUnion.zeroWitnessDirections z).card = 4
+Narayanan49MissingSlotUnion.two_blocks_shared_zero_budget {n : ℕ} [NeZero n] (hn : 4 ≤ n) (epsilon : ZMod n → Bool)
+  (z : ZMod n) (claims : Finset (ZMod n × Fin 2)) (delta : ZMod n × Fin 2 → ℝ) (w : ℝ) (hzero : epsilon z = false)
+  (hw : 0 ≤ w) (hstarts : ∀ alpha ∈ claims, alpha.1 = z - 1 ∨ alpha.1 = z)
+  (hdelta : ∀ alpha ∈ claims, 0 ≤ delta alpha ∧ delta alpha ≤ w) :
+  claims.card ≤ 4 ∧
+    0 ≤ ∑ alpha ∈ claims, delta alpha ∧
+      ∑ alpha ∈ claims, delta alpha ≤ ↑(Narayanan49MissingSlotUnion.zeroWitnessDirections z).card * w ∧
+        ↑(Narayanan49MissingSlotUnion.zeroWitnessDirections z).card * w ≤
+          ↑(Narayanan44RootWord.unavailableDirections epsilon).card * w
+Narayanan49MissingSlotUnion.cluster_union_budget.{u_1, u_2, u_3} {B : Type u_1} {C : Type u_2} {S : Type u_3}
+  [DecidableEq B] [DecidableEq C] [DecidableEq S] (clusters : Finset C) (blocks : C → Finset B)
+  (witnesses : B → Finset S) (missing : Finset S) (mass cap : B → ℝ) (w : ℝ) (hw : 0 ≤ w)
+  (hblocks : ∀ c ∈ clusters, ∀ d ∈ clusters, c ≠ d → Disjoint (blocks c) (blocks d))
+  (hslots :
+    ∀ c ∈ clusters,
+      ∀ d ∈ clusters,
+        c ≠ d →
+          Disjoint (Narayanan49MissingSlotUnion.clusterSlots blocks witnesses c)
+            (Narayanan49MissingSlotUnion.clusterSlots blocks witnesses d))
+  (hwitnesses : ∀ c ∈ clusters, ∀ b ∈ blocks c, witnesses b ⊆ missing)
+  (_hcap : ∀ b ∈ clusters.biUnion blocks, 0 ≤ cap b)
+  (hmass : ∀ b ∈ clusters.biUnion blocks, 0 ≤ mass b ∧ mass b ≤ cap b * w)
+  (hlocal :
+    ∀ c ∈ clusters, ∑ b ∈ blocks c, cap b ≤ ↑(Narayanan49MissingSlotUnion.clusterSlots blocks witnesses c).card) :
+  0 ≤ ∑ b ∈ clusters.biUnion blocks, mass b ∧
+    ∑ b ∈ clusters.biUnion blocks, mass b ≤
+        ↑(clusters.biUnion (Narayanan49MissingSlotUnion.clusterSlots blocks witnesses)).card * w ∧
+      ↑(clusters.biUnion (Narayanan49MissingSlotUnion.clusterSlots blocks witnesses)).card * w ≤ ↑missing.card * w
+theorem Narayanan49MissingSlotUnion.zero_witness_subset : ∀ {n : ℕ} [inst : NeZero n] (epsilon : ZMod n → Bool)
+  (z : ZMod n),
+  epsilon z = false →
+    Narayanan49MissingSlotUnion.zeroWitnessDirections z ⊆ Narayanan44RootWord.unavailableDirections epsilon :=
+fun {n} [NeZero n] epsilon z hzero ⦃alpha⦄ halpha =>
+  have hstart :=
+    Eq.mp
+      (Eq.trans Narayanan49MissingSlotUnion.zero_witness_subset._simp_1_2
+        (Eq.trans
+          (congr
+            (congrArg And
+              (Eq.trans Narayanan49MissingSlotUnion.zero_witness_subset._simp_1_3
+                (congrArg (Or (alpha.1 = z + 1)) Narayanan49MissingSlotUnion.zero_witness_subset._simp_1_4)))
+            (Narayanan49MissingSlotUnion.zero_witness_subset._simp_1_5 alpha.2))
+          (and_true (alpha.1 = z + 1 ∨ alpha.1 = z - 2))))
+      halpha;
+  Finset.mem_product.mpr
+    ⟨Or.casesOn hstart
+        (fun h =>
+          Eq.mpr (id (congrArg (fun _a => _a ∈ Narayanan44RootWord.unavailableStarts epsilon) h))
+            (Narayanan44RootWord.shift_mem_unavailable epsilon z hzero))
+        fun h =>
+        Eq.mpr (id (congrArg (fun _a => _a ∈ Narayanan44RootWord.unavailableStarts epsilon) h))
+          (Narayanan44RootWord.back_two_mem_unavailable epsilon z hzero),
+      Finset.mem_univ alpha.2⟩
+theorem Narayanan49MissingSlotUnion.zero_witness_card : ∀ {n : ℕ} [inst : NeZero n],
+  4 ≤ n → ∀ (z : ZMod n), (Narayanan49MissingSlotUnion.zeroWitnessDirections z).card = 4 :=
+fun {n} [NeZero n] hn z =>
+  have hne := Narayanan44RootWord.two_invalid_starts_distinct hn z;
+  of_eq_true
+    (Eq.trans
+      (congrFun'
+        (congrArg Eq
+          (Eq.trans (Finset.card_product {z + 1, z - 2} Finset.univ)
+            (congr
+              (congrArg HMul.hMul
+                (Eq.trans
+                  (Finset.card_insert_of_notMem
+                    (of_eq_true
+                      (Eq.trans (congrArg Not (Eq.trans Finset.mem_singleton._simp_1 (eq_false hne)))
+                        not_false_eq_true)))
+                  (congrFun' (congrArg HAdd.hAdd (Finset.card_singleton (z - 2))) 1)))
+              (Fintype.card_fin 2))))
+        4)
+      (eq_self 4))
+theorem Narayanan49MissingSlotUnion.two_blocks_shared_zero_budget : ∀ {n : ℕ} [inst : NeZero n],
+  4 ≤ n →
+    ∀ (epsilon : ZMod n → Bool) (z : ZMod n) (claims : Finset (ZMod n × Fin 2)) (delta : ZMod n × Fin 2 → ℝ) (w : ℝ),
+      epsilon z = false →
+        0 ≤ w →
+          (∀ alpha ∈ claims, alpha.1 = z - 1 ∨ alpha.1 = z) →
+            (∀ alpha ∈ claims, 0 ≤ delta alpha ∧ delta alpha ≤ w) →
+              claims.card ≤ 4 ∧
+                0 ≤ ∑ alpha ∈ claims, delta alpha ∧
+                  ∑ alpha ∈ claims, delta alpha ≤ ↑(Narayanan49MissingSlotUnion.zeroWitnessDirections z).card * w ∧
+                    ↑(Narayanan49MissingSlotUnion.zeroWitnessDirections z).card * w ≤
+                      ↑(Narayanan44RootWord.unavailableDirections epsilon).card * w :=
+fun {n} [NeZero n] hn epsilon z claims delta w hzero hw hstarts hdelta =>
+  have hsubset := fun ⦃alpha⦄ halpha =>
+    Finset.mem_product.mpr
+      ⟨Eq.mpr
+          (id
+            (Eq.trans Narayanan49MissingSlotUnion.two_blocks_shared_zero_budget._simp_1_1
+              (congrArg (Or (alpha.1 = z - 1)) Narayanan49MissingSlotUnion.two_blocks_shared_zero_budget._simp_1_2)))
+          (hstarts alpha halpha),
+        Finset.mem_univ alpha.2⟩;
+  have hcard :=
+    have hc := Finset.card_le_card hsubset;
+    Or.casesOn Finset.card_pair_eq_one_or_two
+      (fun h =>
+        Decidable.byContradiction fun a =>
+          Narayanan49MissingSlotUnion.two_blocks_shared_zero_budget._proof_1_3 z claims
+            (Eq.mp
+              (congrArg (LE.le claims.card)
+                (Eq.trans (Finset.card_product {z - 1, z} Finset.univ)
+                  (congrArg (HMul.hMul {z - 1, z}.card) (Fintype.card_fin 2))))
+              hc)
+            h a)
+      fun h =>
+      Decidable.byContradiction fun a =>
+        Narayanan49MissingSlotUnion.two_blocks_shared_zero_budget._proof_1_4 z claims
+          (Eq.mp
+            (congrArg (LE.le claims.card)
+              (Eq.trans (Finset.card_product {z - 1, z} Finset.univ)
+                (congrArg (HMul.hMul {z - 1, z}.card) (Fintype.card_fin 2))))
+            hc)
+          h a;
+  have hnonnegative := Finset.sum_nonneg fun alpha halpha => (hdelta alpha halpha).left;
+  have hsum :=
+    Trans.trans
+      (Trans.trans
+        (Trans.trans (Finset.sum_le_sum fun alpha halpha => (hdelta alpha halpha).right)
+          (of_eq_true
+            (Eq.trans
+              (congrFun' (congrArg Eq (Eq.trans (Finset.sum_const w) (nsmul_eq_mul claims.card w))) (↑claims.card * w))
+              (eq_self (↑claims.card * w)))))
+        (mul_le_mul_of_nonneg_right (cast (Eq.symm Nat.cast_le._simp_1) hcard) hw))
+      (Eq.mpr (id (congrArg (fun _a => 4 * w = ↑_a * w) (Narayanan49MissingSlotUnion.zero_witness_card hn z)))
+        (of_eq_true
+          (Eq.trans
+            (Eq.trans
+              (congrArg (Eq (4 * w))
+                (congrFun'
+                  (congrArg HMul.hMul
+                    (Mathlib.Meta.NormNum.IsNat.to_eq
+                      (Mathlib.Meta.NormNum.isNat_natCast 4 4 (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 4)))
+                      (Eq.refl 4)))
+                  w))
+              (eq_self (4 * w)))
+            (eq_true True.intro))));
+  have hreserve :=
+    mul_le_mul_of_nonneg_right
+      (cast (Eq.symm Nat.cast_le._simp_1)
+        (Finset.card_le_card (Narayanan49MissingSlotUnion.zero_witness_subset epsilon z hzero)))
+      hw;
+  ⟨hcard, ⟨hnonnegative, ⟨hsum, hreserve⟩⟩⟩
+theorem Narayanan49MissingSlotUnion.cluster_union_budget.{u_1, u_2, u_3} : ∀ {B : Type u_1} {C : Type u_2}
+  {S : Type u_3} [inst : DecidableEq B] [inst_1 : DecidableEq C] [inst_2 : DecidableEq S] (clusters : Finset C)
+  (blocks : C → Finset B) (witnesses : B → Finset S) (missing : Finset S) (mass cap : B → ℝ) (w : ℝ),
+  0 ≤ w →
+    (∀ c ∈ clusters, ∀ d ∈ clusters, c ≠ d → Disjoint (blocks c) (blocks d)) →
+      (∀ c ∈ clusters,
+          ∀ d ∈ clusters,
+            c ≠ d →
+              Disjoint (Narayanan49MissingSlotUnion.clusterSlots blocks witnesses c)
+                (Narayanan49MissingSlotUnion.clusterSlots blocks witnesses d)) →
+        (∀ c ∈ clusters, ∀ b ∈ blocks c, witnesses b ⊆ missing) →
+          (∀ b ∈ clusters.biUnion blocks, 0 ≤ cap b) →
+            (∀ b ∈ clusters.biUnion blocks, 0 ≤ mass b ∧ mass b ≤ cap b * w) →
+              (∀ c ∈ clusters,
+                  ∑ b ∈ blocks c, cap b ≤ ↑(Narayanan49MissingSlotUnion.clusterSlots blocks witnesses c).card) →
+                0 ≤ ∑ b ∈ clusters.biUnion blocks, mass b ∧
+                  ∑ b ∈ clusters.biUnion blocks, mass b ≤
+                      ↑(clusters.biUnion (Narayanan49MissingSlotUnion.clusterSlots blocks witnesses)).card * w ∧
+                    ↑(clusters.biUnion (Narayanan49MissingSlotUnion.clusterSlots blocks witnesses)).card * w ≤
+                      ↑missing.card * w :=
+fun {B} {C} {S} [DecidableEq B] [DecidableEq C] [DecidableEq S] clusters blocks witnesses missing mass cap w hw hblocks
+    hslots hwitnesses _hcap hmass hlocal =>
+  have hblocks' := fun ⦃c⦄ hc ⦃d⦄ hd hne => hblocks c hc d hd hne;
+  have hslots' := fun ⦃c⦄ hc ⦃d⦄ hd hne => hslots c hc d hd hne;
+  have hnonnegative := Finset.sum_nonneg fun b hb => (hmass b hb).left;
+  have hcluster := fun c hc =>
+    Trans.trans
+      (Trans.trans (Finset.sum_le_sum fun b hb => (hmass b (Finset.mem_biUnion.mpr (Exists.intro c ⟨hc, hb⟩))).right)
+        (Eq.symm (Finset.sum_mul (blocks c) cap w)))
+      (mul_le_mul_of_nonneg_right (hlocal c hc) hw);
+  have htotal :=
+    Trans.trans
+      (Trans.trans (Trans.trans (Finset.sum_biUnion hblocks') (Finset.sum_le_sum fun c hc => hcluster c hc))
+        (Eq.symm
+          (Finset.sum_mul clusters (fun c => ↑(Narayanan49MissingSlotUnion.clusterSlots blocks witnesses c).card) w)))
+      (of_eq_true
+        (Eq.trans
+          (congrArg (Eq ((∑ c ∈ clusters, ↑(Narayanan49MissingSlotUnion.clusterSlots blocks witnesses c).card) * w))
+            (congrFun'
+              (congrArg HMul.hMul
+                (Eq.trans (congrArg Nat.cast (Finset.card_biUnion hslots'))
+                  (Nat.cast_sum clusters fun x => (Narayanan49MissingSlotUnion.clusterSlots blocks witnesses x).card)))
+              w))
+          (eq_self ((∑ c ∈ clusters, ↑(Narayanan49MissingSlotUnion.clusterSlots blocks witnesses c).card) * w))));
+  have hsubset := fun ⦃slot⦄ hslot =>
+    Exists.casesOn (Finset.mem_biUnion.mp hslot) fun c h =>
+      And.casesOn h fun hc hslot =>
+        Exists.casesOn (Finset.mem_biUnion.mp hslot) fun b h =>
+          And.casesOn h fun hb hslot => hwitnesses c hc b hb hslot;
+  have hreserve := mul_le_mul_of_nonneg_right (cast (Eq.symm Nat.cast_le._simp_1) (Finset.card_le_card hsubset)) hw;
+  ⟨hnonnegative, ⟨htotal, hreserve⟩⟩
+'Narayanan49MissingSlotUnion.zero_witness_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan49MissingSlotUnion.zero_witness_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan49MissingSlotUnion.two_blocks_shared_zero_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan49MissingSlotUnion.cluster_union_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

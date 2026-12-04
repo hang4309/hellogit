@@ -1,0 +1,30 @@
+{
+  "round": 49,
+  "role": "independent fresh-context verifier",
+  "repo": "/workspace/scratch/b2c15bdc70ea/open-math-research",
+  "expected_head": "fbc369a525f854b531299f1a9b3e16c8eddd007a",
+  "allowed_read_inputs": ["NARAYANAN_01_ROUND21.md", "NARAYANAN_01_ROUND25.md", "NARAYANAN_01_ROUND36.md", "ROUND27 original selector and literal I-operation excerpt"],
+  "core_vertices": [0,1,2,3,4,5,6,7,8,9,10],
+  "core_edges": [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0],[4,7],[7,8],[8,0],[4,9],[9,10],[10,0],[5,8],[7,9],[6,10],[5,7],[6,8]],
+  "ordinary_rule": "ordinary vertices form a clique and are adjacent to every core vertex",
+  "satellite_rule": "four disjoint induced C5s, each joined by one bridge from its first vertex to core vertex 0; no other external satellite edges",
+  "vertex_order": "numeric order; all core and ordinary vertices precede satellite vertices",
+  "types": [
+    {"name":"U9", "support":[4,5,6,10,9], "root":9, "B":[4,5], "C":[6,10]},
+    {"name":"U10", "support":[4,5,6,10,9], "root":10, "B":[5,6], "C":[4,9]},
+    {"name":"V7", "support":[5,6,10,9,7], "root":7, "B":[5,6], "C":[9,10]},
+    {"name":"V9", "support":[5,6,10,9,7], "root":9, "B":[5,7], "C":[6,10]},
+    {"name":"T9", "support":[0,8,7,9,10], "root":9, "B":[7,8], "C":[0,10]},
+    {"name":"T10", "support":[0,8,7,9,10], "root":10, "B":[0,8], "C":[7,9]},
+    {"name":"W6", "support":[6,8,7,9,10], "root":6, "B":[7,8], "C":[9,10]},
+    {"name":"W8", "support":[6,8,7,9,10], "root":8, "B":[6,10], "C":[7,9]}
+  ],
+  "new_rows": {"C5_each_actual_direction":"1/2 on each of the two specified roots", "C7_each_actual_direction":"1/3 on each of roots 1,2,3", "active_C5_h":1},
+  "old_gate": "R21 K=sum_i max(0,m-r_i/L_i)/(Phi(E)+(L_i+1)/(2L_i)) >= 1; r_i counts G cross edges",
+  "old_baseline": "beta(s,t)=1/(4 L_i (Phi(E)+(L_i+1)/(2L_i))); W sums every actual I output in every channel; f=beta/W",
+  "replacement": "For one qualified actual old direction, sum f over all selected active C5 pool outputs exactly once. Check type overlaps, then distribute this one loss uniformly over all legal outputs at its fixed type root, in the same consumed odd channel, borrowing fixed B, with both output directions for every legal attachment pattern. All other old edges remain unchanged.",
+  "A": {"q":2, "ordinary_vertices":[11,12], "satellite_directions":"all 16 exact support-indexed direction contexts"},
+  "B": {"N":62, "q_formula":"5*N-6", "ordinary_partition":"p={11,12}; four consecutive ordinary blocks of N vertices; then N-8 vertices z0 through z_(N-9)", "root":9, "matching":[[6,10],[11,12]], "pure_even_cycles":"the four ordinary N-vertex blocks in increasing order", "mixed_even_cycle":"(4,5,7,z0,z1,0,z2,z3,1,z4,z5,2,z6,z7,3,z8,z9,8,z10,...,z_(N-9))", "odd_satellites":"four fixed increasing-order directed C5s"},
+  "slack_definitions": {"w_C":"1/(4*(|C|-1)*Phi(E_t))", "b_C":"number of adjacent blocks whose two external endpoints both attach to root", "Q_C":"all actual old inverse directions passing original K>=1, selected or unselected", "H":"sum_(C,alpha in Q_C) w_C/W_s", "S0":"sum_C 2*(|C|-b_C)*w_C", "SK":"sum_C (2*b_C-|Q_C|)*w_C", "SW":"sum_(C,alpha in Q_C) w_C*(1-1/W_s)"},
+  "scope": "Only controls A and B. No parameter scan. No finite result is an all-q proof. Main arbitrary-n symmetric 0/1 Narayanan inequality remains unresolved. No repository mutations or external writes."
+}

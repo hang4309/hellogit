@@ -1,20 +1,32 @@
 # ROUND49 live status — 2026-12-04 (UTC+8)
 
-Actual initial HEAD `fbc369a525f854b531299f1a9b3e16c8eddd007a`.
-This first strict checkpoint records exact added-68 geometry, all actual
-original R25 covers/selectors, the eight literal half-root repair types,
-all single/double weak-neighbor d/a counts, and four real inactive-pool returns.
-U9/V9 can share one physical receiver via 45/57 around the SAME missing 5;
-their combined four direction increments fit ONE four-slot reserve.
-An unbounded q>=10 complete-source witness makes both increments positive.
-The all-cover common-table/C7 assembly, union-slot sufficient criterion,
-five-circle candidate and new Lean/CI are continuing obligations.
+Initial actual HEAD `fbc369a525f854b531299f1a9b3e16c8eddd007a`; first strict
+checkpoint committed/read back at `a5d01f68aa7bfa0c139dcf97e8b62866c8e464b0`.
+The exact added-68 auxiliary table is now proved for every even q>=2,
+ALL original-K-qualified R21 rows and ALL complete original R25 sources,
+including every actual residual cover and every unchanged inverse direction.
 
-The arbitrary-n symmetric 0/1 permanent inequality remains OPEN. See
-[ROUND49](NARAYANAN_01_ROUND49.md), [HANDOFF §49](../HANDOFF.md),
-and [evidence](../audit/narayanan01/round49/README.md).
-Original K, complete W and all unchanged inverse traffic are retained.
-Old evidence/main/CRIM/Draft PR #5 are protected; no issue reply or closure.
+U9/V9 genuinely share a physical column through 45/57 around missing 5,
+with four actual increments paid by ONE four-slot reserve. Four real
+inactive-pool return types retain their complete old H. The current C7
+layer includes p=68 and the changed U_D residual, using the actual new K/W.
+The five-circle candidate works for all even N>=44, with exact
+K=W=(6N-44)/(5N), D=12N-88 and positive Delta=1/(3N-22).
+A general finite cluster-UNION sufficient condition is proved and precisely
+formalized, with an explicit word-level limitation on separate budgets.
+
+Two named finite controls and byte-exact portable replay are preserved;
+seven Lean targets built, and a fresh independent-object interface check
+passed. Only four new local slot/set-budget theorems are formalized;
+actual graph K/W and the auxiliary theorem remain analytical. Research CI
+for the proof revision is pending publication/readback, not assumed.
+
+The arbitrary-n symmetric 0/1 permanent inequality remains OPEN. Read
+[ROUND49](NARAYANAN_01_ROUND49.md), [HANDOFF §49.7](../HANDOFF.md), and
+[evidence](../audit/narayanan01/round49/README.md). The first general gap is
+coupled multi-type old-row restoration and overlapping actual missing-slot
+unions, not another finite sweep of this closed carrier. Old evidence,
+main, CRIM and Draft PR #5 are protected; no issue reply or closure.
 
 ---
 

@@ -1,0 +1,12 @@
+import Narayanan49MissingSlotUnion
+
+#print Narayanan49MissingSlotUnion.zeroWitnessDirections
+#print Narayanan49MissingSlotUnion.clusterSlots
+#check Narayanan49MissingSlotUnion.zero_witness_subset
+#check Narayanan49MissingSlotUnion.zero_witness_card
+#check Narayanan49MissingSlotUnion.two_blocks_shared_zero_budget
+#check Narayanan49MissingSlotUnion.cluster_union_budget
+#print axioms Narayanan49MissingSlotUnion.zero_witness_subset
+#print axioms Narayanan49MissingSlotUnion.zero_witness_card
+#print axioms Narayanan49MissingSlotUnion.two_blocks_shared_zero_budget
+#print axioms Narayanan49MissingSlotUnion.cluster_union_budget

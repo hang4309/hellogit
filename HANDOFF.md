@@ -1,101 +1,157 @@
 # ROUND49 handoff — 2026-12-04 (UTC+8)
 
 Research branch: `narayanan-01-20261201`. Actual initial local/remote HEAD:
-`fbc369a525f854b531299f1a9b3e16c8eddd007a`. R48's exact added-57 auxiliary
-table is closed and is not being repeated. Always reread actual remote HEAD.
+`fbc369a525f854b531299f1a9b3e16c8eddd007a`. The first strict checkpoint was
+committed and read back BEFORE the common proof at
+`a5d01f68aa7bfa0c139dcf97e8b62866c8e464b0`. Always reread actual remote HEAD.
+The present continuation closes the exact R49 auxiliary table. Research CI
+for this new proof revision is pending publication; no remote success is
+asserted in advance. Exact subsequent receipts belong in the evidence index.
 
 Fixed target: arbitrary n>=1 simple undirected G, symmetric 0/1,
 per(I+Adj(G))>=H(G); directed Hamilton vertex orderings, reversal separately,
 no closing-edge requirement; F=complement. **The main conjecture is OPEN.**
 Read [ROUND49](research/NARAYANAN_01_ROUND49.md),
-[the new evidence index](audit/narayanan01/round49/README.md), and original
-R21/R25/R36. This is the FIRST STRICT CHECKPOINT, before full-table continuation.
+[the evidence index](audit/narayanan01/round49/README.md), original R21/R25/R36,
+and the precise local Lean contracts. Do not reprove R48's added-57 table
+or the closed R49 theorem below. The first general obligation is §49.7.
 
-## 49.1 Exact added-68 geometry and all actual R25 covers
+## 49.1 Exact geometry and all original R25 sources
 
-Add ONLY 68 to R48. It creates precisely W=(6,8,7,9,10), retaining all
-four old C7s and T/U/V. All eight core supports intersect pairwise, so a
-full original R25 source is exactly one core plus four satellites, k=5;
-the ORIGINAL lexicographic odd-support selector chooses that core.
-U_D's residual is now K4 on {5,6,7,8} minus 67, with edges 56,57,58,68,78.
-W leaves P6=(5,4,3,2,1,0); the other residual cores are unchanged.
-Every even q>=2 has true sources. The domain includes ALL actual long-even
-covers, tours and directions, not only displayed spanning-circle witnesses.
+Add ONLY 68 to R48. Exactly one new induced long odd support appears:
+W=(6,8,7,9,10). T/U/V and the four C7s remain induced. All eight core
+supports pairwise intersect, so every complete original R25 source is
+one core support plus four satellites, k=5, with the ORIGINAL selector
+choosing that core. Every actual residual even cover/tour/direction is kept.
+U_D now leaves K4 on {5,6,7,8} minus 67; W leaves P6=(5,4,3,2,1,0).
+The other residual cores are the exact paths in ROUND49 §2. Every even
+q>=2 has actual complete sources, including multi-circle residual covers.
 
-## 49.2 Literal eight-type exits and inactive-pool returns
+## 49.2 Eight legal types and one current common table
 
-Each new directed C5 source uses halves at U9/U10,V7/V9,T9/T10,W6/W8.
-Fixed (borrow,retain) pairs are (45,6-10),(56,49),(56,9-10),(57,6-10),
-(78,0-10),(08,79),(78,9-10),(6-10,79), respectively.
-All single-weak and DOUBLE-weak patterns are checked: V7 can have weak 4/8,
-W6 and W8 weak 0/5 simultaneously. Their actual exits remain a=2.
-U9,V9,T10 have d<=a=4; other affected types have d<=2a and a>=2.
-Formal matching signatures with d=0 carry no pool flow.
+The half/half C5 types (borrow,retain) are U9=(45,6-10), U10=(56,49),
+V7=(56,9-10), V9=(57,6-10), T9=(78,0-10), T10=(08,79),
+W6=(78,9-10), W8=(6-10,79). Literal d/a counts include ALL weak patterns,
+especially V7's possible 4/8 neighbors and W6/W8's 0/5 neighbors.
+U9,V9,T10 satisfy d<=a=4; the other five satisfy d<=2a and a>=2 when d>0.
+All 28 type pairs are excluded on one actual old direction by full matching
+or root conflicts. Each direction's total pool loss is restored ONCE.
 
-All 28 type pairs have literal root/full-D matching obstructions, so each
-actual old direction has at most one selected active type. Its several
-pool edges still require ONE total loss/row account, not one per group.
-Selected repairs avoid every ACTIVE pool, but not all pools. Exactly four
-other-pool returns can be actual:
+Exactly four other-pool returns are real: U9 to W9 at p=78; V7 to T7 at
+p=08; T10 to V10 at p=56; W6 to U6 at p=45. Each destination is INACTIVE,
+with h=0 but its full old H retained. They have unbounded originally
+qualified witnesses for every even q>=8. Do not claim all repairs avoid
+all pools. No repair enters a positive-new-mass pool under this policy.
 
-- U9 to inactive W9 when p=78;
-- V7 to inactive T7 when p=08;
-- T10 to inactive V10 when p=56;
-- W6 to inactive U6 when p=45.
+The only two-type physical receiving merger is U9/V9, retaining 6-10 at
+root 9 through actual adjacent blocks 45/57 on the SAME circle around 5.
+Each block has at most two old directions, and d<=a gives cap w_R each.
+Their combined <=4w_R uses ONE four-direction reserve from the missed
+vertex 5. All other receiver types use one fixed block. The exact complete
+ledger is 1-H=S0+SK+SW, with all original-K-qualified inverse directions and
+every complete W. No column or S0 reserve is split by support.
 
-All four have complete originally qualified unbounded witnesses for even
-q>=8. These targets have zero new traffic, but retain the entire old H_t.
-They must be paid as physical receiving columns, not declared pool-free.
+The C7 layer still uses roots 1,2,3 with thirds. The current single-root-2
+extra core pairs are 79,6-10,57,68; the last is compatible only with closure
+9-10. Double signatures merge their old loss into 8/8 exits once. All
+selected double-zero blocks on one actual circle use ONE injective shift;
+no closure receives private capacity. The new U_D core C4 residual is kept.
+Its receiver increase is <=(2/3)S0. The m=4/three-pair and m=3/two-pair
+layers are disjoint. Thus all ORIGINAL-K-qualified R21 rows and ALL original
+R25 sources share the explicit table for every even q>=2 and every actual
+residual cover. K and W are computed on this exact graph, not copied.
 
-## 49.3 Two actual borrowed blocks share ONE column and ONE four-slot reserve
+## 49.3 Genuine unbounded double-positive receiving column
 
-At root 9 the U9/V9 repairs both retain 6-10. They can therefore share one
-physical target, through distinct borrowed blocks 45/57 in the SAME actual
-circle, consecutive 4-5-7 or reversed. Each block has at most two old inverse
-directions; the two old matching sets differ. For both types d<=a, so each
-actual direction adds at most beta/W<=w_R under ORIGINAL K>=1 and COMPLETE W.
-All four directions together add at most 4w_R. Root9 misses their shared 5;
-the distinct unavailable starts j+1,j-2 yield precisely one four-direction
-reserve used here. It is not issued once per support. Thus Delta<=S0_R.
-All other receiver types have one fixed block; current full S0+SK+SW and
-all unchanged qualified inverse directions remain necessary.
+The supplied five-circle candidate succeeds for ALL even N>=44, stronger
+than N>=62, with q=5N-6. Use root 9, matching {6-10,pOO}, four pure C_Ns,
+and the explicit mixed C_N in ROUND49 §12, with 4-5-7 consecutive and
+0,1,2,3,8 separated by at least two ordinary vertices.
+Both borrowed blocks have actual original inverse sources and complete
+original U/V pools. Each of their two old directions has
 
-## 49.4 First real double-positive subfamily
+    r=19, D=12N-88, K=W=(6N-44)/(5N)>=1, d=a=4.
 
-For every even q>=10, with zero-based ordinary labels, take root 9,
-N={6-10,1-o0}, four satellites and the sole even circle
-R=(o1,4,5,7,o2,8,0,o3,2,3,o4,...,o(q-1)). The blocks 45/57 both have true
-inverse sources, m=3,L=q+5, each with six core Q vertices. The original gate
-is at least (6q-42)/(q+6)>=1; their COMPLETE W_U,W_V are retained as defined,
-not replaced by this coarse lower bound. Both have d=2,a=4 and positive
-selected increases. Combined Delta=w_R/W_U+w_R/W_V>0 at this SAME column,
-where w_R=1/[2(q+6)]. This is an actual analytic family, not finite extrapolation.
+All four actual rows have positive pool loss. Their combined increment in
+one physical column is Delta=1/(3N-22)>0. The ONE shared missing-5 reserve
+is 4w_R=2/(5N), with difference (N-44)/[5N(3N-22)]>=0. At N=44 that local
+resource is exactly used, while COMPLETE S0=8/(5N) still gives strict
+whole-column room. All other qualified old directions remain in H.
+The simpler even q>=10 one-circle positive family from the checkpoint
+is also retained, with its actual d=2,a=4 and full W left as defined.
 
-## 49.5 Issues and execution boundary
+## 49.4 Reusable missing-slot UNION condition
 
-Root and an independent reviewer directly read all #20–#27 full bodies,
-appendices and all comments. No newer issue or new unfixed defect was found;
-all comment collections are empty. Fresh hashes and scoped dispositions are
-in the compact issue review; old bodies and frozen evidence are not duplicated.
-No issue reply or closure. Existing R48 seal was actually verified at the
-initial HEAD before these live handoff/status additions.
-The strict checkpoint manuscript receives a hash-bound independent review.
-No NEW Lean or R49 CI result is claimed at this first publication boundary.
-R44–R48 source contracts are unchanged; the R48 six-type receiving-uniqueness
-instance cannot apply to the actual U9/V9 merger.
+On one physical circle, identify actual selected blocks once, with total
+incoming increments x_b<=c_b w_R derived from ONE combined loss per old
+row. Give each block a witness set of actual missing direction slots.
+Partition into block clusters; inside a cluster witnesses may overlap.
+For each cluster C use the true set Z_C=UNION_b Z_b and require
+sum_(b in C) c_b<=|Z_C|; different cluster slot unions must be disjoint.
+Then the total increase is <=S0_R. Merging intersecting clusters enforces
+disjointness but does NOT prove this local cardinality condition.
 
-## 49.6 First continuing obligation at this checkpoint
+The unbounded word pattern n=6r with zeros every third position has 8r
+potential selected-direction caps against only 4r missing direction slots.
+This is a precise limitation of separate cap certificates, NOT an actual
+qualified graph overload, a full-I cut, or a main counterexample.
 
-Assemble the complete current R21/R25 table, including all inactive-pool
-receivers and the changed C7 layer (new p=68, not an old numerical K/W).
-Abstract a sufficient condition using the UNION of actual missing direction
-slots on each physical circle; do not sum overlapping reserves by support.
-Independently verify the specified five-circle N>=62 positive candidate,
-then formalize only the exact approved local statements and run actual Lean/CI.
-General active-type overlap on one old row still requires net loss once;
-local rule failure is not a complete-I cut or a main counterexample.
-Protect main/CRIM/Draft PR #5, old sources and frozen evidence. No merge,
-promotion, reset or force push.
+## 49.5 Actual evidence and exact formalization scope
+
+Only two finite controls were used. At q=2 there are 308 directed residual
+covers and 9,856 actual directed original R25 sources, with all 16 satellite
+directions. At N=62 one complete physical column has 604 actual qualified
+old directions, including 600 unchanged ones, and exactly four selected.
+Its complete H=648479588829019/771872286215940, Delta=1/164, and final load
+163296531789901/192968071553985<1. All actual operations, complete K/W and
+per-circle slot ledgers are losslessly archived. The portable replay ran
+exit 0 and reproduced all 26 scientific output files BYTE FOR BYTE.
+Finite checks corroborate the analytical proof; they do not extend its scope.
+
+`Narayanan49MissingSlotUnion.lean` (SHA256 9561fe1f886b3f5ca69e4e0c2c6137904386c588770c87ace95e8d77255aa07e)
+formalizes exactly four public statements: zero witness inclusion, its
+cardinality four, two actual incident blocks sharing one zero budget,
+and the finite cluster-UNION sufficient condition. It has no ambient
+Fintype requirement or hidden graph-capacity premise. Graph geometry,
+actual I legality, K/W, selectors, full auxiliary flow and the unbounded
+positive family remain analytical. The main conjecture is not formalized
+as proved. R44/R45/R46/R47/R48 source bytes remain unchanged.
+
+Actual pinned Lean 4.36.0 built all SEVEN targets and printed all 38 public
+closures with only the standard three axioms. An output-parser correction
+for Lean's universe suffix was necessary; original failure and corrected
+successful gate are both retained. A fresh verifier independently compiled
+R44, R49 and its self-written exact interface wrapper with its own empty
+object directory, excluding repository project objects; all three exited 0.
+Six research workflows are configured, with the new one restricted to this
+research branch. Their actual publication-time status must be read back.
+
+## 49.6 Issue and protection boundary
+
+Root and an independent reviewer directly read all #20--#27 bodies,
+appendices and full comment collections and the later-item inventory.
+No new unfixed old defect was confirmed; comments were empty and no later
+issue appeared. Compact fresh hash bindings are retained without duplicating
+unchanged old bodies. No issue reply/closure or external instruction was
+followed. Old evidence and historical seals remain intact.
+Main, CRIM and Draft PR #5 are untouched. No merge, promotion, reset or force
+push. The first checkpoint/readback and all actual execution receipts are
+part of this same research branch.
+
+## 49.7 First unclosed obligation
+
+The R49 carrier itself is CLOSED at the specified auxiliary R21/R25 level.
+The next general step is coupled actual-row and actual-slot accounting:
+when an old direction has several active types, derive its total net loss
+once, find real legal restoration edges, and prove the merged overlap
+clusters satisfy a shared UNION-slot bound on each actual circle. If that
+sufficient bound fails, retain the complete unspent SK/SW and build a legal
+longer residual route with one physical-column account. Neither a failed
+fixed-borrow/two-root rule nor a word-level cap failure is a full R36 cut.
+No assertion that ALL root choices or unrestricted borrows fail has been
+proved, and no full-I deficient cut or main-conjecture counterexample is
+claimed. Do not continue by enlarging finite sweeps or reproducing the
+closed +57/+68 carrier results.
 
 ---
 
