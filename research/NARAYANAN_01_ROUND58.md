@@ -403,10 +403,16 @@ above occupy ordinary-root receivers.
 
 ## 7. Formal boundary
 
-The R58 Lean contract and exact symbolic checker prove the scalar
-identities, e=22 K and baseline bounds, 5/6 complete-column estimate,
-and the four row-restoration counting inequalities under their
-explicit cardinality hypotheses. They do NOT formalize:
+The exact symbolic checker derives the e=22 original K=27/25 from
+the displayed normalization A and the exact cross-missing count r=36,
+and verifies the complete long baseline 11/27 and the resulting 5/6
+column bound. The Lean module does NOT derive K from A: its theorem
+e22_long_gate checks the literal constant 27/25 against 1, while
+e22_long_baseline checks the literal constant 11/27 against
+22/[6(22-13)]. Lean separately certifies the exact scalar identities,
+the 5/6 complete-column arithmetic, and the four row-restoration
+counting inequalities under their explicit cardinality hypotheses.
+They do NOT formalize:
 - the exact R50+x graph embedding and four-support selector;
 - the fact that every active D is all-core;
 - the core-count and matching-type classification;
