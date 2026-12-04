@@ -1,3 +1,23 @@
+# ROUND49 live status — 2026-12-04 (UTC+8)
+
+Actual initial HEAD `fbc369a525f854b531299f1a9b3e16c8eddd007a`.
+This first strict checkpoint records exact added-68 geometry, all actual
+original R25 covers/selectors, the eight literal half-root repair types,
+all single/double weak-neighbor d/a counts, and four real inactive-pool returns.
+U9/V9 can share one physical receiver via 45/57 around the SAME missing 5;
+their combined four direction increments fit ONE four-slot reserve.
+An unbounded q>=10 complete-source witness makes both increments positive.
+The all-cover common-table/C7 assembly, union-slot sufficient criterion,
+five-circle candidate and new Lean/CI are continuing obligations.
+
+The arbitrary-n symmetric 0/1 permanent inequality remains OPEN. See
+[ROUND49](NARAYANAN_01_ROUND49.md), [HANDOFF §49](../HANDOFF.md),
+and [evidence](../audit/narayanan01/round49/README.md).
+Original K, complete W and all unchanged inverse traffic are retained.
+Old evidence/main/CRIM/Draft PR #5 are protected; no issue reply or closure.
+
+---
+
 # ROUND48 live status — 2026-12-04 (UTC+8)
 
 Initial actual HEAD `193f84e458e65ea3d7d5cbf7a4412cb7c494f8d3`.

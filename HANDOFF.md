@@ -1,3 +1,104 @@
+# ROUND49 handoff — 2026-12-04 (UTC+8)
+
+Research branch: `narayanan-01-20261201`. Actual initial local/remote HEAD:
+`fbc369a525f854b531299f1a9b3e16c8eddd007a`. R48's exact added-57 auxiliary
+table is closed and is not being repeated. Always reread actual remote HEAD.
+
+Fixed target: arbitrary n>=1 simple undirected G, symmetric 0/1,
+per(I+Adj(G))>=H(G); directed Hamilton vertex orderings, reversal separately,
+no closing-edge requirement; F=complement. **The main conjecture is OPEN.**
+Read [ROUND49](research/NARAYANAN_01_ROUND49.md),
+[the new evidence index](audit/narayanan01/round49/README.md), and original
+R21/R25/R36. This is the FIRST STRICT CHECKPOINT, before full-table continuation.
+
+## 49.1 Exact added-68 geometry and all actual R25 covers
+
+Add ONLY 68 to R48. It creates precisely W=(6,8,7,9,10), retaining all
+four old C7s and T/U/V. All eight core supports intersect pairwise, so a
+full original R25 source is exactly one core plus four satellites, k=5;
+the ORIGINAL lexicographic odd-support selector chooses that core.
+U_D's residual is now K4 on {5,6,7,8} minus 67, with edges 56,57,58,68,78.
+W leaves P6=(5,4,3,2,1,0); the other residual cores are unchanged.
+Every even q>=2 has true sources. The domain includes ALL actual long-even
+covers, tours and directions, not only displayed spanning-circle witnesses.
+
+## 49.2 Literal eight-type exits and inactive-pool returns
+
+Each new directed C5 source uses halves at U9/U10,V7/V9,T9/T10,W6/W8.
+Fixed (borrow,retain) pairs are (45,6-10),(56,49),(56,9-10),(57,6-10),
+(78,0-10),(08,79),(78,9-10),(6-10,79), respectively.
+All single-weak and DOUBLE-weak patterns are checked: V7 can have weak 4/8,
+W6 and W8 weak 0/5 simultaneously. Their actual exits remain a=2.
+U9,V9,T10 have d<=a=4; other affected types have d<=2a and a>=2.
+Formal matching signatures with d=0 carry no pool flow.
+
+All 28 type pairs have literal root/full-D matching obstructions, so each
+actual old direction has at most one selected active type. Its several
+pool edges still require ONE total loss/row account, not one per group.
+Selected repairs avoid every ACTIVE pool, but not all pools. Exactly four
+other-pool returns can be actual:
+
+- U9 to inactive W9 when p=78;
+- V7 to inactive T7 when p=08;
+- T10 to inactive V10 when p=56;
+- W6 to inactive U6 when p=45.
+
+All four have complete originally qualified unbounded witnesses for even
+q>=8. These targets have zero new traffic, but retain the entire old H_t.
+They must be paid as physical receiving columns, not declared pool-free.
+
+## 49.3 Two actual borrowed blocks share ONE column and ONE four-slot reserve
+
+At root 9 the U9/V9 repairs both retain 6-10. They can therefore share one
+physical target, through distinct borrowed blocks 45/57 in the SAME actual
+circle, consecutive 4-5-7 or reversed. Each block has at most two old inverse
+directions; the two old matching sets differ. For both types d<=a, so each
+actual direction adds at most beta/W<=w_R under ORIGINAL K>=1 and COMPLETE W.
+All four directions together add at most 4w_R. Root9 misses their shared 5;
+the distinct unavailable starts j+1,j-2 yield precisely one four-direction
+reserve used here. It is not issued once per support. Thus Delta<=S0_R.
+All other receiver types have one fixed block; current full S0+SK+SW and
+all unchanged qualified inverse directions remain necessary.
+
+## 49.4 First real double-positive subfamily
+
+For every even q>=10, with zero-based ordinary labels, take root 9,
+N={6-10,1-o0}, four satellites and the sole even circle
+R=(o1,4,5,7,o2,8,0,o3,2,3,o4,...,o(q-1)). The blocks 45/57 both have true
+inverse sources, m=3,L=q+5, each with six core Q vertices. The original gate
+is at least (6q-42)/(q+6)>=1; their COMPLETE W_U,W_V are retained as defined,
+not replaced by this coarse lower bound. Both have d=2,a=4 and positive
+selected increases. Combined Delta=w_R/W_U+w_R/W_V>0 at this SAME column,
+where w_R=1/[2(q+6)]. This is an actual analytic family, not finite extrapolation.
+
+## 49.5 Issues and execution boundary
+
+Root and an independent reviewer directly read all #20–#27 full bodies,
+appendices and all comments. No newer issue or new unfixed defect was found;
+all comment collections are empty. Fresh hashes and scoped dispositions are
+in the compact issue review; old bodies and frozen evidence are not duplicated.
+No issue reply or closure. Existing R48 seal was actually verified at the
+initial HEAD before these live handoff/status additions.
+The strict checkpoint manuscript receives a hash-bound independent review.
+No NEW Lean or R49 CI result is claimed at this first publication boundary.
+R44–R48 source contracts are unchanged; the R48 six-type receiving-uniqueness
+instance cannot apply to the actual U9/V9 merger.
+
+## 49.6 First continuing obligation at this checkpoint
+
+Assemble the complete current R21/R25 table, including all inactive-pool
+receivers and the changed C7 layer (new p=68, not an old numerical K/W).
+Abstract a sufficient condition using the UNION of actual missing direction
+slots on each physical circle; do not sum overlapping reserves by support.
+Independently verify the specified five-circle N>=62 positive candidate,
+then formalize only the exact approved local statements and run actual Lean/CI.
+General active-type overlap on one old row still requires net loss once;
+local rule failure is not a complete-I cut or a main counterexample.
+Protect main/CRIM/Draft PR #5, old sources and frozen evidence. No merge,
+promotion, reset or force push.
+
+---
+
 # ROUND48 handoff — 2026-12-04 (UTC+8)
 
 Research branch: `narayanan-01-20261201`. Initial actual local/remote HEAD:
