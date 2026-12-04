@@ -98,88 +98,61 @@ theorem three_actual_circle_reserves_are_additive
 
 theorem long_bound0_le (e : ℝ) (he : 28 ≤ e) :
     longBound0 e ≤ (16 : ℝ) / 17 := by
-  have hdiff :
-      (16 : ℝ) / 17 - longBound0 e =
-        ((e - 28) * (19 * e - 50)) /
-          (51 * (e - 25) * (5 * e - 4)) := by
-    unfold longBound0
-    have hprod : (e - 25) * (5 * e - 4) ≠ 0 :=
-      mul_ne_zero (by linarith) (by nlinarith)
-    have hprod_poly : 100 - e * 129 + e ^ 2 * 5 ≠ 0 := by
-      have hfact : 100 - e * 129 + e ^ 2 * 5 = (e - 25) * (5 * e - 4) := by ring
-      rw [hfact]
-      exact hprod
-    field_simp [hprod, hprod_poly]
-    <;> ring_nf
+  have hD : 0 < (e - 25) * (5 * e - 4) :=
+    mul_pos (by linarith) (by nlinarith)
   have hnum : 0 ≤ (e - 28) * (19 * e - 50) := by
-    have h1 : 0 ≤ e - 28 := by linarith
-    have h2 : 0 < 19 * e - 50 := by nlinarith
-    exact mul_nonneg h1 (le_of_lt h2)
-  have h25pos : 0 < e - 25 := by linarith
-  have h4pos : 0 < 5 * e - 4 := by nlinarith
-  have hden : 0 < 51 * (e - 25) * (5 * e - 4) := by positivity
-  have hnonneg :
-      0 ≤ ((e - 28) * (19 * e - 50)) /
-        (51 * (e - 25) * (5 * e - 4)) :=
-    div_nonneg hnum (le_of_lt hden)
+    apply mul_nonneg
+    · linarith
+    · nlinarith
+  have hfactor :
+      14 * ((e - 25) * (5 * e - 4)) - 51 * e * (e - 24) =
+        (e - 28) * (19 * e - 50) := by ring
+  have hfrac :
+      e * (e - 24) / ((e - 25) * (5 * e - 4)) ≤ (14 : ℝ) / 51 := by
+    apply (div_le_iff₀ hD).2
+    nlinarith
+  unfold longBound0
+  norm_num
   linarith
 
 theorem long_bound1_le (e : ℝ) (he : 28 ≤ e) :
     longBound1 e ≤ (101 : ℝ) / 102 := by
-  have hdiff :
-      (101 : ℝ) / 102 - longBound1 e =
-        ((e - 28) * (41 * e - 154)) /
-          (204 * (e - 22) * (5 * e - 4)) := by
-    unfold longBound1
-    have hprod : (e - 22) * (5 * e - 4) ≠ 0 :=
-      mul_ne_zero (by linarith) (by nlinarith)
-    have hprod_poly : 88 - e * 114 + e ^ 2 * 5 ≠ 0 := by
-      have hfact : 88 - e * 114 + e ^ 2 * 5 = (e - 22) * (5 * e - 4) := by ring
-      rw [hfact]
-      exact hprod
-    field_simp [hprod, hprod_poly]
-    <;> ring_nf
+  have hD : 0 < (e - 22) * (5 * e - 4) :=
+    mul_pos (by linarith) (by nlinarith)
   have hnum : 0 ≤ (e - 28) * (41 * e - 154) := by
-    have h1 : 0 ≤ e - 28 := by linarith
-    have h2 : 0 < 41 * e - 154 := by nlinarith
-    exact mul_nonneg h1 (le_of_lt h2)
-  have h22pos : 0 < e - 22 := by linarith
-  have h4pos : 0 < 5 * e - 4 := by nlinarith
-  have hden : 0 < 204 * (e - 22) * (5 * e - 4) := by positivity
-  have hnonneg :
-      0 ≤ ((e - 28) * (41 * e - 154)) /
-        (204 * (e - 22) * (5 * e - 4)) :=
-    div_nonneg hnum (le_of_lt hden)
+    apply mul_nonneg
+    · linarith
+    · nlinarith
+  have hfactor :
+      49 * ((e - 22) * (5 * e - 4)) - 204 * e * (e - 21) =
+        (e - 28) * (41 * e - 154) := by ring
+  have hfrac :
+      e * (e - 21) / ((e - 22) * (5 * e - 4)) ≤ (49 : ℝ) / 204 := by
+    apply (div_le_iff₀ hD).2
+    nlinarith
+  unfold longBound1
+  norm_num
   linarith
 
 theorem long_bound2_le (e : ℝ) (he : 28 ≤ e) :
     longBound2 e ≤ (101 : ℝ) / 102 := by
-  have hdiff :
-      (101 : ℝ) / 102 - longBound2 e =
-        (41 * e ^ 2 - 1179 * e + 3724) /
-          (204 * (e - 19) * (5 * e - 4)) := by
-    unfold longBound2
-    have hprod : (e - 19) * (5 * e - 4) ≠ 0 :=
-      mul_ne_zero (by linarith) (by nlinarith)
-    have hprod_poly : 76 - e * 99 + e ^ 2 * 5 ≠ 0 := by
-      have hfact : 76 - e * 99 + e ^ 2 * 5 = (e - 19) * (5 * e - 4) := by ring
-      rw [hfact]
-      exact hprod
-    field_simp [hprod, hprod_poly]
-    <;> ring_nf
+  have hD : 0 < (e - 19) * (5 * e - 4) :=
+    mul_pos (by linarith) (by nlinarith)
   have hnum : 0 ≤ 41 * e ^ 2 - 1179 * e + 3724 := by
     have hfactor : 0 ≤ (e - 28) * (41 * e - 31) := by
       apply mul_nonneg
       · linarith
       · nlinarith
     nlinarith
-  have h19pos : 0 < e - 19 := by linarith
-  have h4pos : 0 < 5 * e - 4 := by nlinarith
-  have hden : 0 < 204 * (e - 19) * (5 * e - 4) := by positivity
-  have hnonneg :
-      0 ≤ (41 * e ^ 2 - 1179 * e + 3724) /
-        (204 * (e - 19) * (5 * e - 4)) :=
-    div_nonneg hnum (le_of_lt hden)
+  have hfactor :
+      49 * ((e - 19) * (5 * e - 4)) - 204 * e * (e - 18) =
+        41 * e ^ 2 - 1179 * e + 3724 := by ring
+  have hfrac :
+      e * (e - 18) / ((e - 19) * (5 * e - 4)) ≤ (49 : ℝ) / 204 := by
+    apply (div_le_iff₀ hD).2
+    nlinarith
+  unfold longBound2
+  norm_num
   linarith
 
 end Narayanan56
