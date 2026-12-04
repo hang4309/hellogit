@@ -86,9 +86,8 @@ def candidates(M):
             if len(contained)!=2 or set(contained[0])|set(contained[1])!=D:
                 continue
             borrowed=next(p for p in M if p not in contained)
-            # Necessary root-to-borrowed-pair incidence for an actual I pool.
-            if not any(core_F(root,z) for z in borrowed):
-                continue
+            # R36 allows d=2,3,4. In the d=2 case the borrowed
+            # pair has zero root-neighbors, so no incidence filter is valid.
             out.append({
                 "support":name,"root":root,
                 "D":[list(p) for p in sorted(tuple(sorted(x)) for x in contained)],
