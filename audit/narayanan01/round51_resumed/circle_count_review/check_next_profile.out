@@ -1,0 +1,54 @@
+R51 NEXT PROFILE: q=5; exactly two specified complete old rows
+No graph-order or source-family enumeration; no full pool-load computation.
+Receiving root=10; matching={79,o1o2}; R=(0,8,o0,6,5,x); S=(1,2,3,4,o3,o4).
+A=Phi({R,S})=6/5; raw inverse weight w=1/24.
+
+T: Q=('10', 'o0', '6', '5', 'x'), matching=(('0', '8'), ('7', '9'), ('o1', 'o2'))
+  borrowed pair=('0', '8'): degree=10, double-absent H=1; (root,degree,H)=[('10', 2, 0), ('o0', 2, 0), ('6', 2, 0), ('5', 2, 0), ('x', 2, 1)]
+  borrowed pair=('7', '9'): degree=4, double-absent H=4; (root,degree,H)=[('10', 0, 0), ('o0', 0, 1), ('6', 2, 0), ('5', 0, 2), ('x', 2, 1)]
+  borrowed pair=('o1', 'o2'): degree=20, double-absent H=0; (root,degree,H)=[('10', 4, 0), ('o0', 4, 0), ('6', 4, 0), ('5', 4, 0), ('x', 4, 0)]
+  r_Q=9, D=34, double-absent total H=5, original K=1, complete W=17/12
+  exactly four R25 pool outputs, all at root 10 borrowing o1o2;
+  exactly two common-exit outputs borrowing ('0', '8'), both outside every R25 pool.
+  reverse Q is a separate old direction with the same actual target set.
+
+V: Q=('10', 'x', '0', '8', 'o0'), matching=(('5', '6'), ('7', '9'), ('o1', 'o2'))
+  borrowed pair=('5', '6'): degree=8, double-absent H=0; (root,degree,H)=[('10', 2, 0), ('x', 0, 0), ('0', 2, 0), ('8', 2, 0), ('o0', 2, 0)]
+  borrowed pair=('7', '9'): degree=2, double-absent H=3; (root,degree,H)=[('10', 0, 0), ('x', 0, 1), ('0', 0, 1), ('8', 0, 0), ('o0', 2, 1)]
+  borrowed pair=('o1', 'o2'): degree=20, double-absent H=0; (root,degree,H)=[('10', 4, 0), ('x', 4, 0), ('0', 4, 0), ('8', 4, 0), ('o0', 4, 0)]
+  r_Q=9, D=30, double-absent total H=3, original K=1, complete W=5/4
+  exactly four R25 pool outputs, all at root 10 borrowing o1o2;
+  exactly two common-exit outputs borrowing ('5', '6'), both outside every R25 pool.
+  reverse Q is a separate old direction with the same actual target set.
+
+Root adjacency word on R: (1, 0, 1, 1, 0, 1)
+Exactly two invalid blocks on R: [('o0', '6'), ('x', '0')]; hence four absent directions.
+Selected four-direction baseline=(256/85)w; coarse added load<=(376/85)w.
+Selected baseline+increment<=(632/85)w<8w.
+Four missing directions plus these same four directions' own normalization slack suffice;
+local remaining margin>=(48/85)w=2/85. No second W-1 account is spent.
+Pool profile: m=3,t=2,B=6,Phi=6/5; zero-load threshold=13/5, so criterion fails.
+
+UNBOUNDED ANALYTIC EXTENSION: even e>=6, q=e-1, retained S_e.
+  A=(11e-6)/(10(e-1)); 6/5-A=(e-6)/(10(e-1))>=0.
+  K=12(e-1)/(11e-6); K-1=(e-6)/(11e-6)>=0.
+  W_T=17(e-1)/(11e-6); W_T-17/12=17(e-6)/(12(11e-6))>=0.
+  W_V=15(e-1)/(11e-6); W_V-5/4=5(e-6)/(4(11e-6))>=0.
+  w_R=(e-1)/(2(11e-6)); w_R-1/24=(e-6)/(24(11e-6))>=0.
+  Normalized c_T=1/34, c_V=1/30; selected total<=79/255.
+  Coefficient 6/W_T+4/W_V=(316/51)A<=(632/85).
+  All other raw inverse slots have total 1-8w_R, with exact full raw sum 1.
+  Complete old baseline plus this local pair's increments<=83/85.
+  Stronger exact reserved margin: 8w_R-79/255=2/85+(e-6)/(3(11e-6)).
+  No further graph case or graph-order sample was generated for this extension.
+
+COMPLETE POSSIBLY-AFFECTED-INVERSE CLASSIFICATION
+  Ordinary pair p stays in every inverse matching; any R25 pool operation must borrow p.
+  Therefore the selected inverse block must be all core and form an induced P4 with 79.
+  All-core R blocks: 08,65,5x,x0; 08/65 give T/V, x0 is illegal.
+  5x candidate: core missing counts 2,3,2,3; r_Q=10; K=1/A<10/11<1.
+  All-core S_e blocks: 12,23,34; first two disconnected from 79, last contains triangle 4,7,9.
+  Hence T/V (two directions each) are all original-qualified inverse rows that can lose
+  any direct R25 pool mass at this receiving class. All other old baselines stay unchanged.
+PASS: named identities, exact numbers, and unbounded partial bound verified.
+No claim of full-table failure or full repair; no assertion of positive actual V withdrawal.

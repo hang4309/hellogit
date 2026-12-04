@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "command": [
+        "git",
+        "-c",
+        "core.whitespace=-blank-at-eof",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "exit_code": 2,
+      "stdout": "audit/narayanan01/round51_resumed/circle_count_review/WORDING_FINAL_DIFF.patch:6: trailing whitespace.\n+ \naudit/narayanan01/round51_resumed/circle_count_review/WORDING_FINAL_DIFF.patch:10: trailing whitespace.\n+ \naudit/narayanan01/round51_resumed/formal_audit/new_contract/adapter_only.diff:9: trailing whitespace.\n+ \naudit/narayanan01/round51_resumed/lean_implementation/module_001/stdout.txt:30: trailing whitespace.\n+  \naudit/narayanan01/round51_resumed/lean_implementation/module_001/stdout.txt:32: trailing whitespace.\n+    \naudit/narayanan01/round51_resumed/lean_implementation/module_002/stdout.txt:3: trailing whitespace.\n+  \naudit/narayanan01/round51_resumed/lean_implementation/module_002/stdout.txt:5: trailing whitespace.\n+    \n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "-c",
+        "core.whitespace=-blank-at-eof",
+        "diff",
+        "--cached",
+        "--check",
+        "--",
+        "HANDOFF.md",
+        "research/NARAYANAN_01_ROUND51.md",
+        "research/NARAYANAN_01_STATUS.md",
+        "lakefile.lean",
+        "Narayanan51ShiftedRoot.lean",
+        ".github/workflows/narayanan-round51.yml",
+        "audit/narayanan01/round51_resumed/run_ci.py",
+        "audit/narayanan01/round51_resumed/reproduce_witness.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "policy": "Historical stdout and frozen unified-diff context lines are preserved byte for byte, including their whitespace. Current executable sources and live documents pass after allowing their frozen terminal blank line."
+}

@@ -1,0 +1,70 @@
+R51 CIRCLE-COUNT REVIEW: exact integer/rational checks
+No graph-order enumeration; no floating-point arithmetic.
+N_m(lambda) = lambda^2 - C_m*lambda + B_m
+C_m=101+26m-4m^2; B_m=(2m+72)(43-6m)
+
+m=3: b=8, g=lambda-25
+  N=lambda^2-143*lambda+1950
+  discriminant=12649
+  exact real threshold: lambda > (143+sqrt(12649))/2
+  least integer threshold=128; least even threshold=128
+  N(127)=-82; N(128)=30
+  lambda=128+v: N=v^2+113*v+30 (all coefficients positive)
+  positive factorization: N=(lambda-128)*(lambda-15)+30, lambda>=128
+  lambda=128: alpha=8/103, kappa=69/64, margin=1/2369
+  lambda=130+u: N=u^2+117*u+260 (all coefficients positive)
+  lambda=130: alpha=8/105, kappa=27/25, load_bound=565/567, margin=2/567
+  lambda=128: margin=1/2369
+
+m=4: b=6, g=lambda-19
+  N=lambda^2-141*lambda+1520
+  discriminant=13801
+  exact real threshold: lambda > (141+sqrt(13801))/2
+  least integer threshold=130; least even threshold=130
+  N(129)=-28; N(130)=90
+  lambda=130+v: N=v^2+119*v+90 (all coefficients positive)
+  positive factorization: N=(lambda-130)*(lambda-11)+90, lambda>=130
+  lambda=130: alpha=2/37, kappa=96/91, margin=1/1184
+  lambda=130+u: N=u^2+119*u+90 (all coefficients positive)
+  lambda=130: alpha=2/37, kappa=96/91, load_bound=1183/1184, margin=1/1184
+  lambda=128: margin=-9/6431
+
+m=5: b=4, g=lambda-13
+  N=lambda^2-131*lambda+1066
+  discriminant=12897
+  exact real threshold: lambda > (131+sqrt(12897))/2
+  least integer threshold=123; least even threshold=124
+  N(122)=-32; N(123)=82
+  lambda=123+v: N=v^2+115*v+82 (all coefficients positive)
+  positive factorization: N=(lambda-124)*(lambda-7)+198, lambda>=124
+  lambda=124: alpha=4/111, kappa=193/186, margin=11/7141
+  lambda=130+u: N=u^2+129*u+936 (all coefficients positive)
+  lambda=130: alpha=4/117, kappa=203/195, load_bound=605/609, margin=4/609
+  lambda=128: margin=341/68885
+
+m=6: b=2, g=lambda-7
+  N=lambda^2-113*lambda+588
+  discriminant=10417
+  exact real threshold: lambda > (113+sqrt(10417))/2
+  least integer threshold=108; least even threshold=108
+  N(107)=-54; N(108)=48
+  lambda=108+v: N=v^2+103*v+48 (all coefficients positive)
+  positive factorization: N=(lambda-108)*(lambda-5)+48, lambda>=108
+  lambda=108: alpha=2/101, kappa=101/99, margin=4/10201
+  lambda=130+u: N=u^2+147*u+2798 (all coefficients positive)
+  lambda=130: alpha=2/123, kappa=738/715, load_bound=89375/90774, margin=1399/90774
+  lambda=128: margin=19/1331
+
+Strict zero-load profile criterion: Phi(E)>m-(2m-4)/(B-1)
+  m=3: numerator at B=4 is 7/3; all-C4 count t>=4 gives original K<1; at t=4, K<=7/8
+  m=4: numerator at B=4 is 8/3; all-C4 count t>=5 gives original K<1; at t=5, K<=4/5
+  m=5: numerator at B=4 is 3; all-C4 count t>=5 gives original K<1; at t=5, K<=9/10
+  m=6: numerator at B=4 is 10/3; all-C4 count t>=6 gives original K<1; at t=6, K<=5/6
+  q=9, m=3, t=4 explicit cover: Phi=8/3, K<=7/8.
+  Its specified legal inverse has r_Q=2, degree=28, beta=1/32, K=W=7/8.
+
+PASS: all four symbolic identities, threshold boundaries, positive-coefficient
+      proofs for every real lambda>=130, per-m even-threshold factorizations,
+      exact endpoint margins, and zero-load-criterion example arithmetic verified.
+Analytic premises (actual inverse gate, pool geometry, and physical-column
+invariants) are reviewed separately in CIRCLE_COUNT_REVIEW.md.

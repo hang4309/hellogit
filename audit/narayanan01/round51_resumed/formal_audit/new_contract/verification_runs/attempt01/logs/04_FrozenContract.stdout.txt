@@ -1,0 +1,102 @@
+FrozenContract.lean:57:48: error: Application type mismatch: The argument
+  C
+has type
+  Finset (ZMod n)
+but is expected to have type
+  ℕ
+in the application
+  @Narayanan51ShiftedRoot.ordinary_triples_count C
+def Narayanan51ShiftedRoot.ordinaryTriples : {n : ℕ} → [NeZero n] → Finset (ZMod n) → Finset (ZMod n) :=
+fun {n} [NeZero n] C => {i | i ∉ C ∧ i - 1 ∉ C ∧ i + 1 ∉ C}
+def Narayanan51ShiftedRoot.normalizedLoad.{u_1} : {I : Type u_1} → [DecidableEq I] → Finset I → (I → ℝ) → (I → ℝ) → ℝ :=
+fun {I} [DecidableEq I] S w W => ∑ i ∈ S, w i / W i
+def Narayanan51ShiftedRoot.addedLoad.{u_1} : {I : Type u_1} → [DecidableEq I] → Finset I → (I → ℝ) → ℝ :=
+fun {I} [DecidableEq I] S d => ∑ i ∈ S, d i
+def Narayanan51ShiftedRoot.completeSlack.{u_1} : {I : Type u_1} → [DecidableEq I] → Finset I → (I → ℝ) → (I → ℝ) → ℝ :=
+fun {I} [DecidableEq I] S w W => 1 - ∑ i ∈ S, w i + ∑ i ∈ S, w i * (1 - 1 / W i)
+def Narayanan51ShiftedRoot.kappa : ℝ → ℝ :=
+fun L => (6 * L - 78) / (5 * L)
+def Narayanan51ShiftedRoot.alpha : ℝ → ℝ :=
+fun L => 8 / (L - 25)
+def Narayanan51ShiftedRoot.margin : ℝ → ℝ :=
+fun L => (L ^ 2 - 143 * L + 1950) / ((6 * L - 78) * (L - 25))
+Narayanan51ShiftedRoot.two_exit_three_halves_bound.{u_1} {T : Type u_1} [DecidableEq T] (P1 P2 A : Finset T)
+  (f rho : T → ℝ) (c : ℝ) (hdisjoint : Disjoint P1 P2) (hdisjoint1A : Disjoint P1 A) (hdisjoint2A : Disjoint P2 A)
+  (hcard1 : P1.card = 2) (hcard2 : P2.card = 2) (hcardA : A.card = 2) (hc : 0 ≤ c) (hfpool : ∀ t ∈ P1 ∪ P2, f t = c)
+  (hrho1 : ∀ t ∈ P1, 0 ≤ rho t ∧ rho t ≤ 1) (hrho2 : ∀ t ∈ P2, 0 ≤ rho t ∧ rho t ≤ 1 / 2) :
+  0 ≤ Narayanan50CoupledRestoration.uniformIncrement (P1 ∪ P2) A f rho ∧
+    Narayanan50CoupledRestoration.uniformIncrement (P1 ∪ P2) A f rho ≤ 3 * c / 2
+Narayanan51ShiftedRoot.ordinary_triples_count (n : ℕ) [NeZero n] (C : Finset (ZMod n)) :
+  n ≤ (Narayanan51ShiftedRoot.ordinaryTriples C).card + 3 * C.card
+Narayanan51ShiftedRoot.counted_uniform_increment.{u_1} {T : Type u_1} [DecidableEq T] (P A : Finset T) (f rho : T → ℝ)
+  (m b g : ℕ) (c : ℝ) (hm : 0 < m) (hg : 0 < g) (hc : 0 ≤ c) (hP : P.card ≤ 4 * m * b) (hA : 4 * m * g ≤ A.card)
+  (hfpool : ∀ t ∈ P, f t = c) (hrho : ∀ t ∈ P, 0 ≤ rho t ∧ rho t ≤ 1) :
+  0 ≤ Narayanan50CoupledRestoration.uniformIncrement P A f rho ∧
+    Narayanan50CoupledRestoration.uniformIncrement P A f rho ≤ ↑b / ↑g * c
+Narayanan51ShiftedRoot.complete_weighted_column.{u_1} {I : Type u_1} [DecidableEq I] (S : Finset I) (w W d : I → ℝ)
+  (a k : ℝ) (hk : 1 ≤ k) (ha : 0 ≤ a) (hw : ∀ i ∈ S, 0 ≤ w i) (hW : ∀ i ∈ S, k ≤ W i) (hsum : ∑ i ∈ S, w i ≤ 1)
+  (hd : ∀ i ∈ S, 0 ≤ d i ∧ d i ≤ a * (w i / W i)) :
+  0 ≤ Narayanan51ShiftedRoot.normalizedLoad S w W ∧
+    Narayanan51ShiftedRoot.normalizedLoad S w W ≤ 1 / k ∧
+      0 ≤ Narayanan51ShiftedRoot.addedLoad S d ∧
+        Narayanan51ShiftedRoot.addedLoad S d ≤ a * Narayanan51ShiftedRoot.normalizedLoad S w W ∧
+          Narayanan51ShiftedRoot.normalizedLoad S w W + Narayanan51ShiftedRoot.addedLoad S d ≤ (1 + a) / k ∧
+            Narayanan51ShiftedRoot.completeSlack S w W = 1 - Narayanan51ShiftedRoot.normalizedLoad S w W ∧
+              0 ≤ Narayanan51ShiftedRoot.completeSlack S w W ∧
+                (1 + a ≤ k → Narayanan51ShiftedRoot.addedLoad S d ≤ Narayanan51ShiftedRoot.completeSlack S w W)
+Narayanan51ShiftedRoot.original_gate_arithmetic (L ell m r A : ℝ) (hL : 128 ≤ L) (hell : L - 1 ≤ ell) (hm : 3 ≤ m)
+  (_hr0 : 0 ≤ r) (hr : r ≤ 36) (hA : 0 < A) (hAbound : A ≤ 5 * L / (2 * (L - 1))) :
+  Narayanan51ShiftedRoot.kappa L ≤ max 0 (m - r / ell) / A
+Narayanan51ShiftedRoot.long_circle_parameter_certificate (L : ℝ) (hL : 128 ≤ L) :
+  0 < L - 25 ∧
+    1 < Narayanan51ShiftedRoot.kappa L ∧
+      0 ≤ Narayanan51ShiftedRoot.alpha L ∧
+        0 < Narayanan51ShiftedRoot.margin L ∧
+          (1 + Narayanan51ShiftedRoot.alpha L) / Narayanan51ShiftedRoot.kappa L = 1 - Narayanan51ShiftedRoot.margin L ∧
+            (1 + Narayanan51ShiftedRoot.alpha L) / Narayanan51ShiftedRoot.kappa L < 1
+Narayanan51ShiftedRoot.threshold_values :
+  Narayanan51ShiftedRoot.kappa 128 = 69 / 64 ∧
+    Narayanan51ShiftedRoot.alpha 128 = 8 / 103 ∧
+      Narayanan51ShiftedRoot.margin 128 = 1 / 2369 ∧
+        (1 + Narayanan51ShiftedRoot.alpha 128) / Narayanan51ShiftedRoot.kappa 128 = 2368 / 2369
+'Narayanan51ShiftedRoot.ordinaryTriples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan51ShiftedRoot.normalizedLoad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan51ShiftedRoot.addedLoad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan51ShiftedRoot.completeSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan51ShiftedRoot.kappa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan51ShiftedRoot.alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan51ShiftedRoot.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan51ShiftedRoot.two_exit_three_halves_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan51ShiftedRoot.ordinary_triples_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan51ShiftedRoot.counted_uniform_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan51ShiftedRoot.complete_weighted_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan51ShiftedRoot.original_gate_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan51ShiftedRoot.long_circle_parameter_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan51ShiftedRoot.threshold_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan51IndependentAudit.ordinaryTriples_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan51IndependentAudit.normalizedLoad_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan51IndependentAudit.addedLoad_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan51IndependentAudit.completeSlack_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan51IndependentAudit.kappa_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan51IndependentAudit.alpha_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan51IndependentAudit.margin_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan51IndependentAudit.two_exit_three_halves_bound_contract' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Narayanan51IndependentAudit.ordinary_triples_count_contract' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Narayanan51IndependentAudit.counted_uniform_increment_contract' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Narayanan51IndependentAudit.complete_weighted_column_contract' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Narayanan51IndependentAudit.original_gate_arithmetic_contract' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Narayanan51IndependentAudit.long_circle_parameter_certificate_contract' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Narayanan51IndependentAudit.threshold_values_contract' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,34 @@
+{
+  "standard_diff": {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit_code": 2,
+    "stdout": "research/NARAYANAN_01_ROUND51.md:907: new blank line at EOF.\n",
+    "stderr": ""
+  },
+  "content_whitespace": {
+    "command": [
+      "git",
+      "-c",
+      "core.whitespace=-blank-at-eof",
+      "diff",
+      "--check"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "notation": {
+    "command": [
+      "python",
+      "audit/narayanan01/round44/notation_lint.py"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"scanned_files\": 116,\n  \"candidate_lines\": 103,\n  \"reviewed_exception_lines\": 103,\n  \"unresolved\": [],\n  \"stale_exceptions\": []\n}\n",
+    "stderr": ""
+  },
+  "note": "The reviewed manuscript intentionally retains its frozen terminal blank line; the standard diff warning is preserved rather than silently altering the accepted source hash. All substantive whitespace checks and notation checks passed."
+}

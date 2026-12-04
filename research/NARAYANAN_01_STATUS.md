@@ -1,32 +1,52 @@
 # ROUND51 resumed live status — 2026-12-04 (UTC+8)
 
-Initial remote HEAD fdd33b81fcf151e9174118bbe93706e3501a25a8; no R51
-commit existed. The [strict checkpoint](NARAYANAN_01_ROUND51.md) concerns
-the exact R50 graph plus a new core x with core neighbors {0,5,10}.
-It proves the all-cover local restoration of the originally qualified
-coupled rows M={08,79,56} with adjacent 10,x on Q.
+Actual initial remote HEAD: fdd33b81fcf151e9174118bbe93706e3501a25a8.
+The strict shifted-root checkpoint was published first at
+342bd92dd00871d880482a2ad67ae71cb1bcff34, with all seven exact-commit
+push workflows successful. Final proof/CI evidence is indexed in the
+[R51 evidence directory](../audit/narayanan01/round51_resumed/README.md).
 
-At root 10 the T/V pool degrees are 2/2 and the common borrow-79 degree
-is zero. Releasing x gives exactly two legal exits. Their reconstructed
-support is not any R25 pool. One total loss <=3 beta/W is restored once;
-at one physical receiver, <=3w_R from at most two actual old directions
-fits one same-circle four-direction missing reserve, keeping all baseline
-traffic. Other source classes and other policies arriving at x are not
-included in this certificate.
+The graph is exactly R50+x with x's core neighborhood {0,5,10}. The
+supplied coupled row has two T10 and two V10 pool edges, zero borrow-79
+exits at root 10, and two legal exits after releasing x. One loss <=3c
+is restored once; at each physical receiver <=3w_R fits one four-direction
+reserve. The unbounded even N>=60 witness has r=27,D=12N-120 and
+K=W=(6N-60)/(5N), with both losses strictly positive.
 
-For every even N>=60, q=5N-7 yields r=27,D=12N-120,
-K=W=(6N-60)/(5N), and both type losses on the SAME old direction are
-strictly positive. The independent named N=60 diagnostic actually passed
-with six complete column ledgers; it does not substitute for the proof.
+The [full continuation](NARAYANAN_01_ROUND51.md) proves a common table for
+ALL original-K-qualified R21 rows and the UNION of original R25 sources
+with (writing |U|=2m-1, B=max even length):
 
-Original R21/R25/R36 contracts and all full W normalizations are retained.
-Narayanan01 and R44--R50 were freshly compiled; new local Lean and remote
-publication checks are tracked separately as they actually run.
-Issues #20--27 were independently reread and checked without replies.
+- Phi(E)>m-(2m-4)/(B-1): all pool inverses fail original K, so full H=0;
+- at most five residual even circles, each length >=128;
+- at most 2m-1 circles, with minimum lengths 128,130,124,108 for m=3,4,5,6.
 
-**The arbitrary-n permanent inequality remains OPEN.** The next obligation
-is the wider simultaneous old-row repair, first testing the explicit
-large-circle ordinary-root sufficient condition in HANDOFF §51.7.
+All actual covers, directions and new core supports are included under
+those profile conditions. In particular every t>=2m profile is covered
+without a length restriction; every profile with minimum length >=130
+is covered without a circle-count restriction. The common ordinary-root
+policy is applied once to the union and keeps every original normalized
+inverse in each physical-column budget. Pure missing-slot budgets are
+zero at these receivers; complete SW pays the restoration.
+
+An additional unbounded genuinely short receiver (R=C6,S_e for even e>=6)
+has its entire potentially affected qualified inverse list checked:
+only two T directions and two V directions remain. Their shared four
+missing slots plus actual normalization slack keep the COMPLETE column
+at most 83/85. That receiving class is closed; the remaining short-profile
+joint table is not. See ROUND51 section 15.1.
+
+Seven new finite/real Lean contracts actually compiled, independently
+checked against frozen definitions and types with 28 standard-only axiom
+closures. Graph interpretation and the matching-sensitive extension
+remain analytic. The single N=60 diagnostic and exact decompressed replay
+do not certify the large-circle theorem by finite testing.
+
+**The arbitrary-n symmetric 0/1 permanent inequality remains OPEN.**
+The first unclosed domain consists of the remaining low-count short-circle
+profiles which fail both empty-profile and long-circle tests.
+See [HANDOFF §51.7](../HANDOFF.md). No full-I deficient cut, necessary
+relay, whole modified-graph theorem or general theorem is claimed.
 
 ---
 

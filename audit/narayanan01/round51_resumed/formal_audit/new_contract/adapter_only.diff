@@ -1,0 +1,11 @@
+--- FrozenContract.lean
++++ FrozenContractAdapter.lean
+@@ -54,7 +54,7 @@
+ theorem ordinary_triples_count_contract {n : ℕ} [NeZero n]
+     (C : Finset (ZMod n)) :
+     n ≤ (Narayanan51IndependentSpec.ordinaryTriples C).card + 3 * C.card :=
+-  Narayanan51ShiftedRoot.ordinary_triples_count C
++  Narayanan51ShiftedRoot.ordinary_triples_count n C
+ 
+ theorem counted_uniform_increment_contract {T : Type*} [DecidableEq T]
+     (P A : Finset T) (f rho : T → ℝ) (m b g : ℕ) (c : ℝ)

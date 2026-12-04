@@ -1,0 +1,126 @@
+@Narayanan51ShiftedRoot.two_exit_three_halves_bound.{u_1} : ∀ {T : Type u_1} [inst : DecidableEq.{u_1 + 1} T]
+  (P1 P2 A : Finset.{u_1} T) (f rho : T → ℝ) (c : ℝ),
+  Disjoint.{u_1} P1 P2 →
+    Disjoint.{u_1} P1 A →
+      Disjoint.{u_1} P2 A →
+        Eq.{1} (Finset.card.{u_1} P1) 2 →
+          Eq.{1} (Finset.card.{u_1} P2) 2 →
+            Eq.{1} (Finset.card.{u_1} A) 2 →
+              LE.le.{0} 0 c →
+                (∀ (t : T), Membership.mem.{u_1, u_1} (P1 ∪ P2) t → Eq.{1} (f t) c) →
+                  (∀ (t : T), Membership.mem.{u_1, u_1} P1 t → LE.le.{0} 0 (rho t) ∧ LE.le.{0} (rho t) 1) →
+                    (∀ (t : T), Membership.mem.{u_1, u_1} P2 t → LE.le.{0} 0 (rho t) ∧ LE.le.{0} (rho t) (1 / 2)) →
+                      LE.le.{0} 0 (Narayanan50CoupledRestoration.uniformIncrement.{u_1} (P1 ∪ P2) A f rho) ∧
+                        LE.le.{0} (Narayanan50CoupledRestoration.uniformIncrement.{u_1} (P1 ∪ P2) A f rho)
+                          (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 c) 2)
+Narayanan51ShiftedRoot.ordinary_triples_count : ∀ (n : ℕ) [inst : NeZero.{0} n] (C : Finset.{0} (ZMod n)),
+  LE.le.{0} n
+    (HAdd.hAdd.{0, 0, 0} (Finset.card.{0} (Narayanan51ShiftedRoot.ordinaryTriples C))
+      (HMul.hMul.{0, 0, 0} 3 (Finset.card.{0} C)))
+@Narayanan51ShiftedRoot.counted_uniform_increment.{u_1} : ∀ {T : Type u_1} [DecidableEq.{u_1 + 1} T]
+  (P A : Finset.{u_1} T) (f rho : T → ℝ) (m b g : ℕ) (c : ℝ),
+  LT.lt.{0} 0 m →
+    LT.lt.{0} 0 g →
+      LE.le.{0} 0 c →
+        LE.le.{0} (Finset.card.{u_1} P) (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 m) b) →
+          LE.le.{0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 m) g) (Finset.card.{u_1} A) →
+            (∀ (t : T), Membership.mem.{u_1, u_1} P t → Eq.{1} (f t) c) →
+              (∀ (t : T), Membership.mem.{u_1, u_1} P t → LE.le.{0} 0 (rho t) ∧ LE.le.{0} (rho t) 1) →
+                LE.le.{0} 0 (Narayanan50CoupledRestoration.uniformIncrement.{u_1} P A f rho) ∧
+                  LE.le.{0} (Narayanan50CoupledRestoration.uniformIncrement.{u_1} P A f rho)
+                    (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} ↑b ↑g) c)
+@Narayanan51ShiftedRoot.complete_weighted_column.{u_1} : ∀ {I : Type u_1} [inst : DecidableEq.{u_1 + 1} I]
+  (S : Finset.{u_1} I) (w W d : I → ℝ) (a k : ℝ),
+  LE.le.{0} 1 k →
+    LE.le.{0} 0 a →
+      (∀ (i : I), Membership.mem.{u_1, u_1} S i → LE.le.{0} 0 (w i)) →
+        (∀ (i : I), Membership.mem.{u_1, u_1} S i → LE.le.{0} k (W i)) →
+          LE.le.{0} (∑ i ∈ S, w i) 1 →
+            (∀ (i : I),
+                Membership.mem.{u_1, u_1} S i →
+                  LE.le.{0} 0 (d i) ∧ LE.le.{0} (d i) (HMul.hMul.{0, 0, 0} a (HDiv.hDiv.{0, 0, 0} (w i) (W i)))) →
+              LE.le.{0} 0 (Narayanan51ShiftedRoot.normalizedLoad.{u_1} S w W) ∧
+                LE.le.{0} (Narayanan51ShiftedRoot.normalizedLoad.{u_1} S w W) (HDiv.hDiv.{0, 0, 0} 1 k) ∧
+                  LE.le.{0} 0 (Narayanan51ShiftedRoot.addedLoad.{u_1} S d) ∧
+                    LE.le.{0} (Narayanan51ShiftedRoot.addedLoad.{u_1} S d)
+                        (HMul.hMul.{0, 0, 0} a (Narayanan51ShiftedRoot.normalizedLoad.{u_1} S w W)) ∧
+                      LE.le.{0}
+                          (HAdd.hAdd.{0, 0, 0} (Narayanan51ShiftedRoot.normalizedLoad.{u_1} S w W)
+                            (Narayanan51ShiftedRoot.addedLoad.{u_1} S d))
+                          (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 a) k) ∧
+                        Eq.{1} (Narayanan51ShiftedRoot.completeSlack.{u_1} S w W)
+                            (HSub.hSub.{0, 0, 0} 1 (Narayanan51ShiftedRoot.normalizedLoad.{u_1} S w W)) ∧
+                          LE.le.{0} 0 (Narayanan51ShiftedRoot.completeSlack.{u_1} S w W) ∧
+                            (LE.le.{0} (HAdd.hAdd.{0, 0, 0} 1 a) k →
+                              LE.le.{0} (Narayanan51ShiftedRoot.addedLoad.{u_1} S d)
+                                (Narayanan51ShiftedRoot.completeSlack.{u_1} S w W))
+Narayanan51ShiftedRoot.original_gate_arithmetic : ∀ (L ell m r A : ℝ),
+  LE.le.{0} 128 L →
+    LE.le.{0} (HSub.hSub.{0, 0, 0} L 1) ell →
+      LE.le.{0} 3 m →
+        LE.le.{0} 0 r →
+          LE.le.{0} r 36 →
+            LT.lt.{0} 0 A →
+              LE.le.{0} A
+                  (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 5 L) (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} L 1))) →
+                LE.le.{0} (Narayanan51ShiftedRoot.kappa L)
+                  (HDiv.hDiv.{0, 0, 0} (Max.max.{0} 0 (HSub.hSub.{0, 0, 0} m (HDiv.hDiv.{0, 0, 0} r ell))) A)
+Narayanan51ShiftedRoot.long_circle_parameter_certificate : ∀ (L : ℝ),
+  LE.le.{0} 128 L →
+    LT.lt.{0} 0 (HSub.hSub.{0, 0, 0} L 25) ∧
+      LT.lt.{0} 1 (Narayanan51ShiftedRoot.kappa L) ∧
+        LE.le.{0} 0 (Narayanan51ShiftedRoot.alpha L) ∧
+          LT.lt.{0} 0 (Narayanan51ShiftedRoot.margin L) ∧
+            Eq.{1}
+                (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 (Narayanan51ShiftedRoot.alpha L))
+                  (Narayanan51ShiftedRoot.kappa L))
+                (HSub.hSub.{0, 0, 0} 1 (Narayanan51ShiftedRoot.margin L)) ∧
+              LT.lt.{0}
+                (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 (Narayanan51ShiftedRoot.alpha L))
+                  (Narayanan51ShiftedRoot.kappa L))
+                1
+Narayanan51ShiftedRoot.threshold_values : Eq.{1} (Narayanan51ShiftedRoot.kappa 128) (69 / 64) ∧
+  Eq.{1} (Narayanan51ShiftedRoot.alpha 128) (8 / 103) ∧
+    Eq.{1} (Narayanan51ShiftedRoot.margin 128) (1 / 2369) ∧
+      Eq.{1}
+        (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 (Narayanan51ShiftedRoot.alpha 128))
+          (Narayanan51ShiftedRoot.kappa 128))
+        (2368 / 2369)
+def Narayanan51ShiftedRoot.ordinaryTriples : {n : ℕ} → [NeZero.{0} n] → Finset.{0} (ZMod n) → Finset.{0} (ZMod n) :=
+fun {n} [NeZero.{0} n] C => {i | i ∉ C ∧ HSub.hSub.{0, 0, 0} i 1 ∉ C ∧ HAdd.hAdd.{0, 0, 0} i 1 ∉ C}
+def Narayanan51ShiftedRoot.normalizedLoad.{u_1} : {I : Type u_1} →
+  [DecidableEq.{u_1 + 1} I] → Finset.{u_1} I → (I → ℝ) → (I → ℝ) → ℝ :=
+fun {I} [DecidableEq.{u_1 + 1} I] S w W => ∑ i ∈ S, HDiv.hDiv.{0, 0, 0} (w i) (W i)
+def Narayanan51ShiftedRoot.addedLoad.{u_1} : {I : Type u_1} →
+  [DecidableEq.{u_1 + 1} I] → Finset.{u_1} I → (I → ℝ) → ℝ :=
+fun {I} [DecidableEq.{u_1 + 1} I] S d => ∑ i ∈ S, d i
+def Narayanan51ShiftedRoot.completeSlack.{u_1} : {I : Type u_1} →
+  [DecidableEq.{u_1 + 1} I] → Finset.{u_1} I → (I → ℝ) → (I → ℝ) → ℝ :=
+fun {I} [DecidableEq.{u_1 + 1} I] S w W =>
+  HAdd.hAdd.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (∑ i ∈ S, w i))
+    (∑ i ∈ S, HMul.hMul.{0, 0, 0} (w i) (HSub.hSub.{0, 0, 0} 1 (HDiv.hDiv.{0, 0, 0} 1 (W i))))
+def Narayanan51ShiftedRoot.kappa : ℝ → ℝ :=
+fun L => HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 6 L) 78) (HMul.hMul.{0, 0, 0} 5 L)
+def Narayanan51ShiftedRoot.alpha : ℝ → ℝ :=
+fun L => HDiv.hDiv.{0, 0, 0} 8 (HSub.hSub.{0, 0, 0} L 25)
+def Narayanan51ShiftedRoot.margin : ℝ → ℝ :=
+fun L =>
+  HDiv.hDiv.{0, 0, 0}
+    (HAdd.hAdd.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} L 2) (HMul.hMul.{0, 0, 0} 143 L)) 1950)
+    (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 6 L) 78) (HSub.hSub.{0, 0, 0} L 25))
+'Narayanan51ShiftedRoot.two_exit_three_halves_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan51ShiftedRoot.ordinary_triples_count' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan51ShiftedRoot.counted_uniform_increment' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan51ShiftedRoot.complete_weighted_column' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan51ShiftedRoot.original_gate_arithmetic' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan51ShiftedRoot.long_circle_parameter_certificate' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Narayanan51ShiftedRoot.threshold_values' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan51ShiftedRoot.ordinaryTriples' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan51ShiftedRoot.normalizedLoad' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan51ShiftedRoot.addedLoad' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan51ShiftedRoot.completeSlack' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan51ShiftedRoot.kappa' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan51ShiftedRoot.alpha' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan51ShiftedRoot.margin' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]

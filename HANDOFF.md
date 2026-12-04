@@ -1,99 +1,203 @@
 # ROUND51 resumed handoff — 2026-12-04 (UTC+8)
 
 Branch: `narayanan-01-20261201`. Actual initial remote HEAD:
-`fdd33b81fcf151e9174118bbe93706e3501a25a8`. No R51 commit was present.
-An interrupted local draft used a different eight-core graph; its files
-are preserved and are not used as certification of this run's graph.
-This first checkpoint is intentionally saved before the broader continuation.
+`fdd33b81fcf151e9174118bbe93706e3501a25a8`; no R51 commit existed.
+The strict checkpoint was published and actually read back BEFORE the
+wider theorem at
+[342bd92dd00871d880482a2ad67ae71cb1bcff34](https://github.com/hang4309/open-math-research/commit/342bd92dd00871d880482a2ad67ae71cb1bcff34).
+All seven push CI runs on that checkpoint succeeded. See
+[checkpoint receipt](audit/narayanan01/round51_resumed/checkpoint_publication.json)
+and [exact CI inventory](audit/narayanan01/round51_resumed/checkpoint_ci.json).
+Read the current remote HEAD and its own CI rather than assuming the
+checkpoint remains the latest revision.
 
-Fixed target: arbitrary n>=1, simple undirected G, symmetric 0/1,
+Fixed target: arbitrary n>=1 simple undirected G, symmetric 0/1,
 per(I+Adj(G))>=H(G), directed Hamilton vertex permutations, reversals
 separate, no closing edge, F=complement. **The main conjecture is OPEN.**
+Read [ROUND51](research/NARAYANAN_01_ROUND51.md), especially sections 14--15,
+and [the evidence index](audit/narayanan01/round51_resumed/README.md).
 
-## 51.1 Exact strict checkpoint
+## 51.1 Exact graph and accepted local shifted-root certificate
 
-[ROUND51](research/NARAYANAN_01_ROUND51.md) proves the supplied R50+x
-construction with x's core neighborhood EXACTLY {0,5,10}, universal
-ordinary clique of odd size q, and the four original C5 satellites.
-It does not replace this graph by the old stopped draft's graph.
+The graph is EXACTLY R50 plus a twelfth core vertex x whose core neighbors
+are {0,5,10}, joined to an ordinary clique O of odd size q, with four
+original single-bridge C5 satellites. The stopped draft's eight-core graph
+and its separate two-edge-deletion exploration are different graphs;
+all stopped material is archived, not substituted as proof of this graph.
 
-For every original-K-qualified old direction with M={08,79,56} and Q
-containing adjacent 10,x, the two named active pools have two literal
-edges each, while root 10 borrowing 79 has ZERO exits. The full matching
-reconstruction proves these four edges exhaust its R25 pool edges.
-Release x instead and borrow 79: exactly two actual directions remain,
-with target matching {08,56}. The reconstructed support contains triangle
-0-6-8, and the matching size excludes longer odd pools.
+For ALL original-K-qualified old directions with M={08,79,56}, exactly
+four retained odd satellites, and adjacent 10,x on Q:
 
-Withdraw ONE actual total loss ell<=3 beta/W and add ell/2 at each exit.
-At a physical receiver, the unique actual 79 block has at most two old
-directions, so all this policy's increments total <=3w_R. Root x misses 7,
-providing FOUR missing directions on the SAME actual circle. The full
-old H, all other circles and all full W normalizations are retained.
-This simultaneously restores the stated C_shift class, for arbitrary
-retained even covers; it is not yet a full table for all modified-graph
-sources or for other policies also arriving at x.
+- the actual T10/V10 pool sets have two edges each; these exhaust that
+  row's R25 pool edges;
+- root 10 borrowing 79 has ZERO legal exits;
+- releasing x and borrowing 79 gives two directed exits, matching {08,56};
+- full reconstruction contains triangle 0-6-8 and excludes EVERY R25 pool;
+- one actual loss ell<=3 beta/W is restored once over those two exits;
+- one receiving column has one actual 79 block and at most two old
+  directions; its <=3w_R increment fits ONE same-circle four-direction
+  reserve, retaining all other normalized old traffic.
 
-## 51.2 Unbounded actual double-positive witness
+This all-cover LOCAL certificate is not alone a whole modified-graph
+table. The complete larger source union below uses a single ordinary-root
+policy and does not add this x-shift on top of it.
 
-For every even N>=60, q=5N-7, four pure C_Ns and an odd Q of length N-1
-with core occurrences 10,x,1,2,3,4 (only 10,x consecutive) give
+## 51.2 Unbounded same-direction double-positive witness
+
+For every even N>=60, q=5N-7, four pure C_Ns and Q of length N-1 with
+core occurrences 10,x,1,2,3,4 (only 10,x consecutive) give
 
     r_Q=27, D=12N-120,
-    ORIGINAL K=COMPLETE W=(6N-60)/(5N)>=1.
+    ORIGINAL K=COMPLETE W=(6N-60)/(5N)>=1,
+    beta=1/(10N), c=1/(12N-120).
 
-Each actual pool retains the four pure circles, which prove separately
+Every actual pool separately has H>=4N/(6N-10)>1/2 from its four pure
+circles. Thus the SAME direction has ell_T=2c>0 and
+(N+5)c/(2N)<=ell_V<=c. The common borrow at 10 is genuinely absent.
 
-    H_t>=4N/(6N-10)>1/2.
+One independent N=60 diagnostic actually checked six physical columns,
+3,600 inverse slots, 3,512 legal originally qualified slots and 3,192
+distinct complete old rows. Every full ledger H+S0+SK+SW equals one.
+The portable replay reproduced all four scientific files after
+decompression. This is one named control, not a graph-order sweep and
+not a numerical proof of the following infinite domain.
 
-Hence the SAME old direction has ell_T=2c>0 and
-(N+5)c/(2N)<=ell_V<=c, with 5(N+1)c/(2N)<=ell<=3c.
-The common borrow at 10 is genuinely unavailable, while shifted-root
-restoration is legal and sufficient.
+## 51.3 Complete common table for a wider source union
 
-## 51.3 Actual evidence and boundary
+On this exact graph, every original R25 source has ONE induced core odd
+support U plus the four satellites; the original selector chooses U.
+Put |U|=2m-1, m in {3,4,5,6}, t=number of residual even circles,
+B=their maximum length and Phi=sum_R |R|/[2(|R|-1)].
+Because q>=1, t cannot be zero.
 
-The [resumed evidence index](audit/narayanan01/round51_resumed/README.md)
-links the fresh independent review and N=60 diagnostic. The diagnostic
-actually checked six physical columns, 3,600 inverse slots, 3,512 legal
-original-qualified inverse slots and 3,192 distinct complete old rows.
-All six full ledgers H+S0+SK+SW equal one exactly. Both pool losses are
-positive, and both shifted receivers remain below one with full H retained.
-This single control is not an extrapolated proof.
+Keep ALL original R21 rows satisfying ORIGINAL K>=1. A joint explicit
+nonnegative unit-row, column-at-most-one table now includes every
+original R25 source satisfying at least one of:
 
-The baseline modules Narayanan01 and R44--R50 were freshly compiled in
-independent project-object storage with pinned Lean 4.36.0. The exact
-R50 finite-row theorem supports cardinality two through its GENERAL
-contract; the four-element corollary is not relabeled. A new R51 Lean
-module is not yet claimed at this checkpoint. Remote CI is associated
-with the real publication SHA only after readback.
+1. Phi > m-(2m-4)/(B-1);
+2. t<=5 and every residual even circle has length at least 128;
+3. t<=2m-1 and every residual even circle has length at least the
+   matching-sensitive threshold in this table.
 
-## 51.4 Issues and protected branches
+| m | Possible support size | Length threshold |
+| ---: | ---: | ---: |
+| 3 | 5 | 128 |
+| 4 | 7 | 130 |
+| 5 | 9 | 124 |
+| 6 | 11 | 108 |
 
-Fresh direct reads of issues #20--27 included full bodies/appendices,
-all comment pages and all-state inventory. All had zero comments, the
-latest item was #27, and no new confirmed mathematical defect was found.
-The specific old V carrier was closed in R26; the R33 false surplus claim
-remains withdrawn; A versus Phi remains correctly distinguished.
-The original REVIEW receives only a factual later-CI cross-reference.
+The middle header means the possible cardinality of U; these are exhaustive
+upper-bound cases, not a claim that all those support lengths occur.
+All actual residual covers, unequal lengths, tours and directions are
+included whenever the stated profile test holds. New x-containing
+supports are included; e.g. (x,5,7,9,10) is an actual induced C5.
 
-Main and CRIM are unchanged. PR #5 was read as open, Draft and unmerged,
-head e9800af1bcff47dffb8afcf181f580f859370f96 on its CRIM branch.
-No issue reply/closure, merge, promotion, reset or force push is authorized.
+For case 1, the root misses 2m-4 endpoints of the complete deletion
+matching, so every pool inverse has r_Q>=2m-4 and ORIGINAL K<1.
+Its FULL old H is zero. In particular ALL t>=2m profiles are covered,
+including arbitrarily short circles. The inequality is strict: equality
+is not automatically empty. The q=9, four-C4 construction in ROUND51 is
+a real short-circle example with legal inverse K=W=7/8, hence rejected
+by the original gate.
 
-## 51.7 First unclosed obligation at the strict checkpoint
+For the other cases, withdraw each affected row's one total actual pool
+loss and distribute it over ALL ordinary roots whose two Q-neighbors
+are ordinary, using every matching pair and both patterns/directions.
+At an ordinary receiver all original inverses are retained in H. Its
+full normalization slack SW, not a second W-1 account, pays the increment.
 
-Complete a simultaneous repair for the remaining modified-graph traffic:
-new core supports, U10 and single-active T10 weak neighbors, and other
-arrivals at x must be accounted for. Do not infer the whole joint table
-from the C_shift certificate, and do not infer a deficient unrestricted
-R36 cut from a fixed-root failure.
+The at-most-five, >=128 proof has kappa=69/64 and alpha=8/103, so
+H+Delta<=2368/2369. The matching-sensitive refinement covers ALL residual
+circle counts when every circle length is >=130, with receiving margin
+at least 1/1184. The finer table extends selected layers below 130.
+These margins refer to their stated receiving-column domains.
 
-A promising wider sufficient condition transfers every one-row total loss
-to ordinary roots whose two Q-neighbors are ordinary, and pays all actual
-receiving competitors from COMPLETE normalization slack. The proposed
-domain is at most five residual even circles, each length at least 128.
-It is a continuation target until its full proof and verification are saved.
+The policy is applied ONCE to the union. Matching size, circle count and
+target length multiset are invariant for the relevant actual row/column,
+so different certificates do not create separate budgets.
+
+## 51.3a A closed genuinely short shared receiver
+
+For every even e>=6, q=e-1, take root 10, target matching
+{79,{o_1,o_2}}, R=(0,8,o_0,6,5,x) and
+S_e=(1,2,3,4,o_3,...,o_(e-2)), plus the four satellites.
+The 08 and 56 inverse blocks give single-active T10/V10 rows with
+r=9, exact degrees 34/30, original K>=1, and full
+W_T>=17/12, W_V>=5/4. Their weak neighbor is x.
+
+All originally qualified inverses that can lose ANY R25 pool mass at
+this receiver are exactly those two old directions of each type.
+The 5x block is legal but fails original K; x0 is structurally invalid;
+all possible retained-circle pool reconstructions are excluded by their
+complete matching. The shared missing-8/missing-5 union supplies only
+four directions, but selected normalization slack closes the budget:
+
+    (selected baseline + increments)/w_R <=632/85<8,
+    COMPLETE repaired column <=83/85.
+
+All other original old traffic is retained. This unbounded short-column
+class is CLOSED; it is not the entire short-profile joint table. Do not
+rerun this pair as an unresolved overload or full-I deficient cut. See
+ROUND51 section 15.1 and the independent NEXT_PROFILE_REVIEW.
+
+## 51.4 Precise Lean and independent verification boundary
+
+New module: Narayanan51ShiftedRoot.lean, SHA256
+c32e7e37bcfebb070dbbabbf6624df4e3a65a483f7d0805fc54e64da397be28d.
+
+Seven definitions and seven theorems actually compile under Lean 4.36.0:
+two-exit increment; actual cyclic good-position count; counted many-exit
+increment; complete weighted column/slack; original-gate arithmetic;
+the >=128 real-parameter certificate; and exact 128 boundary values.
+
+A verifier froze seven independent definitions, rfl checks and seven
+complete typed wrappers before reading implementation. The final fresh
+run checked 28 axiom closures, only propext/Classical.choice/Quot.sound.
+The first wrapper missed an explicit n argument and failed; that failure
+and its rejected error-recovery sorryAx remain recorded. The accepted
+adapter changed only the call, not the theorem statements. Implementation
+failures are also preserved.
+
+The graph embeddings, full inverse identities, graph K/W computation,
+source-union theorem and extra matching-sensitive thresholds remain
+analytical. No proof of Narayanan01.Conjecture or general graph statement
+is being attributed to these local Lean interfaces. Remote CI is checked
+against the actual publication SHA separately from local compilation.
+
+## 51.5 Issues, recovered evidence and protected work
+
+Fresh independent reads covered issues #20--27 in full, including appended
+bodies, all comment pages and all-state inventory. The latest item was #27,
+all had zero comments, and no new mathematical defect was confirmed.
+The original REVIEW received only the missing factual later-CI reference,
+explicitly distinguishing cached replay from fresh compilation.
+
+All 395 selected files from the interrupted unpublished R51 work were
+preserved in a hashed, reread archive, including computations, partial
+proofs and failed attempts. Their different graphs and old PASS scope
+are explicit in the archive README.
+
+Main and CRIM remain unchanged. PR #5 was directly read as open, Draft,
+unmerged, on its CRIM branch. No issue reply/closure, merge, promotion,
+reset or force push was made.
+
+## 51.7 FIRST unclosed obligation
+
+Continue on the same graph with actual low-count, short-circle profiles
+that FAIL the strict empty-profile test
+
+    Phi > m-(2m-4)/(B-1),
+
+and also fail both admitted long-circle conditions above. Do not redo the
+N>=60 shifted-root family, the ordinary-root large-circle proof, the
+closed high-count/empty-profile cases, or the R=C6/S_e receiver of 51.3a.
+
+For the remaining true old occupation, establish a simultaneous repair
+of ALL actual pool losses and receiver arrivals under the original K gate.
+A local scalar-cap failure is not a complete-column failure; retain all
+S0+SK+SW and whole W. Use a genuine R36 residual chain only after actual
+full direct slack has been shown insufficient. No deficient unrestricted
+R36 cut or necessary relay has been proved.
 
 ---
 

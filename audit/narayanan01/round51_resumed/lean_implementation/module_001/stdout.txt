@@ -1,0 +1,45 @@
+/workspace/scratch/7ffff341b2aa/open-math-research/Narayanan51ShiftedRoot.lean:146:8: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/scratch/7ffff341b2aa/open-math-research/Narayanan51ShiftedRoot.lean:146:12: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/scratch/7ffff341b2aa/open-math-research/Narayanan51ShiftedRoot.lean:146:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/workspace/scratch/7ffff341b2aa/open-math-research/Narayanan51ShiftedRoot.lean:191:61: error: Type mismatch
+  add_le_add_left hadd ?m.422
+has type
+  addedLoad S d + ?m.422 ≤ a * normalizedLoad S w W + ?m.422
+but is expected to have type
+  normalizedLoad S w W + addedLoad S d ≤ normalizedLoad S w W + a * normalizedLoad S w W
+/workspace/scratch/7ffff341b2aa/open-math-research/Narayanan51ShiftedRoot.lean:215:5: warning: Variable name `hr0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/7ffff341b2aa/open-math-research/Narayanan51ShiftedRoot.lean:235:6: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/scratch/7ffff341b2aa/open-math-research/Narayanan51ShiftedRoot.lean:235:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/workspace/scratch/7ffff341b2aa/open-math-research/Narayanan51ShiftedRoot.lean:262:61: error: unsolved goals
+L : ℝ
+hL : 128 ≤ L
+hLpos : 0 < L
+hL25 : 0 < L - 25
+h6L78 : 0 < 6 * L - 78
+hk : 1 < kappa L
+ha : 0 ≤ alpha L
+hpoly : 0 < L ^ 2 - 143 * L + 1950
+hm : 0 < margin L
+⊢ -(L * (-78 + L * 6)⁻¹ * 85) + L ^ 2 * (-78 + L * 6)⁻¹ * 5 =
+    -25 + L + L * (-78 + L * 6)⁻¹ * 143 - L ^ 2 * (-78 + L * 6)⁻¹ - (-78 + L * 6)⁻¹ * 1950
