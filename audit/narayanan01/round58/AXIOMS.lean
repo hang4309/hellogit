@@ -1,0 +1,37 @@
+import Narayanan56ThreeShort
+import Narayanan57OrdinaryC4
+import Narayanan58OrdinaryC4
+
+#print axioms Narayanan56.A3_original_formula
+#print axioms Narayanan56.three_A3_bounds
+#print axioms Narayanan56.original_one_core_integer_gate
+#print axioms Narayanan56.one_core_edge_weight_le_one32
+#print axioms Narayanan56.twenty_four_short_slots_le_three_quarters
+#print axioms Narayanan56.three_actual_circle_reserves_are_additive
+#print axioms Narayanan56.long_bound0_le
+#print axioms Narayanan56.long_bound1_le
+#print axioms Narayanan56.long_bound2_le
+
+#print axioms Narayanan57OrdinaryC4.complete_column_bound_decomposition
+#print axioms Narayanan57OrdinaryC4.complete_column_bound_margin
+#print axioms Narayanan57OrdinaryC4.complete_column_bound_lt_one
+#print axioms Narayanan57OrdinaryC4.endpoint_e26
+#print axioms Narayanan57OrdinaryC4.endpoint_e28
+#print axioms Narayanan57OrdinaryC4.endpoint_e24_safe_root
+#print axioms Narayanan57OrdinaryC4.endpoint_e24_safe_root_lt_one
+#print axioms Narayanan57OrdinaryC4.margin_e26
+#print axioms Narayanan57OrdinaryC4.short_baseline_le_two_ninths
+#print axioms Narayanan57OrdinaryC4.shared_pool_loss_bound
+
+#print axioms Narayanan58OrdinaryC4.e22_long_gate
+#print axioms Narayanan58OrdinaryC4.e22_long_baseline
+#print axioms Narayanan58OrdinaryC4.e22_complete_column
+#print axioms Narayanan58OrdinaryC4.e22_complete_column_margin
+#print axioms Narayanan58OrdinaryC4.e22_column_from_actual_ledgers
+#print axioms Narayanan58OrdinaryC4.row_cap_core_count_le_six
+#print axioms Narayanan58OrdinaryC4.row_cap_seven_core_positive_g
+#print axioms Narayanan58OrdinaryC4.row_cap_eight_core
+#print axioms Narayanan58OrdinaryC4.row_cap_seven_core_ordinary_pair
+#print axioms Narayanan58OrdinaryC4.row_cap_seven_core_mixed_pair
+#print axioms Narayanan58OrdinaryC4.e22_short_original_gate
+#print axioms Narayanan58OrdinaryC4.e22_short_edge_fits_missing_slot
