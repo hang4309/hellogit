@@ -1,0 +1,68 @@
+name: Narayanan round 58 ordinary C4 plus C22 complete columns
+
+on:
+  push:
+    branches: [narayanan-01-20261201]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  r58-ordinary-c4-c22:
+    if: github.ref == 'refs/heads/narayanan-01-20261201'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Record exact R57-R58 sources and frozen Lake input
+        run: |
+          git rev-parse HEAD
+          sha256sum Narayanan57OrdinaryC4.lean Narayanan58OrdinaryC4.lean audit/narayanan01/round58/check_symbolic.py audit/narayanan01/round58/symbolic_output.json lakefile.lean
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+
+      - name: Install pinned symbolic dependency
+        run: python3 -m pip install sympy==1.14.0
+
+      - name: Execute exact committed R58 checker and byte-compare output
+        run: |
+          mkdir -p /tmp/narayanan-r58
+          python3 --version | tee /tmp/narayanan-r58/python-version.txt
+          python3 -c 'import sympy; print("SymPy", sympy.__version__)' | tee /tmp/narayanan-r58/sympy-version.txt
+          sha256sum audit/narayanan01/round58/check_symbolic.py | tee /tmp/narayanan-r58/script.sha256
+          python3 audit/narayanan01/round58/check_symbolic.py > /tmp/narayanan-r58/symbolic_output.json 2> /tmp/narayanan-r58/symbolic_stderr.log
+          cmp --silent /tmp/narayanan-r58/symbolic_output.json audit/narayanan01/round58/symbolic_output.json
+          sha256sum /tmp/narayanan-r58/symbolic_output.json
+          test ! -s /tmp/narayanan-r58/symbolic_stderr.log
+
+      - uses: leanprover/lean-action@v1
+        with:
+          build: true
+          build-args: Narayanan54SharedCoreC4
+          test: false
+          lint: false
+          use-mathlib-cache: true
+
+      - name: Reject placeholders and compile exact R57-R58 local contracts
+        run: |
+          if grep -nE '\\b(sorry|admit)\\b' Narayanan57OrdinaryC4.lean Narayanan58OrdinaryC4.lean; then
+            echo 'Forbidden placeholder found' >&2
+            exit 1
+          fi
+          set -o pipefail
+          lake env lean Narayanan57OrdinaryC4.lean 2>&1 | tee /tmp/narayanan-r58/r57-lean-compile.log
+          lake env lean Narayanan58OrdinaryC4.lean 2>&1 | tee /tmp/narayanan-r58/r58-lean-compile.log
+          sha256sum Narayanan57OrdinaryC4.lean | tee /tmp/narayanan-r58/r57-lean-source.sha256
+          sha256sum Narayanan58OrdinaryC4.lean | tee /tmp/narayanan-r58/r58-lean-source.sha256
+          sha256sum lakefile.lean | tee /tmp/narayanan-r58/lakefile.sha256
+
+      - name: Preserve exact R58 execution evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: narayanan-r58-ordinary-c4-c22
+          path: /tmp/narayanan-r58
