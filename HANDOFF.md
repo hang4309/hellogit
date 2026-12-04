@@ -1,4 +1,41 @@
-# ROUND44 live handoff — 2026-12-04 (UTC+8)
+# ROUND45 first checkpoint — 2026-12-04 (UTC+8)
+
+Research branch: `narayanan-01-20261201`. Initial actual HEAD:
+`eace4a2ad1882f496ea6b1943094408e17736841`. Reread the actual remote HEAD.
+Fixed target: arbitrary n>=1 simple undirected G, symmetric 0/1,
+per(I+Adj(G))>=H(G); H counts directed Hamilton vertex orderings,
+reversals separately, F=complement. The main conjecture is OPEN.
+
+Read [ROUND45](research/NARAYANAN_01_ROUND45.md) first, then R44 §§5,7–12
+and original R21/R25/R36. Do not repeat the closed disjoint-short-branch theorem.
+
+STRICT NEW STRUCTURE: adding ONLY edge 5-8 to the triple core gives exactly
+four induced C7 supports: U_B,U_C,U_D,U_X=A union {5,8}, and the four C5
+satellites. R25 uses one core support plus all satellites. Residues are
+O joined to two disjoint edges for B/C, to path 6-5-8-7 for D, and to
+edge 9-10 plus isolated 6,7 for X. The X support has no actual R25 group
+at q=2; all four classes occur for every even q>=4. All actual residual
+even covers/tours/directions remain in scope, without clique replacement.
+
+The actual q=8 different-root row is verified again: roots 6 and 8 share
+D={01,23,45}; r=8,D_Q=52,A=6/5,K=2,W=13/6; each has four legal pool
+outputs. One directed row owns their combined eight-edge loss account.
+This is a classification boundary, not an overload or deficient cut.
+
+Issues 20–27 bodies/appendices/all comments were reread; bodies unchanged,
+all comments empty, no newer issue found. Prior verified corrections stand;
+no frozen audit bytes or seals changed. R44 final-head research CI run
+47269895598 was reread as success. No R45 Lean/CI execution yet at this checkpoint.
+
+NEXT: independently finish the proposed R36 allocation using roots 1,2,3
+with each new direction assigning 1/3 to each, preserve all actual old rows
+and their complete W, and prove one all-cover column budget. This candidate
+is not yet asserted as a theorem here. Distinguish its result from the old
+uniform seven-root recipe and from the unrestricted I relation or main target.
+
+---
+
+# Historical ROUND44 handoff — 2026-12-04 (UTC+8)
 
 Research branch: `narayanan-01-20261201`. Initial actual HEAD was
 `9a88bb9d8c14d08493346e685a6ac658bc4db934`; the first strict checkpoint was

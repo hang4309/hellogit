@@ -1,3 +1,15 @@
+# ROUND45 first checkpoint status — 2026-12-04 (UTC+8)
+
+Read [ROUND45](NARAYANAN_01_ROUND45.md) and HANDOFF first. The exact
+cross-edge carrier has four core C7s, four satellite C5s, three different
+residual graph types, and no U_X R25 group when q=2. The actual q=8 row
+has two different live roots sharing D, with K=2 and complete W=13/6.
+A three-internal-root common-flow candidate is under independent review.
+The arbitrary-n symmetric 0/1 conjecture remains OPEN. No R45 Lean/CI run
+has yet completed. Old frozen evidence is unchanged.
+
+---
+
 # ROUND44 live status — 2026-12-04 (UTC+8)
 
 The arbitrary-n symmetric 0/1 inequality per(I+Adj(G))>=H(G) remains OPEN;
