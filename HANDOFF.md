@@ -1,3 +1,102 @@
+# ROUND51 resumed handoff — 2026-12-04 (UTC+8)
+
+Branch: `narayanan-01-20261201`. Actual initial remote HEAD:
+`fdd33b81fcf151e9174118bbe93706e3501a25a8`. No R51 commit was present.
+An interrupted local draft used a different eight-core graph; its files
+are preserved and are not used as certification of this run's graph.
+This first checkpoint is intentionally saved before the broader continuation.
+
+Fixed target: arbitrary n>=1, simple undirected G, symmetric 0/1,
+per(I+Adj(G))>=H(G), directed Hamilton vertex permutations, reversals
+separate, no closing edge, F=complement. **The main conjecture is OPEN.**
+
+## 51.1 Exact strict checkpoint
+
+[ROUND51](research/NARAYANAN_01_ROUND51.md) proves the supplied R50+x
+construction with x's core neighborhood EXACTLY {0,5,10}, universal
+ordinary clique of odd size q, and the four original C5 satellites.
+It does not replace this graph by the old stopped draft's graph.
+
+For every original-K-qualified old direction with M={08,79,56} and Q
+containing adjacent 10,x, the two named active pools have two literal
+edges each, while root 10 borrowing 79 has ZERO exits. The full matching
+reconstruction proves these four edges exhaust its R25 pool edges.
+Release x instead and borrow 79: exactly two actual directions remain,
+with target matching {08,56}. The reconstructed support contains triangle
+0-6-8, and the matching size excludes longer odd pools.
+
+Withdraw ONE actual total loss ell<=3 beta/W and add ell/2 at each exit.
+At a physical receiver, the unique actual 79 block has at most two old
+directions, so all this policy's increments total <=3w_R. Root x misses 7,
+providing FOUR missing directions on the SAME actual circle. The full
+old H, all other circles and all full W normalizations are retained.
+This simultaneously restores the stated C_shift class, for arbitrary
+retained even covers; it is not yet a full table for all modified-graph
+sources or for other policies also arriving at x.
+
+## 51.2 Unbounded actual double-positive witness
+
+For every even N>=60, q=5N-7, four pure C_Ns and an odd Q of length N-1
+with core occurrences 10,x,1,2,3,4 (only 10,x consecutive) give
+
+    r_Q=27, D=12N-120,
+    ORIGINAL K=COMPLETE W=(6N-60)/(5N)>=1.
+
+Each actual pool retains the four pure circles, which prove separately
+
+    H_t>=4N/(6N-10)>1/2.
+
+Hence the SAME old direction has ell_T=2c>0 and
+(N+5)c/(2N)<=ell_V<=c, with 5(N+1)c/(2N)<=ell<=3c.
+The common borrow at 10 is genuinely unavailable, while shifted-root
+restoration is legal and sufficient.
+
+## 51.3 Actual evidence and boundary
+
+The [resumed evidence index](audit/narayanan01/round51_resumed/README.md)
+links the fresh independent review and N=60 diagnostic. The diagnostic
+actually checked six physical columns, 3,600 inverse slots, 3,512 legal
+original-qualified inverse slots and 3,192 distinct complete old rows.
+All six full ledgers H+S0+SK+SW equal one exactly. Both pool losses are
+positive, and both shifted receivers remain below one with full H retained.
+This single control is not an extrapolated proof.
+
+The baseline modules Narayanan01 and R44--R50 were freshly compiled in
+independent project-object storage with pinned Lean 4.36.0. The exact
+R50 finite-row theorem supports cardinality two through its GENERAL
+contract; the four-element corollary is not relabeled. A new R51 Lean
+module is not yet claimed at this checkpoint. Remote CI is associated
+with the real publication SHA only after readback.
+
+## 51.4 Issues and protected branches
+
+Fresh direct reads of issues #20--27 included full bodies/appendices,
+all comment pages and all-state inventory. All had zero comments, the
+latest item was #27, and no new confirmed mathematical defect was found.
+The specific old V carrier was closed in R26; the R33 false surplus claim
+remains withdrawn; A versus Phi remains correctly distinguished.
+The original REVIEW receives only a factual later-CI cross-reference.
+
+Main and CRIM are unchanged. PR #5 was read as open, Draft and unmerged,
+head e9800af1bcff47dffb8afcf181f580f859370f96 on its CRIM branch.
+No issue reply/closure, merge, promotion, reset or force push is authorized.
+
+## 51.7 First unclosed obligation at the strict checkpoint
+
+Complete a simultaneous repair for the remaining modified-graph traffic:
+new core supports, U10 and single-active T10 weak neighbors, and other
+arrivals at x must be accounted for. Do not infer the whole joint table
+from the C_shift certificate, and do not infer a deficient unrestricted
+R36 cut from a fixed-root failure.
+
+A promising wider sufficient condition transfers every one-row total loss
+to ordinary roots whose two Q-neighbors are ordinary, and pays all actual
+receiving competitors from COMPLETE normalization slack. The proposed
+domain is at most five residual even circles, each length at least 128.
+It is a continuation target until its full proof and verification are saved.
+
+---
+
 # ROUND50 handoff — 2026-12-04 (UTC+8)
 
 Branch: `narayanan-01-20261201`. Initial actual remote HEAD was

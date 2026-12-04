@@ -129,3 +129,25 @@ binary modules and downloaded dependencies are not committed.
 No existing `Main` proof, old research branch, or CI workflow was changed.
 There is no new GitHub Actions success claim for this checkpoint; Lean checks
 were actually executed locally and preserved as above.
+
+## Later CI follow-up — 4 December 2026
+
+The original local-only checkpoint above is preserved as historical evidence.
+The subsequent research workflow was checked directly at commit
+`fdd33b81fcf151e9174118bbe93706e3501a25a8`:
+
+[successful run 47313344339](https://github.com/hang4309/open-math-research/actions/runs/47313344339),
+job `144974024243`, on `narayanan-01-20261201`.
+
+Its log records the exact commit and the unchanged `Narayanan01.lean` SHA256
+`7f94301256a63220bdb1a581c5526f2e8bd76602a8e0899ff48fc2fc6fc230a9`.
+The Lake target completed successfully with the output `Replayed Narayanan01`;
+this particular run used a cached module and is not claimed as a fresh source
+compilation. The subsequent statement and axiom audit actually ran and printed
+all eleven original declarations, each using only `propext`,
+`Classical.choice`, and `Quot.sound`.
+
+This verifies the stated foundational contracts at that revision, not a proof
+of `Narayanan01.Conjecture`. The fresh issue retrieval, complete job log,
+independent source/axiom checks, and exact evidence classification are retained
+in [the R51 resumed issue audit](round51_resumed/issues/ISSUE_AUDIT.md).

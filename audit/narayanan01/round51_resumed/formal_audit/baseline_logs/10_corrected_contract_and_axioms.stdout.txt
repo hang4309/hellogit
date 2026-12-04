@@ -1,0 +1,265 @@
+def Narayanan01.Conjecture : Prop :=
+∀ (n : ℕ), 1 ≤ n → ∀ (G : SimpleGraph (Fin n)), Narayanan01.hamiltonCount G ≤ (Narayanan01.loopedAdjacency G).permanent
+def Narayanan01.CountingConjecture : Prop :=
+∀ (n : ℕ), 1 ≤ n → ∀ (G : SimpleGraph (Fin n)), Narayanan01.hamiltonCount G ≤ Narayanan01.legalCount G
+def Narayanan01.WeightConjecture : Prop :=
+∀ (n : ℕ), 1 ≤ n → ∀ (G : SimpleGraph (Fin n)), ∑ σ, Narayanan01.orderWeight G σ ≤ ∑ π, Narayanan01.cycleWeight G π
+def Narayanan50CoupledRestoration.withdrawalFraction : ℝ → ℝ → ℝ :=
+fun H h => if H = 0 then 0 else max 0 (H + h - 1) / H
+def Narayanan50CoupledRestoration.totalLoss.{u_1} : {T : Type u_1} → Finset T → (T → ℝ) → (T → ℝ) → ℝ :=
+fun {T} P f rho => ∑ t ∈ P, rho t * f t
+def Narayanan50CoupledRestoration.uniformIncrement.{u_1} : {T : Type u_1} →
+  Finset T → Finset T → (T → ℝ) → (T → ℝ) → ℝ :=
+fun {T} P A f rho => Narayanan50CoupledRestoration.totalLoss P f rho / ↑A.card
+def Narayanan50CoupledRestoration.updatedRow.{u_1} : {T : Type u_1} →
+  [DecidableEq T] → Finset T → Finset T → (T → ℝ) → (T → ℝ) → T → ℝ :=
+fun {T} [DecidableEq T] P A f rho t =>
+  (f t - if t ∈ P then rho t * f t else 0) +
+    if t ∈ A then Narayanan50CoupledRestoration.uniformIncrement P A f rho else 0
+Narayanan01.loopedAdjacency_diagonal {n : ℕ} (G : SimpleGraph (Fin n)) (i : Fin n) :
+  Narayanan01.loopedAdjacency G i i = 1
+'Narayanan01.loopedAdjacency_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan01.loopedAdjacency_symmetric {n : ℕ} (G : SimpleGraph (Fin n)) (i j : Fin n) :
+  Narayanan01.loopedAdjacency G i j = Narayanan01.loopedAdjacency G j i
+'Narayanan01.loopedAdjacency_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan01.loopedAdjacency_eq_one_add_adjMatrix {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] :
+  Narayanan01.loopedAdjacency G = 1 + SimpleGraph.adjMatrix ℕ G
+'Narayanan01.loopedAdjacency_eq_one_add_adjMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan01.cycleWeight_eq_indicator {n : ℕ} (G : SimpleGraph (Fin n)) (π : Equiv.Perm (Fin n)) :
+  Narayanan01.cycleWeight G π = if Narayanan01.IsLegalPermutation G π then 1 else 0
+'Narayanan01.cycleWeight_eq_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan01.orderWeight_eq_indicator {n : ℕ} (G : SimpleGraph (Fin n)) (σ : Equiv.Perm (Fin n)) :
+  Narayanan01.orderWeight G σ = if Narayanan01.IsHamiltonOrdering G σ then 1 else 0
+'Narayanan01.orderWeight_eq_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan01.sum_cycleWeight_eq_legalCount {n : ℕ} (G : SimpleGraph (Fin n)) :
+  ∑ π, Narayanan01.cycleWeight G π = Narayanan01.legalCount G
+'Narayanan01.sum_cycleWeight_eq_legalCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan01.sum_orderWeight_eq_hamiltonCount {n : ℕ} (G : SimpleGraph (Fin n)) :
+  ∑ σ, Narayanan01.orderWeight G σ = Narayanan01.hamiltonCount G
+'Narayanan01.sum_orderWeight_eq_hamiltonCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan01.permanent_eq_legalCount {n : ℕ} (G : SimpleGraph (Fin n)) :
+  (Narayanan01.loopedAdjacency G).permanent = Narayanan01.legalCount G
+'Narayanan01.permanent_eq_legalCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan01.conjecture_iff_counting : Narayanan01.Conjecture ↔ Narayanan01.CountingConjecture
+'Narayanan01.conjecture_iff_counting' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan01.conjecture_iff_weights : Narayanan01.Conjecture ↔ Narayanan01.WeightConjecture
+'Narayanan01.conjecture_iff_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan01.hamiltonCount_one (G : SimpleGraph (Fin 1)) : Narayanan01.hamiltonCount G = 1
+'Narayanan01.hamiltonCount_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan01.permanent_one_vertex (G : SimpleGraph (Fin 1)) : (Narayanan01.loopedAdjacency G).permanent = 1
+'Narayanan01.permanent_one_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan01.target_one_vertex (G : SimpleGraph (Fin 1)) :
+  Narayanan01.hamiltonCount G ≤ (Narayanan01.loopedAdjacency G).permanent
+'Narayanan01.target_one_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan44RootWord.usable_card_eq_indicator_sum {n : ℕ} [NeZero n] (epsilon : ZMod n → Bool) :
+  (Narayanan44RootWord.usableStarts epsilon).card = ∑ k, (epsilon (k - 1)).toNat * (epsilon (k + 2)).toNat
+'Narayanan44RootWord.usable_card_eq_indicator_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan44RootWord.unavailable_eq_compl {n : ℕ} [NeZero n] (epsilon : ZMod n → Bool) :
+  Narayanan44RootWord.unavailableStarts epsilon = (Narayanan44RootWord.usableStarts epsilon)ᶜ
+'Narayanan44RootWord.unavailable_eq_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan44RootWord.unavailable_card_eq {n : ℕ} [NeZero n] (epsilon : ZMod n → Bool) :
+  (Narayanan44RootWord.unavailableStarts epsilon).card = n - (Narayanan44RootWord.usableStarts epsilon).card
+'Narayanan44RootWord.unavailable_card_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan44RootWord.unavailable_direction_count_eq {n : ℕ} [NeZero n] (epsilon : ZMod n → Bool) :
+  (Narayanan44RootWord.unavailableDirections epsilon).card =
+    2 * (n - ∑ k, (epsilon (k - 1)).toNat * (epsilon (k + 2)).toNat)
+'Narayanan44RootWord.unavailable_direction_count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan44RootWord.shift_mem_unavailable {n : ℕ} [NeZero n] (epsilon : ZMod n → Bool) (j : ZMod n)
+  (hzero : epsilon j = false) : j + 1 ∈ Narayanan44RootWord.unavailableStarts epsilon
+'Narayanan44RootWord.shift_mem_unavailable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan44RootWord.shift_injective {n : ℕ} : Function.Injective fun j => j + 1
+'Narayanan44RootWord.shift_injective' depends on axioms: [propext, Quot.sound]
+Narayanan44RootWord.selected_double_zero_card_le {n : ℕ} [NeZero n] (epsilon : ZMod n → Bool)
+  (selected : Finset (ZMod n)) (hselected : ∀ j ∈ selected, epsilon j = false ∧ epsilon (j + 1) = false) :
+  selected.card ≤ (Narayanan44RootWord.unavailableStarts epsilon).card
+'Narayanan44RootWord.selected_double_zero_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan44RootWord.selected_two_directions_le {n : ℕ} [NeZero n] (epsilon : ZMod n → Bool) (selected : Finset (ZMod n))
+  (hselected : ∀ j ∈ selected, epsilon j = false ∧ epsilon (j + 1) = false) :
+  2 * selected.card ≤ (Narayanan44RootWord.unavailableDirections epsilon).card
+'Narayanan44RootWord.selected_two_directions_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan44RootWord.back_two_mem_unavailable {n : ℕ} [NeZero n] (epsilon : ZMod n → Bool) (j : ZMod n)
+  (hzero : epsilon j = false) : j - 2 ∈ Narayanan44RootWord.unavailableStarts epsilon
+'Narayanan44RootWord.back_two_mem_unavailable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan44RootWord.two_invalid_starts_distinct {n : ℕ} (hn : 4 ≤ n) (j : ZMod n) : j + 1 ≠ j - 2
+'Narayanan44RootWord.two_invalid_starts_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan44RootWord.one_zero_two_unavailable {n : ℕ} [NeZero n] (hn : 4 ≤ n) (epsilon : ZMod n → Bool) (j : ZMod n)
+  (hzero : epsilon j = false) : 2 ≤ (Narayanan44RootWord.unavailableStarts epsilon).card
+'Narayanan44RootWord.one_zero_two_unavailable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan44RootWord.one_zero_four_directions {n : ℕ} [NeZero n] (hn : 4 ≤ n) (epsilon : ZMod n → Bool) (j : ZMod n)
+  (hzero : epsilon j = false) : 4 ≤ (Narayanan44RootWord.unavailableDirections epsilon).card
+'Narayanan44RootWord.one_zero_four_directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan45RowRestoration.finite_row_restoration.{u_1} {T : Type u_1} [DecidableEq T] [Fintype T] (P A : Finset T)
+  (f lambda : T → ℝ) (c h : ℝ) (hdisjoint : Disjoint P A) (hcard : P.card = A.card) (hpositive : 0 < A.card)
+  (hc : 0 ≤ c) (hh : 0 ≤ h ∧ h ≤ 1) (hlambda : ∀ t ∈ P, 0 ≤ lambda t ∧ lambda t ≤ h)
+  (hfnonnegative : ∀ (t : T), 0 ≤ f t) (hfpool : ∀ t ∈ P, f t = c) :
+  0 ≤ Narayanan45RowRestoration.repairIncrement P A lambda c ∧
+    Narayanan45RowRestoration.repairIncrement P A lambda c ≤ h * c ∧
+      ∑ t ∈ P, lambda t * f t = ↑A.card * Narayanan45RowRestoration.repairIncrement P A lambda c ∧
+        (∀ t ∈ P, Narayanan45RowRestoration.restoredRow P A f lambda c t = (1 - lambda t) * f t) ∧
+          (∀ t ∈ A,
+              Narayanan45RowRestoration.restoredRow P A f lambda c t =
+                f t + Narayanan45RowRestoration.repairIncrement P A lambda c) ∧
+            (∀ t ∉ P, t ∉ A → Narayanan45RowRestoration.restoredRow P A f lambda c t = f t) ∧
+              (∀ (t : T), 0 ≤ Narayanan45RowRestoration.restoredRow P A f lambda c t) ∧
+                ∑ t, Narayanan45RowRestoration.restoredRow P A f lambda c t = ∑ t, f t
+'Narayanan45RowRestoration.finite_row_restoration' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan46RowRestoration.finite_row_restoration_at_most_twice.{u_1} {T : Type u_1} [DecidableEq T] [Fintype T]
+  (P A : Finset T) (f lambda : T → ℝ) (c h : ℝ) (hdisjoint : Disjoint P A) (hcard : P.card ≤ 2 * A.card)
+  (hpositive : 0 < A.card) (hc : 0 ≤ c) (hh : 0 ≤ h ∧ h ≤ 1) (hlambda : ∀ t ∈ P, 0 ≤ lambda t ∧ lambda t ≤ h)
+  (hfnonnegative : ∀ (t : T), 0 ≤ f t) (hfpool : ∀ t ∈ P, f t = c) :
+  0 ≤ Narayanan45RowRestoration.repairIncrement P A lambda c ∧
+    Narayanan45RowRestoration.repairIncrement P A lambda c ≤ 2 * h * c ∧
+      ∑ t ∈ P, lambda t * f t = ↑A.card * Narayanan45RowRestoration.repairIncrement P A lambda c ∧
+        (∀ t ∈ P, Narayanan45RowRestoration.restoredRow P A f lambda c t = (1 - lambda t) * f t) ∧
+          (∀ t ∈ A,
+              Narayanan45RowRestoration.restoredRow P A f lambda c t =
+                f t + Narayanan45RowRestoration.repairIncrement P A lambda c) ∧
+            (∀ t ∉ P, t ∉ A → Narayanan45RowRestoration.restoredRow P A f lambda c t = f t) ∧
+              (∀ (t : T), 0 ≤ Narayanan45RowRestoration.restoredRow P A f lambda c t) ∧
+                ∑ t, Narayanan45RowRestoration.restoredRow P A f lambda c t = ∑ t, f t
+'Narayanan46RowRestoration.finite_row_restoration_at_most_twice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Narayanan47MatchingExclusivity.matching_edges_equal_of_shared.{u_1} {V : Type u_1} [DecidableEq V]
+  (M : Finset (Narayanan47MatchingExclusivity.Edge V)) (hM : (↑M).Pairwise Disjoint)
+  {e f : Narayanan47MatchingExclusivity.Edge V} (he : e ∈ M) (hf : f ∈ M) {x : V} (hxe : x ∈ e) (hxf : x ∈ f) : e = f
+'Narayanan47MatchingExclusivity.matching_edges_equal_of_shared' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Narayanan47MatchingExclusivity.repair_type_unique.{u_1} {V : Type u_1} [DecidableEq V] (c : Fin 11 → V)
+  (hc : Function.Injective c) (N : Finset (Narayanan47MatchingExclusivity.Edge V)) (hN : (↑N).Pairwise Disjoint) (v : V)
+  {k l : Narayanan47MatchingExclusivity.Kind} (hk : Narayanan47MatchingExclusivity.Repair c N v k)
+  (hl : Narayanan47MatchingExclusivity.Repair c N v l) : k = l
+'Narayanan47MatchingExclusivity.repair_type_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan47MatchingExclusivity.active_type_unique.{u_1} {V : Type u_1} [DecidableEq V] (c : Fin 11 → V)
+  (hc : Function.Injective c) (M : Finset (Narayanan47MatchingExclusivity.Edge V)) (hM : (↑M).Pairwise Disjoint)
+  (Q : Finset V) (hQM : Disjoint Q (M.biUnion id)) {k l : Narayanan47MatchingExclusivity.Kind}
+  (hk : Narayanan47MatchingExclusivity.Active c M Q k) (hl : Narayanan47MatchingExclusivity.Active c M Q l) : k = l
+'Narayanan47MatchingExclusivity.active_type_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan48MatchingConflicts.generic_active_type_unique.{u_1, u_2} {I : Type u_1} {V : Type u_2} [DecidableEq V]
+  (root : I → V) (D : I → Finset (Narayanan48MatchingConflicts.Edge V))
+  (hconflict : ∀ (i j : I), i ≠ j → Narayanan48MatchingConflicts.RowConflict root D i j)
+  (M : Finset (Narayanan48MatchingConflicts.Edge V)) (hM : (↑M).Pairwise Disjoint) (Q : Finset V)
+  (hQM : Disjoint Q (M.biUnion id)) {i j : I} (hi : Narayanan48MatchingConflicts.GenericActive root D M Q i)
+  (hj : Narayanan48MatchingConflicts.GenericActive root D M Q j) : i = j
+'Narayanan48MatchingConflicts.generic_active_type_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan48MatchingConflicts.generic_repair_type_unique.{u_1, u_2} {I : Type u_1} {V : Type u_2} [DecidableEq V]
+  (root : I → V) (C : I → Narayanan48MatchingConflicts.Edge V)
+  (hconflict : ∀ (i j : I), i ≠ j → root i = root j → Narayanan48MatchingConflicts.EdgeConflict (C i) (C j))
+  (N : Finset (Narayanan48MatchingConflicts.Edge V)) (hN : (↑N).Pairwise Disjoint) (v : V) {i j : I}
+  (hi : Narayanan48MatchingConflicts.GenericRepair root C N v i)
+  (hj : Narayanan48MatchingConflicts.GenericRepair root C N v j) : i = j
+'Narayanan48MatchingConflicts.generic_repair_type_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan48MatchingConflicts.six_row_conflict.{u_2} {V : Type u_2} [DecidableEq V] (c : Fin 11 → V)
+  (hc : Function.Injective c) {i j : Narayanan48MatchingConflicts.Kind} (hne : i ≠ j) :
+  Narayanan48MatchingConflicts.RowConflict (Narayanan48MatchingConflicts.rootVertex c)
+    (Narayanan48MatchingConflicts.deletionMatching c) i j
+'Narayanan48MatchingConflicts.six_row_conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan48MatchingConflicts.six_repair_conflict.{u_2} {V : Type u_2} [DecidableEq V] (c : Fin 11 → V)
+  (hc : Function.Injective c) {i j : Narayanan48MatchingConflicts.Kind} (hne : i ≠ j)
+  (hroot : Narayanan48MatchingConflicts.rootVertex c i = Narayanan48MatchingConflicts.rootVertex c j) :
+  Narayanan48MatchingConflicts.EdgeConflict (Narayanan48MatchingConflicts.retainedPair c i)
+    (Narayanan48MatchingConflicts.retainedPair c j)
+'Narayanan48MatchingConflicts.six_repair_conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan48MatchingConflicts.six_active_type_unique.{u_2} {V : Type u_2} [DecidableEq V] (c : Fin 11 → V)
+  (hc : Function.Injective c) (M : Finset (Narayanan48MatchingConflicts.Edge V)) (hM : (↑M).Pairwise Disjoint)
+  (Q : Finset V) (hQM : Disjoint Q (M.biUnion id)) {i j : Narayanan48MatchingConflicts.Kind}
+  (hi : Narayanan48MatchingConflicts.Active c M Q i) (hj : Narayanan48MatchingConflicts.Active c M Q j) : i = j
+'Narayanan48MatchingConflicts.six_active_type_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan48MatchingConflicts.six_repair_type_unique.{u_2} {V : Type u_2} [DecidableEq V] (c : Fin 11 → V)
+  (hc : Function.Injective c) (N : Finset (Narayanan48MatchingConflicts.Edge V)) (hN : (↑N).Pairwise Disjoint) (v : V)
+  {i j : Narayanan48MatchingConflicts.Kind} (hi : Narayanan48MatchingConflicts.Repair c N v i)
+  (hj : Narayanan48MatchingConflicts.Repair c N v j) : i = j
+'Narayanan48MatchingConflicts.six_repair_type_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan49MissingSlotUnion.zero_witness_subset {n : ℕ} [NeZero n] (epsilon : ZMod n → Bool) (z : ZMod n)
+  (hzero : epsilon z = false) :
+  Narayanan49MissingSlotUnion.zeroWitnessDirections z ⊆ Narayanan44RootWord.unavailableDirections epsilon
+'Narayanan49MissingSlotUnion.zero_witness_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan49MissingSlotUnion.zero_witness_card {n : ℕ} [NeZero n] (hn : 4 ≤ n) (z : ZMod n) :
+  (Narayanan49MissingSlotUnion.zeroWitnessDirections z).card = 4
+'Narayanan49MissingSlotUnion.zero_witness_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan49MissingSlotUnion.two_blocks_shared_zero_budget {n : ℕ} [NeZero n] (hn : 4 ≤ n) (epsilon : ZMod n → Bool)
+  (z : ZMod n) (claims : Finset (ZMod n × Fin 2)) (delta : ZMod n × Fin 2 → ℝ) (w : ℝ) (hzero : epsilon z = false)
+  (hw : 0 ≤ w) (hstarts : ∀ alpha ∈ claims, alpha.1 = z - 1 ∨ alpha.1 = z)
+  (hdelta : ∀ alpha ∈ claims, 0 ≤ delta alpha ∧ delta alpha ≤ w) :
+  claims.card ≤ 4 ∧
+    0 ≤ ∑ alpha ∈ claims, delta alpha ∧
+      ∑ alpha ∈ claims, delta alpha ≤ ↑(Narayanan49MissingSlotUnion.zeroWitnessDirections z).card * w ∧
+        ↑(Narayanan49MissingSlotUnion.zeroWitnessDirections z).card * w ≤
+          ↑(Narayanan44RootWord.unavailableDirections epsilon).card * w
+'Narayanan49MissingSlotUnion.two_blocks_shared_zero_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan49MissingSlotUnion.cluster_union_budget.{u_1, u_2, u_3} {B : Type u_1} {C : Type u_2} {S : Type u_3}
+  [DecidableEq B] [DecidableEq C] [DecidableEq S] (clusters : Finset C) (blocks : C → Finset B)
+  (witnesses : B → Finset S) (missing : Finset S) (mass cap : B → ℝ) (w : ℝ) (hw : 0 ≤ w)
+  (hblocks : ∀ c ∈ clusters, ∀ d ∈ clusters, c ≠ d → Disjoint (blocks c) (blocks d))
+  (hslots :
+    ∀ c ∈ clusters,
+      ∀ d ∈ clusters,
+        c ≠ d →
+          Disjoint (Narayanan49MissingSlotUnion.clusterSlots blocks witnesses c)
+            (Narayanan49MissingSlotUnion.clusterSlots blocks witnesses d))
+  (hwitnesses : ∀ c ∈ clusters, ∀ b ∈ blocks c, witnesses b ⊆ missing)
+  (_hcap : ∀ b ∈ clusters.biUnion blocks, 0 ≤ cap b)
+  (hmass : ∀ b ∈ clusters.biUnion blocks, 0 ≤ mass b ∧ mass b ≤ cap b * w)
+  (hlocal :
+    ∀ c ∈ clusters, ∑ b ∈ blocks c, cap b ≤ ↑(Narayanan49MissingSlotUnion.clusterSlots blocks witnesses c).card) :
+  0 ≤ ∑ b ∈ clusters.biUnion blocks, mass b ∧
+    ∑ b ∈ clusters.biUnion blocks, mass b ≤
+        ↑(clusters.biUnion (Narayanan49MissingSlotUnion.clusterSlots blocks witnesses)).card * w ∧
+      ↑(clusters.biUnion (Narayanan49MissingSlotUnion.clusterSlots blocks witnesses)).card * w ≤ ↑missing.card * w
+'Narayanan49MissingSlotUnion.cluster_union_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan50CoupledRestoration.withdrawal_fraction_contract (H h : ℝ) (hH0 : 0 ≤ H) (hH1 : H ≤ 1) (hh0 : 0 ≤ h)
+  (hh1 : h ≤ 1) :
+  0 ≤ Narayanan50CoupledRestoration.withdrawalFraction H h ∧
+    Narayanan50CoupledRestoration.withdrawalFraction H h ≤ h ∧
+      H * Narayanan50CoupledRestoration.withdrawalFraction H h = max 0 (H + h - 1) ∧
+        0 ≤ H * (1 - Narayanan50CoupledRestoration.withdrawalFraction H h) + h ∧
+          H * (1 - Narayanan50CoupledRestoration.withdrawalFraction H h) + h ≤ 1
+'Narayanan50CoupledRestoration.withdrawal_fraction_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan50CoupledRestoration.finite_combined_row_restoration.{u_1} {T : Type u_1} [DecidableEq T] [Fintype T]
+  (P A : Finset T) (f rho : T → ℝ) (hdisjoint : Disjoint P A) (hpositive : 0 < A.card)
+  (hfnonnegative : ∀ (t : T), 0 ≤ f t) (hrho : ∀ t ∈ P, 0 ≤ rho t ∧ rho t ≤ 1) :
+  0 ≤ Narayanan50CoupledRestoration.uniformIncrement P A f rho ∧
+    Narayanan50CoupledRestoration.totalLoss P f rho =
+        ↑A.card * Narayanan50CoupledRestoration.uniformIncrement P A f rho ∧
+      (∀ t ∈ P, Narayanan50CoupledRestoration.updatedRow P A f rho t = (1 - rho t) * f t) ∧
+        (∀ t ∈ A,
+            Narayanan50CoupledRestoration.updatedRow P A f rho t =
+              f t + Narayanan50CoupledRestoration.uniformIncrement P A f rho) ∧
+          (∀ t ∉ P, t ∉ A → Narayanan50CoupledRestoration.updatedRow P A f rho t = f t) ∧
+            (∀ (t : T), 0 ≤ Narayanan50CoupledRestoration.updatedRow P A f rho t) ∧
+              ∑ t, Narayanan50CoupledRestoration.updatedRow P A f rho t = ∑ t, f t
+'Narayanan50CoupledRestoration.finite_combined_row_restoration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Narayanan50CoupledRestoration.two_pool_increment_bound.{u_1} {T : Type u_1} [DecidableEq T] (P1 P2 A : Finset T)
+  (f rho : T → ℝ) (c a b : ℝ) (hdisjoint : Disjoint P1 P2) (_hrepairDisjoint : Disjoint (P1 ∪ P2) A)
+  (hcard1 : P1.card = A.card) (hcard2 : P2.card = A.card) (hpositive : 0 < A.card) (hc : 0 ≤ c) (_ha : 0 ≤ a ∧ a ≤ 1)
+  (_hb : 0 ≤ b ∧ b ≤ 1) (hfpool : ∀ t ∈ P1 ∪ P2, f t = c) (hrho1 : ∀ t ∈ P1, 0 ≤ rho t ∧ rho t ≤ a)
+  (hrho2 : ∀ t ∈ P2, 0 ≤ rho t ∧ rho t ≤ b) :
+  0 ≤ Narayanan50CoupledRestoration.uniformIncrement (P1 ∪ P2) A f rho ∧
+    Narayanan50CoupledRestoration.uniformIncrement (P1 ∪ P2) A f rho ≤ (a + b) * c
+'Narayanan50CoupledRestoration.two_pool_increment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narayanan50CoupledRestoration.four_exit_three_halves_bound.{u_1} {T : Type u_1} [DecidableEq T] (P1 P2 A : Finset T)
+  (f rho : T → ℝ) (c : ℝ) (hdisjoint : Disjoint P1 P2) (hdisjoint1A : Disjoint P1 A) (hdisjoint2A : Disjoint P2 A)
+  (hcard1 : P1.card = 4) (hcard2 : P2.card = 4) (hcardA : A.card = 4) (hc : 0 ≤ c) (hfpool : ∀ t ∈ P1 ∪ P2, f t = c)
+  (hrho1 : ∀ t ∈ P1, 0 ≤ rho t ∧ rho t ≤ 1) (hrho2 : ∀ t ∈ P2, 0 ≤ rho t ∧ rho t ≤ 1 / 2) :
+  0 ≤ Narayanan50CoupledRestoration.uniformIncrement (P1 ∪ P2) A f rho ∧
+    Narayanan50CoupledRestoration.uniformIncrement (P1 ∪ P2) A f rho ≤ 3 * c / 2
+'Narayanan50CoupledRestoration.four_exit_three_halves_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Narayanan49MissingSlotUnion.zeroWitnessDirections : {n : ℕ} → [NeZero n] → ZMod n → Finset (ZMod n × Fin 2) :=
+fun {n} [NeZero n] z => {z + 1, z - 2} ×ˢ Finset.univ
+def Narayanan49MissingSlotUnion.clusterSlots.{u_1, u_2, u_3} : {B : Type u_1} →
+  {C : Type u_2} →
+    {S : Type u_3} →
+      [DecidableEq B] → [DecidableEq C] → [DecidableEq S] → (C → Finset B) → (B → Finset S) → C → Finset S :=
+fun {B} {C} {S} [DecidableEq B] [DecidableEq C] [DecidableEq S] blocks witnesses c => (blocks c).biUnion witnesses
+'Narayanan01.Conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.CountingConjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan01.WeightConjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan49MissingSlotUnion.zeroWitnessDirections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan49MissingSlotUnion.clusterSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan50CoupledRestoration.withdrawalFraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan50CoupledRestoration.totalLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan50CoupledRestoration.uniformIncrement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan50CoupledRestoration.updatedRow' depends on axioms: [propext, Classical.choice, Quot.sound]

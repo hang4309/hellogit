@@ -1,3 +1,35 @@
+# ROUND51 resumed live status — 2026-12-04 (UTC+8)
+
+Initial remote HEAD fdd33b81fcf151e9174118bbe93706e3501a25a8; no R51
+commit existed. The [strict checkpoint](NARAYANAN_01_ROUND51.md) concerns
+the exact R50 graph plus a new core x with core neighbors {0,5,10}.
+It proves the all-cover local restoration of the originally qualified
+coupled rows M={08,79,56} with adjacent 10,x on Q.
+
+At root 10 the T/V pool degrees are 2/2 and the common borrow-79 degree
+is zero. Releasing x gives exactly two legal exits. Their reconstructed
+support is not any R25 pool. One total loss <=3 beta/W is restored once;
+at one physical receiver, <=3w_R from at most two actual old directions
+fits one same-circle four-direction missing reserve, keeping all baseline
+traffic. Other source classes and other policies arriving at x are not
+included in this certificate.
+
+For every even N>=60, q=5N-7 yields r=27,D=12N-120,
+K=W=(6N-60)/(5N), and both type losses on the SAME old direction are
+strictly positive. The independent named N=60 diagnostic actually passed
+with six complete column ledgers; it does not substitute for the proof.
+
+Original R21/R25/R36 contracts and all full W normalizations are retained.
+Narayanan01 and R44--R50 were freshly compiled; new local Lean and remote
+publication checks are tracked separately as they actually run.
+Issues #20--27 were independently reread and checked without replies.
+
+**The arbitrary-n permanent inequality remains OPEN.** The next obligation
+is the wider simultaneous old-row repair, first testing the explicit
+large-circle ordinary-root sufficient condition in HANDOFF §51.7.
+
+---
+
 # ROUND50 live status — 2026-12-04 (UTC+8)
 
 Initial actual HEAD: `75b792cf370599aab8a231ac56c29f1f6371277c`.
