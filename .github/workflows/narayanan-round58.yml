@@ -47,19 +47,33 @@ jobs:
           lint: false
           use-mathlib-cache: true
 
-      - name: Reject placeholders and compile exact R57-R58 local contracts
+      - name: Compile R56-R58 contracts, self-test source gate, and audit theorem axioms
         run: |
-          if grep -nE '\\b(sorry|admit)\\b' Narayanan57OrdinaryC4.lean Narayanan58OrdinaryC4.lean; then
-            echo 'Forbidden placeholder found' >&2
+          mkdir -p /tmp/narayanan-R58
+          printf 'theorem sorry_probe : True := by exact sorry\n' > /tmp/narayanan-R58/sorry_probe.lean
+          if ! grep -nE '\b(sorry|admit)\b' /tmp/narayanan-R58/sorry_probe.lean; then
+            echo 'The sorry/admit gate failed its positive self-test' >&2
             exit 1
           fi
-          set -o pipefail
-          lake env lean Narayanan57OrdinaryC4.lean 2>&1 | tee /tmp/narayanan-r58/r57-lean-compile.log
-          lake env lean Narayanan58OrdinaryC4.lean 2>&1 | tee /tmp/narayanan-r58/r58-lean-compile.log
-          sha256sum Narayanan57OrdinaryC4.lean | tee /tmp/narayanan-r58/r57-lean-source.sha256
-          sha256sum Narayanan58OrdinaryC4.lean | tee /tmp/narayanan-r58/r58-lean-source.sha256
-          sha256sum lakefile.lean | tee /tmp/narayanan-r58/lakefile.sha256
+          if grep -nE '\b(sorry|admit)\b' Narayanan56ThreeShort.lean Narayanan57OrdinaryC4.lean Narayanan58OrdinaryC4.lean; then
+            echo 'Forbidden placeholder found in an R56-R58 source' >&2
+            exit 1
+          fi
+          mkdir -p .lake/build/lib/lean
+          for module in Narayanan56ThreeShort Narayanan57OrdinaryC4 Narayanan58OrdinaryC4; do
+            lake env lean -o ".lake/build/lib/lean/$module.olean" "$module.lean" 2>&1 | tee "/tmp/narayanan-R58/$module.compile.log"
+          done
+          lake env lean audit/narayanan01/round58/AXIOMS.lean 2>&1 | tee /tmp/narayanan-R58/axioms.log
+          python3 audit/narayanan01/round58/verify_axioms.py /tmp/narayanan-R58/axioms.log | tee /tmp/narayanan-R58/axioms.json
+          sha256sum Narayanan56ThreeShort.lean Narayanan57OrdinaryC4.lean Narayanan58OrdinaryC4.lean | tee /tmp/narayanan-R58/lean-sources.sha256
+          sha256sum lakefile.lean | tee /tmp/narayanan-R58/lakefile.sha256
 
+      - name: Preserve exact R58 execution evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: narayanan-R58-axiom-audit
+          path: /tmp/narayanan-R58
       - name: Preserve exact R58 execution evidence
         if: always()
         uses: actions/upload-artifact@v4
