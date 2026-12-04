@@ -50,11 +50,12 @@ theorem e20_column_from_actual_ledgers
     (hDelta : Delta ≤ alpha20 * L) :
     C + L + Delta ≤ completeColumn20 := by
   have hfactor : 0 ≤ 1 + alpha20 := by norm_num [alpha20]
+  have hmul := mul_le_mul_of_nonneg_left hL hfactor
   calc
     C + L + Delta ≤ shortBaseline20 + (1 + alpha20) * L := by
       nlinarith
     _ ≤ shortBaseline20 + (1 + alpha20) * longBaseline20 := by
-      nlinarith
+      linarith
     _ = completeColumn20 := e20_complete_column
 
 theorem e20_looser_column_bound :
