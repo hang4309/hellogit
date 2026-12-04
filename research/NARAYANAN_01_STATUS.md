@@ -24,8 +24,15 @@ runs succeeded. The new nine-definition/five-theorem public specification
 is approved and its independent full wrappers were frozen before the
 module existed. Independent fresh compilation of all six modules and the unchanged
 37-closure gate succeeded; only the three standard axioms occur.
-The complete continuation's remote R53 CI must be bound separately to
-its own actual source SHA. Graph geometry remains analytical.
+The complete continuation was published and read back at
+[064c8e2f821043d7bd9194bf02550b9a534144db](https://github.com/hang4309/open-math-research/commit/064c8e2f821043d7bd9194bf02550b9a534144db).
+All TEN exact-SHA push workflows succeeded, including the new R53
+[run 47359078702](https://github.com/hang4309/open-math-research/actions/runs/47359078702).
+Its actual artifact binds six fresh compiles, the original 37-closure
+gate, and all three unchanged scientific control outputs to that SHA.
+Remote key-source readback and ZIP integrity are separately recorded.
+Graph geometry remains analytical; the evidence-only continuation keeps
+all mathematical/formal source bytes unchanged.
 See [ROUND53](NARAYANAN_01_ROUND53.md), [HANDOFF](../HANDOFF.md), and
 [the evidence index](../audit/narayanan01/round53/README.md).
 

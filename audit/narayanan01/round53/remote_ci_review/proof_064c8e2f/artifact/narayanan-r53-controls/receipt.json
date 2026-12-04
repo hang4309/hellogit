@@ -1,0 +1,104 @@
+{
+  "started_utc": "2026-12-04T14:57:43.156290+00:00",
+  "completed_utc": "2026-12-04T14:57:44.211663+00:00",
+  "git_head": "064c8e2f821043d7bd9194bf02550b9a534144db",
+  "driver_sha256": "3f2babb99246b83cfb9a5c250d96bc7c229f4e4d8360b751cea09715c6e05d02",
+  "passed": true,
+  "records": [
+    {
+      "label": "independent_e28_complete_columns",
+      "argv": [
+        "/usr/bin/python3",
+        "/tmp/narayanan-r53-controls/fixture/audit/narayanan01/round53/issue_review/draft_review/check_v1_named_graph.py"
+      ],
+      "cwd": "/tmp/narayanan-r53-controls/fixture",
+      "started_utc": "2026-12-04T14:57:43.158722+00:00",
+      "completed_utc": "2026-12-04T14:57:43.663363+00:00",
+      "returncode": 0,
+      "script_sha256": "e4e50a6029823d1abc71eed0e8efed656ba9b651368d9c697b85fa2ecf7d080c",
+      "stdout_sha256": "2ecc2c58b7b9ac7a2456c348f13afb0b411125d4c34f565f4b178b1bd8633ce5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected_output_sha256": "2ecc2c58b7b9ac7a2456c348f13afb0b411125d4c34f565f4b178b1bd8633ce5",
+      "scientific_output_byte_identical": true
+    },
+    {
+      "label": "drafter_e28_complete_columns",
+      "argv": [
+        "/usr/bin/python3",
+        "/tmp/narayanan-r53-controls/fixture/audit/narayanan01/round53/core_geometry/check_named_e28.py"
+      ],
+      "cwd": "/tmp/narayanan-r53-controls/fixture",
+      "started_utc": "2026-12-04T14:57:43.664001+00:00",
+      "completed_utc": "2026-12-04T14:57:44.188916+00:00",
+      "returncode": 0,
+      "script_sha256": "8aed923985ed5ceaac05ddd50cfc70e53c69fee0b2adc425bf814d1686e216cf",
+      "stdout_sha256": "240a5afdac96b88882bd77c456f17b721e645c71a06c41ca3f33134ab66c8a07",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected_output_sha256": "240a5afdac96b88882bd77c456f17b721e645c71a06c41ca3f33134ab66c8a07",
+      "scientific_output_byte_identical": true,
+      "full_ledger_sha256": "e0c133bc85835e0d50d6239eda345e61ba4548656a936ac3c41f24435747ea67",
+      "full_ledger_byte_identical": true
+    },
+    {
+      "label": "independent_fixed_twelve_core",
+      "argv": [
+        "/usr/bin/python3",
+        "/tmp/narayanan-r53-controls/fixture/audit/narayanan01/round53/issue_review/draft_review/further_handoffs/check_fixed_core_independently.py"
+      ],
+      "cwd": "/tmp/narayanan-r53-controls/fixture",
+      "started_utc": "2026-12-04T14:57:44.190112+00:00",
+      "completed_utc": "2026-12-04T14:57:44.211614+00:00",
+      "returncode": 0,
+      "script_sha256": "a09d7da646a3d0e53bf0934376b293451d48aa55298608e50929e2cdd888f31f",
+      "stdout_sha256": "fe5797beb787107f5fdb6a252fb813edd75a7cdf9db41ef695312f007b96e125",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected_output_sha256": "fe5797beb787107f5fdb6a252fb813edd75a7cdf9db41ef695312f007b96e125",
+      "scientific_output_byte_identical": true
+    }
+  ],
+  "frozen_inputs": {
+    "core_geometry/DRAFT_ONE_CORE_C4_V1.md": {
+      "expected": "f845586be56d291ad2cac23621e23b099a8f7876f6261348676747dfd98f78ca",
+      "actual": "f845586be56d291ad2cac23621e23b099a8f7876f6261348676747dfd98f78ca"
+    },
+    "core_geometry/check_named_e28.py": {
+      "expected": "8aed923985ed5ceaac05ddd50cfc70e53c69fee0b2adc425bf814d1686e216cf",
+      "actual": "8aed923985ed5ceaac05ddd50cfc70e53c69fee0b2adc425bf814d1686e216cf"
+    },
+    "core_geometry/check_named_e28.stdout.json": {
+      "expected": "240a5afdac96b88882bd77c456f17b721e645c71a06c41ca3f33134ab66c8a07",
+      "actual": "240a5afdac96b88882bd77c456f17b721e645c71a06c41ca3f33134ab66c8a07"
+    },
+    "core_geometry/named_e28_full_ledgers.json": {
+      "expected": "e0c133bc85835e0d50d6239eda345e61ba4548656a936ac3c41f24435747ea67",
+      "actual": "e0c133bc85835e0d50d6239eda345e61ba4548656a936ac3c41f24435747ea67"
+    },
+    "issue_review/draft_review/check_v1_named_graph.py": {
+      "expected": "e4e50a6029823d1abc71eed0e8efed656ba9b651368d9c697b85fa2ecf7d080c",
+      "actual": "e4e50a6029823d1abc71eed0e8efed656ba9b651368d9c697b85fa2ecf7d080c"
+    },
+    "issue_review/draft_review/draft_v1_reviewed.md": {
+      "expected": "f845586be56d291ad2cac23621e23b099a8f7876f6261348676747dfd98f78ca",
+      "actual": "f845586be56d291ad2cac23621e23b099a8f7876f6261348676747dfd98f78ca"
+    },
+    "issue_review/draft_review/execution001/stdout.json": {
+      "expected": "2ecc2c58b7b9ac7a2456c348f13afb0b411125d4c34f565f4b178b1bd8633ce5",
+      "actual": "2ecc2c58b7b9ac7a2456c348f13afb0b411125d4c34f565f4b178b1bd8633ce5"
+    },
+    "issue_review/draft_review/further_handoffs/check_fixed_core_independently.py": {
+      "expected": "a09d7da646a3d0e53bf0934376b293451d48aa55298608e50929e2cdd888f31f",
+      "actual": "a09d7da646a3d0e53bf0934376b293451d48aa55298608e50929e2cdd888f31f"
+    },
+    "issue_review/draft_review/further_handoffs/core_execution001/stdout.json": {
+      "expected": "fe5797beb787107f5fdb6a252fb813edd75a7cdf9db41ef695312f007b96e125",
+      "actual": "fe5797beb787107f5fdb6a252fb813edd75a7cdf9db41ef695312f007b96e125"
+    },
+    "root_classification/DRAFT_GENERAL_SHORT_CLASSIFICATION.md": {
+      "expected": "63238ee48cd3afa58cefbc928f58286eb3b439906d78ce2d2ff26aaca4ed2acb",
+      "actual": "63238ee48cd3afa58cefbc928f58286eb3b439906d78ce2d2ff26aaca4ed2acb"
+    }
+  },
+  "named_long_length": 28,
+  "complete_receivers_per_graph_control": 3,
+  "scope": "Independent and drafter realizations of one named e=28 family, with different long receivers; plus the exact fixed 12-core incidence control. No varied graph order or long length; no unbounded theorem inferred from sampling."
+}

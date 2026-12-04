@@ -162,8 +162,8 @@ warnings are retained. The actual [local receipt](audit/narayanan01/round53/form
 has SHA256 dae9d3f53b783065fb317202b7fee37d2934ea835661c0d040567f7c44139b18.
 Its checkout base c46bdddf did not contain the then-uncommitted R53
 module: this certifies exact local source bytes, not R53 CI at that
-checkpoint. The complete continuation requires its own remote CI
-attribution and source readback, recorded by the evidence-only seal.
+checkpoint. The complete continuation has its own remote attribution
+and actual execution, below.
 
 The five public statements cover the literal original-K Nat gate, the
 complete eight-short-slot B column and its shared 19/1008 reserve,
@@ -174,6 +174,43 @@ slot theorem. Graph legality, complete K/W derivation, source identity,
 physical-column completeness and the source-domain union remain analytic.
 Theorem 53.2's fixed-core incidence and graph-specific gate exclusion
 are also analytic. This is not a proof of Narayanan01.Conjecture.
+
+The complete continuation was published and independently read back at
+[064c8e2f821043d7bd9194bf02550b9a534144db](https://github.com/hang4309/open-math-research/commit/064c8e2f821043d7bd9194bf02550b9a534144db),
+parent c46bdddf, tree 47b97396ab15c359e5930f11ce185a1fae256be7.
+All TEN exact-SHA push workflows succeeded, including the NEW R53
+[run 47359078702](https://github.com/hang4309/open-math-research/actions/runs/47359078702),
+job 145131387515. [Publication](audit/narayanan01/round53/proof_publication.json),
+[raw exact-SHA CI](audit/narayanan01/round53/proof_ci_final.json), and
+[ten-run inventory](audit/narayanan01/round53/proof_ci_summary.json)
+are preserved. These are the proof commit's own runs.
+
+The remote verifier actually downloaded artifact 15853936624, 141511
+bytes, SHA256 339f4ec97fb52de82b9b9f3c5e592e370cd2c6442e2850f0991778a9f3db0df5,
+matching API and actual job-upload digests. All 64 members are safe and
+exclude compiled objects. Immutable API/blob readback covers 33 key
+inputs, including all ten control inputs, with the exact prepared/proof
+bytes. The downloaded receipts show six fresh source compiles and the
+original 37-closure gate succeeding, with the nine pinned dependencies
+and inherited project objects excluded. All required 18 definition
+bodies and 37 complete types are present. The actual contract stdout
+is byte-identical to the independent local output; the three scientific
+outputs and complete drafter ledger are byte-identical to their frozen
+expected outputs. [Independent remote report](audit/narayanan01/round53/remote_ci_review/proof_064c8e2f/REPORT.md)
+passes all 346 attribution/integrity checks; the separately rehashed
+source readback passes 349 checks. It keeps source reads, actual logs,
+public artifact metadata and extracted text; no signed transport URL
+is retained. The first audit warning-count regex error and its exact
+correction remain recorded; no Lean or scientific control failed.
+Compiled object bytes were excluded from upload, so their runtime
+inventory/hash receipt is distinguished from downloaded file bytes.
+
+This evidence-only continuation preserves the mathematical manuscript,
+new Lean module, public specification, all frozen contracts and both
+drivers byte for byte. Its [critical-input preservation record](audit/narayanan01/round53/proof_source_preservation.json)
+is distinct from mutable handoff/status/index updates. The proof
+manifest is bound to the exact proof commit; the seal manifest records
+this later evidence state. No source upgrade or main-conjecture claim.
 
 ## 53.7 FIRST remaining obligation
 

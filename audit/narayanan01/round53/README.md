@@ -110,10 +110,39 @@ All NINE inherited exact-SHA push workflows succeeded; see
 [precise inventory](checkpoint_ci_summary.json). None is the new R53
 contract workflow.
 
-The complete continuation adds the new research-branch-only R53 workflow.
-Its own actual remote SHA, successful run/job/artifact and source-byte
-readback are to be recorded in the evidence-only continuation after the
-run occurs. No anticipated success or borrowed R52/R51 CI is claimed.
+The complete continuation was published and independently read back at
+[064c8e2f821043d7bd9194bf02550b9a534144db](https://github.com/hang4309/open-math-research/commit/064c8e2f821043d7bd9194bf02550b9a534144db).
+All TEN exact-SHA push workflows succeeded, including the new R53
+[run 47359078702](https://github.com/hang4309/open-math-research/actions/runs/47359078702),
+job 145131387515. [Publication receipt](proof_publication.json),
+[raw CI response](proof_ci_final.json) and [run inventory](proof_ci_summary.json)
+keep this attribution separate from the old checkpoint's nine workflows.
+
+The [remote evidence directory](remote_ci_review/proof_064c8e2f/) contains
+33 exact immutable source reads, full job/log metadata and the actual
+downloaded artifact 15853936624. Its ZIP has 141511 bytes and SHA256
+339f4ec97fb52de82b9b9f3c5e592e370cd2c6442e2850f0991778a9f3db0df5,
+matching API and job-upload digests. All 64 members are safe text/source
+files; compiled objects and signed transport URLs are absent.
+
+The extracted execution records actually bind SIX successful fresh source
+compiles, all nine package pins, the original 37-closure checker, 18 printed
+definition bodies and 37 printed types to the proof SHA. Contract stdout
+matches the independent local bytes exactly. Each of the three scientific
+stdout files and the complete drafter ledger matches its frozen original.
+The [independent artifact audit](remote_ci_review/proof_064c8e2f/REPORT.md)
+passes all 346 checks; the source readback passes 349. It is separate
+from the GitHub status label and preserves its initial warning-count
+regex mistake and correction. Compiled objects were excluded from the
+upload, so runtime object inventory/hash receipts are not mislabeled
+as downloaded object bytes. None of these results proves graph geometry.
+
+The evidence-only continuation changes handoff/status/index metadata and
+adds actual remote evidence. [Critical-input preservation](proof_source_preservation.json)
+keeps the mathematical manuscript, implementation, frozen contracts and
+both drivers identical to the proof commit. `PROOF_SHA256SUMS.txt` is an
+immutable manifest of that proof commit, including its then-current
+metadata; the subsequent seal manifest covers the later evidence state.
 
 ## 6. Remaining obligations and evidence levels
 

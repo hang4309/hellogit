@@ -1,0 +1,23 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "content": "name: Narayanan round 53 core C4 short losses\n\non:\n  push:\n    branches: [narayanan-01-20261201]\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  actual-core-c4-column:\n    if: github.ref == 'refs/heads/narayanan-01-20261201'\n    runs-on: ubuntu-latest\n    timeout-minutes: 45\n    steps:\n      - uses: actions/checkout@v4\n      - name: Record actual research revision and exact contracts\n        run: |\n          git rev-parse HEAD\n          sha256sum Narayanan01.lean Narayanan50CoupledRestoration.lean Narayanan51ShiftedRoot.lean Narayanan52MixedProfiles.lean Narayanan53CoreC4.lean audit/narayanan01/round53/PUBLIC_SPEC.md audit/narayanan01/round53/formal_contract/freeze_receipt.json\n      - uses: leanprover/lean-action@v1\n        with:\n          build: true\n          build-args: Narayanan53CoreC4\n          test: false\n          lint: false\n          use-mathlib-cache: true\n      - name: Fresh six-module compilation and independently frozen complete contracts\n        run: python3 audit/narayanan01/round53/formal_contract/run_ci.py --output /tmp/narayanan-r53-fresh\n      - name: Replay the named core C4 receivers and fixed core incidence control\n        run: python3 audit/narayanan01/round53/reproduce_controls.py --output /tmp/narayanan-r53-controls\n      - name: Verify research notation and frozen evidence exceptions\n        run: python3 audit/narayanan01/round44/notation_lint.py\n      - name: Preserve exact execution receipts\n        if: always()\n        uses: actions/upload-artifact@v4\n        with:\n          name: narayanan-r53-${{ github.sha }}\n          path: |\n            /tmp/narayanan-r53-fresh\n            /tmp/narayanan-r53-controls\n            !/tmp/narayanan-r53-fresh/objects\n",
+    "title": "narayanan-round53.yml",
+    "modified_date": null,
+    "url": "https://api.github.com/repos/hang4309/open-math-research/contents/.github/workflows/narayanan-round53.yml?ref=064c8e2f821043d7bd9194bf02550b9a534144db",
+    "display_url": "https://api.github.com/repos/hang4309/open-math-research/contents/.github/workflows/narayanan-round53.yml?ref=064c8e2f821043d7bd9194bf02550b9a534144db",
+    "display_title": "narayanan-round53.yml",
+    "structuredContent": {
+      "title": "narayanan-round53.yml",
+      "content": "name: Narayanan round 53 core C4 short losses\n\non:\n  push:\n    branches: [narayanan-01-20261201]\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  actual-core-c4-column:\n    if: github.ref == 'refs/heads/narayanan-01-20261201'\n    runs-on: ubuntu-latest\n    timeout-minutes: 45\n    steps:\n      - uses: actions/checkout@v4\n      - name: Record actual research revision and exact contracts\n        run: |\n          git rev-parse HEAD\n          sha256sum Narayanan01.lean Narayanan50CoupledRestoration.lean Narayanan51ShiftedRoot.lean Narayanan52MixedProfiles.lean Narayanan53CoreC4.lean audit/narayanan01/round53/PUBLIC_SPEC.md audit/narayanan01/round53/formal_contract/freeze_receipt.json\n      - uses: leanprover/lean-action@v1\n        with:\n          build: true\n          build-args: Narayanan53CoreC4\n          test: false\n          lint: false\n          use-mathlib-cache: true\n      - name: Fresh six-module compilation and independently frozen complete contracts\n        run: python3 audit/narayanan01/round53/formal_contract/run_ci.py --output /tmp/narayanan-r53-fresh\n      - name: Replay the named core C4 receivers and fixed core incidence control\n        run: python3 audit/narayanan01/round53/reproduce_controls.py --output /tmp/narayanan-r53-controls\n      - name: Verify research notation and frozen evidence exceptions\n        run: python3 audit/narayanan01/round44/notation_lint.py\n      - name: Preserve exact execution receipts\n        if: always()\n        uses: actions/upload-artifact@v4\n        with:\n          name: narayanan-r53-${{ github.sha }}\n          path: |\n            /tmp/narayanan-r53-fresh\n            /tmp/narayanan-r53-controls\n            !/tmp/narayanan-r53-fresh/objects\n",
+      "display_url": "https://api.github.com/repos/hang4309/open-math-research/contents/.github/workflows/narayanan-round53.yml?ref=064c8e2f821043d7bd9194bf02550b9a534144db"
+    }
+  },
+  "isError": false
+}
+
