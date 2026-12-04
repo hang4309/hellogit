@@ -5304,10 +5304,15 @@ spacing report with no new feedback. Existing repair dispositions and
 the independent scoped #28 review are indexed in the R56 audit README.
 No issue was replied to or closed; no frozen R48/R55 evidence was changed.
 
-Formal/evidence boundary: no new Lean module, Lake edit, workflow or
-R56 CI run is claimed. R55 runs 47397304941 and 47397304892, its
-twelve successful workflows, and the 109/81 independent assertion
-audits remain attributable only to R55 compatible SHA
+Formal/evidence boundary: no new Lean module, Lake edit or R56
+mathematical CI contract is claimed. R55 compatible run 47397304941
+(job 145266146143) succeeded; inherited R54 run 47397304892 (job
+145266146232) succeeded; final R55 evidence-seal run 47399444436
+(job 145273582839) also succeeded. The latter two R55 records have
+separate artifacts 15876116675 (R54) and 15876994270 (R55 seal), while
+R55 compatible run artifact 15874127064. The twelve successful workflows
+and the 109/81 independent assertion audits remain attributable only to
+R55 compatible SHA
 91ca0f4862ae32de2b759689fcfb43e82996e61e and evidence seal
 eb5203f7cf3089b27ba6b1ab4247a55afde5d937. They do not verify R56.
 The graph/source/selector argument remains analytic.
