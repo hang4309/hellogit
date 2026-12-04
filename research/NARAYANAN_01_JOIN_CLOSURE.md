@@ -134,7 +134,7 @@ have determinant1. This is an application of the published identity and
 standard linear algebra, not a claim of a new theorem.
 
 The principal-minor hypothesis is not automatic. Take G=C5; its looped
-complement M is isomorphic to I+Adj(C5), whose determinant is3. Thus
+complement M is isomorphic to I+Adj(C5), whose determinant is 3. Thus
 termwise comparison fails, though C(C5)=13 and H(C5)=10, so the desired
 inequality itself holds in that example. A minimum counterexample must
 also have at least two negative eigenvalues in its looped complement.

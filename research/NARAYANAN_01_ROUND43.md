@@ -97,7 +97,7 @@ Q=v+(R\setminus p),
 where p is an actual adjacent block of a residual even circle R.
 Its other four odd circles are the satellites. Each satellite has at
 most one F edge to the eight matching vertices, even if a0 is in M.
-Thus its missing count is at least39>20, so its original K term is zero.
+Thus its missing count is at least 39>20, so its original K term is zero.
 Its actual I degree is also zero: an I connection needs two different
 old-circle endpoints to meet the borrowed pair, and the single bridge
 cannot supply both edges. Zero degree is proved separately from zero K.
@@ -149,7 +149,7 @@ Their matching covers exactly T-v. Both branch pairs are forced:
 pairing a branch vertex to A would conflict with the other support's
 matching on that A vertex. The remaining A-v must have an internal
 perfect matching along the common path. Both resulting path segments
-have even size exactly when v is0,2 or4. Hence the complete double list is
+have even size exactly when v is 0,2 or 4. Hence the complete double list is
 \[
 \begin{array}{c|c}
 v&M\\ \hline
@@ -180,7 +180,7 @@ particular by D^B_v versus D^C_v. The old row has ONE budget. Its reverse
 direction is a different old row, while the two descriptions of either
 fixed direction are not different rows.
 
-For a double row, write d=deg_T(v), equal to3 at0,4 and2 at2. Directly
+For a double row, write d=deg_T(v), equal to 3 at 0,4 and 2 at 2. Directly
 counting all roots gives
 \[
 r=8-d,\quad
@@ -188,8 +188,8 @@ D=16(L-2)+4d,\quad
 K=W=\frac{4-(8-d)/L}{\Phi}.
 \tag{43.8}
 \]
-The L-2 roots with ordinary cyclic neighbors have16 operations each;
-the two neighbors of v have2d each. Satellite degree is zero.
+The L-2 roots with ordinary cyclic neighbors have 16 operations each;
+the two neighbors of v have 2d each. Satellite degree is zero.
 
 ## 4. Three exhaustive actual-cycle repair recipes
 
@@ -206,8 +206,8 @@ patterns and both new directions give FOUR exits.
 
 For a double row, keep v and borrow BOTH common-path matching pairs
 in (43.6), giving EIGHT exits. Every such pair has at least one endpoint
-nonadjacent to v. In particular at v=2 both common pairs are type1:
-the two type0 branch pairs lead into the two pools and are NOT exits.
+nonadjacent to v. In particular at v=2 both common pairs are type 1:
+the two type 0 branch pairs lead into the two pools and are NOT exits.
 
 The single-row exits cannot be a pool for its own support because
 they borrow from D rather than p. If one were the other support's
@@ -220,7 +220,7 @@ root. Its actual root word has at least one zero.
 
 ### B. v has an other-branch neighbor x, whose other old neighbor is ordinary
 
-The only such v is0 or4, and x is the unique vertex of the other branch
+The only such v is 0 or 4, and x is the unique vertex of the other branch
 adjacent to v. Release x. The two neighbors of v in the selected C7
 lie in different D^sigma_v pairs. Borrow those two pairs in turn.
 Each gives one legal pattern and two new directions: FOUR exits.
@@ -236,7 +236,7 @@ whose created actual circle is C4.
 
 ### C. The actual cyclic chain v-x-y is consecutive on Q
 
-Here v is0 or4 and x,y are the other branch's two vertices. Release
+Here v is 0 or 4 and x,y are the other branch's two vertices. Release
 the leaf y and borrow the ORIGINAL conflict pair p. Since all three
 theta vertices are on Q, p is ordinary-ordinary. Both old neighbors of
 y see both p endpoints, yielding both patterns and both new directions:
@@ -377,7 +377,7 @@ have the sharper four-direction bound. No support-private column
 capacity, repeated W-1 row allowance or precleared pool is used.
 
 Every old row ends at one; every new actual direction has seven
-outputs of weight1/7 and ends at one. Pool loads are H_t-delta_t+h<=1;
+outputs of weight 1/7 and ends at one. Pool loads are H_t-delta_t+h<=1;
 all outside loads satisfy (43.15). All forward operations are legal I
 edges. This explicitly realizes (36.4)/(42.25) with unrestricted legal
 u=1 and proves the corresponding Hall inequalities for this source union.
@@ -416,8 +416,8 @@ z=7,\quad N=\{12,34,56\},\quad R=(0,8,11,12,9,10).
 \]
 Its selected chain-restoring OO inverse is unique. The different
 actual inverse through block08 has
-Q'=(7,11,12,9,10), matching N+08 and a U_C signature at7,
-with r6,D56,K=W14/3. Both actual directions of both rows exist.
+Q'=(7,11,12,9,10), matching N+08 and a U_C signature at 7,
+with r=6,D=56,K=W=14/3. Both actual directions of both rows exist.
 
 This is a real shared-column qualification/control example, not a
 claim of positive withdrawals or whole-group direct failure at q=4.
@@ -437,8 +437,8 @@ The full normalization and raw per-channel weight are
 \tag{43.18}
 \]
 
-Every ordinary pool inverse has r4,D=16(N-2) and
-K=W=(8N-16)/(7N)>=1. Each such channel has2N actual directions and
+Every ordinary pool inverse has r=4,D=16(N-2) and
+K=W=(8N-16)/(7N)>=1. Each such channel has 2N actual directions and
 contributes exactly N/[8(N-2)]. Thus for BOTH supports,
 \[
 H_t\ge\frac{3N}{4(N-2)}>\frac34,\qquad
@@ -451,7 +451,7 @@ The entire group's direct residual is insufficient, uniformly over tours.
 The other-branch channel has r<=16 for every structurally usable inverse.
 If the borrow contains0,1,2 branch vertices, upper bounds are respectively
 16,11,6; ordinary vertices miss no matching endpoint. Hence its original
-K>=(8N-40)/(7N)>=1. There are at least2N-8 usable directions. All seven
+K>=(8N-40)/(7N)>=1. There are at least 2N-8 usable directions. All seven
 channels therefore have actual positive old flow.
 
 Choose adjacent-branch tours and the shared old row
@@ -468,7 +468,7 @@ K=W=\frac{8N-18}{7N}>1,\quad f=1/D.
 \]
 Its eight pool columns have positive withdrawals, four from each support.
 By (43.19), every lambda_t>1/21. Restore the one combined loss on the
-eight actual outside exits obtained by borrowing12 or34.
+eight actual outside exits obtained by borrowing12 or 34.
 
 At a fixed repair via34, N_t={12,56,78}; only the actual34 block can
 restore a pool-incident inverse. Both supports contain the current
@@ -482,10 +482,10 @@ origins. They are not four separate rows. The true increment satisfies
 \]
 The two adjacent zero positions3,4 forbid exactly four blocks. All
 retained words are all-one. Every usable repair inverse qualifies:
-r<=12 in the created channel and r3 in retained ordinary channels.
+r<=12 in the created channel and r=3 in retained ordinary channels.
 Thus S_K=0 here, all seven baselines are positive, and H_t+Delta_t<1.
 
-At the executed N40,q278,n307 instance:
+At the executed N=40,q=278,n=307 instance:
 \[
 \begin{aligned}
 K=W&=151/140,\quad D=604,\\
@@ -497,29 +497,29 @@ H_t+\Delta_t&=1179627756470045513/1296533508456279072<1.
 \end{aligned}
 \tag{43.23}
 \]
-The created channel has72 usable/qualified directions, each other
-channel80. Their baselines are58479/468704 and six copies of20/153.
+The created channel has 72 usable/qualified directions, each other
+channel 80. Their baselines are 58479/468704 and six copies of 20/153.
 The exact deficits are S_0=1/70,S_K=0,S_W=64114073/836636640.
 
 ## 9. A different real sharing mechanism: four distinct single-support rows
 
-On the SAME unbounded graph, take a target rooted at2 with
+On the SAME unbounded graph, take a target rooted at 2 with
 \[
 N_t=\{01,34,p_{\mathrm{OO}}\}.
 \]
-Let one actual C_N contain BOTH adjacent blocks56 and78 and N-4
+Let one actual C_N contain BOTH adjacent blocks56 and 78 and N-4
 ordinary vertices. Separate these theta blocks by at least three ordinary
 vertices in each cyclic gap. Retain six all-ordinary C_Ns.
 
 Inversely borrowing56 gives a single-U_B row; borrowing78 gives a
 single-U_C row. Each has two old directions. These are FOUR different
-actual rows, not one double row with two labels. Their pool root2 has
-ordinary cyclic neighbors. Its unique type0 pair is respectively56 or78,
+actual rows, not one double row with two labels. Their pool root 2 has
+ordinary cyclic neighbors. Its unique type 0 pair is respectively56 or 78,
 so recipe A returns all four rows to this SAME actual target.
 
 For each marked row, r=14. Its theta vertices are not separated by
 exactly one cyclic vertex: the remaining branch pair is adjacent and
-the inserted root2 is separated from it by ordinary vertices. Expanding
+the inserted root 2 is separated from it by ordinary vertices. Expanding
 the two cross-pattern indicators in the operation count therefore
 has zero double-missing correction, and
 \[
@@ -538,14 +538,14 @@ exits. The actual shared increment obeys
 The target has exactly four zeros in two separated adjacent pairs,
 giving eight invalid blocks, so S_0=16w_R=8/(7N)>Delta_t.
 
-Every usable created-channel inverse has r14: borrowing0,1 or2 branch
+Every usable created-channel inverse has r14: borrowing0,1 or 2 branch
 vertices gives the same missing total. Retained ordinary inverses have
-r2. They all qualify for N>=40. All seven old baselines stay positive;
+r=2. They all qualify for N>=40. All seven old baselines stay positive;
 S_K=0. This proves real competition between distinct support-origin rows,
 in addition to §8's dual-description/one-row competition.
 
-The separate named N40 execution gives FOUR distinct marked rows with
-K=W71/70,D568. All eight distinct actual withdrawal columns have
+The separate named N=40 execution gives FOUR distinct marked rows with
+K=W=71/70,D=568. All eight distinct actual withdrawal columns have
 H=4448213/4856400>5/7. The complete shared-column ledger is
 \[
 H_t=\frac{18253735}{20468448},\quad
@@ -553,7 +553,7 @@ H_t=\frac{18253735}{20468448},\quad
 H_t+\Delta_t=\frac{7394333599657}{8277092407584}<1.
 \tag{43.26}
 \]
-The channel counts are64+6*80, all qualified; S_0=1/35,S_K=0 and
+The channel counts are 64+6*80, all qualified; S_0=1/35,S_K=0 and
 S_W=8149501/102342240. Separate CROSS_SHARED_* artifacts preserve this
 additional same-graph execution; frozen WITNESS_* bytes were not changed.
 
@@ -576,7 +576,7 @@ Failed shortcuts retained as evidence:
 
 - matching containment alone admits spurious roots inside M;
 - a universal four-pool-edge bound misses real double-signature rows;
-- the double row at2 has type0 moves INTO the other pool;
+- the double row at 2 has type 0 moves INTO the other pool;
 - the actual weak chain defeats every suggested D-borrow at its theta roots;
 - counting every formal OO inverse as a new increment overcounts C's
   selected chain-restoring block, while deleting those inverses from H_t
@@ -588,8 +588,8 @@ full-I u=1 cut is produced for this source union.
 
 The primary agent personally read current issue bodies/appendices,
 all comments for #20–#26 and the new-item inventory. Initial inventory
-ends at26, with all seven comment collections empty. Existing valid
-historical corrections were rechecked. The five-C5/three-domino Issue26
+ends at 26, with all seven comment collections empty. Existing valid
+historical corrections were rechecked. The five-C5/three-domino Issue 26
 object is an OLD R21 row; its zero-domino R25 inverse is a DIFFERENT row.
 The named control was executed again; no new historical-source repair
 was needed. Refresh evidence is retained before publication.
@@ -633,8 +633,8 @@ M=D^B_{a_0}\cup\{p_{\mathrm{OO}}\},\quad E=\varnothing,
 \tag{43.28}
 \]
 where p uses the other two ordinary vertices, and retain four satellites.
-There are26 missing Q--M edges:4 from a0,6 from each c2,d2,
-and5 from each c1,d1. Thus
+There are 26 missing Q--M edges: 4 from a0,6 from each c2,d2,
+and 5 from each c1,d1. Thus
 \[
 \Phi=(L+1)/(2L),\qquad K=(8L-52)/(L+1)\ge1.
 \]

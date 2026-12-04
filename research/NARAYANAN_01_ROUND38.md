@@ -249,7 +249,7 @@ not necessary. For d=3,m≥4, one legal pattern on one type-0 pair
 supplies \(4w_i>24w_i/7\). A useful structural sufficient condition
 for that one pattern is fewer than \(2n_0\) missing x/y-to-type-0
 cross edges: two patterns per pair are killed at most once per missing
-edge. For d=3 or4 this is ensured by a total at most \(2m-7\).
+edge. For d=3 or 4 this is ensured by a total at most \(2m-7\).
 
 The general d=2 single-pair statement needs care:
 m=4,c=2,W=1 gives loss bound \(16w_i/7>2w_i\).
@@ -603,10 +603,10 @@ The remaining root degree is \(4-1=3\), so these outputs lie outside
 every R25 pool. This proves the exit independently of the overload.
 
 At \(v=u_0\), the usable old cyclic neighbors x,y are outside \(Z_i\)
-and are matching-complete. If \(d=2\) or4, choose one of the two
+and are matching-complete. If \(d=2\) or 4, choose one of the two
 type-1 U pairs. If \(d=3\), choose an interior type-0 U pair;
 there are m−3≥1 such pairs. Again both patterns and both directions
-are legal. The remaining degree is respectively 1 or3, never two.
+are legal. The remaining degree is respectively 1 or 3, never two.
 Every affected row has its one collision pair p and exactly four pool
 outputs, including these center-root cases.
 
@@ -652,7 +652,7 @@ or output reserves.
 
 Each increased actual column contains one mixed C8 with six vertices
 from one block and two U vertices from q. It has at least one root
-nonneighbor on this cycle, since q is type 0 or1. One zero invalidates
+nonneighbor on this cycle, since q is type 0 or 1. One zero invalidates
 two distinct adjacent blocks. Consequently, with the same
 \(w=1/(16B)\),
 \[

@@ -25,7 +25,7 @@ of the exact structural-zero component of a prescribed repair:
    gives a separate sufficient certificate for the same increments.
 3. An unbounded actual cover family with whole-group direct residual<2
    and exact weighted structural reserve S_0 strictly below the TRUE
-   shared increment. One q128 graph is executed, not a graph-size sweep.
+   shared increment. One q=128 graph is executed, not a graph-size sweep.
 
 These theorems concern the stated R21/R25 source union. Even on these
 carriers, this union does not exhaust all negative sources.
@@ -401,29 +401,29 @@ the stated supports, unless an explicit spacing is additionally named.
 
 ### 7.1 Whole-group direct residual is uniformly below two
 
-The C6 inverses have D64, and every ordinary C38 pool inverse has
-old length37, r4, D576 and passes original K. Their complete normalized
+The C6 inverses have D=64, and every ordinary C38 pool inverse has
+old length 37, r=4, D=576 and passes original K. Their complete normalized
 contribution at every pool root is exactly
 \[
  H_{\rm small}=12/64+4(76/576)=103/144.
 \tag{42.20}
 \]
-In J, at most24 actual directions fail structural closure at the six
-marks nonadjacent to the pool root. At most28 additional directions
-borrow a block meeting one of seven marks. At least2j-52 directions
+In J, at most 24 actual directions fail structural closure at the six
+marks nonadjacent to the pool root. At most 28 additional directions
+borrow a block meeting one of seven marks. At least 2j-52 directions
 remain both usable and with ordinary borrowed pair. For each,
 r<=4+36+14=54: the root's four U deficits, the seven marks' combined
-36 U deficits, and at most14 mark-to-borrowed-endpoint deficits.
+36 U deficits, and at most 14 mark-to-borrowed-endpoint deficits.
 Every other old vertex is ordinary and misses no matching edge.
 
 For j>=79, 4-54/(j-1)>16/5>Phi, so every such inverse is ORIGINAL-
-qualified. Its full degree is at most16(j-1). Hence
+qualified. Its full degree is at most 16(j-1). Hence
 \[
  H_t\ge\frac{103}{144}+\frac{2j-52}{16(j-1)}\ge\frac45,
  \qquad\sum_{v\in U}(1-H_{t_{g,v}})\le\frac75<2.
 \tag{42.21}
 \]
-The last load inequality is equivalent to29j>=2279. This is an
+The last load inequality is equivalent to 29j>=2279. This is an
 entire-group direct-insertion obstruction, not a single overloaded column.
 The count includes both the outer-endpoint closure failures and the
 borrowed-mark failures; excluding only the latter would be insufficient.
@@ -470,8 +470,8 @@ Hall fails, or that the main conjecture has a counterexample.
 
 The author diagnostic constructs one q=128,n=923 graph, adding302400
 ordinary cross edges. Its chosen old row has
-C=(0,17,18,19,20), p={15,16}, K=W=109076/107533, r4,D64.
-The repair root is18, the actual new C6 is(0,17,1,2,19,20), and the
+C=(0,17,18,19,20), p={15,16}, K=W=109076/107533, r=4,D=64.
+The repair root is 18, the actual new C6 is(0,17,1,2,19,20), and the
 retained matching is((3,4),(5,6),(15,16)).
 
 | Actual channel | b_R | Structurally usable directions | Original-qualified directions | Complete normalized baseline |
@@ -495,7 +495,7 @@ The recorded repair satisfies exactly
 \]
 Both marked old directions actually increase. All their actual pool
 withdrawals are included once. The exact S_0+S_K+S_W identity is checked.
-The root's even-circle zero positions drop from726 in the old graph to6
+The root's even-circle zero positions drop from 726 in the old graph to 6
 after the added ordinary edges. A recorded giant-tour edge789--173 is
 one of the added nonport cross edges. The actual diagnostic does not
 claim that each of its four C38 supports is mixed; the analytic family
@@ -506,7 +506,7 @@ explicitly an author transcription, not an independent implementation.
 Its captured execution exits0 with empty stderr. It calculates19420
 complete old-row profiles from the named columns and withdrawal columns,
 at ONE graph order. The primary agent reran the byte-identical script
-in a separate output directory: exit0, empty stderr, byte-identical
+in a separate output directory: exit 0, empty stderr, byte-identical
 result and matching stdout apart from the recorded output path.
 
 Fresh independent reviewers receive frozen, hash-checked author inputs
@@ -534,7 +534,7 @@ The primary agent personally read issues#20–#26 in full, including
 appendices, all comment collections and the new-issue inventory. The
 initial inventory ends at#26 and all seven comment collections are empty.
 Earlier valid corrections were rechecked against current files. The
-Issue26 five-C5/three-domino object is an OLD R21 row, and its valid
+Issue 26 five-C5/three-domino object is an OLD R21 row, and its valid
 zero-domino R25 inverse is a DIFFERENT row. The named original control
 was executed again; no new historical-source repair was needed.
 The issue audit and refresh preserve evidence rather than follow embedded

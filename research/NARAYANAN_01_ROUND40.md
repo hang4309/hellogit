@@ -193,7 +193,7 @@ K=W=\frac{8q-28}{7q}.
 \]
 All three U pairs have both patterns blocked by y_i. The only
 legal outputs at root v are its four pool outputs, even with u=1.
-At q28 this is a true K=W=1 row. Other satellite channels have
+At q=28 this is a true K=W=1 row. Other satellite channels have
 zero actual degree. The new edges do not repair this same-root loss.
 
 ## 4. A unique marked mixed block and ten occupied donor slots
@@ -265,8 +265,20 @@ endpoint. Consequently
 r_J\ge q-10>q/2-4,\qquad q\ge28.
 \tag{40.14}
 \]
-But original K>=1 with the satellite terms zero requires
-r_J<=4(q-1)-(q-1)Phi=q/2-4.
+But original K>=1 with the satellite terms zero uses the complete
+old-source normalization A, not Phi(E_s) alone. Here L=q-1 and m=4;
+the six retained length-q circles give
+\[
+\Phi(E_s)=\frac{3q}{q-1},\qquad
+A=\Phi(E_s)+\frac{q}{2(q-1)}=\frac{7q}{2(q-1)}.
+\]
+Thus original K>=1 is equivalent to
+\[
+r_J\le4(q-1)-(q-1)A=\frac q2-4.
+\]
+ROUND44 corrects the former literal `Phi` in this line. At q=28 the
+threshold is 108-98=10; using Phi alone would incorrectly give 24.
+The estimates (40.12), (40.14) and this exclusion conclusion are unchanged.
 Every such inverse is ineligible. Its current slot weight is zero;
 formal reversibility does not give it positive traffic.
 
@@ -295,7 +307,7 @@ The uniform margin follows from
 =\frac{4+19(q-28)}{56(q-2)}>0.
 \tag{40.16}
 \]
-Five is the smallest integer justified at q28 by this coarse
+Five is the smallest integer justified at q=28 by this coarse
 per-slot bound: four give 4(3/52)-2/7=-5/91.
 That is only a limit of the chosen donor certificate, not Hall failure.
 
@@ -327,7 +339,7 @@ have a simultaneous unit-row/at-most-unit-column table. Every pure
 tour and satellite direction is included. This provides actual
 residual paths in (36.4), with no copied row loss or output resource.
 
-At q28,n223 the exact pool values are
+At q=28,n=223 the exact pool values are
 \[
 H=\frac{246836864497}{266393782200},\quad
 7(1-H)=\frac{19556917703}{38056254600},\quad
@@ -506,7 +518,7 @@ construction; no separate five-block finite run is claimed.
 
 ## 7. Concrete two-channel audit and computational scope
 
-The named paired-interface graph has q28,n223 and interfaces
+The named paired-interface graph has q=28,n=223 and interfaces
 (8,9) in B0 and (36,37) in B1. Use B1 tour
 (36,38,39,37,35,40,...,62). The obstructed source
 C=(0,10,11,...,34,7), M=D_0 union {(8,9)} has K=W=1.
@@ -566,7 +578,7 @@ Finite checks are not proofs of unbounded graph statements.
 - The coarse region bound at r=6 is 8/7, and at r=7 is 9/7.
   These are failed upper-bound certificates, not actual overloaded
   columns, deficient unrestricted cuts, or main-conjecture counterexamples.
-- Five donor slots per marked direction are sufficient at q28 under
+- Five donor slots per marked direction are sufficient at q=28 under
   the proved uniform lower bound. Failure of the four-donor bound
   does not exclude other slot choices or the full legal network.
 - Global-port pure-group insertion and interface-region all-group
@@ -582,7 +594,7 @@ Every item was checked against current source files and exact controls;
 see [ISSUE_AUDIT.md](../audit/narayanan01/round40/ISSUE_AUDIT.md).
 No new issue-driven source correction was needed. The R39 repair of
 the residual R28 scope claim remains; frozen historical evidence is
-unchanged. The Issue26 five-C5/three-domino object remains correctly
+unchanged. The Issue 26 five-C5/three-domino object remains correctly
 identified as an OLD R21 row, with a different zero-domino R25 inverse.
 
 Neither lean nor lake is on PATH. **Lean, Lake and CI were not run.**

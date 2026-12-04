@@ -734,9 +734,9 @@ graphs and are not substitutes for the unbounded arguments.
 | Seven-center author diagnostic | One q=28 graph, n=223; two actual tour/spectator contexts, 5,152 distinct pool-source directions, seven exact r/D/K/W signatures, all seven roots |
 | Full split/other-root inventory | 2,576 actual split inverse directions all fail K; 160 selected mixed columns audited against every actual inverse and complete W |
 | Shared mixed outputs | Exactly two increased directions at each diagnosed mixed column; proof protects up to 2q and gives full bound 9/49 |
-| Fresh independent actual-F execution | One q=28 Hamilton column:368 qualified directions, all seven signatures, exact H; one shared replacement column:56 actual inverse directions, four qualified, two modified and two unchanged; one split control:368 actual inverses, all fail K |
-| Other-channel nonvacuity | Named n=53 graph: K=W=1, loss1/54, capacity1/6; eight shared columns, largest final load11/216; group residual215/24>2 |
-| m=3 schedule boundary | Named n=39 graph: all28 C outputs collide, complete W=251/246, full-withdrawal cap deficit1/753; no Hall claim |
+| Fresh independent actual-F execution | One q=28 Hamilton column: 368 qualified directions, all seven signatures, exact H; one shared replacement column: 56 actual inverse directions, four qualified, two modified and two unchanged; one split control: 368 actual inverses, all fail K |
+| Other-channel nonvacuity | Named n=53 graph: K=W=1, loss 1/54, capacity 1/6; eight shared columns, largest final load 11/216; group residual 215/24>2 |
+| m=3 schedule boundary | Named n=39 graph: all 28 C outputs collide, complete W=251/246, full-withdrawal cap deficit 1/753; no Hall claim |
 | Root algebra and issue checks | Exact rational identities, the q=28 values, positive-part/channel thresholds, mutable-format scan, frozen snapshots and protected Lean hash |
 
 The fresh actual-F check derives and runs its own code before reading
