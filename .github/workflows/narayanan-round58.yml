@@ -74,9 +74,3 @@ jobs:
         with:
           name: narayanan-R58-axiom-audit
           path: /tmp/narayanan-R58
-      - name: Preserve exact R58 execution evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: narayanan-r58-ordinary-c4-c22
-          path: /tmp/narayanan-r58
