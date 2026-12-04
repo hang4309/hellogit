@@ -30,7 +30,10 @@ Local builds and all 25 declaration axiom checks passed; a fresh verifier
 independently rebuilt the sources and its public-spec wrapper. Graph
 geometry, selectors, legal edges, K/W degree formulas and the full graph
 theorem remain manuscript proofs, not Lean formalizations. Actual remote
-research CI is reported separately in the evidence index after publication.
+CI PASSED on proof commit `9e9be661849630fe74a677164f42612689b947cc`:
+research run 47283011672, R45 run 47283011646, new R46 run 47283011751.
+All complete decoded logs are retained. This evidence-only continuation
+keeps the tested proof, Lean sources and workflows unchanged.
 
 First next obligation: add ONLY 6-10. A new actual C5 U=(4,5,6,10,9)
 has a q=2 original R25 source; for all even q>=6 one original-qualified

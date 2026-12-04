@@ -112,8 +112,22 @@ The first checkpoint's existing workflows succeeded: research run
 47281014000 and R45 run 47281013960. They did not include the new R46 module.
 The new branch-only workflow `narayanan-round46.yml` builds the explicit
 new target, prints the actual theorem type/axioms and checks pinned source
-hashes. Its post-publication execution is recorded in the final evidence
-continuation; no pending run is reported as success here.
+hashes. ALL THREE workflows actually PASSED on proof commit
+`9e9be661849630fe74a677164f42612689b947cc`:
+
+| Actual workflow | Run | Job | Scope |
+| --- | ---: | ---: | --- |
+| Narayanan research verification | 47283011672 | 144872918828 | Original/R44 builds, notation, 23 exact declarations |
+| R45 row restoration | 47283011646 | 144872918483 | Explicit R45 build, actual theorem and one axiom declaration |
+| R46 unequal row restoration | 47283011751 | 144872918596 | Explicit R46 build, actual theorem and one axiom declaration |
+
+Every job step completed successfully. `remote_ci/` contains complete
+decoded job logs and actual run/job/step metadata. These logs bind the
+tested SHA, original/new source hashes, real builds and exact gate outputs.
+The logs preserve nonfatal module-migration/cache warnings. They are not
+reported as failed proof checks. This final evidence-only continuation
+keeps the reviewed manuscript, Lean sources and all tested workflows
+byte-identical to that proof commit; future HEAD is always reread.
 
 `protected_inputs_check.json` compares 1,051 preexisting source/evidence
 files against actual R45 HEAD and verifies its 86-entry historical seal
@@ -122,3 +136,21 @@ seal and all frozen evidence bytes are unchanged. main remains
 f82d7321cad795548e12c22adcfe503092250e91; CRIM/PR5 remains
 e9800af1bcff47dffb8afcf181f580f859370f96, Draft, open, unmerged.
 No main/CRIM/PR mutation, merge, promotion, reset or force-push was made.
+
+
+## 6. Published-byte seal and reproduction boundary
+
+`public_reproduction.json` records root's actual execution of the archived
+portable source using the four pinned git-show originals. Its exit was
+zero and both resulting mathematical artifacts were byte-identical to the
+canonical originals. This checks the published command on the SAME named
+control; it is not a second sample or an additional unbounded claim.
+
+`SHA256SUMS.txt` and `verify_seal.py` bind this round's published proof,
+formalization, workflows, live handoff/status and complete evidence.
+The verifier checks byte integrity and lossless-archive structure only.
+It does not recompute the graph theorem or promote the finite control.
+Run it at the published commit; later live-document updates should not
+silently rewrite this historical seal. The frozen portability unified diff
+contains three context-only space lines, preserved exactly; the clean-text
+diff check excludes that raw data artifact rather than editing its bytes.

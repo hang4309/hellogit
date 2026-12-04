@@ -115,9 +115,13 @@ The implementer compiled the actual source; root's four-target build and
 all 25 declaration axiom checks returned zero; a fresh verifier rebuilt
 R45/R46 independently and compiled its own public-spec wrapper. All use
 Lean 4.36.0, with only propext, Classical.choice, Quot.sound. Actual local
-records are retained. At this proof preparation, checkpoint CI succeeded
-but the new R46 remote workflow has not yet run; see the evidence index
-for the separately recorded post-publication research CI and exact SHA.
+records are retained. REMOTE CI PASSED on actual proof commit
+`9e9be661849630fe74a677164f42612689b947cc`: research run 47283011672,
+R45 run 47283011646, and NEW R46 run 47283011751. All job steps succeeded;
+complete decoded logs bind this SHA, the exact source hashes, explicit
+builds and 23+1+1 declaration gates. This evidence-only continuation keeps
+the reviewed manuscript, Lean sources and tested workflows byte-identical.
+Final branch HEAD must still be reread; this hash names the tested proof.
 
 ## 46.6 First unclosed obligation: add ONLY 6-10, genuine same-layer C5 overlap
 
