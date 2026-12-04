@@ -48,11 +48,9 @@ theorem complete_column_bound_lt_one (e : ℝ) (he : 26 ≤ e) :
       have hpositive : 0 < 11 * e - 174 := hlin
       positivity
     nlinarith
-  rw [complete_column_bound_margin e he]
-  have hquot : 0 <
-      (11 * e ^ 2 - 460 * e + 4550) /
-        (18 * (e - 25) * (e - 13)) :=
-    div_pos hpoly hden
+  have hdiff : 0 < 1 - completeColumnBound e := by
+    rw [complete_column_bound_margin e he]
+    exact div_pos hpoly hden
   linarith
 
 theorem endpoint_e26 :
