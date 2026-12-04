@@ -39,7 +39,8 @@ assert D_I == 32
 assert sp.simplify(edge_weight - sp.Rational(1, 32)) == 0
 assert sp.simplify(K - 8 / (3 * A3)) == 0
 assert sp.simplify(K.subs(e, 28) - sp.Rational(18, 17)) == 0
-assert sp.simplify(K - 1) > 0  # for the symbolic expression, simplify exactly
+K_minus_one = sp.factor(K - 1)
+assert sp.simplify(K_minus_one - (e - 4) / (15 * e - 12)) == 0
 
 H_short = sp.Rational(24, 32)
 h = sp.Rational(2, 3)
