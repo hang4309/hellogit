@@ -1,121 +1,650 @@
 {
-  "actual_positive_loss_witness": {
-    "D_I": 152,
-    "J": 0,
-    "Q_core_vertices": [
-      10,
-      1,
-      2,
-      3,
-      4,
-      5,
-      11
-    ],
-    "beta_Q": "1/100",
-    "complete_W": "38/25",
-    "four_pool_withdrawal": "1/38",
-    "graph_order": 73,
-    "matching_core_vertices": [
-      0,
-      8,
-      7,
-      9,
-      6
-    ],
-    "missing_F_cross_pairs_r": 25,
-    "normalized_old_edge": "1/152",
-    "ordinary_clique_size": 41,
-    "original_K": "38/25",
-    "root_10_F_neighbors_in_D": [
-      0,
-      9
-    ]
-  },
   "assertions": "all passed",
-  "e20_all_core_T10_V10_collision": {
-    "A": "68/57",
-    "D_I": 112,
-    "D_T": [
-      0,
-      7,
-      8,
-      9
-    ],
-    "D_V": [
-      5,
-      6,
-      7,
-      9
-    ],
-    "J": 4,
-    "Q_core_vertices": [
-      10,
-      1,
-      2,
-      3,
-      4,
-      11
-    ],
-    "Q_length": 19,
-    "T10_demand": "1",
-    "T10_forced_row_loss": "1/28",
-    "V10_demand": "1/2",
-    "V10_positive_withdrawal": "not asserted without complete H_V10",
-    "beta_Q": "3/272",
-    "common_nonpool_borrow_pair": [
-      7,
-      9
-    ],
-    "complete_W": "21/17",
-    "g_s": 1,
-    "gap_lengths": [
-      2,
-      2,
-      2,
-      2,
-      2,
-      3
-    ],
-    "graph_order": 69,
-    "matching": [
-      [
-        0,
-        8
+  "e20_actual_pool_operations": [
+    {
+      "D": [
+        [
+          0,
+          8
+        ],
+        [
+          7,
+          9
+        ]
       ],
-      [
+      "Q_neighbors": [
+        "o12",
+        "o0"
+      ],
+      "borrow": [
         5,
         6
       ],
-      [
+      "directed_outputs": 4,
+      "patterns_legal": 2,
+      "root": 10,
+      "root_F_neighbors_in_borrow": [
+        6
+      ],
+      "row": "old T10/V10",
+      "support": "T"
+    },
+    {
+      "D": [
+        [
+          5,
+          6
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "Q_neighbors": [
+        "o12",
+        "o0"
+      ],
+      "borrow": [
+        0,
+        8
+      ],
+      "directed_outputs": 4,
+      "patterns_legal": 2,
+      "root": 10,
+      "root_F_neighbors_in_borrow": [
+        0
+      ],
+      "row": "old T10/V10",
+      "support": "V"
+    },
+    {
+      "D": [
+        [
+          0,
+          8
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "Q_neighbors": [
+        "o12",
+        "o0"
+      ],
+      "borrow": [
+        5,
+        11
+      ],
+      "directed_outputs": 4,
+      "patterns_legal": 2,
+      "root": 10,
+      "root_F_neighbors_in_borrow": [
+        11
+      ],
+      "row": "new T10/X2",
+      "support": "T"
+    },
+    {
+      "D": [
+        [
+          5,
+          11
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "Q_neighbors": [
+        "o12",
+        "o0"
+      ],
+      "borrow": [
+        0,
+        8
+      ],
+      "directed_outputs": 4,
+      "patterns_legal": 2,
+      "root": 10,
+      "root_F_neighbors_in_borrow": [
+        0
+      ],
+      "row": "new T10/X2",
+      "support": "X2"
+    },
+    {
+      "D": [
+        [
+          7,
+          8
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "Q_neighbors": [
+        "o12",
+        "o0"
+      ],
+      "borrow": [
+        5,
+        11
+      ],
+      "directed_outputs": 4,
+      "patterns_legal": 2,
+      "root": 6,
+      "root_F_neighbors_in_borrow": [
+        5
+      ],
+      "row": "new W6/X1",
+      "support": "W"
+    },
+    {
+      "D": [
+        [
+          5,
+          11
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "Q_neighbors": [
+        "o1",
+        "o2"
+      ],
+      "borrow": [
         7,
-        9
-      ]
-    ],
-    "normalized_old_edge": "1/112",
-    "note": "Borrowing 08 on T-side reconstructs V10; borrowing 56 on V-side reconstructs T10. The common non-pool pair 79 yields the same four physical exits.",
-    "ordinary_clique_size": 37,
-    "ordinary_vertices_in_Q": 13,
-    "original_K": "39/34",
-    "r": 31,
-    "shared_pair": [
-      7,
-      9
-    ]
+        8
+      ],
+      "directed_outputs": 4,
+      "patterns_legal": 2,
+      "root": 4,
+      "root_F_neighbors_in_borrow": [
+        7
+      ],
+      "row": "new W6/X1",
+      "support": "X1"
+    }
+  ],
+  "e20_column": {
+    "A": "68/57",
+    "beta_long": "3/272",
+    "complete_column_margin": "181/2142",
+    "complete_column_upper": "1961/2142",
+    "complete_qualified_long_baseline_upper": "15/34",
+    "formal_long_inverse_slots": 40,
+    "looser_baseline_upper": "10/21",
+    "looser_column_upper": "428/441",
+    "restoration_factor": "4/7",
+    "short_K_min": "133/68",
+    "short_baseline_upper": "2/9",
+    "short_core_receiver_spare": "19/136",
+    "short_core_receiver_w4": "19/272",
+    "short_edge_upper": "1/28"
   },
-  "e20_easy_case_caps": {
-    "c_eq_6_m_eq_3_unique_pair": "1/3",
+  "e20_core_matching_classification": {
+    "active_candidate_histogram": {
+      "0": 407,
+      "1": 45,
+      "2": 3
+    },
+    "all_dual_cases": [
+      {
+        "M": [
+          [
+            0,
+            8
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            7,
+            9
+          ]
+        ],
+        "candidates": [
+          {
+            "D": [
+              [
+                0,
+                8
+              ],
+              [
+                7,
+                9
+              ]
+            ],
+            "borrow": [
+              5,
+              6
+            ],
+            "root": 10,
+            "support": "T"
+          },
+          {
+            "D": [
+              [
+                5,
+                6
+              ],
+              [
+                7,
+                9
+              ]
+            ],
+            "borrow": [
+              0,
+              8
+            ],
+            "root": 10,
+            "support": "V"
+          }
+        ]
+      },
+      {
+        "M": [
+          [
+            0,
+            8
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            7,
+            9
+          ]
+        ],
+        "candidates": [
+          {
+            "D": [
+              [
+                0,
+                8
+              ],
+              [
+                7,
+                9
+              ]
+            ],
+            "borrow": [
+              5,
+              11
+            ],
+            "root": 10,
+            "support": "T"
+          },
+          {
+            "D": [
+              [
+                5,
+                11
+              ],
+              [
+                7,
+                9
+              ]
+            ],
+            "borrow": [
+              0,
+              8
+            ],
+            "root": 10,
+            "support": "X2"
+          }
+        ]
+      },
+      {
+        "M": [
+          [
+            5,
+            11
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "candidates": [
+          {
+            "D": [
+              [
+                7,
+                8
+              ],
+              [
+                9,
+                10
+              ]
+            ],
+            "borrow": [
+              5,
+              11
+            ],
+            "root": 6,
+            "support": "W"
+          },
+          {
+            "D": [
+              [
+                5,
+                11
+              ],
+              [
+                9,
+                10
+              ]
+            ],
+            "borrow": [
+              7,
+              8
+            ],
+            "root": 4,
+            "support": "X1"
+          }
+        ]
+      }
+    ],
+    "induced_core_C5_supports": {
+      "T": {
+        "allowed_roots": [
+          9,
+          10
+        ],
+        "cycle": [
+          0,
+          8,
+          7,
+          9,
+          10
+        ]
+      },
+      "U": {
+        "allowed_roots": [
+          9,
+          10
+        ],
+        "cycle": [
+          4,
+          5,
+          6,
+          10,
+          9
+        ]
+      },
+      "V": {
+        "allowed_roots": [
+          7,
+          9,
+          10
+        ],
+        "cycle": [
+          5,
+          6,
+          10,
+          9,
+          7
+        ]
+      },
+      "W": {
+        "allowed_roots": [
+          6,
+          8
+        ],
+        "cycle": [
+          6,
+          8,
+          7,
+          9,
+          10
+        ]
+      },
+      "X1": {
+        "allowed_roots": [
+          4,
+          5,
+          9,
+          10,
+          11
+        ],
+        "cycle": [
+          4,
+          5,
+          11,
+          10,
+          9
+        ]
+      },
+      "X2": {
+        "allowed_roots": [
+          5,
+          7,
+          9,
+          10,
+          11
+        ],
+        "cycle": [
+          5,
+          7,
+          9,
+          10,
+          11
+        ]
+      }
+    },
+    "maximum_active_deletion_matchings": 2,
+    "three_core_matching_pairs": 455
+  },
+  "e20_row_caps": {
+    "c_eq_6_m_eq_3_single_D": "1/3",
+    "c_eq_6_m_eq_3_two_D_g_eq_1": "4/7",
+    "c_eq_6_m_eq_3_two_D_g_ge_2": "1/3",
     "c_eq_6_m_eq_4": "1/4",
     "c_eq_7_g_positive": "1/3",
-    "c_eq_7_g_zero_mixed": "1/5",
-    "c_eq_7_g_zero_ordinary": "1/12",
+    "c_eq_7_g_zero_mixed_pair": "1/5",
+    "c_eq_7_g_zero_ordinary_pair": "1/12",
     "c_eq_8": "1/11",
     "c_le_5": "1/4"
   },
-  "e20_if_alpha_half": {
-    "complete_column_bound": "59/63",
-    "long_baseline": "10/21",
-    "status": "scalar bound only; e20 graph classification remains open"
-  },
+  "e20_three_actual_dual_witnesses": [
+    {
+      "D_I": 120,
+      "J": 0,
+      "K": "45/34",
+      "M": [
+        [
+          0,
+          8
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "Q": [
+        10,
+        "o0",
+        "o1",
+        1,
+        "o2",
+        "o3",
+        "o4",
+        2,
+        "o5",
+        "o6",
+        3,
+        "o7",
+        "o8",
+        4,
+        "o9",
+        "o10",
+        11,
+        "o11",
+        "o12"
+      ],
+      "Q_core": [
+        10,
+        1,
+        2,
+        3,
+        4,
+        11
+      ],
+      "W": "45/34",
+      "beta": "3/272",
+      "f": "1/120",
+      "g": 1,
+      "gaps": [
+        2,
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      "label": "old T10/V10",
+      "r": 27
+    },
+    {
+      "D_I": 124,
+      "J": 0,
+      "K": "93/68",
+      "M": [
+        [
+          0,
+          8
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "Q": [
+        10,
+        "o0",
+        "o1",
+        1,
+        "o2",
+        "o3",
+        2,
+        "o4",
+        "o5",
+        3,
+        "o6",
+        "o7",
+        4,
+        "o8",
+        "o9",
+        6,
+        "o10",
+        "o11",
+        "o12"
+      ],
+      "Q_core": [
+        10,
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "W": "93/68",
+      "beta": "3/272",
+      "f": "1/124",
+      "g": 1,
+      "gaps": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      "label": "new T10/X2",
+      "r": 26
+    },
+    {
+      "D_I": 120,
+      "J": 0,
+      "K": "45/34",
+      "M": [
+        [
+          5,
+          11
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "Q": [
+        6,
+        "o0",
+        "o1",
+        4,
+        "o2",
+        "o3",
+        3,
+        "o4",
+        "o5",
+        2,
+        "o6",
+        "o7",
+        1,
+        "o8",
+        "o9",
+        0,
+        "o10",
+        "o11",
+        "o12"
+      ],
+      "Q_core": [
+        6,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "W": "45/34",
+      "beta": "3/272",
+      "f": "1/120",
+      "g": 1,
+      "gaps": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      "label": "new W6/X1",
+      "r": 27
+    }
+  ],
   "e22": {
     "A": "25/21",
     "column_margin": "1/6",
@@ -124,11 +653,50 @@
     "short_baseline_ceiling": "2/9",
     "worst_complete_column": "5/6"
   },
-  "row_restoration_caps": {
-    "c_eq_7_g_positive_per_exit": "f/(3*g) <= f/3",
-    "c_eq_7_g_zero_mixed_pair_per_exit": "f/(2*r) <= f/2",
-    "c_eq_7_g_zero_ordinary_pair_per_exit": "f/14",
-    "c_eq_8_per_exit": "f/13",
-    "c_le_6_per_exit": "f/3"
+  "gap_facts": {
+    "c_eq_6_g_eq_1_extra_cross_edge_port": 2,
+    "c_eq_6_g_eq_1_gap_multiset": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      3
+    ],
+    "c_eq_6_g_eq_1_good_old_exits": 12,
+    "c_eq_6_g_eq_1_total_distinct_exits": 14,
+    "c_eq_7_g_zero_gap_multisets": [
+      [
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0
+      ]
+    ],
+    "c_eq_7_g_zero_min_length_two_gaps": 5
+  },
+  "r58_e20_witness_correction": {
+    "D_I": 120,
+    "J": 0,
+    "K": "45/34",
+    "T10_pool_outputs_per_old_row": 4,
+    "W": "45/34",
+    "f": "1/120",
+    "forced_T10_loss": "1/30",
+    "previous_r31_J4_D112_values": "incorrect for the literal Q,M in R58 §6.1; recomputation gives r=27,J=0,D_I=120.",
+    "r": 27,
+    "source_label": "old T10/V10"
   }
 }
