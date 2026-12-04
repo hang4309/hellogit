@@ -61,6 +61,16 @@ theorem endpoint_e28 :
     completeColumnBound 28 = (86 : ℝ) / 135 := by
   norm_num [completeColumnBound]
 
+/-- Exact ordinary-column scalar for the e=24 safe-root dichotomy:
+    all long repairs are bounded by one complete copy of the long baseline. -/
+theorem endpoint_e24_safe_root :
+    (2 : ℝ) / 9 + 2 * (24 / (6 * (24 - 13))) = (94 : ℝ) / 99 := by
+  norm_num
+
+theorem endpoint_e24_safe_root_lt_one :
+    (2 : ℝ) / 9 + 2 * (24 / (6 * (24 - 13))) < 1 := by
+  norm_num
+
 theorem margin_e26 :
     1 - completeColumnBound 26 = (1 : ℝ) / 9 := by
   norm_num [completeColumnBound]
