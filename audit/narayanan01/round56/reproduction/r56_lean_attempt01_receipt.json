@@ -1,0 +1,25 @@
+{
+  "run_id": 47413259120,
+  "job_id": 145322135310,
+  "commit": "8a3d2e1aaed6271041c47c6bed185e0f41c6066a",
+  "workflow": "Narayanan round 56 independent arithmetic and Lean contracts",
+  "conclusion": "failure",
+  "completed_steps": {
+    "python_setup": "success, Python 3.13.5",
+    "sympy_install": "success, SymPy 1.14.0",
+    "symbolic_checker_and_byte_compare": "success",
+    "lean_dependency_build": "success, Narayanan54SharedCoreC4, Build completed successfully (6380 jobs)",
+    "direct_R56_Lean_compile": "failure"
+  },
+  "Lean_failure_classes": [
+    "Real division-based definitions require noncomputable",
+    "A3 strict bound proof did not normalize the reciprocal term",
+    "oneCore gate needed simplification of 1 * denominator",
+    "field_simp denominator witnesses needed normalized forms"
+  ],
+  "classification": "Actual Lean source/proof errors in the first R56 module, not a frozen Lakefile failure and not a mathematical counterexample. The complete failure log is preserved; a corrected source commit follows.",
+  "raw_job_log": "r56_lean_attempt01_job.log",
+  "raw_log_commit": "6c3f2f753c273b2c0fe72ca21adbc45bd21f2fc5",
+  "artifact_id": 15883092855,
+  "artifact_zip_sha256": "44537baca2b99969d6c964f32b47dcebe8c2624f72bc25f3a5b71bfcadf3f212"
+}
