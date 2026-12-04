@@ -34,9 +34,14 @@ jobs:
           python3 --version | tee /tmp/narayanan-r58/python-version.txt
           python3 -c 'import sympy; print("SymPy", sympy.__version__)' | tee /tmp/narayanan-r58/sympy-version.txt
           sha256sum audit/narayanan01/round58/check_symbolic.py | tee /tmp/narayanan-r58/script.sha256
+          cp audit/narayanan01/round58/symbolic_output.json /tmp/narayanan-r58/expected_symbolic_output.json
           python3 audit/narayanan01/round58/check_symbolic.py > /tmp/narayanan-r58/symbolic_output.json 2> /tmp/narayanan-r58/symbolic_stderr.log
-          cmp --silent /tmp/narayanan-r58/symbolic_output.json audit/narayanan01/round58/symbolic_output.json
-          sha256sum /tmp/narayanan-r58/symbolic_output.json
+          if ! cmp --silent /tmp/narayanan-r58/symbolic_output.json /tmp/narayanan-r58/expected_symbolic_output.json; then
+            diff -u /tmp/narayanan-r58/expected_symbolic_output.json /tmp/narayanan-r58/symbolic_output.json > /tmp/narayanan-r58/symbolic.diff || true
+            cat /tmp/narayanan-r58/symbolic.diff
+            exit 1
+          fi
+          sha256sum /tmp/narayanan-r58/symbolic_output.json /tmp/narayanan-r58/expected_symbolic_output.json
           test ! -s /tmp/narayanan-r58/symbolic_stderr.log
 
       - uses: leanprover/lean-action@v1
