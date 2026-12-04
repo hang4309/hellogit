@@ -37,8 +37,12 @@ Narayanan45RowRestoration; all 24 exact declarations pass the axiom gates.
 The new theorem proves complete equal-size finite-row restoration, not the
 graph theorem or the separate a>d uniform-twin recipe. The original target,
 old Lean sources, default Main and frozen audit evidence are unchanged.
-Research CI for the new module will be recorded after actual publication;
-checkpoint CI run 47273629900 passed without this new module.
+REMOTE CI PASSED on proof commit `6710974a319d6606f63b3e5bafa0462afed24661`:
+research run 47276689842 and new R45 run 47276689932. Both complete decoded
+logs bind the actual source hashes, successful builds and 24 declaration
+checks. The evidence-only continuation keeps those tested sources/workflows
+and the reviewed manuscript unchanged. Checkpoint run 47273629900 also
+passed earlier, without the new module.
 
 ISSUES: #20–27 full bodies/appendices/comments reread; unchanged bodies,
 empty comments, no newer issue. No new substantive erratum. Previous R40

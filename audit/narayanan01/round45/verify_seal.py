@@ -18,6 +18,9 @@ for line in entries:
     assert path.is_file(), (name, "missing artifact")
     actual = hashlib.sha256(path.read_bytes()).hexdigest()
     assert actual == expected, (name, "hash mismatch", actual, expected)
+all_evidence = {str(path.relative_to(ROOT)) for path in HERE.rglob("*")
+                if path.is_file() and path.name != "SHA256SUMS.txt"}
+assert all_evidence <= seen, ("Unsealed round-45 evidence", sorted(all_evidence - seen))
 raw = gzip.decompress((HERE / "r45_fresh_block_ledger.jsonl.gz").read_bytes())
 manifest = json.loads((HERE / "r45_fresh_manifest.json").read_text())
 expected = manifest["artifact_hashes"]["r45_fresh_block_ledger.jsonl"]["sha256"]

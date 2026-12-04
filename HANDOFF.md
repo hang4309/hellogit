@@ -121,10 +121,16 @@ original 11 + R44 12 + R45 1 exact axiom declarations passed the gates.
 Only propext, Classical.choice and Quot.sound occur. Actual outputs/status
 are retained; build module-import warnings are not represented as errors.
 
-Research-branch CI for this new proof is to be observed after publication;
-its actual head/run/job/logs will be recorded in the evidence index. The
-first R45 checkpoint's existing research CI already succeeded, run
-47273629900. That earlier run did not contain the new R45 Lean module.
+Actual remote research CI PASSED on proof commit
+`6710974a319d6606f63b3e5bafa0462afed24661` (tree
+`acc8c340ab14e3b9b5e6b594f8da2501081b33d5`): existing research run
+`47276689842`, job `144852044286`, and new R45 run `47276689932`, job
+`144852044433`. Both full decoded logs were read back and retained, with
+actual build success, exact tested source hashes and all 24 declarations.
+The following publication adds execution evidence/index/hash seal only;
+reviewed manuscript and tested sources/workflows remain unchanged.
+The first strict checkpoint's earlier research CI also succeeded, run
+47273629900; that earlier run did not contain the new R45 Lean module.
 
 ## 45.5 First unclosed obligation: an actual C5 selector after a same-side edge
 

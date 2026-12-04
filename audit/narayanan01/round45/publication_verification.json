@@ -1,0 +1,174 @@
+{
+  "observed_utc": "2026-12-04 05:52:20 UTC",
+  "repository": "hang4309/open-math-research",
+  "branch": "narayanan-01-20261201",
+  "initial_round44_head": "eace4a2ad1882f496ea6b1943094408e17736841",
+  "first_strict_checkpoint": "1d889ba3b104056c60fa9eabfc6c97c95531df0c",
+  "proof_commit": "6710974a319d6606f63b3e5bafa0462afed24661",
+  "proof_tree": "acc8c340ab14e3b9b5e6b594f8da2501081b33d5",
+  "parent_readback": "1d889ba3b104056c60fa9eabfc6c97c95531df0c",
+  "remote_ref_and_sources_reread": true,
+  "remote_tree_matches_local_staged_tree": true,
+  "workflow_runs": [
+    {
+      "id": 47276689932,
+      "name": "Narayanan round 45 row restoration",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 1,
+      "jobs_url": "https://api.github.com/repos/hang4309/open-math-research/actions/runs/47276689932/jobs",
+      "logs_url": "https://api.github.com/repos/hang4309/open-math-research/actions/runs/47276689932/logs",
+      "workflow_id": 440522839
+    },
+    {
+      "id": 47276689842,
+      "name": "Narayanan research verification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 4,
+      "jobs_url": "https://api.github.com/repos/hang4309/open-math-research/actions/runs/47276689842/jobs",
+      "logs_url": "https://api.github.com/repos/hang4309/open-math-research/actions/runs/47276689842/logs",
+      "workflow_id": 440480583
+    }
+  ],
+  "jobs": [
+    {
+      "id": 144852044286,
+      "name": "narayanan",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47276689842,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Record exact research revision and source hashes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Check mathematical notation and frozen evidence exceptions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run leanprover/lean-action@v1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Check original statement and exact root-word axioms",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        }
+      ]
+    },
+    {
+      "id": 144852044433,
+      "name": "row-restoration",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47276689932,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Record exact research revision and all statement hashes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run leanprover/lean-action@v1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Check the complete finite-row restoration statement and axioms",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        }
+      ]
+    }
+  ],
+  "full_decoded_logs": [
+    "remote_ci/job_144852044286.json",
+    "remote_ci/job_144852044433.json"
+  ],
+  "exact_declarations_checked": {
+    "original": 11,
+    "round44": 12,
+    "round45": 1
+  },
+  "new_formalization_scope": "Equal-positive-cardinality complete finite-row restoration; not graph/support/selector or full common-column theorem.",
+  "protected_state": {
+    "main_sha": "f82d7321cad795548e12c22adcfe503092250e91",
+    "pr5": {
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "crim4-staircase-sg-20261129",
+      "head_sha": "e9800af1bcff47dffb8afcf181f580f859370f96"
+    }
+  },
+  "final_issue_listing": {
+    "issue_count": 22,
+    "max_issue_number": 27,
+    "body_changes_20_to_27_since_initial_read": [],
+    "note": "All full comments were directly read at the initial R45 refresh; this final listing check does not claim a second full comment fetch."
+  },
+  "mutation_scope": "Research branch fast-forward only. No merge, promotion, reset, force-push, issue reply/close, main or CRIM mutation.",
+  "evidence_continuation_policy": "Evidence-only continuation; tested theorem/manuscript/workflows remain unchanged."
+}

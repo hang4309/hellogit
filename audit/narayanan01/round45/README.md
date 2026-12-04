@@ -162,7 +162,45 @@ exact row theorem. Default Main, original dependencies and protected branches
 are unchanged. No main/CRIM/PR5 edit, merge, promotion, reset, force-push,
 issue reply or closure was performed.
 
-The new proof tree is being published for actual CI execution. No new R45
-remote success is claimed until its exact head, runs, jobs and decoded logs
-are read back. Final publication evidence and the R45 hash seal will be
-added after that observation; historical R44 seals will not be rewritten.
+The proof commit was published and directly read back as
+`6710974a319d6606f63b3e5bafa0462afed24661`, parent
+`1d889ba3b104056c60fa9eabfc6c97c95531df0c`. Its tree
+`acc8c340ab14e3b9b5e6b594f8da2501081b33d5` exactly matched the local staged
+reviewed tree. The immutable manuscript SHA256 is
+`98c56ad101b30776840240538871fa130f4864d23e8f1d4d39b831c134900bab`.
+
+Both actual remote runs completed successfully on that proof head:
+
+| Workflow | Run | Job | Observed scope |
+| --- | --- | --- | --- |
+| Narayanan research verification | 47276689842 | 144852044286 | Original/R44 explicit builds, notation, 23 exact axiom declarations |
+| Narayanan round 45 row restoration | 47276689932 | 144852044433 | New explicit build, exact theorem type, one axiom declaration and pinned source hashes |
+
+`publication_verification.json` records actual ref/tree/parent/source
+readback, all run/job steps, issue-list refresh and protected branch state.
+`remote_ci/job_144852044286.json` and `remote_ci/job_144852044433.json` each
+retain ONE complete decoded log as an exact JSON string. Their real build
+successes and 23+1 gate outputs were inspected. No remote success is inferred
+from local builds or from an earlier R44 run. The local build was before
+publication, on the R44 local HEAD plus the explicitly hashed new working
+sources; the retained metadata accurately states that local HEAD.
+
+The following evidence-only continuation adds these logs, the final index,
+HANDOFF/status and `SHA256SUMS.txt`. The reviewed mathematical manuscript,
+all tested Lean sources, workflows and dependency files remain byte-identical
+to the successful proof head. Historical R44 audit bytes/seals are untouched.
+`protected_inputs_check.json` verifies all 905 pre-existing audit blobs and
+all other protected original files; only the authorized current HANDOFF,
+STATUS and additive lakefile registration changed among 1,001 old blobs.
+
+Verify this publication's bytes from the repository root:
+
+```sh
+python3 audit/narayanan01/round45/verify_seal.py
+```
+
+The seal pins current source/proof/evidence/index bytes; it must be checked
+at this round's immutable commit if later rounds update HANDOFF or STATUS.
+The checker also confirms the archived ledger decompresses to its original
+hash and 4,988 records/9,976 direction incidences. Hash verification is not
+a new mathematical computation or an extension of the proof scope.
