@@ -266,9 +266,14 @@ The core total is 12 and the ordinary total is 41.
 The selected support at root 10 is the actual induced C5
     T=(0,8,7,9,10),
 with D={08,79}. Root 10 sees exactly 0 and 9 in D, the two
-cycle-neighbors in T. The R50 T allocation gives aggregate pool
-demand h=1 at T10. The four actual outputs from borrowing p={6,a}
-are legal because both Q-neighbors of 10 are ordinary.
+cycle-neighbors in T. Among the four original core C5 supports
+T,U,V,W, only T has D as its four non-root vertices. Deleting either
+other matching pair 08 or 79 leaves the mixed pair 6a in D, so no
+other deletion can be a pool. Hence this row has exactly the four
+T10 pool outputs from the unique borrowed pair p={6,a}, and no
+additional active pool edges. The R50 T allocation gives aggregate
+pool demand h=1 at T10. The four actual outputs are legal because
+both Q-neighbors of 10 are ordinary.
 
 For completeness, compute the original long-row gate and complete W.
 Among the seven core vertices of Q and the five core matching endpoints
