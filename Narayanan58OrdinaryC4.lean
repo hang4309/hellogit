@@ -49,6 +49,10 @@ theorem row_cap_core_count_le_six
   have hgpos : 0 < (g : ℝ) := by exact_mod_cast (by omega : 0 < g)
   have hden : 0 < 4 * (m : ℝ) * (g : ℝ) := by positivity
   apply (div_le_iff₀ hden).2
+  have hprod : 3 * (m : ℝ) * f <= (g : ℝ) * (m : ℝ) * f := by
+    have hmg := mul_le_mul_of_nonneg_left hg (Nat.cast_nonneg m)
+    have hmgf := mul_le_mul_of_nonneg_right hmg hf
+    nlinarith
   nlinarith
 
 /-- c=7, g>=1: only one borrowed pair can reach a pool, so ell<=4*f.
@@ -61,6 +65,9 @@ theorem row_cap_seven_core_positive_g
   have hgpos : 0 < (g : ℝ) := by exact_mod_cast (by omega : 0 < g)
   have hden : 0 < 12 * (g : ℝ) := by positivity
   apply (div_le_iff₀ hden).2
+  have hprod : 4 * f <= 4 * (g : ℝ) * f := by
+    have hmul := mul_le_mul_of_nonneg_left hg (by positivity : 0 <= 4 * f)
+    nlinarith
   nlinarith
 
 /-- c=8: the unique ordinary pair supplies 13*4 actual exits. -/
@@ -84,6 +91,9 @@ theorem row_cap_seven_core_mixed_pair
   have hrpos : 0 < (r : ℝ) := by exact_mod_cast (by omega : 0 < r)
   have hden : 0 < 8 * (r : ℝ) := by positivity
   apply (div_le_iff₀ hden).2
+  have hprod : 4 * f <= 4 * (r : ℝ) * f := by
+    have hmul := mul_le_mul_of_nonneg_left hr (by positivity : 0 <= 4 * f)
+    nlinarith
   nlinarith
 
 /-- The R52 short-channel local gate remains strict at e=22. -/
