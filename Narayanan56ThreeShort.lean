@@ -105,7 +105,11 @@ theorem long_bound0_le (e : ℝ) (he : 28 ≤ e) :
     unfold longBound0
     have hprod : (e - 25) * (5 * e - 4) ≠ 0 :=
       mul_ne_zero (by linarith) (by nlinarith)
-    field_simp [hprod]
+    have hprod_poly : 100 - e * 129 + e ^ 2 * 5 ≠ 0 := by
+      have hfact : 100 - e * 129 + e ^ 2 * 5 = (e - 25) * (5 * e - 4) := by ring
+      rw [hfact]
+      exact hprod
+    field_simp [hprod, hprod_poly]
     <;> ring_nf
   have hnum : 0 ≤ (e - 28) * (19 * e - 50) := by
     have h1 : 0 ≤ e - 28 := by linarith
@@ -129,7 +133,11 @@ theorem long_bound1_le (e : ℝ) (he : 28 ≤ e) :
     unfold longBound1
     have hprod : (e - 22) * (5 * e - 4) ≠ 0 :=
       mul_ne_zero (by linarith) (by nlinarith)
-    field_simp [hprod]
+    have hprod_poly : 88 - e * 114 + e ^ 2 * 5 ≠ 0 := by
+      have hfact : 88 - e * 114 + e ^ 2 * 5 = (e - 22) * (5 * e - 4) := by ring
+      rw [hfact]
+      exact hprod
+    field_simp [hprod, hprod_poly]
     <;> ring_nf
   have hnum : 0 ≤ (e - 28) * (41 * e - 154) := by
     have h1 : 0 ≤ e - 28 := by linarith
@@ -153,7 +161,11 @@ theorem long_bound2_le (e : ℝ) (he : 28 ≤ e) :
     unfold longBound2
     have hprod : (e - 19) * (5 * e - 4) ≠ 0 :=
       mul_ne_zero (by linarith) (by nlinarith)
-    field_simp [hprod]
+    have hprod_poly : 76 - e * 99 + e ^ 2 * 5 ≠ 0 := by
+      have hfact : 76 - e * 99 + e ^ 2 * 5 = (e - 19) * (5 * e - 4) := by ring
+      rw [hfact]
+      exact hprod
+    field_simp [hprod, hprod_poly]
     <;> ring_nf
   have hnum : 0 ≤ 41 * e ^ 2 - 1179 * e + 3724 := by
     have hfactor : 0 ≤ (e - 28) * (41 * e - 31) := by
