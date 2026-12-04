@@ -380,6 +380,15 @@ it is not an actual overloaded column or a counterexample.
 Do not mechanically enumerate small graphs in place of the shared
 physical-column proof.
 
+The {4,22} source profile is disjoint from the sealed {4,e>=24}
+ordinary-C4 profiles and from the R53/R54 core-intersecting C4
+positional classes. I operations preserve the complete matching size
+and actual produced even-length multiset. The complete source table
+retains every original R21 row passing its original K gate and its
+complete W; no source is counted twice. The inherited R52 short-row
+repair occupies core-singleton receivers, while the long-row repairs
+above occupy ordinary-root receivers.
+
 ## 7. Formal boundary
 
 The R58 Lean contract and exact symbolic checker prove the scalar
