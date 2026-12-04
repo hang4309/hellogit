@@ -1,3 +1,49 @@
+# ROUND55 handoff — first strict checkpoint, 2026-12-05 (UTC+8)
+
+Actual starting API/Git HEAD: `805145cf9ff3cce775c50da097c60a4ea063ccda`.
+No later R54 submission was present. R54 exact run `47376656371` and
+all eleven workflows at that SHA were read as successful. PR #5 remains
+Draft and unmerged. Those executions do not certify new R55 mathematics.
+
+Fixed target unchanged: arbitrary n>=1 simple undirected G, symmetric
+0/1, per(I+Adj(G))>=H(G), directed Hamilton permutations, reversals
+separate, no closing edge, F=complement. **Main conjecture OPEN.**
+
+## 55.1 First strict result
+
+[ROUND55](research/NARAYANAN_01_ROUND55.md) Lemma 55.1 restores ALL affected
+short old directions for two actual ordinary C4s and one actual even
+circle e>=28, on exact R50+x with original R50/R51 root allocations.
+It keeps original K, complete W and both reverse rows. At a receiver,
+the second actual ordinary C4 stays in H and contributes 2/(m+5);
+it contributes no additional repair. Exact short baseline is
+1/[2(m+4)]+2/(m+5), with 4w4 missing and 2w4 original-rejected slots.
+One shared actual reserve covers all short arrivals.
+
+The literal T10 family q=e+1,n=e+33 has K=W=7/(3A), A=(11e-8)/(6(e-1)),
+f=1/28, exactly four h=rho=1 pools and actual loss 1/7. Both reverse
+rows add 1/14 to each physical exit. The independent e=28 literal
+control reconstructs complete 72-slot columns, all K/W and all arrivals.
+The short proof and separate-author review are archived in R55.
+
+## 55.7 FIRST remaining obligation at this checkpoint
+
+Complete the long-row restoration and ONE simultaneous whole-source
+union for {4,4,e}, retaining the two real short baselines. The first
+short lemma alone is NOT a complete admission theorem. A separate long
+draft using the shared original allocation bound is being reviewed;
+no R55 Lean/CI is claimed yet. Investigate one ordinary/one core-touching
+C4 and whether a physical column receives both short channels. Keep
+all actual rows and columns once; no private full-column reserves.
+
+Issue #28 is being repaired separately with 53 exact before/after
+records, frozen-byte errata and a conservative tested prose check;
+#20--27 were directly refreshed. No issue reply or closure is authorized.
+Do not redo R54's closed {4,e} domain. No main/CRIM/PR #5 modification,
+merge, promotion, force push or reset.
+
+---
+
 # ROUND54 handoff — 2026-12-04--05 (UTC+8)
 
 Branch: `narayanan-01-20261201`. Actual initial API and Git HEAD:

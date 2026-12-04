@@ -1,3 +1,15 @@
+# ROUND55 first strict checkpoint — 2026-12-05 (UTC+8)
+
+**Main conjecture OPEN.** The first new result restores every affected
+short R21 direction for the actual two-ordinary-C4 plus e>=28 profile,
+with original K, complete W and a full two-short-channel receiving
+ledger. The T10 family has genuine loss 1/7 for every even e>=28.
+This is a short restoration lemma, not yet a complete new source-union
+theorem. Full long restoration and formal evidence remain in progress.
+See [ROUND55](NARAYANAN_01_ROUND55.md) and [HANDOFF](../HANDOFF.md).
+
+---
+
 # ROUND54 current status — 2026-12-04--05 (UTC+8)
 
 **Main conjecture OPEN.** Independently reviewed Theorem 54.3 on exact
