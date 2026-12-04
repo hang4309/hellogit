@@ -344,6 +344,42 @@ This is an unbounded analytic witness, not a finite graph-order
 extrapolation. It proves that the new short policy is needed on actual
 qualified rows. It does not assert a deficient full-I cut.
 
+### 6.1 A named full physical column with THREE simultaneous positive-loss channels
+
+A separate exact target is recorded in
+[audit/narayanan01/round56/THREE_CHANNEL_POOL_COLUMN.md](../audit/narayanan01/round56/THREE_CHANNEL_POOL_COLUMN.md).
+It has root 1, matching {06,23,45}, three actual ordinary C4s
+R1=(o0,o1,o2,o3), R2=(o4,o5,o6,o7), R3=(o8,o9,o10,o11), and L_e.
+The selected core support is U=(0,1,2,3,4,5,6), with the four original
+single-bridge C5 satellites. For each actual C4, its four adjacent
+blocks and two old-triangle orientations give eight distinct original
+R21 inverse rows. Thus the same physical target has 24 qualified short
+inverse directions, eight from each actual circle.
+
+For every such old row, m=4, d_M(1)=4, r=4, J=0, D_I=32, and its
+complete normalization is
+A3=Phi(two retained C4s + L_e)+2/3
+   =3*(2/3)+e/[2(e-1)].
+Consequently its ORIGINAL K=W=8/(3A3)>1 and its actual normalized
+edge is 1/32. The full old short baseline is at least 24/32=3/4.
+The new R25 source has demand h=2/3 at this target, so the one shared
+withdrawal fraction is rho=1-1/(3H)>=5/9. Each actual C4 channel
+therefore loses at least (8/32)*(5/9)=5/36 at this SAME physical
+column; all three together lose at least 5/12. The long inverse traffic
+is retained in H and only increases the common rho.
+
+The 24 old inverse rows have residual profile {4,4,e} and belong to
+the already-covered R55 old-source domain. The new R25 source row has
+profile {4,4,4,e}. This is one named actual column with three positive
+channels, not a claim that these 24 ancestors are newly admitted R56
+sources or that every R56 column has this pattern. The exact-rational
+checker and output are
+[audit/narayanan01/round56/verify_three_channel_pool.py](../audit/narayanan01/round56/verify_three_channel_pool.py)
+and [three_channel_pool_output.json](../audit/narayanan01/round56/three_channel_pool_output.json);
+the execution receipt is
+[audit/narayanan01/round56/three_channel_pool_receipt.json](../audit/narayanan01/round56/three_channel_pool_receipt.json).
+
+
 ## 7. Evidence boundary and remaining obligations
 
 The analytic statements in sections 1--6 establish the auxiliary
