@@ -18,6 +18,7 @@ jobs:
 
       - name: Record exact R59 sources and frozen Lake input
         run: |
+          set -euo pipefail
           git rev-parse HEAD
           sha256sum Narayanan59OrdinaryC4.lean audit/narayanan01/round59/AXIOMS.lean audit/narayanan01/round59/verify_axioms.py audit/narayanan01/round58/check_symbolic.py audit/narayanan01/round58/symbolic_output.json lakefile.lean
 
@@ -30,6 +31,7 @@ jobs:
 
       - name: Execute exact committed R58-R59 checker and byte-compare output
         run: |
+          set -euo pipefail
           mkdir -p /tmp/narayanan-r59
           python3 --version | tee /tmp/narayanan-r59/python-version.txt
           python3 -c 'import sympy; print("SymPy", sympy.__version__)' | tee /tmp/narayanan-r59/sympy-version.txt
@@ -49,6 +51,7 @@ jobs:
 
       - name: Self-test placeholder gate and compile exact R59 module
         run: |
+          set -euo pipefail
           printf 'theorem sorry_probe : True := by exact sorry\n' > /tmp/narayanan-r59/sorry_probe.lean
           if ! grep -nE '\b(sorry|admit)\b' /tmp/narayanan-r59/sorry_probe.lean; then
             echo 'The sorry/admit gate failed its positive self-test' >&2
@@ -56,6 +59,19 @@ jobs:
           fi
           if grep -nE '\b(sorry|admit)\b' Narayanan59OrdinaryC4.lean; then
             echo 'Forbidden placeholder found in R59 source' >&2
+            exit 1
+          fi
+          printf 'theorem compile_probe : True := by exact missing_identifier\n' > /tmp/narayanan-r59/compile_probe.lean
+          if lake env lean /tmp/narayanan-r59/compile_probe.lean 2>&1 | tee /tmp/narayanan-r59/compile_probe.log; then
+            echo 'A deliberately invalid Lean source unexpectedly compiled' >&2
+            exit 1
+          fi
+          python3 - <<'PY' > /tmp/narayanan-r59/axiom_reject_probe.log
+          for i in range(27):
+              print(f'theorem probe_{i} axioms: [sorryAx]')
+          PY
+          if python3 audit/narayanan01/round59/verify_axioms.py /tmp/narayanan-r59/axiom_reject_probe.log > /tmp/narayanan-r59/axiom_reject_probe.json; then
+            echo 'A synthetic sorryAx dependency was unexpectedly accepted' >&2
             exit 1
           fi
           mkdir -p .lake/build/lib/lean
