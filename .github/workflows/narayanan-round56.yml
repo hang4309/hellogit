@@ -81,9 +81,3 @@ jobs:
         with:
           name: narayanan-R56-axiom-audit
           path: /tmp/narayanan-R56
-      - name: Preserve exact R56 execution evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: narayanan-r56-independent
-          path: /tmp/narayanan-r56
