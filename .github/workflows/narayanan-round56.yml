@@ -54,16 +54,33 @@ jobs:
           lint: false
           use-mathlib-cache: true
 
-      - name: Reject placeholders and compile exact R56 Lean contracts
+      - name: Compile R56-R58 contracts, self-test source gate, and audit theorem axioms
         run: |
-          if grep -nE '\b(sorry|admit)\b' Narayanan56ThreeShort.lean; then
-            echo 'Forbidden placeholder found' >&2
+          mkdir -p /tmp/narayanan-R56
+          printf 'theorem sorry_probe : True := by exact sorry\n' > /tmp/narayanan-R56/sorry_probe.lean
+          if ! grep -nE '\b(sorry|admit)\b' /tmp/narayanan-R56/sorry_probe.lean; then
+            echo 'The sorry/admit gate failed its positive self-test' >&2
             exit 1
           fi
-          set -o pipefail
-          lake env lean Narayanan56ThreeShort.lean 2>&1 | tee /tmp/narayanan-r56/lean-compile.log
-          sha256sum Narayanan56ThreeShort.lean | tee /tmp/narayanan-r56/lean-source.sha256
+          if grep -nE '\b(sorry|admit)\b' Narayanan56ThreeShort.lean Narayanan57OrdinaryC4.lean Narayanan58OrdinaryC4.lean; then
+            echo 'Forbidden placeholder found in an R56-R58 source' >&2
+            exit 1
+          fi
+          mkdir -p .lake/build/lib/lean
+          for module in Narayanan56ThreeShort Narayanan57OrdinaryC4 Narayanan58OrdinaryC4; do
+            lake env lean -o ".lake/build/lib/lean/$module.olean" "$module.lean" 2>&1 | tee "/tmp/narayanan-R56/$module.compile.log"
+          done
+          lake env lean audit/narayanan01/round58/AXIOMS.lean 2>&1 | tee /tmp/narayanan-R56/axioms.log
+          python3 audit/narayanan01/round58/verify_axioms.py /tmp/narayanan-R56/axioms.log | tee /tmp/narayanan-R56/axioms.json
+          sha256sum Narayanan56ThreeShort.lean Narayanan57OrdinaryC4.lean Narayanan58OrdinaryC4.lean | tee /tmp/narayanan-R56/lean-sources.sha256
+          sha256sum lakefile.lean | tee /tmp/narayanan-R56/lakefile.sha256
 
+      - name: Preserve exact R56 execution evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: narayanan-R56-axiom-audit
+          path: /tmp/narayanan-R56
       - name: Preserve exact R56 execution evidence
         if: always()
         uses: actions/upload-artifact@v4
