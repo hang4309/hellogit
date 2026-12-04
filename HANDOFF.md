@@ -71,8 +71,8 @@ This is an arithmetic/capacity-contract formalization, not a graph-level
 formalization. The graph embedding, induced C7 selector, actual cycle
 incidence, 24 inverse identities, old-source uniqueness, R50/R51
 allocation and source-union compatibility remain analytic. The R56
-workflow must actually compile the module before any Lean result is
-claimed.
+workflow compiled the arithmetic module successfully in run
+47417170129; this does not formalize those graph-level obligations.
 
 ## Independently reconstructed named three-channel column
 
@@ -5453,6 +5453,16 @@ each channel loses at least 5/36 and all three at least 5/12 at the
 same physical target. The 24 old inverse rows are prior {4,4,e} R55
 ancestors; the new source is {4,4,4,e}. See THREE_CHANNEL_POOL_COLUMN.md.
 
+R56 exact symbolic checker SHA256:
+8c87d74348636187700d9ab7e17f82aea5fb0fd9d0d709719c39221ee5144897;
+stdout SHA256 1d71762278cc4ebb4031c2d20c2cdaec38cdbe252005183755755865dac4938c.
+Named-column checker SHA256:
+479f99db69d6c49a335932e808bb68e8f41b35bccaa6f3fd6961abf72ea315f6;
+stdout SHA256 e77a8284f8695e8f90d7102cf320a1d47afbf7ff87f8d9fcc74fb0be9c36c526.
+Successful CI artifact 15885054028, SHA256
+22d7bb829979f4a4815b0defb0a118576ef34df2a1c7fd6e0e44f5634a2587e8.
+The full job log and receipt are in audit/narayanan01/round56/reproduction/.
+
 Issue intake: #20–29 bodies/addenda and complete comment arrays were
 directly refreshed. All ten remain open with empty comment arrays.
 No issue #30 appeared in the open-issue inventory. #20–27 match the
@@ -5461,8 +5471,10 @@ frozen evidence is untouched. #29's stale B1 assertion, JSON provenance
 and missing CI coverage were confirmed and corrected; see the R56 audit
 README and reproduction receipts. No issue was replied to or closed.
 
-Formal/evidence boundary: no new Lean module, Lake edit or R56
-mathematical CI contract is claimed. R55 compatible run 47397304941
+Formal/evidence boundary: R56 arithmetic/capacity Lean module
+Narayanan56ThreeShort.lean compiled successfully in run 47417170129.
+No graph-level Lean theorem is claimed and no Lake edit was made.
+R55 compatible run 47397304941
 (job 145266146143) succeeded; inherited R54 run 47397304892 (job
 145266146232) succeeded; final R55 evidence-seal run 47399444436
 (job 145273582839) also succeeded. The latter two R55 records have
