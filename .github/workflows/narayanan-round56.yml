@@ -1,0 +1,66 @@
+name: Narayanan round 56 independent arithmetic and Lean contracts
+
+on:
+  push:
+    branches: [narayanan-01-20261201]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  r56-independent:
+    if: github.ref == 'refs/heads/narayanan-01-20261201'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Record exact R56 sources and frozen Lake input
+        run: |
+          git rev-parse HEAD
+          sha256sum Narayanan56ThreeShort.lean audit/narayanan01/round56/check_symbolic.py audit/narayanan01/round56/symbolic_output.json lakefile.lean
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+
+      - name: Install pinned symbolic dependency
+        run: python3 -m pip install sympy==1.14.0
+
+      - name: Execute exact committed R56 symbolic checker and byte-compare output
+        run: |
+          mkdir -p /tmp/narayanan-r56
+          python3 --version | tee /tmp/narayanan-r56/python-version.txt
+          python3 -c 'import sympy; print("SymPy", sympy.__version__)' | tee /tmp/narayanan-r56/sympy-version.txt
+          sha256sum audit/narayanan01/round56/check_symbolic.py | tee /tmp/narayanan-r56/script.sha256
+          python3 audit/narayanan01/round56/check_symbolic.py > /tmp/narayanan-r56/symbolic_output.json 2> /tmp/narayanan-r56/symbolic_stderr.log
+          printf '0\n' > /tmp/narayanan-r56/symbolic_exit.txt
+          cmp --silent /tmp/narayanan-r56/symbolic_output.json audit/narayanan01/round56/symbolic_output.json
+          sha256sum /tmp/narayanan-r56/symbolic_output.json
+          test ! -s /tmp/narayanan-r56/symbolic_stderr.log
+
+      - uses: leanprover/lean-action@v1
+        with:
+          build: true
+          build-args: Narayanan54SharedCoreC4
+          test: false
+          lint: false
+          use-mathlib-cache: true
+
+      - name: Reject placeholders and compile exact R56 Lean contracts
+        run: |
+          if grep -nE '\b(sorry|admit)\b' Narayanan56ThreeShort.lean; then
+            echo 'Forbidden placeholder found' >&2
+            exit 1
+          fi
+          set -o pipefail
+          lake env lean Narayanan56ThreeShort.lean 2>&1 | tee /tmp/narayanan-r56/lean-compile.log
+          sha256sum Narayanan56ThreeShort.lean | tee /tmp/narayanan-r56/lean-source.sha256
+
+      - name: Preserve exact R56 execution evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: narayanan-r56-\${{ github.sha }}
+          path: /tmp/narayanan-r56
