@@ -1,0 +1,13 @@
+{
+  "run_id": 47410244735,
+  "job_id": 145311504989,
+  "commit": "bd14a3db9d494c1abd71b8fa7ba45f2fc136404e",
+  "workflow": "Narayanan round 56 independent arithmetic and Lean contracts",
+  "conclusion": "failure",
+  "failed_step": "actions/setup-python@v5",
+  "failure": "Python 3.13.5 not found for Ubuntu 26.04; all subsequent symbolic and Lean steps were skipped.",
+  "classification": "CI runner-image/version availability failure, not a script failure, Lean compile result, or mathematical counterexample.",
+  "correction": "Move the R56 workflow to ubuntu-24.04, preserving Python 3.13.5 and SymPy 1.14.0 pins. The workflow is then re-triggered on the research branch.",
+  "raw_job_log": "r56_ci_attempt01_job.log",
+  "raw_log_commit": "6f5b10e3b15ed43a568449360f7458f2a5a28ecc"
+}
