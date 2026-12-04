@@ -1,0 +1,331 @@
+# Narayanan round 58: ordinary C4 plus an actual C22, complete shared-column repair
+
+Date: 2026-12-05 (UTC+8). Research branch only.
+
+The fixed target is unchanged: for every n>=1 and simple undirected G,
+with symmetric 0/1 weights,
+    per(I+Adj(G)) >= H(G),
+where H counts directed Hamilton vertex permutations, reversals
+separately, with no closing-edge requirement, and F is the complement.
+**The arbitrary-n conjecture remains OPEN.**
+
+## 1. Result and exact domain
+
+**Theorem 58.1 (ordinary C4 plus one actual directed C22).** On the
+exact R50+x graph, with the unchanged R50/R51 root allocation and all
+original R21 qualification gates, the complete R52/R57 source-union
+repair extends to every source whose residual even cover consists of
+one actual directed C4 wholly in O and one actual directed C22.
+The C4 is an actual directed 4-cycle in the ordinary clique O; it is
+NOT claimed to be induced (O is a clique). All actual supports,
+matchings, tours, partitions, directions, and complete W values are
+retained. This is an auxiliary source-union theorem, not the
+arbitrary-graph Narayanan theorem.
+
+The new issue is only the long-row exit count at e=22. The R55
+shared deletion-matching allocation remains
+    sum_v h_D(v) <= 1
+for each complete actual deletion matching D. The proof below classifies
+all possible core counts and matching types, including a mixed-pair
+zero-g case and the additional ordinary-pair zero-g case.
+
+## 2. Exact inherited graph and ledger
+
+Use the exact R50+x graph:
+- the twelve-vertex core and its unchanged R50/R51 F-adjacencies;
+- the odd ordinary clique O joined in F to every core vertex;
+- the four original single-bridge C5 satellites;
+- the original fixed vertex order, core-support selector, R50 root
+  allocations, and R36 physical reconstruction.
+
+For each actual old directed row s retain its original qualification
+K_s>=1 and complete normalization W_s. Write
+    f_s = beta_Q/W_s
+for the common normalized weight of every actual pool edge of this
+one long row. The complete old row is still one row even if several
+pool descriptions name it.
+
+At a physical pool with complete old load H_t and new demand h_t,
+use the unchanged R50 withdrawal
+    rho_t=max(0,H_t+h_t-1)/H_t  (H_t>0), otherwise 0.
+Then 0<=rho_t<=h_t<=1. The complete loss of row s is
+    ell_s = f_s * sum_(t in P_s) rho_t,
+where P_s is the set of all distinct actual active pool columns reached
+by this row. No pool is counted twice.
+
+The R55 identity is used on the complete deletion matching D=M\{p}:
+    sum_v h_D(v)<=1.
+For each fixed borrowed pair p and root v, there are at most four
+actual pool outcomes: two attachment patterns and two directions.
+Therefore, for each p,
+    sum_(v,t in B(D,v)) rho_t <= 4 sum_v h_D(v) <= 4.
+If at most m borrowed pairs can leave an all-core D, then
+    ell_s <= 4m f_s.                                    (58.1)
+If only one pair p can leave an all-core D, the sharper bound is
+    ell_s <= 4 f_s.                                     (58.2)
+These are complete row losses, not independent per-pool budgets.
+
+## 3. Core-count dichotomy for every actual long old row
+
+The operated odd circle Q has length 21. Let c be its number of core
+vertices. Its old matching M has m pairs, with m in {3,4,5,6}, as in
+R52. An actual R25 pool has a selected induced core C5 support. If
+p is the borrowed pair and D=M\{p}, all 2(m-1) endpoints of D must
+be core vertices. Consequently
+    c <= 12-2(m-1)=14-2m <= 8.                           (58.3)
+
+Let g_s count ONLY ordinary vertices z of Q whose two cyclic neighbors
+in the actual cyclic order of Q are both ordinary. It never counts a
+core vertex. Since each core vertex can be adjacent to at most two
+ordinary vertices, at most 2c ordinary vertices fail this condition.
+There are 21-c ordinary vertices, so
+    g_s >= (21-c)-2c = 21-3c.                             (58.4)
+
+### 3.1 Case c<=6
+
+By (58.4), g_s>=3. Use the original R52 ordinary-root exit set:
+for each of the g_s ordinary roots, borrow each of the m actual
+matching pairs, use both attachment patterns and both directions.
+There are exactly 4m g_s distinct legal outputs. Every output has an
+ordinary singleton root, so it cannot reconstruct an original R25
+core-supported pool. By (58.1), distribute the one loss ell_s uniformly:
+    ell_s/(4m g_s) <= f_s/g_s <= f_s/3.                  (58.5)
+Thus the per-edge increment is at most one third of its original
+normalized weight.
+
+### 3.2 Case c=8
+
+Equation (58.3) forces m=3. The deletion matching D has four core
+endpoints and Q already has eight core vertices, so all twelve core
+vertices are used by Q and D. The remaining matching pair p must be
+the unique ordinary-ordinary pair. No other borrowed pair can leave
+an all-core D.
+
+There are exactly 13 ordinary vertices on Q. At EACH ordinary root z,
+borrow p and use both attachment patterns and both directions. This
+gives 4*13=52 distinct legal outputs. Both patterns are legal because
+both endpoints of p are ordinary and hence F-adjacent to both Q
+neighbors, whether those neighbors are core or ordinary. All outputs
+are non-pool because their singleton root is ordinary. By (58.2),
+    ell_s/52 <= 4f_s/52 = f_s/13.                        (58.6)
+
+### 3.3 Case c=7
+
+Again (58.3) forces m=3 and D has four core endpoints. Since Q and D
+use eleven core vertices, M can have either:
+- five core endpoints and one ordinary endpoint, in which case p is
+  the unique mixed core-ordinary pair; or
+- four core endpoints and two ordinary endpoints, in which case p
+  is the unique ordinary-ordinary pair.
+
+A core-core p is impossible because it would make Q together with all
+six matching endpoints contain thirteen distinct core vertices.
+Thus in BOTH subcases there is exactly one eligible borrowed pair p,
+and (58.2) applies.
+
+If g_s>=1, use all 4m g_s=12g_s original ordinary exits. They are
+legal and outside every R25 pool. Hence
+    ell_s/(12g_s) <= 4f_s/(12g_s) <= f_s/3.              (58.7)
+
+It remains to handle g_s=0. There are 14 ordinary vertices distributed
+among the seven cyclic gaps between consecutive core vertices. Since
+g_s=0, every ordinary vertex has at least one core cyclic neighbor;
+therefore every gap has length at most two. The total is 14, so
+EVERY gap has exactly two ordinary vertices. In particular, each
+core vertex v is flanked by two ordinary Q-neighbors z_-,z_+, and
+the other Q-neighbor of each z_± is also ordinary.
+
+There are two matching subcases.
+
+**(a) p is ordinary-ordinary.** At each of the 14 ordinary Q roots
+z, borrow p. Both attachment patterns and both directions are legal.
+The 56 actual outputs are distinct by their physical singleton root,
+and are all outside every R25 pool. Thus
+    ell_s/56 <= 4f_s/56 = f_s/14.                        (58.8)
+
+**(b) p is mixed.** Fix an actual positive-loss pool root v of this
+old row. Its selected support is one of the four original induced
+core C5 supports T,U,V,W, and D is the four other vertices of that
+support. Because the support is an induced C5, v has exactly two
+F-neighbors a_1,a_2 in D. They are distinct. Let P_i be the core
+matching pair of D containing a_i.
+
+For each side z in {z_-,z_+}, let z' be the other cyclic Q-neighbor
+of z. By the exact two-ordinary-per-gap structure, z' is ordinary.
+For i=1,2, borrow P_i at root z and use the attachment pattern
+    v -- a_i,     z' -- (the other endpoint of P_i).
+The first edge is an actual F edge by the selected C5 support; the
+second is an actual F edge because z' is ordinary and every ordinary
+vertex is F-adjacent to every core vertex. Keep both output directions.
+This gives 2 sides * 2 actual v-to-D adjacencies * 2 directions = 8
+legal exits for this pool root v.
+
+These eight physical outputs are distinct. If a_1,a_2 lie in the
+same matching pair, the two choices are the two different attachment
+patterns; if they lie in different pairs, the retained matching differs.
+The two side roots are distinct. If the same old row has multiple
+actual positive-loss pool roots v for this D, their adjacent ordinary
+root sets are disjoint: every cyclic gap has exactly two ordinary
+vertices, one adjacent to each endpoint core vertex. Thus the 8-exit
+sets for different v do not collide.
+
+Let V_s be the set of actual pool roots of this row for the unique
+D. The R55 allocation is over all roots, so
+    sum_(v in V_s) h_D(v) <= 1.
+Each v contributes at most four actual pool outcomes and
+rho_t<=h_D(v). Therefore the ONE complete row loss satisfies
+    ell_s <= 4 f_s sum_(v in V_s) h_D(v) <= 4f_s.
+There are at least 8*|V_s| distinct safe exits. Distribute ell_s
+uniformly over their union. Since |V_s|>=1 for a positive-loss row,
+    increment per exit <= 4f_s/[8|V_s|] <= f_s/2.       (58.9)
+Every exit has an ordinary singleton and is outside every R25 pool.
+
+Combining (58.5)--(58.9), for EVERY affected long old row in the
+ordinary {4,22} profile, each restored long edge receives at most
+    alpha f_s,       alpha=1/2.                           (58.10)
+Zero-loss rows remain unchanged. Every changed row is restored by
+exactly its one combined loss, so row conservation is exact.
+
+## 4. Complete physical ordinary-column capacity
+
+At one physical ordinary-root receiver, retain the complete unchanged
+short C4 baseline C_t and complete long-circle baseline L_t, including
+every originally qualified inverse direction and its own complete W.
+The short inverse directions reconstruct all-ordinary triangles, so
+the exact R52 calculation remains
+    C_t = 2/(3m) <= 2/9.                                 (58.11)
+No pool-only exclusion is used at this receiver.
+
+For every actual long inverse, the twelve-core cross-count remains
+r<=36. At e=22,
+    A=(7e-4)/[6(e-1)] = 25/21,
+    kappa(22)=[3-36/21]/A = 27/25 > 1.
+Thus every actual long inverse passes the ORIGINAL K>=1 gate, and
+its complete W is at least K. The complete unchanged long baseline
+obeys
+    L_t <= [2e beta_e]/kappa(22)
+         = e/[6(e-13)] = 11/27.                           (58.12)
+
+By (58.10), every arriving long increment is at most one half of its
+corresponding original normalized long edge. Summing over the SAME
+complete 2e long slots, including unchanged directions, gives
+    Delta_t <= (1/2)L_t.
+Therefore the entire physical column satisfies
+    H_t+Delta_t
+      <= C_t + (1+1/2)L_t
+      <= 2/9 + (3/2)(11/27)
+      = 5/6 < 1.                                         (58.13)
+The strict column margin is 1/6. This is one shared physical-column
+budget, not separate capacities for c=6,7,8 types or for different
+root policies.
+
+The short-circle repair of R52 section 11 still arrives only at
+core-singleton receivers. Its local algebra also remains valid at
+e=22: A=25/21 and, for m>=3,
+    (m+4)/(3A) >= 49/25 > 1,
+    1/[4(m+4)] <= 1/(12A).
+Thus the original single shared four-missing-direction reserve pays
+all short repairs exactly once. These columns have core singleton
+roots and are physically disjoint from the ordinary-root long
+receivers above.
+
+## 5. Genuine positive-loss g=0 mixed witness
+
+The mixed-pair zero-g case is realized on the exact R50+x graph.
+Take the 12 core vertices, the four satellites (20 vertices), and
+an ordinary clique O of size 41. The graph has n=73 vertices.
+
+Choose fourteen ordinary vertices o_0,...,o_13 and set
+    Q=(10,o_0,o_1,1,o_2,o_3,2,o_4,o_5,3,o_6,o_7,
+       4,o_8,o_9,5,o_10,o_11,x,o_12,o_13).
+This is an actual F-cycle of length 21: every consecutive edge is
+ordinary-ordinary or core-ordinary. Its seven core vertices are
+10,1,2,3,4,5,x, and its fourteen ordinary gaps all have length two.
+Thus g_s=0.
+
+Take the complete old matching
+    M={08,79,6a},
+where 08 and 79 are the two actual core F-edges and a is one further
+ordinary vertex. The pair p={6,a} is mixed; deleting it leaves
+D={08,79}, all-core. Use the actual directed ordinary C4
+    C4=(c_0,c_1,c_2,c_3)
+and an actual directed all-ordinary C22
+    C22=(d_0,d_1,...,d_21),
+with all displayed ordinary vertices distinct. The four satellites
+and these cycles, Q, and M partition all 73 graph vertices:
+- Q: 7 core + 14 ordinary;
+- M: 5 core + 1 ordinary;
+- C4 and C22: 26 ordinary;
+- satellites: 20 vertices.
+The core total is 12 and the ordinary total is 41.
+
+The selected support at root 10 is the actual induced C5
+    T=(0,8,7,9,10),
+with D={08,79}. Root 10 sees exactly 0 and 9 in D, the two
+cycle-neighbors in T. The R50 T allocation gives aggregate pool
+demand h=1 at T10. The four actual outputs from borrowing p={6,a}
+are legal because both Q-neighbors of 10 are ordinary.
+
+For completeness, compute the original long-row gate and complete W.
+Among the seven core vertices of Q and the five core matching endpoints
+{0,8,7,9,6}, the number r of missing F cross pairs is exactly 25
+(using the unchanged R50+x core adjacency list). Every ordinary Q
+vertex is F-adjacent to every matching endpoint. Every release vertex
+of Q has at least one ordinary cyclic neighbor, so the double-absent
+pattern count is J=0. Therefore
+    D_I=4(3*21-25)+2J=152,
+    A=25/21,
+    ORIGINAL K=COMPLETE W
+      =(3-25/21)/A = 38/25 > 1,
+    beta_Q=1/[4*21*A]=1/100,
+    f_s=beta_Q/W_s=1/152 > 0.
+This is a genuine originally qualified old row.
+
+At each of its four actual T10 pool outputs, h=1 and H_t>0
+(the old row itself contributes f_s), so rho_t=1. Hence this one
+directed old row loses exactly
+    ell_s=4f_s=1/38 > 0.
+The witness proves that the c=7, g_s=0, mixed-pair branch is real;
+it is not a vacuous case or a synthetic load vector.
+
+## 6. Compatibility, exact scope, and remaining boundary
+
+The source profile is the actual length multiset {4,22}, with the C4
+wholly in O. It is distinct from all previously sealed source profiles
+and from the core-intersecting C4 positional classes of R53/R54.
+Every I operation preserves the complete matching size and produced
+actual even-length multiset. The R52 source-union deduplication,
+R50/R51 selector and original K/complete-W gates remain unchanged.
+Every unchanged qualified direction stays in the complete H_t ledger.
+
+The e=22 result is a source-union theorem on the exact R50+x graph.
+It does not prove the arbitrary-n Narayanan conjecture.
+
+The next ordinary boundary is e=20. The current universal estimate
+using alpha=1/2 gives
+    2/9 + (3/2)*20/[6(20-13)] = 2/9+10/7 = 76/63 > 1.
+This only shows that the present scalar certificate is insufficient;
+it is not an actual overloaded column or a counterexample. The next
+task is to classify actual e=20 zero-g rows and their safe-root
+multiplicity, then exploit any remaining complete SK/SW reserve or
+a genuine legal R36 common relay. Do not mechanically enumerate
+small graphs in place of a structural proof.
+
+## 7. Formal boundary
+
+The R58 Lean contract and exact symbolic checker prove the scalar
+identities, e=22 K and baseline bounds, 5/6 complete-column estimate,
+and the four row-restoration counting inequalities under their
+explicit cardinality hypotheses. They do NOT formalize:
+- the exact R50+x graph embedding and four-support selector;
+- the fact that every active D is all-core;
+- the core-count and matching-type classification;
+- the actual root v / two F-neighbor geometry in the c=7 mixed case;
+- disjointness of the physical safe exits across pool roots;
+- R55's graph-derived allocation identity on the actual source;
+- R52/R53/R54 source-union compatibility.
+
+These are the analytic graph-level proof obligations stated in
+sections 2--6. Lean success certifies only the exact local arithmetic
+and abstract finite-set contracts, not the graph theorem or the
+arbitrary-n conjecture.
