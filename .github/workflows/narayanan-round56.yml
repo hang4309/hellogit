@@ -39,6 +39,12 @@ jobs:
           cmp --silent /tmp/narayanan-r56/symbolic_output.json audit/narayanan01/round56/symbolic_output.json
           sha256sum /tmp/narayanan-r56/symbolic_output.json
           test ! -s /tmp/narayanan-r56/symbolic_stderr.log
+          python3 audit/narayanan01/round56/verify_three_channel_pool.py > /tmp/narayanan-r56/three_channel_pool_output.json 2> /tmp/narayanan-r56/three_channel_stderr.log
+          printf '0\n' > /tmp/narayanan-r56/three_channel_exit.txt
+          cmp --silent /tmp/narayanan-r56/three_channel_pool_output.json audit/narayanan01/round56/three_channel_pool_output.json
+          sha256sum audit/narayanan01/round56/verify_three_channel_pool.py | tee /tmp/narayanan-r56/three_channel_script.sha256
+          sha256sum /tmp/narayanan-r56/three_channel_pool_output.json
+          test ! -s /tmp/narayanan-r56/three_channel_stderr.log
 
       - uses: leanprover/lean-action@v1
         with:
