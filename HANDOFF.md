@@ -96,7 +96,7 @@ promotion action was performed.
 
 # R57 evidence review and seal — 2026-12-05 (UTC+8)
 
-**R57 auxiliary result: ordinary C4 plus one actual directed C_e wholly in O, for every even e>=24.**
+**R57 auxiliary result: ordinary C4 plus one actual directed even C_e, for every even e>=24; the C4 is wholly in O.**
 The arbitrary-n Narayanan conjecture remains **OPEN**.
 
 ## Exact result
@@ -134,7 +134,7 @@ Historical R57 exact-source runs 47430932643 and 47432617726 both
 completed successfully for their respective source snapshots. They
 compiled the R57 Lean module and passed the committed symbolic checker.
 The old R57 placeholder grep was double-escaped and there was no
-#-print axioms audit; the corrected shared R56-R58 workflow now adds
+#print axioms audit; the corrected shared R56-R58 workflow now adds
 both checks. Do not infer the corrected audit from the historical runs.
 
 ---
