@@ -34,7 +34,7 @@ m, d, r, J, L = 4, 4, 4, 0, 3
 D_I = 4 * L * m - 4 * r + 2 * J
 K = sp.simplify((m + d) / (3 * A3))
 W = K
-edge_weight = sp.simplify(1 / D_I)
+edge_weight = sp.Rational(1, D_I)
 assert D_I == 32
 assert sp.simplify(edge_weight - sp.Rational(1, 32)) == 0
 assert sp.simplify(K - 8 / (3 * A3)) == 0
