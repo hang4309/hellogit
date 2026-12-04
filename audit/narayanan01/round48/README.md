@@ -5,6 +5,10 @@ First strict checkpoint, published/read back BEFORE the common proof:
 `3e3909a102abfbc13c6fb8f0ae1fb6d89b387684`.
 [Checkpoint receipt](checkpoint_readback.json) records the real ref, parent,
 tree and read-back file blobs. Proof: [ROUND48](../../../research/NARAYANAN_01_ROUND48.md).
+The reviewed proof was then published and read back at
+[`996759fae6725787a2d20fda1f70c431d61598a0`](https://github.com/hang4309/open-math-research/commit/996759fae6725787a2d20fda1f70c431d61598a0).
+[Proof receipt](proof_readback.json) binds its real parent, exact local/remote
+tree and reviewed manuscript, Lean source and independent-review blobs.
 The arbitrary-n symmetric 0/1 permanent inequality remains OPEN.
 
 ## 1. Strict mathematical result and its scope
@@ -133,15 +137,46 @@ is asserted to be a compiled Lean theorem.
 The NEW research-only workflow `narayanan-round48.yml` builds the exact new
 module, prints actual definitions/all six signatures/axioms, and verifies its
 pinned source hash. Existing research/R45/R46/R47 workflows are untouched.
-At this proof publication checkpoint, remote execution of these new bytes is
-PENDING. Local success is not remote success. The final evidence continuation
-will record the actually tested proof SHA, all run/job/step results and complete
-decoded logs after successful execution. No hypothetical run ID is supplied.
+
+All FIVE actual push runs on proof SHA
+`996759fae6725787a2d20fda1f70c431d61598a0` completed successfully. Their jobs
+and every listed step also completed successfully; actual API `head_sha` values
+were independently read back. The complete GitHub-decoded logs were fetched
+after completion and archived without reconstruction or truncation:
+
+| Workflow | Actual run | Actual job | Checked declarations | Result |
+| --- | --- | --- | --- | --- |
+| Research / original + R44 | [47296749246](https://github.com/hang4309/open-math-research/actions/runs/47296749246) | 144918063189 | 23 | success |
+| R45 row restoration | [47296749089](https://github.com/hang4309/open-math-research/actions/runs/47296749089) | 144918064127 | 1 | success |
+| R46 unequal restoration | [47296749197](https://github.com/hang4309/open-math-research/actions/runs/47296749197) | 144918063732 | 1 | success |
+| R47 matching exclusivity | [47296749156](https://github.com/hang4309/open-math-research/actions/runs/47296749156) | 144918063270 | 3 | success |
+| R48 matching conflicts | [47296749467](https://github.com/hang4309/open-math-research/actions/runs/47296749467) | 144918064840 | 6 | success |
+
+[The actual CI manifest](remote_ci/manifest.json) records run/job/step timestamps,
+all 34 observed axiom closures, and the original decoded and gzip byte lengths
+and hashes. The five complete logs are stored once as gzip files in that same
+directory. The new source's hash gate passed on the actual remote runner.
+
+This final evidence continuation adds publication/CI receipts and the final
+integrity seal, and updates only live evidence/handoff/status text. It keeps
+the reviewed manuscript SHA256
+`4a2cff7f342c5178bff925f099525848c889e5110b891f559af8c29aab0a1f5b`,
+the reviewed Lean SHA256
+`694037dd45a4348a21d17cb039ad2ef00f03ff971da9d68db7e48fd461e1badc`,
+the approved specification, all computational evidence and tested workflows
+byte-identical. Archived CI logs are bound to the explicit proof SHA above;
+they are not relabeled as execution at a later commit.
 
 Only the research branch advances. Main, CRIM, Draft PR #5, all old mathematical
 modules, old reports and old seals are protected. Existing live HANDOFF/status
 and Lake target configuration advance without rewriting historical evidence.
 
-See [REPRODUCE.md](REPRODUCE.md) for portable checks. A final round48 byte seal
-and historical R47-seal check will be recorded after the real CI archive is
-complete; a hash is an integrity claim, not a mathematical proof.
+See [REPRODUCE.md](REPRODUCE.md) for portable checks. The final round48
+[SHA256SUMS.txt](SHA256SUMS.txt) and [verify_seal.py](verify_seal.py) cover all
+new canonical evidence, verify archive mappings and the actual stored CI logs,
+and check the historical R47 seal at its published commit. All 1238 protected
+initial files retain their bytes; the only three advancing initial files are
+live HANDOFF/status and Lake target configuration. The protected remote
+refs/PR and latest all-state issue listing were re-read after proof publication;
+see [protection.json](protection.json). A byte seal is an integrity check,
+not a mathematical proof or a new numerical/Lean execution.

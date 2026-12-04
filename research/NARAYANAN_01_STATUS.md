@@ -5,6 +5,9 @@ First strict checkpoint `3e3909a102abfbc13c6fb8f0ae1fb6d89b387684` was
 committed/read back BEFORE the common proof. See [ROUND48](NARAYANAN_01_ROUND48.md),
 [HANDOFF §48](../HANDOFF.md) and [evidence](../audit/narayanan01/round48/README.md).
 The arbitrary-n symmetric 0/1 permanent inequality remains OPEN.
+Reviewed proof commit/readback: `996759fae6725787a2d20fda1f70c431d61598a0`.
+All five actual research CI runs on that SHA passed; complete logs and the
+final integrity seal are in the R48 evidence continuation.
 
 For the exact R47 carrier plus ONLY 57, complete induced-long-odd geometry is
 four core C7s and T/U/new V, plus four satellites. Every original R25 source
@@ -35,9 +38,12 @@ final 23/102,residual 79/102; two unchanged qualified directions remain.
 
 NEW Lean matching-conflict module has exactly six public theorems with
 approved generic conditions and concrete full-D certificates. Root's six
-actual target builds/all 34 declaration axiom gates passed. The actual
-fresh-object and research-CI records are maintained in the evidence index;
-local success is not called remote success. Full graph flow remains analytical.
+actual target builds/all 34 declaration axiom gates passed. The independent
+fresh-object build also passed. On the exact proof SHA, all five actual remote
+research/R45/R46/R47/R48 runs and all steps passed; their full logs independently
+record all 34 declaration closures. See the evidence index for exact run/job IDs.
+Full graph flow remains analytical; this evidence continuation does not change
+the reviewed manuscript or new Lean source.
 All issues 20–27 bodies/appends/comments were read directly; no new defect
 or newer issue. Protected sources/old evidence/branches/PR remain untouched.
 The first remaining obligation is joint actual-row/column accounting when

@@ -4,6 +4,9 @@ Research branch: `narayanan-01-20261201`. Initial actual local/remote HEAD:
 `193f84e458e65ea3d7d5cbf7a4412cb7c494f8d3`. First strict checkpoint committed
 and read back BEFORE the common proof:
 `3e3909a102abfbc13c6fb8f0ae1fb6d89b387684`. Always reread actual remote HEAD.
+The reviewed proof was then committed and read back at
+`996759fae6725787a2d20fda1f70c431d61598a0`; its five actual research CI runs
+all succeeded. This final evidence continuation archives their full logs and seal.
 
 Fixed target: arbitrary n>=1 simple undirected G, symmetric 0/1,
 per(I+Adj(G))>=H(G); directed Hamilton vertex orderings, reversal separately,
@@ -136,8 +139,12 @@ A fresh-context verifier independently recompiled public R47/new R48 to its
 own objects, excluded repo project objects, compiled a self-written exact
 interface wrapper and confirmed fresh imports with --deps: all exited 0,
 all six actual closures standard. Four advisory wrapper warnings are retained.
-Remote research-CI results are recorded separately in the evidence index;
-local execution is not called remote success.
+At proof SHA `996759fae6725787a2d20fda1f70c431d61598a0`, all FIVE actual
+research/R45/R46/R47/R48 CI runs, their jobs and every step completed successfully.
+Their complete decoded logs and actual run/job metadata are archived separately
+in `audit/narayanan01/round48/remote_ci/`: 23+1+1+3+6=34 actual declaration
+closures, all standard. See the evidence index for exact run/job IDs. This
+evidence-only continuation keeps the reviewed manuscript/new Lean bytes fixed.
 Geometry/selector/I legality/K/W/common capacity remain analytical, and the
 main conjecture is not formalized as a proved theorem.
 

@@ -62,8 +62,8 @@ This checks the original full-result hash, all seven unchanged gzip ledgers,
 byte-exact reconstruction of all three individual summaries, and the frozen
 finite-delivery manifest. It does not run new numerical cases.
 
-The completed evidence continuation adds `SHA256SUMS.txt` and `verify_seal.py`.
-Then run:
+The completed evidence continuation includes `SHA256SUMS.txt` and `verify_seal.py`.
+Run:
 
 ```sh
 python3 audit/narayanan01/round48/verify_seal.py
@@ -73,6 +73,12 @@ The seal checks exact bytes, archive mappings and real stored CI-record structur
 It also verifies the old R47 seal against its published initial commit, because
 live HANDOFF/status/Lake files have correctly advanced. It never rewrites an old
 seal or treats a historical seal as a current all-file checksum.
+
+The five archived remote CI runs all tested proof commit
+`996759fae6725787a2d20fda1f70c431d61598a0`. Their complete decoded logs are
+losslessly compressed in `remote_ci/`, with actual run/job/step results and
+raw/compressed byte hashes in its manifest. The final evidence continuation
+keeps the tested mathematical manuscript, Lean sources and workflows unchanged.
 
 The analytical proof, finite ledger, local compilation, independent object
 compilation and actual remote CI are separate evidence categories. In particular,
