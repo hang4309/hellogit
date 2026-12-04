@@ -16,10 +16,28 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Record exact R57 source and frozen Lake input
+      - name: Record exact R57 sources and frozen Lake input
         run: |
           git rev-parse HEAD
-          sha256sum Narayanan57OrdinaryC4.lean lakefile.lean
+          sha256sum Narayanan57OrdinaryC4.lean audit/narayanan01/round57/check_symbolic.py audit/narayanan01/round57/symbolic_output.json lakefile.lean
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+
+      - name: Install pinned symbolic dependency
+        run: python3 -m pip install sympy==1.14.0
+
+      - name: Execute exact committed R57 checker and byte-compare output
+        run: |
+          mkdir -p /tmp/narayanan-r57
+          python3 --version | tee /tmp/narayanan-r57/python-version.txt
+          python3 -c 'import sympy; print("SymPy", sympy.__version__)' | tee /tmp/narayanan-r57/sympy-version.txt
+          sha256sum audit/narayanan01/round57/check_symbolic.py | tee /tmp/narayanan-r57/script.sha256
+          python3 audit/narayanan01/round57/check_symbolic.py > /tmp/narayanan-r57/symbolic_output.json 2> /tmp/narayanan-r57/symbolic_stderr.log
+          cmp --silent /tmp/narayanan-r57/symbolic_output.json audit/narayanan01/round57/symbolic_output.json
+          sha256sum /tmp/narayanan-r57/symbolic_output.json
+          test ! -s /tmp/narayanan-r57/symbolic_stderr.log
 
       - uses: leanprover/lean-action@v1
         with:
@@ -31,7 +49,6 @@ jobs:
 
       - name: Reject placeholders and compile exact R57 Lean contract
         run: |
-          mkdir -p /tmp/narayanan-r57
           if grep -nE '\\b(sorry|admit)\\b' Narayanan57OrdinaryC4.lean; then
             echo 'Forbidden placeholder found' >&2
             exit 1
