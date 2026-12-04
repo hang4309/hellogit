@@ -1,0 +1,683 @@
+﻿2026-12-04T20:09:40.3939846Z Current runner version: '2.338.2'
+2026-12-04T20:09:40.3958033Z ##[group]Runner Image Provisioner
+2026-12-04T20:09:40.3958753Z Hosted Compute Agent
+2026-12-04T20:09:40.3959195Z Version: 20261111.635
+2026-12-04T20:09:40.3959675Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-04T20:09:40.3960191Z Build Date: 2026-11-11T01:49:01Z
+2026-12-04T20:09:40.3960658Z Worker ID: {9e3bd8f6-d565-4430-a773-9ea65d89a8f9}
+2026-12-04T20:09:40.3961477Z Region: us-west-2
+2026-12-04T20:09:40.3961868Z Cloud: AWS
+2026-12-04T20:09:40.3962235Z ##[endgroup]
+2026-12-04T20:09:40.3963212Z ##[group]Operating System
+2026-12-04T20:09:40.3963648Z Ubuntu
+2026-12-04T20:09:40.3964021Z 24.04.5
+2026-12-04T20:09:40.3964466Z LTS
+2026-12-04T20:09:40.3964821Z ##[endgroup]
+2026-12-04T20:09:40.3965221Z ##[group]Runner Image
+2026-12-04T20:09:40.3965627Z Image: ubuntu-24.04
+2026-12-04T20:09:40.3966034Z Version: 20261129.29.1
+2026-12-04T20:09:40.3966933Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-04T20:09:40.3968339Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-04T20:09:40.3969027Z ##[endgroup]
+2026-12-04T20:09:40.3969810Z ##[group]GITHUB_TOKEN Permissions
+2026-12-04T20:09:40.3971703Z Contents: read
+2026-12-04T20:09:40.3972137Z Metadata: read
+2026-12-04T20:09:40.3972519Z ##[endgroup]
+2026-12-04T20:09:40.3974118Z Secret source: Actions
+2026-12-04T20:09:40.3974748Z Cache mode: write
+2026-12-04T20:09:40.3975262Z Prepare workflow directory
+2026-12-04T20:09:40.4207922Z Prepare all required actions
+2026-12-04T20:09:40.4244234Z Getting action download info
+2026-12-04T20:09:40.8377105Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-04T20:09:43.0638272Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-04T20:09:43.2718739Z Download action repository 'leanprover/lean-action@v1' (SHA:ba3fdfe5c4476c925da13bf11a005ddb47e47aee)
+2026-12-04T20:09:43.4821866Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-04T20:09:43.9403824Z Getting action download info
+2026-12-04T20:09:44.0759804Z Download action repository 'actions/cache@caa296126883cff596d87d8935842f9db880ef25' (SHA:caa296126883cff596d87d8935842f9db880ef25)
+2026-12-04T20:09:44.3458776Z Complete job name: r56-independent
+2026-12-04T20:09:44.4029303Z ##[group]Run actions/checkout@v4
+2026-12-04T20:09:44.4029765Z with:
+2026-12-04T20:09:44.4030114Z   repository: hang4309/open-math-research
+2026-12-04T20:09:44.4032268Z   token: ***
+2026-12-04T20:09:44.4032527Z   ssh-strict: true
+2026-12-04T20:09:44.4032742Z   ssh-user: git
+2026-12-04T20:09:44.4032997Z   persist-credentials: true
+2026-12-04T20:09:44.4033238Z   clean: true
+2026-12-04T20:09:44.4033484Z   sparse-checkout-cone-mode: true
+2026-12-04T20:09:44.4033774Z   fetch-depth: 1
+2026-12-04T20:09:44.4033982Z   fetch-tags: false
+2026-12-04T20:09:44.4034221Z   show-progress: true
+2026-12-04T20:09:44.4034471Z   lfs: false
+2026-12-04T20:09:44.4034676Z   submodules: false
+2026-12-04T20:09:44.4034902Z   set-safe-directory: true
+2026-12-04T20:09:44.4035148Z   allow-unsafe-pr-checkout: false
+2026-12-04T20:09:44.4035543Z ##[endgroup]
+2026-12-04T20:09:49.1662837Z Syncing repository: hang4309/open-math-research
+2026-12-04T20:09:49.1664177Z ##[group]Getting Git version info
+2026-12-04T20:09:49.1664710Z Working directory is '/home/runner/work/open-math-research/open-math-research'
+2026-12-04T20:09:49.1665221Z [command]/usr/bin/git version
+2026-12-04T20:09:49.4847094Z git version 2.56.1
+2026-12-04T20:09:49.4865684Z ##[endgroup]
+2026-12-04T20:09:49.4875115Z Temporarily overriding HOME='/home/runner/work/_temp/7cd59b3d-9ee2-478c-96fb-5b223770442c' before making global git config changes
+2026-12-04T20:09:49.4876186Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T20:09:49.4879732Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-math-research/open-math-research
+2026-12-04T20:09:49.5282355Z Deleting the contents of '/home/runner/work/open-math-research/open-math-research'
+2026-12-04T20:09:49.5285446Z ##[group]Initializing the repository
+2026-12-04T20:09:49.5289463Z [command]/usr/bin/git init /home/runner/work/open-math-research/open-math-research
+2026-12-04T20:09:49.7000865Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-04T20:09:49.7001606Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-04T20:09:49.7002089Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-04T20:09:49.7002493Z hint: call:
+2026-12-04T20:09:49.7002752Z hint:
+2026-12-04T20:09:49.7003039Z hint: 	git config --global init.defaultBranch <name>
+2026-12-04T20:09:49.7003342Z hint:
+2026-12-04T20:09:49.7003631Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-04T20:09:49.7004038Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-04T20:09:49.7004396Z hint:
+2026-12-04T20:09:49.7004605Z hint: 	git branch -m <name>
+2026-12-04T20:09:49.7004865Z hint:
+2026-12-04T20:09:49.7005195Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-04T20:09:49.7013049Z Initialized empty Git repository in /home/runner/work/open-math-research/open-math-research/.git/
+2026-12-04T20:09:49.7022298Z [command]/usr/bin/git remote add origin https://github.com/hang4309/open-math-research
+2026-12-04T20:09:49.7077856Z ##[endgroup]
+2026-12-04T20:09:49.7078459Z ##[group]Disabling automatic garbage collection
+2026-12-04T20:09:49.7092035Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-04T20:09:49.7105409Z ##[endgroup]
+2026-12-04T20:09:49.7106134Z ##[group]Setting up auth
+2026-12-04T20:09:49.7110946Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T20:09:49.7137903Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T20:09:50.1215773Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T20:09:50.1242450Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T20:09:50.1396187Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T20:09:50.1421321Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T20:09:50.1572449Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-04T20:09:50.1622036Z ##[endgroup]
+2026-12-04T20:09:50.1623087Z ##[group]Fetching the repository
+2026-12-04T20:09:50.1624420Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +6c080c9d9fd4fcf7b68d9d5a83adc33582207309:refs/remotes/origin/narayanan-01-20261201
+2026-12-04T20:09:57.6174495Z From https://github.com/hang4309/open-math-research
+2026-12-04T20:09:57.6175349Z  * [new ref]         6c080c9d9fd4fcf7b68d9d5a83adc33582207309 -> origin/narayanan-01-20261201
+2026-12-04T20:09:57.6178367Z ##[endgroup]
+2026-12-04T20:09:57.6179057Z ##[group]Determining the checkout info
+2026-12-04T20:09:57.6185230Z ##[endgroup]
+2026-12-04T20:09:57.6185898Z [command]/usr/bin/git sparse-checkout disable
+2026-12-04T20:09:57.6255728Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-04T20:09:57.6280053Z ##[group]Checking out the ref
+2026-12-04T20:09:57.6291206Z [command]/usr/bin/git checkout --progress --force -B narayanan-01-20261201 refs/remotes/origin/narayanan-01-20261201
+2026-12-04T20:09:57.9972791Z Switched to a new branch 'narayanan-01-20261201'
+2026-12-04T20:09:57.9977712Z branch 'narayanan-01-20261201' set up to track 'origin/narayanan-01-20261201'.
+2026-12-04T20:09:57.9995172Z ##[endgroup]
+2026-12-04T20:09:58.0037404Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T20:09:58.0057453Z 6c080c9d9fd4fcf7b68d9d5a83adc33582207309
+2026-12-04T20:09:58.0221729Z ##[group]Run git rev-parse HEAD
+2026-12-04T20:09:58.0222214Z [36;1mgit rev-parse HEAD[0m
+2026-12-04T20:09:58.0222788Z [36;1msha256sum Narayanan56ThreeShort.lean audit/narayanan01/round56/check_symbolic.py audit/narayanan01/round56/symbolic_output.json lakefile.lean[0m
+2026-12-04T20:09:58.8943307Z shell: /usr/bin/bash -e {0}
+2026-12-04T20:09:58.8944048Z ##[endgroup]
+2026-12-04T20:09:58.9031088Z 6c080c9d9fd4fcf7b68d9d5a83adc33582207309
+2026-12-04T20:09:58.9387077Z ffaba94de6ac165e03791a308383ca328f75742337299f1326ee4272ff99ff4f  Narayanan56ThreeShort.lean
+2026-12-04T20:09:58.9388071Z 8c87d74348636187700d9ab7e17f82aea5fb0fd9d0d709719c39221ee5144897  audit/narayanan01/round56/check_symbolic.py
+2026-12-04T20:09:58.9388808Z 1d71762278cc4ebb4031c2d20c2cdaec38cdbe252005183755755865dac4938c  audit/narayanan01/round56/symbolic_output.json
+2026-12-04T20:09:58.9389342Z 1c0fcb9e55a75661c6e4c51c7e1a884fbece7cf0a5f58848b8b2d9aa85ffd527  lakefile.lean
+2026-12-04T20:09:58.9469665Z ##[group]Run actions/setup-python@v5
+2026-12-04T20:09:58.9469942Z with:
+2026-12-04T20:09:58.9470176Z   python-version: 3.13.5
+2026-12-04T20:09:58.9470406Z   check-latest: false
+2026-12-04T20:09:58.9472729Z   token: ***
+2026-12-04T20:09:58.9472955Z   update-environment: true
+2026-12-04T20:09:58.9473200Z   allow-prereleases: false
+2026-12-04T20:09:58.9473455Z   freethreaded: false
+2026-12-04T20:09:58.9473668Z ##[endgroup]
+2026-12-04T20:09:59.0514163Z ##[group]Installed versions
+2026-12-04T20:09:59.1138265Z Version 3.13.5 was not found in the local cache
+2026-12-04T20:09:59.1708906Z (node:2210) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-04T20:09:59.1709602Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-04T20:09:59.8593218Z Version 3.13.5 is available for downloading
+2026-12-04T20:09:59.8594543Z Download from "https://github.com/actions/python-versions/releases/download/3.13.5-15601068749/python-3.13.5-linux-24.04-x64.tar.gz"
+2026-12-04T20:10:01.5387762Z Extract downloaded archive
+2026-12-04T20:10:01.5493150Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/f65f5ac5-ad9c-4bdf-a802-22820a6c6f2b -f /home/runner/work/_temp/9524bcab-adac-4a85-bb4d-f44ca8cc43d7
+2026-12-04T20:10:03.3936989Z Execute installation script
+2026-12-04T20:10:03.4014301Z Check if Python hostedtoolcache folder exist...
+2026-12-04T20:10:03.4014760Z Create Python 3.13.5 folder
+2026-12-04T20:10:03.4023844Z Copy Python binaries to hostedtoolcache folder
+2026-12-04T20:10:03.6258811Z Create additional symlinks (Required for the UsePythonVersion Azure Pipelines task and the setup-python GitHub Action)
+2026-12-04T20:10:03.6288751Z Upgrading pip...
+2026-12-04T20:10:05.6132613Z Looking in links: /tmp/tmpbuk049hn
+2026-12-04T20:10:05.6150377Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.13.5/x64/lib/python3.13/site-packages (25.1.1)
+2026-12-04T20:10:06.9283097Z Collecting pip
+2026-12-04T20:10:06.9773313Z Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+2026-12-04T20:10:06.9912954Z Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+2026-12-04T20:10:07.0369734Z ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 70.8 MB/s eta 0:00:00
+2026-12-04T20:10:07.0370032Z 
+2026-12-04T20:10:07.0493393Z Installing collected packages: pip
+2026-12-04T20:10:07.0502841Z Attempting uninstall: pip
+2026-12-04T20:10:07.0514746Z Found existing installation: pip 25.1.1
+2026-12-04T20:10:07.0686640Z Uninstalling pip-25.1.1:
+2026-12-04T20:10:07.0714823Z Successfully uninstalled pip-25.1.1
+2026-12-04T20:10:07.7021925Z Successfully installed pip-26.3
+2026-12-04T20:10:07.7558781Z Create complete file
+2026-12-04T20:10:07.7586967Z Successfully set up CPython (3.13.5)
+2026-12-04T20:10:07.7588834Z ##[endgroup]
+2026-12-04T20:10:07.7720303Z ##[group]Run python3 -m pip install sympy==1.14.0
+2026-12-04T20:10:07.7720652Z [36;1mpython3 -m pip install sympy==1.14.0[0m
+2026-12-04T20:10:07.7752235Z shell: /usr/bin/bash -e {0}
+2026-12-04T20:10:07.7752509Z env:
+2026-12-04T20:10:07.7752865Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:10:07.7753276Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib/pkgconfig
+2026-12-04T20:10:07.7753668Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:10:07.7754014Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:10:07.7754347Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:10:07.7754693Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib
+2026-12-04T20:10:07.7754986Z ##[endgroup]
+2026-12-04T20:10:08.5705668Z Collecting sympy==1.14.0
+2026-12-04T20:10:08.6216417Z   Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+2026-12-04T20:10:08.6398116Z Collecting mpmath<1.4,>=1.1.0 (from sympy==1.14.0)
+2026-12-04T20:10:08.6479330Z   Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+2026-12-04T20:10:08.6599455Z Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+2026-12-04T20:10:08.7174748Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 164.1 MB/s  0:00:00
+2026-12-04T20:10:08.7250995Z Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+2026-12-04T20:10:08.7289909Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 129.9 MB/s  0:00:00
+2026-12-04T20:10:08.8220344Z Installing collected packages: mpmath, sympy
+2026-12-04T20:10:13.0900410Z 
+2026-12-04T20:10:13.0910356Z Successfully installed mpmath-1.3.0 sympy-1.14.0
+2026-12-04T20:10:13.1476388Z ##[group]Run mkdir -p /tmp/narayanan-r56
+2026-12-04T20:10:13.1476979Z [36;1mmkdir -p /tmp/narayanan-r56[0m
+2026-12-04T20:10:13.1477487Z [36;1mpython3 --version | tee /tmp/narayanan-r56/python-version.txt[0m
+2026-12-04T20:10:13.1478187Z [36;1mpython3 -c 'import sympy; print("SymPy", sympy.__version__)' | tee /tmp/narayanan-r56/sympy-version.txt[0m
+2026-12-04T20:10:13.1479101Z [36;1msha256sum audit/narayanan01/round56/check_symbolic.py | tee /tmp/narayanan-r56/script.sha256[0m
+2026-12-04T20:10:13.1480064Z [36;1mpython3 audit/narayanan01/round56/check_symbolic.py > /tmp/narayanan-r56/symbolic_output.json 2> /tmp/narayanan-r56/symbolic_stderr.log[0m
+2026-12-04T20:10:13.1481141Z [36;1mprintf '0\n' > /tmp/narayanan-r56/symbolic_exit.txt[0m
+2026-12-04T20:10:13.1481835Z [36;1mcmp --silent /tmp/narayanan-r56/symbolic_output.json audit/narayanan01/round56/symbolic_output.json[0m
+2026-12-04T20:10:13.1482521Z [36;1msha256sum /tmp/narayanan-r56/symbolic_output.json[0m
+2026-12-04T20:10:13.1483170Z [36;1mtest ! -s /tmp/narayanan-r56/symbolic_stderr.log[0m
+2026-12-04T20:10:13.1484049Z [36;1mpython3 audit/narayanan01/round56/verify_three_channel_pool.py > /tmp/narayanan-r56/three_channel_pool_output.json 2> /tmp/narayanan-r56/three_channel_stderr.log[0m
+2026-12-04T20:10:13.1485039Z [36;1mprintf '0\n' > /tmp/narayanan-r56/three_channel_exit.txt[0m
+2026-12-04T20:10:13.1485759Z [36;1mcmp --silent /tmp/narayanan-r56/three_channel_pool_output.json audit/narayanan01/round56/three_channel_pool_output.json[0m
+2026-12-04T20:10:13.1486633Z [36;1msha256sum audit/narayanan01/round56/verify_three_channel_pool.py | tee /tmp/narayanan-r56/three_channel_script.sha256[0m
+2026-12-04T20:10:13.1487157Z [36;1msha256sum /tmp/narayanan-r56/three_channel_pool_output.json[0m
+2026-12-04T20:10:13.1487530Z [36;1mtest ! -s /tmp/narayanan-r56/three_channel_stderr.log[0m
+2026-12-04T20:10:13.1517936Z shell: /usr/bin/bash -e {0}
+2026-12-04T20:10:13.1518278Z env:
+2026-12-04T20:10:13.1518566Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:10:13.1518933Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib/pkgconfig
+2026-12-04T20:10:13.1519353Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:10:13.1519689Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:10:13.1520142Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:10:13.1520491Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib
+2026-12-04T20:10:13.1520950Z ##[endgroup]
+2026-12-04T20:10:13.1588089Z Python 3.13.5
+2026-12-04T20:10:13.3462158Z SymPy 1.14.0
+2026-12-04T20:10:13.3975227Z 8c87d74348636187700d9ab7e17f82aea5fb0fd9d0d709719c39221ee5144897  audit/narayanan01/round56/check_symbolic.py
+2026-12-04T20:10:13.7910980Z 1d71762278cc4ebb4031c2d20c2cdaec38cdbe252005183755755865dac4938c  /tmp/narayanan-r56/symbolic_output.json
+2026-12-04T20:10:14.1654250Z 479f99db69d6c49a335932e808bb68e8f41b35bccaa6f3fd6961abf72ea315f6  audit/narayanan01/round56/verify_three_channel_pool.py
+2026-12-04T20:10:14.1665700Z e77a8284f8695e8f90d7102cf320a1d47afbf7ff87f8d9fcc74fb0be9c36c526  /tmp/narayanan-r56/three_channel_pool_output.json
+2026-12-04T20:10:14.1854226Z ##[group]Run leanprover/lean-action@v1
+2026-12-04T20:10:14.1854547Z with:
+2026-12-04T20:10:14.1854785Z   build: true
+2026-12-04T20:10:14.1855082Z   build-args: Narayanan54SharedCoreC4
+2026-12-04T20:10:14.1855386Z   test: false
+2026-12-04T20:10:14.1855605Z   lint: false
+2026-12-04T20:10:14.1855851Z   use-mathlib-cache: true
+2026-12-04T20:10:14.1856087Z   auto-config: true
+2026-12-04T20:10:14.1856308Z   mk_all-check: false
+2026-12-04T20:10:14.1856558Z   check-reservoir-eligibility: false
+2026-12-04T20:10:14.1856838Z   leanchecker: false
+2026-12-04T20:10:14.1857065Z   lean4checker: false
+2026-12-04T20:10:14.1857277Z   nanoda: false
+2026-12-04T20:10:14.1857484Z   nanoda-allow-sorry: true
+2026-12-04T20:10:14.1857742Z   axiom-audit: false
+2026-12-04T20:10:14.1858061Z   axiom-audit-allow: propext,Classical.choice,Quot.sound
+2026-12-04T20:10:14.1858384Z   use-github-cache: true
+2026-12-04T20:10:14.1858624Z   lake-package-directory: .
+2026-12-04T20:10:14.1858975Z   reinstall-transient-toolchain: false
+2026-12-04T20:10:14.1859231Z env:
+2026-12-04T20:10:14.1859480Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:10:14.1859872Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib/pkgconfig
+2026-12-04T20:10:14.1860236Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:10:14.1860569Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:10:14.1861127Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:10:14.1861508Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib
+2026-12-04T20:10:14.1861843Z ##[endgroup]
+2026-12-04T20:10:14.1917584Z ##[start-action display=install elan;id=__leanprover_lean-action.__run]
+2026-12-04T20:10:14.1939905Z ##[group]Run : Install Elan
+2026-12-04T20:10:14.1940181Z [36;1m: Install Elan[0m
+2026-12-04T20:10:14.1940452Z [36;1m${GITHUB_ACTION_PATH}/scripts/install_elan.sh[0m
+2026-12-04T20:10:14.1971410Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T20:10:14.1971791Z env:
+2026-12-04T20:10:14.1972070Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:10:14.1972492Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib/pkgconfig
+2026-12-04T20:10:14.1972857Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:10:14.1973193Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:10:14.1973533Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:10:14.1973887Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib
+2026-12-04T20:10:14.1974451Z ##[endgroup]
+2026-12-04T20:10:14.2033909Z ##[group]Elan Installation Output
+2026-12-04T20:10:14.3004873Z info: downloading installer
+2026-12-04T20:10:15.2577648Z info: downloading https://releases.lean-lang.org/lean4/v4.36.0/lean-4.36.0-linux.tar.zst
+2026-12-04T20:10:23.2743075Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.36.0
+2026-12-04T20:10:29.8749462Z Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2026-12-04T20:10:29.9144657Z Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+2026-12-04T20:10:29.9173995Z ##[endgroup]
+2026-12-04T20:10:29.9174234Z 
+2026-12-04T20:10:29.9193113Z ##[end-action id=__leanprover_lean-action.__run;outcome=success;conclusion=success;duration_ms=15727]
+2026-12-04T20:10:29.9197325Z ##[start-action display=Run actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25;id=__leanprover_lean-action.cache-restore]
+2026-12-04T20:10:30.1238659Z ##[group]Run actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+2026-12-04T20:10:30.1239007Z with:
+2026-12-04T20:10:30.1239217Z   path: ./.lake
+2026-12-04T20:10:30.1239933Z   key: lake-Linux-X64-f1af3c079dde05193ce999583ed74e58e2896e972355cd12e94ff826c8baeda6-2c0ad9fd8b55c03e39a13f8920031b303fb84ba44ad87f6853a94bcd8a1721cd-6c080c9d9fd4fcf7b68d9d5a83adc33582207309
+2026-12-04T20:10:30.1241454Z   restore-keys: lake-Linux-X64-f1af3c079dde05193ce999583ed74e58e2896e972355cd12e94ff826c8baeda6-2c0ad9fd8b55c03e39a13f8920031b303fb84ba44ad87f6853a94bcd8a1721cd
+2026-12-04T20:10:30.1242360Z   enableCrossOsArchive: false
+2026-12-04T20:10:30.1242687Z   fail-on-cache-miss: false
+2026-12-04T20:10:30.1242985Z   lookup-only: false
+2026-12-04T20:10:30.1243294Z env:
+2026-12-04T20:10:30.1243607Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:10:30.1244059Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib/pkgconfig
+2026-12-04T20:10:30.1244417Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:10:30.1244762Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:10:30.1245223Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:10:30.1245558Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib
+2026-12-04T20:10:30.1245860Z ##[endgroup]
+2026-12-04T20:10:30.5095736Z Cache hit for restore-key: lake-Linux-X64-f1af3c079dde05193ce999583ed74e58e2896e972355cd12e94ff826c8baeda6-2c0ad9fd8b55c03e39a13f8920031b303fb84ba44ad87f6853a94bcd8a1721cd-1e91f6c4c081a525a70f4b739aa7023980f387f5
+2026-12-04T20:10:31.9272419Z Received 0 of 2101287657 (0.0%), 0.0 MBs/sec
+2026-12-04T20:10:32.9272905Z Received 92274688 of 2101287657 (4.4%), 44.0 MBs/sec
+2026-12-04T20:10:33.9273793Z Received 197132288 of 2101287657 (9.4%), 62.7 MBs/sec
+2026-12-04T20:10:34.9277975Z Received 297795584 of 2101287657 (14.2%), 71.0 MBs/sec
+2026-12-04T20:10:35.9283234Z Received 402653184 of 2101287657 (19.2%), 76.8 MBs/sec
+2026-12-04T20:10:36.9292785Z Received 507510784 of 2101287657 (24.2%), 80.6 MBs/sec
+2026-12-04T20:10:37.9284834Z Received 591396864 of 2101287657 (28.1%), 80.5 MBs/sec
+2026-12-04T20:10:38.9295621Z Received 671088640 of 2101287657 (31.9%), 80.0 MBs/sec
+2026-12-04T20:10:39.9342703Z Received 754974720 of 2101287657 (35.9%), 80.0 MBs/sec
+2026-12-04T20:10:40.9307381Z Received 834666496 of 2101287657 (39.7%), 79.6 MBs/sec
+2026-12-04T20:10:41.9554793Z Received 939524096 of 2101287657 (44.7%), 81.2 MBs/sec
+2026-12-04T20:10:42.9565614Z Received 1010827264 of 2101287657 (48.1%), 80.1 MBs/sec
+2026-12-04T20:10:43.9574765Z Received 1073741824 of 2101287657 (51.1%), 78.6 MBs/sec
+2026-12-04T20:10:44.9571401Z Received 1157627904 of 2101287657 (55.1%), 78.7 MBs/sec
+2026-12-04T20:10:45.9565720Z Received 1207959552 of 2101287657 (57.5%), 76.6 MBs/sec
+2026-12-04T20:10:46.9573671Z Received 1296039936 of 2101287657 (61.7%), 77.1 MBs/sec
+2026-12-04T20:10:47.9569731Z Received 1371537408 of 2101287657 (65.3%), 76.8 MBs/sec
+2026-12-04T20:10:48.9565717Z Received 1455423488 of 2101287657 (69.3%), 77.0 MBs/sec
+2026-12-04T20:10:49.9563284Z Received 1505755136 of 2101287657 (71.7%), 75.5 MBs/sec
+2026-12-04T20:10:50.9565516Z Received 1589641216 of 2101287657 (75.7%), 75.7 MBs/sec
+2026-12-04T20:10:51.9578205Z Received 1639972864 of 2101287657 (78.0%), 74.4 MBs/sec
+2026-12-04T20:10:52.9603280Z Received 1723858944 of 2101287657 (82.0%), 74.6 MBs/sec
+2026-12-04T20:10:53.9595519Z Received 1782579200 of 2101287657 (84.8%), 73.8 MBs/sec
+2026-12-04T20:10:54.9606655Z Received 1858076672 of 2101287657 (88.4%), 73.7 MBs/sec
+2026-12-04T20:10:55.9610283Z Received 1920991232 of 2101287657 (91.4%), 73.2 MBs/sec
+2026-12-04T20:10:56.9641515Z Received 2004877312 of 2101287657 (95.4%), 73.4 MBs/sec
+2026-12-04T20:10:57.9608473Z Received 2051014656 of 2101287657 (97.6%), 72.4 MBs/sec
+2026-12-04T20:10:58.8338119Z Received 2101287657 of 2101287657 (100.0%), 71.8 MBs/sec
+2026-12-04T20:10:58.8338818Z Cache Size: ~2004 MB (2101287657 B)
+2026-12-04T20:10:58.8415195Z [command]/usr/bin/tar -xf /home/runner/work/_temp/d3e6fc29-404d-4980-a2dd-983af3692d47/cache.tzst -P -C /home/runner/work/open-math-research/open-math-research --use-compress-program unzstd
+2026-12-04T20:11:28.4731271Z Cache restored successfully
+2026-12-04T20:11:28.9190600Z Cache restored from key: lake-Linux-X64-f1af3c079dde05193ce999583ed74e58e2896e972355cd12e94ff826c8baeda6-2c0ad9fd8b55c03e39a13f8920031b303fb84ba44ad87f6853a94bcd8a1721cd-1e91f6c4c081a525a70f4b739aa7023980f387f5
+2026-12-04T20:11:28.9324890Z ##[end-action id=__leanprover_lean-action.cache-restore;outcome=success;conclusion=success;duration_ms=59012]
+2026-12-04T20:11:28.9331541Z ##[start-action display=configure `lean-action`;id=__leanprover_lean-action.config]
+2026-12-04T20:11:28.9361729Z ##[group]Run : Configure Lean Action
+2026-12-04T20:11:28.9362106Z [36;1m: Configure Lean Action[0m
+2026-12-04T20:11:28.9362412Z [36;1m${GITHUB_ACTION_PATH}/scripts/config.sh[0m
+2026-12-04T20:11:28.9446009Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T20:11:28.9446411Z env:
+2026-12-04T20:11:28.9446689Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:11:28.9447080Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib/pkgconfig
+2026-12-04T20:11:28.9447532Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:11:28.9447869Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:11:28.9448526Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:11:28.9448913Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib
+2026-12-04T20:11:28.9449233Z   AUTO_CONFIG: true
+2026-12-04T20:11:28.9449471Z   BUILD: true
+2026-12-04T20:11:28.9449677Z   TEST: false
+2026-12-04T20:11:28.9449891Z   LINT: false
+2026-12-04T20:11:28.9450114Z ##[endgroup]
+2026-12-04T20:11:28.9651528Z ##[group]Configure lean-action
+2026-12-04T20:11:28.9697000Z build: true -> will run lake build
+2026-12-04T20:11:28.9697395Z auto-config: true
+2026-12-04T20:11:28.9697682Z     -> will run lake build
+2026-12-04T20:11:28.9698072Z test: false -> will not run lake test
+2026-12-04T20:11:28.9698431Z lint: false -> will not run lake lint
+2026-12-04T20:11:28.9706900Z ##[end-action id=__leanprover_lean-action.config;outcome=success;conclusion=success;duration_ms=37]
+2026-12-04T20:11:28.9709114Z ##[start-action display=reinstall transient toolchain;id=__leanprover_lean-action.__run_2]
+2026-12-04T20:11:28.9715648Z ##[end-action id=__leanprover_lean-action.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-04T20:11:28.9718258Z ##[start-action display=ensure all files are imported;id=__leanprover_lean-action.mk_all]
+2026-12-04T20:11:28.9722040Z ##[end-action id=__leanprover_lean-action.mk_all;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-04T20:11:28.9723764Z ##[start-action display=detect mathlib;id=__leanprover_lean-action.detect-mathlib]
+2026-12-04T20:11:28.9726955Z ##[end-action id=__leanprover_lean-action.detect-mathlib;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-04T20:11:28.9728549Z ##[start-action display=get mathlib cache;id=__leanprover_lean-action.__run_3]
+2026-12-04T20:11:28.9851065Z ##[group]Run : Get Mathlib Cache
+2026-12-04T20:11:28.9851523Z [36;1m: Get Mathlib Cache[0m
+2026-12-04T20:11:28.9851797Z [36;1mecho "::group::Mathlib Cache"[0m
+2026-12-04T20:11:28.9852158Z [36;1m# Use cache.mathlib.org unless the workflow sets `MATHLIB_CACHE_GET_URL`.[0m
+2026-12-04T20:11:28.9852682Z [36;1m# The cache client reads an empty value as a URL, so unset it to get the client's default.[0m
+2026-12-04T20:11:28.9853179Z [36;1mif [ -z "${MATHLIB_CACHE_GET_URL+x}" ]; then[0m
+2026-12-04T20:11:28.9853887Z [36;1m  export MATHLIB_CACHE_GET_URL="https://cache.mathlib.org/mathlib4"[0m
+2026-12-04T20:11:28.9854292Z [36;1melif [ -z "$MATHLIB_CACHE_GET_URL" ]; then[0m
+2026-12-04T20:11:28.9854592Z [36;1m  unset MATHLIB_CACHE_GET_URL[0m
+2026-12-04T20:11:28.9854843Z [36;1mfi[0m
+2026-12-04T20:11:28.9855226Z [36;1mlake exe cache get[0m
+2026-12-04T20:11:28.9855596Z [36;1mecho "::endgroup::"[0m
+2026-12-04T20:11:28.9855830Z [36;1mecho[0m
+2026-12-04T20:11:28.9883766Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T20:11:28.9884231Z env:
+2026-12-04T20:11:28.9884579Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:11:28.9885251Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib/pkgconfig
+2026-12-04T20:11:28.9885708Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:11:28.9886154Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:11:28.9886540Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:11:28.9886898Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib
+2026-12-04T20:11:28.9887229Z ##[endgroup]
+2026-12-04T20:11:28.9954648Z ##[group]Mathlib Cache
+2026-12-04T20:11:31.8776829Z Current branch: HEAD
+2026-12-04T20:11:31.8777358Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-04T20:11:31.8778271Z Attempting to download 9117 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4
+2026-12-04T20:11:31.9776912Z 
+2026-12-04T20:11:32.0779329Z Downloaded: 19 file(s) [attempted 19/9117 = 0%, 248 KB/s]
+2026-12-04T20:11:32.1805831Z Downloaded: 212 file(s) [attempted 212/9117 = 2%, 8920 KB/s]
+2026-12-04T20:11:32.2824074Z Downloaded: 397 file(s) [attempted 397/9117 = 4%, 887 KB/s]
+2026-12-04T20:11:32.3823340Z Downloaded: 491 file(s) [attempted 491/9117 = 5%, 187 KB/s]
+2026-12-04T20:11:32.4824083Z Downloaded: 668 file(s) [attempted 668/9117 = 7%, 3063 KB/s]
+2026-12-04T20:11:32.5832894Z Downloaded: 847 file(s) [attempted 847/9117 = 9%, 567 KB/s]
+2026-12-04T20:11:32.6825765Z Downloaded: 1010 file(s) [attempted 1010/9117 = 11%, 104 KB/s]
+2026-12-04T20:11:32.7825990Z Downloaded: 1205 file(s) [attempted 1205/9117 = 13%, 2938 KB/s]
+2026-12-04T20:11:32.8863244Z Downloaded: 1405 file(s) [attempted 1405/9117 = 15%, 1585 KB/s]
+2026-12-04T20:11:32.9888612Z Downloaded: 1602 file(s) [attempted 1602/9117 = 17%, 715 KB/s]
+2026-12-04T20:11:33.0947161Z Downloaded: 1779 file(s) [attempted 1779/9117 = 19%, 447 KB/s]
+2026-12-04T20:11:33.1955085Z Downloaded: 1896 file(s) [attempted 1896/9117 = 20%, 669 KB/s]
+2026-12-04T20:11:33.2959969Z Downloaded: 1969 file(s) [attempted 1969/9117 = 21%, 2850 KB/s]
+2026-12-04T20:11:33.3963864Z Downloaded: 2134 file(s) [attempted 2134/9117 = 23%, 306 KB/s]
+2026-12-04T20:11:33.4966168Z Downloaded: 2311 file(s) [attempted 2311/9117 = 25%, 1665 KB/s]
+2026-12-04T20:11:33.5965485Z Downloaded: 2510 file(s) [attempted 2510/9117 = 27%, 4881 KB/s]
+2026-12-04T20:11:33.6966294Z Downloaded: 2701 file(s) [attempted 2701/9117 = 29%, 110 KB/s]
+2026-12-04T20:11:33.7965952Z Downloaded: 2911 file(s) [attempted 2911/9117 = 31%, 657 KB/s]
+2026-12-04T20:11:33.9112506Z Downloaded: 3108 file(s) [attempted 3108/9117 = 34%, 193 KB/s]
+2026-12-04T20:11:34.0107395Z Downloaded: 3268 file(s) [attempted 3268/9117 = 35%, 3628 KB/s]
+2026-12-04T20:11:34.1108983Z Downloaded: 3451 file(s) [attempted 3451/9117 = 37%, 1355 KB/s]
+2026-12-04T20:11:34.2107845Z Downloaded: 3658 file(s) [attempted 3658/9117 = 40%, 1041 KB/s]
+2026-12-04T20:11:34.3104335Z Downloaded: 3849 file(s) [attempted 3849/9117 = 42%, 926 KB/s]
+2026-12-04T20:11:34.4103541Z Downloaded: 4028 file(s) [attempted 4028/9117 = 44%, 3379 KB/s]
+2026-12-04T20:11:34.5117892Z Downloaded: 4217 file(s) [attempted 4217/9117 = 46%, 4747 KB/s]
+2026-12-04T20:11:34.6117375Z Downloaded: 4397 file(s) [attempted 4397/9117 = 48%, 1832 KB/s]
+2026-12-04T20:11:34.7118050Z Downloaded: 4566 file(s) [attempted 4566/9117 = 50%, 230 KB/s]
+2026-12-04T20:11:34.8113883Z Downloaded: 4677 file(s) [attempted 4677/9117 = 51%, 338 KB/s]
+2026-12-04T20:11:34.9114587Z Downloaded: 4832 file(s) [attempted 4832/9117 = 52%, 4055 KB/s]
+2026-12-04T20:11:35.0113053Z Downloaded: 5026 file(s) [attempted 5026/9117 = 55%, 6682 KB/s]
+2026-12-04T20:11:35.1135594Z Downloaded: 5218 file(s) [attempted 5218/9117 = 57%, 1207 KB/s]
+2026-12-04T20:11:35.2157173Z Downloaded: 5417 file(s) [attempted 5417/9117 = 59%, 2614 KB/s]
+2026-12-04T20:11:35.3157438Z Downloaded: 5604 file(s) [attempted 5604/9117 = 61%, 542 KB/s]
+2026-12-04T20:11:35.4154129Z Downloaded: 5797 file(s) [attempted 5797/9117 = 63%, 1822 KB/s]
+2026-12-04T20:11:35.5214304Z Downloaded: 5995 file(s) [attempted 5995/9117 = 65%, 1740 KB/s]
+2026-12-04T20:11:35.6217735Z Downloaded: 6117 file(s) [attempted 6117/9117 = 67%, 5082 KB/s]
+2026-12-04T20:11:35.7231624Z Downloaded: 6283 file(s) [attempted 6283/9117 = 68%, 502 KB/s]
+2026-12-04T20:11:35.8231554Z Downloaded: 6476 file(s) [attempted 6476/9117 = 71%, 2914 KB/s]
+2026-12-04T20:11:35.9228682Z Downloaded: 6663 file(s) [attempted 6663/9117 = 73%, 961 KB/s]
+2026-12-04T20:11:36.0223402Z Downloaded: 6841 file(s) [attempted 6841/9117 = 75%, 2852 KB/s]
+2026-12-04T20:11:36.1230916Z Downloaded: 7042 file(s) [attempted 7042/9117 = 77%, 3597 KB/s]
+2026-12-04T20:11:36.2251909Z Downloaded: 7232 file(s) [attempted 7232/9117 = 79%, 696 KB/s]
+2026-12-04T20:11:36.3244903Z Downloaded: 7416 file(s) [attempted 7416/9117 = 81%, 1782 KB/s]
+2026-12-04T20:11:36.4278410Z Downloaded: 7555 file(s) [attempted 7555/9117 = 82%, 115 KB/s]
+2026-12-04T20:11:36.5282313Z Downloaded: 7664 file(s) [attempted 7664/9117 = 84%, 5651 KB/s]
+2026-12-04T20:11:36.6276194Z Downloaded: 7834 file(s) [attempted 7834/9117 = 85%, 391 KB/s]
+2026-12-04T20:11:36.7285725Z Downloaded: 8012 file(s) [attempted 8012/9117 = 87%, 1895 KB/s]
+2026-12-04T20:11:36.8283103Z Downloaded: 8213 file(s) [attempted 8213/9117 = 90%, 2020 KB/s]
+2026-12-04T20:11:36.9287634Z Downloaded: 8413 file(s) [attempted 8413/9117 = 92%, 1560 KB/s]
+2026-12-04T20:11:37.0283453Z Downloaded: 8612 file(s) [attempted 8612/9117 = 94%, 1828 KB/s]
+2026-12-04T20:11:37.1285974Z Downloaded: 8788 file(s) [attempted 8788/9117 = 96%, 493 KB/s]
+2026-12-04T20:11:37.2345024Z Downloaded: 8978 file(s) [attempted 8978/9117 = 98%, 273 KB/s]
+2026-12-04T20:11:37.2534390Z Downloaded: 9065 file(s) [attempted 9065/9117 = 99%, 99 KB/s]
+2026-12-04T20:11:37.2534811Z Downloaded: 9117 file(s) [attempted 9117/9117 = 100%, 99 KB/s]
+2026-12-04T20:11:37.2555780Z Still decompressing downloaded files...
+2026-12-04T20:11:37.6193573Z Decompressed 9117 file(s)
+2026-12-04T20:11:37.6194249Z Already decompressed 9117 file(s)
+2026-12-04T20:11:37.6452046Z ##[endgroup]
+2026-12-04T20:11:37.6452360Z 
+2026-12-04T20:11:37.6463478Z ##[end-action id=__leanprover_lean-action.__run_3;outcome=success;conclusion=success;duration_ms=8673]
+2026-12-04T20:11:37.6475632Z ##[start-action display=build hang4309/open-math-research;id=__leanprover_lean-action.build]
+2026-12-04T20:11:37.6493734Z ##[group]Run : Lake Build
+2026-12-04T20:11:37.6494054Z [36;1m: Lake Build[0m
+2026-12-04T20:11:37.6494319Z [36;1m${GITHUB_ACTION_PATH}/scripts/lake_build.sh[0m
+2026-12-04T20:11:37.6523905Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T20:11:37.6524697Z env:
+2026-12-04T20:11:37.6524972Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:11:37.6525349Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib/pkgconfig
+2026-12-04T20:11:37.6525759Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:11:37.6526086Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:11:37.6526457Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:11:37.6526803Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib
+2026-12-04T20:11:37.6527157Z   BUILD_ARGS: Narayanan54SharedCoreC4
+2026-12-04T20:11:37.6527418Z ##[endgroup]
+2026-12-04T20:11:37.6592271Z ##[group]Lake Build Output
+2026-12-04T20:11:38.7614659Z ⚠ [6370/6380] Replayed Narayanan50CoupledRestoration
+2026-12-04T20:11:38.7615542Z warning: Narayanan50CoupledRestoration.lean: imports `Mathlib.Algebra.Order.BigOperators.Group.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T20:11:38.7617514Z warning: Narayanan50CoupledRestoration.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Piecewise` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T20:11:38.7618673Z warning: Narayanan50CoupledRestoration.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T20:11:38.7619732Z warning: Narayanan50CoupledRestoration.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T20:11:38.7620550Z ⚠ [6371/6380] Ran Narayanan50CoupledRestoration:irArts
+2026-12-04T20:11:38.7621747Z warning: Narayanan50CoupledRestoration.lean: imports `Mathlib.Algebra.Order.BigOperators.Group.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T20:11:38.7623378Z warning: Narayanan50CoupledRestoration.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Piecewise` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T20:11:38.7624634Z warning: Narayanan50CoupledRestoration.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T20:11:38.7625575Z warning: Narayanan50CoupledRestoration.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T20:11:38.7626273Z ⚠ [6372/6380] Replayed Narayanan51ShiftedRoot
+2026-12-04T20:11:38.7626955Z warning: Narayanan51ShiftedRoot.lean: imports `Mathlib.Data.ZMod.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T20:11:38.7627863Z warning: Narayanan51ShiftedRoot.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T20:11:38.7628844Z warning: Narayanan51ShiftedRoot.lean: imports `Mathlib.Algebra.BigOperators.Field` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T20:11:38.7629520Z ⚠ [6373/6380] Ran Narayanan51ShiftedRoot:irArts
+2026-12-04T20:11:38.7630176Z warning: Narayanan51ShiftedRoot.lean: imports `Mathlib.Data.ZMod.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T20:11:38.7631399Z warning: Narayanan51ShiftedRoot.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T20:11:38.7632605Z warning: Narayanan51ShiftedRoot.lean: imports `Mathlib.Algebra.BigOperators.Field` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-04T20:11:38.7633331Z ⚠ [6376/6380] Replayed Narayanan53CoreC4
+2026-12-04T20:11:38.7633734Z warning: Narayanan53CoreC4.lean:119:5: Variable name `hr0` is not explicitly referenced.
+2026-12-04T20:11:38.7634006Z 
+2026-12-04T20:11:38.7634357Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-04T20:11:38.7634828Z   [apply] _hr0
+2026-12-04T20:11:38.7634968Z 
+2026-12-04T20:11:38.7635186Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-04T20:11:38.7636067Z warning: Narayanan53CoreC4.lean:214:5: Variable name `hδ` is not explicitly referenced.
+2026-12-04T20:11:38.7636436Z 
+2026-12-04T20:11:38.7636741Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-04T20:11:38.7637259Z   [apply] _hδ
+2026-12-04T20:11:38.7637364Z 
+2026-12-04T20:11:38.7637550Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-04T20:11:38.7638014Z warning: Narayanan53CoreC4.lean:388:5: Variable name `hr0` is not explicitly referenced.
+2026-12-04T20:11:38.7638283Z 
+2026-12-04T20:11:38.7638571Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-04T20:11:38.7639073Z   [apply] _hr0
+2026-12-04T20:11:38.7639177Z 
+2026-12-04T20:11:38.7639421Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-04T20:11:38.7639905Z warning: Narayanan53CoreC4.lean:402:5: Variable name `hδ` is not explicitly referenced.
+2026-12-04T20:11:38.7640209Z 
+2026-12-04T20:11:38.7640520Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-04T20:11:38.7641158Z   [apply] _hδ
+2026-12-04T20:11:38.7641293Z 
+2026-12-04T20:11:38.7641469Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-04T20:11:38.7641890Z ⚠ [6378/6380] Replayed Narayanan54SharedCoreC4
+2026-12-04T20:11:38.7642337Z warning: Narayanan54SharedCoreC4.lean:214:5: Variable name `hδ` is not explicitly referenced.
+2026-12-04T20:11:38.7642637Z 
+2026-12-04T20:11:38.7642926Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-04T20:11:38.7643406Z   [apply] _hδ
+2026-12-04T20:11:38.7643542Z 
+2026-12-04T20:11:38.7643744Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-04T20:11:38.7644212Z warning: Narayanan54SharedCoreC4.lean:273:19: Variable name `hm` is not explicitly referenced.
+2026-12-04T20:11:38.7644499Z 
+2026-12-04T20:11:38.7644804Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-04T20:11:38.7645284Z   [apply] _hm
+2026-12-04T20:11:38.7645402Z 
+2026-12-04T20:11:38.7645584Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-04T20:11:38.7646063Z warning: Narayanan54SharedCoreC4.lean:301:5: Variable name `hr0` is not explicitly referenced.
+2026-12-04T20:11:38.7646353Z 
+2026-12-04T20:11:38.7646663Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-04T20:11:38.7647136Z   [apply] _hr0
+2026-12-04T20:11:38.7647269Z 
+2026-12-04T20:11:38.7647436Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-04T20:11:38.7647935Z warning: Narayanan54SharedCoreC4.lean:326:5: Variable name `hr0` is not explicitly referenced.
+2026-12-04T20:11:38.7648210Z 
+2026-12-04T20:11:38.7648521Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-04T20:11:38.7648974Z   [apply] _hr0
+2026-12-04T20:11:38.7649103Z 
+2026-12-04T20:11:38.7649305Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-04T20:11:38.7649782Z warning: Narayanan54SharedCoreC4.lean:523:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-04T20:11:38.7650055Z 
+2026-12-04T20:11:38.7650180Z Hint: Replace the deprecated name:
+2026-12-04T20:11:38.7650513Z   i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-04T20:11:38.7651067Z warning: Narayanan54SharedCoreC4.lean:531:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-04T20:11:38.7651362Z 
+2026-12-04T20:11:38.7651494Z Hint: Replace the deprecated name:
+2026-12-04T20:11:38.7651859Z   i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-04T20:11:38.7652279Z warning: Narayanan54SharedCoreC4.lean:540:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-04T20:11:38.7652551Z 
+2026-12-04T20:11:38.7652670Z Hint: Replace the deprecated name:
+2026-12-04T20:11:38.7652935Z   i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-04T20:11:38.7653347Z warning: Narayanan54SharedCoreC4.lean:544:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-04T20:11:38.7653653Z 
+2026-12-04T20:11:38.7653770Z Hint: Replace the deprecated name:
+2026-12-04T20:11:38.7654068Z   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+2026-12-04T20:11:38.7654449Z warning: Narayanan54SharedCoreC4.lean:551:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-04T20:11:38.7654784Z 
+2026-12-04T20:11:38.7654902Z Hint: Replace the deprecated name:
+2026-12-04T20:11:38.7655268Z   i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-04T20:11:38.7655645Z warning: Narayanan54SharedCoreC4.lean:555:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-04T20:11:38.7655953Z 
+2026-12-04T20:11:38.7656078Z Hint: Replace the deprecated name:
+2026-12-04T20:11:38.7656368Z   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+2026-12-04T20:11:38.7656747Z warning: Narayanan54SharedCoreC4.lean:446:32: Variable name `heta` is not explicitly referenced.
+2026-12-04T20:11:38.7657067Z 
+2026-12-04T20:11:38.7657381Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-04T20:11:38.7657818Z   [apply] _heta
+2026-12-04T20:11:38.7657974Z 
+2026-12-04T20:11:38.7658143Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-04T20:11:38.7658606Z warning: Narayanan54SharedCoreC4.lean:571:5: Variable name `hKshort` is not explicitly referenced.
+2026-12-04T20:11:38.7658897Z 
+2026-12-04T20:11:38.7659250Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-04T20:11:38.7659701Z   [apply] _hKshort
+2026-12-04T20:11:38.7659838Z 
+2026-12-04T20:11:38.7659988Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-04T20:11:38.7660495Z warning: Narayanan54SharedCoreC4.lean:1109:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-04T20:11:38.7660905Z 
+2026-12-04T20:11:38.7661032Z Hint: Replace the deprecated name:
+2026-12-04T20:11:38.7661353Z   i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-04T20:11:38.7661807Z warning: Narayanan54SharedCoreC4.lean:962:5: Variable name `hδ` is not explicitly referenced.
+2026-12-04T20:11:38.7662074Z 
+2026-12-04T20:11:38.7662385Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-04T20:11:38.7662981Z   [apply] _hδ
+2026-12-04T20:11:38.7663121Z 
+2026-12-04T20:11:38.7663291Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-04T20:11:38.7663884Z warning: Narayanan54SharedCoreC4.lean:963:5: Variable name `hδoutside` is not explicitly referenced.
+2026-12-04T20:11:38.7664160Z 
+2026-12-04T20:11:38.7664476Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-04T20:11:38.7664956Z   [apply] _hδoutside
+2026-12-04T20:11:38.7665116Z 
+2026-12-04T20:11:38.7665308Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-04T20:11:38.8684324Z Build completed successfully (6380 jobs).
+2026-12-04T20:11:38.8914070Z ##[endgroup]
+2026-12-04T20:11:38.8914248Z 
+2026-12-04T20:11:38.8922705Z ##[end-action id=__leanprover_lean-action.build;outcome=success;conclusion=success;duration_ms=1244]
+2026-12-04T20:11:38.8927269Z ##[start-action display=test hang4309/open-math-research;id=__leanprover_lean-action.test]
+2026-12-04T20:11:38.8931940Z ##[end-action id=__leanprover_lean-action.test;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-04T20:11:38.8935227Z ##[start-action display=lint hang4309/open-math-research;id=__leanprover_lean-action.lint]
+2026-12-04T20:11:38.8939271Z ##[end-action id=__leanprover_lean-action.lint;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-04T20:11:38.8941423Z ##[start-action display=Run actions/cache/save@caa296126883cff596d87d8935842f9db880ef25;id=__leanprover_lean-action.__actions_cache]
+2026-12-04T20:11:38.9862700Z ##[group]Run actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+2026-12-04T20:11:38.9863051Z with:
+2026-12-04T20:11:38.9863263Z   path: ./.lake
+2026-12-04T20:11:38.9863957Z   key: lake-Linux-X64-f1af3c079dde05193ce999583ed74e58e2896e972355cd12e94ff826c8baeda6-2c0ad9fd8b55c03e39a13f8920031b303fb84ba44ad87f6853a94bcd8a1721cd-6c080c9d9fd4fcf7b68d9d5a83adc33582207309
+2026-12-04T20:11:38.9864686Z   enableCrossOsArchive: false
+2026-12-04T20:11:38.9865053Z env:
+2026-12-04T20:11:38.9865324Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:11:38.9865739Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib/pkgconfig
+2026-12-04T20:11:38.9866109Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:11:38.9866444Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:11:38.9866786Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:11:38.9867167Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib
+2026-12-04T20:11:38.9867465Z ##[endgroup]
+2026-12-04T20:11:39.1009011Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/open-math-research/open-math-research --files-from manifest.txt --use-compress-program zstdmt
+2026-12-04T20:11:53.6252272Z Failed to save: Unable to reserve cache with key lake-Linux-X64-f1af3c079dde05193ce999583ed74e58e2896e972355cd12e94ff826c8baeda6-2c0ad9fd8b55c03e39a13f8920031b303fb84ba44ad87f6853a94bcd8a1721cd-6c080c9d9fd4fcf7b68d9d5a83adc33582207309, another job may be creating this cache.
+2026-12-04T20:11:53.7399436Z ##[end-action id=__leanprover_lean-action.__actions_cache;outcome=success;conclusion=success;duration_ms=14845]
+2026-12-04T20:11:53.7404507Z ##[start-action display=check reservoir eligibility;id=__leanprover_lean-action.__run_4]
+2026-12-04T20:11:53.7409065Z ##[end-action id=__leanprover_lean-action.__run_4;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-04T20:11:53.7411186Z ##[start-action display=check environment with leanchecker;id=__leanprover_lean-action.__run_5]
+2026-12-04T20:11:53.7414401Z ##[end-action id=__leanprover_lean-action.__run_5;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-04T20:11:53.7415821Z ##[start-action display=check environment with nanoda;id=__leanprover_lean-action.nanoda]
+2026-12-04T20:11:53.7417851Z ##[end-action id=__leanprover_lean-action.nanoda;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-04T20:11:53.7419311Z ##[start-action display=audit axioms with axiom-audit;id=__leanprover_lean-action.axiom-audit]
+2026-12-04T20:11:53.7421616Z ##[end-action id=__leanprover_lean-action.axiom-audit;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-04T20:11:53.7469644Z ##[group]Run if grep -nE '\b(sorry|admit)\b' Narayanan56ThreeShort.lean; then
+2026-12-04T20:11:53.7470030Z [36;1mif grep -nE '\b(sorry|admit)\b' Narayanan56ThreeShort.lean; then[0m
+2026-12-04T20:11:53.7470311Z [36;1m  echo 'Forbidden placeholder found' >&2[0m
+2026-12-04T20:11:53.7470518Z [36;1m  exit 1[0m
+2026-12-04T20:11:53.7470656Z [36;1mfi[0m
+2026-12-04T20:11:53.7470957Z [36;1mset -o pipefail[0m
+2026-12-04T20:11:53.7471302Z [36;1mlake env lean Narayanan56ThreeShort.lean 2>&1 | tee /tmp/narayanan-r56/lean-compile.log[0m
+2026-12-04T20:11:53.7471736Z [36;1msha256sum Narayanan56ThreeShort.lean | tee /tmp/narayanan-r56/lean-source.sha256[0m
+2026-12-04T20:11:53.7501552Z shell: /usr/bin/bash -e {0}
+2026-12-04T20:11:53.7501735Z env:
+2026-12-04T20:11:53.7501941Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:11:53.7502250Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib/pkgconfig
+2026-12-04T20:11:53.7502833Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:11:53.7503106Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:11:53.7503365Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:11:53.7503639Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib
+2026-12-04T20:11:53.7503866Z ##[endgroup]
+2026-12-04T20:11:57.3714185Z Narayanan56ThreeShort.lean:104:43: error: unsolved goals
+2026-12-04T20:11:57.3714898Z e : ℝ
+2026-12-04T20:11:57.3715286Z he : 28 ≤ e
+2026-12-04T20:11:57.3715726Z hprod : (e - 25) * (5 * e - 4) ≠ 0
+2026-12-04T20:11:57.3716169Z ⊢ 714 + e * (100 - e * 129 + e ^ 2 * 5)⁻¹ * 62424 - e ^ 2 * (100 - e * 129 + e ^ 2 * 5)⁻¹ * 2601 =
+2026-12-04T20:11:57.3716579Z     -(e * (100 - e * 129 + e ^ 2 * 5)⁻¹ * 29682) + e ^ 2 * (100 - e * 129 + e ^ 2 * 5)⁻¹ * 969 +
+2026-12-04T20:11:57.3716882Z       (100 - e * 129 + e ^ 2 * 5)⁻¹ * 71400
+2026-12-04T20:11:57.3717172Z Narayanan56ThreeShort.lean:128:44: error: unsolved goals
+2026-12-04T20:11:57.3717407Z e : ℝ
+2026-12-04T20:11:57.3717576Z he : 28 ≤ e
+2026-12-04T20:11:57.3717757Z hprod : (e - 22) * (5 * e - 4) ≠ 0
+2026-12-04T20:11:57.3718101Z ⊢ 19992 + e * (88 - e * 114 + e ^ 2 * 5)⁻¹ * 1747872 - e ^ 2 * (88 - e * 114 + e ^ 2 * 5)⁻¹ * 83232 =
+2026-12-04T20:11:57.3718499Z     -(e * (88 - e * 114 + e ^ 2 * 5)⁻¹ * 531216) + e ^ 2 * (88 - e * 114 + e ^ 2 * 5)⁻¹ * 16728 +
+2026-12-04T20:11:57.3718800Z       (88 - e * 114 + e ^ 2 * 5)⁻¹ * 1759296
+2026-12-04T20:11:57.3719045Z Narayanan56ThreeShort.lean:152:44: error: unsolved goals
+2026-12-04T20:11:57.3719285Z e : ℝ
+2026-12-04T20:11:57.3719437Z he : 28 ≤ e
+2026-12-04T20:11:57.3719615Z hprod : (e - 19) * (5 * e - 4) ≠ 0
+2026-12-04T20:11:57.3719938Z ⊢ 19992 + e * (76 - e * 99 + e ^ 2 * 5)⁻¹ * 1498176 - e ^ 2 * (76 - e * 99 + e ^ 2 * 5)⁻¹ * 83232 =
+2026-12-04T20:11:57.3720328Z     -(e * (76 - e * 99 + e ^ 2 * 5)⁻¹ * 481032) + e ^ 2 * (76 - e * 99 + e ^ 2 * 5)⁻¹ * 16728 +
+2026-12-04T20:11:57.3720629Z       (76 - e * 99 + e ^ 2 * 5)⁻¹ * 1519392
+2026-12-04T20:11:57.6083659Z ##[error]Process completed with exit code 1.
+2026-12-04T20:11:57.6134668Z ##[group]Run actions/upload-artifact@v4
+2026-12-04T20:11:57.6134882Z with:
+2026-12-04T20:11:57.6135042Z   name: narayanan-r56-independent
+2026-12-04T20:11:57.6135243Z   path: /tmp/narayanan-r56
+2026-12-04T20:11:57.6135427Z   if-no-files-found: warn
+2026-12-04T20:11:57.6135603Z   compression-level: 6
+2026-12-04T20:11:57.6135764Z   overwrite: false
+2026-12-04T20:11:57.6135931Z   include-hidden-files: false
+2026-12-04T20:11:57.6136109Z env:
+2026-12-04T20:11:57.6136300Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:11:57.6136603Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib/pkgconfig
+2026-12-04T20:11:57.6136903Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:11:57.6137182Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:11:57.6137453Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-04T20:11:57.6137742Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib
+2026-12-04T20:11:57.6138017Z ##[endgroup]
+2026-12-04T20:11:57.7419164Z (node:11245) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-04T20:11:57.7419953Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-04T20:11:57.7483891Z With the provided path, there will be 11 files uploaded
+2026-12-04T20:11:57.7488621Z Artifact name is valid!
+2026-12-04T20:11:57.7488995Z Root directory input is valid!
+2026-12-04T20:11:58.1540427Z Beginning upload of artifact content to blob storage
+2026-12-04T20:11:58.1806878Z (node:11245) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-04T20:11:58.5055660Z Uploaded bytes 2656
+2026-12-04T20:11:58.5953036Z Finished uploading artifact content to blob storage!
+2026-12-04T20:11:58.5953546Z SHA256 digest of uploaded artifact zip is 6bb620c177eb521b6f00b7de3f6e3cf5273d56a6049d0ff60ab00c449cacfdff
+2026-12-04T20:11:58.5954168Z Finalizing artifact upload
+2026-12-04T20:11:58.9961186Z Artifact narayanan-r56-independent.zip successfully finalized. Artifact ID 15885376469
+2026-12-04T20:11:58.9961967Z Artifact narayanan-r56-independent has been successfully uploaded! Final size is 2656 bytes. Artifact ID is 15885376469
+2026-12-04T20:11:58.9966684Z Artifact download URL: https://github.com/hang4309/open-math-research/actions/runs/47415643714/artifacts/15885376469
+2026-12-04T20:11:59.0120050Z Post job cleanup.
+2026-12-04T20:11:59.0796911Z [command]/usr/bin/git version
+2026-12-04T20:11:59.0832458Z git version 2.56.1
+2026-12-04T20:11:59.0862983Z Temporarily overriding HOME='/home/runner/work/_temp/0028fa93-d774-4192-84de-82ee0f14e491' before making global git config changes
+2026-12-04T20:11:59.0863835Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T20:11:59.0867961Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-math-research/open-math-research
+2026-12-04T20:11:59.0902285Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T20:11:59.0927860Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T20:11:59.1163381Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T20:11:59.1195216Z http.https://github.com/.extraheader
+2026-12-04T20:11:59.1204493Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-04T20:11:59.1235941Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T20:11:59.1418696Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T20:11:59.1446156Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T20:11:59.1738475Z Cleaning up orphan processes
+2026-12-04T20:11:59.1972171Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
