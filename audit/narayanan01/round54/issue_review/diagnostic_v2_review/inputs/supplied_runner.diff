@@ -1,0 +1,64 @@
+--- original/run_ci.py
++++ run_ci_diagnostic_v2.py
+@@ -2,7 +2,10 @@
+ """Fresh R50/R51/R52/R53/R54 sources and the independently frozen R54 contract.
+ 
+ Exactly seven project modules are compiled into a newly created empty object
+-directory. Only pinned external package caches and the actual Lean library
++directory. The original mathematical checks are unchanged; diagnostic_v2
++removes one unsupported pretty-print option after independent review.
++Both the pre-implementation frozen file and corrected file are pinned.
++Only pinned external package caches and the actual Lean library
+ are retained. Every attempt is immutable; an existing output is rejected.
+ """
+ from __future__ import annotations
+@@ -23,6 +26,8 @@
+ IMPLEMENTATION = "Narayanan54SharedCoreC4.lean"
+ EXPECTED_SPEC = "04079432c7b69931775d8b09b208ee100428120128a0d3e09cbea59ba134dd84"
+ EXPECTED_FREEZE = "896244ff31cc4294160d2b6b44da3e275b8e582afa0905ff8e9b11596d23be57"
++DIAGNOSTIC_CONTRACT = HERE / "diagnostic_v2/FrozenContract.lean"
++EXPECTED_DIAGNOSTIC_CONTRACT = "67156f8956d7df69a5eff738f6ec85f91ccca487ca1a7770ef24c0631c694457"
+ MODULES = ["Narayanan50CoupledRestoration", "Narayanan51ShiftedRoot",
+            "Narayanan52MixedProfiles", "Narayanan53CoreC4",
+            "Narayanan54SharedCoreC4", "IndependentDefinitions", "FrozenContract"]
+@@ -165,6 +170,23 @@
+                 freeze["expected_axiom_closures"]) != (14, 9, 60):
+             raise ValueError("Unexpected frozen contract inventory.")
+         expected_inputs = {HERE / name: digest for name, digest in freeze["frozen_files"].items()}
++        original_contract = (HERE / "FrozenContract.lean").read_bytes()
++        removed_line = b"set_option pp.width 120\n"
++        if (original_contract.count(removed_line) != 1
++                or original_contract.index(removed_line)
++                <= original_contract.index(b"end Narayanan54IndependentAudit\n")
++                or DIAGNOSTIC_CONTRACT.read_bytes() != original_contract.replace(removed_line, b"")):
++            raise ValueError("Diagnostic correction is not the exact approved one-line deletion.")
++        expected_inputs[DIAGNOSTIC_CONTRACT] = EXPECTED_DIAGNOSTIC_CONTRACT
++        result["diagnostic_correction"] = {
++            "original_preimplementation_contract_sha256": freeze["frozen_files"]["FrozenContract.lean"],
++            "actual_compiled_contract_sha256": sha(DIAGNOSTIC_CONTRACT),
++            "expected_corrected_contract_sha256": EXPECTED_DIAGNOSTIC_CONTRACT,
++            "change": "Delete only set_option pp.width 120 after all mathematical declarations.",
++            "mathematical_checks_and_expected_declarations_unchanged": True,
++            "corrected_diagnostic_file_created_after_implementation": True,
++            "original_failed_attempt_and_frozen_file_preserved": True,
++        }
+         expected_inputs[ROOT / "lakefile.lean"] = freeze["lakefile_sha256_at_freeze"]
+         expected_inputs[ROUND / "PUBLIC_SPEC.md"] = EXPECTED_SPEC
+         expected_inputs.update({ROOT / name: digest for name, digest in freeze["baseline_sha256"].items()})
+@@ -246,7 +268,7 @@
+             ("04_r53", ROOT / (MODULES[3] + ".lean"), MODULES[3]),
+             ("05_r54", ROOT / IMPLEMENTATION, MODULES[4]),
+             ("06_definitions", HERE / "IndependentDefinitions.lean", MODULES[5]),
+-            ("07_contract", HERE / "FrozenContract.lean", MODULES[6]),
++            ("07_contract", DIAGNOSTIC_CONTRACT, MODULES[6]),
+         ]
+         input_hashes = {str(path.relative_to(ROOT)): sha(path) for _, path, _ in compile_inputs}
+         result["input_sha256"] = input_hashes
+@@ -267,6 +289,7 @@
+             expected = EXPECTED_FREEZE if name == "freeze_receipt.json" else freeze["frozen_files"][name]
+             if sha(target) != expected:
+                 raise ValueError("Frozen contract artifact changed while snapshotting: " + name)
++        (sources / "original_FrozenContract.lean").open("xb").write(original_contract)
+         for name in ["lake-manifest.json", "lean-toolchain", "lakefile.lean"]:
+             (sources / name).open("xb").write((ROOT / name).read_bytes())
+         result["lakefile_sha256_at_freeze"] = freeze["lakefile_sha256_at_freeze"]

@@ -1,13 +1,43 @@
-# Round54 first strict checkpoint — 2026-12-04 (UTC+8)
+# ROUND54 current status — 2026-12-04--05 (UTC+8)
 
-The arbitrary-n symmetric 0/1 Narayanan inequality remains **OPEN**.
-On the exact R50+x graph and original allocations, Theorem 54.1 classifies
-the remaining (3,1,2) short pool inverse and proves its actual short loss
-is zero for every even e>=6, while preserving its positive qualified old
-occupation and complete baseline. The independent proof review and named
-finite ledgers are sealed; no R54 Lean/CI is claimed at this checkpoint.
-The all-two-core C4 simultaneous positive-loss domain is still in progress.
-See [ROUND54](NARAYANAN_01_ROUND54.md) and [HANDOFF](../HANDOFF.md).
+**Main conjecture OPEN.** Independently reviewed Theorem 54.3 on exact
+R50+x and original allocations adds ALL actual two-/three-core C4 profiles
+with one even e>=28 to the R51/R52/R53 union, retaining ALL original
+R21 K>=1 directions and their complete W. An optional wholly-core C4
+long-channel corollary holds at the same threshold. Consequently all
+actual {4,e} profiles at e>=30 are now in one certified source union.
+
+Two genuinely unbounded short-positive families have exact losses 1/6
+and 1/4. The three-core short case has a unique originally qualified
+occupied signature but zero actual withdrawal. Core-root two-core repairs
+use one global nonpool borrow and one actual missing-slot reserve. Mixed
+short repairs and three-core long repairs share a complete ordinary-root
+column with uniform bound 121/122. The old R53 B / new two-core long overlap
+is explicitly included in its same physical budget.
+
+First strict checkpoint 04dfdcdc6283b5ccee2616df3ed40877045807b5 was actually
+published before the wider proof and Lean; all ten inherited exact-SHA
+workflows succeeded. The new fourteen-definition/nine-theorem public
+specification has independent approval; complete independent mathematical
+contracts were frozen before implementation. Independent local attempt02
+has now actually compiled seven project modules, all fourteen rfl checks
+and nine full wrappers, with sixty standard-axiom closures. The first
+attempt's unsupported printer option remains an archived failure; a
+separately approved one-line diagnostic correction changed no mathematical
+check. Exact new remote CI is still pending publication. Graph/source
+geometry remains analytic; no full conjecture proof is claimed.
+
+The next unbounded obligation is actual {4,4,e}: two short C4 channels
+sharing a physical ledger. A literal prospective positive-loss family
+has correct A=(11e-8)/(6(e-1)), original K=W=7/(3A)>1 and loss 1/7, but
+no joint restoration theorem is claimed for it. Smaller e and ordinary
+{4,28} also remain outside the new domain. No R36 necessity or full-I
+cut follows from the preserved failed short-budget candidate.
+
+See [ROUND54](NARAYANAN_01_ROUND54.md), [HANDOFF](../HANDOFF.md), and
+[the R54 evidence](../audit/narayanan01/round54/README.md). Issues #20--27
+were directly reread without replies/closures; individual verification
+and the scoped latent R53 helper annotation are retained separately.
 
 ---
 

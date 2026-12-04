@@ -1,0 +1,203 @@
+/workspace/scratch/e891c16bba0c/open-math-research/Narayanan54SharedCoreC4.lean:200:5: warning: Variable name `hδ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hδ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/Narayanan54SharedCoreC4.lean:259:19: warning: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/Narayanan54SharedCoreC4.lean:287:5: warning: Variable name `hr0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/Narayanan54SharedCoreC4.lean:312:5: warning: Variable name `hr0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/Narayanan54SharedCoreC4.lean:404:4: error: No goals to be solved
+/workspace/scratch/e891c16bba0c/open-math-research/Narayanan54SharedCoreC4.lean:506:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/workspace/scratch/e891c16bba0c/open-math-research/Narayanan54SharedCoreC4.lean:506:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if 1 ≤ receiverOriginalK x m da db dc eta 0 then ?m.2097 else ?m.2098
+in the target expression
+  (if 1 ≤ receiverOriginalK x m da db dc eta ((fun i => i) ⟨0, ⋯⟩) then
+      2 * (1 / (12 * Narayanan53CoreC4.Phi x) / receiverNormalizer x m da db dc eta tab tbc ((fun i => i) ⟨0, ⋯⟩))
+    else 0) =
+    receiverPairMass m da db dc eta tab tbc ((fun i => i) ⟨0, ⋯⟩)
+
+case «0»
+x : ℝ
+m da db dc eta tab tbc : ℕ
+hx : 28 ≤ x
+hm : 3 ≤ m
+heta : eta ≤ 1
+left✝¹ : Narayanan53CoreC4.Phi x = (7 * x - 4) / (6 * (x - 1))
+left✝ : 7 / 6 < Narayanan53CoreC4.Phi x
+hPhiUpper : Narayanan53CoreC4.Phi x ≤ 32 / 27
+hPhiPos : 0 < Narayanan53CoreC4.Phi x
+hmR : 3 ≤ ↑m
+hda : 0 ≤ ↑da
+hdb : 0 ≤ ↑db
+hdc : 0 ≤ ↑dc
+he : 0 ≤ ↑eta
+htab : 0 ≤ ↑tab
+htbc : 0 ≤ ↑tbc
+hg0 : 1 ≤ receiverOriginalK x m da db dc eta 0
+hg1 : 1 ≤ receiverOriginalK x m da db dc eta 1
+hg2 : 1 ≤ receiverOriginalK x m da db dc eta 2 ↔ m + 1 ≤ da + db + eta
+hg3 : 1 ≤ receiverOriginalK x m da db dc eta 3 ↔ m + 1 ≤ db + dc + eta
+hqual :
+  ∀ (j : Fin 4),
+    1 ≤ receiverOriginalK x m da db dc eta j ↔
+      j = 0 ∨ j = 1 ∨ j = 2 ∧ m + 1 ≤ da + db + eta ∨ j = 3 ∧ m + 1 ≤ db + dc + eta
+hnormal : ∀ (j : Fin 4), 1 ≤ receiverOriginalK x m da db dc eta j → 1 ≤ receiverNormalizer x m da db dc eta tab tbc j
+⊢ (if 1 ≤ receiverOriginalK x m da db dc eta ((fun i => i) ⟨0, ⋯⟩) then
+      2 * (1 / (12 * Narayanan53CoreC4.Phi x) / receiverNormalizer x m da db dc eta tab tbc ((fun i => i) ⟨0, ⋯⟩))
+    else 0) =
+    receiverPairMass m da db dc eta tab tbc ((fun i => i) ⟨0, ⋯⟩)
+/workspace/scratch/e891c16bba0c/open-math-research/Narayanan54SharedCoreC4.lean:510:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/workspace/scratch/e891c16bba0c/open-math-research/Narayanan54SharedCoreC4.lean:510:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if 1 ≤ receiverOriginalK x m da db dc eta 1 then ?m.2102 else ?m.2103
+in the target expression
+  (if 1 ≤ receiverOriginalK x m da db dc eta ((fun i => i) ⟨1, ⋯⟩) then
+      2 * (1 / (12 * Narayanan53CoreC4.Phi x) / receiverNormalizer x m da db dc eta tab tbc ((fun i => i) ⟨1, ⋯⟩))
+    else 0) =
+    receiverPairMass m da db dc eta tab tbc ((fun i => i) ⟨1, ⋯⟩)
+
+case «1»
+x : ℝ
+m da db dc eta tab tbc : ℕ
+hx : 28 ≤ x
+hm : 3 ≤ m
+heta : eta ≤ 1
+left✝¹ : Narayanan53CoreC4.Phi x = (7 * x - 4) / (6 * (x - 1))
+left✝ : 7 / 6 < Narayanan53CoreC4.Phi x
+hPhiUpper : Narayanan53CoreC4.Phi x ≤ 32 / 27
+hPhiPos : 0 < Narayanan53CoreC4.Phi x
+hmR : 3 ≤ ↑m
+hda : 0 ≤ ↑da
+hdb : 0 ≤ ↑db
+hdc : 0 ≤ ↑dc
+he : 0 ≤ ↑eta
+htab : 0 ≤ ↑tab
+htbc : 0 ≤ ↑tbc
+hg0 : 1 ≤ receiverOriginalK x m da db dc eta 0
+hg1 : 1 ≤ receiverOriginalK x m da db dc eta 1
+hg2 : 1 ≤ receiverOriginalK x m da db dc eta 2 ↔ m + 1 ≤ da + db + eta
+hg3 : 1 ≤ receiverOriginalK x m da db dc eta 3 ↔ m + 1 ≤ db + dc + eta
+hqual :
+  ∀ (j : Fin 4),
+    1 ≤ receiverOriginalK x m da db dc eta j ↔
+      j = 0 ∨ j = 1 ∨ j = 2 ∧ m + 1 ≤ da + db + eta ∨ j = 3 ∧ m + 1 ≤ db + dc + eta
+hnormal : ∀ (j : Fin 4), 1 ≤ receiverOriginalK x m da db dc eta j → 1 ≤ receiverNormalizer x m da db dc eta tab tbc j
+⊢ (if 1 ≤ receiverOriginalK x m da db dc eta ((fun i => i) ⟨1, ⋯⟩) then
+      2 * (1 / (12 * Narayanan53CoreC4.Phi x) / receiverNormalizer x m da db dc eta tab tbc ((fun i => i) ⟨1, ⋯⟩))
+    else 0) =
+    receiverPairMass m da db dc eta tab tbc ((fun i => i) ⟨1, ⋯⟩)
+/workspace/scratch/e891c16bba0c/open-math-research/Narayanan54SharedCoreC4.lean:515:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/workspace/scratch/e891c16bba0c/open-math-research/Narayanan54SharedCoreC4.lean:515:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if 1 ≤ receiverOriginalK x m da db dc eta 2 then ?m.2134 else ?m.2135
+in the target expression
+  (if 1 ≤ receiverOriginalK x m da db dc eta ((fun i => i) ⟨2, ⋯⟩) then
+      2 * (1 / (12 * Narayanan53CoreC4.Phi x) / receiverNormalizer x m da db dc eta tab tbc ((fun i => i) ⟨2, ⋯⟩))
+    else 0) =
+    receiverPairMass m da db dc eta tab tbc ((fun i => i) ⟨2, ⋯⟩)
+
+case pos
+x : ℝ
+m da db dc eta tab tbc : ℕ
+hx : 28 ≤ x
+hm : 3 ≤ m
+heta : eta ≤ 1
+left✝¹ : Narayanan53CoreC4.Phi x = (7 * x - 4) / (6 * (x - 1))
+left✝ : 7 / 6 < Narayanan53CoreC4.Phi x
+hPhiUpper : Narayanan53CoreC4.Phi x ≤ 32 / 27
+hPhiPos : 0 < Narayanan53CoreC4.Phi x
+hmR : 3 ≤ ↑m
+hda : 0 ≤ ↑da
+hdb : 0 ≤ ↑db
+hdc : 0 ≤ ↑dc
+he : 0 ≤ ↑eta
+htab : 0 ≤ ↑tab
+htbc : 0 ≤ ↑tbc
+hg0 : 1 ≤ receiverOriginalK x m da db dc eta 0
+hg1 : 1 ≤ receiverOriginalK x m da db dc eta 1
+hg2 : 1 ≤ receiverOriginalK x m da db dc eta 2 ↔ m + 1 ≤ da + db + eta
+hg3 : 1 ≤ receiverOriginalK x m da db dc eta 3 ↔ m + 1 ≤ db + dc + eta
+hqual :
+  ∀ (j : Fin 4),
+    1 ≤ receiverOriginalK x m da db dc eta j ↔
+      j = 0 ∨ j = 1 ∨ j = 2 ∧ m + 1 ≤ da + db + eta ∨ j = 3 ∧ m + 1 ≤ db + dc + eta
+hnormal : ∀ (j : Fin 4), 1 ≤ receiverOriginalK x m da db dc eta j → 1 ≤ receiverNormalizer x m da db dc eta tab tbc j
+hg : m + 1 ≤ da + db + eta
+⊢ (if 1 ≤ receiverOriginalK x m da db dc eta ((fun i => i) ⟨2, ⋯⟩) then
+      2 * (1 / (12 * Narayanan53CoreC4.Phi x) / receiverNormalizer x m da db dc eta tab tbc ((fun i => i) ⟨2, ⋯⟩))
+    else 0) =
+    receiverPairMass m da db dc eta tab tbc ((fun i => i) ⟨2, ⋯⟩)
+/workspace/scratch/e891c16bba0c/open-math-research/Narayanan54SharedCoreC4.lean:519:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/workspace/scratch/e891c16bba0c/open-math-research/Narayanan54SharedCoreC4.lean:522:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/workspace/scratch/e891c16bba0c/open-math-research/Narayanan54SharedCoreC4.lean:522:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if 1 ≤ receiverOriginalK x m da db dc eta 3 then ?m.2183 else ?m.2184
+in the target expression
+  (if 1 ≤ receiverOriginalK x m da db dc eta ((fun i => i) ⟨3, ⋯⟩) then
+      2 * (1 / (12 * Narayanan53CoreC4.Phi x) / receiverNormalizer x m da db dc eta tab tbc ((fun i => i) ⟨3, ⋯⟩))
+    else 0) =
+    receiverPairMass m da db dc eta tab tbc ((fun i => i) ⟨3, ⋯⟩)
+
+case pos
+x : ℝ
+m da db dc eta tab tbc : ℕ
+hx : 28 ≤ x
+hm : 3 ≤ m
+heta : eta ≤ 1
+left✝¹ : Narayanan53CoreC4.Phi x = (7 * x - 4) / (6 * (x - 1))
+left✝ : 7 / 6 < Narayanan53CoreC4.Phi x
+hPhiUpper : Narayanan53CoreC4.Phi x ≤ 32 / 27
+hPhiPos : 0 < Narayanan53CoreC4.Phi x
+hmR : 3 ≤ ↑m
+hda : 0 ≤ ↑da
+hdb : 0 ≤ ↑db
+hdc : 0 ≤ ↑dc
+he : 0 ≤ ↑eta
+htab : 0 ≤ ↑tab
+htbc : 0 ≤ ↑tbc
+hg0 : 1 ≤ receiverOriginalK x m da db dc eta 0
+hg1 : 1 ≤ receiverOriginalK x m da db dc eta 1
+hg2 : 1 ≤ receiverOriginalK x m da db dc eta 2 ↔ m + 1 ≤ da + db + eta
+hg3 : 1 ≤ receiverOriginalK x m da db dc eta 3 ↔ m + 1 ≤ db + dc + eta
+hqual :
+  ∀ (j : Fin 4),
+    1 ≤ receiverOriginalK x m da db dc eta j ↔
+      j = 0 ∨ j = 1 ∨ j = 2 ∧ m + 1 ≤ da + db + eta ∨ j = 3 ∧ m + 1 ≤ db + dc + eta
+hnormal : ∀ (j : Fin 4), 1 ≤ receiverOriginalK x m da db dc eta j → 1 ≤ receiverNormalizer x m da db dc eta tab tbc j
+hg : m + 1 ≤ db + dc + eta
+⊢ (if 1 ≤ receiverOriginalK x m da db dc eta ((fun i => i) ⟨3, ⋯⟩) then
+      2 * (1 / (12 * Narayanan53CoreC4.Phi x) / receiverNormalizer x m da db dc eta tab tbc ((fun i => i) ⟨3, ⋯⟩))
+    else 0) =
+    receiverPairMass m da db dc eta tab tbc ((fun i => i) ⟨3, ⋯⟩)
+/workspace/scratch/e891c16bba0c/open-math-research/Narayanan54SharedCoreC4.lean:526:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲

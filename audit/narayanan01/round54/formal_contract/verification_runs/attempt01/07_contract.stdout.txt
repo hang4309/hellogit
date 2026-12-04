@@ -1,0 +1,935 @@
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/verification_runs/attempt01/sources/FrozenContract.lean:307:0: error: Unknown option `pp.width`
+Narayanan54SharedCoreC4.mixedOriginalK (x : ℝ) (m a b : ℕ) : ℝ
+Narayanan54SharedCoreC4.zeroLossOriginalK (x : ℝ) (j : Fin 4) : ℝ
+Narayanan54SharedCoreC4.zeroLossNormalizer (x : ℝ) (j : Fin 4) : ℝ
+Narayanan54SharedCoreC4.receiverOriginalK (x : ℝ) (m da db dc eta : ℕ) (j : Fin 4) : ℝ
+Narayanan54SharedCoreC4.receiverNormalizer (x : ℝ) (m da db dc eta tab tbc : ℕ) (j : Fin 4) : ℝ
+Narayanan54SharedCoreC4.qualifiedShortSlots.{u_1} {I : Type u_1} [DecidableEq.{u_1 + 1} I] (K : Fin 4 → ℝ)
+  (B : Fin 4 → Finset.{u_1} I) : Finset.{u_1} I
+Narayanan54SharedCoreC4.receiverPairMass (m da db dc eta tab tbc : ℕ) (j : Fin 4) : ℝ
+Narayanan54SharedCoreC4.receiverIncrementFactor (eta : ℕ) (ha hb hc : ℝ) (j : Fin 4) : ℝ
+Narayanan54SharedCoreC4.longK25 (x : ℝ) : ℝ
+Narayanan54SharedCoreC4.longAlpha6 (x : ℝ) : ℝ
+Narayanan54SharedCoreC4.longK20 (x : ℝ) : ℝ
+Narayanan54SharedCoreC4.longAlpha5 (x : ℝ) : ℝ
+Narayanan54SharedCoreC4.commonColumnBound (x : ℝ) : ℝ
+Narayanan54SharedCoreC4.commonColumnMargin (x : ℝ) : ℝ
+Narayanan54SharedCoreC4.counted_missing_slot_repair.{u_1} {I : Type u_1} [DecidableEq.{u_1 + 1} I]
+  (U L Q C Z : Finset.{u_1} I) (w W δ : I → ℝ) (b : ℝ) (c : ℕ) (hLU : L ⊆ U) (hQL : Q ⊆ L) (hCQ : C ⊆ Q)
+  (hZ : Z ⊆ SDiff.sdiff.{u_1} U L) (hmass : Eq.{1} (Narayanan52MixedProfiles.rawMass.{u_1} U w) 1)
+  (hw : ∀ (i : I), Membership.mem.{u_1, u_1} U i → LE.le.{0} 0 (w i))
+  (hW : ∀ (i : I), Membership.mem.{u_1, u_1} Q i → LE.le.{0} 1 (W i)) (hb : LE.le.{0} 0 b)
+  (hCcard : LE.le.{0} (Finset.card.{u_1} C) 2) (hZcard : LE.le.{0} (HMul.hMul.{0, 0, 0} 2 c) (Finset.card.{u_1} Z))
+  (hconst : ∀ (i : I), Membership.mem.{u_1, u_1} (C ∪ Z) i → Eq.{1} (w i) b)
+  (hδ : ∀ (i : I), Membership.mem.{u_1, u_1} Q i → LE.le.{0} 0 (δ i))
+  (hδoutside : ∀ (i : I), Membership.mem.{u_1, u_1} Q i → i ∉ C → Eq.{1} (δ i) 0)
+  (hδcap :
+    ∀ (i : I),
+      Membership.mem.{u_1, u_1} C i → LE.le.{0} (δ i) (HMul.hMul.{0, 0, 0} (↑c) (HDiv.hDiv.{0, 0, 0} (w i) (W i)))) :
+  LE.le.{0} (Narayanan51ShiftedRoot.addedLoad.{u_1} Q δ) (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 ↑c) b) ∧
+    LE.le.{0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 ↑c) b) (Narayanan52MixedProfiles.missingSlack.{u_1} U L w) ∧
+      LE.le.{0} (Narayanan51ShiftedRoot.addedLoad.{u_1} Q δ) (Narayanan52MixedProfiles.missingSlack.{u_1} U L w) ∧
+        Eq.{1} (HSub.hSub.{0, 0, 0} 1 (Narayanan51ShiftedRoot.normalizedLoad.{u_1} Q w W))
+            (HAdd.hAdd.{0, 0, 0}
+              (HAdd.hAdd.{0, 0, 0} (Narayanan52MixedProfiles.missingSlack.{u_1} U L w)
+                (Narayanan52MixedProfiles.gateSlack.{u_1} L Q w))
+              (Narayanan52MixedProfiles.normalSlack.{u_1} Q w W)) ∧
+          LE.le.{0}
+            (HAdd.hAdd.{0, 0, 0} (Narayanan51ShiftedRoot.normalizedLoad.{u_1} Q w W)
+              (Narayanan51ShiftedRoot.addedLoad.{u_1} Q δ))
+            1
+Narayanan54SharedCoreC4.mixed_original_gate_nat (x : ℝ) (m a b : ℕ) (hx : LE.le.{0} 28 x) (hm : LE.le.{0} 3 m) :
+  LE.le.{0} 1 (Narayanan54SharedCoreC4.mixedOriginalK x m a b) ↔
+    LE.le.{0} (HAdd.hAdd.{0, 0, 0} m 4) (HAdd.hAdd.{0, 0, 0} a b)
+Narayanan54SharedCoreC4.literal312_pool_no_withdrawal.{u_1} {I : Type u_1} [DecidableEq.{u_1 + 1} I]
+  (Q L : Finset.{u_1} I) (B : Fin 4 → Finset.{u_1} I) (w K W : I → ℝ) (x : ℝ) (hx : LE.le.{0} 6 x) (hLQ : L ⊆ Q)
+  (hshort :
+    Eq.{u_1 + 1} (SDiff.sdiff.{u_1} Q L)
+      (Narayanan54SharedCoreC4.qualifiedShortSlots.{u_1} (Narayanan54SharedCoreC4.zeroLossOriginalK x) B))
+  (hdisjoint : ∀ (j k : Fin 4), Ne.{1} j k → Disjoint.{u_1} (B j) (B k))
+  (hshortLong : Disjoint.{u_1} (Narayanan53CoreC4.typeBSlots.{u_1} B) L)
+  (hcard : ∀ (j : Fin 4), Eq.{1} (Finset.card.{u_1} (B j)) 2)
+  (hw : ∀ (i : I), Membership.mem.{u_1, u_1} (Q ∪ Narayanan53CoreC4.typeBSlots.{u_1} B) i → LE.le.{0} 0 (w i))
+  (hwshort :
+    ∀ (j : Fin 4) (i : I),
+      Membership.mem.{u_1, u_1} (B j) i →
+        Eq.{1} (w i) (HDiv.hDiv.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 12 (Narayanan53CoreC4.Phi x))))
+  (hKshort :
+    ∀ (j : Fin 4) (i : I),
+      Membership.mem.{u_1, u_1} (B j) i → Eq.{1} (K i) (Narayanan54SharedCoreC4.zeroLossOriginalK x j))
+  (hWshort :
+    ∀ (j : Fin 4) (i : I),
+      Membership.mem.{u_1, u_1} (B j) i → Eq.{1} (W i) (Narayanan54SharedCoreC4.zeroLossNormalizer x j))
+  (hKlong : ∀ (i : I), Membership.mem.{u_1, u_1} L i → LE.le.{0} 1 (K i))
+  (hWlong : ∀ (i : I), Membership.mem.{u_1, u_1} L i → LE.le.{0} (K i) (W i))
+  (hrawLong :
+    LE.le.{0} (Narayanan52MixedProfiles.rawMass.{u_1} L w)
+      (HDiv.hDiv.{0, 0, 0} x
+        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} x 1)) (Narayanan53CoreC4.Phi x)))) :
+  (∀ (j : Fin 4), LE.le.{0} 1 (Narayanan54SharedCoreC4.zeroLossOriginalK x j) ↔ Eq.{1} j 0) ∧
+    LT.lt.{0} 1 (Narayanan54SharedCoreC4.zeroLossOriginalK x 0) ∧
+      LT.lt.{0} (Narayanan54SharedCoreC4.zeroLossOriginalK x 0) (Narayanan54SharedCoreC4.zeroLossNormalizer x 0) ∧
+        LT.lt.{0} (Narayanan54SharedCoreC4.zeroLossOriginalK x 1) 1 ∧
+          LT.lt.{0} 1 (Narayanan54SharedCoreC4.zeroLossNormalizer x 1) ∧
+            Eq.{u_1 + 1}
+                (Narayanan54SharedCoreC4.qualifiedShortSlots.{u_1} (Narayanan54SharedCoreC4.zeroLossOriginalK x) B)
+                (B 0) ∧
+              Eq.{u_1 + 1} (SDiff.sdiff.{u_1} Q L) (B 0) ∧
+                Eq.{1} (Narayanan51ShiftedRoot.normalizedLoad.{u_1} (SDiff.sdiff.{u_1} Q L) w W) (1 / 9) ∧
+                  Eq.{1} (Narayanan52MixedProfiles.rawMass.{u_1} (Narayanan53CoreC4.typeBSlots.{u_1} B) w)
+                      (HDiv.hDiv.{0, 0, 0} 2 (HMul.hMul.{0, 0, 0} 3 (Narayanan53CoreC4.Phi x))) ∧
+                    Eq.{1}
+                        (Narayanan52MixedProfiles.rawMass.{u_1}
+                          (SDiff.sdiff.{u_1} (Narayanan53CoreC4.typeBSlots.{u_1} B) Q) w)
+                        (HDiv.hDiv.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 (Narayanan53CoreC4.Phi x))) ∧
+                      Eq.{1} (Narayanan52MixedProfiles.normalSlack.{u_1} (SDiff.sdiff.{u_1} Q L) w W)
+                          (HSub.hSub.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 6 (Narayanan53CoreC4.Phi x)))
+                            (1 / 9)) ∧
+                        LE.le.{0} (1 / 9) (Narayanan51ShiftedRoot.normalizedLoad.{u_1} Q w W) ∧
+                          LE.le.{0} (Narayanan51ShiftedRoot.normalizedLoad.{u_1} Q w W)
+                              (HAdd.hAdd.{0, 0, 0} (1 / 9)
+                                (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 x)
+                                  (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 7 x) 4))) ∧
+                            LE.le.{0} (HAdd.hAdd.{0, 0, 0} (Narayanan51ShiftedRoot.normalizedLoad.{u_1} Q w W) (2 / 5))
+                                (HSub.hSub.{0, 0, 0} 1
+                                  (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 19 x) 88)
+                                    (HMul.hMul.{0, 0, 0} 45 (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 7 x) 4)))) ∧
+                              LE.le.{0}
+                                  (HAdd.hAdd.{0, 0, 0} (Narayanan51ShiftedRoot.normalizedLoad.{u_1} Q w W) (2 / 5))
+                                  (HSub.hSub.{0, 0, 0} 1 (13 / 855)) ∧
+                                Eq.{1}
+                                  (Narayanan50CoupledRestoration.withdrawalFraction
+                                    (Narayanan51ShiftedRoot.normalizedLoad.{u_1} Q w W) (2 / 5))
+                                  0
+Narayanan54SharedCoreC4.long_original_gate_25 (x ell m r : ℝ) (hx : LE.le.{0} 28 x)
+  (hell : LE.le.{0} (HSub.hSub.{0, 0, 0} x 1) ell) (hm : LE.le.{0} 3 m) (hr0 : LE.le.{0} 0 r) (hr25 : LE.le.{0} r 25) :
+  LE.le.{0} (Narayanan54SharedCoreC4.longK25 x)
+    (HDiv.hDiv.{0, 0, 0} (Max.max.{0} 0 (HSub.hSub.{0, 0, 0} m (HDiv.hDiv.{0, 0, 0} r ell))) (Narayanan53CoreC4.Phi x))
+Narayanan54SharedCoreC4.long_original_gate_20 (x ell m r : ℝ) (hx : LE.le.{0} 28 x)
+  (hell : LE.le.{0} (HSub.hSub.{0, 0, 0} x 1) ell) (hm : LE.le.{0} 3 m) (hr0 : LE.le.{0} 0 r) (hr20 : LE.le.{0} r 20) :
+  LE.le.{0} (Narayanan54SharedCoreC4.longK20 x)
+    (HDiv.hDiv.{0, 0, 0} (Max.max.{0} 0 (HSub.hSub.{0, 0, 0} m (HDiv.hDiv.{0, 0, 0} r ell))) (Narayanan53CoreC4.Phi x))
+Narayanan54SharedCoreC4.shared_core_parameter_certificate (x : ℝ) (hx : LE.le.{0} 28 x) :
+  Eq.{1} (Narayanan53CoreC4.Phi x)
+      (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 7 x) 4)
+        (HMul.hMul.{0, 0, 0} 6 (HSub.hSub.{0, 0, 0} x 1))) ∧
+    LT.lt.{0} (7 / 6) (Narayanan53CoreC4.Phi x) ∧
+      LE.le.{0} (Narayanan53CoreC4.Phi x) (32 / 27) ∧
+        Eq.{1}
+            (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 2 (HMul.hMul.{0, 0, 0} 3 (Narayanan53CoreC4.Phi x)))
+              (HDiv.hDiv.{0, 0, 0} x
+                (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} x 1)) (Narayanan53CoreC4.Phi x))))
+            1 ∧
+          LT.lt.{0} 0 (HSub.hSub.{0, 0, 0} x 19) ∧
+            LT.lt.{0} 0 (HSub.hSub.{0, 0, 0} x 16) ∧
+              LT.lt.{0} 0 (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 x) 23) ∧
+                LE.le.{0} 0 (Narayanan54SharedCoreC4.longAlpha5 x) ∧
+                  LE.le.{0} (Narayanan54SharedCoreC4.longAlpha5 x) (Narayanan54SharedCoreC4.longAlpha6 x) ∧
+                    LT.lt.{0} 1 (Narayanan54SharedCoreC4.longK25 x) ∧
+                      LE.le.{0} (Narayanan54SharedCoreC4.longK25 x) (Narayanan54SharedCoreC4.longK20 x) ∧
+                        Eq.{1}
+                            (HSub.hSub.{0, 0, 0} (Narayanan54SharedCoreC4.longK25 x)
+                              (HAdd.hAdd.{0, 0, 0} 1 (Narayanan54SharedCoreC4.longAlpha6 x)))
+                            (HDiv.hDiv.{0, 0, 0}
+                              (HAdd.hAdd.{0, 0, 0}
+                                (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} x 28)
+                                  (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 11 x) 107))
+                                144)
+                              (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 7 x) 4)
+                                (HSub.hSub.{0, 0, 0} x 19))) ∧
+                          LE.le.{0} (HAdd.hAdd.{0, 0, 0} 1 (Narayanan54SharedCoreC4.longAlpha6 x))
+                              (Narayanan54SharedCoreC4.longK25 x) ∧
+                            LE.le.{0} (HAdd.hAdd.{0, 0, 0} 1 (Narayanan54SharedCoreC4.longAlpha5 x))
+                                (Narayanan54SharedCoreC4.longK20 x) ∧
+                              Eq.{1}
+                                  (HDiv.hDiv.{0, 0, 0}
+                                    (HDiv.hDiv.{0, 0, 0} x
+                                      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} x 1))
+                                        (Narayanan53CoreC4.Phi x)))
+                                    (Narayanan54SharedCoreC4.longK20 x))
+                                  (HDiv.hDiv.{0, 0, 0} x
+                                    (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 x) 23))) ∧
+                                Eq.{1}
+                                    (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 (Narayanan54SharedCoreC4.longAlpha5 x))
+                                      (HDiv.hDiv.{0, 0, 0} x
+                                        (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 x) 23))))
+                                    (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} x (HSub.hSub.{0, 0, 0} x 11))
+                                      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} x 16))
+                                        (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 x) 23))) ∧
+                                  Eq.{1} (HSub.hSub.{0, 0, 0} 1 (Narayanan54SharedCoreC4.commonColumnBound x))
+                                      (Narayanan54SharedCoreC4.commonColumnMargin x) ∧
+                                    Eq.{1}
+                                        (HSub.hSub.{0, 0, 0} (121 / 122) (Narayanan54SharedCoreC4.commonColumnBound x))
+                                        (HDiv.hDiv.{0, 0, 0}
+                                          (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} x 28)
+                                            (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 87 x) 782))
+                                          (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 183 (HSub.hSub.{0, 0, 0} x 16))
+                                            (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 x) 23))) ∧
+                                      LE.le.{0} (1 / 122) (Narayanan54SharedCoreC4.commonColumnMargin x) ∧
+                                        LE.le.{0} (Narayanan54SharedCoreC4.commonColumnBound x) (121 / 122) ∧
+                                          LT.lt.{0} (Narayanan54SharedCoreC4.commonColumnBound x) 1
+Narayanan54SharedCoreC4.receiver_original_qualification (x : ℝ) (m da db dc eta tab tbc : ℕ) (hx : LE.le.{0} 28 x)
+  (hm : LE.le.{0} 3 m) (heta : LE.le.{0} eta 1) :
+  (∀ (j : Fin 4),
+      LE.le.{0} 1 (Narayanan54SharedCoreC4.receiverOriginalK x m da db dc eta j) ↔
+        Eq.{1} j 0 ∨
+          Eq.{1} j 1 ∨
+            Eq.{1} j 2 ∧ LE.le.{0} (HAdd.hAdd.{0, 0, 0} m 1) (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} da db) eta) ∨
+              Eq.{1} j 3 ∧ LE.le.{0} (HAdd.hAdd.{0, 0, 0} m 1) (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} db dc) eta)) ∧
+    (∀ (j : Fin 4),
+        LE.le.{0} 1 (Narayanan54SharedCoreC4.receiverOriginalK x m da db dc eta j) →
+          LE.le.{0} 1 (Narayanan54SharedCoreC4.receiverNormalizer x m da db dc eta tab tbc j)) ∧
+      ∀ (j : Fin 4),
+        Eq.{1}
+          (ite.{1} (LE.le.{0} 1 (Narayanan54SharedCoreC4.receiverOriginalK x m da db dc eta j))
+            (HMul.hMul.{0, 0, 0} 2
+              (HDiv.hDiv.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 12 (Narayanan53CoreC4.Phi x)))
+                (Narayanan54SharedCoreC4.receiverNormalizer x m da db dc eta tab tbc j)))
+            0)
+          (Narayanan54SharedCoreC4.receiverPairMass m da db dc eta tab tbc j)
+Narayanan54SharedCoreC4.receiver_short_scalar_bound (m da db dc eta tab tbc : ℕ) (ha hb hc : ℝ) (hm : LE.le.{0} 3 m)
+  (heta : LE.le.{0} eta 1) (hha : LE.le.{0} 0 ha) (hhb : LE.le.{0} 0 hb) (hhc : LE.le.{0} 0 hc)
+  (hshared : LE.le.{0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} ha hb) hc) 1)
+  (hgeomA : LT.lt.{0} 0 ha → Eq.{1} da 2 ∧ LE.le.{0} db 2)
+  (hgeomB : LT.lt.{0} 0 hb → Eq.{1} db 2 ∧ LE.le.{0} da 2 ∧ LE.le.{0} dc 2)
+  (hgeomC : LT.lt.{0} 0 hc → Eq.{1} dc 2 ∧ LE.le.{0} db 2) :
+  (∀ (j : Fin 4), LE.le.{0} 0 (Narayanan54SharedCoreC4.receiverPairMass m da db dc eta tab tbc j)) ∧
+    (∀ (j : Fin 4), LE.le.{0} 0 (Narayanan54SharedCoreC4.receiverIncrementFactor eta ha hb hc j)) ∧
+      LE.le.{0}
+        (∑ j,
+          HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 (Narayanan54SharedCoreC4.receiverIncrementFactor eta ha hb hc j))
+            (Narayanan54SharedCoreC4.receiverPairMass m da db dc eta tab tbc j))
+        (2 / 3)
+Narayanan54SharedCoreC4.shared_core_complete_column.{u_1} {I : Type u_1} [DecidableEq.{u_1 + 1} I]
+  (U Q L : Finset.{u_1} I) (B : Fin 4 → Finset.{u_1} I) (w K W δ : I → ℝ) (x : ℝ) (m da db dc eta tab tbc : ℕ)
+  (ha hb hc : ℝ) (hx : LE.le.{0} 28 x) (hm : LE.le.{0} 3 m) (heta : LE.le.{0} eta 1) (hha : LE.le.{0} 0 ha)
+  (hhb : LE.le.{0} 0 hb) (hhc : LE.le.{0} 0 hc)
+  (hshared : LE.le.{0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} ha hb) hc) 1)
+  (hgeomA : LT.lt.{0} 0 ha → Eq.{1} da 2 ∧ LE.le.{0} db 2)
+  (hgeomB : LT.lt.{0} 0 hb → Eq.{1} db 2 ∧ LE.le.{0} da 2 ∧ LE.le.{0} dc 2)
+  (hgeomC : LT.lt.{0} 0 hc → Eq.{1} dc 2 ∧ LE.le.{0} db 2)
+  (hformal : Eq.{u_1 + 1} U (Narayanan53CoreC4.typeBSlots.{u_1} B ∪ L))
+  (hqualified :
+    Eq.{u_1 + 1} Q
+      (Narayanan54SharedCoreC4.qualifiedShortSlots.{u_1} (Narayanan54SharedCoreC4.receiverOriginalK x m da db dc eta)
+          B ∪
+        L))
+  (hshortLong : Disjoint.{u_1} (Narayanan53CoreC4.typeBSlots.{u_1} B) L)
+  (hdisjoint : ∀ (j k : Fin 4), Ne.{1} j k → Disjoint.{u_1} (B j) (B k))
+  (hcard : ∀ (j : Fin 4), Eq.{1} (Finset.card.{u_1} (B j)) 2)
+  (hw : ∀ (i : I), Membership.mem.{u_1, u_1} U i → LE.le.{0} 0 (w i))
+  (hwshort :
+    ∀ (j : Fin 4) (i : I),
+      Membership.mem.{u_1, u_1} (B j) i →
+        Eq.{1} (w i) (HDiv.hDiv.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 12 (Narayanan53CoreC4.Phi x))))
+  (hKshort :
+    ∀ (j : Fin 4) (i : I),
+      Membership.mem.{u_1, u_1} (B j) i → Eq.{1} (K i) (Narayanan54SharedCoreC4.receiverOriginalK x m da db dc eta j))
+  (hWshort :
+    ∀ (j : Fin 4) (i : I),
+      Membership.mem.{u_1, u_1} (B j) i →
+        Eq.{1} (W i) (Narayanan54SharedCoreC4.receiverNormalizer x m da db dc eta tab tbc j))
+  (hKlong : ∀ (i : I), Membership.mem.{u_1, u_1} L i → LE.le.{0} (Narayanan54SharedCoreC4.longK20 x) (K i))
+  (hWlong : ∀ (i : I), Membership.mem.{u_1, u_1} L i → LE.le.{0} (K i) (W i))
+  (hrawLong :
+    Eq.{1} (Narayanan52MixedProfiles.rawMass.{u_1} L w)
+      (HDiv.hDiv.{0, 0, 0} x
+        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} x 1)) (Narayanan53CoreC4.Phi x))))
+  (hδ : ∀ (i : I), Membership.mem.{u_1, u_1} U i → LE.le.{0} 0 (δ i))
+  (hδoutside : ∀ (i : I), Membership.mem.{u_1, u_1} U i → i ∉ Q → Eq.{1} (δ i) 0)
+  (hδshort :
+    ∀ (j : Fin 4) (i : I),
+      Membership.mem.{u_1, u_1} (B j) i →
+        Membership.mem.{u_1, u_1} Q i →
+          LE.le.{0} (δ i)
+            (HMul.hMul.{0, 0, 0} (Narayanan54SharedCoreC4.receiverIncrementFactor eta ha hb hc j)
+              (HDiv.hDiv.{0, 0, 0} (w i) (W i))))
+  (hδlong :
+    ∀ (i : I),
+      Membership.mem.{u_1, u_1} L i →
+        LE.le.{0} (δ i)
+          (HMul.hMul.{0, 0, 0} (Narayanan54SharedCoreC4.longAlpha5 x) (HDiv.hDiv.{0, 0, 0} (w i) (W i)))) :
+  Q ⊆ U ∧
+    (∀ (i : I), Membership.mem.{u_1, u_1} U i → (Membership.mem.{u_1, u_1} Q i ↔ LE.le.{0} 1 (K i))) ∧
+      (∀ (i : I), Membership.mem.{u_1, u_1} Q i → LE.le.{0} 1 (W i)) ∧
+        Eq.{1} (Narayanan52MixedProfiles.rawMass.{u_1} (Narayanan53CoreC4.typeBSlots.{u_1} B) w)
+            (HDiv.hDiv.{0, 0, 0} 2 (HMul.hMul.{0, 0, 0} 3 (Narayanan53CoreC4.Phi x))) ∧
+          Eq.{1} (Narayanan52MixedProfiles.rawMass.{u_1} U w) 1 ∧
+            Eq.{1} (Narayanan51ShiftedRoot.normalizedLoad.{u_1} (SDiff.sdiff.{u_1} Q L) w W)
+                (∑ j, Narayanan54SharedCoreC4.receiverPairMass m da db dc eta tab tbc j) ∧
+              LE.le.{0} (Narayanan51ShiftedRoot.addedLoad.{u_1} (SDiff.sdiff.{u_1} Q L) δ)
+                  (∑ j,
+                    HMul.hMul.{0, 0, 0} (Narayanan54SharedCoreC4.receiverIncrementFactor eta ha hb hc j)
+                      (Narayanan54SharedCoreC4.receiverPairMass m da db dc eta tab tbc j)) ∧
+                LE.le.{0}
+                    (HAdd.hAdd.{0, 0, 0} (Narayanan51ShiftedRoot.normalizedLoad.{u_1} (SDiff.sdiff.{u_1} Q L) w W)
+                      (Narayanan51ShiftedRoot.addedLoad.{u_1} (SDiff.sdiff.{u_1} Q L) δ))
+                    (2 / 3) ∧
+                  LE.le.{0} (Narayanan51ShiftedRoot.normalizedLoad.{u_1} L w W)
+                      (HDiv.hDiv.{0, 0, 0} x
+                        (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 x) 23))) ∧
+                    LE.le.{0} (Narayanan51ShiftedRoot.addedLoad.{u_1} L δ)
+                        (HMul.hMul.{0, 0, 0} (Narayanan54SharedCoreC4.longAlpha5 x)
+                          (Narayanan51ShiftedRoot.normalizedLoad.{u_1} L w W)) ∧
+                      LE.le.{0}
+                          (HAdd.hAdd.{0, 0, 0} (Narayanan51ShiftedRoot.normalizedLoad.{u_1} L w W)
+                            (Narayanan51ShiftedRoot.addedLoad.{u_1} L δ))
+                          (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} x (HSub.hSub.{0, 0, 0} x 11))
+                            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} x 16))
+                              (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 x) 23))) ∧
+                        Eq.{1} (HSub.hSub.{0, 0, 0} 1 (Narayanan51ShiftedRoot.normalizedLoad.{u_1} Q w W))
+                            (HAdd.hAdd.{0, 0, 0}
+                              (HAdd.hAdd.{0, 0, 0} (Narayanan52MixedProfiles.gateSlack.{u_1} U Q w)
+                                (Narayanan52MixedProfiles.normalSlack.{u_1} (SDiff.sdiff.{u_1} Q L) w W))
+                              (Narayanan52MixedProfiles.normalSlack.{u_1} L w W)) ∧
+                          LE.le.{0}
+                              (HAdd.hAdd.{0, 0, 0} (Narayanan51ShiftedRoot.normalizedLoad.{u_1} Q w W)
+                                (Narayanan51ShiftedRoot.addedLoad.{u_1} Q δ))
+                              (Narayanan54SharedCoreC4.commonColumnBound x) ∧
+                            LE.le.{0}
+                                (HAdd.hAdd.{0, 0, 0} (Narayanan51ShiftedRoot.normalizedLoad.{u_1} Q w W)
+                                  (Narayanan51ShiftedRoot.addedLoad.{u_1} Q δ))
+                                (121 / 122) ∧
+                              LE.le.{0} (HAdd.hAdd.{0, 0, 0} (Narayanan51ShiftedRoot.addedLoad.{u_1} Q δ) (1 / 122))
+                                  (HAdd.hAdd.{0, 0, 0}
+                                    (HAdd.hAdd.{0, 0, 0} (Narayanan52MixedProfiles.gateSlack.{u_1} U Q w)
+                                      (Narayanan52MixedProfiles.normalSlack.{u_1} (SDiff.sdiff.{u_1} Q L) w W))
+                                    (Narayanan52MixedProfiles.normalSlack.{u_1} L w W)) ∧
+                                LT.lt.{0}
+                                  (HAdd.hAdd.{0, 0, 0} (Narayanan51ShiftedRoot.normalizedLoad.{u_1} Q w W)
+                                    (Narayanan51ShiftedRoot.addedLoad.{u_1} Q δ))
+                                  1
+Narayanan54IndependentSpec.mixedOriginalK (x : ℝ) (m a b : ℕ) : ℝ
+Narayanan54IndependentSpec.zeroLossOriginalK (x : ℝ) (j : Fin 4) : ℝ
+Narayanan54IndependentSpec.zeroLossNormalizer (x : ℝ) (j : Fin 4) : ℝ
+Narayanan54IndependentSpec.receiverOriginalK (x : ℝ) (m da db dc eta : ℕ) (j : Fin 4) : ℝ
+Narayanan54IndependentSpec.receiverNormalizer (x : ℝ) (m da db dc eta tab tbc : ℕ) (j : Fin 4) : ℝ
+Narayanan54IndependentSpec.qualifiedShortSlots.{u_1} {I : Type u_1} [DecidableEq.{u_1 + 1} I] (K : Fin 4 → ℝ)
+  (B : Fin 4 → Finset.{u_1} I) : Finset.{u_1} I
+Narayanan54IndependentSpec.receiverPairMass (m da db dc eta tab tbc : ℕ) (j : Fin 4) : ℝ
+Narayanan54IndependentSpec.receiverIncrementFactor (eta : ℕ) (ha hb hc : ℝ) (j : Fin 4) : ℝ
+Narayanan54IndependentSpec.longK25 (x : ℝ) : ℝ
+Narayanan54IndependentSpec.longAlpha6 (x : ℝ) : ℝ
+Narayanan54IndependentSpec.longK20 (x : ℝ) : ℝ
+Narayanan54IndependentSpec.longAlpha5 (x : ℝ) : ℝ
+Narayanan54IndependentSpec.commonColumnBound (x : ℝ) : ℝ
+Narayanan54IndependentSpec.commonColumnMargin (x : ℝ) : ℝ
+Narayanan54IndependentAudit.mixedOriginalK_rfl (x : ℝ) (m a b : ℕ) :
+  Eq.{1} (Narayanan54SharedCoreC4.mixedOriginalK x m a b) (Narayanan54IndependentSpec.mixedOriginalK x m a b)
+Narayanan54IndependentAudit.zeroLossOriginalK_rfl (x : ℝ) (j : Fin 4) :
+  Eq.{1} (Narayanan54SharedCoreC4.zeroLossOriginalK x j) (Narayanan54IndependentSpec.zeroLossOriginalK x j)
+Narayanan54IndependentAudit.zeroLossNormalizer_rfl (x : ℝ) (j : Fin 4) :
+  Eq.{1} (Narayanan54SharedCoreC4.zeroLossNormalizer x j) (Narayanan54IndependentSpec.zeroLossNormalizer x j)
+Narayanan54IndependentAudit.receiverOriginalK_rfl (x : ℝ) (m da db dc eta : ℕ) (j : Fin 4) :
+  Eq.{1} (Narayanan54SharedCoreC4.receiverOriginalK x m da db dc eta j)
+    (Narayanan54IndependentSpec.receiverOriginalK x m da db dc eta j)
+Narayanan54IndependentAudit.receiverNormalizer_rfl (x : ℝ) (m da db dc eta tab tbc : ℕ) (j : Fin 4) :
+  Eq.{1} (Narayanan54SharedCoreC4.receiverNormalizer x m da db dc eta tab tbc j)
+    (Narayanan54IndependentSpec.receiverNormalizer x m da db dc eta tab tbc j)
+Narayanan54IndependentAudit.qualifiedShortSlots_rfl.{u_1} {I : Type u_1} [DecidableEq.{u_1 + 1} I] (K : Fin 4 → ℝ)
+  (B : Fin 4 → Finset.{u_1} I) :
+  Eq.{u_1 + 1} (Narayanan54SharedCoreC4.qualifiedShortSlots.{u_1} K B)
+    (Narayanan54IndependentSpec.qualifiedShortSlots.{u_1} K B)
+Narayanan54IndependentAudit.receiverPairMass_rfl (m da db dc eta tab tbc : ℕ) (j : Fin 4) :
+  Eq.{1} (Narayanan54SharedCoreC4.receiverPairMass m da db dc eta tab tbc j)
+    (Narayanan54IndependentSpec.receiverPairMass m da db dc eta tab tbc j)
+Narayanan54IndependentAudit.receiverIncrementFactor_rfl (eta : ℕ) (ha hb hc : ℝ) (j : Fin 4) :
+  Eq.{1} (Narayanan54SharedCoreC4.receiverIncrementFactor eta ha hb hc j)
+    (Narayanan54IndependentSpec.receiverIncrementFactor eta ha hb hc j)
+Narayanan54IndependentAudit.longK25_rfl (x : ℝ) :
+  Eq.{1} (Narayanan54SharedCoreC4.longK25 x) (Narayanan54IndependentSpec.longK25 x)
+Narayanan54IndependentAudit.longAlpha6_rfl (x : ℝ) :
+  Eq.{1} (Narayanan54SharedCoreC4.longAlpha6 x) (Narayanan54IndependentSpec.longAlpha6 x)
+Narayanan54IndependentAudit.longK20_rfl (x : ℝ) :
+  Eq.{1} (Narayanan54SharedCoreC4.longK20 x) (Narayanan54IndependentSpec.longK20 x)
+Narayanan54IndependentAudit.longAlpha5_rfl (x : ℝ) :
+  Eq.{1} (Narayanan54SharedCoreC4.longAlpha5 x) (Narayanan54IndependentSpec.longAlpha5 x)
+Narayanan54IndependentAudit.commonColumnBound_rfl (x : ℝ) :
+  Eq.{1} (Narayanan54SharedCoreC4.commonColumnBound x) (Narayanan54IndependentSpec.commonColumnBound x)
+Narayanan54IndependentAudit.commonColumnMargin_rfl (x : ℝ) :
+  Eq.{1} (Narayanan54SharedCoreC4.commonColumnMargin x) (Narayanan54IndependentSpec.commonColumnMargin x)
+Narayanan54IndependentAudit.counted_missing_slot_repair_contract.{u_1} {I : Type u_1} [DecidableEq.{u_1 + 1} I]
+  (U L Q C Z : Finset.{u_1} I) (w W δ : I → ℝ) (b : ℝ) (c : ℕ) (hLU : L ⊆ U) (hQL : Q ⊆ L) (hCQ : C ⊆ Q)
+  (hZ : Z ⊆ SDiff.sdiff.{u_1} U L) (hmass : Eq.{1} (Narayanan52MixedProfiles.rawMass.{u_1} U w) 1)
+  (hw : ∀ (i : I), Membership.mem.{u_1, u_1} U i → LE.le.{0} 0 (w i))
+  (hW : ∀ (i : I), Membership.mem.{u_1, u_1} Q i → LE.le.{0} 1 (W i)) (hb : LE.le.{0} 0 b)
+  (hCcard : LE.le.{0} (Finset.card.{u_1} C) 2) (hZcard : LE.le.{0} (HMul.hMul.{0, 0, 0} 2 c) (Finset.card.{u_1} Z))
+  (hconst : ∀ (i : I), Membership.mem.{u_1, u_1} (C ∪ Z) i → Eq.{1} (w i) b)
+  (hδ : ∀ (i : I), Membership.mem.{u_1, u_1} Q i → LE.le.{0} 0 (δ i))
+  (hδoutside : ∀ (i : I), Membership.mem.{u_1, u_1} Q i → i ∉ C → Eq.{1} (δ i) 0)
+  (hδcap :
+    ∀ (i : I),
+      Membership.mem.{u_1, u_1} C i → LE.le.{0} (δ i) (HMul.hMul.{0, 0, 0} (↑c) (HDiv.hDiv.{0, 0, 0} (w i) (W i)))) :
+  LE.le.{0} (Narayanan51ShiftedRoot.addedLoad.{u_1} Q δ) (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 ↑c) b) ∧
+    LE.le.{0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 ↑c) b) (Narayanan52MixedProfiles.missingSlack.{u_1} U L w) ∧
+      LE.le.{0} (Narayanan51ShiftedRoot.addedLoad.{u_1} Q δ) (Narayanan52MixedProfiles.missingSlack.{u_1} U L w) ∧
+        Eq.{1} (HSub.hSub.{0, 0, 0} 1 (Narayanan51ShiftedRoot.normalizedLoad.{u_1} Q w W))
+            (HAdd.hAdd.{0, 0, 0}
+              (HAdd.hAdd.{0, 0, 0} (Narayanan52MixedProfiles.missingSlack.{u_1} U L w)
+                (Narayanan52MixedProfiles.gateSlack.{u_1} L Q w))
+              (Narayanan52MixedProfiles.normalSlack.{u_1} Q w W)) ∧
+          LE.le.{0}
+            (HAdd.hAdd.{0, 0, 0} (Narayanan51ShiftedRoot.normalizedLoad.{u_1} Q w W)
+              (Narayanan51ShiftedRoot.addedLoad.{u_1} Q δ))
+            1
+Narayanan54IndependentAudit.mixed_original_gate_nat_contract (x : ℝ) (m a b : ℕ) (hx : LE.le.{0} 28 x)
+  (hm : LE.le.{0} 3 m) :
+  LE.le.{0} 1 (Narayanan54IndependentSpec.mixedOriginalK x m a b) ↔
+    LE.le.{0} (HAdd.hAdd.{0, 0, 0} m 4) (HAdd.hAdd.{0, 0, 0} a b)
+Narayanan54IndependentAudit.literal312_pool_no_withdrawal_contract.{u_1} {I : Type u_1} [DecidableEq.{u_1 + 1} I]
+  (Q L : Finset.{u_1} I) (B : Fin 4 → Finset.{u_1} I) (w K W : I → ℝ) (x : ℝ) (hx : LE.le.{0} 6 x) (hLQ : L ⊆ Q)
+  (hshort :
+    Eq.{u_1 + 1} (SDiff.sdiff.{u_1} Q L)
+      (Narayanan54IndependentSpec.qualifiedShortSlots.{u_1} (Narayanan54IndependentSpec.zeroLossOriginalK x) B))
+  (hdisjoint : ∀ (j k : Fin 4), Ne.{1} j k → Disjoint.{u_1} (B j) (B k))
+  (hshortLong : Disjoint.{u_1} (Narayanan53CoreC4.typeBSlots.{u_1} B) L)
+  (hcard : ∀ (j : Fin 4), Eq.{1} (Finset.card.{u_1} (B j)) 2)
+  (hw : ∀ (i : I), Membership.mem.{u_1, u_1} (Q ∪ Narayanan53CoreC4.typeBSlots.{u_1} B) i → LE.le.{0} 0 (w i))
+  (hwshort :
+    ∀ (j : Fin 4) (i : I),
+      Membership.mem.{u_1, u_1} (B j) i →
+        Eq.{1} (w i) (HDiv.hDiv.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 12 (Narayanan53CoreC4.Phi x))))
+  (hKshort :
+    ∀ (j : Fin 4) (i : I),
+      Membership.mem.{u_1, u_1} (B j) i → Eq.{1} (K i) (Narayanan54IndependentSpec.zeroLossOriginalK x j))
+  (hWshort :
+    ∀ (j : Fin 4) (i : I),
+      Membership.mem.{u_1, u_1} (B j) i → Eq.{1} (W i) (Narayanan54IndependentSpec.zeroLossNormalizer x j))
+  (hKlong : ∀ (i : I), Membership.mem.{u_1, u_1} L i → LE.le.{0} 1 (K i))
+  (hWlong : ∀ (i : I), Membership.mem.{u_1, u_1} L i → LE.le.{0} (K i) (W i))
+  (hrawLong :
+    LE.le.{0} (Narayanan52MixedProfiles.rawMass.{u_1} L w)
+      (HDiv.hDiv.{0, 0, 0} x
+        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} x 1)) (Narayanan53CoreC4.Phi x)))) :
+  (∀ (j : Fin 4), LE.le.{0} 1 (Narayanan54IndependentSpec.zeroLossOriginalK x j) ↔ Eq.{1} j 0) ∧
+    LT.lt.{0} 1 (Narayanan54IndependentSpec.zeroLossOriginalK x 0) ∧
+      LT.lt.{0} (Narayanan54IndependentSpec.zeroLossOriginalK x 0) (Narayanan54IndependentSpec.zeroLossNormalizer x 0) ∧
+        LT.lt.{0} (Narayanan54IndependentSpec.zeroLossOriginalK x 1) 1 ∧
+          LT.lt.{0} 1 (Narayanan54IndependentSpec.zeroLossNormalizer x 1) ∧
+            Eq.{u_1 + 1}
+                (Narayanan54IndependentSpec.qualifiedShortSlots.{u_1} (Narayanan54IndependentSpec.zeroLossOriginalK x)
+                  B)
+                (B 0) ∧
+              Eq.{u_1 + 1} (SDiff.sdiff.{u_1} Q L) (B 0) ∧
+                Eq.{1} (Narayanan51ShiftedRoot.normalizedLoad.{u_1} (SDiff.sdiff.{u_1} Q L) w W) (1 / 9) ∧
+                  Eq.{1} (Narayanan52MixedProfiles.rawMass.{u_1} (Narayanan53CoreC4.typeBSlots.{u_1} B) w)
+                      (HDiv.hDiv.{0, 0, 0} 2 (HMul.hMul.{0, 0, 0} 3 (Narayanan53CoreC4.Phi x))) ∧
+                    Eq.{1}
+                        (Narayanan52MixedProfiles.rawMass.{u_1}
+                          (SDiff.sdiff.{u_1} (Narayanan53CoreC4.typeBSlots.{u_1} B) Q) w)
+                        (HDiv.hDiv.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 (Narayanan53CoreC4.Phi x))) ∧
+                      Eq.{1} (Narayanan52MixedProfiles.normalSlack.{u_1} (SDiff.sdiff.{u_1} Q L) w W)
+                          (HSub.hSub.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 6 (Narayanan53CoreC4.Phi x)))
+                            (1 / 9)) ∧
+                        LE.le.{0} (1 / 9) (Narayanan51ShiftedRoot.normalizedLoad.{u_1} Q w W) ∧
+                          LE.le.{0} (Narayanan51ShiftedRoot.normalizedLoad.{u_1} Q w W)
+                              (HAdd.hAdd.{0, 0, 0} (1 / 9)
+                                (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 x)
+                                  (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 7 x) 4))) ∧
+                            LE.le.{0} (HAdd.hAdd.{0, 0, 0} (Narayanan51ShiftedRoot.normalizedLoad.{u_1} Q w W) (2 / 5))
+                                (HSub.hSub.{0, 0, 0} 1
+                                  (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 19 x) 88)
+                                    (HMul.hMul.{0, 0, 0} 45 (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 7 x) 4)))) ∧
+                              LE.le.{0}
+                                  (HAdd.hAdd.{0, 0, 0} (Narayanan51ShiftedRoot.normalizedLoad.{u_1} Q w W) (2 / 5))
+                                  (HSub.hSub.{0, 0, 0} 1 (13 / 855)) ∧
+                                Eq.{1}
+                                  (Narayanan50CoupledRestoration.withdrawalFraction
+                                    (Narayanan51ShiftedRoot.normalizedLoad.{u_1} Q w W) (2 / 5))
+                                  0
+Narayanan54IndependentAudit.long_original_gate_25_contract (x ell m r : ℝ) (hx : LE.le.{0} 28 x)
+  (hell : LE.le.{0} (HSub.hSub.{0, 0, 0} x 1) ell) (hm : LE.le.{0} 3 m) (hr0 : LE.le.{0} 0 r) (hr25 : LE.le.{0} r 25) :
+  LE.le.{0} (Narayanan54IndependentSpec.longK25 x)
+    (HDiv.hDiv.{0, 0, 0} (Max.max.{0} 0 (HSub.hSub.{0, 0, 0} m (HDiv.hDiv.{0, 0, 0} r ell))) (Narayanan53CoreC4.Phi x))
+Narayanan54IndependentAudit.long_original_gate_20_contract (x ell m r : ℝ) (hx : LE.le.{0} 28 x)
+  (hell : LE.le.{0} (HSub.hSub.{0, 0, 0} x 1) ell) (hm : LE.le.{0} 3 m) (hr0 : LE.le.{0} 0 r) (hr20 : LE.le.{0} r 20) :
+  LE.le.{0} (Narayanan54IndependentSpec.longK20 x)
+    (HDiv.hDiv.{0, 0, 0} (Max.max.{0} 0 (HSub.hSub.{0, 0, 0} m (HDiv.hDiv.{0, 0, 0} r ell))) (Narayanan53CoreC4.Phi x))
+Narayanan54IndependentAudit.shared_core_parameter_certificate_contract (x : ℝ) (hx : LE.le.{0} 28 x) :
+  Eq.{1} (Narayanan53CoreC4.Phi x)
+      (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 7 x) 4)
+        (HMul.hMul.{0, 0, 0} 6 (HSub.hSub.{0, 0, 0} x 1))) ∧
+    LT.lt.{0} (7 / 6) (Narayanan53CoreC4.Phi x) ∧
+      LE.le.{0} (Narayanan53CoreC4.Phi x) (32 / 27) ∧
+        Eq.{1}
+            (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 2 (HMul.hMul.{0, 0, 0} 3 (Narayanan53CoreC4.Phi x)))
+              (HDiv.hDiv.{0, 0, 0} x
+                (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} x 1)) (Narayanan53CoreC4.Phi x))))
+            1 ∧
+          LT.lt.{0} 0 (HSub.hSub.{0, 0, 0} x 19) ∧
+            LT.lt.{0} 0 (HSub.hSub.{0, 0, 0} x 16) ∧
+              LT.lt.{0} 0 (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 x) 23) ∧
+                LE.le.{0} 0 (Narayanan54IndependentSpec.longAlpha5 x) ∧
+                  LE.le.{0} (Narayanan54IndependentSpec.longAlpha5 x) (Narayanan54IndependentSpec.longAlpha6 x) ∧
+                    LT.lt.{0} 1 (Narayanan54IndependentSpec.longK25 x) ∧
+                      LE.le.{0} (Narayanan54IndependentSpec.longK25 x) (Narayanan54IndependentSpec.longK20 x) ∧
+                        Eq.{1}
+                            (HSub.hSub.{0, 0, 0} (Narayanan54IndependentSpec.longK25 x)
+                              (HAdd.hAdd.{0, 0, 0} 1 (Narayanan54IndependentSpec.longAlpha6 x)))
+                            (HDiv.hDiv.{0, 0, 0}
+                              (HAdd.hAdd.{0, 0, 0}
+                                (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} x 28)
+                                  (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 11 x) 107))
+                                144)
+                              (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 7 x) 4)
+                                (HSub.hSub.{0, 0, 0} x 19))) ∧
+                          LE.le.{0} (HAdd.hAdd.{0, 0, 0} 1 (Narayanan54IndependentSpec.longAlpha6 x))
+                              (Narayanan54IndependentSpec.longK25 x) ∧
+                            LE.le.{0} (HAdd.hAdd.{0, 0, 0} 1 (Narayanan54IndependentSpec.longAlpha5 x))
+                                (Narayanan54IndependentSpec.longK20 x) ∧
+                              Eq.{1}
+                                  (HDiv.hDiv.{0, 0, 0}
+                                    (HDiv.hDiv.{0, 0, 0} x
+                                      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} x 1))
+                                        (Narayanan53CoreC4.Phi x)))
+                                    (Narayanan54IndependentSpec.longK20 x))
+                                  (HDiv.hDiv.{0, 0, 0} x
+                                    (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 x) 23))) ∧
+                                Eq.{1}
+                                    (HMul.hMul.{0, 0, 0}
+                                      (HAdd.hAdd.{0, 0, 0} 1 (Narayanan54IndependentSpec.longAlpha5 x))
+                                      (HDiv.hDiv.{0, 0, 0} x
+                                        (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 x) 23))))
+                                    (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} x (HSub.hSub.{0, 0, 0} x 11))
+                                      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} x 16))
+                                        (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 x) 23))) ∧
+                                  Eq.{1} (HSub.hSub.{0, 0, 0} 1 (Narayanan54IndependentSpec.commonColumnBound x))
+                                      (Narayanan54IndependentSpec.commonColumnMargin x) ∧
+                                    Eq.{1}
+                                        (HSub.hSub.{0, 0, 0} (121 / 122)
+                                          (Narayanan54IndependentSpec.commonColumnBound x))
+                                        (HDiv.hDiv.{0, 0, 0}
+                                          (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} x 28)
+                                            (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 87 x) 782))
+                                          (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 183 (HSub.hSub.{0, 0, 0} x 16))
+                                            (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 x) 23))) ∧
+                                      LE.le.{0} (1 / 122) (Narayanan54IndependentSpec.commonColumnMargin x) ∧
+                                        LE.le.{0} (Narayanan54IndependentSpec.commonColumnBound x) (121 / 122) ∧
+                                          LT.lt.{0} (Narayanan54IndependentSpec.commonColumnBound x) 1
+Narayanan54IndependentAudit.receiver_original_qualification_contract (x : ℝ) (m da db dc eta tab tbc : ℕ)
+  (hx : LE.le.{0} 28 x) (hm : LE.le.{0} 3 m) (heta : LE.le.{0} eta 1) :
+  (∀ (j : Fin 4),
+      LE.le.{0} 1 (Narayanan54IndependentSpec.receiverOriginalK x m da db dc eta j) ↔
+        Eq.{1} j 0 ∨
+          Eq.{1} j 1 ∨
+            Eq.{1} j 2 ∧ LE.le.{0} (HAdd.hAdd.{0, 0, 0} m 1) (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} da db) eta) ∨
+              Eq.{1} j 3 ∧ LE.le.{0} (HAdd.hAdd.{0, 0, 0} m 1) (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} db dc) eta)) ∧
+    (∀ (j : Fin 4),
+        LE.le.{0} 1 (Narayanan54IndependentSpec.receiverOriginalK x m da db dc eta j) →
+          LE.le.{0} 1 (Narayanan54IndependentSpec.receiverNormalizer x m da db dc eta tab tbc j)) ∧
+      ∀ (j : Fin 4),
+        Eq.{1}
+          (ite.{1} (LE.le.{0} 1 (Narayanan54IndependentSpec.receiverOriginalK x m da db dc eta j))
+            (HMul.hMul.{0, 0, 0} 2
+              (HDiv.hDiv.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 12 (Narayanan53CoreC4.Phi x)))
+                (Narayanan54IndependentSpec.receiverNormalizer x m da db dc eta tab tbc j)))
+            0)
+          (Narayanan54IndependentSpec.receiverPairMass m da db dc eta tab tbc j)
+Narayanan54IndependentAudit.receiver_short_scalar_bound_contract (m da db dc eta tab tbc : ℕ) (ha hb hc : ℝ)
+  (hm : LE.le.{0} 3 m) (heta : LE.le.{0} eta 1) (hha : LE.le.{0} 0 ha) (hhb : LE.le.{0} 0 hb) (hhc : LE.le.{0} 0 hc)
+  (hshared : LE.le.{0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} ha hb) hc) 1)
+  (hgeomA : LT.lt.{0} 0 ha → Eq.{1} da 2 ∧ LE.le.{0} db 2)
+  (hgeomB : LT.lt.{0} 0 hb → Eq.{1} db 2 ∧ LE.le.{0} da 2 ∧ LE.le.{0} dc 2)
+  (hgeomC : LT.lt.{0} 0 hc → Eq.{1} dc 2 ∧ LE.le.{0} db 2) :
+  (∀ (j : Fin 4), LE.le.{0} 0 (Narayanan54IndependentSpec.receiverPairMass m da db dc eta tab tbc j)) ∧
+    (∀ (j : Fin 4), LE.le.{0} 0 (Narayanan54IndependentSpec.receiverIncrementFactor eta ha hb hc j)) ∧
+      LE.le.{0}
+        (∑ j,
+          HMul.hMul.{0, 0, 0}
+            (HAdd.hAdd.{0, 0, 0} 1 (Narayanan54IndependentSpec.receiverIncrementFactor eta ha hb hc j))
+            (Narayanan54IndependentSpec.receiverPairMass m da db dc eta tab tbc j))
+        (2 / 3)
+Narayanan54IndependentAudit.shared_core_complete_column_contract.{u_1} {I : Type u_1} [DecidableEq.{u_1 + 1} I]
+  (U Q L : Finset.{u_1} I) (B : Fin 4 → Finset.{u_1} I) (w K W δ : I → ℝ) (x : ℝ) (m da db dc eta tab tbc : ℕ)
+  (ha hb hc : ℝ) (hx : LE.le.{0} 28 x) (hm : LE.le.{0} 3 m) (heta : LE.le.{0} eta 1) (hha : LE.le.{0} 0 ha)
+  (hhb : LE.le.{0} 0 hb) (hhc : LE.le.{0} 0 hc)
+  (hshared : LE.le.{0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} ha hb) hc) 1)
+  (hgeomA : LT.lt.{0} 0 ha → Eq.{1} da 2 ∧ LE.le.{0} db 2)
+  (hgeomB : LT.lt.{0} 0 hb → Eq.{1} db 2 ∧ LE.le.{0} da 2 ∧ LE.le.{0} dc 2)
+  (hgeomC : LT.lt.{0} 0 hc → Eq.{1} dc 2 ∧ LE.le.{0} db 2)
+  (hformal : Eq.{u_1 + 1} U (Narayanan53CoreC4.typeBSlots.{u_1} B ∪ L))
+  (hqualified :
+    Eq.{u_1 + 1} Q
+      (Narayanan54IndependentSpec.qualifiedShortSlots.{u_1}
+          (Narayanan54IndependentSpec.receiverOriginalK x m da db dc eta) B ∪
+        L))
+  (hshortLong : Disjoint.{u_1} (Narayanan53CoreC4.typeBSlots.{u_1} B) L)
+  (hdisjoint : ∀ (j k : Fin 4), Ne.{1} j k → Disjoint.{u_1} (B j) (B k))
+  (hcard : ∀ (j : Fin 4), Eq.{1} (Finset.card.{u_1} (B j)) 2)
+  (hw : ∀ (i : I), Membership.mem.{u_1, u_1} U i → LE.le.{0} 0 (w i))
+  (hwshort :
+    ∀ (j : Fin 4) (i : I),
+      Membership.mem.{u_1, u_1} (B j) i →
+        Eq.{1} (w i) (HDiv.hDiv.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 12 (Narayanan53CoreC4.Phi x))))
+  (hKshort :
+    ∀ (j : Fin 4) (i : I),
+      Membership.mem.{u_1, u_1} (B j) i →
+        Eq.{1} (K i) (Narayanan54IndependentSpec.receiverOriginalK x m da db dc eta j))
+  (hWshort :
+    ∀ (j : Fin 4) (i : I),
+      Membership.mem.{u_1, u_1} (B j) i →
+        Eq.{1} (W i) (Narayanan54IndependentSpec.receiverNormalizer x m da db dc eta tab tbc j))
+  (hKlong : ∀ (i : I), Membership.mem.{u_1, u_1} L i → LE.le.{0} (Narayanan54IndependentSpec.longK20 x) (K i))
+  (hWlong : ∀ (i : I), Membership.mem.{u_1, u_1} L i → LE.le.{0} (K i) (W i))
+  (hrawLong :
+    Eq.{1} (Narayanan52MixedProfiles.rawMass.{u_1} L w)
+      (HDiv.hDiv.{0, 0, 0} x
+        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} x 1)) (Narayanan53CoreC4.Phi x))))
+  (hδ : ∀ (i : I), Membership.mem.{u_1, u_1} U i → LE.le.{0} 0 (δ i))
+  (hδoutside : ∀ (i : I), Membership.mem.{u_1, u_1} U i → i ∉ Q → Eq.{1} (δ i) 0)
+  (hδshort :
+    ∀ (j : Fin 4) (i : I),
+      Membership.mem.{u_1, u_1} (B j) i →
+        Membership.mem.{u_1, u_1} Q i →
+          LE.le.{0} (δ i)
+            (HMul.hMul.{0, 0, 0} (Narayanan54IndependentSpec.receiverIncrementFactor eta ha hb hc j)
+              (HDiv.hDiv.{0, 0, 0} (w i) (W i))))
+  (hδlong :
+    ∀ (i : I),
+      Membership.mem.{u_1, u_1} L i →
+        LE.le.{0} (δ i)
+          (HMul.hMul.{0, 0, 0} (Narayanan54IndependentSpec.longAlpha5 x) (HDiv.hDiv.{0, 0, 0} (w i) (W i)))) :
+  Q ⊆ U ∧
+    (∀ (i : I), Membership.mem.{u_1, u_1} U i → (Membership.mem.{u_1, u_1} Q i ↔ LE.le.{0} 1 (K i))) ∧
+      (∀ (i : I), Membership.mem.{u_1, u_1} Q i → LE.le.{0} 1 (W i)) ∧
+        Eq.{1} (Narayanan52MixedProfiles.rawMass.{u_1} (Narayanan53CoreC4.typeBSlots.{u_1} B) w)
+            (HDiv.hDiv.{0, 0, 0} 2 (HMul.hMul.{0, 0, 0} 3 (Narayanan53CoreC4.Phi x))) ∧
+          Eq.{1} (Narayanan52MixedProfiles.rawMass.{u_1} U w) 1 ∧
+            Eq.{1} (Narayanan51ShiftedRoot.normalizedLoad.{u_1} (SDiff.sdiff.{u_1} Q L) w W)
+                (∑ j, Narayanan54IndependentSpec.receiverPairMass m da db dc eta tab tbc j) ∧
+              LE.le.{0} (Narayanan51ShiftedRoot.addedLoad.{u_1} (SDiff.sdiff.{u_1} Q L) δ)
+                  (∑ j,
+                    HMul.hMul.{0, 0, 0} (Narayanan54IndependentSpec.receiverIncrementFactor eta ha hb hc j)
+                      (Narayanan54IndependentSpec.receiverPairMass m da db dc eta tab tbc j)) ∧
+                LE.le.{0}
+                    (HAdd.hAdd.{0, 0, 0} (Narayanan51ShiftedRoot.normalizedLoad.{u_1} (SDiff.sdiff.{u_1} Q L) w W)
+                      (Narayanan51ShiftedRoot.addedLoad.{u_1} (SDiff.sdiff.{u_1} Q L) δ))
+                    (2 / 3) ∧
+                  LE.le.{0} (Narayanan51ShiftedRoot.normalizedLoad.{u_1} L w W)
+                      (HDiv.hDiv.{0, 0, 0} x
+                        (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 x) 23))) ∧
+                    LE.le.{0} (Narayanan51ShiftedRoot.addedLoad.{u_1} L δ)
+                        (HMul.hMul.{0, 0, 0} (Narayanan54IndependentSpec.longAlpha5 x)
+                          (Narayanan51ShiftedRoot.normalizedLoad.{u_1} L w W)) ∧
+                      LE.le.{0}
+                          (HAdd.hAdd.{0, 0, 0} (Narayanan51ShiftedRoot.normalizedLoad.{u_1} L w W)
+                            (Narayanan51ShiftedRoot.addedLoad.{u_1} L δ))
+                          (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} x (HSub.hSub.{0, 0, 0} x 11))
+                            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} x 16))
+                              (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 x) 23))) ∧
+                        Eq.{1} (HSub.hSub.{0, 0, 0} 1 (Narayanan51ShiftedRoot.normalizedLoad.{u_1} Q w W))
+                            (HAdd.hAdd.{0, 0, 0}
+                              (HAdd.hAdd.{0, 0, 0} (Narayanan52MixedProfiles.gateSlack.{u_1} U Q w)
+                                (Narayanan52MixedProfiles.normalSlack.{u_1} (SDiff.sdiff.{u_1} Q L) w W))
+                              (Narayanan52MixedProfiles.normalSlack.{u_1} L w W)) ∧
+                          LE.le.{0}
+                              (HAdd.hAdd.{0, 0, 0} (Narayanan51ShiftedRoot.normalizedLoad.{u_1} Q w W)
+                                (Narayanan51ShiftedRoot.addedLoad.{u_1} Q δ))
+                              (Narayanan54IndependentSpec.commonColumnBound x) ∧
+                            LE.le.{0}
+                                (HAdd.hAdd.{0, 0, 0} (Narayanan51ShiftedRoot.normalizedLoad.{u_1} Q w W)
+                                  (Narayanan51ShiftedRoot.addedLoad.{u_1} Q δ))
+                                (121 / 122) ∧
+                              LE.le.{0} (HAdd.hAdd.{0, 0, 0} (Narayanan51ShiftedRoot.addedLoad.{u_1} Q δ) (1 / 122))
+                                  (HAdd.hAdd.{0, 0, 0}
+                                    (HAdd.hAdd.{0, 0, 0} (Narayanan52MixedProfiles.gateSlack.{u_1} U Q w)
+                                      (Narayanan52MixedProfiles.normalSlack.{u_1} (SDiff.sdiff.{u_1} Q L) w W))
+                                    (Narayanan52MixedProfiles.normalSlack.{u_1} L w W)) ∧
+                                LT.lt.{0}
+                                  (HAdd.hAdd.{0, 0, 0} (Narayanan51ShiftedRoot.normalizedLoad.{u_1} Q w W)
+                                    (Narayanan51ShiftedRoot.addedLoad.{u_1} Q δ))
+                                  1
+def Narayanan54SharedCoreC4.mixedOriginalK : ℝ → ℕ → ℕ → ℕ → ℝ :=
+fun x m a b =>
+  HDiv.hDiv.{0, 0, 0}
+    (Max.max.{0} 0
+      (HSub.hSub.{0, 0, 0} (↑m)
+        (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 ↑m) ↑a) ↑b) 3)))
+    (Narayanan53CoreC4.Phi x)
+def Narayanan54SharedCoreC4.zeroLossOriginalK : ℝ → Fin 4 → ℝ :=
+fun x j =>
+  ite.{1} (Eq.{1} j 0) (HDiv.hDiv.{0, 0, 0} (Max.max.{0} 0 (HSub.hSub.{0, 0, 0} 3 (5 / 3))) (Narayanan53CoreC4.Phi x))
+    (ite.{1} (Eq.{1} j 1)
+      (HDiv.hDiv.{0, 0, 0} (Max.max.{0} 0 (HSub.hSub.{0, 0, 0} 3 (6 / 3))) (Narayanan53CoreC4.Phi x))
+      (ite.{1} (Eq.{1} j 2)
+        (HDiv.hDiv.{0, 0, 0} (Max.max.{0} 0 (HSub.hSub.{0, 0, 0} 3 (10 / 3))) (Narayanan53CoreC4.Phi x))
+        (HDiv.hDiv.{0, 0, 0} (Max.max.{0} 0 (HSub.hSub.{0, 0, 0} 3 (9 / 3))) (Narayanan53CoreC4.Phi x))))
+def Narayanan54SharedCoreC4.zeroLossNormalizer : ℝ → Fin 4 → ℝ :=
+fun x j =>
+  ite.{1} (Eq.{1} j 0) (HDiv.hDiv.{0, 0, 0} 3 (HMul.hMul.{0, 0, 0} 2 (Narayanan53CoreC4.Phi x)))
+    (ite.{1} (Eq.{1} j 1) (HDiv.hDiv.{0, 0, 0} 4 (HMul.hMul.{0, 0, 0} 3 (Narayanan53CoreC4.Phi x)))
+      (HDiv.hDiv.{0, 0, 0} 5 (HMul.hMul.{0, 0, 0} 6 (Narayanan53CoreC4.Phi x))))
+def Narayanan54SharedCoreC4.receiverOriginalK : ℝ → ℕ → ℕ → ℕ → ℕ → ℕ → Fin 4 → ℝ :=
+fun x m da db dc eta j =>
+  ite.{1} (Eq.{1} j 0)
+    (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} ↑m ↑dc) 1) ↑eta)
+      (HMul.hMul.{0, 0, 0} 3 (Narayanan53CoreC4.Phi x)))
+    (ite.{1} (Eq.{1} j 1)
+      (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} ↑m ↑da) 1) ↑eta)
+        (HMul.hMul.{0, 0, 0} 3 (Narayanan53CoreC4.Phi x)))
+      (ite.{1} (Eq.{1} j 2)
+        (Narayanan54SharedCoreC4.mixedOriginalK x m (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} da eta) 1)
+          (HAdd.hAdd.{0, 0, 0} db 2))
+        (Narayanan54SharedCoreC4.mixedOriginalK x m (HAdd.hAdd.{0, 0, 0} db 2)
+          (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} dc eta) 1))))
+def Narayanan54SharedCoreC4.receiverNormalizer : ℝ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Fin 4 → ℝ :=
+fun x m da db dc eta tab tbc j =>
+  ite.{1} (Eq.{1} j 0)
+    (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} ↑m ↑dc) 1) ↑eta)
+      (HMul.hMul.{0, 0, 0} 3 (Narayanan53CoreC4.Phi x)))
+    (ite.{1} (Eq.{1} j 1)
+      (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} ↑m ↑da) 1) ↑eta)
+        (HMul.hMul.{0, 0, 0} 3 (Narayanan53CoreC4.Phi x)))
+      (ite.{1} (Eq.{1} j 2)
+        (HDiv.hDiv.{0, 0, 0}
+          (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} ↑da ↑db) ↑tab) 4)
+            (HMul.hMul.{0, 0, 0} 2 ↑eta))
+          (HMul.hMul.{0, 0, 0} 6 (Narayanan53CoreC4.Phi x)))
+        (HDiv.hDiv.{0, 0, 0}
+          (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} ↑db ↑dc) ↑tbc) 4)
+            (HMul.hMul.{0, 0, 0} 2 ↑eta))
+          (HMul.hMul.{0, 0, 0} 6 (Narayanan53CoreC4.Phi x)))))
+def Narayanan54SharedCoreC4.qualifiedShortSlots.{u_1} : {I : Type u_1} →
+  [DecidableEq.{u_1 + 1} I] → (Fin 4 → ℝ) → (Fin 4 → Finset.{u_1} I) → Finset.{u_1} I :=
+fun {I} [DecidableEq.{u_1 + 1} I] K B => Finset.biUnion.{0, u_1} {j | LE.le.{0} 1 (K j)} B
+def Narayanan54SharedCoreC4.receiverPairMass : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Fin 4 → ℝ :=
+fun m da db dc eta tab tbc j =>
+  ite.{1} (Eq.{1} j 0)
+    (HDiv.hDiv.{0, 0, 0} 1
+      (HMul.hMul.{0, 0, 0} 2 (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} ↑m ↑dc) 1) ↑eta)))
+    (ite.{1} (Eq.{1} j 1)
+      (HDiv.hDiv.{0, 0, 0} 1
+        (HMul.hMul.{0, 0, 0} 2 (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} ↑m ↑da) 1) ↑eta)))
+      (ite.{1} (Eq.{1} j 2)
+        (ite.{1} (LE.le.{0} (HAdd.hAdd.{0, 0, 0} m 1) (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} da db) eta))
+          (HDiv.hDiv.{0, 0, 0} 1
+            (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} ↑da ↑db) ↑tab) 4)
+              (HMul.hMul.{0, 0, 0} 2 ↑eta)))
+          0)
+        (ite.{1} (LE.le.{0} (HAdd.hAdd.{0, 0, 0} m 1) (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} db dc) eta))
+          (HDiv.hDiv.{0, 0, 0} 1
+            (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} ↑db ↑dc) ↑tbc) 4)
+              (HMul.hMul.{0, 0, 0} 2 ↑eta)))
+          0)))
+def Narayanan54SharedCoreC4.receiverIncrementFactor : ℕ → ℝ → ℝ → ℝ → Fin 4 → ℝ :=
+fun eta ha hb hc j =>
+  ite.{1} (Eq.{1} j 0) 0
+    (ite.{1} (Eq.{1} j 1) 0
+      (ite.{1} (Eq.{1} j 2)
+        (HAdd.hAdd.{0, 0, 0} hb (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 ha) (HAdd.hAdd.{0, 0, 0} 1 ↑eta)))
+        (HAdd.hAdd.{0, 0, 0} hb (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 hc) (HAdd.hAdd.{0, 0, 0} 1 ↑eta)))))
+def Narayanan54SharedCoreC4.longK25 : ℝ → ℝ :=
+fun x =>
+  HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 6 (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 x) 28))
+    (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 7 x) 4)
+def Narayanan54SharedCoreC4.longAlpha6 : ℝ → ℝ :=
+fun x => HDiv.hDiv.{0, 0, 0} 6 (HSub.hSub.{0, 0, 0} x 19)
+def Narayanan54SharedCoreC4.longK20 : ℝ → ℝ :=
+fun x =>
+  HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 6 (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 x) 23))
+    (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 7 x) 4)
+def Narayanan54SharedCoreC4.longAlpha5 : ℝ → ℝ :=
+fun x => HDiv.hDiv.{0, 0, 0} 5 (HSub.hSub.{0, 0, 0} x 16)
+def Narayanan54SharedCoreC4.commonColumnBound : ℝ → ℝ :=
+fun x =>
+  HAdd.hAdd.{0, 0, 0} (2 / 3)
+    (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} x (HSub.hSub.{0, 0, 0} x 11))
+      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} x 16))
+        (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 x) 23)))
+def Narayanan54SharedCoreC4.commonColumnMargin : ℝ → ℝ :=
+fun x =>
+  HDiv.hDiv.{0, 0, 0}
+    (HAdd.hAdd.{0, 0, 0}
+      (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 (HPow.hPow.{0, 0, 0} x 2)) (HMul.hMul.{0, 0, 0} 109 x)) 736)
+    (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 6 (HSub.hSub.{0, 0, 0} x 16))
+      (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 x) 23))
+def Narayanan54IndependentSpec.mixedOriginalK : ℝ → ℕ → ℕ → ℕ → ℝ :=
+fun x m a b =>
+  HDiv.hDiv.{0, 0, 0}
+    (Max.max.{0} 0
+      (HSub.hSub.{0, 0, 0} (↑m)
+        (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 ↑m) ↑a) ↑b) 3)))
+    (Narayanan53CoreC4.Phi x)
+def Narayanan54IndependentSpec.zeroLossOriginalK : ℝ → Fin 4 → ℝ :=
+fun x j =>
+  ite.{1} (Eq.{1} j 0) (HDiv.hDiv.{0, 0, 0} (Max.max.{0} 0 (HSub.hSub.{0, 0, 0} 3 (5 / 3))) (Narayanan53CoreC4.Phi x))
+    (ite.{1} (Eq.{1} j 1)
+      (HDiv.hDiv.{0, 0, 0} (Max.max.{0} 0 (HSub.hSub.{0, 0, 0} 3 (6 / 3))) (Narayanan53CoreC4.Phi x))
+      (ite.{1} (Eq.{1} j 2)
+        (HDiv.hDiv.{0, 0, 0} (Max.max.{0} 0 (HSub.hSub.{0, 0, 0} 3 (10 / 3))) (Narayanan53CoreC4.Phi x))
+        (HDiv.hDiv.{0, 0, 0} (Max.max.{0} 0 (HSub.hSub.{0, 0, 0} 3 (9 / 3))) (Narayanan53CoreC4.Phi x))))
+def Narayanan54IndependentSpec.zeroLossNormalizer : ℝ → Fin 4 → ℝ :=
+fun x j =>
+  ite.{1} (Eq.{1} j 0) (HDiv.hDiv.{0, 0, 0} 3 (HMul.hMul.{0, 0, 0} 2 (Narayanan53CoreC4.Phi x)))
+    (ite.{1} (Eq.{1} j 1) (HDiv.hDiv.{0, 0, 0} 4 (HMul.hMul.{0, 0, 0} 3 (Narayanan53CoreC4.Phi x)))
+      (HDiv.hDiv.{0, 0, 0} 5 (HMul.hMul.{0, 0, 0} 6 (Narayanan53CoreC4.Phi x))))
+def Narayanan54IndependentSpec.receiverOriginalK : ℝ → ℕ → ℕ → ℕ → ℕ → ℕ → Fin 4 → ℝ :=
+fun x m da db dc eta j =>
+  ite.{1} (Eq.{1} j 0)
+    (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} ↑m ↑dc) 1) ↑eta)
+      (HMul.hMul.{0, 0, 0} 3 (Narayanan53CoreC4.Phi x)))
+    (ite.{1} (Eq.{1} j 1)
+      (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} ↑m ↑da) 1) ↑eta)
+        (HMul.hMul.{0, 0, 0} 3 (Narayanan53CoreC4.Phi x)))
+      (ite.{1} (Eq.{1} j 2)
+        (Narayanan54IndependentSpec.mixedOriginalK x m (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} da eta) 1)
+          (HAdd.hAdd.{0, 0, 0} db 2))
+        (Narayanan54IndependentSpec.mixedOriginalK x m (HAdd.hAdd.{0, 0, 0} db 2)
+          (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} dc eta) 1))))
+def Narayanan54IndependentSpec.receiverNormalizer : ℝ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Fin 4 → ℝ :=
+fun x m da db dc eta tab tbc j =>
+  ite.{1} (Eq.{1} j 0)
+    (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} ↑m ↑dc) 1) ↑eta)
+      (HMul.hMul.{0, 0, 0} 3 (Narayanan53CoreC4.Phi x)))
+    (ite.{1} (Eq.{1} j 1)
+      (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} ↑m ↑da) 1) ↑eta)
+        (HMul.hMul.{0, 0, 0} 3 (Narayanan53CoreC4.Phi x)))
+      (ite.{1} (Eq.{1} j 2)
+        (HDiv.hDiv.{0, 0, 0}
+          (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} ↑da ↑db) ↑tab) 4)
+            (HMul.hMul.{0, 0, 0} 2 ↑eta))
+          (HMul.hMul.{0, 0, 0} 6 (Narayanan53CoreC4.Phi x)))
+        (HDiv.hDiv.{0, 0, 0}
+          (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} ↑db ↑dc) ↑tbc) 4)
+            (HMul.hMul.{0, 0, 0} 2 ↑eta))
+          (HMul.hMul.{0, 0, 0} 6 (Narayanan53CoreC4.Phi x)))))
+def Narayanan54IndependentSpec.qualifiedShortSlots.{u_1} : {I : Type u_1} →
+  [DecidableEq.{u_1 + 1} I] → (Fin 4 → ℝ) → (Fin 4 → Finset.{u_1} I) → Finset.{u_1} I :=
+fun {I} [DecidableEq.{u_1 + 1} I] K B => Finset.biUnion.{0, u_1} {j | LE.le.{0} 1 (K j)} B
+def Narayanan54IndependentSpec.receiverPairMass : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Fin 4 → ℝ :=
+fun m da db dc eta tab tbc j =>
+  ite.{1} (Eq.{1} j 0)
+    (HDiv.hDiv.{0, 0, 0} 1
+      (HMul.hMul.{0, 0, 0} 2 (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} ↑m ↑dc) 1) ↑eta)))
+    (ite.{1} (Eq.{1} j 1)
+      (HDiv.hDiv.{0, 0, 0} 1
+        (HMul.hMul.{0, 0, 0} 2 (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} ↑m ↑da) 1) ↑eta)))
+      (ite.{1} (Eq.{1} j 2)
+        (ite.{1} (LE.le.{0} (HAdd.hAdd.{0, 0, 0} m 1) (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} da db) eta))
+          (HDiv.hDiv.{0, 0, 0} 1
+            (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} ↑da ↑db) ↑tab) 4)
+              (HMul.hMul.{0, 0, 0} 2 ↑eta)))
+          0)
+        (ite.{1} (LE.le.{0} (HAdd.hAdd.{0, 0, 0} m 1) (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} db dc) eta))
+          (HDiv.hDiv.{0, 0, 0} 1
+            (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} ↑db ↑dc) ↑tbc) 4)
+              (HMul.hMul.{0, 0, 0} 2 ↑eta)))
+          0)))
+def Narayanan54IndependentSpec.receiverIncrementFactor : ℕ → ℝ → ℝ → ℝ → Fin 4 → ℝ :=
+fun eta ha hb hc j =>
+  ite.{1} (Eq.{1} j 0) 0
+    (ite.{1} (Eq.{1} j 1) 0
+      (ite.{1} (Eq.{1} j 2)
+        (HAdd.hAdd.{0, 0, 0} hb (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 ha) (HAdd.hAdd.{0, 0, 0} 1 ↑eta)))
+        (HAdd.hAdd.{0, 0, 0} hb (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 hc) (HAdd.hAdd.{0, 0, 0} 1 ↑eta)))))
+def Narayanan54IndependentSpec.longK25 : ℝ → ℝ :=
+fun x =>
+  HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 6 (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 x) 28))
+    (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 7 x) 4)
+def Narayanan54IndependentSpec.longAlpha6 : ℝ → ℝ :=
+fun x => HDiv.hDiv.{0, 0, 0} 6 (HSub.hSub.{0, 0, 0} x 19)
+def Narayanan54IndependentSpec.longK20 : ℝ → ℝ :=
+fun x =>
+  HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 6 (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 x) 23))
+    (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 7 x) 4)
+def Narayanan54IndependentSpec.longAlpha5 : ℝ → ℝ :=
+fun x => HDiv.hDiv.{0, 0, 0} 5 (HSub.hSub.{0, 0, 0} x 16)
+def Narayanan54IndependentSpec.commonColumnBound : ℝ → ℝ :=
+fun x =>
+  HAdd.hAdd.{0, 0, 0} (2 / 3)
+    (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} x (HSub.hSub.{0, 0, 0} x 11))
+      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} x 16))
+        (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 x) 23)))
+def Narayanan54IndependentSpec.commonColumnMargin : ℝ → ℝ :=
+fun x =>
+  HDiv.hDiv.{0, 0, 0}
+    (HAdd.hAdd.{0, 0, 0}
+      (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 (HPow.hPow.{0, 0, 0} x 2)) (HMul.hMul.{0, 0, 0} 109 x)) 736)
+    (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 6 (HSub.hSub.{0, 0, 0} x 16))
+      (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 x) 23))
+'Narayanan54SharedCoreC4.mixedOriginalK' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54SharedCoreC4.zeroLossOriginalK' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54SharedCoreC4.zeroLossNormalizer' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54SharedCoreC4.receiverOriginalK' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54SharedCoreC4.receiverNormalizer' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54SharedCoreC4.qualifiedShortSlots' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54SharedCoreC4.receiverPairMass' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54SharedCoreC4.receiverIncrementFactor' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54SharedCoreC4.longK25' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54SharedCoreC4.longAlpha6' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54SharedCoreC4.longK20' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54SharedCoreC4.longAlpha5' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54SharedCoreC4.commonColumnBound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54SharedCoreC4.commonColumnMargin' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54SharedCoreC4.counted_missing_slot_repair' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54SharedCoreC4.mixed_original_gate_nat' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54SharedCoreC4.literal312_pool_no_withdrawal' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Narayanan54SharedCoreC4.long_original_gate_25' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54SharedCoreC4.long_original_gate_20' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54SharedCoreC4.shared_core_parameter_certificate' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Narayanan54SharedCoreC4.receiver_original_qualification' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Narayanan54SharedCoreC4.receiver_short_scalar_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54SharedCoreC4.shared_core_complete_column' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54IndependentSpec.mixedOriginalK' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54IndependentSpec.zeroLossOriginalK' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54IndependentSpec.zeroLossNormalizer' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54IndependentSpec.receiverOriginalK' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54IndependentSpec.receiverNormalizer' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54IndependentSpec.qualifiedShortSlots' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54IndependentSpec.receiverPairMass' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54IndependentSpec.receiverIncrementFactor' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54IndependentSpec.longK25' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54IndependentSpec.longAlpha6' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54IndependentSpec.longK20' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54IndependentSpec.longAlpha5' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54IndependentSpec.commonColumnBound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54IndependentSpec.commonColumnMargin' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54IndependentAudit.mixedOriginalK_rfl' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54IndependentAudit.zeroLossOriginalK_rfl' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54IndependentAudit.zeroLossNormalizer_rfl' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54IndependentAudit.receiverOriginalK_rfl' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54IndependentAudit.receiverNormalizer_rfl' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54IndependentAudit.qualifiedShortSlots_rfl' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54IndependentAudit.receiverPairMass_rfl' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54IndependentAudit.receiverIncrementFactor_rfl' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Narayanan54IndependentAudit.longK25_rfl' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54IndependentAudit.longAlpha6_rfl' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54IndependentAudit.longK20_rfl' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54IndependentAudit.longAlpha5_rfl' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54IndependentAudit.commonColumnBound_rfl' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54IndependentAudit.commonColumnMargin_rfl' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Narayanan54IndependentAudit.counted_missing_slot_repair_contract' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Narayanan54IndependentAudit.mixed_original_gate_nat_contract' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Narayanan54IndependentAudit.literal312_pool_no_withdrawal_contract' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Narayanan54IndependentAudit.long_original_gate_25_contract' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Narayanan54IndependentAudit.long_original_gate_20_contract' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Narayanan54IndependentAudit.shared_core_parameter_certificate_contract' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Narayanan54IndependentAudit.receiver_original_qualification_contract' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Narayanan54IndependentAudit.receiver_short_scalar_bound_contract' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Narayanan54IndependentAudit.shared_core_complete_column_contract' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

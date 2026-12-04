@@ -1,87 +1,227 @@
-# ROUND54 handoff — first strict checkpoint — 2026-12-04 (UTC+8)
+# ROUND54 handoff — 2026-12-04--05 (UTC+8)
 
 Branch: `narayanan-01-20261201`. Actual initial API and Git HEAD:
 `0431d35c9c40e7db2587a9b116de8cc653c66a8b`; no newer commit was present.
 R53 proof `064c8e2f821043d7bd9194bf02550b9a534144db`, proof CI
-`47359078702` and seal CI `47361686903` are prior-round evidence.
+`47359078702` and seal CI `47361686903` remain prior-round evidence.
 
 Fixed target: arbitrary n>=1 simple undirected G, symmetric 0/1,
 per(I+Adj(G))>=H(G), directed Hamilton vertex permutations, reversal
 separate, no closing edge, F=complement. **The main conjecture is OPEN.**
+Read [ROUND54](research/NARAYANAN_01_ROUND54.md), especially sections 9--11,
+and [the R54 evidence index](audit/narayanan01/round54/README.md).
 
-## 54.1 First strict result, before full proof and Lean
+## 54.1 Completed auxiliary source union and first early publication
 
-[ROUND54 Theorem 54.1](research/NARAYANAN_01_ROUND54.md) completely classifies
-(3,1,2) on the exact R50+x graph: the unique original-K-qualified short
-pool signature is Q=(5,7,z), M={49,68,10x}, with original K=4/(3A),
-complete W=3/(2A), and normalized edge weight 1/18. Only root 5 borrowing 68
-gives pools, with support {4,5,9,10,x} and original aggregate h=2/5.
-The full short baseline is 1/9 and the complete long old baseline is at
-most 3e/(7e-4). Thus H+h<=1-(19e-88)/(45(7e-4))<1 for every even e>=6.
-The pools have positive old occupation but rho=0 and no actual short loss.
-This is not a claim that the receiving columns are empty.
+Independently reviewed Theorem 54.3 adds EVERY original R25 source with
+an ACTUAL C4 containing TWO or THREE core vertices and one ACTUAL even
+circle of EVERY even length e>=28, on EXACTLY R50+x and the ORIGINAL
+R50/R51 root allocation. All supports, partitions, tours and directions
+are included. It keeps the R51 section 14.3 union, both R52 domains, the
+R53 one-core domain and ALL original-K-qualified R21 directions with
+COMPLETE W. Every row is one and each physical column is at most one.
 
-## 54.2 Review and finite evidence
+A separate long-channel corollary includes wholly-core C4 at e>=28.
+Together with the unchanged R52/R53 results, ALL actual {4,e} profiles
+are therefore jointly covered at e>=30; core-intersecting {4,28} is also
+covered. Ordinary {4,28}, smaller long lengths and multiple-short profiles
+are not promoted. The arbitrary-G main conjecture remains unproved.
 
-Draft SHA256 db0601f87265468e25236fd784db3eaa79933bf59eec1b27daf88a54dc15702c
-was independently hash-checked and approved, with no P0/P1/P2 finding.
-[Independent review](audit/narayanan01/round54/issue_review/allcore_v1_review/REVIEW.md)
-reconstructs all six candidate matchings, 36 root/borrow tests, 18 actual
-outputs and all eight short slots. Two named full columns have exact
-H=1/9 (e=6) and H=7495/28359 (e=28), both rho=0. The proof for unbounded
-e uses the explicit fixed-core tables and symbolic inequality, not these
-finite controls. No R54 Lean compilation or new R54 CI is claimed yet.
+The first strict result was published BEFORE this wider proof and Lean:
+[04dfdcdc6283b5ccee2616df3ed40877045807b5](https://github.com/hang4309/open-math-research/commit/04dfdcdc6283b5ccee2616df3ed40877045807b5).
+API and independent Git fetch agree on its parent and tree. All ten
+inherited workflows succeeded; none certifies a new R54 Lean module.
 
-## 54.3 Original rows and full column ledger
+## 54.2 All remaining short inverse geometries, with one loss per row
 
-Keep ALL original R21 K>=1 rows with complete original W. The reviewed
-short pool has S0_short=0, SK_short=6w4, SW_short=2w4-1/9. All long
-S0,SK,SW remain. Each actual old direction and physical column is counted
-once; no normalization saving or original pool allocation is spent twice.
-The established one-core theorem and prior domains are not redone.
+For (2,0,2), Q has one core root v and two ordinary vertices; M is all
+core. With d=d_M(v), the COMPLETE values are
 
-## 54.4 Direct issue intake and a scoped control annotation
+    K=W=(m+d)/(3A), f=1/[4(m+d)], ell<=4c f,
+    A=(7e-4)/[6(e-1)], c=number of actual collision pairs.
 
-Independent direct reads of #20--27 bodies, embedded appendices and every
-comment page match R53 exactly; all comments are empty and the complete
-listing still ends at #27. No reply, closure, or third-party action.
-The review separately verifies actual claims and records unverifiable
-historical execution/notation-cause claims rather than accepting them.
-A frozen R53 drafter helper has an overbroad C7 allocation branch. Its
-three named complete controls never exercise that branch: independently
-instrumented replay found 24 actual pools, all the same T C5, and all
-reported numerical ledgers are unchanged. Preserve the frozen checker;
-R54 uses the explicit original-four-C7 / additional-uniform distinction.
+Choose ONE noncollision pair globally from (v,M), not from a selected
+pool. For d=2 or 4 use a type 1 pair; for d=3,m>=4 use type 0; for d=3,m=3
+use a noncollision type 1 pair. The seven actual core triangles exclude
+three collisions in that last case. Four actual legal nonpool exits
+each receive ell/4. One physical receiving column has at most the two
+reverse old directions, and ONE actual reserve of four or six missing
+short directions pays all its arrivals. All unchanged short and long
+ancestors remain in H with their complete W.
 
-## 54.5 Active mathematical continuation
+For (2,1,1), Q=(x,y,z) has adjacent core x,y and ordinary z; M contains
+one unique mixed pair {c,o}. Set a=d_M(x), b=d_M(y),
+T=sum_cross_patterns(x,y;M). Then
 
-The two-core positional cells (2,0,2) and (2,1,1) are being treated with
-actual cross counts and combined per-row losses. Ordinary-root receivers
-with a three-core C4 may be shared by mixed short and three-core long
-repairs. These need one complete baseline-plus-all-arrivals calculation.
-No preliminary finite maximum or channel-only estimate is yet a union
-proof. Theorem 54.1 only removes the three-core SHORT withdrawal.
+    K=max(0,a+b-m)/(3A), W=(a+b+T)/(6A), f=1/[2(a+b+T)].
 
-## 54.6 Execution and publication boundary
+Both actual core roots' pool losses are combined ONCE. The fixed-core
+external-incidence bound and original K imply u+v>=1 for u=xc,v=yc.
+Restore the one loss to all 2(u+v) ordinary-root outputs borrowing that
+same mixed pair. The actual original allocation has one shared bound
+sum_w h_D(w)<=1 for every complete deletion matching D. It comes from
+all eleven induced supports and all 38 positive root entries; the only
+repeated positive D is {5x,9(10)}, with roots 4 and 7, each with allocation 2/5.
 
-The initial [remote read](audit/narayanan01/round54/initial_remote_read.json)
-and [R54 evidence index](audit/narayanan01/round54/README.md) distinguish
-analytic proof, drafter controls, independent controls and future formal
-verification. This first checkpoint intentionally precedes the wider
-proof, public Lean contract, implementation and CI seal. Publication SHA
-and exact inherited CI attribution will be recorded after remote readback.
-No main, CRIM, Draft PR5, merge, promotion, reset or force-push is allowed.
+For (3,1,2), the only original-qualified short pool signature is
+Q=(5,7,z), M={49,68,10x}. Complete K=4/(3A), W=3/(2A), f=1/18.
+Only root 5 borrowing pair {6,8} gives pools, with support {4,5,9,10,x} and h=2/5.
+The COMPLETE short baseline is 1/9 and complete long baseline<=3e/(7e-4),
+so H+h<=1-(19e-88)/[45(7e-4)]<1 for every even e>=6. These pools ARE
+occupied, but rho=0. No short old inverse is erased. R53's all-core-Q
+exclusion is used only for original pool qualification, never to clear
+a receiver's old short baseline.
+
+## 54.3 Common physical receiving columns, including old/new overlap
+
+The (2,0,2) core-root receivers have a two-core C4 and all-core remaining
+matching. They are distinct from R52 short receivers (two ordinary
+matching endpoints), R53 A (one), and every ordinary-root receiver.
+All possible altered directions in their unique core block share one
+S0 budget; SK and SW are retained.
+
+Ordinary-root TWO-core-C4 columns CAN receive old R53 B short repairs
+and new two-core long repairs together. The old complete short bound is
+C+Delta_B<=8w4-19/1008. For every actual long direction, the new final
+weight is <=its original raw beta, using r<=25, complete W>=K, and
+
+    K>=6(3e-28)/(7e-4)>=1+6/(e-19), e>=28.
+
+Thus the SAME column remains <=1-19/1008. This overlap is not dismissed
+by source labels or assigned a new copy of the short reserve.
+
+Ordinary-root THREE-core-C4 columns with all-core D retain all eight
+short formal directions. For C4=(a,b,c,o), eta=F(a,c), the two one-core
+pair baselines are 1/[2(m+d_a+1+eta)] and 1/[2(m+d_c+1+eta)]. The other
+two pair denominators are P_ab=d_a+d_b+T_ab+4+2eta and P_bc analogously;
+each is admitted only by d_a+d_b+eta>=m+1 or its bc counterpart.
+Both arriving mixed pair increments have factors
+
+    h_b+2h_a/(1+eta),  h_b+2h_c/(1+eta).
+
+The shared h bound and actual degree implications prove
+C_short+Delta_short<=2/3 analytically. With the ACTUAL retained three-core
+C4, every long inverse has r<=20 and K>=6(3e-23)/(7e-4). All arriving
+long increments are included using alpha=5/(e-16). The ONE column has
+
+    H+Delta_short+Delta_long
+      <=2/3+e(e-11)/[2(e-16)(3e-23)]<=121/122<1.
+
+Here S0=0 and 1-H=SK_short+SW_short+SW_long. That one sum pays all
+increments; a private short budget would be insufficient in the named
+witness. If D has ordinary endpoints, no mixed short repair arrives and
+the complete unchanged short plus raw-capped long bound applies instead.
+Wholly-core C4 receives only long repair; the same raw-cap proof suffices.
+
+## 54.4 Genuine unbounded positive witnesses and finite evidence
+
+For EVERY even e>=28, q=e-3 and n=e+29:
+
+- The (2,0,2) T10 family Q=(10,o0,o1), M={08,79,5x} has exact K=W=2/A
+  and actual combined loss 1/6. Its four T pools have h=rho=1; four extra
+  x-C5 pools have h=2/5 but rho=0. Four selected exits each receive two
+  reverse old directions, total increment 1/12.
+- The (2,1,1) W8 family Q=(5,8,o0), M={6(10),79,4o1} has exact
+  K=W=4/(3A), combined loss 1/4 and two ordinary-root exits. At each,
+  complete short baseline 29/72 plus short increment 1/4 equals 47/72.
+  All actual long baseline and any arriving long rows must still be counted.
+
+The independent e=28 controls reconstruct complete actual columns. The
+first exit's final load is 38039/117585; the second's is
+7681195825118/8957201351805. The second has nonzero complete long baseline
+but actual long increment 0, which is explicitly recorded. Separate actual
+long receivers have positive long increments 1/5343 and 1/6345. The four
+unchanged independent controls were also actually replayed from five
+pinned sources in a fresh fixture; all complete stdout bytes match.
+The unbounded conclusions are the analytic proofs, not finite sweeps.
+
+## 54.5 Independent review, issues and preserved failed routes
+
+All component proofs, the full union, the public specification and the
+replay driver have separate independent hash-verified approvals. The full
+union review checks the old R53 B / new long overlap. The initial
+(2,0,2) ordinary-root candidate's coarse 49/72 short estimate did not fit
+its private short budget; it was not an actual complete-column failure.
+The final core-root policy removes that competing increment. No R36
+relay or deficient full-I cut is claimed.
+
+Direct GitHub reads of #20--27 full bodies, embedded addenda and all
+comments match R53 at intake; comments are zero and no newer issue was
+present. Each allegation is independently classified in the issue report;
+historical execution/notation-cause claims are not accepted on assertion.
+The only new scoped issue is a frozen R53 drafter helper's overbroad C7
+allocation branch. It was unreachable in its named controls: all 24 actual
+pools were T C5, and the correct allocation reproduces all their numbers.
+The frozen record is preserved; final R54 code uses the exact old-four /
+additional-uniform distinction. No issue replies or closures.
+
+Reviewer/control first-attempt mistakes and corrected executions remain
+archived. The root replay driver's initial typo caused a hash guard to
+stop before any scientific control; no expected scientific output was
+changed. This is not counted as a mathematical counterexample.
+
+## 54.6 Exact formal and publication boundary
+
+The canonical PUBLIC_SPEC.md SHA256 is
+04079432c7b69931775d8b09b208ee100428120128a0d3e09cbea59ba134dd84.
+It contains 14 exact definitions and 9 COMPLETE theorem signatures. Neither
+2/3 nor 121/122 is assumed. The new counted-missing theorem explicitly
+handles coefficients 2 and 3; the narrower R52 coefficient-one theorem is
+not silently reused outside its contract.
+
+The fresh independent verifier froze 14 independent definitions, 14 rfl
+body checks, 9 complete typed wrappers, 60 type/axiom-closure declarations
+and 28 definition-body prints BEFORE any R54 implementation existed.
+Freeze receipt SHA256:
+896244ff31cc4294160d2b6b44da3e275b8e582afa0905ff8e9b11596d23be57.
+The complete production source is SHA256
+e2c9741e073f33cdcb0d6084d1f0d28bb717a87e82de5335f653944707a10790.
+A separate implementer actually compiled every full contract. Independent
+attempt02 then compiled ALL seven project modules from an empty object
+directory, with all fourteen original rfl checks and nine complete wrappers,
+sixty types/axiom closures and twenty-eight definition bodies. All nine
+external package revisions matched; only the three standard axioms occur.
+The successful receipt is
+350adcef94beb942fb6ba0d3dc06bbef469ec9861b5cfb400ea9ec92671e23f3.
+
+Independent attempt01 remains FAIL: a frozen printer command pp.width was
+unsupported. A separate, independently approved diagnostic copy deletes
+only that command after all mathematical declarations. All mathematical
+checks and all 148 print commands retain their original bytes; the original
+frozen file and failed execution are untouched. The correction is explicitly
+post-implementation, not a newly claimed pre-implementation freeze.
+
+Actual local execution HEAD was the earlier checkpoint 04dfdcdc; attribution
+is to exact working-tree/snapshot source hashes, not that checkpoint's CI.
+See [the execution record](audit/narayanan01/round54/EXECUTION_AND_PUBLICATION.md).
+The new exact remote proof/CI result will be added only after publication.
+
+Graph geometry, support classification, actual legal outputs, source
+identity, allocation facts and the source-union interpretation remain
+analytic, not encoded by these finite-weight/real-parameter contracts.
+Narayanan01.Conjecture is not proved. All source, frozen hashes, actual
+commands, stdout/stderr and exact CI attribution are retained in R54.
+No main, CRIM, Draft PR #5, merge, promotion, reset or force-push is permitted.
 
 ## 54.7 FIRST remaining obligation
 
-Prove an unbounded simultaneous domain containing ALL two-core C4 sources,
-with a genuine original-K-qualified positive short-loss witness for every
-sufficiently large even e. Complete the (2,0,2) real nonpool exits and
-(2,1,1) BOTH-root losses, and the common ordinary-root receiving column
-with the full old short/long W unchanged. Only after an actual complete
-column deficit may a concrete original R36 relay be considered. A local
-route failure would still not be a full-I cut. The main conjecture remains
-open; the full three-core source union also still needs its long channel.
+The new all-two-/three-core C4 plus e>=28 domain is closed analytically,
+with an optional wholly-core corollary. The next concrete UNBOUNDED gap
+is an ACTUAL {4,4,e} profile: two real short C4s and one unbounded even
+circle. The [remaining-profile note](audit/narayanan01/round54/FIRST_REMAINING_PROFILE.md)
+gives a literal family for every even e>=28, q=e+1,n=e+33, T support,
+two ordinary C4s and the actual long cover. Its prospective old short
+row has A=(11e-8)/[6(e-1)], COMPLETE K=W=7/(3A)>1, f=1/28 and four T10
+pools; admitting these next rows with original h=1 would require exact
+loss 1/7. They are NOT claimed admitted by this round.
+
+The next proof must keep BOTH actual short inverse channels, their
+correct A, all original K decisions and complete W, and combine every
+actual loss and arrival once per physical column. The two-circle bound
+cannot be pasted into this different profile. Smaller e, ordinary {4,28},
+and other low-count short/mixed profiles also remain open. A failure of
+a selected direct route would not prove a full-I cut. The main conjecture
+remains open.
 
 ---
 

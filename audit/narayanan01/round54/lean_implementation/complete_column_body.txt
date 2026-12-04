@@ -1,0 +1,206 @@
+  classical
+  obtain ⟨hPhi, hPhiLower, hPhiUpper, hbudget, hx19, hx16, hx23,
+    ha5, haa, hk25, hkk, hdiff, hfit6, hfit5, hlongID, hincrement,
+    hmargin, hcomparison, hmarginBound, hbound, hstrict⟩ :=
+      shared_core_parameter_certificate x hx
+  obtain ⟨hqualification, hnormalizer, hpair⟩ :=
+    receiver_original_qualification x m da db dc eta tab tbc hx hm heta
+  obtain ⟨hpair0, hfactor0, hscalar⟩ :=
+    receiver_short_scalar_bound m da db dc eta tab tbc ha hb hc
+      hm heta hha hhb hhc hshared hgeomA hgeomB hgeomC
+  have hk20 : 1 < longK20 x := hk25.trans_le hkk
+  have hk20pos : 0 < longK20 x := by linarith
+  have hTsub : ∀ j : Fin 4, B j ⊆ Narayanan53CoreC4.typeBSlots B := by
+    intro j i hi
+    exact Finset.mem_biUnion.mpr ⟨j, Finset.mem_univ _, hi⟩
+  have hSsub : qualifiedShortSlots (receiverOriginalK x m da db dc eta) B ⊆
+      Narayanan53CoreC4.typeBSlots B := by
+    intro i hi
+    obtain ⟨j, _, hij⟩ := (qualified_mem _ B i).mp hi
+    exact hTsub j hij
+  have hLQ : L ⊆ Q := by
+    intro i hi
+    rw [hqualified]
+    exact Finset.mem_union_right _ hi
+  have hQU : Q ⊆ U := by
+    intro i hi
+    rw [hformal]
+    rw [hqualified] at hi
+    rcases Finset.mem_union.mp hi with hiS | hiL
+    · exact Finset.mem_union_left _ (hSsub hiS)
+    · exact Finset.mem_union_right _ hiL
+  have hQminus : Q \ L =
+      qualifiedShortSlots (receiverOriginalK x m da db dc eta) B := by
+    ext i
+    constructor
+    · intro hi
+      obtain ⟨hiQ, hiNotL⟩ := Finset.mem_sdiff.mp hi
+      rw [hqualified] at hiQ
+      exact (Finset.mem_union.mp hiQ).resolve_right hiNotL
+    · intro hi
+      apply Finset.mem_sdiff.mpr
+      constructor
+      · rw [hqualified]
+        exact Finset.mem_union_left _ hi
+      · exact fun hiL => Finset.disjoint_left.mp hshortLong (hSsub hi) hiL
+  have hshortQ : ∀ j : Fin 4, 1 ≤ receiverOriginalK x m da db dc eta j → B j ⊆ Q := by
+    intro j hj i hi
+    rw [hqualified]
+    exact Finset.mem_union_left _ ((qualified_mem _ B i).mpr ⟨j, hj, hi⟩)
+  have hgate : ∀ i ∈ U, (i ∈ Q ↔ 1 ≤ K i) := by
+    intro i hi
+    by_cases hiL : i ∈ L
+    · have hiQ := hLQ hiL
+      have hiK : 1 ≤ K i := hk20.le.trans (hKlong i hiL)
+      exact iff_of_true hiQ hiK
+    · have hiT : i ∈ Narayanan53CoreC4.typeBSlots B := by
+        rw [hformal] at hi
+        exact (Finset.mem_union.mp hi).resolve_right hiL
+      obtain ⟨j, _, hij⟩ := Finset.mem_biUnion.mp hiT
+      rw [hKshort j i hij, hqualified]
+      simp only [Finset.mem_union, hiL, or_false]
+      exact qualified_group_mem _ B hdisjoint j i hij
+  have hWQ : ∀ i ∈ Q, 1 ≤ W i := by
+    intro i hi
+    rw [hqualified] at hi
+    rcases Finset.mem_union.mp hi with hiS | hiL
+    · obtain ⟨j, hj, hij⟩ := (qualified_mem _ B i).mp hiS
+      rw [hWshort j i hij]
+      exact hnormalizer j hj
+    · exact hk20.le.trans ((hKlong i hiL).trans (hWlong i hiL))
+  have hrawShort : Narayanan52MixedProfiles.rawMass
+      (Narayanan53CoreC4.typeBSlots B) w =
+        2 / (3 * Narayanan53CoreC4.Phi x) :=
+    raw_short_mass B w x hdisjoint hcard hwshort
+  have hrawU : Narayanan52MixedProfiles.rawMass U w = 1 := by
+    have hsplit : Narayanan52MixedProfiles.rawMass U w =
+        Narayanan52MixedProfiles.rawMass (Narayanan53CoreC4.typeBSlots B) w +
+          Narayanan52MixedProfiles.rawMass L w := by
+      unfold Narayanan52MixedProfiles.rawMass
+      rw [hformal, Finset.sum_union hshortLong]
+    rw [hsplit, hrawShort, hrawLong]
+    exact hbudget
+  have hgroup : ∀ j : Fin 4,
+      Narayanan51ShiftedRoot.normalizedLoad (B j) w W =
+        2 * ((1 / (12 * Narayanan53CoreC4.Phi x)) /
+          receiverNormalizer x m da db dc eta tab tbc j) := by
+    intro j
+    unfold Narayanan51ShiftedRoot.normalizedLoad
+    rw [Finset.sum_congr rfl (fun i hi => by rw [hwshort j i hi, hWshort j i hi])]
+    simp [hcard j]
+  have hshortload : Narayanan51ShiftedRoot.normalizedLoad (Q \ L) w W =
+      (∑ j : Fin 4, receiverPairMass m da db dc eta tab tbc j) := by
+    rw [hQminus]
+    unfold Narayanan51ShiftedRoot.normalizedLoad
+    rw [qualified_sum _ B (fun i => w i / W i) hdisjoint]
+    apply Finset.sum_congr rfl
+    intro j _
+    change (if 1 ≤ receiverOriginalK x m da db dc eta j then
+      Narayanan51ShiftedRoot.normalizedLoad (B j) w W else 0) = _
+    rw [hgroup j]
+    exact hpair j
+  have haddgroup : ∀ j : Fin 4,
+      (if 1 ≤ receiverOriginalK x m da db dc eta j then
+        Narayanan51ShiftedRoot.addedLoad (B j) δ else 0) ≤
+      receiverIncrementFactor eta ha hb hc j * receiverPairMass m da db dc eta tab tbc j := by
+    intro j
+    by_cases hj : 1 ≤ receiverOriginalK x m da db dc eta j
+    · rw [if_pos hj]
+      have hpairj : 2 * ((1 / (12 * Narayanan53CoreC4.Phi x)) /
+          receiverNormalizer x m da db dc eta tab tbc j) =
+          receiverPairMass m da db dc eta tab tbc j := by
+        simpa only [hj, ↓reduceIte] using hpair j
+      calc
+        Narayanan51ShiftedRoot.addedLoad (B j) δ ≤
+            receiverIncrementFactor eta ha hb hc j *
+              Narayanan51ShiftedRoot.normalizedLoad (B j) w W := by
+          unfold Narayanan51ShiftedRoot.addedLoad Narayanan51ShiftedRoot.normalizedLoad
+          rw [Finset.mul_sum]
+          exact Finset.sum_le_sum (fun i hi => hδshort j i hi (hshortQ j hj hi))
+        _ = receiverIncrementFactor eta ha hb hc j *
+            receiverPairMass m da db dc eta tab tbc j := by rw [hgroup j, hpairj]
+    · have hpairj : receiverPairMass m da db dc eta tab tbc j = 0 := by
+        simpa only [hj, ↓reduceIte] using (hpair j).symm
+      simp [hj, hpairj]
+  have hshortadded : Narayanan51ShiftedRoot.addedLoad (Q \ L) δ ≤
+      (∑ j : Fin 4, receiverIncrementFactor eta ha hb hc j *
+        receiverPairMass m da db dc eta tab tbc j) := by
+    rw [hQminus]
+    unfold Narayanan51ShiftedRoot.addedLoad
+    rw [qualified_sum _ B δ hdisjoint]
+    exact Finset.sum_le_sum (fun j _ => haddgroup j)
+  have hshortupdated : Narayanan51ShiftedRoot.normalizedLoad (Q \ L) w W +
+      Narayanan51ShiftedRoot.addedLoad (Q \ L) δ ≤ (2 / 3 : ℝ) := by
+    calc
+      Narayanan51ShiftedRoot.normalizedLoad (Q \ L) w W +
+          Narayanan51ShiftedRoot.addedLoad (Q \ L) δ ≤
+          (∑ j : Fin 4, receiverPairMass m da db dc eta tab tbc j) +
+          (∑ j : Fin 4, receiverIncrementFactor eta ha hb hc j *
+            receiverPairMass m da db dc eta tab tbc j) :=
+        add_le_add (le_of_eq hshortload) hshortadded
+      _ = ∑ j : Fin 4, (1 + receiverIncrementFactor eta ha hb hc j) *
+          receiverPairMass m da db dc eta tab tbc j := by
+        rw [← Finset.sum_add_distrib]
+        apply Finset.sum_congr rfl
+        intro j _
+        ring
+      _ ≤ (2 / 3 : ℝ) := hscalar
+  have hlong : Narayanan51ShiftedRoot.normalizedLoad L w W ≤
+      x / (2 * (3 * x - 23)) := by
+    calc
+      Narayanan51ShiftedRoot.normalizedLoad L w W ≤
+          Narayanan52MixedProfiles.rawMass L w / longK20 x := by
+        unfold Narayanan51ShiftedRoot.normalizedLoad Narayanan52MixedProfiles.rawMass
+        rw [Finset.sum_div]
+        exact Finset.sum_le_sum fun i hi =>
+          div_le_div_of_nonneg_left (hw i (hQU (hLQ hi))) hk20pos
+            ((hKlong i hi).trans (hWlong i hi))
+      _ = x / (2 * (3 * x - 23)) := by rw [hrawLong]; exact hlongID
+  have hlongadded : Narayanan51ShiftedRoot.addedLoad L δ ≤
+      longAlpha5 x * Narayanan51ShiftedRoot.normalizedLoad L w W := by
+    unfold Narayanan51ShiftedRoot.addedLoad Narayanan51ShiftedRoot.normalizedLoad
+    rw [Finset.mul_sum]
+    exact Finset.sum_le_sum hδlong
+  have hlongupdated : Narayanan51ShiftedRoot.normalizedLoad L w W +
+      Narayanan51ShiftedRoot.addedLoad L δ ≤
+        x * (x - 11) / (2 * (x - 16) * (3 * x - 23)) := by
+    calc
+      Narayanan51ShiftedRoot.normalizedLoad L w W +
+          Narayanan51ShiftedRoot.addedLoad L δ ≤
+          (1 + longAlpha5 x) * Narayanan51ShiftedRoot.normalizedLoad L w W := by
+        linarith
+      _ ≤ (1 + longAlpha5 x) * (x / (2 * (3 * x - 23))) :=
+        mul_le_mul_of_nonneg_left hlong (by linarith)
+      _ = x * (x - 11) / (2 * (x - 16) * (3 * x - 23)) := hincrement
+  have hnormsplit : Narayanan51ShiftedRoot.normalizedLoad (Q \ L) w W +
+      Narayanan51ShiftedRoot.normalizedLoad L w W =
+        Narayanan51ShiftedRoot.normalizedLoad Q w W := Finset.sum_sdiff hLQ
+  have haddsplit : Narayanan51ShiftedRoot.addedLoad (Q \ L) δ +
+      Narayanan51ShiftedRoot.addedLoad L δ =
+        Narayanan51ShiftedRoot.addedLoad Q δ := Finset.sum_sdiff hLQ
+  have hnormalsplit : Narayanan52MixedProfiles.normalSlack (Q \ L) w W +
+      Narayanan52MixedProfiles.normalSlack L w W =
+        Narayanan52MixedProfiles.normalSlack Q w W := Finset.sum_sdiff hLQ
+  have hledger : 1 - Narayanan51ShiftedRoot.normalizedLoad Q w W =
+      Narayanan52MixedProfiles.gateSlack U Q w +
+      Narayanan52MixedProfiles.normalSlack (Q \ L) w W +
+      Narayanan52MixedProfiles.normalSlack L w W := by
+    have hfullledger := (Narayanan52MixedProfiles.exact_slot_ledger
+      U U Q w W (by rfl) hQU hrawU hw hWQ).1
+    have hmissing : Narayanan52MixedProfiles.missingSlack U U w = 0 := by
+      simp [Narayanan52MixedProfiles.missingSlack, Narayanan52MixedProfiles.rawMass]
+    rw [hmissing] at hfullledger
+    linarith
+  have htotal : Narayanan51ShiftedRoot.normalizedLoad Q w W +
+      Narayanan51ShiftedRoot.addedLoad Q δ ≤ commonColumnBound x := by
+    unfold commonColumnBound
+    linarith
+  have hfull : Narayanan51ShiftedRoot.normalizedLoad Q w W +
+      Narayanan51ShiftedRoot.addedLoad Q δ ≤ (121 / 122 : ℝ) := htotal.trans hbound
+  have hreserve : Narayanan51ShiftedRoot.addedLoad Q δ + (1 / 122 : ℝ) ≤
+      Narayanan52MixedProfiles.gateSlack U Q w +
+      Narayanan52MixedProfiles.normalSlack (Q \ L) w W +
+      Narayanan52MixedProfiles.normalSlack L w W := by linarith
+  exact ⟨hQU, hgate, hWQ, hrawShort, hrawU, hshortload, hshortadded,
+    hshortupdated, hlong, hlongadded, hlongupdated, hledger,
+    htotal, hfull, hreserve, htotal.trans_lt hstrict⟩

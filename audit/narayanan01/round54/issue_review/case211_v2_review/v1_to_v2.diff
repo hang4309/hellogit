@@ -1,0 +1,28 @@
+--- reviewed_v1
++++ reviewed_v2
+@@ -52,7 +52,7 @@
+ 2b,2a,2T legal outputs, counting both output directions. At each actual
+ borrowed pair q={u,v}, the corresponding counts are
+ 
+-    root x: 2(x replaced by y's matching incidences)=2(yu+yv),
++    root x: 2(yu+yv),
+     root y: 2(xu+xv),
+     root z: 2(xu*yv+xv*yu).
+ 
+@@ -296,9 +296,13 @@
+ 
+ ## 6. Analytic bound for every actual mixed receiving column
+ 
+-If no mixed increment is positive, the original raw-slot bound already
+-gives C<=8w4<4/7<2/3. Otherwise there is a qualified inverse pair with
+-some positive h at one of its core roots. Use symmetry to call it ab.
++If no qualified inverse pair has a positive h at either endpoint, every
++qualified increment coefficient in (*) is zero. Each U term is at most
++1/8, and each qualified P is at least m+5+eta>=8, so (*) is at most
++1/2. Otherwise there is a qualified inverse pair with some positive h
++at one of its core roots. Use symmetry to call it ab. This split proves
++the stronger scalar statement directly from the displayed hypotheses;
++it does not need an assumption that an actual withdrawal is positive.
+ 
+ ### eta=0: the two outside core vertices are nonadjacent
+ 

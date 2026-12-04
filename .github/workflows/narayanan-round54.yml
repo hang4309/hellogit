@@ -1,0 +1,43 @@
+name: Narayanan round 54 shared core C4 columns
+
+on:
+  push:
+    branches: [narayanan-01-20261201]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  actual-shared-core-c4-column:
+    if: github.ref == 'refs/heads/narayanan-01-20261201'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record actual research revision and exact public contracts
+        run: |
+          git rev-parse HEAD
+          sha256sum Narayanan01.lean Narayanan50CoupledRestoration.lean Narayanan51ShiftedRoot.lean Narayanan52MixedProfiles.lean Narayanan53CoreC4.lean Narayanan54SharedCoreC4.lean audit/narayanan01/round54/PUBLIC_SPEC.md audit/narayanan01/round54/formal_contract/freeze_receipt.json
+      - uses: leanprover/lean-action@v1
+        with:
+          build: true
+          build-args: Narayanan54SharedCoreC4
+          test: false
+          lint: false
+          use-mathlib-cache: true
+      - name: Fresh seven-module compilation and original frozen complete contracts
+        run: python3 audit/narayanan01/round54/formal_contract/run_ci_diagnostic_v2.py --output /tmp/narayanan-r54-fresh
+      - name: Replay four independent fixed-core and complete-column controls
+        run: python3 audit/narayanan01/round54/reproduce_controls.py --output /tmp/narayanan-r54-controls
+      - name: Verify research notation and frozen evidence exceptions
+        run: python3 audit/narayanan01/round44/notation_lint.py
+      - name: Preserve exact execution receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: narayanan-r54-${{ github.sha }}
+          path: |
+            /tmp/narayanan-r54-fresh
+            /tmp/narayanan-r54-controls
+            !/tmp/narayanan-r54-fresh/objects

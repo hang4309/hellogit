@@ -1,0 +1,30 @@
+{
+  "timestamp_utc": "2026-12-04T16:16:37.772641+00:00",
+  "verdict": "BLOCKED_BY_FROZEN_HARNESS_DIAGNOSTIC_OPTION",
+  "production_sha256": "e2c9741e073f33cdcb0d6084d1f0d28bb717a87e82de5335f653944707a10790",
+  "original_frozen_contract_sha256": "9b49796ed37577ff064b8e66aa47c4aaca7e4388e93176429fd5d2497df0be20",
+  "original_freeze_receipt_sha256": "896244ff31cc4294160d2b6b44da3e275b8e582afa0905ff8e9b11596d23be57",
+  "failed_run_receipt_sha256": "56f1099c61690b355d2062c6eab2fb12fb26077c0459bdf1392df8aaee9e16ac",
+  "failed_compiler_command_sha256": "32498b2c9a735d45106fe62abf1cb8aaa84170c281ebbe21bb398292a9ca3b7a",
+  "failed_compiler_stdout_sha256": "a659c703f72680079549748244cfca98496917fa954944fa659abb1751fe0889",
+  "failed_compiler_returncode": 1,
+  "seven_compilations_attempted": 7,
+  "six_compilations_succeeded": 6,
+  "exact_error_lines": [
+    "/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/verification_runs/attempt01/sources/FrozenContract.lean:307:0: error: Unknown option `pp.width`"
+  ],
+  "observed_axiom_closure_count": 60,
+  "missing_axiom_closures": [],
+  "unexpected_axioms": {},
+  "missing_types": [],
+  "missing_definition_bodies": [],
+  "all_60_type_print_counts_one": true,
+  "all_28_body_print_counts_one": true,
+  "frozen_files_unchanged": true,
+  "no_mathematical_declaration_error_reported": true,
+  "proposed_change_applied": false,
+  "proposed_change": "Remove only the unsupported diagnostic command set_option pp.width 120. Preserve all declarations, binders, conclusions, rfl proof bodies, direct wrapper applications, and all 148 print commands byte-for-byte.",
+  "proposed_corrected_contract_sha256": "67156f8956d7df69a5eff738f6ec85f91ccca487ca1a7770ef24c0631c694457",
+  "proposal_patch_sha256": "29aee48665ce90f79c0c567c631f2d577300179e05b5cd7fe7d819bfc4130d39",
+  "no_pass_claim": true
+}

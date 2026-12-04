@@ -1,0 +1,679 @@
+∀ {I : Type u_1} [inst : DecidableEq I] (U L Q C Z : Finset I) (w W δ : I → ℝ) (b : ℝ) (c : ℕ),
+  L ⊆ U →
+    Q ⊆ L →
+      C ⊆ Q →
+        Z ⊆ U \ L →
+          Narayanan52MixedProfiles.rawMass U w = 1 →
+            (∀ i ∈ U, 0 ≤ w i) →
+              (∀ i ∈ Q, 1 ≤ W i) →
+                0 ≤ b →
+                  C.card ≤ 2 →
+                    2 * c ≤ Z.card →
+                      (∀ i ∈ C ∪ Z, w i = b) →
+                        (∀ i ∈ Q, 0 ≤ δ i) →
+                          (∀ i ∈ Q, i ∉ C → δ i = 0) →
+                            (∀ i ∈ C, δ i ≤ ↑c * (w i / W i)) →
+                              Narayanan51ShiftedRoot.addedLoad Q δ ≤ 2 * ↑c * b ∧
+                                2 * ↑c * b ≤ Narayanan52MixedProfiles.missingSlack U L w ∧
+                                  Narayanan51ShiftedRoot.addedLoad Q δ ≤ Narayanan52MixedProfiles.missingSlack U L w ∧
+                                    1 - Narayanan51ShiftedRoot.normalizedLoad Q w W =
+                                        Narayanan52MixedProfiles.missingSlack U L w +
+                                            Narayanan52MixedProfiles.gateSlack L Q w +
+                                          Narayanan52MixedProfiles.normalSlack Q w W ∧
+                                      Narayanan51ShiftedRoot.normalizedLoad Q w W +
+                                          Narayanan51ShiftedRoot.addedLoad Q δ ≤
+                                        1 : Prop
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:9:5: warning: Variable name `hLU` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hLU
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:9:19: warning: Variable name `hQL` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hQL
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:9:33: warning: Variable name `hCQ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hCQ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:10:5: warning: Variable name `hZ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hZ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:11:5: warning: Variable name `hmass` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hmass
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:12:5: warning: Variable name `hw` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hw
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:13:5: warning: Variable name `hW` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hW
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:14:5: warning: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:15:5: warning: Variable name `hCcard` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hCcard
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:16:5: warning: Variable name `hZcard` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hZcard
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:17:5: warning: Variable name `hconst` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hconst
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:18:5: warning: Variable name `hδ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hδ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:19:5: warning: Variable name `hδoutside` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hδoutside
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:20:5: warning: Variable name `hδcap` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hδcap
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+∀ (x : ℝ) (m a b : ℕ), 28 ≤ x → 3 ≤ m → (1 ≤ mixedOriginalK x m a b ↔ m + 4 ≤ a + b) : Prop
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:35:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:35:19: warning: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+∀ {I : Type u_1} [inst : DecidableEq I] (Q L : Finset I) (B : Fin 4 → Finset I) (w K W : I → ℝ) (x : ℝ),
+  6 ≤ x →
+    L ⊆ Q →
+      Q \ L = qualifiedShortSlots (zeroLossOriginalK x) B →
+        (∀ (j k : Fin 4), j ≠ k → Disjoint (B j) (B k)) →
+          Disjoint (Narayanan53CoreC4.typeBSlots B) L →
+            (∀ (j : Fin 4), (B j).card = 2) →
+              (∀ i ∈ Q ∪ Narayanan53CoreC4.typeBSlots B, 0 ≤ w i) →
+                (∀ (j : Fin 4), ∀ i ∈ B j, w i = 1 / (12 * Narayanan53CoreC4.Phi x)) →
+                  (∀ (j : Fin 4), ∀ i ∈ B j, K i = zeroLossOriginalK x j) →
+                    (∀ (j : Fin 4), ∀ i ∈ B j, W i = zeroLossNormalizer x j) →
+                      (∀ i ∈ L, 1 ≤ K i) →
+                        (∀ i ∈ L, K i ≤ W i) →
+                          Narayanan52MixedProfiles.rawMass L w ≤ x / (2 * (x - 1) * Narayanan53CoreC4.Phi x) →
+                            (∀ (j : Fin 4), 1 ≤ zeroLossOriginalK x j ↔ j = 0) ∧
+                              1 < zeroLossOriginalK x 0 ∧
+                                zeroLossOriginalK x 0 < zeroLossNormalizer x 0 ∧
+                                  zeroLossOriginalK x 1 < 1 ∧
+                                    1 < zeroLossNormalizer x 1 ∧
+                                      qualifiedShortSlots (zeroLossOriginalK x) B = B 0 ∧
+                                        Q \ L = B 0 ∧
+                                          Narayanan51ShiftedRoot.normalizedLoad (Q \ L) w W = 1 / 9 ∧
+                                            Narayanan52MixedProfiles.rawMass (Narayanan53CoreC4.typeBSlots B) w =
+                                                2 / (3 * Narayanan53CoreC4.Phi x) ∧
+                                              Narayanan52MixedProfiles.rawMass (Narayanan53CoreC4.typeBSlots B \ Q) w =
+                                                  1 / (2 * Narayanan53CoreC4.Phi x) ∧
+                                                Narayanan52MixedProfiles.normalSlack (Q \ L) w W =
+                                                    1 / (6 * Narayanan53CoreC4.Phi x) - 1 / 9 ∧
+                                                  1 / 9 ≤ Narayanan51ShiftedRoot.normalizedLoad Q w W ∧
+                                                    Narayanan51ShiftedRoot.normalizedLoad Q w W ≤
+                                                        1 / 9 + 3 * x / (7 * x - 4) ∧
+                                                      Narayanan51ShiftedRoot.normalizedLoad Q w W + 2 / 5 ≤
+                                                          1 - (19 * x - 88) / (45 * (7 * x - 4)) ∧
+                                                        Narayanan51ShiftedRoot.normalizedLoad Q w W + 2 / 5 ≤
+                                                            1 - 13 / 855 ∧
+                                                          Narayanan50CoupledRestoration.withdrawalFraction
+                                                              (Narayanan51ShiftedRoot.normalizedLoad Q w W) (2 / 5) =
+                                                            0 : Prop
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:42:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:43:5: warning: Variable name `hLQ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hLQ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:44:5: warning: Variable name `hshort` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hshort
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:45:5: warning: Variable name `hdisjoint` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hdisjoint
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:46:5: warning: Variable name `hshortLong` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hshortLong
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:47:5: warning: Variable name `hcard` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hcard
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:48:5: warning: Variable name `hw` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hw
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:49:5: warning: Variable name `hwshort` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hwshort
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:51:5: warning: Variable name `hKshort` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hKshort
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:52:5: warning: Variable name `hWshort` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hWshort
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:53:5: warning: Variable name `hKlong` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hKlong
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:54:5: warning: Variable name `hWlong` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hWlong
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:55:5: warning: Variable name `hrawLong` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hrawLong
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+∀ (x ell m r : ℝ),
+  28 ≤ x → x - 1 ≤ ell → 3 ≤ m → 0 ≤ r → r ≤ 25 → longK25 x ≤ max 0 (m - r / ell) / Narayanan53CoreC4.Phi x : Prop
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:84:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:84:19: warning: Variable name `hell` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hell
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:84:40: warning: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:85:5: warning: Variable name `hr0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:85:19: warning: Variable name `hr25` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr25
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+∀ (x ell m r : ℝ),
+  28 ≤ x → x - 1 ≤ ell → 3 ≤ m → 0 ≤ r → r ≤ 20 → longK20 x ≤ max 0 (m - r / ell) / Narayanan53CoreC4.Phi x : Prop
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:90:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:90:19: warning: Variable name `hell` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hell
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:90:40: warning: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:91:5: warning: Variable name `hr0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:91:19: warning: Variable name `hr20` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr20
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+∀ (x : ℝ),
+  28 ≤ x →
+    Narayanan53CoreC4.Phi x = (7 * x - 4) / (6 * (x - 1)) ∧
+      7 / 6 < Narayanan53CoreC4.Phi x ∧
+        Narayanan53CoreC4.Phi x ≤ 32 / 27 ∧
+          2 / (3 * Narayanan53CoreC4.Phi x) + x / (2 * (x - 1) * Narayanan53CoreC4.Phi x) = 1 ∧
+            0 < x - 19 ∧
+              0 < x - 16 ∧
+                0 < 3 * x - 23 ∧
+                  0 ≤ longAlpha5 x ∧
+                    longAlpha5 x ≤ longAlpha6 x ∧
+                      1 < longK25 x ∧
+                        longK25 x ≤ longK20 x ∧
+                          longK25 x - (1 + longAlpha6 x) =
+                              ((x - 28) * (11 * x - 107) + 144) / ((7 * x - 4) * (x - 19)) ∧
+                            1 + longAlpha6 x ≤ longK25 x ∧
+                              1 + longAlpha5 x ≤ longK20 x ∧
+                                x / (2 * (x - 1) * Narayanan53CoreC4.Phi x) / longK20 x = x / (2 * (3 * x - 23)) ∧
+                                  (1 + longAlpha5 x) * (x / (2 * (3 * x - 23))) =
+                                      x * (x - 11) / (2 * (x - 16) * (3 * x - 23)) ∧
+                                    1 - commonColumnBound x = commonColumnMargin x ∧
+                                      121 / 122 - commonColumnBound x =
+                                          (x - 28) * (87 * x - 782) / (183 * (x - 16) * (3 * x - 23)) ∧
+                                        1 / 122 ≤ commonColumnMargin x ∧
+                                          commonColumnBound x ≤ 121 / 122 ∧ commonColumnBound x < 1 : Prop
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:95:13: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+∀ (x : ℝ) (m da db dc eta tab tbc : ℕ),
+  28 ≤ x →
+    3 ≤ m →
+      eta ≤ 1 →
+        (∀ (j : Fin 4),
+            1 ≤ receiverOriginalK x m da db dc eta j ↔
+              j = 0 ∨ j = 1 ∨ j = 2 ∧ m + 1 ≤ da + db + eta ∨ j = 3 ∧ m + 1 ≤ db + dc + eta) ∧
+          (∀ (j : Fin 4),
+              1 ≤ receiverOriginalK x m da db dc eta j → 1 ≤ receiverNormalizer x m da db dc eta tab tbc j) ∧
+            ∀ (j : Fin 4),
+              (if 1 ≤ receiverOriginalK x m da db dc eta j then
+                  2 * (1 / (12 * Narayanan53CoreC4.Phi x) / receiverNormalizer x m da db dc eta tab tbc j)
+                else 0) =
+                receiverPairMass m da db dc eta tab tbc j : Prop
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:127:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:127:19: warning: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:127:32: warning: Variable name `heta` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _heta
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+∀ (m da db dc eta tab tbc : ℕ) (ha hb hc : ℝ),
+  3 ≤ m →
+    eta ≤ 1 →
+      0 ≤ ha →
+        0 ≤ hb →
+          0 ≤ hc →
+            ha + hb + hc ≤ 1 →
+              (0 < ha → da = 2 ∧ db ≤ 2) →
+                (0 < hb → db = 2 ∧ da ≤ 2 ∧ dc ≤ 2) →
+                  (0 < hc → dc = 2 ∧ db ≤ 2) →
+                    (∀ (j : Fin 4), 0 ≤ receiverPairMass m da db dc eta tab tbc j) ∧
+                      (∀ (j : Fin 4), 0 ≤ receiverIncrementFactor eta ha hb hc j) ∧
+                        ∑ j, (1 + receiverIncrementFactor eta ha hb hc j) * receiverPairMass m da db dc eta tab tbc j ≤
+                          2 / 3 : Prop
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:144:5: warning: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:144:18: warning: Variable name `heta` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _heta
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:145:5: warning: Variable name `hha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:145:20: warning: Variable name `hhb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hhb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:145:35: warning: Variable name `hhc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hhc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:146:5: warning: Variable name `hshared` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hshared
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:147:5: warning: Variable name `hgeomA` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hgeomA
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:148:5: warning: Variable name `hgeomB` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hgeomB
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:149:5: warning: Variable name `hgeomC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hgeomC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+∀ {I : Type u_1} [inst : DecidableEq I] (U Q L : Finset I) (B : Fin 4 → Finset I) (w K W δ : I → ℝ) (x : ℝ)
+  (m da db dc eta tab tbc : ℕ) (ha hb hc : ℝ),
+  28 ≤ x →
+    3 ≤ m →
+      eta ≤ 1 →
+        0 ≤ ha →
+          0 ≤ hb →
+            0 ≤ hc →
+              ha + hb + hc ≤ 1 →
+                (0 < ha → da = 2 ∧ db ≤ 2) →
+                  (0 < hb → db = 2 ∧ da ≤ 2 ∧ dc ≤ 2) →
+                    (0 < hc → dc = 2 ∧ db ≤ 2) →
+                      U = Narayanan53CoreC4.typeBSlots B ∪ L →
+                        Q = qualifiedShortSlots (receiverOriginalK x m da db dc eta) B ∪ L →
+                          Disjoint (Narayanan53CoreC4.typeBSlots B) L →
+                            (∀ (j k : Fin 4), j ≠ k → Disjoint (B j) (B k)) →
+                              (∀ (j : Fin 4), (B j).card = 2) →
+                                (∀ i ∈ U, 0 ≤ w i) →
+                                  (∀ (j : Fin 4), ∀ i ∈ B j, w i = 1 / (12 * Narayanan53CoreC4.Phi x)) →
+                                    (∀ (j : Fin 4), ∀ i ∈ B j, K i = receiverOriginalK x m da db dc eta j) →
+                                      (∀ (j : Fin 4), ∀ i ∈ B j, W i = receiverNormalizer x m da db dc eta tab tbc j) →
+                                        (∀ i ∈ L, longK20 x ≤ K i) →
+                                          (∀ i ∈ L, K i ≤ W i) →
+                                            Narayanan52MixedProfiles.rawMass L w =
+                                                x / (2 * (x - 1) * Narayanan53CoreC4.Phi x) →
+                                              (∀ i ∈ U, 0 ≤ δ i) →
+                                                (∀ i ∈ U, i ∉ Q → δ i = 0) →
+                                                  (∀ (j : Fin 4),
+                                                      ∀ i ∈ B j,
+                                                        i ∈ Q →
+                                                          δ i ≤ receiverIncrementFactor eta ha hb hc j * (w i / W i)) →
+                                                    (∀ i ∈ L, δ i ≤ longAlpha5 x * (w i / W i)) →
+                                                      Q ⊆ U ∧
+                                                        (∀ i ∈ U, i ∈ Q ↔ 1 ≤ K i) ∧
+                                                          (∀ i ∈ Q, 1 ≤ W i) ∧
+                                                            Narayanan52MixedProfiles.rawMass
+                                                                  (Narayanan53CoreC4.typeBSlots B) w =
+                                                                2 / (3 * Narayanan53CoreC4.Phi x) ∧
+                                                              Narayanan52MixedProfiles.rawMass U w = 1 ∧
+                                                                Narayanan51ShiftedRoot.normalizedLoad (Q \ L) w W =
+                                                                    ∑ j, receiverPairMass m da db dc eta tab tbc j ∧
+                                                                  Narayanan51ShiftedRoot.addedLoad (Q \ L) δ ≤
+                                                                      ∑ j,
+                                                                        receiverIncrementFactor eta ha hb hc j *
+                                                                          receiverPairMass m da db dc eta tab tbc j ∧
+                                                                    Narayanan51ShiftedRoot.normalizedLoad (Q \ L) w W +
+                                                                          Narayanan51ShiftedRoot.addedLoad (Q \ L) δ ≤
+                                                                        2 / 3 ∧
+                                                                      Narayanan51ShiftedRoot.normalizedLoad L w W ≤
+                                                                          x / (2 * (3 * x - 23)) ∧
+                                                                        Narayanan51ShiftedRoot.addedLoad L δ ≤
+                                                                            longAlpha5 x *
+                                                                              Narayanan51ShiftedRoot.normalizedLoad L w
+                                                                                W ∧
+                                                                          Narayanan51ShiftedRoot.normalizedLoad L w W +
+                                                                                Narayanan51ShiftedRoot.addedLoad L δ ≤
+                                                                              x * (x - 11) /
+                                                                                (2 * (x - 16) * (3 * x - 23)) ∧
+                                                                            1 -
+                                                                                  Narayanan51ShiftedRoot.normalizedLoad
+                                                                                    Q w W =
+                                                                                Narayanan52MixedProfiles.gateSlack U Q
+                                                                                      w +
+                                                                                    Narayanan52MixedProfiles.normalSlack
+                                                                                      (Q \ L) w W +
+                                                                                  Narayanan52MixedProfiles.normalSlack L
+                                                                                    w W ∧
+                                                                              Narayanan51ShiftedRoot.normalizedLoad Q w
+                                                                                      W +
+                                                                                    Narayanan51ShiftedRoot.addedLoad Q
+                                                                                      δ ≤
+                                                                                  commonColumnBound x ∧
+                                                                                Narayanan51ShiftedRoot.normalizedLoad Q
+                                                                                        w W +
+                                                                                      Narayanan51ShiftedRoot.addedLoad Q
+                                                                                        δ ≤
+                                                                                    121 / 122 ∧
+                                                                                  Narayanan51ShiftedRoot.addedLoad Q δ +
+                                                                                        1 / 122 ≤
+                                                                                      Narayanan52MixedProfiles.gateSlack
+                                                                                            U Q w +
+                                                                                          Narayanan52MixedProfiles.normalSlack
+                                                                                            (Q \ L) w W +
+                                                                                        Narayanan52MixedProfiles.normalSlack
+                                                                                          L w W ∧
+                                                                                    Narayanan51ShiftedRoot.normalizedLoad
+                                                                                          Q w W +
+                                                                                        Narayanan51ShiftedRoot.addedLoad
+                                                                                          Q δ <
+                                                                                      1 : Prop
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:161:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:161:19: warning: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:161:32: warning: Variable name `heta` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _heta
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:162:5: warning: Variable name `hha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:162:20: warning: Variable name `hhb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hhb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:162:35: warning: Variable name `hhc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hhc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:163:5: warning: Variable name `hshared` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hshared
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:164:5: warning: Variable name `hgeomA` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hgeomA
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:165:5: warning: Variable name `hgeomB` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hgeomB
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:166:5: warning: Variable name `hgeomC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hgeomC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:167:5: warning: Variable name `hformal` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hformal
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:168:5: warning: Variable name `hqualified` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hqualified
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:170:5: warning: Variable name `hshortLong` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hshortLong
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:171:5: warning: Variable name `hdisjoint` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hdisjoint
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:172:5: warning: Variable name `hcard` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hcard
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:173:5: warning: Variable name `hw` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hw
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:174:5: warning: Variable name `hwshort` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hwshort
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:176:5: warning: Variable name `hKshort` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hKshort
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:178:5: warning: Variable name `hWshort` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hWshort
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:180:5: warning: Variable name `hKlong` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hKlong
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:181:5: warning: Variable name `hWlong` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hWlong
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:182:5: warning: Variable name `hrawLong` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hrawLong
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:184:5: warning: Variable name `hδ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hδ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:185:5: warning: Variable name `hδoutside` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hδoutside
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:186:5: warning: Variable name `hδshort` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hδshort
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/e891c16bba0c/open-math-research/audit/narayanan01/round54/formal_contract/definitions_syntax/attempt01/sources/ExpectedTypesSyntax.lean:188:5: warning: Variable name `hδlong` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hδlong
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

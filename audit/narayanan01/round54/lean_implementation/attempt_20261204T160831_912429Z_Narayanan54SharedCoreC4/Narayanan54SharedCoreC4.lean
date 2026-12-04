@@ -1,0 +1,529 @@
+import Narayanan53CoreC4
+
+namespace Narayanan54SharedCoreC4
+
+open scoped BigOperators
+
+noncomputable def mixedOriginalK (x : ℝ) (m a b : ℕ) : ℝ :=
+  max 0 ((m : ℝ) -
+    (4 * (m : ℝ) - (a : ℝ) - (b : ℝ)) / 3) /
+      Narayanan53CoreC4.Phi x
+
+noncomputable def zeroLossOriginalK (x : ℝ) (j : Fin 4) : ℝ :=
+  if j = 0 then
+    max 0 ((3 : ℝ) - 5 / 3) / Narayanan53CoreC4.Phi x
+  else if j = 1 then
+    max 0 ((3 : ℝ) - 6 / 3) / Narayanan53CoreC4.Phi x
+  else if j = 2 then
+    max 0 ((3 : ℝ) - 10 / 3) / Narayanan53CoreC4.Phi x
+  else
+    max 0 ((3 : ℝ) - 9 / 3) / Narayanan53CoreC4.Phi x
+
+noncomputable def zeroLossNormalizer (x : ℝ) (j : Fin 4) : ℝ :=
+  if j = 0 then
+    3 / (2 * Narayanan53CoreC4.Phi x)
+  else if j = 1 then
+    4 / (3 * Narayanan53CoreC4.Phi x)
+  else
+    5 / (6 * Narayanan53CoreC4.Phi x)
+
+noncomputable def receiverOriginalK
+    (x : ℝ) (m da db dc eta : ℕ) (j : Fin 4) : ℝ :=
+  if j = 0 then
+    ((m : ℝ) + (dc : ℝ) + 1 + (eta : ℝ)) /
+      (3 * Narayanan53CoreC4.Phi x)
+  else if j = 1 then
+    ((m : ℝ) + (da : ℝ) + 1 + (eta : ℝ)) /
+      (3 * Narayanan53CoreC4.Phi x)
+  else if j = 2 then
+    mixedOriginalK x m (da + eta + 1) (db + 2)
+  else
+    mixedOriginalK x m (db + 2) (dc + eta + 1)
+
+noncomputable def receiverNormalizer
+    (x : ℝ) (m da db dc eta tab tbc : ℕ) (j : Fin 4) : ℝ :=
+  if j = 0 then
+    ((m : ℝ) + (dc : ℝ) + 1 + (eta : ℝ)) /
+      (3 * Narayanan53CoreC4.Phi x)
+  else if j = 1 then
+    ((m : ℝ) + (da : ℝ) + 1 + (eta : ℝ)) /
+      (3 * Narayanan53CoreC4.Phi x)
+  else if j = 2 then
+    ((da : ℝ) + (db : ℝ) + (tab : ℝ) + 4 + 2 * (eta : ℝ)) /
+      (6 * Narayanan53CoreC4.Phi x)
+  else
+    ((db : ℝ) + (dc : ℝ) + (tbc : ℝ) + 4 + 2 * (eta : ℝ)) /
+      (6 * Narayanan53CoreC4.Phi x)
+
+noncomputable def qualifiedShortSlots
+    {I : Type*} [DecidableEq I]
+    (K : Fin 4 → ℝ) (B : Fin 4 → Finset I) : Finset I := by
+  classical
+  exact ((Finset.univ : Finset (Fin 4)).filter
+    (fun j => 1 ≤ K j)).biUnion B
+
+noncomputable def receiverPairMass
+    (m da db dc eta tab tbc : ℕ) (j : Fin 4) : ℝ :=
+  if j = 0 then
+    1 / (2 * ((m : ℝ) + (dc : ℝ) + 1 + (eta : ℝ)))
+  else if j = 1 then
+    1 / (2 * ((m : ℝ) + (da : ℝ) + 1 + (eta : ℝ)))
+  else if j = 2 then
+    if m + 1 ≤ da + db + eta then
+      1 / ((da : ℝ) + (db : ℝ) + (tab : ℝ) + 4 + 2 * (eta : ℝ))
+    else 0
+  else
+    if m + 1 ≤ db + dc + eta then
+      1 / ((db : ℝ) + (dc : ℝ) + (tbc : ℝ) + 4 + 2 * (eta : ℝ))
+    else 0
+
+noncomputable def receiverIncrementFactor
+    (eta : ℕ) (ha hb hc : ℝ) (j : Fin 4) : ℝ :=
+  if j = 0 then 0
+  else if j = 1 then 0
+  else if j = 2 then hb + 2 * ha / (1 + (eta : ℝ))
+  else hb + 2 * hc / (1 + (eta : ℝ))
+
+noncomputable def longK25 (x : ℝ) : ℝ :=
+  6 * (3 * x - 28) / (7 * x - 4)
+
+noncomputable def longAlpha6 (x : ℝ) : ℝ :=
+  6 / (x - 19)
+
+noncomputable def longK20 (x : ℝ) : ℝ :=
+  6 * (3 * x - 23) / (7 * x - 4)
+
+noncomputable def longAlpha5 (x : ℝ) : ℝ :=
+  5 / (x - 16)
+
+noncomputable def commonColumnBound (x : ℝ) : ℝ :=
+  (2 / 3 : ℝ) +
+    x * (x - 11) / (2 * (x - 16) * (3 * x - 23))
+
+noncomputable def commonColumnMargin (x : ℝ) : ℝ :=
+  (3 * x ^ 2 - 109 * x + 736) /
+    (6 * (x - 16) * (3 * x - 23))
+
+private theorem phi_six (x : ℝ) (hx : 6 ≤ x) :
+    Narayanan53CoreC4.Phi x = (7 * x - 4) / (6 * (x - 1)) ∧
+    (7 / 6 : ℝ) < Narayanan53CoreC4.Phi x ∧
+    Narayanan53CoreC4.Phi x ≤ (19 / 15 : ℝ) ∧
+    0 < Narayanan53CoreC4.Phi x := by
+  have hx1 : 0 < x - 1 := by linarith
+  have hid : Narayanan53CoreC4.Phi x = (7 * x - 4) / (6 * (x - 1)) := by
+    unfold Narayanan53CoreC4.Phi
+    field_simp (disch := linarith)
+    ring
+  have hsplit : Narayanan53CoreC4.Phi x = (7 / 6 : ℝ) + 1 / (2 * (x - 1)) := by
+    unfold Narayanan53CoreC4.Phi
+    field_simp (disch := linarith)
+    ring
+  have hlower : (7 / 6 : ℝ) < Narayanan53CoreC4.Phi x := by
+    rw [hsplit]
+    have : 0 < 1 / (2 * (x - 1)) := div_pos (by norm_num) (by positivity)
+    linarith
+  have hupper : Narayanan53CoreC4.Phi x ≤ (19 / 15 : ℝ) := by
+    have hfrac : x / (2 * (x - 1)) ≤ (3 / 5 : ℝ) := by
+      apply (div_le_iff₀ (by positivity : 0 < 2 * (x - 1))).mpr
+      nlinarith
+    unfold Narayanan53CoreC4.Phi
+    linarith
+  exact ⟨hid, hlower, hupper, by linarith⟩
+
+private theorem phi_twenty_eight (x : ℝ) (hx : 28 ≤ x) :
+    Narayanan53CoreC4.Phi x = (7 * x - 4) / (6 * (x - 1)) ∧
+    (7 / 6 : ℝ) < Narayanan53CoreC4.Phi x ∧
+    Narayanan53CoreC4.Phi x ≤ (32 / 27 : ℝ) ∧
+    0 < Narayanan53CoreC4.Phi x := by
+  have h := Narayanan53CoreC4.one_core_parameter_certificate x hx
+  exact ⟨h.1, h.2.1, h.2.2.1, by linarith [h.2.1]⟩
+
+private theorem qualified_sum {I : Type*} [DecidableEq I]
+    (K : Fin 4 → ℝ) (B : Fin 4 → Finset I) (f : I → ℝ)
+    (hdisjoint : ∀ j k : Fin 4, j ≠ k → Disjoint (B j) (B k)) :
+    (∑ i ∈ qualifiedShortSlots K B, f i) =
+      ∑ j : Fin 4, if 1 ≤ K j then ∑ i ∈ B j, f i else 0 := by
+  classical
+  unfold qualifiedShortSlots
+  rw [Finset.sum_biUnion (fun j _ k _ hjk => hdisjoint j k hjk)]
+  rw [Finset.sum_filter]
+
+private theorem qualified_mem {I : Type*} [DecidableEq I]
+    (K : Fin 4 → ℝ) (B : Fin 4 → Finset I) (i : I) :
+    i ∈ qualifiedShortSlots K B ↔ ∃ j : Fin 4, 1 ≤ K j ∧ i ∈ B j := by
+  classical
+  simp [qualifiedShortSlots]
+
+private theorem raw_short_mass {I : Type*} [DecidableEq I]
+    (B : Fin 4 → Finset I) (w : I → ℝ) (x : ℝ)
+    (hdisjoint : ∀ j k : Fin 4, j ≠ k → Disjoint (B j) (B k))
+    (hcard : ∀ j : Fin 4, (B j).card = 2)
+    (hwshort : ∀ j : Fin 4, ∀ i ∈ B j,
+      w i = 1 / (12 * Narayanan53CoreC4.Phi x)) :
+    Narayanan52MixedProfiles.rawMass (Narayanan53CoreC4.typeBSlots B) w =
+      2 / (3 * Narayanan53CoreC4.Phi x) := by
+  unfold Narayanan52MixedProfiles.rawMass Narayanan53CoreC4.typeBSlots
+  rw [Finset.sum_biUnion (fun j _ k _ hjk => hdisjoint j k hjk)]
+  have hgroup : ∀ j : Fin 4, (∑ i ∈ B j, w i) =
+      2 * (1 / (12 * Narayanan53CoreC4.Phi x)) := by
+    intro j
+    rw [Finset.sum_congr rfl (fun i hi => hwshort j i hi)]
+    simp [hcard j]
+  simp_rw [hgroup]
+  norm_num
+  ring
+
+private theorem normal_slack_eq {I : Type*} [DecidableEq I]
+    (S : Finset I) (w W : I → ℝ) :
+    Narayanan52MixedProfiles.normalSlack S w W =
+      Narayanan52MixedProfiles.rawMass S w -
+        Narayanan51ShiftedRoot.normalizedLoad S w W := by
+  unfold Narayanan52MixedProfiles.normalSlack Narayanan52MixedProfiles.rawMass
+    Narayanan51ShiftedRoot.normalizedLoad
+  rw [← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  ring
+
+theorem counted_missing_slot_repair
+    {I : Type*} [DecidableEq I]
+    (U L Q C Z : Finset I) (w W δ : I → ℝ) (b : ℝ) (c : ℕ)
+    (hLU : L ⊆ U) (hQL : Q ⊆ L) (hCQ : C ⊆ Q)
+    (hZ : Z ⊆ U \ L)
+    (hmass : Narayanan52MixedProfiles.rawMass U w = 1)
+    (hw : ∀ i ∈ U, 0 ≤ w i)
+    (hW : ∀ i ∈ Q, 1 ≤ W i)
+    (hb : 0 ≤ b)
+    (hCcard : C.card ≤ 2)
+    (hZcard : 2 * c ≤ Z.card)
+    (hconst : ∀ i ∈ C ∪ Z, w i = b)
+    (hδ : ∀ i ∈ Q, 0 ≤ δ i)
+    (hδoutside : ∀ i ∈ Q, i ∉ C → δ i = 0)
+    (hδcap : ∀ i ∈ C, δ i ≤ (c : ℝ) * (w i / W i)) :
+    Narayanan51ShiftedRoot.addedLoad Q δ ≤ 2 * (c : ℝ) * b ∧
+    2 * (c : ℝ) * b ≤
+      Narayanan52MixedProfiles.missingSlack U L w ∧
+    Narayanan51ShiftedRoot.addedLoad Q δ ≤
+      Narayanan52MixedProfiles.missingSlack U L w ∧
+    1 - Narayanan51ShiftedRoot.normalizedLoad Q w W =
+      Narayanan52MixedProfiles.missingSlack U L w +
+      Narayanan52MixedProfiles.gateSlack L Q w +
+      Narayanan52MixedProfiles.normalSlack Q w W ∧
+    Narayanan51ShiftedRoot.normalizedLoad Q w W +
+        Narayanan51ShiftedRoot.addedLoad Q δ ≤ 1 := by
+  have hc : (0 : ℝ) ≤ (c : ℝ) := Nat.cast_nonneg c
+  have haddC : Narayanan51ShiftedRoot.addedLoad Q δ =
+      Narayanan51ShiftedRoot.addedLoad C δ :=
+    (Finset.sum_subset hCQ hδoutside).symm
+  have hpoint : ∀ i ∈ C, δ i ≤ (c : ℝ) * b := by
+    intro i hi
+    have hiQ := hCQ hi
+    have hiW := hW i hiQ
+    have hiw := hw i (hLU (hQL hiQ))
+    have hnorm : w i / W i ≤ w i := by
+      apply (div_le_iff₀ (by linarith : 0 < W i)).mpr
+      nlinarith [mul_nonneg hiw (sub_nonneg.mpr hiW)]
+    calc
+      δ i ≤ (c : ℝ) * (w i / W i) := hδcap i hi
+      _ ≤ (c : ℝ) * w i := mul_le_mul_of_nonneg_left hnorm hc
+      _ = (c : ℝ) * b := by rw [hconst i (Finset.mem_union_left Z hi)]
+  have hCcardR : (C.card : ℝ) ≤ 2 := by exact_mod_cast hCcard
+  have hadd : Narayanan51ShiftedRoot.addedLoad Q δ ≤ 2 * (c : ℝ) * b := by
+    calc
+      Narayanan51ShiftedRoot.addedLoad Q δ =
+          Narayanan51ShiftedRoot.addedLoad C δ := haddC
+      _ ≤ ∑ i ∈ C, (c : ℝ) * b := Finset.sum_le_sum hpoint
+      _ = (C.card : ℝ) * ((c : ℝ) * b) := by simp
+      _ ≤ 2 * ((c : ℝ) * b) :=
+        mul_le_mul_of_nonneg_right hCcardR (mul_nonneg hc hb)
+      _ = 2 * (c : ℝ) * b := by ring
+  have hZcardR : 2 * (c : ℝ) ≤ (Z.card : ℝ) := by exact_mod_cast hZcard
+  have hmissing : 2 * (c : ℝ) * b ≤
+      Narayanan52MixedProfiles.missingSlack U L w := by
+    calc
+      2 * (c : ℝ) * b ≤ (Z.card : ℝ) * b :=
+        mul_le_mul_of_nonneg_right hZcardR hb
+      _ = Narayanan52MixedProfiles.rawMass Z w := by
+        unfold Narayanan52MixedProfiles.rawMass
+        rw [Finset.sum_congr rfl (fun i hi => hconst i (Finset.mem_union_right C hi))]
+        simp
+      _ ≤ Narayanan52MixedProfiles.missingSlack U L w :=
+        Finset.sum_le_sum_of_subset_of_nonneg hZ
+          (fun i hi _ => hw i (Finset.mem_sdiff.mp hi).1)
+  obtain ⟨hledger, _, hgate0, hnormal0, _, _⟩ :=
+    Narayanan52MixedProfiles.exact_slot_ledger U L Q w W hLU hQL hmass hw hW
+  exact ⟨hadd, hmissing, hadd.trans hmissing, hledger, by linarith⟩
+
+theorem mixed_original_gate_nat
+    (x : ℝ) (m a b : ℕ)
+    (hx : 28 ≤ x) (hm : 3 ≤ m) :
+    (1 ≤ mixedOriginalK x m a b ↔ m + 4 ≤ a + b) := by
+  obtain ⟨_, hPhiLower, hPhiUpper, hPhiPos⟩ := phi_twenty_eight x hx
+  constructor
+  · intro hgate
+    unfold mixedOriginalK at hgate
+    have hmax : Narayanan53CoreC4.Phi x ≤
+        max 0 ((m : ℝ) - (4 * (m : ℝ) - (a : ℝ) - (b : ℝ)) / 3) := by
+      simpa using (le_div_iff₀ hPhiPos).mp hgate
+    have hnum : Narayanan53CoreC4.Phi x ≤
+        (m : ℝ) - (4 * (m : ℝ) - (a : ℝ) - (b : ℝ)) / 3 := by
+      rcases le_max_iff.mp hmax with hzero | hnum
+      · linarith
+      · exact hnum
+    have hreal : (m : ℝ) + 3 < (a : ℝ) + (b : ℝ) := by linarith
+    have hnat : m + 3 < a + b := by exact_mod_cast hreal
+    omega
+  · intro hgate
+    have hreal : (m : ℝ) + 4 ≤ (a : ℝ) + (b : ℝ) := by exact_mod_cast hgate
+    unfold mixedOriginalK
+    apply (le_div_iff₀ hPhiPos).mpr
+    have hmax := le_max_right (0 : ℝ)
+      ((m : ℝ) - (4 * (m : ℝ) - (a : ℝ) - (b : ℝ)) / 3)
+    nlinarith
+
+theorem long_original_gate_25
+    (x ell m r : ℝ)
+    (hx : 28 ≤ x) (hell : x - 1 ≤ ell) (hm : 3 ≤ m)
+    (hr0 : 0 ≤ r) (hr25 : r ≤ 25) :
+    longK25 x ≤ max 0 (m - r / ell) / Narayanan53CoreC4.Phi x := by
+  obtain ⟨hPhi, _, _, hPhiPos⟩ := phi_twenty_eight x hx
+  have hx1 : 0 < x - 1 := by linarith
+  have hellpos : 0 < ell := lt_of_lt_of_le hx1 hell
+  have hratio : r / ell ≤ 25 / (x - 1) := by
+    calc
+      r / ell ≤ 25 / ell := div_le_div_of_nonneg_right hr25 hellpos.le
+      _ ≤ 25 / (x - 1) :=
+        div_le_div_of_nonneg_left (by norm_num) hx1 hell
+  have hnum : 3 - 25 / (x - 1) ≤ max 0 (m - r / ell) := by
+    have : 3 - 25 / (x - 1) ≤ m - r / ell := by linarith
+    exact this.trans (le_max_right _ _)
+  calc
+    longK25 x = (3 - 25 / (x - 1)) / Narayanan53CoreC4.Phi x := by
+      rw [hPhi]
+      unfold longK25
+      field_simp (disch := linarith)
+      ring
+    _ ≤ max 0 (m - r / ell) / Narayanan53CoreC4.Phi x :=
+      div_le_div_of_nonneg_right hnum hPhiPos.le
+
+theorem long_original_gate_20
+    (x ell m r : ℝ)
+    (hx : 28 ≤ x) (hell : x - 1 ≤ ell) (hm : 3 ≤ m)
+    (hr0 : 0 ≤ r) (hr20 : r ≤ 20) :
+    longK20 x ≤ max 0 (m - r / ell) / Narayanan53CoreC4.Phi x := by
+  obtain ⟨hPhi, _, _, hPhiPos⟩ := phi_twenty_eight x hx
+  have hx1 : 0 < x - 1 := by linarith
+  have hellpos : 0 < ell := lt_of_lt_of_le hx1 hell
+  have hratio : r / ell ≤ 20 / (x - 1) := by
+    calc
+      r / ell ≤ 20 / ell := div_le_div_of_nonneg_right hr20 hellpos.le
+      _ ≤ 20 / (x - 1) :=
+        div_le_div_of_nonneg_left (by norm_num) hx1 hell
+  have hnum : 3 - 20 / (x - 1) ≤ max 0 (m - r / ell) := by
+    have : 3 - 20 / (x - 1) ≤ m - r / ell := by linarith
+    exact this.trans (le_max_right _ _)
+  calc
+    longK20 x = (3 - 20 / (x - 1)) / Narayanan53CoreC4.Phi x := by
+      rw [hPhi]
+      unfold longK20
+      field_simp (disch := linarith)
+      ring
+    _ ≤ max 0 (m - r / ell) / Narayanan53CoreC4.Phi x :=
+      div_le_div_of_nonneg_right hnum hPhiPos.le
+
+theorem shared_core_parameter_certificate
+    (x : ℝ) (hx : 28 ≤ x) :
+    Narayanan53CoreC4.Phi x = (7 * x - 4) / (6 * (x - 1)) ∧
+    (7 / 6 : ℝ) < Narayanan53CoreC4.Phi x ∧
+    Narayanan53CoreC4.Phi x ≤ (32 / 27 : ℝ) ∧
+    2 / (3 * Narayanan53CoreC4.Phi x) +
+      x / (2 * (x - 1) * Narayanan53CoreC4.Phi x) = 1 ∧
+    0 < x - 19 ∧
+    0 < x - 16 ∧
+    0 < 3 * x - 23 ∧
+    0 ≤ longAlpha5 x ∧
+    longAlpha5 x ≤ longAlpha6 x ∧
+    1 < longK25 x ∧
+    longK25 x ≤ longK20 x ∧
+    longK25 x - (1 + longAlpha6 x) =
+      ((x - 28) * (11 * x - 107) + 144) /
+        ((7 * x - 4) * (x - 19)) ∧
+    1 + longAlpha6 x ≤ longK25 x ∧
+    1 + longAlpha5 x ≤ longK20 x ∧
+    (x / (2 * (x - 1) * Narayanan53CoreC4.Phi x)) / longK20 x =
+      x / (2 * (3 * x - 23)) ∧
+    (1 + longAlpha5 x) * (x / (2 * (3 * x - 23))) =
+      x * (x - 11) / (2 * (x - 16) * (3 * x - 23)) ∧
+    1 - commonColumnBound x = commonColumnMargin x ∧
+    (121 / 122 : ℝ) - commonColumnBound x =
+      (x - 28) * (87 * x - 782) /
+        (183 * (x - 16) * (3 * x - 23)) ∧
+    (1 / 122 : ℝ) ≤ commonColumnMargin x ∧
+    commonColumnBound x ≤ (121 / 122 : ℝ) ∧
+    commonColumnBound x < 1 := by
+  obtain ⟨hPhi, hPhiLower, hPhiUpper, hPhiPos⟩ := phi_twenty_eight x hx
+  have hx1 : 0 < x - 1 := by linarith
+  have hx19 : 0 < x - 19 := by linarith
+  have hx16 : 0 < x - 16 := by linarith
+  have hx23 : 0 < 3 * x - 23 := by linarith
+  have hden : 0 < 7 * x - 4 := by linarith
+  have hbudget : 2 / (3 * Narayanan53CoreC4.Phi x) +
+      x / (2 * (x - 1) * Narayanan53CoreC4.Phi x) = 1 := by
+    rw [hPhi]
+    field_simp (disch := linarith)
+    ring
+  have ha5 : 0 ≤ longAlpha5 x := div_nonneg (by norm_num) hx16.le
+  have haa : longAlpha5 x ≤ longAlpha6 x := by
+    unfold longAlpha5 longAlpha6
+    apply (div_le_div_iff₀ hx16 hx19).mpr
+    nlinarith
+  have hk25 : 1 < longK25 x := by
+    exact (lt_div_iff₀ hden).mpr (by nlinarith)
+  have hkk : longK25 x ≤ longK20 x := by
+    exact div_le_div_of_nonneg_right (by nlinarith) hden.le
+  have hdiff : longK25 x - (1 + longAlpha6 x) =
+      ((x - 28) * (11 * x - 107) + 144) /
+        ((7 * x - 4) * (x - 19)) := by
+    unfold longK25 longAlpha6
+    field_simp (disch := linarith)
+    ring
+  have hfit6 : 1 + longAlpha6 x ≤ longK25 x := by
+    have hnonneg : 0 ≤ ((x - 28) * (11 * x - 107) + 144) /
+        ((7 * x - 4) * (x - 19)) := by
+      apply div_nonneg
+      · have := mul_nonneg (sub_nonneg.mpr hx) (by linarith : 0 ≤ 11 * x - 107)
+        linarith
+      · positivity
+    linarith
+  have hfit5 : 1 + longAlpha5 x ≤ longK20 x := by linarith
+  have hlong : (x / (2 * (x - 1) * Narayanan53CoreC4.Phi x)) / longK20 x =
+      x / (2 * (3 * x - 23)) := by
+    rw [hPhi]
+    unfold longK20
+    field_simp (disch := linarith)
+    ring
+  have hincrement : (1 + longAlpha5 x) * (x / (2 * (3 * x - 23))) =
+      x * (x - 11) / (2 * (x - 16) * (3 * x - 23)) := by
+    unfold longAlpha5
+    field_simp (disch := linarith)
+    ring
+  have hmargin : 1 - commonColumnBound x = commonColumnMargin x := by
+    unfold commonColumnBound commonColumnMargin
+    field_simp (disch := linarith)
+    ring
+  have hcomparison : (121 / 122 : ℝ) - commonColumnBound x =
+      (x - 28) * (87 * x - 782) /
+        (183 * (x - 16) * (3 * x - 23)) := by
+    unfold commonColumnBound
+    field_simp (disch := linarith)
+    ring
+  have hbound : commonColumnBound x ≤ (121 / 122 : ℝ) := by
+    have hnonneg : 0 ≤ (x - 28) * (87 * x - 782) /
+        (183 * (x - 16) * (3 * x - 23)) := by
+      apply div_nonneg
+      · exact mul_nonneg (sub_nonneg.mpr hx) (by linarith)
+      · positivity
+    linarith
+  exact ⟨hPhi, hPhiLower, hPhiUpper, hbudget, hx19, hx16, hx23,
+    ha5, haa, hk25, hkk, hdiff, hfit6, hfit5, hlong, hincrement,
+    hmargin, hcomparison, by linarith, hbound, by linarith⟩
+
+theorem receiver_original_qualification
+    (x : ℝ) (m da db dc eta tab tbc : ℕ)
+    (hx : 28 ≤ x) (hm : 3 ≤ m) (heta : eta ≤ 1) :
+    (∀ j : Fin 4,
+      (1 ≤ receiverOriginalK x m da db dc eta j ↔
+        j = 0 ∨ j = 1 ∨
+        (j = 2 ∧ m + 1 ≤ da + db + eta) ∨
+        (j = 3 ∧ m + 1 ≤ db + dc + eta))) ∧
+    (∀ j : Fin 4,
+      1 ≤ receiverOriginalK x m da db dc eta j →
+        1 ≤ receiverNormalizer x m da db dc eta tab tbc j) ∧
+    (∀ j : Fin 4,
+      (if 1 ≤ receiverOriginalK x m da db dc eta j then
+        2 * ((1 / (12 * Narayanan53CoreC4.Phi x)) /
+          receiverNormalizer x m da db dc eta tab tbc j)
+       else 0) = receiverPairMass m da db dc eta tab tbc j) := by
+  obtain ⟨_, _, hPhiUpper, hPhiPos⟩ := phi_twenty_eight x hx
+  have hmR : (3 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm
+  have hda : (0 : ℝ) ≤ (da : ℝ) := Nat.cast_nonneg da
+  have hdb : (0 : ℝ) ≤ (db : ℝ) := Nat.cast_nonneg db
+  have hdc : (0 : ℝ) ≤ (dc : ℝ) := Nat.cast_nonneg dc
+  have he : (0 : ℝ) ≤ (eta : ℝ) := Nat.cast_nonneg eta
+  have htab : (0 : ℝ) ≤ (tab : ℝ) := Nat.cast_nonneg tab
+  have htbc : (0 : ℝ) ≤ (tbc : ℝ) := Nat.cast_nonneg tbc
+  have hg0 : 1 ≤ receiverOriginalK x m da db dc eta 0 := by
+    norm_num [receiverOriginalK]
+    apply (le_div_iff₀ (by positivity : 0 < 3 * Narayanan53CoreC4.Phi x)).mpr
+    nlinarith
+  have hg1 : 1 ≤ receiverOriginalK x m da db dc eta 1 := by
+    norm_num [receiverOriginalK]
+    apply (le_div_iff₀ (by positivity : 0 < 3 * Narayanan53CoreC4.Phi x)).mpr
+    nlinarith
+  have hg2 : (1 ≤ receiverOriginalK x m da db dc eta 2 ↔
+      m + 1 ≤ da + db + eta) := by
+    norm_num only [receiverOriginalK, Fin.reduceEq, ↓reduceIte]
+    rw [mixed_original_gate_nat x m (da + eta + 1) (db + 2) hx hm]
+    omega
+  have hg3 : (1 ≤ receiverOriginalK x m da db dc eta 3 ↔
+      m + 1 ≤ db + dc + eta) := by
+    norm_num only [receiverOriginalK, Fin.reduceEq, ↓reduceIte]
+    rw [mixed_original_gate_nat x m (db + 2) (dc + eta + 1) hx hm]
+    omega
+  have hqual : ∀ j : Fin 4,
+      (1 ≤ receiverOriginalK x m da db dc eta j ↔
+        j = 0 ∨ j = 1 ∨
+        (j = 2 ∧ m + 1 ≤ da + db + eta) ∨
+        (j = 3 ∧ m + 1 ≤ db + dc + eta)) := by
+    intro j
+    fin_cases j
+    · simp [hg0]
+    · simp [hg1]
+    · simpa using hg2
+    · simpa using hg3
+  have hnormal : ∀ j : Fin 4,
+      1 ≤ receiverOriginalK x m da db dc eta j →
+        1 ≤ receiverNormalizer x m da db dc eta tab tbc j := by
+    intro j hj
+    fin_cases j
+    · simpa [receiverNormalizer, receiverOriginalK] using hg0
+    · simpa [receiverNormalizer, receiverOriginalK] using hg1
+    · have hnat : 4 ≤ da + db + eta := by have := hg2.mp hj; omega
+      have hreal : (4 : ℝ) ≤ (da : ℝ) + (db : ℝ) + (eta : ℝ) := by
+        exact_mod_cast hnat
+      norm_num [receiverNormalizer]
+      apply (le_div_iff₀ (by positivity : 0 < 6 * Narayanan53CoreC4.Phi x)).mpr
+      nlinarith
+    · have hnat : 4 ≤ db + dc + eta := by have := hg3.mp hj; omega
+      have hreal : (4 : ℝ) ≤ (db : ℝ) + (dc : ℝ) + (eta : ℝ) := by
+        exact_mod_cast hnat
+      norm_num [receiverNormalizer]
+      apply (le_div_iff₀ (by positivity : 0 < 6 * Narayanan53CoreC4.Phi x)).mpr
+      nlinarith
+  refine ⟨hqual, hnormal, ?_⟩
+  intro j
+  fin_cases j
+  · rw [if_pos hg0]
+    norm_num [receiverNormalizer, receiverPairMass]
+    field_simp (disch := linarith)
+    ring
+  · rw [if_pos hg1]
+    norm_num [receiverNormalizer, receiverPairMass]
+    field_simp (disch := linarith)
+    ring
+  · by_cases hg : m + 1 ≤ da + db + eta
+    · rw [if_pos (hg2.mpr hg)]
+      norm_num [receiverNormalizer, receiverPairMass, hg]
+      field_simp (disch := linarith)
+      ring
+    · rw [if_neg (by simpa [hg2] using hg)]
+      simp [receiverPairMass, hg]
+  · by_cases hg : m + 1 ≤ db + dc + eta
+    · rw [if_pos (hg3.mpr hg)]
+      norm_num [receiverNormalizer, receiverPairMass, hg]
+      field_simp (disch := linarith)
+      ring
+    · rw [if_neg (by simpa [hg3] using hg)]
+      simp [receiverPairMass, hg]
+
+end Narayanan54SharedCoreC4
