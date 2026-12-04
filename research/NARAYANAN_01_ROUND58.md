@@ -305,30 +305,40 @@ The easy e=20 cases already have better structural exit counts:
   pair; its 11 ordinary roots give 44 exits, alpha<=1/11;
 - c=7,g_s>=1 has a unique eligible mixed or ordinary pair and
   alpha<=1/(3g_s)<=1/3;
-- c=7,g_s=0 has 12 ordinary vertices in seven gaps, exactly five
-  gaps of length two and two gaps of length one. If p is
-  ordinary-ordinary, all 12 roots give 48 exits. If p is mixed,
-  each of the ten ordinary vertices in the five length-two gaps
-  has one core and one ordinary cyclic neighbor; borrow p, connect
-  the core neighbor to p's ordinary endpoint and the ordinary
-  neighbor to p's core endpoint, and keep both directions. This
-  gives 20 distinct non-pool exits, so alpha<=1/5;
+- c=7,g_s=0 has 12 ordinary vertices in seven gaps, each of length
+  at most two. The only possible gap multisets are five 2s and two 1s,
+  or six 2s and one 0. Thus at least five gaps have length two. If p
+  is ordinary-ordinary, all 12 roots give 48 exits. If p is mixed,
+  each of the ten ordinary vertices in any five length-two gaps has
+  one core and one ordinary cyclic neighbor; borrow p, connect the
+  core neighbor to p's ordinary endpoint and the ordinary root to
+  p's core endpoint, and keep both directions. This gives 20 distinct
+  non-pool exits, so alpha<=1/5;
 - c=6,m=4 forces the unique eligible pair to be ordinary-ordinary,
   and g_s>=1 gives alpha<=1/4;
 - c=6,m=3 with a unique mixed or ordinary pair has alpha<=1/3.
 
 The remaining structural case is c=6,m=3 with all three matching
-pairs core-core. Then multiple actual deletion matchings can be
-pool-eligible. The R50/R51 support table has the exceptional
-T10/V10 overlap: for one matching M={08,56,79},
-    D_T={08,79}, p_T=56,
-    D_V={56,79}, p_V=08,
-and both selected induced C5 supports have the same actual root 10.
-The only common non-pool borrowed pair is 79. Borrowing 08 from the
-T-side reconstructs V10; borrowing 56 from the V-side reconstructs
-T10. Thus the two source descriptions can compete for the SAME four
-physical exits obtained by borrowing 79. Independent per-D budgets
-cannot be added as if they had private copies of those columns.
+pairs core-core. The old R50-only statement that the unique dual-active
+pair is T10/V10 does NOT survive the R50+x extension. The two new
+induced core C5 supports
+    X1=(4,5,x,10,9),   X2=(5,7,9,10,x)
+are actual selected-support possibilities under R51's uniform root
+allocation. There are three, not one, possible two-active-D patterns:
+- M={08,56,79}: T10 and V10;
+- M={08,5x,79}: T10 and X2 at root 10;
+- M={5x,78,9-10}: W6 at root 6 and X1 at root 4.
+
+All three patterns have actual old-source witnesses with original
+K>=1; the second and third are not removed by the R51 shifted-root
+exclusion, which applies to rows whose Q contains adjacent 10,x.
+The full selector-aware fixed-core matching classification proves
+that no matching has three active deletion matchings. Hence the
+valid universal fallback is
+    ell_s <= 8 f_s,
+not the stronger 6 f_s T10/V10-only estimate. The exact 455-matching
+classification, all three witnesses and their full K/W arithmetic,
+and the complete {4,20} column repair are in ROUND59.
 
 ### 6.1 Exact e=20 positive-loss witness
 
@@ -351,16 +361,18 @@ pool description. The unchanged R50 allocation gives h_T10=1 and
 h_V10=1/2. The T10 pool has H>0 from this old row, so rho_T10=1
 and this row has genuine positive loss 4f there.
 
-The exact complete long-row arithmetic is
-    A=68/57, r=31, J=4, D_I=112,
-    ORIGINAL K=39/34>1, COMPLETE W=21/17,
-    beta_Q=3/272, f=1/112,
-    four T10 withdrawals = 4f = 1/28.
+The exact complete long-row arithmetic, recomputed from the literal
+R50+x F-core adjacency and this Q,M, is
+    A=68/57, r=27, J=0, D_I=120,
+    ORIGINAL K=COMPLETE W=45/34>1,
+    beta_Q=3/272, f=1/120,
+    four T10 withdrawals = 4f = 1/30.
+The previous r=31,J=4,D_I=112,K=39/34,W=21/17,f=1/112
+values were incorrect for the displayed Q,M.
 The V10 pool is a second actual legal channel with demand 1/2, but
 its actual rho is NOT asserted positive without independently
-computing its complete old H. The witness establishes the exact
-multiple-deletion geometry and one forced positive loss, not a
-full-column overload.
+computing its complete old H. The witness establishes one actual dual-D geometry and one forced
+positive loss, not a full-column overload.
 
 The R50/R51 common-root restoration is the natural route for this
 exception. It must be revalidated on the actual {4,20} cover with
