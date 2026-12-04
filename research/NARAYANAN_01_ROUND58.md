@@ -301,15 +301,16 @@ Every unchanged qualified direction stays in the complete H_t ledger.
 The e=22 result is a source-union theorem on the exact R50+x graph.
 It does not prove the arbitrary-n Narayanan conjecture.
 
-The next ordinary boundary is e=20. The current universal estimate
-using alpha=1/2 gives
-    2/9 + (3/2)*20/[6(20-13)] = 2/9+10/7 = 76/63 > 1.
-This only shows that the present scalar certificate is insufficient;
-it is not an actual overloaded column or a counterexample. The next
-task is to classify actual e=20 zero-g rows and their safe-root
-multiplicity, then exploit any remaining complete SK/SW reserve or
-a genuine legal R36 common relay. Do not mechanically enumerate
-small graphs in place of a structural proof.
+The next ordinary boundary is e=20. If the e=22 restoration factor
+alpha=1/2 were available there, the scalar column bound would be
+    2/9 + (3/2)*20/[6(20-13)] = 2/9 + 5/7 = 59/63 < 1.
+This is only a conditional scalar observation: the e=20 geometric
+classification has NOT been proved, and the e=22 exit argument cannot
+be transferred by changing the circle length. The next task is to
+classify actual e=20 zero-g rows and their safe-root multiplicity,
+then exploit any remaining complete SK/SW reserve or a genuine legal
+R36 common relay. Do not mechanically enumerate small graphs in
+place of a structural proof.
 
 ## 7. Formal boundary
 
