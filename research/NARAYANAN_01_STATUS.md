@@ -1,20 +1,47 @@
-# ROUND46 first-checkpoint status — 2026-12-04 (UTC+8)
+# ROUND46 live status — 2026-12-04 (UTC+8)
 
 The arbitrary-n symmetric 0/1 permanent inequality remains OPEN.
+H counts directed Hamilton vertex orderings, reversal separately.
 Read [ROUND46](NARAYANAN_01_ROUND46.md), [HANDOFF](../HANDOFF.md), and
 [the evidence index](../audit/narayanan01/round46/README.md).
+First strict checkpoint: `cdfa93e3cde0589fba042be0ec35ec54cb1954ef`,
+committed/read back before completing the common-flow proof.
 
-STRICT ANALYTIC: on the exact +5-8,+7-9 carrier, the complete induced-long-
-odd list is four core C7s, one core C5 T=(0,8,7,9,10), and four satellites.
-The original selector and all actual residual even-cover domains are
-identified. All five core-support families are nonempty at q=2.
-C5 old m=3/target two-pair and C7 old m=4/target three-pair networks are
-disjoint, including all original-I residual paths. This first strict result
-is recorded before attempting to close the new C5 common-flow obligation.
+STRICT ANALYTIC: exact +5-8,+7-9 carrier, all even q>=2, all actual
+residual even covers/tours/directions. Its four C7 supports and unique
+C5 T=(0,8,7,9,10) use the original selector and genuinely disjoint
+matching layers (old m=4 vs m=3). ALL original-K-qualified R21 plus ALL
+R25 rows admit ONE simultaneous legal unit-row/at-most-unit-column table.
+Give C7 new directions thirds at 1,2,3; give T directions halves at 9,10.
+The real weak T rows have four pool edges and only two repair exits.
+Count one actual row's complete loss once; the unique selected repair
+block gives at most two old directions and four missing same-circle
+slots. Full ledger bounds are Delta<=S_0 (root 9), <=S_0/2 (root 10),
+and <=(2/3)S_0 (C7), retaining ALL original K and complete W.
 
-Direct issue refresh: bodies 20–27 unchanged; all comments empty; no newer
-issue. No new ROUND46 Lean or CI run is claimed yet. Previous results and
-frozen evidence remain unchanged. General F and the main conjecture are open.
+Analytic unbounded carriers show withdrawal is necessary for ANY T direct
+allocation and show actual weak d=4,a=2 with W>K. A fresh ONE q=4 control
+observes H=33/272,Delta=1/8, final slack=205/272, retaining unchanged
+qualified inverses and excluding W>=1 but original-K<1 rows.
+
+New Lean module proves the actual finite-row restoration under
+|P|<=2|A|, including complete sum conservation and increment<=2hc.
+Local builds and all 25 declaration axiom checks passed; a fresh verifier
+independently rebuilt the sources and its public-spec wrapper. Graph
+geometry, selectors, legal edges, K/W degree formulas and the full graph
+theorem remain manuscript proofs, not Lean formalizations. Actual remote
+research CI is reported separately in the evidence index after publication.
+
+First next obligation: add ONLY 6-10. A new actual C5 U=(4,5,6,10,9)
+has a q=2 original R25 source; for all even q>=6 one original-qualified
+old m=3 row sees T at root 7 and U at root 4, four pool edges each,
+K=(6q-20)/(q+6),W=(6q-9)/(q+6). These roots are inactive in the current
+T rule, so no overload or deficient cut is inferred. The larger graph's
+complete support/selector structure and common C5 allocation remain open.
+
+Issues 20–27 unchanged, comments empty, no newer issue; old evidence and
+protected code are unchanged. No main/CRIM/PR5 mutation or main-target
+completion claim. General F and other negative source classes remain open.
 
 ---
 

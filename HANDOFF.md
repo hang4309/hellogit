@@ -1,44 +1,146 @@
-# ROUND46 first strict checkpoint — 2026-12-04 (UTC+8)
+# ROUND46 handoff — 2026-12-04 (UTC+8)
 
-Research branch: `narayanan-01-20261201`. Actual starting remote/local HEAD:
-`be49e2c4acf40595a23bdd341bdbfc696ace957f`. Always reread the remote HEAD.
-Read [ROUND46](research/NARAYANAN_01_ROUND46.md) and
-[the evidence index](audit/narayanan01/round46/README.md), then original
-R21/R25/R36. Fixed target: arbitrary n>=1 simple undirected G, symmetric
-0/1, per(I+Adj(G))>=H(G), with directed Hamilton vertex orderings and
-reversal counted separately; F=complement. **The main conjecture is OPEN.**
+Research branch: `narayanan-01-20261201`. Initial actual local/remote HEAD:
+`be49e2c4acf40595a23bdd341bdbfc696ace957f`. First strict geometry/layer
+checkpoint committed and read back BEFORE the common proof:
+`cdfa93e3cde0589fba042be0ec35ec54cb1954ef`. Always reread actual remote HEAD.
 
-## 46.1 First strict result, committed before the common-flow continuation
+Fixed target: arbitrary n>=1 simple undirected G, symmetric 0/1,
+per(I+Adj(G))>=H(G); directed Hamilton vertex orderings, reversal separately,
+no last-to-first requirement; F=complement. **The main conjecture is OPEN.**
+Read [ROUND46](research/NARAYANAN_01_ROUND46.md), [the evidence index](audit/narayanan01/round46/README.md),
+then original R21/R25/R36. Do not redo the closed bipartite-J theorem or the
+exact +5-8,+7-9 auxiliary common flow below.
 
-Add exactly the same-side edge 7-9 to ROUND45's +5-8 triple-core carrier.
-For every even q>=2 its induced long odd supports are exactly the four
-old core C7s, the unique core C5 T=(0,8,7,9,10), and the four satellites.
-The original selector chooses the sole core odd support. All five possible
-core-support R25 families are nonempty already at q=2; in particular the
-requested T has actual residual C8=(1,2,3,4,5,6,11,12). All actual residual
-even covers, tours and directions remain in the domain.
+## 46.1 Exact geometry and actual layers
 
-The C5 pools have two target matching pairs and incident old rows have
-m=3. The C7 pools have three target pairs and incident old rows have m=4.
-These are disjoint actual row/column layers, including every original-I
-repair path. Complete W is computed once for each whole old row. This
-strict separation permits combining later proved flows; it is not itself
-a common-flow theorem. The first-checkpoint independent review is retained.
+On the eleven-core triple carrier with EXACTLY extra edges 5-8 and 7-9,
+ordinary clique O of every even size q>=2 joined to the core, and four
+singly bridged C5 satellites, the induced long odd supports are exactly the
+four old core C7s, ONE core C5 T=(0,8,7,9,10), and four satellites.
+Retain core-before-satellite order. Every R25 source uses one core support
+plus four satellites; the ORIGINAL selector chooses that core support.
+All five core families are nonempty at q=2, including the requested
+T with residual C8=(1,2,3,4,5,6,11,12). ALL actual residual covers remain.
 
-## 46.2 Actual next obligation and verification boundary
+C5 pools have two matching pairs and m=3 ancestors; C7 pools have three
+pairs and m=4 ancestors. No actual old row, target column or pure-I
+residual path crosses these matching layers. Full W is once per whole old
+row across ALL odd channels. A two-pair submatching inside m=4 is not a T
+pool signature: all three target matching pairs must be used.
 
-Construct a legal support-dependent C5 allocation and pay every actual
-receiving column with complete original K/W, retaining unchanged inverses.
-Check the C7 root-2 single-signature new case p=79 on the changed graph;
-the old ordinary-endpoint assertion cannot be copied literally. Do not
-redo ROUND45's bipartite-J theorem. R45's Lean row lemma assumes equal
-positive pool/exit counts and does not cover fewer repair exits.
+## 46.2 Closed C5 and C7 common table, all q and all actual covers
 
-Issues 20–27 were directly refreshed, including all appendices and all
-comments. Their body hashes are unchanged, comment lists are empty, and
-no newer issue exists in the complete current listing. No new defect was
-confirmed. No new ROUND46 Lean compilation or CI is claimed at this first
-checkpoint. Preserve all old evidence, main, CRIM and Draft PR #5.
+Give each T new direction 1/2 at roots 9 and 10; aggregate h=1. Each
+affected m=3 old row has only one T root. At root 10 its two cyclic
+neighbors are ordinary: four actual pool edges, four exits borrowing 79.
+At root 9 its only weak neighbor is 4: borrow 87, giving four exits for
+ordinary neighbors and TWO exits in the weak case, against d=0,2 or 4
+actual pool edges. Dead signatures are unchanged. All exits are outside
+every pool. Withdraw all old active-pool weight and combine its losses
+ONCE per actual old direction; restore equally. Increment per exit is
+at most 2 beta/W at root 9 and beta/W at root 10.
+
+A root-9 repair target has the UNIQUE possible selected borrowed block
+87; a root-10 target has block 79. Across the complete actual even cover,
+that fixed pair appears in at most one actual circle, at most once, with
+at most two old inverse directions. Missing adjacency to 8 or 7 gives
+four absent direction slots in that SAME circle, including C4. Thus:
+
+    root 9: Delta <= S_0; final slack >= S_K+S_W >=0;
+    root 10: Delta <= S_0/2; final slack >= S_0/2+S_K+S_W >=0.
+
+For C7 retain roots 1,2,3 with 1/3 per direction, h=2/3, and the legal
+A-only 4/4 or 8/8 exits. New single-root-2 p=79 is explicitly handled:
+its repair matching {01,34,79} is outside all four C7 pools and stays in
+the same double-zero block class. The one actual receiving-column budget
+gives Delta<=(2/3)S_0 and slack>=(1/3)S_0+S_K+S_W.
+
+Both use the COMPLETE original identity 1-H=S_0+S_K+S_W with ALL original-
+K-qualified inverse directions, all actual circles and each whole W.
+Unchanged inverse rows remain. The separated layers combine into ONE
+legal unit-row/at-most-unit-column table for ALL original-qualified R21
+plus ALL original R25 sources on this EXACT graph, for every even q>=2
+and EVERY actual residual cover, tour and direction. The main target's
+other negative sources are not covered by this auxiliary theorem.
+
+## 46.3 Two unbounded analytic nonvacuity results
+
+For every even N>=10, set q=5N-6 and give a T group four ordinary C_Ns
+plus one actual mixed C_N carrying P6. Every five-root pool has ordinary-
+channel old load H>=4N/(6N-10)>2/3. Original K=W=(6N-10)/(5N)>=1; all
+satellite channels separately have K term and actual degree zero. Total
+direct residual over ALL five roots is <5/3<2. Some withdrawal is necessary
+for ANY direct T allocation, not just the chosen two-root rule.
+
+For every even q>=4, with O={o_0,...,o_(q-1)}, take M={10-0,8-7,3-o_0},
+E empty, Q=(9,4,5,6,o_1,1,2,o_2,...,o_(q-1)), and four satellites.
+Original r=22, K=(6q-14)/(q+6)>=1; literal D=12q-16 and COMPLETE
+W=(6q-8)/(q+6)>K. The weak root-9 row has real d=4,a=2. Its named repair
+R=(4,5,6,o_1,1,2,o_2,...,o_(q-1),8,7) receives exactly two selected old
+directions with total Delta=1/(3q-4)>0. For even q>=6, S_0=7/(q+6) and
+S_0-Delta=(20q-34)/((q+6)(3q-4))>0. At q=4 the missing-start merge is
+accounted for separately. These are proofs, not parameter sweeps.
+
+## 46.4 Independent named control, issues and protected evidence
+
+One fresh, context-free literal-I q=4 control reconstructs 20 formal
+direction slots, eight actual inverse rows, four original-qualified and
+two affected rows. Each affected row has full degree 32, K=1,W=8/5,
+four actual pool groups/edges and two exits. Loss=1/8 once, each exit
+increment=1/16. Complete H=33/272,S_0=3/5,S_K=1/5,S_W=107/1360;
+Delta=1/8, final load=67/272, final slack=205/272. It retains the two
+unchanged K=6/5,W=17/10 inverse directions and excludes W=3/2 directions
+whose original K is 4/5 or 1/5. One lossless raw ledger is archived;
+the portable rerun reproduced identical bytes, without a new graph sweep.
+
+Issues 20–27 bodies/appendices and all comments were directly refreshed.
+Body hashes unchanged, comments empty, no newer issue in the full listing;
+no new substantive old defect confirmed. No issue/PR writes were made.
+All 1,051 designated existing evidence/source files match the R45 base;
+its 86-entry historical seal verifies at that published commit. Live
+HANDOFF/status/lakefile advance; the old seal/evidence bytes are unchanged.
+
+## 46.5 Exact Lean/CI boundary
+
+New theorem: Narayanan46RowRestoration.finite_row_restoration_at_most_twice.
+It imports the unchanged actual R45 definitions and replaces |P|=|A| by
+|P|<=2|A| with |A|>0, retaining all sign/disjointness/pool-weight hypotheses.
+It DERIVES the finite loss bound, increment<=2hc, equality of removed/added
+mass, pointwise update, global nonnegativity and complete Fintype sum
+conservation. The graph-level legality/selector/K/W/common-column theorem
+is NOT formalized. Original target/Main/R44/R45 source hashes are unchanged.
+
+The implementer compiled the actual source; root's four-target build and
+all 25 declaration axiom checks returned zero; a fresh verifier rebuilt
+R45/R46 independently and compiled its own public-spec wrapper. All use
+Lean 4.36.0, with only propext, Classical.choice, Quot.sound. Actual local
+records are retained. At this proof preparation, checkpoint CI succeeded
+but the new R46 remote workflow has not yet run; see the evidence index
+for the separately recorded post-publication research CI and exact SHA.
+
+## 46.6 First unclosed obligation: add ONLY 6-10, genuine same-layer C5 overlap
+
+The theorem above excludes 6-10. Adding it gives a true induced C5
+U=(4,5,6,10,9) in addition to T. At q=2, U plus four satellites and
+residual C8=(3,2,1,0,8,7,11,12) is an actual R25 source selected at U.
+No exhaustive support classification for this larger graph is claimed.
+
+For all even q>=6 there is ONE old m=3 row with
+M={08,56,9-10}, E empty, Q=(7,o_1,4,o_2,3,2,1,o_3,...,o_q).
+Root 7 has four actual T pool edges, root 4 four actual U pool edges.
+The complete analytic counts are r=25,D=12q-18,
+K=(6q-20)/(q+6)>=1,W=(6q-9)/(q+6). Satellite K/degree are zero.
+At q=6, K=4/3 and W=9/4. This is actual same-layer old-row sharing;
+matching size alone no longer separates those two C5 support classes.
+
+Both displayed roots are INACTIVE under the present T allocation 9,10,
+and 9,10 are matched in that row. The witness shows no forced overload,
+no failed allocation and no deficient full-I cut. Next: classify the
+larger graph's original supports/selectors/all residual covers, then find
+a simultaneous support-dependent C5 rule and shared full K/W column budget.
+Do not call this witness a main-conjecture counterexample. Original-K<1,
+k=3, other source classes, nonempty paths and general F remain open.
 
 ---
 

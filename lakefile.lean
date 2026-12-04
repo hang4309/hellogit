@@ -12,3 +12,4 @@ require mathlib from git
 lean_lib Narayanan01
 lean_lib Narayanan44RootWord
 lean_lib Narayanan45RowRestoration
+lean_lib Narayanan46RowRestoration

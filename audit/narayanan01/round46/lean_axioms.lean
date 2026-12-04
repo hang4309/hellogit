@@ -1,0 +1,4 @@
+import Narayanan46RowRestoration
+
+#check Narayanan46RowRestoration.finite_row_restoration_at_most_twice
+#print axioms Narayanan46RowRestoration.finite_row_restoration_at_most_twice

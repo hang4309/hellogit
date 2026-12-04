@@ -1,0 +1,68 @@
+{
+  "source_sha256": {
+    "Narayanan45RowRestoration.lean": "685751d564150a2a6ec107f55acacf58e20164bbbd8cc98a0fcf0a72dd65ec19",
+    "Narayanan46RowRestoration.lean": "c7cd92dca7bde649a52d1c3bd70d0a4e3b9e62570eacc58d08726c7efbef6283"
+  },
+  "check_source_sha256": "f142e4ba55b7a8df9d43345a9f79c641f048549c17e807c3285b967b285d7e3d",
+  "LEAN_PATH": [
+    "/workspace/scratch/b2c15bdc70ea/r46_fresh_lean_build",
+    "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+    "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/Qq/.lake/build/lib/lean",
+    "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/aesop/.lake/build/lib/lean",
+    "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/batteries/.lake/build/lib/lean",
+    "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/importGraph/.lake/build/lib/lean",
+    "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/mathlib/.lake/build/lib/lean",
+    "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/plausible/.lake/build/lib/lean",
+    "/workspace/scratch/b2c15bdc70ea/open-math-research/.lake/packages/proofwidgets/.lake/build/lib/lean"
+  ],
+  "runs": [
+    {
+      "label": "version",
+      "command": [
+        "/workspace/scratch/b2c15bdc70ea/toolchain/lean-4.36.0-linux/bin/lean",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/b2c15bdc70ea",
+      "started_utc": "2026-12-04T06:30:06.920952+00:00",
+      "finished_utc": "2026-12-04T06:30:06.973307+00:00",
+      "exit_status": 0
+    },
+    {
+      "label": "compile_R45",
+      "command": [
+        "/workspace/scratch/b2c15bdc70ea/toolchain/lean-4.36.0-linux/bin/lean",
+        "-o",
+        "/workspace/scratch/b2c15bdc70ea/r46_fresh_lean_build/Narayanan45RowRestoration.olean",
+        "/workspace/scratch/b2c15bdc70ea/r46_fresh_lean_build/Narayanan45RowRestoration.lean"
+      ],
+      "cwd": "/workspace/scratch/b2c15bdc70ea",
+      "started_utc": "2026-12-04T06:30:06.973507+00:00",
+      "finished_utc": "2026-12-04T06:30:09.560717+00:00",
+      "exit_status": 0
+    },
+    {
+      "label": "compile_R46",
+      "command": [
+        "/workspace/scratch/b2c15bdc70ea/toolchain/lean-4.36.0-linux/bin/lean",
+        "-o",
+        "/workspace/scratch/b2c15bdc70ea/r46_fresh_lean_build/Narayanan46RowRestoration.olean",
+        "/workspace/scratch/b2c15bdc70ea/r46_fresh_lean_build/Narayanan46RowRestoration.lean"
+      ],
+      "cwd": "/workspace/scratch/b2c15bdc70ea",
+      "started_utc": "2026-12-04T06:30:09.561039+00:00",
+      "finished_utc": "2026-12-04T06:30:11.419097+00:00",
+      "exit_status": 0
+    },
+    {
+      "label": "public_spec_and_axioms",
+      "command": [
+        "/workspace/scratch/b2c15bdc70ea/toolchain/lean-4.36.0-linux/bin/lean",
+        "/workspace/scratch/b2c15bdc70ea/r46_fresh_LeanCheck.lean"
+      ],
+      "cwd": "/workspace/scratch/b2c15bdc70ea",
+      "started_utc": "2026-12-04T06:30:11.419419+00:00",
+      "finished_utc": "2026-12-04T06:30:12.983414+00:00",
+      "exit_status": 0
+    }
+  ]
+}

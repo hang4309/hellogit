@@ -1,0 +1,31 @@
+def Narayanan45RowRestoration.withdrawnMass.{u_1} : {T : Type u_1} → Finset T → (T → ℝ) → ℝ → ℝ :=
+fun {T} P lambda c => ∑ t ∈ P, lambda t * c
+def Narayanan45RowRestoration.repairIncrement.{u_1} : {T : Type u_1} → Finset T → Finset T → (T → ℝ) → ℝ → ℝ :=
+fun {T} P A lambda c => withdrawnMass P lambda c / ↑A.card
+def Narayanan45RowRestoration.restoredRow.{u_1} : {T : Type u_1} →
+  [DecidableEq T] → Finset T → Finset T → (T → ℝ) → (T → ℝ) → ℝ → T → ℝ :=
+fun {T} [DecidableEq T] P A f lambda c t =>
+  (f t - if t ∈ P then lambda t * f t else 0) + if t ∈ A then repairIncrement P A lambda c else 0
+@Narayanan46RowRestoration.finite_row_restoration_at_most_twice : ∀ {T : Type u_1} [inst : DecidableEq T]
+  [inst_1 : Fintype T] (P A : Finset T) (f lambda : T → ℝ) (c h : ℝ),
+  Disjoint P A →
+    P.card ≤ 2 * A.card →
+      0 < A.card →
+        0 ≤ c →
+          0 ≤ h ∧ h ≤ 1 →
+            (∀ t ∈ P, 0 ≤ lambda t ∧ lambda t ≤ h) →
+              (∀ (t : T), 0 ≤ f t) →
+                (∀ t ∈ P, f t = c) →
+                  0 ≤ repairIncrement P A lambda c ∧
+                    repairIncrement P A lambda c ≤ 2 * h * c ∧
+                      ∑ t ∈ P, lambda t * f t = ↑A.card * repairIncrement P A lambda c ∧
+                        (∀ t ∈ P, restoredRow P A f lambda c t = (1 - lambda t) * f t) ∧
+                          (∀ t ∈ A, restoredRow P A f lambda c t = f t + repairIncrement P A lambda c) ∧
+                            (∀ t ∉ P, t ∉ A → restoredRow P A f lambda c t = f t) ∧
+                              (∀ (t : T), 0 ≤ restoredRow P A f lambda c t) ∧
+                                ∑ t, restoredRow P A f lambda c t = ∑ t, f t
+'Narayanan45RowRestoration.finite_row_restoration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Narayanan46RowRestoration.finite_row_restoration_at_most_twice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'R46FreshVerification.delivered_theorem_has_public_spec' depends on axioms: [propext, Classical.choice, Quot.sound]

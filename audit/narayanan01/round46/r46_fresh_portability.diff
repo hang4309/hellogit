@@ -1,0 +1,38 @@
+--- r46_fresh_verify.py
++++ r46_fresh_verify_portable.py
+@@ -9,15 +9,32 @@
+ 
+ from __future__ import annotations
+ 
++import argparse
+ import hashlib
+ import itertools
+ import json
+ from fractions import Fraction as Q
+ from pathlib import Path
+ 
+-ROOT = Path('/workspace/scratch/b2c15bdc70ea')
+-REPO = ROOT / 'open-math-research'
+-PREFIX = ROOT / 'r46_fresh'
++def default_repo():
++    here = Path(__file__).resolve().parent
++    for base in (here, *here.parents):
++        for candidate in (base, base / 'open-math-research', base / 'repo'):
++            if (candidate / 'research' / 'NARAYANAN_01_ROUND21.md').is_file():
++                return candidate
++    return here / 'repo'
++
++
++PARSER = argparse.ArgumentParser(description=__doc__)
++PARSER.add_argument('--repo', type=Path, default=default_repo(),
++                    help='Directory holding the original research/ source documents.')
++PARSER.add_argument('--output-dir', type=Path,
++                    default=Path(__file__).resolve().parent / 'r46_fresh_outputs',
++                    help='New or existing directory for this run only; no previous outputs are read.')
++ARGS = PARSER.parse_args()
++REPO = ARGS.repo.resolve()
++ARGS.output_dir.mkdir(parents=True, exist_ok=True)
++PREFIX = ARGS.output_dir.resolve() / 'r46_fresh'
+ ORIGINAL_HASHES = {
+     'research/NARAYANAN_01_ROUND21.md': '32d36e812c8459f394f013cad0dae6d17d09833884f46c6b4e6d1185b226d25c',
+     'research/NARAYANAN_01_ROUND25.md': 'fe4d83b02653843b5836b34bbf829b78f066acd35deefc0bab1f28e274cf703d',
