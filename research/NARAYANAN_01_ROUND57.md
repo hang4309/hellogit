@@ -230,3 +230,21 @@ exit count. This is not a counterexample and does not prove an
 overload. The next task is an actual e=24 row with g_s=0, or a
 verified reusable safe-root / original R36 legal common relay.
 The main conjecture remains OPEN.
+
+
+## 9. Actual e=24 zero-exit witness
+
+The next boundary has now been made concrete. On the same R50+x graph,
+there is an actual qualified old row with long Q of length 23, eight
+core vertices and fifteen ordinary vertices, whose ordinary runs are
+2,2,2,2,2,2,2,1. Thus g_s=0. It has a real T10 pool withdrawal with
+h=1 and positive old occupation; its original long K is at least
+kappa(24)=99/82>1. The explicit Q, matching, C4, satellite cover,
+selector and pool are recorded in
+[audit/narayanan01/round57/E24_G0_WITNESS.md](../audit/narayanan01/round57/E24_G0_WITNESS.md).
+
+This only defeats the direct uniform two-ordinary-neighbor exit count.
+It does not show that roots with one core neighbor have no legal
+outputs, that no safe-root policy exists, or that an R36 relay is
+necessary. No complete-column deficit or deficient R36 cut has been
+proved. The e=24 repair remains OPEN.
