@@ -129,12 +129,13 @@ assert historical_full_exit_count==12
 # H_pool>0 and rho_pool=1. Their combined actual withdrawal is 2/39;
 # equal distribution over six distinct directed exits is 1/117.
 allocation_per_source_direction=Q(1,2)
-source_directions=2
-h=source_directions*allocation_per_source_direction
+pool_source_directions=2
+h=pool_source_directions*allocation_per_source_direction
 rho=Q(1)
-actual_loss=source_directions*2*f
+old_row_pool_withdrawals=4
+actual_loss=old_row_pool_withdrawals*f
 per_exit=actual_loss/exit_count
-assert actual_loss==Q(2,39)
+assert h==1 and actual_loss==Q(2,39)
 assert per_exit==Q(1,117)==Q(2,3)*f
 assert Q(3,188) and Q(48,47)>1 and Q(117,94)>1
 
@@ -147,13 +148,13 @@ out={
  "selected_pool":{"root":root,"D":[list(p) for p in D],"B":list(B),
    "selected_C5_support":list(U),"D_root_degree":dD,"B_root_degree":dB,
    "allocation_per_source_direction":str(allocation_per_source_direction),
-   "source_directions":source_directions,"h":str(h),
+   "pool_source_directions":pool_source_directions,"h":str(h),
    "legal_attachment_patterns":[[str(z) for z in p] for p in patterns],
    "directed_pool_outputs":pool_outputs,"rho":str(rho)},
  "actual_ordinary_paths":[[str(z) for z in p] for p in candidate_paths],
  "actual_directed_exits":exit_count,"historical_c5_m3_full_exit_regression":historical_full_exit_count,
  "loss_account":{"two_source_directions":source_directions,
-   "actual_positive_loss":str(actual_loss),"equal_loss_per_exit":str(per_exit),
+   "old_row_pool_withdrawals":old_row_pool_withdrawals,"actual_positive_loss":str(actual_loss),"equal_loss_per_exit":str(per_exit),
    "ratio_to_f":"2/3",
    "classification":"actual positive loss for this witness; not a global optimum"},
  "conditional_column":{"C":"2/9","L":"21/47","alpha":"2/3",
