@@ -145,37 +145,105 @@ This is not an equality claim; same-matching V10 pools may add loss.
 The checker does not reconstruct h from R50/R51 or the complete
 source-union loss.
 
-## 9. First remaining obligation
+## 9. Closed c=6,m=3,g=0 all-core physical exit ledger
 
-The first unclosed obligation is the c=6,m=3,g=0 all-core long-row
-physical exit and receiver ledger. The prior-window audit checkpoint
-records 98 relevant six-core subsets for r<=27 (95 single-D and
-3 double-D), the two actual gap multisets (2,2,2,1,1,1) and
-(2,2,2,2,1,0), and double-D minima 10/16, 12/16, 12/16 for the
-three actual matching groups. These figures are retained as checkpoint
-evidence, not re-certified by the new partial checker. In particular,
-do not substitute an abstract gap count for the actual core-neighbor
-incidences, do not reuse a mode failing original K, and do not turn
-the T10-only 1/25 witness into a complete-row equality.
+The remaining all-core family is now enumerated by ACTUAL matching,
+not by six-subset. The checker
+`audit/narayanan01/round61/check_c6_m3_g0.py` enumerates all 455
+three-edge F-matchings on the fixed 12-core, applies the six actual
+C5 supports, their permitted R50/R51 roots, the R36 root-degree and
+borrowed-pair incidence condition, and the original K>=1 gate.
+For r<=27 with at least one active original support/root, it finds
+101 matching rows: 98 with one distinct active deletion set D and
+3 with two distinct active D sets. This is not a count of six-subsets;
+candidate roots sharing the same D are combined once.
 
-The remaining work is to reconstruct every legal physical exit for
-those 98 subsets, recompute each complete old row loss including every
-same-matching pool, and aggregate the actual ordinary receiver loads
-with all originally qualified directions and complete W. Only after
-that can the conditional 26/27 bound be promoted to a complete
-ordinary {4,16} auxiliary theorem.
+For each of those 101 rows it checks all 120 cyclic orders of the six
+Q-core vertices and all distinct assignments of the two actual gap
+profiles:
+- (2,2,2,1,1,1): 20 gap vectors and 2,400 order/vector combinations
+  per matching;
+- (2,2,2,2,1,0): 30 gap vectors, with the zero gap accepted only
+  when its actual consecutive core-core edge belongs to F. The
+  number of valid order/vector combinations per matching ranges
+  from 480 to 1,680.
 
-## 10. Formalization and evidence boundary
+The physical exit construction is:
+- Length 1: one ordinary root lies between core vertices u,v. For
+  each actual matching pair {d,d'}, count the two legal patterns
+  (u-d,v-d') and (u-d',v-d), whenever their two actual F incidences
+  hold, and count both directed orientations of each pattern.
+- Length 2: treat its two ordinary roots separately. At either root,
+  one actual crossing edge from its adjacent core vertex to one
+  endpoint d of an actual matching pair {d,d'} suffices; the other
+  ordinary Q-neighbor attaches to d' automatically. Count both
+  directions. The two roots need not borrow the same matching pair.
+- Length 0: it contributes no ordinary singleton exit; the direct
+  core-core Q edge must itself be an actual F edge.
 
-The partial fixed-core checker verifies the 42 c=7 mixed endpoint
-conditions, the c=5,m=3 all-core matching profiles, the twelve C7
-deletion sets, and their stated exit lower bounds. The existing C15
-witness checker separately verifies its literal graph arithmetic.
-Neither script proves the remaining c=6,m=3 full physical flow.
+Outputs are deduplicated by physical ordinary root, actual borrowed
+matching pair, attachment pattern and direction. The checker recomputes
+the actual row K and complete W for every accepted arrangement:
+minimum K=1 and minimum W=37/36, so no originally admitted row is
+renormalized by a partial W.
 
-The local Lean module proves only exact scalar identities and the
-conditional ledger-to-column inequality, short receiver arithmetic,
-and witness rational values. It does not formalize graph support
-completeness, the selector, all physical exits, the complete
-source-union ledger, or the arbitrary-n conjecture. The conjecture
+For single-D rows, the minimum exit counts are 10 and 14 for the two
+gap profiles, respectively; the complete-D loss cap is 4f. The three
+double-D rows are exactly:
+- M={08,56,79}, roots T10/V10: inherited h total 3/2, complete-row
+  loss cap 6f, minimum exits 10/16;
+- M={08,5x,79}, roots T10/X2(10): inherited h total 7/5, use the
+  conservative complete-row cap 8f, minimum exits 12/16;
+- M={5x,78,9-10}, roots W6/X1(4): inherited h total 7/5, use the
+  conservative complete-row cap 8f, minimum exits 12/16.
+
+The fourth formal pattern {45,78,9-10} has r=28 and fails the original
+K>=1 gate; it is not in the 101 matching rows. The exact matching
+histograms, worst physical Q-order/gap witnesses, per-row K/W minima
+and double-D table are in `c6_m3_g0_output.json`.
+
+Consequently the maximum conservative per-exit increment is at most
+2f/3: single D uses 4f over at least 10 exits; T10/V10 uses 6f over
+at least 10 exits; the other two double-D patterns use 8f over at
+least 12 exits. This closes the previously open c=6,m=3,g=0 all-core
+physical exit obligation without claiming the stronger global 3/5
+bound.
+
+## 10. Complete conditional ordinary-column ledger
+
+All long-row classes in sections 3--9 now have legal ordinary-root
+restoration with conservative factor alpha<=2/3, retaining every
+original K>=1 direction and its complete W. The short R52 branch
+remains on disjoint core-singleton receivers, with its shared reserve
+and 5/36 residual slack. At an ordinary receiver the complete short
+baseline remains C<=2/9. For the actual C16 there are 32 formal long
+inverse slots and beta16=1/72, hence L<=4/9. Therefore
+\[
+C+(1+\alpha)L
+\le\frac29+\frac53\frac49
+=\frac{26}{27}<1,
+\]
+with margin 1/27. This promotes the conditional scalar calculation
+to the complete ordinary-column bound for the exact R50+x {4,16}
+source profile, subject to the inherited R50/R51 allocation and
+R52/R55 shared-loss lemmas stated above.
+
+The full exact C6 checker does not regenerate R50/R51 pool allocation:
+its h-values are read from the inherited allocation table. It
+reconstructs all support/root candidates and distinct D sets, then
+uses the inherited per-D shared bound. Thus it does not claim an
+independent graph-derived H_t/rho_t source-union calculation. All
+same-matching T10/V10 pool channels are included in the combined
+D-loss budget; no T10-only lower bound is substituted for complete
+row loss.
+
+## 11. Formalization and evidence boundary
+
+The local Lean module proves exact scalar identities, the conditional
+ledger-to-column inequality, short receiver arithmetic, and witness
+rational values only. It does not formalize the graph support
+completeness, matching enumeration, physical exit map, inherited
+R50/R51 allocation, complete source-union flow, or arbitrary-n
+conjecture. The exact Python checker supplies finite fixed-core
+enumeration, not a graph-order sweep. The arbitrary-n conjecture
 remains OPEN. No R62 work is started.
