@@ -292,6 +292,8 @@ for M in sorted(ALL_MATCHINGS):
         "valid_Q_arrangements_profile_222210": valid_counts["profile_222210"],
         "minimum_exits_profile_221111": minima["profile_221111"]["exit_count"],
         "minimum_exits_profile_222210": minima["profile_222210"]["exit_count"],
+        "witness_profile_221111": minima["profile_221111"],
+        "witness_profile_222210": minima["profile_222210"],
         "loss_cap_over_f": frac(loss_cap_over_f),
         "conservative_ratio_over_f": frac(ratio),
         "minimum_K": frac(minK_for_M),
@@ -347,6 +349,14 @@ out = {
         "profile_221111":min(x["minimum_exits_profile_221111"] for x in single_rows),
         "profile_222210":min(x["minimum_exits_profile_222210"] for x in single_rows),
     },
+    "single_D_worst_witnesses": {
+        "profile_221111":next(x["witness_profile_221111"] for x in single_rows if x["minimum_exits_profile_221111"]==10),
+        "profile_222210":next(x["witness_profile_222210"] for x in single_rows if x["minimum_exits_profile_222210"]==14),
+    },
+    "single_D_exit_histograms": {
+        "profile_221111":{str(k):v for k,v in sorted(hist["single_D"]["profile_221111"].items())},
+        "profile_222210":{str(k):v for k,v in sorted(hist["single_D"]["profile_222210"].items())},
+    },
     "double_D_groups": [
         {
             "M":x["M"],
@@ -354,6 +364,8 @@ out = {
             "inherited_h_total":frac(sum(Q(h) for h in x["inherited_h_by_D"])),
             "minimum_exits_profile_221111":x["minimum_exits_profile_221111"],
             "minimum_exits_profile_222210":x["minimum_exits_profile_222210"],
+            "witness_profile_221111":x["witness_profile_221111"],
+            "witness_profile_222210":x["witness_profile_222210"],
             "complete_row_loss_cap_over_f":x["loss_cap_over_f"],
         } for x in double_rows
     ],
@@ -368,6 +380,5 @@ out = {
         "universal_alpha_bound":"2/3",
         "interpretation":"single-D loss <=4f with >=10 exits; T10/V10 loss <=6f with >=10 exits; other double-D loss <=8f with >=12 exits",
     },
-    "rows":rows,
 }
 print(json.dumps(out, indent=2, sort_keys=True))
