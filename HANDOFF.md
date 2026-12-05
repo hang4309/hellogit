@@ -5957,7 +5957,7 @@ Updated checker:
 Updated deterministic fixture:
 `audit/narayanan01/round61/c7_m4_output.json`
 
-The checker reconstructs all 19 deletion sets and their unique three-edge perfect matchings from the literal 21 core F-edges. It verifies the complete 19-row R54 root-to-D/h table: 12 old C7 roots at h=2/3 and seven C7_5x roots at h=2/7. All 19 actual D matchings are distinct. The maximum h on a D within this C7 subfamily is 2/3. This is the actual R54 allocation table, not an unverified assertion that an unspecified total sum is harmless.
+The checker reconstructs all 19 deletion sets and their unique three-edge perfect matchings from the literal 21 core F-edges. It verifies and emits the complete 19-row R54 root-to-D/h table in c7_m4_output.json: 12 old C7 roots at h=2/3 and seven C7_5x roots at h=2/7. All 19 actual D matchings are distinct. The maximum h on a D within this C7 subfamily is 2/3. This is the actual R54 allocation table, not an unverified assertion that an unspecified total sum is harmless.
 
 ### C7_5x root-2 regression
 
@@ -5998,7 +5998,7 @@ R52 short repairs remain on disjoint core-singleton receivers, with shared reser
 
 ## 4. CI status and exact SHA discipline
 
-At the user-reported exact HEAD `988dba6333166f8da31bd68a73405eb48fd98271`, R61 run `47475081404` and notation run `47475081208` were independently read as queued; neither is a final green seal. After the C7_5x correction and documentation updates, exact commit `43fd5d8c000ef4a3d9728783df7fab7aaba344c6` triggered R61 run `47476135924`. At the last check its `r61-lean`, `r61-symbolic`, and `r61-notation` jobs were all queued and no artifacts existed. Do not call this green.
+At the user-reported exact HEAD `988dba6333166f8da31bd68a73405eb48fd98271`, R61 run `47475081404` and notation run `47475081208` were independently read as queued; neither is a final green seal. After the C7_5x correction, exact commit `ec51adf3b15d70bbda883952975d1f43662d7fea` triggered R61 run `47476217520`. At the last check its `r61-lean`, `r61-symbolic`, and `r61-notation` jobs were queued and no artifacts existed. This HANDOFF update itself triggers another push run; read its exact run ID after commit. Do not call any run green without its exact jobs and artifacts.
 
 The symbolic job uses strict byte comparisons for C7/M4, C15, and C6/M3/G0. The Lean job compiles the unchanged 23-theorem scalar contract, checks all 23 axiom outputs, and runs the deliberately invalid Lean and synthetic sorryAx negative controls. Notation runs separately. No cmp is weakened. R61 can be CI-sealed only after the exact final commit's three jobs, all three cmp results, 23 axiom entries, both negative controls, notation, and artifacts are inspected. Any subsequent source/document commit triggers a new exact-SHA run.
 
