@@ -449,6 +449,8 @@ def evaluate(groups,c,total):
                         "supports":[{"support":x["support"],"root":x["root"],
                             "D":[list(p) for p in matching_key([p for p in M if set(p)<=set(x["D"])])],
                             "borrowed_pair":list(x["B"]),"h":str(x["h"]),
+                            "D_root_degree":x["dD"],"borrowed_pair_root_degree":x["dB"],
+                            "total_root_matching_degree":x["dD"]+x["dB"],
                             "pool_modes":mode,"potential_directed_pool_outputs":2*mode}
                             for x,mode in zip(cands,modes)],
                         "Q_core_order":list(order),"gap_vector":list(gaps),
@@ -467,7 +469,10 @@ def evaluate(groups,c,total):
                         "ratio":str(ratio),"pool_modes":modes,
                         "f_beta_over_W":str(Q(3,188)/W),
                         "loss_cap_absolute":str(loss*Q(3,188)/W),
-                        "per_exit_cap_absolute":str(loss*Q(3,188)/W/exits)}
+                        "per_exit_cap_absolute":str(loss*Q(3,188)/W/exits),
+                        "support_name_aliases":{"X1":"R54 U_x"},
+                        "selector_scope":"uses the inherited R54 positive root/allocation table; not an independent reconstruction of the global source selector",
+                        "actual_loss_or_rho_claim":"none; loss_cap is an upper bound only"}
     return {"rows":len(groups),"active_root_entries":active_roots,
         "max_h_sum_per_row":str(max_hsum),
         "min_exits_by_long2_gaps":{str(k):v for k,v in min_exit.items()},
