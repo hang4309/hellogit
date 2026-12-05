@@ -1,12 +1,15 @@
 # Narayanan R62 active handoff — ordinary actual {4,14}
 
-R61 is closed at exact SHA `19d27e290e5232145d212ff6879c389330a34ff1`. Its R61 workflow run `47481139729` has all three jobs successful: symbolic `145552113557` (all three strict checker/JSON cmp), Lean `145552113440` (23 public axiom results and both negative controls), notation `145552113585`. Artifacts: symbolic `15916321499`, Lean `15916247566`. This historical CI receipt applies only to that exact SHA. Earlier run `47476173707` on `f804a2602a62234455bcb4248312471670445c42` is complete but red in symbolic and notation; it is not current evidence.
+R61 is closed at exact SHA `19d27e290e5232145d212ff6879c389330a34ff1`: R61 run `47481139729` has symbolic job `145552113557` SUCCESS (three strict cmp), Lean `145552113440` SUCCESS (23 public axiom results and both negative controls), notation `145552113585` SUCCESS; artifacts `15916321499` and `15916247566`. This is historical exact-SHA evidence, not CI for later commits. Earlier run `47476173707` on `f804a2602a62234455bcb4248312471670445c42` is complete but symbolic and notation failed.
 
-The small R61 documentation closeout is commit `8ba856115d72d0abedbc364fea7597c77cceef9a`. The R62 checkpoint was commit `19d27e290e5232145d212ff6879c389330a34ff1`. The current target is ordinary actual `{4,14}`, Q length 13, on the unchanged exact R50+x construction. The scalar threshold is strictly `alpha < 20/27`; equality gives exactly 1 and is insufficient. Candidate `alpha<=2/3` yields `409/423` with margin `14/423`, conditional on independently verifying L and C.
+R62 is active. The first partial result is in [ROUND62_PARTIAL.md](research/NARAYANAY_01_ROUND62_PARTIAL.md) and the executable fixed-core checker is `audit/narayanan01/round62/check_r62_fixed_core.py`. It records the exact c=5,m=3 all-core 7/10 conservative loss-cap/exit witness; this is not an actual-loss lower bound. The fixed-core workflow `.github/workflows/narayanan-round62-fixed-core.yml` runs Python compilation and the full enumerator, preserving its deterministic JSON as an artifact. Its first run must be inspected before calling the full checker sealed.
 
-R62 preserves the original selector, every original K>=1 direction, complete W, actual physical receiver columns, shared-column nonreuse, and R52 short/long separation. The candidate c=5,m=3 all-core `7/10` loss-cap/exit ratio and other row-domain counts are not yet fully independently certified. No actual positive loss or positive rho is inferred from a conservative loss cap.
+The target is ordinary actual `{4,14}`, Q length 13, on the unchanged R50+x construction. Candidate scalar values are `A=47/39`, `beta=3/188`, `L<=21/47`, `C<=2/9`. At alpha=7/10 the conditional scalar bound is 4153/4230 with margin 77/4230; the strict threshold is alpha<20/27, because equality gives exactly 1. Do not promote this to a complete-column theorem until every (c,m) domain, physical target injection, shared-column nonreuse and the full old baseline have been proved.
 
-Only the research branch advances. No main, CRIM, Draft PR #5, or Lakefile edits; no issue replies/closures; no R63. The arbitrary-n conjecture remains OPEN.
+Preserve the original selector, every original K>=1 direction, complete W, actual physical receiver columns, R36/R50/R51/R52 shared accounting, and short/long receiver separation. No main/CRIM/Draft PR #5/Lakefile changes, no issue replies or closures, no R63. The arbitrary-n conjecture remains OPEN.
+
+---
+
 
 ---
 # R60 #36 audit correction — checker scope and complete-row loss
