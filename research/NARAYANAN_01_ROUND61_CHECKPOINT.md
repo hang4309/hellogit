@@ -83,7 +83,7 @@ A strict-positive-loss witness is recorded on the exact R50+x graph:
 Q=(1,o_0,2,o_1,3,o_3,4,o_5,o_6,10,o_7,o_8,x,o_9,o_{10}),
 \qquad M=\{08,56,79\}.
 \]
-Q contains 6 core vertices, namely {1,2,3,4,10,x}, and 9 ordinary vertices. M={08,56,79} has six core endpoints {0,8,5,6,7,9}, disjoint from Q's core vertices. Thus Q together with M occupies 12 core plus 9 ordinary vertices, 21 total. The ordinary C4 and C16 contribute 20 further ordinary vertices, so Q, M, C4 and C16 together occupy 12 core plus 29 ordinary vertices, 41 total. The four independent five-vertex C5 satellites add another 20 vertices, giving 61 vertices in the complete positive-loss witness graph. The ordinary C4 and C16 contribute 20 further ordinary vertices, so Q, M, C4 and C16 together occupy 12 core plus 29 ordinary vertices, 41 total. The four independent five-vertex C5 satellites add another 20 vertices, giving 61 vertices in the complete positive-loss witness graph. The witness data supplied for independent recomputation are
+Q contains 6 core vertices, namely {1,2,3,4,10,x}, and 9 ordinary vertices. M={08,56,79} has six core endpoints {0,8,5,6,7,9}, disjoint from Q's core vertices. Thus Q together with M occupies 12 core plus 9 ordinary vertices, 21 total. The ordinary C4 and C16 contribute 20 further ordinary vertices, so Q, M, C4 and C16 together occupy 12 core plus 29 ordinary vertices, 41 total. The four independent five-vertex C5 satellites add another 20 vertices, giving 61 vertices in the complete positive-loss witness graph. The witness data supplied for independent recomputation are
 \[
 r=27,\quad J=14,\quad D_I=100,\quad K=1,\quad W=25/18,
 \quad f=1/100.

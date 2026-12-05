@@ -62,7 +62,7 @@ The #37 checker serialization defect is fixed in the current C7/M4 source by wra
 
 Issue #38 documentation fixes are applied: only doubled LaTeX escapes in the R60 #36 addendum, HANDOFF #36 addendum and R61 checkpoint line were reduced to single escapes; matrix line breaks elsewhere were left intact. The duplicate issue-closeout sentence was removed. The C15 vertex count now distinguishes Q+M (12 core + 9 ordinary = 21), C4+C16 (20 more ordinary; combined 41), and four C5 satellites (20 more; full graph 61).
 
-Next unclosed auxiliary boundary after R61: ordinary actual {4,14}; recorded for the next handoff only and NOT started here. The arbitrary-n conjecture remains OPEN. No R62. PR #5 remains Draft/open/unmerged. Issues #36–#38 remain open and unmodified. Main, CRIM and Lakefile remain untouched.
+R61 closeout: exact SHA dcb0874998f5e5cdf6d8cbbace90dcb7f5915be2 has successful R61 symbolic (three strict cmp), Lean (23 axiom checks plus both negative controls), R61 notation, and general verification runs as recorded in §5. This documentation-only closeout has a new SHA and does not inherit that CI status. The next unclosed auxiliary boundary is ordinary actual {4,14}; R62 starts from that boundary. The arbitrary-n conjecture remains OPEN. PR #5 remains Draft/open/unmerged. Issues #36–#38 remain open and unmodified. Main, CRIM and Lakefile remain untouched.
 
 
 ---
