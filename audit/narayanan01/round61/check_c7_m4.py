@@ -173,9 +173,8 @@ for root,expected in expected_C7_5x.items():
  entry=allocation_by_D[Dmatching][0]
  assert entry[0:3]==("C7_5x",root,Q(2,7))
  assert len(allocation_by_D[Dmatching])==1
-C7_5x_D_by_root={root:allocation_by_D[
- tuple(sorted(tuple(sorted(p)) for p in matchings(set(C7["C7_5x"][0])-{root})))
-][0][4] for root in C7["C7_5x"][1]}
+C7_5x_D_by_root={root:tuple(sorted(tuple(sorted(p)) for p in expected))
+                 for root,expected in expected_C7_5x.items()}
 
 # Regression witness for the previously omitted C7_5x root 2.
 # R54 allocation: root 2, D={01,34,5x}, h=2/7; borrowed pair={10,p0}.
