@@ -81,20 +81,19 @@ assert {k:hist[k] for k in range(5)} == {0:0,1:21,2:147,3:158,4:27}
 assert min_inner == {1:12,2:10,3:9,4:8}
 assert min(2*x["inner"] for x in qualifying) == 16
 
-# Exact g=0 witness: six Q-core vertices, eleven ordinary vertices,
-# and cyclic gap lengths (1,2,2,2,2,2).
+# Exact g=0 positive-loss witness: two ordinary Q-neighbors at T10.
 o = lambda i: f"o{i}"
 Q_cycle = (
-    1,o(0),2,o(1),o(2),3,o(3),o(4),6,
-    o(5),o(6),7,o(7),o(8),11,o(9),o(10)
+    1,o(0),2,o(1),o(2),3,o(3),o(4),4,
+    o(5),o(6),10,o(7),o(8),11,o(9),o(10)
 )
-M = ((0,8),(4,5),(9,10))
+M = ((0,8),(5,6),(7,9))
 assert len(Q_cycle) == 17 and len(set(Q_cycle)) == 17
 assert all(F(Q_cycle[i],Q_cycle[(i+1)%17]) for i in range(17))
 Q_core = {v for v in Q_cycle if isinstance(v,int)}
 M_core = {v for p in M for v in p}
-assert Q_core == {1,2,3,6,7,11}
-assert M_core == {0,4,5,8,9,10}
+assert Q_core == {1,2,3,4,10,11}
+assert M_core == {0,5,6,7,8,9}
 assert Q_core.isdisjoint(M_core) and Q_core | M_core == set(CORE)
 
 r = sum(not F(q,z) for q in Q_cycle for p in M for z in p)
@@ -113,26 +112,35 @@ K = (Q(3)-Q(r,17))/A18
 W = Q(D_I,4*17)/A18
 beta = 1/(4*17*A18)
 f = beta/W
-assert (r,J,legal,D_I) == (23,5,61,122)
-assert K == Q(84,61) and W == Q(3,2)
-assert beta == Q(3,244) and f == Q(1,122)
+assert (r,J,legal,D_I) == (27,5,53,106)
+assert K == Q(72,61) and W == Q(159,122)
+assert beta == Q(3,244) and f == Q(1,106)
 
-# The actual selected support X1=(4,5,x,10,9), root x=11.
-X1 = (4,5,11,10,9)
-assert is_induced_c5(X1)
-root = 11
-D = ((4,5),(9,10))
-borrowed = (0,8)
-assert set(X1)-{root} == {4,5,9,10}
-assert set(D[0])|set(D[1]) == set(X1)-{root}
+# The selected support is T=(0,8,7,9,10), root 10, with D={08,79}
+# and borrowed pair 56. Both Q-neighbors of 10 are ordinary.
+T = (0,8,7,9,10)
+root = 10
+D = ((0,8),(7,9))
+borrowed = (5,6)
+assert is_induced_c5(T)
+assert set(T)-{root} == {0,8,7,9}
+assert set(D[0])|set(D[1]) == set(T)-{root}
 assert borrowed in M
 root_index = Q_cycle.index(root)
 root_neighbors = [Q_cycle[root_index-1],Q_cycle[(root_index+1)%17]]
-assert root_neighbors == [o(8),o(9)]
-assert F(root,0) and not F(root,8)
-assert all(F(z,borrowed[0]) and F(z,borrowed[1]) for z in root_neighbors)
+assert root_neighbors == [o(6),o(7)]
+assert all(isinstance(z,str) for z in root_neighbors)
 assert sum(F(root,z) for p in M for z in p) == 3
-assert 4*f == Q(2,61) > 0
+assert F(root,6) and not F(root,5)
+pool_patterns = 2
+pool_outputs = 2*pool_patterns
+h_T10 = Q(1)
+H_T10_lower = 2*f # the two distinct directed Q rows, reversals separately
+rho_T10 = max(Q(0), H_T10_lower+h_T10-1)/H_T10_lower
+loss_T10 = pool_outputs*f*rho_T10
+assert pool_outputs == 4
+assert H_T10_lower > 0 and rho_T10 == 1
+assert loss_T10 == Q(2,53) > 0
 
 # e=18 scalar column and short-row core receiver.
 beta18 = Q(3,244)
