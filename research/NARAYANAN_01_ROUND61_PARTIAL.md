@@ -59,22 +59,76 @@ roots have both attachment patterns and both orientations, giving
 eight mixed-pair exits. These cases are closed under the original
 selector and the original K gate.
 
-## 4. Verified m=4, c=5/6 C7-support cases
+## 4. Verified m=4, c=5/6 C7-support cases, including C7_5x
 
-The four actual C7 supports have roots 1,2,3. The fixed core has exactly
-twelve deletion sets D=U-v; each has exactly one perfect matching by
-three actual F-edges. For m=4 these three pairs exhaust D, leaving one
-borrowed pair. Hence there is only one complete D and the inherited
-shared bound gives ell_s<=4f_s.
+The original R54 support/allocation table has FIVE selected C7 supports,
+not four:
+`C7_56=(0,1,2,3,4,5,6)`,
+`C7_58=(0,1,2,3,4,5,8)`,
+`C7_5x=(0,1,2,3,4,5,x)`,
+`C7_78=(0,1,2,3,4,7,8)`, and
+`C7_9t=(0,1,2,3,4,9,10)`, with x=11.
+The four old supports have permitted positive roots 1,2,3 and
+h=2/3 at each. The omitted fifth support C7_5x has all seven roots
+0,1,2,3,4,5,x, each with the actual inherited h=2/7. These are the
+R54 §10.3 allocation values, not a newly assumed uniform total budget.
 
-At c=5 the remaining pair is either mixed or ordinary-ordinary. With
-g=0 the five gaps all have length two. A mixed pair gives four exits
-per gap, hence at least 20; an ordinary pair gives 40. If g>0, a gap
-of length at least three gives at least eight exits for a mixed pair.
-At c=6 the remaining pair must be ordinary-ordinary and all nine
-ordinary roots give 36 exits. These are legal non-pool outputs at
-ordinary singleton roots. The corresponding row increments are at most
-f_s/5, f_s/8, or f_s/9 in the stated cases.
+The exact R54 root-to-deletion-matching table for C7_5x is:
+| Root | Actual three-edge D | h |
+|---:|---|---:|
+| 0 | {12,34,5x} | 2/7 |
+| 1 | {0x,23,45} | 2/7 |
+| 2 | {01,34,5x} | 2/7 |
+| 3 | {0x,12,45} | 2/7 |
+| 4 | {01,23,5x} | 2/7 |
+| 5 | {0x,12,34} | 2/7 |
+| x | {01,23,45} | 2/7 |
+
+The fixed-core checker reconstructs each of these deletion sets and
+enumerates its perfect matchings from the literal 21 F-edges. Across
+all five C7 supports it finds 19 distinct deletion vertex sets, each
+with exactly one perfect matching, and 19 distinct matching D values.
+No two positive root allocations share a D in this C7 subfamily.
+For each D it records its actual prescribed h (2/3 for the four old
+supports, 2/7 for C7_5x); the maximum C7-subfamily sum on a D is 2/3.
+This is a per-D allocation audit, not an assertion that an uncomputed
+global sum_v h_D(v) is harmless.
+
+### C7_5x root-2 regression: an actual four-pool candidate
+
+The newly restored root-2 row has D={01,34,5x}, h=2/7, and borrowed
+pair {10,p0}, with p0 ordinary. Use the actual Q-core order
+(2,6,7,8,9), with two ordinary vertices in each of its five gaps:
+[
+Q=(2,o_{0a},o_{0b},6,o_{1a},o_{1b},7,o_{2a},o_{2b},
+8,o_{3a},o_{3b},9,o_{4a},o_{4b}).
+]
+The matching is M={01,34,5x,10p0}. The literal 21-edge core table
+gives r=24, J=0, D_I=144. With m=4, e=16 and A=6/5, the complete
+row values are K=W=2. Root 2 has matching degree 3 and borrowed-pair
+degree 1, satisfying the original R36 incidence condition. Its two
+Q-neighbors are ordinary; they attach to {10,p0} in both patterns
+and both orientations, giving four distinct actual pool candidates.
+The checker verifies these four outputs and the exact arithmetic.
+This is a genuine selector/allocation regression for the omitted
+C7_5x root. It does NOT assert H>0, rho>0, or positive pool withdrawal.
+
+For m=4 these three deletion pairs exhaust the six core endpoints of D,
+leaving one borrowed pair. At c=5 the remaining pair is either mixed
+or ordinary-ordinary. With g=0 the five gaps all have length two. A
+mixed pair gives four exits per gap, hence at least 20; an ordinary
+pair gives 40. If g>0, a gap of length at least three gives at least
+eight exits for a mixed pair. At c=6 the remaining pair must be
+ordinary-ordinary and all nine ordinary roots give 36 exits. These are
+legal non-pool outputs at ordinary singleton roots. The corresponding
+row increments are at most f_s/5, f_s/8, or f_s/9 in the stated cases.
+
+The full regression graph has 12 core vertices, an ordinary clique of
+31 vertices, and four independent C5 satellites (20 vertices), total
+63. The displayed Q and M use 22 vertices of that graph. The local
+Lean module is unchanged: its 23 theorems are scalar identities and
+conditional capacity arithmetic, not a proof of the 19 deletion sets
+or the C7_5x selector/allocation.
 
 ## 5. Verified c=5,m=3 all-core matching subcase
 
@@ -93,18 +147,76 @@ gives at least 20 exits and an ordinary-ordinary pair gives 40. If
 g>0, a gap of length at least three supplies at least eight exits for
 a mixed pair. These cases are also closed under the original K gate.
 
-## 6. Other inherited easy row classes
+## 6. Remaining matching-size and core-count classes
 
-For c<=4, g>=15-3c>=3. The inherited R55 long-row bound
-ell_s<=4m f_s and 4mg distinct good-ordinary-root exits give at most
-f_s/3 per exit. For c=6,m=3 with a non-core borrowed pair there is one
-D; at g=0 the six gaps have either three length-two gaps and three
-length-one gaps, or four length-two gaps, one length-one gap and one
-empty gap. A mixed pair gives at least 12 exits; an ordinary pair gives
-36. For c=7,m=3 with an ordinary pair there are 32 exits. For c=8,m=3
-the remaining pair is ordinary-ordinary and the seven ordinary roots
-give 28 exits. These statements do not close the remaining c=6,m=3
-all-core gap/receiver ledger below.
+The following partition is stated with its actual inherited lemma and
+the reason a class is covered or excluded. It is not an extrapolation
+from the C6/M3 enumeration.
+
+- **c<=4, any m>=3:** the 15-cycle Q has
+  g>=15-3c>=3 ordinary vertices with two ordinary cyclic neighbors.
+  R55 §5.2 supplies the shared per-deletion-matching allocation
+  sum_v h_D(v)<=1 and the complete old-row loss bound
+  ell_s<=4m f_s. Borrow every one of the m actual matching pairs at
+  each of the g good roots, both patterns and both directions, for
+  4mg distinct ordinary exits. Thus the row increment per selected
+  exit is at most ell_s/(4mg)<=f_s/g<=f_s/3. This is the inherited
+  R55 lemma being used; the R55 {4,4,e}, e>=28 theorem itself is NOT
+  being transplanted to e=16.
+
+- **c=5,m=3, all-core matching:** §5's exact 455-matching / 2,730
+  profile checker applies the original R36 root-degree/borrowed-pair
+  condition and original K>=1. It finds 588 active profiles, at most
+  two distinct D, actual aggregate h<=3/2, at most 4f per D, and at
+  least 16 physical ordinary exits. Hence the conservative row loss
+  cap is 6f and the per-exit increment is at most 3f/8 (the filtered
+  exact maximum in that checker is 1/4).
+
+- **c=5,m=3, a non-core matching pair:** the selected C5 deletion
+  requires two core-core pairs, so there is only one eligible D.
+  For g=0 all five gaps have length two: a mixed borrowed pair gives
+  at least 20 actual ordinary exits, while an ordinary-ordinary pair
+  gives 40. For g>0, a gap of length at least three gives at least
+  eight mixed-pair exits. Apply the same R55 per-D loss bound 4f;
+  these caps are 1/5, 1/10, and at most 1/2 respectively, all below
+  2/3.
+
+- **c=6,m=3, fewer than three core-core matching pairs:** a selected
+  C5 deletion still needs two core-core pairs, so at most one D is
+  active. For g=0 the six cyclic gaps have either three length-two
+  and three length-one gaps, or four length-two, one length-one and
+  one zero gap. A mixed borrowed pair gives at least 12 actual exits;
+  an ordinary pair gives 36. For g>=1, the ordinary-root count gives
+  at least 4m g=12 exits. With loss<=4f, the worst cap is f/3.
+
+- **c=7,m=3:** mixed borrowed pairs are covered by §3's 42 actual
+  endpoint tests and six-exit minimum; ordinary-ordinary pairs have
+  eight ordinary singleton roots and 32 actual outputs. With one D
+  and loss<=4f, the mixed cap is 2f/3 and the ordinary cap is f/8.
+
+- **c=8,m=3:** positive pool loss forces the two deletion pairs to
+  exhaust the four core vertices outside Q; the third pair is therefore
+  ordinary-ordinary. The seven ordinary singleton roots give 28
+  distinct outputs. The loss is at most 4f, hence at most f/7 per exit.
+
+- **c>=9,m=3:** no pool is possible. A selected C5 support needs four
+  core matching endpoints outside Q, but only 12-c<=3 core vertices
+  remain.
+
+- **m=4,c>=7:** no C7 pool is possible. A selected C7 deletion needs
+  six core matching endpoints outside Q, but only 12-c<=5 remain.
+  The c=5/6 cases, including all five C7 supports and C7_5x, are
+  handled in §4.
+
+- **m>=5,c>=5:** no selected odd support pool is possible. A support
+  of size 2m-1 requires 2m-2>=8 core matching endpoints outside Q,
+  but only 12-c<=7 core vertices remain. The complementary c<=4
+  range is covered by the R55 good-root bound above.
+
+This is the exhaustive (c,m) row-domain split used for R61's
+conservative alpha<=2/3 ledger. The c=6,m=3,g=0 all-core physical
+exit enumeration is separately in §9; no claim is made that its
+finite checker proves any of the other bullets.
 
 ## 7. Conditional complete ordinary-column budget
 
