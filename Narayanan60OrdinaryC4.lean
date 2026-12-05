@@ -54,11 +54,7 @@ theorem e18_column_from_actual_ledgers
       linarith
     _ = completeColumn18 := e18_complete_column
 
-theorem e18_subset_inner_minimum :
-    (8 : ℝ) ≤ 2 * (12 : ℝ) - 2 * 4 := by
-  norm_num
-
-theorem e18_sixteen_non_pool_exits :
+theorem e18_sixteen_is_twice_eight :
     (16 : ℝ) = 2 * 8 := by
   norm_num
 
@@ -94,8 +90,12 @@ theorem e18_m_four_c_six_cap :
     (136 : ℝ) / (7 * 44) = 34 / 77 := by
   norm_num
 
-theorem e18_m_ge_four_below_universal :
-    (34 : ℝ) / 63 < 2 / 3 := by
+theorem e18_c_le_five_m_ge_four_below_universal :
+    (17 : ℝ) / 28 < 2 / 3 := by
+  norm_num
+
+theorem e18_m_four_c_six_below_universal :
+    (34 : ℝ) / 77 < 2 / 3 := by
   norm_num
 
 theorem e18_short_slot_weight :
