@@ -5940,16 +5940,66 @@ reset, issue reply or promotion of the main conjecture.
 
 # R61 continuation closeout — exact R50+x ordinary C4 + actual C16
 
-This section supersedes the earlier pending R61 checkpoint below. The durable research note is [research/NARAYANAN_01_ROUND61_CHECKPOINT.md](research/NARAYANAN_01_ROUND61_CHECKPOINT.md), and the expanded proof record is [research/NARAYANAN_01_ROUND61_PARTIAL.md](research/NARAYANAN_01_ROUND61_PARTIAL.md).
+The fixed arbitrary-n conjecture remains OPEN. R61 remains the active round; do not start R62. The exact boundary is unchanged R50+x, original selector/allocation, every original K>=1 direction with complete W, ordinary C4 plus actual directed C16, Q length 15 and nine ordinary Q vertices. No main, CRIM, Draft PR #5, or frozen Lakefile changes; no issue reply or closure.
 
-The first unclosed c=6,m=3,g=0 all-core physical-exit obligation is now covered by `audit/narayanan01/round61/check_c6_m3_g0.py` and `c6_m3_g0_output.json`. It enumerates 455 actual three-edge matchings, yielding 98 single-D and 3 double-D matching rows under the six permitted support/root types and r<=27. It checks all 120 core cyclic orders and both gap profiles, using actual F incidences and physical ordinary-root exits. It verifies minimum K=1, minimum complete W=37/36, single-D minima 10/14, and double-D minima 10/16, 12/16, 12/16. This is 101 matching rows, not 98 six-subsets. Length-one gaps use two core neighbors attached to the same actual borrowed pair in both patterns and both directions. Length-two roots are handled separately and each needs one actual crossing edge; the two roots need not use the same borrowed pair. A zero gap is admissible only when its direct core-core edge is in F.
+Durable records:
+- [R61 checkpoint](research/NARAYANAN_01_ROUND61_CHECKPOINT.md)
+- [R61 partial proof and row-domain analysis](research/NARAYANAN_01_ROUND61_PARTIAL.md)
 
-Complete-D loss budgets: single D <=4f; the T10/V10 pair has inherited h total 3/2 and complete-row loss <=6f; the other two double-D groups retain the conservative 8f cap. Thus this family has alpha<=2/3. The checker imports inherited R50/R51 h-values; it does not claim to regenerate the full allocation. The same-matching V10 channel is included in the T10/V10 complete-row cap.
+## 1. R54 C7_5x omission repaired
 
-The other R61 row families are recorded in ROUND61_PARTIAL.md. Together they give conservative alpha<=2/3 for all long rows on the exact source profile. With L<=4/9 and C<=2/9, the ordinary receiver bound is 26/27. R52 short core-singleton receivers remain physically disjoint and retain their 5/36 residual reserve. The stronger 3/5 and 14/15 claims are withheld.
+The previous R61 C7/M4 checker omitted the fifth actual selected C7 support from R54 §10.3:
+`C7_5x=(0,1,2,3,4,5,x)`, x=11.
+The exact R54 prescribed allocation has all seven roots 0,1,2,3,4,5,x with h=2/7 each. The four other selected C7 supports retain roots 1,2,3 with h=2/3 each. Do not collapse this to the old four-support list.
 
-The C15 positive-loss witness uses 12 core + 29 ordinary vertices in its Q/matching subconfiguration, plus four independent C5 satellites (20 vertices), so the full graph has 61 vertices. Its four T10 outputs prove only a strict lower bound 1/25 for complete-row loss; same-matching V10 remains included in the upper-bound accounting.
+Updated checker:
+`audit/narayanan01/round61/check_c7_m4.py`
+Updated deterministic fixture:
+`audit/narayanan01/round61/c7_m4_output.json`
 
-CI correction: run 47472844985 failed only at C15 JSON fixture byte formatting; C7/M4 cmp was already exact, Lean (23 axiom entries and negative controls) and notation succeeded. The C15 fixture was regenerated with the checker's exact pretty-print format; strict cmp was not weakened. The workflow now checks C7/M4, C15, and C6/M3/G0 separately. Latest post-correction run 47474904561 is queued; do not call it green until all three jobs, byte comparisons, 23 axiom results, negative controls, notation and artifacts are inspected.
+The checker reconstructs the perfect matchings from the literal 21 core F-edges. Across all five supports there are 19 distinct deletion sets, each with exactly one three-edge perfect matching; the 19 actual D matchings are distinct. It records the actual root allocation h for each D. The maximum h on a D within this C7 subfamily is 2/3. This is the actual R54 allocation table, not an unverified assertion that an unspecified total sum is harmless.
 
-R61 remains the active round. Arbitrary-n conjecture OPEN. No R62. PR #5 remains Draft/open/unmerged. Issue #36 remains open and unmodified. No main/CRIM/Lakefile changes, no merge/reset/force-push.
+### C7_5x root-2 regression
+
+Root 2 has D={01,34,5x}, h=2/7, with borrowed pair {10,p0}, p0 ordinary. The regression Q has core order (2,6,7,8,9) and two ordinary vertices in each gap; M={01,34,5x,10p0}. Exact arithmetic:
+[
+r=24,quad J=0,quad D_I=144,quad A=6/5,quad K=W=2.
+]
+Root 2 has matching degree 3 and borrowed-pair degree 1, meeting the original incidence condition. Its two Q-neighbors are ordinary, so both attachments to {10,p0} and both directions give four distinct actual pool candidates. The checker asserts all four. It makes NO claim that H>0 or rho>0.
+
+The full witness graph has 12 core + 31 ordinary-clique vertices + four independent C5 satellites (20 vertices), total 63. The displayed Q and matching occupy 22 vertices of this graph. This is separate from the earlier C15 positive-loss witness, whose full graph has 61 vertices and whose T10-only contribution is a strict lower bound 1/25.
+
+R54 §10.3 is the source of the original C7 support/root/h table. The R61 checker independently checks the 19 deletion matchings and the named root-2 row. The 23-theorem Lean module contains no C7 deletion-set or allocation constants; it is unchanged and is not claimed to prove this graph enumeration.
+
+## 2. Other R61 row-domain coverage and exact inherited bounds
+
+The expanded case split is in ROUND61_PARTIAL.md §6. Its source and scope are:
+- c<=4, any m>=3: R55 §5.2's inherited shared per-D allocation and `ell_s<=4m f_s`; with g>=15-3c>=3 and 4mg good-root exits, increment per exit <=f_s/g<=f_s/3.
+- c=5,m=3, all-core: the 455-matching/2,730-profile fixed-core checker applies original R36 incidence and K>=1, finds 588 active profiles, max aggregate h=3/2, per-D h<=1, at least 16 exits; conservative row loss <=6f and per-exit <=3f/8.
+- c=5,m=3, non-core borrowed pair: one eligible D; at g=0, five length-two gaps give >=20 mixed or 40 ordinary-pair exits; for g>0, a length>=3 gap gives >=8 mixed exits. Use the R55 per-D loss cap 4f.
+- c=6,m=3, non-core borrowed pair: one D; at g=0 the two six-gap profiles give >=12 mixed or 36 ordinary-pair exits; for g>=1 there are at least 12 good-root exits. Use 4f.
+- c=6,m=3, all-core: the separate C6/M3/G0 certificate covers 101 matching rows (98 single-D, 3 double-D), both gap profiles, actual physical exits, K and complete W. Single-D minima 10/14; double-D minima 10/16, 12/16, 12/16.
+- c=7,m=3: mixed pairs use the 42 actual endpoint checks and six-exit minimum; ordinary pairs give 32 exits.
+- c=8,m=3: any positive pool forces two core-core deletion pairs exhausting the four core vertices outside Q, leaving an ordinary-ordinary pair; seven ordinary roots give 28 exits.
+- c>=9,m=3: no C5 pool, since four core matching endpoints are required outside Q but at most three remain.
+- m=4,c=5/6: all five C7 supports, including C7_5x, are now included; c=5 mixed/ordinary exits are >=20/40 and c=6 ordinary exits are 36.
+- m=4,c>=7: no C7 pool, since six core endpoints are required outside Q but at most five remain.
+- m>=5,c>=5: no selected odd-support pool, since at least eight core matching endpoints are required outside Q but at most seven remain. c<=4 is already covered by the R55 good-root bound.
+
+These are exact row-domain claims on the fixed 12-core and their named inherited lemmas, not a proof for arbitrary graphs. The checker does not regenerate the full R50/R51 pool allocation; it uses the actual prescribed h table and the inherited per-D shared-loss lemma. The C6 checker does not prove the other cases, and Lean does not prove the graph classification.
+
+## 3. Conservative ordinary and short columns
+
+For the exact R50+x ordinary {4,16} source profile, retain every original K>=1 direction and its complete W. The conservative long-row factor is alpha<=2/3. At e=16, beta16=1/72 and 32 formal long inverse slots give L<=4/9; the ordinary short baseline is C<=2/9. Thus
+[
+C+(1+\alpha)L\le\frac29+\frac53\frac49=\frac{26}{27}<1.
+]
+R52 short repairs remain on disjoint core-singleton receivers, with shared reserve 5/18 and residual slack 5/36. This is an auxiliary bound for the exact R50+x construction, conditional on the inherited allocation and shared-loss lemmas. It is not the arbitrary-n theorem. The stronger alpha<=3/5 and 14/15 claims remain withheld.
+
+## 4. CI status and exact SHA discipline
+
+At the user-reported exact HEAD `988dba6333166f8da31bd68a73405eb48fd98271`, R61 run `47475081404` had all three jobs queued when independently checked; notation run `47475081208` also had its job queued. Those are not final green evidence.
+
+The C15 JSON fixture correction remains in place. The workflow's strict symbolic job compares C7/M4, C15, and C6/M3/G0 outputs byte-for-byte. The Lean job compiles the 23-theorem scalar contract, checks axioms, and runs the deliberately invalid Lean and synthetic sorryAx negative controls. Notation runs separately. No cmp is weakened. Every new checker/fixture/document update triggers another run; only the exact latest commit's three jobs, all three cmp results, 23 axiom entries, both negative controls, notation, and artifacts may seal R61.
+
+PR #5 remains Draft/open/unmerged. Issue #36 remains open with no comments; no issue was replied to or closed. Latest issue inventory has no newer issue. Main, CRIM and Lakefile remain untouched. No R62. Arbitrary-n conjecture OPEN.
