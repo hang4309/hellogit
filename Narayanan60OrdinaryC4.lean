@@ -78,6 +78,10 @@ theorem e18_c7_mixed_g_zero_cap :
     (4 : ℝ) / 12 = 1 / 3 := by
   norm_num
 
+theorem e18_c7_ordinary_pair_g_zero_cap :
+    (4 : ℝ) / 40 = 1 / 10 := by
+  norm_num
+
 theorem e18_c8_cap :
     (4 : ℝ) / 36 = 1 / 9 := by
   norm_num
