@@ -1,0 +1,31 @@
+import Narayanan60OrdinaryC4
+
+#print axioms Narayanan60OrdinaryC4.e18_normalization
+#print axioms Narayanan60OrdinaryC4.e18_raw_long_edge
+#print axioms Narayanan60OrdinaryC4.e18_thirty_six_long_slots
+#print axioms Narayanan60OrdinaryC4.e18_restoration_factor
+#print axioms Narayanan60OrdinaryC4.e18_complete_column
+#print axioms Narayanan60OrdinaryC4.e18_complete_column_margin
+#print axioms Narayanan60OrdinaryC4.e18_complete_column_strict
+#print axioms Narayanan60OrdinaryC4.e18_column_from_actual_ledgers
+#print axioms Narayanan60OrdinaryC4.e18_subset_inner_minimum
+#print axioms Narayanan60OrdinaryC4.e18_sixteen_non_pool_exits
+#print axioms Narayanan60OrdinaryC4.e18_all_core_g_zero_cap
+#print axioms Narayanan60OrdinaryC4.e18_all_core_g_positive_cap
+#print axioms Narayanan60OrdinaryC4.e18_single_D_twelve_exit_cap
+#print axioms Narayanan60OrdinaryC4.e18_single_D_twenty_exit_cap
+#print axioms Narayanan60OrdinaryC4.e18_c7_mixed_g_zero_cap
+#print axioms Narayanan60OrdinaryC4.e18_c8_cap
+#print axioms Narayanan60OrdinaryC4.e18_m_ge_four_cap
+#print axioms Narayanan60OrdinaryC4.e18_m_ge_four_below_universal
+#print axioms Narayanan60OrdinaryC4.e18_short_slot_weight
+#print axioms Narayanan60OrdinaryC4.e18_short_original_gate
+#print axioms Narayanan60OrdinaryC4.e18_short_edge_below_slot
+#print axioms Narayanan60OrdinaryC4.e18_four_missing_slots
+#print axioms Narayanan60OrdinaryC4.e18_two_direction_increment
+#print axioms Narayanan60OrdinaryC4.e18_short_receiver_reserve
+#print axioms Narayanan60OrdinaryC4.e18_g0_witness_normalization
+#print axioms Narayanan60OrdinaryC4.e18_g0_witness_original_K
+#print axioms Narayanan60OrdinaryC4.e18_g0_witness_complete_W
+#print axioms Narayanan60OrdinaryC4.e18_g0_witness_edge_weight
+#print axioms Narayanan60OrdinaryC4.e18_g0_witness_positive_loss
