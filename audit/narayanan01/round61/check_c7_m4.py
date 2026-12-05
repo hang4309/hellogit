@@ -305,7 +305,7 @@ out={
   "K":str(K_w),"W":str(W_w),
   "Q_and_matching_vertices":len(Q_and_M_vertices),
   "ordinary_C4_length":len(ordinary_C4),"ordinary_C16_length":len(ordinary_C16),
-  "full_graph_partition_verified":True,
+  "full_graph_vertex_partition_verified":True,
   "ordinary_clique_vertices":31,
   "four_C5_satellites_vertices":20,"full_graph_vertices":63,
   "strict_loss_claim":False
