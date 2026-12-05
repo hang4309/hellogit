@@ -39,21 +39,13 @@ The short baseline remains C <= 2/9. The R52 short receiver repair must retain i
 The fixed 12-core has 21 actual F-edges. The six original R59/R60 support cycles and their actual three-edge matching compatibility remain the selector universe; do not enlarge the support list or replace it with an abstract support family.
 
 For c=6,m=3, all-core case:
-- There are 98 relevant six-subsets for r <= 27: 95 with a single active deletion set D and 3 with two active D sets.
-- The actual two-gap multisets are (2,2,2,1,1,1) and (2,2,2,2,1,0).
-- For a single D, the minimum crossing count is 10 in the first profile and 14 in the second.
-- For a double D, the audited minima are:
-  - M={56,08,79}: 10/16;
-  - M={78,9-10,5x}: 12/16;
-  - M={08,79,5x}: 12/16.
-- M={45,78,9-10} at r=28 is excluded from this r <= 27 domain; do not silently include it.
+The matching-count audit is over the 455 actual three-edge matchings on the 12-core, not over six-subsets. For the six original supports and their permitted roots, restricted by r <= 27, it gives 98 matchings with exactly one active deletion set D and 3 matchings with two active D sets, hence 101 qualifying matchings total. Do not relabel this as 98 total matchings or conflate it with a separate six-subset count. The fourth dual-D pattern M={45,78,9-10} has r=28 and fails the original K gate; it is excluded.
 
-The two-gap argument is physical, not merely a count of abstract gaps:
-- A length-one gap contributes no crossing pair by itself.
-- A length-two gap must use its actual two adjacent ordinary vertices and the corresponding actual core-neighbor incidences.
-- For the relevant long-two-gap construction, the two crossing incidences must be paired against the same actual matching pair.
-- A zero gap is usable only when the required core edge is actually in F.
-- Distinct physical receiver columns and legal directed orientations must be counted, not inferred from multiplicity alone.
+The two-gap exit construction is physical and differs by gap length:
+- A length-one gap has one ordinary root z between consecutive Q-core vertices u,v. For each actual matching pair {d,d'}, use the two legal attachments (u-d,v-d') and (u-d',v-d), and count both directed orientations for each legal pattern. This gives two patterns and their reversals at that physical root when the required F incidences hold.
+- A length-two gap has two ordinary roots. At either root z, let u be its adjacent Q-core vertex and z' its other, ordinary Q-neighbor. One actual crossing edge u-d to an endpoint d of an actual matching pair {d,d'} suffices; z'-d' is present because every ordinary vertex is F-adjacent to every core vertex. Count both directions. The two roots are handled separately; they do NOT need to use the same borrowed matching pair.
+- A zero gap contributes only when the required core-core edge is actually in F and the resulting directed attachments are legal.
+- Deduplicate by actual physical directed cycle/receiver and retained matching; count only distinct legal columns and directions. A gap count alone is not an exit certificate.
 
 The first T10/V10 matching group has combined h-budget at most 1.5 and at most 6f. The other two double-D groups use their actual h-values, not a uniform substitute. If only the conservative 8f complete-D exit budget is used, the resulting bound remains the universal 2/3. No 3/5 claim is inferred from this partial ledger.
 
@@ -82,7 +74,7 @@ A strict-positive-loss witness is recorded on the exact R50+x graph:
 Q=(1,o_0,2,o_1,3,o_3,4,o_5,o_6,10,o_7,o_8,x,o_9,o_{10}),
 \qquad M=\{08,56,79\}.
 \]
-There are 12 core vertices and 29 ordinary vertices, for 41 vertices total. The witness data supplied for independent recomputation are
+The displayed Q and matching occupy 12 core vertices plus 29 ordinary vertices, i.e. 41 vertices in that subconfiguration. The four independent five-vertex C5 satellites contribute 20 additional vertices, so the complete positive-loss witness graph has 61 vertices. The witness data supplied for independent recomputation are
 \[
 r=27,\quad J=14,\quad D_I=100,\quad K=1,\quad W=25/18,
 \quad f=1/100.
