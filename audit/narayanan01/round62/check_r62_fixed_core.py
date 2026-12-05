@@ -308,6 +308,8 @@ def pool_modes(order,gaps,cand):
         return 2
     if len(B)==2 and all(isinstance(z,int) for z in B):
         a,b=B
+        if pg==0 and ng==0 and not F(prev,nxt):
+            return 0
         if pg>0:
             return int(F(nxt,a))+int(F(nxt,b))
         if ng>0:
@@ -315,12 +317,17 @@ def pool_modes(order,gaps,cand):
         return int(F(prev,a) and F(nxt,b))+int(F(prev,b) and F(nxt,a))
     if len(B)==2 and any(isinstance(z,str) for z in B) and any(isinstance(z,int) for z in B):
         d=next(z for z in B if isinstance(z,int))
+        if pg==0 and ng==0 and not F(prev,nxt):
+            return 0
         if pg>0:
             return 1+int(F(nxt,d))
         if ng>0:
             return 1+int(F(prev,d))
         return int(F(prev,d))+int(F(nxt,d))
-    # ordinary-ordinary borrowed pair: both patterns always legal.
+    # ordinary-ordinary borrowed pair: if both Q-neighbors are core,
+    # their actual core-core F edge is also required for the C4.
+    if pg==0 and ng==0 and not F(prev,nxt):
+        return 0
     return 2
 
 def make_Q_cycle(order,gaps):
