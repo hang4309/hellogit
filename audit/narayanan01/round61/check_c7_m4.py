@@ -291,8 +291,8 @@ out={
    for v in C7["C7_5x"][1]],
   "all_C7_root_D_allocations":all_C7_allocations,
   "unique_D_matchings":len(allocation_by_D),
-  "maximum_C7_h_sum_per_D":max(sum((entry[2] for entry in entries),Q(0))
-                                  for entries in allocation_by_D.values()),
+  "maximum_C7_h_sum_per_D":str(max(sum((entry[2] for entry in entries),Q(0))
+                                  for entries in allocation_by_D.values())),
   "c5_mixed_exits":20,"c5_ordinary_pair_exits":40,"c6_ordinary_pair_exits":36},
  "C7_5x_root2_regression":{
   "Q_core_order":[2,6,7,8,9],"ordinary_vertices_on_Q":10,

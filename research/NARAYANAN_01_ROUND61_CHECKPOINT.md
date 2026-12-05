@@ -54,7 +54,7 @@ The single-D minima are 10 exits for (2,2,2,1,1,1) and 14 for (2,2,2,2,1,0). The
 - M={08,5x,79}, T10/X2(10): inherited h total 7/5, conservative complete-row cap 8f, minima 12/16.
 - M={5x,78,9-10}, W6/X1(4): inherited h total 7/5, conservative complete-row cap 8f, minima 12/16.
 
-Thus single-D rows have at most 4f over at least 10 exits; T10/V10 has at most 6f over at least 10 exits; the other double-D rows have at most 8f over at least 12 exits. This gives the conservative \\(\alpha\le2/3\\) bound for the complete c=6,m=3,g=0 all-core family. No global 3/5 claim is inferred. The fourth formal dual pattern {45,78,9-10} has r=28 and fails original K>=1, so it is excluded.
+Thus single-D rows have at most 4f over at least 10 exits; T10/V10 has at most 6f over at least 10 exits; the other double-D rows have at most 8f over at least 12 exits. This gives the conservative \(\alpha\le2/3\) bound for the complete c = 6, m = 3, g = 0 all-core family. No global 3/5 claim is inferred. The fourth formal dual pattern {45,78,9-10} has r=28 and fails original K>=1, so it is excluded.
 
 For c=7,m=3 mixed borrowed-pair cases:
 - For each induced C5 support U, there is no outside d satisfying N_F^core(d) subset U.
@@ -83,7 +83,7 @@ A strict-positive-loss witness is recorded on the exact R50+x graph:
 Q=(1,o_0,2,o_1,3,o_3,4,o_5,o_6,10,o_7,o_8,x,o_9,o_{10}),
 \qquad M=\{08,56,79\}.
 \]
-The displayed Q and matching occupy 12 core vertices plus 29 ordinary vertices, i.e. 41 vertices in that subconfiguration. The four independent five-vertex C5 satellites contribute 20 additional vertices, so the complete positive-loss witness graph has 61 vertices. The witness data supplied for independent recomputation are
+Q contains 12 core vertices and 9 ordinary vertices, while M={08,56,79} has six core endpoints; hence Q together with M occupies 12 core plus 9 ordinary vertices, 21 total. The ordinary C4 and C16 contribute 20 further ordinary vertices, so Q, M, C4 and C16 together occupy 12 core plus 29 ordinary vertices, 41 total. The four independent five-vertex C5 satellites add another 20 vertices, giving 61 vertices in the complete positive-loss witness graph. The witness data supplied for independent recomputation are
 \[
 r=27,\quad J=14,\quad D_I=100,\quad K=1,\quad W=25/18,
 \quad f=1/100.

@@ -45,42 +45,46 @@ The R52 short-row repair remains on disjoint core-singleton receivers, with its 
 
 ## 4. Positive-loss witness vertex count
 
-The C15 witness Q and matching occupy 12 core plus 29 ordinary vertices, i.e. 41 vertices in that subconfiguration. Four independent five-vertex C5 satellites add 20 more, so the complete positive-loss witness graph has 61 vertices. Its T10 pools give only the strict complete-row lower bound 1/25; same-matching V10 remains included in the complete-row upper bound. Never write 41 as the full graph order or 1/25 as exact complete-row loss.
+The C15 witness Q contains 12 core plus 9 ordinary vertices, and M={08,56,79} has six core endpoints, so Q together with M occupies 21 vertices. The ordinary C4 and C16 add 20 ordinary vertices; Q, M, C4 and C16 therefore occupy 12 core plus 29 ordinary vertices, 41 total. Four independent five-vertex C5 satellites add another 20, so the complete positive-loss witness graph has 61 vertices. Its T10 pools give only the strict complete-row lower bound 1/25; same-matching V10 remains included in the complete-row upper bound. Never write 41 as the full graph order or 1/25 as exact complete-row loss.
 
 ## 5. R61 CI state
 
-The workflow `.github/workflows/narayanan-round61-partial.yml` now runs three strict symbolic checks and byte comparisons: C7/M4, C15 witness, and the new C6/M3/G0 physical certificate. It separately compiles the 23-theorem Lean contract, runs the synthetic sorryAx rejection and deliberately invalid Lean compile, and runs notation lint. The post-correction R61 workflow on the latest partial-proof commit is run `47474904561`, currently queued; inspect all three jobs and both artifacts before any green claim. The earlier run `47474521214` is also queued. The earlier run `47472844985` remains failed due to the C15 fixture mismatch.
+Historical exact SHA `988dba6333166f8da31bd68a73405eb48fd98271` has completed R61 run `47475081404`: symbolic job `145532494250` SUCCESS with all three strict JSON byte comparisons and artifact `15914395856`; Lean job `145532494073` SUCCESS with 23 verified public axiom results, both negative controls, and artifact `15913644634`; notation job `145532493814` FAILURE. The separate general notation run `47475081208`, job `145532493185`, also FAILED on the same checkpoint prose token. Earlier C15-format failures at runs `47472844985` and `47472681218` are historical and were corrected; they are not current evidence.
 
-No R62. PR #5 remains Draft/open/unmerged. Issue #36 remains open and unmodified. Main, CRIM and Lakefile remain untouched.
+The d123824 pre-fix R61 run `47477550551` was QUEUED when inspected. Its three jobs were `145540511012` notation, `145540511227` symbolic, and `145540511297` Lean; no artifacts were present. This run is not evidence for the post-fix commit.
+
+The workflow `.github/workflows/narayanan-round61-partial.yml` retains three strict symbolic checks and byte comparisons: C7/M4, C15 witness, and C6/M3/G0. It separately compiles the 23-theorem Lean contract, verifies all 23 axiom results, runs both negative controls, and runs notation lint. The post-fix commit's own exact-SHA run must be read after this commit; do not reuse any historical run number or call a queued job green.
+
+Next unclosed auxiliary boundary after R61: ordinary actual {4,14}; recorded for the next handoff only and NOT started here. The arbitrary-n conjecture remains OPEN. No R62. PR #5 remains Draft/open/unmerged. Issues #36–#38 remain open and unmodified. Main, CRIM and Lakefile remain untouched.
 
 
 ---
 # R60 #36 audit correction — checker scope and complete-row loss
 
 Claude issue #36 is valid on both points. The R60 checker hard-codes
-\(h_{T10}=1\) and \(H_{T10,\\mathrm{lower}}=2f_s\), then computes
-\(\\rho_{T10}\) from the defining formula. It recomputes the
+\(h_{T10}=1\) and \(H_{T10,\mathrm{lower}}=2f_s\), then computes
+\(\rho_{T10}\) from the defining formula. It recomputes the
 explicit graph/matching witness and the arithmetic \(r,J,D_I,K,W\),
 but does not independently generate the R50/R51 allocation or rebuild
 the full source-union flow. The value \(h_{T10}=1\) is inherited
 from the original R50/R51 allocation; the two legal attachment
 patterns and two directed Q orientations give the analytic
-\(H_{T10}\\ge2f_s\) lower bound. The checker verifies the
+\(H_{T10}\ge2f_s\) lower bound. The checker verifies the
 conditional arithmetic, not those allocation/flow derivations.
 
-For the witness matching \(M=\\{08,56,79\\}\), the same old row
+For the witness matching \(M=\{08,56,79\}\), the same old row
 also has V10 pools (borrow 08, delete \(56,79\)); therefore the
 four T10 withdrawals establish only
 \[
-\\ell_s\\ge4f_s=2/53>0.
+\ell_s\ge4f_s=2/53>0.
 \]
 They are not the exact complete-row loss. The complete-row upper
-bound \(\\ell_s\\le8f_s\) is unchanged. No optional V10
+bound \(\ell_s\le8f_s\) is unchanged. No optional V10
 equal-loss certificate is claimed or required.
 
 The correction is documentation-only: no checker, JSON, Lean source,
 workflow, Lakefile, allocation, or mathematical source is changed.
-The R60 auxiliary \(\\{4,18\\}\) result and its previously
+The R60 auxiliary \(\{4,18\}\) result and its previously
 verified CI evidence remain intact. The arbitrary-n conjecture remains
 OPEN. Do not start R61 or e=16 in this audit.
 
