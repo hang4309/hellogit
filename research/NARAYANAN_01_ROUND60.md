@@ -269,9 +269,12 @@ rows with zero actual loss remain unchanged.
 
 The all-core finite-boundary case is not vacuous. On the exact
 R50+x graph take the 12 core vertices and an ordinary clique \(O\)
-of size 53. Use four actual directed ordinary C5 satellites
-(20 ordinary vertices), an actual directed C4 and C18 (22 ordinary
-vertices), and the old source
+of size 33. Its 33 vertices are exactly the eleven ordinary Q vertices
+and the 22 vertices on the actual directed C4 and C18. The four
+directed C5 satellites are separate five-vertex cycles outside \(O\)
+(20 further vertices), each retained as its own satellite. Together
+with the 12 core vertices these give 12+33+20=65 vertices. Use those
+four satellites, the actual directed C4 and C18, and the old source
 \[
 \begin{aligned}
 Q={}&(1,o_0,2,o_1,o_2,3,o_3,o_4,4,\\
@@ -279,10 +282,9 @@ Q={}&(1,o_0,2,o_1,o_2,3,o_3,o_4,4,\\
 M={}&\{08,56,79\}.
 \end{aligned}
 \]
-These pieces partition all 65 vertices: Q has six core and eleven
-ordinary vertices, M has six core vertices, the two even circles
-have 22 ordinary vertices, and the four satellites have 20 ordinary
-vertices. The Q gaps are \((1,2,2,2,2,2)\), so \(g=0\).
+These objects partition all 65 vertices. The matching \(M\)
+uses six core vertices, disjoint from the six core vertices on Q.
+The Q gaps are \((1,2,2,2,2,2)\), so \(g=0\).
 
 The selected support is
 \[

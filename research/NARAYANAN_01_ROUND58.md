@@ -324,21 +324,22 @@ pair is T10/V10 does NOT survive the R50+x extension. The two new
 induced core C5 supports
     X1=(4,5,x,10,9),   X2=(5,7,9,10,x)
 are actual selected-support possibilities under R51's uniform root
-allocation. There are three, not one, possible two-active-D patterns:
+allocation. There are four, not one, possible two-active-D patterns:
 - M={08,56,79}: T10 and V10;
 - M={08,5x,79}: T10 and X2 at root 10;
-- M={5x,78,9-10}: W6 at root 6 and X1 at root 4.
+- M={5x,78,9-10}: W6 at root 6 and X1 at root 4;
+- M={45,78,9-10}: W6 at root 6 and X1 at root x=11.
 
-All three patterns have actual old-source witnesses with original
-K>=1; the second and third are not removed by the R51 shifted-root
-exclusion, which applies to rows whose Q contains adjacent 10,x.
-The full selector-aware fixed-core matching classification proves
-that no matching has three active deletion matchings. Hence the
-valid universal fallback is
+All four patterns have actual old-source witnesses with original
+K>=1. The d=2 X1-at-x candidate is retained: it has zero root-neighbors
+in its borrowed pair and must not be removed by an extra root-to-borrowed-pair
+adjacency filter. The full selector-aware fixed-core matching
+classification proves that no matching has three active deletion
+matchings. Hence the valid universal fallback is
     ell_s <= 8 f_s,
 not the stronger 6 f_s T10/V10-only estimate. The exact 455-matching
-classification, all three witnesses and their full K/W arithmetic,
-and the complete {4,20} column repair are in ROUND59.
+classification, all four witnesses and their full K/W arithmetic,
+and the complete {4,20} column repair are tabulated in ROUND59 §2.
 
 ### 6.1 Exact e=20 positive-loss witness
 

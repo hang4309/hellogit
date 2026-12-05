@@ -1,3 +1,93 @@
+# Final R60 document errata and exact evidence seal — 2026-12-05 (UTC+8)
+
+This addendum supersedes the older pending-run status snapshot below. The research branch was read at exact HEAD
+4900c8643771e57cfd220feb7f8a5b0a97eb0fd5 before this one-commit, documentation-only correction. No mathematical source, checker, JSON, Lean contract, workflow, or frozen Lakefile is changed by this correction.
+
+## 1. Final text corrections
+
+### R60 §4 ordinary-vertex partition
+
+The positive-loss T10 witness has exactly 65 vertices:
+- 12 core vertices;
+- an ordinary clique O of size **33**, consisting of the 11 ordinary Q vertices and the 22 vertices on the actual directed C4 and C18;
+- four separate five-vertex satellite C5s, totaling 20 vertices, outside O.
+
+Thus 12+33+20=65. The earlier phrase "O of size 53" and wording that could place the satellite C5s inside O were incorrect. The literal T10 witness and its exact arithmetic are unchanged:
+r=27, J=5, D_I=106, K=72/61, W=159/122, beta_Q=3/244, f=1/106; four actual T10 pools each have h=1, H>=2f, rho=1, and total row withdrawal 2/53.
+
+### R58 §6 dual-D retrospective
+
+R58 §6 now lists all four actual patterns, including M={45,78,9-10}, with W6 at root 6 and X1 at root x=11. The exact four-case table and all four literal old-row witnesses are already present in ROUND59 §2. The d=2 X1-at-x candidate is retained; its zero root-neighbors in the borrowed pair are not a valid reason to filter it out.
+
+The R58 checker and committed JSON already encode all four matching patterns and four witness rows. Their exact blobs are unchanged to preserve the frozen evidence. The JSON field retains its legacy name e20_three_actual_dual_witnesses even though the array contains four records; this historical key is not being silently rewritten.
+
+## 2. R60 source, checker, JSON and Lean scope
+
+The R60 code and evidence blobs at 4900c86 were checked:
+- audit/narayanan01/round60/check_e18.py: 0727255ba05764047c47b3c65302e5e0e3311d73
+- audit/narayanan01/round60/e18_output.json: 2866ce3fb27c4364ecdc18ee235ee6aef89547b9
+- Narayanan60OrdinaryC4.lean: 8c2f49979f0570f4768a9d192b009914493e71c4
+- audit/narayanan01/round60/AXIOMS.lean: cb363b473aa42bc7cfb2ccadbcc29fca7c4f89c2
+- audit/narayanan01/round60/verify_axioms.py: b8cd2c39ebdd14663ca4aa7d0b45da6924a5b0d5
+
+The checker/JSON contain the T10 witness with n=65, 11 ordinary Q vertices, core {1,2,3,4,10,11}, M={(0,8),(5,6),(7,9)}, T=(0,8,7,9,10), r=27, J=5, D_I=106, K=72/61, W=159/122, f=1/106, h=1, H lower bound 1/53 and rho=1. Lean has 31 #print axioms entries; the verifier expects 31. Lean proves the listed scalar identities/caps and witness rational values, not the graph embedding, support selector, fixed-core enumeration or complete graph-derived flow ledger. O's size is a document-level vertex-partition fact and is not a Lean theorem.
+
+## 3. Exact GitHub Actions evidence at 4900c86
+
+All four workflows at this exact SHA are now green:
+
+| Workflow | Run | Exact result |
+|---|---:|---|
+| R58 | 47456959502 | Success |
+| R59 | 47456959549 | Success, both independent jobs |
+| R60 | 47456959509 | Success, symbolic and Lean jobs |
+| Research notation | 47456959496 | Success |
+
+### R58
+
+Run 47456959502, job 145472722354:
+- Exact checker execution and byte comparison passed. Both generated and expected JSON SHA-256: c447a87b996b54137f8e779e820fd7e8a8ed5c2bbccfefa23806446154151b4f.
+- R56–R58 Lean compilation passed.
+- 31 axiom results passed with only propext, Classical.choice, Quot.sound.
+- Deliberately invalid Lean source failed as expected; synthetic sorryAx was rejected.
+- Artifact 15905947738, SHA-256 75e5b7fb5244f51359048f498b87951aa81cefaab0e78e89aba516fa4ac7d874.
+
+### R59
+
+Run 47456959549:
+- r59-symbolic job 145472722812: success, exact R58 checker/JSON byte comparison passed.
+- r59-lean job 145472723324: success, corrected Narayanan59OrdinaryC4.lean compiled, 27 theorem axiom results passed with only the three standard axioms; invalid-Lean and synthetic-sorryAx negative probes behaved as intended.
+- Artifacts are recorded on the run. An earlier same-code verification at commit 25cd34843e690cf9ebada0c1b31be88a4eae7223 also passed: run 47455791085, symbolic artifact 15903819092 (SHA-256 66a471f94557074cb02db618f1df9582f6a864a1d9cc45beffa5df6c13ea6f72), Lean artifact 15905241317 (SHA-256 c2bee6fe6ce1efe1787d7fec514d28838574f372f547acad4383897902ecea62). The R59 Lean source, AXIOMS file, verifier and workflow blobs at 25cd348 and 4900c86 are byte-identical.
+
+### R60
+
+Run 47456959509:
+- r60-symbolic job 145472722378: success; exact checker execution and byte comparison passed.
+- r60-lean job 145472722607: success; Lean module compiled; all 31 axiom results passed with only allowed standard axioms; invalid-Lean compile and synthetic sorryAx negative tests worked; artifact upload completed.
+- Symbolic artifact 15905957648, SHA-256 8b5d3180e8165a6d0f4b296864057bb19b6246af8982d1a45ff036a4ecd9c4e3.
+- Lean artifact 15906082862, SHA-256 267f04c361049e154a92ef70138a275c5d2f70d7e95b5bc3957e14a01725acaf.
+
+### Research notation
+
+Run 47456959496 at 4900c86: notation linter, Lean build and both root-word axiom checks all succeeded.
+
+The 25cd348 runs requested for cross-check also succeeded:
+- R58 47455791171;
+- R59 47455791085, both r59-symbolic and r59-lean, 27 axiom results;
+- Research 47455791197.
+
+Artifacts were downloaded and their ZIP SHA-256 values independently matched GitHub's artifact digests. Extracted R58/R59/R60 axiom JSON reports were inspected; theorem counts were 31/27/31 and the axiom names were within the declared allowed set. The R58 and R60 symbolic artifacts' committed/generated output hashes were checked; the R58 output and expected file hashes matched byte-for-byte.
+
+## 4. Issue and scope closeout
+
+Issues #32–#35 were re-read, including all comments; each still has zero comments. The current issue list has no #36 or later issue. No issue was replied to or closed.
+
+PR #5 remains Draft, open and unmerged. No main, CRIM, frozen Lakefile, merge, reset or force-push action was taken.
+
+No R61 or e=16 work is started. The first mathematical boundary remains actual C4+C16, with Q length 15 and nine ordinary vertices. The arbitrary-n Narayanan conjecture remains OPEN.
+
+---
+
 # Narayanan R60 closeout: Claude issues and evidence audit — 2026-12-05 (UTC+8)
 
 **Actual research branch HEAD before this handoff update:** 1695f85b39b04ddd016df3591a2bace3c8d36338.
