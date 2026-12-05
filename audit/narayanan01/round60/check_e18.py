@@ -184,7 +184,6 @@ result = {
             str(k): min_inner[k] for k in sorted(min_inner)
         },
         "minimum_non_pool_exit_count": 16,
-        "qualifying_subset_certificates": qualifying,
     },
     "e18_g0_positive_loss_witness": {
         "n": 65,
