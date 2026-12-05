@@ -113,9 +113,11 @@ Claude issue #36 is valid. The R60 checker hard-coded h_T10=1 and H_T10,lower=2f
 ## Status
 
 - R61 checkpoint: this document.
-- R61 partial checkers and exact JSON: deposited, including the c6,m3,g0 all-core physical exit certificate.
-- Lean partial scalar contract: deposited (23 public theorem axiom checks).
-- R61 post-correction CI: queued/pending exact run and artifact inspection.
+- R61 partial checkers and exact JSON: deposited, including C7_5x's seven actual roots and all 19 C7 deletion matchings, the C7_5x root-2 four-pool regression, and the c6,m3,g0 all-core physical exit certificate.
+- The C7_5x checker reproduces R54 §10.3 root-to-D/h assignments for all 19 C7 rows; each D has its unique actual perfect matching. Root 2 has r=24,J=0,D_I=144,K=W=2 and four legal candidate outputs. No H>0 or rho>0 is asserted.
+- The C7_5x regression graph's stated vertex partition is 12 core + 31 ordinary clique + 20 satellite vertices = 63; checker verifies the partition count, ordinary C4/C16 cycles, and Q/matching subconfiguration, not every satellite bridge.
+- Lean partial scalar contract remains unchanged (23 public theorem axiom entries); it contains no C7 deletion-set constants and does not prove this enumeration.
+- Latest exact R61 workflow after the C7_5x correction: run 47476101188, all three jobs queued at the time of this update; no artifact or green claim yet. The R61 research notation job is also queued on that exact commit.
 - Conservative ordinary-column proof: analytically assembled at 26/27, pending strict post-correction CI seal.
 - Stronger alpha <= 3/5 and 14/15: withheld.
 - Arbitrary-n conjecture: OPEN.
