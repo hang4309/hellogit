@@ -147,7 +147,7 @@ G_C6_M3_MIX=defaultdict(list)
 G_C7_M3_MIX=defaultdict(list)
 for c,Sgroup in ((5,G_C5_M3_MIX),(6,G_C6_M3_MIX),(7,G_C7_M3_MIX)):
     for S0 in combinations(CORE,c):
-        S=set(S0); outside=CORE-S
+        S=set(S0); outside=set(CORE)-S
         for name,(U0,roots) in C5.items():
             U=set(U0)
             for v in roots:
@@ -287,8 +287,7 @@ def exit_count(order,gaps,M):
             if not F(u,v):
                 return None
         elif g==1:
-            if not F(u,v):
-                continue
+            # I-splicing a-z-b to a-u-v-b does not require F(a,b).
             for a,b in M:
                 count += 2*int(F(u,a) and F(v,b))
                 count += 2*int(F(u,b) and F(v,a))
@@ -308,8 +307,6 @@ def pool_modes(order,gaps,cand):
         return 2
     if len(B)==2 and all(isinstance(z,int) for z in B):
         a,b=B
-        if pg==0 and ng==0 and not F(prev,nxt):
-            return 0
         if pg>0:
             return int(F(nxt,a))+int(F(nxt,b))
         if ng>0:
@@ -326,8 +323,6 @@ def pool_modes(order,gaps,cand):
         return int(F(prev,d))+int(F(nxt,d))
     # ordinary-ordinary borrowed pair: if both Q-neighbors are core,
     # their actual core-core F edge is also required for the C4.
-    if pg==0 and ng==0 and not F(prev,nxt):
-        return 0
     return 2
 
 def make_Q_cycle(order,gaps):
@@ -365,8 +360,7 @@ def physical_exit_keys(order,gaps,M):
             if not F(u,v):
                 return None
         elif g==1:
-            if not F(u,v):
-                continue
+            # Length-one gap: require endpoint-to-pair edges, not F(u,v).
             root=("o",i,0)
             for pair in M:
                 a,b=pair
@@ -408,7 +402,7 @@ def witness_core_F_edges(cands,M,exit_keys):
         if isinstance(a,int) and isinstance(b,int) and F(a,b):
             edges.add(tuple(sorted((a,b))))
     for cand in cands:
-        U= C5[cand["support"]][0]
+        U= C5[cand["support"]][0] if cand["support"] in C5 else C7[cand["support"]]
         for i,u in enumerate(U):
             v=U[(i+1)%len(U)]
             if F(u,v):
@@ -439,7 +433,13 @@ def evaluate(groups,c,total):
             pos={v:i for i,v in enumerate(order)}
             for gaps in gaps_all:
                 keys=physical_exit_keys(order,gaps,M)
-                if keys is None or len(keys)==0:
+                if keys is None:
+                    continue
+                modes=[pool_modes(order,gaps,x) for x in cands]
+                loss=sum(Q(2)*x["h"]*mode for x,mode in zip(cands,modes))
+                if len(keys)==0:
+                    if loss>0:
+                        raise AssertionError("positive selected-pool loss has zero legal physical exits")
                     continue
                 exits=len(keys)
                 if exits!=exit_count(order,gaps,M):
@@ -449,8 +449,6 @@ def evaluate(groups,c,total):
                     raise AssertionError("accepted R62 row fails original K or complete W")
                 min_K=K if min_K is None else min(min_K,K)
                 min_W=W if min_W is None else min(min_W,W)
-                modes=[pool_modes(order,gaps,x) for x in cands]
-                loss=sum(Q(2)*x["h"]*mode for x,mode in zip(cands,modes))
                 ratio=loss/exits
                 a=sum(x==2 for x in gaps)
                 valid_arrangements[a]+=1
@@ -467,8 +465,9 @@ def evaluate(groups,c,total):
                         "supports":[{"support":x["support"],"root":x["root"],
                             "D":[list(p) for p in matching_key([p for p in M if set(p)<=set(x["D"])])],
                             "borrowed_pair":list(x["B"]),"h":str(x["h"]),
-                            "D_root_degree":x["dD"],"borrowed_pair_root_degree":x["dB"],
-                            "total_root_matching_degree":x["dD"]+x["dB"],
+                            "D_root_degree":sum(F(x["root"],z) for z in x["D"]),
+                            "borrowed_pair_root_degree":sum(F(x["root"],z) for z in x["B"]),
+                            "total_root_matching_degree":sum(F(x["root"],z) for z in x["D"])+sum(F(x["root"],z) for z in x["B"]),
                             "pool_modes":mode,"potential_directed_pool_outputs":2*mode}
                             for x,mode in zip(cands,modes)],
                         "Q_core_order":list(order),"gap_vector":list(gaps),
