@@ -171,7 +171,7 @@ borrow the ordinary pair, giving 36 outputs. Thus
 \[
 \ell_s\le4f_s,\qquad
 \text{increment per exit}\le f_s/9.
-]
+\]
 
 ### 3.3 \(c=7,m=3\)
 
