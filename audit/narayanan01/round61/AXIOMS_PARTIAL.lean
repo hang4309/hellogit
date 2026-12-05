@@ -1,0 +1,25 @@
+import Narayanan61Partial
+
+#print axioms Narayanan61Partial.e16_normalization
+#print axioms Narayanan61Partial.e16_raw_long_edge
+#print axioms Narayanan61Partial.e16_thirty_two_slots
+#print axioms Narayanan61Partial.e16_restoration_factor
+#print axioms Narayanan61Partial.e16_complete_column
+#print axioms Narayanan61Partial.e16_column_margin
+#print axioms Narayanan61Partial.e16_column_strict
+#print axioms Narayanan61Partial.e16_column_from_ledgers
+#print axioms Narayanan61Partial.e16_short_slot
+#print axioms Narayanan61Partial.e16_short_K_m3
+#print axioms Narayanan61Partial.e16_short_K_m4
+#print axioms Narayanan61Partial.e16_short_edge_cap
+#print axioms Narayanan61Partial.e16_short_four_slots
+#print axioms Narayanan61Partial.e16_short_two_arrivals
+#print axioms Narayanan61Partial.e16_short_remaining_reserve
+#print axioms Narayanan61Partial.e16_c7_mixed_exit_cap
+#print axioms Narayanan61Partial.e16_m4_c5_mixed_exit_cap
+#print axioms Narayanan61Partial.e16_m4_c6_ordinary_exit_cap
+#print axioms Narayanan61Partial.e16_c5_m3_conservative_exit_cap
+#print axioms Narayanan61Partial.e16_witness_K
+#print axioms Narayanan61Partial.e16_witness_W
+#print axioms Narayanan61Partial.e16_witness_f
+#print axioms Narayanan61Partial.e16_witness_T10_loss

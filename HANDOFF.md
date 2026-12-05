@@ -1,29 +1,74 @@
+# R61 partial closeout — exact R50+x ordinary {4,16} (2026-12-05 UTC+8)
+
+Published partial fixed-core results, their exact checker and JSON,
+a local Lean arithmetic contract, axiom verifier and CI workflow.
+This is NOT a complete {4,16} source-union theorem. The arbitrary-n
+Narayanan conjecture remains OPEN.
+
+The new partial proof is research/NARAYANAN_01_ROUND61_PARTIAL.md.
+The fixed-core checker and byte-comparison target are
+audit/narayanan01/round61/check_c7_m4.py and c7_m4_output.json.
+The pre-existing independent positive-witness checker remains
+audit/narayanan01/round61/check_c15_witness.py; it verifies only the
+literal n=61 row arithmetic and the T10-only strict lower bound.
+
+Verified partial claims:
+- c=7,m=3 mixed pair: 42 fixed-core endpoint checks, no bad d; when
+  there is one length-two and six length-one gaps, six exits suffice
+  against the one-D loss bound 4f.
+- m=4 C7 support, c=5/6: 12 unique deletion sets; the mixed/ordinary
+  exit counts are 20/40 for c=5 and 36 for c=6.
+- c=5,m=3 all-core: 2730 profiles, 588 active under the original
+  root-degree and K filters, at most two D, total h<=3/2, minimum
+  16 legal exits.
+- The conditional e=16 ordinary column is 26/27 with margin 1/27;
+  R52 short core-singleton reserve leaves 5/36.
+
+First unclosed obligation: c=6,m=3,g=0 all-core long-row physical
+exit mapping and complete receiver ledger. Retain the prior checkpoint
+data (98 relevant subsets, 95 single-D and 3 double-D) as checkpoint
+evidence, not as a result of the new partial checker. Verify every
+actual matching-pair incidence and distinct physical output, every
+same-matching pool loss, and the complete ordinary receiver load before
+promoting 26/27 to a full {4,16} theorem. The positive T10 witness is
+strictly positive only; do not call 1/25 the complete-row loss.
+
+The Lean file Narayanan61Partial.lean proves scalar ledger arithmetic,
+short-slot arithmetic and witness rational identities only. It does not
+formalize the graph classification, selector, all physical exits or
+the complete source-union flow. The R61 workflow must be read at its
+exact commit SHA; queued is not green.
+
+No R62 work is started. Main, CRIM, Draft PR #5 and frozen Lakefile are
+untouched. No issue reply or closure.
+
+---
 # R60 #36 audit correction — checker scope and complete-row loss
 
 Claude issue #36 is valid on both points. The R60 checker hard-codes
-\\(h_{T10}=1\\) and \\(H_{T10,\\mathrm{lower}}=2f_s\\), then computes
-\\(\\rho_{T10}\\) from the defining formula. It recomputes the
-explicit graph/matching witness and the arithmetic \\(r,J,D_I,K,W\\),
+\(h_{T10}=1\) and \(H_{T10,\\mathrm{lower}}=2f_s\), then computes
+\(\\rho_{T10}\) from the defining formula. It recomputes the
+explicit graph/matching witness and the arithmetic \(r,J,D_I,K,W\),
 but does not independently generate the R50/R51 allocation or rebuild
-the full source-union flow. The value \\(h_{T10}=1\\) is inherited
+the full source-union flow. The value \(h_{T10}=1\) is inherited
 from the original R50/R51 allocation; the two legal attachment
 patterns and two directed Q orientations give the analytic
-\\(H_{T10}\\ge2f_s\\) lower bound. The checker verifies the
+\(H_{T10}\\ge2f_s\) lower bound. The checker verifies the
 conditional arithmetic, not those allocation/flow derivations.
 
-For the witness matching \\(M=\\{08,56,79\\}\\), the same old row
-also has V10 pools (borrow 08, delete \\(56,79\\)); therefore the
+For the witness matching \(M=\\{08,56,79\\}\), the same old row
+also has V10 pools (borrow 08, delete \(56,79\)); therefore the
 four T10 withdrawals establish only
-\\[
+\[
 \\ell_s\\ge4f_s=2/53>0.
-\\]
+\]
 They are not the exact complete-row loss. The complete-row upper
-bound \\(\\ell_s\\le8f_s\\) is unchanged. No optional V10
+bound \(\\ell_s\\le8f_s\) is unchanged. No optional V10
 equal-loss certificate is claimed or required.
 
 The correction is documentation-only: no checker, JSON, Lean source,
 workflow, Lakefile, allocation, or mathematical source is changed.
-The R60 auxiliary \\(\\{4,18\\}\\) result and its previously
+The R60 auxiliary \(\\{4,18\\}\) result and its previously
 verified CI evidence remain intact. The arbitrary-n conjecture remains
 OPEN. Do not start R61 or e=16 in this audit.
 

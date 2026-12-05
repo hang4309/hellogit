@@ -1,0 +1,88 @@
+name: Narayanan R61 partial fixed-core results
+
+on:
+  push:
+    branches: [narayanan-01-20261201]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  r61-symbolic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record exact R61 partial sources
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          sha256sum audit/narayanan01/round61/check_c7_m4.py audit/narayanan01/round61/c7_m4_output.json audit/narayanan01/round61/check_c15_witness.py audit/narayanan01/round61/c15_witness_output.json
+      - name: Run partial fixed-core checker and byte-compare
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/narayanan-r61-symbolic
+          python3 audit/narayanan01/round61/check_c7_m4.py > /tmp/narayanan-r61-symbolic/c7_m4_output.json
+          cmp --silent /tmp/narayanan-r61-symbolic/c7_m4_output.json audit/narayanan01/round61/c7_m4_output.json
+          python3 audit/narayanan01/round61/check_c15_witness.py > /tmp/narayanan-r61-symbolic/c15_witness_output.json
+          cmp --silent /tmp/narayanan-r61-symbolic/c15_witness_output.json audit/narayanan01/round61/c15_witness_output.json
+          sha256sum /tmp/narayanan-r61-symbolic/*.json
+      - name: Preserve exact symbolic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: narayanan-r61-partial-symbolic
+          path: /tmp/narayanan-r61-symbolic
+
+  r61-lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record exact Lean inputs and frozen Lakefile
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          sha256sum Narayanan61Partial.lean audit/narayanan01/round61/AXIOMS_PARTIAL.lean audit/narayanan01/round61/verify_axioms_partial.py lakefile.lean
+      - uses: leanprover/lean-action@v1
+        with:
+          build: true
+          build-args: Narayanan54SharedCoreC4
+          test: false
+          lint: false
+          use-mathlib-cache: true
+      - name: Negative controls, compile partial R61 Lean, audit axioms
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/narayanan-r61-lean
+          printf 'theorem sorry_probe : True := by exact sorry\n' > /tmp/narayanan-r61-lean/sorry_probe.lean
+          if ! grep -nE '\b(sorry|admit)\b' /tmp/narayanan-r61-lean/sorry_probe.lean; then exit 1; fi
+          if grep -nE '\b(sorry|admit)\b' Narayanan61Partial.lean; then exit 1; fi
+          printf 'theorem compile_probe : True := by exact missing_identifier\n' > /tmp/narayanan-r61-lean/compile_probe.lean
+          if lake env lean /tmp/narayanan-r61-lean/compile_probe.lean 2>&1 | tee /tmp/narayanan-r61-lean/compile_probe.log; then exit 1; fi
+          python3 - <<'PY' > /tmp/narayanan-r61-lean/axiom_reject_probe.log
+          for i in range(23):
+              print(f'theorem probe_{i} axioms: [sorryAx]')
+          PY
+          if python3 audit/narayanan01/round61/verify_axioms_partial.py /tmp/narayanan-r61-lean/axiom_reject_probe.log > /tmp/narayanan-r61-lean/axiom_reject_probe.json; then exit 1; fi
+          mkdir -p .lake/build/lib/lean
+          lake env lean -o .lake/build/lib/lean/Narayanan61Partial.olean Narayanan61Partial.lean 2>&1 | tee /tmp/narayanan-r61-lean/lean-compile.log
+          lake env lean audit/narayanan01/round61/AXIOMS_PARTIAL.lean 2>&1 | tee /tmp/narayanan-r61-lean/axioms.log
+          python3 audit/narayanan01/round61/verify_axioms_partial.py /tmp/narayanan-r61-lean/axioms.log | tee /tmp/narayanan-r61-lean/axioms.json
+          sha256sum lakefile.lean | tee /tmp/narayanan-r61-lean/lakefile.sha256
+      - name: Preserve Lean evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: narayanan-r61-partial-lean
+          path: /tmp/narayanan-r61-lean
+
+  r61-notation:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check notation
+        run: |
+          set -euo pipefail
+          python3 audit/narayanan01/round44/notation_lint.py
