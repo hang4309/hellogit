@@ -55,6 +55,10 @@ The d123824 pre-fix R61 run `47477550551` was QUEUED when inspected. Its three j
 
 The workflow `.github/workflows/narayanan-round61-partial.yml` retains three strict symbolic checks and byte comparisons: C7/M4, C15 witness, and C6/M3/G0. It separately compiles the 23-theorem Lean contract, verifies all 23 axiom results, runs both negative controls, and runs notation lint. The post-fix commit's own exact-SHA run must be read after this commit; do not reuse any historical run number or call a queued job green.
 
+The #37 checker serialization defect is fixed in the current C7/M4 source by wrapping the Fraction-valued `maximum_C7_h_sum_per_D` in `str(...)`; the fixture was not edited. Local execution of the exact fetched C7 checker returned 0 and its output matched the committed fixture Git blob `0a73154b2b23f407e5852360c7c16c67a33c1252` (SHA-256 `b7f24d3b49a9a2e4c345de4aaa7346ca71ec9543659709dcee9b6ce896bb2012`). The C15 and C6 checkers also returned 0 locally; their output Git blob SHAs exactly match the committed fixtures `e5b9673d3d1b6009d73f24e4dac98ac98b4e30c5` and `53bd8c3cc1f99485f118612fe0fe260fe0906829`. The post-fix R61 workflow still performs the three repository-root `cmp` checks; these local content-identity checks do not replace its final CI result.
+
+Issue #38 documentation fixes are applied: only doubled LaTeX escapes in the R60 #36 addendum, HANDOFF #36 addendum and R61 checkpoint line were reduced to single escapes; matrix line breaks elsewhere were left intact. The duplicate issue-closeout sentence was removed. The C15 vertex count now distinguishes Q+M (12 core + 9 ordinary = 21), C4+C16 (20 more ordinary; combined 41), and four C5 satellites (20 more; full graph 61).
+
 Next unclosed auxiliary boundary after R61: ordinary actual {4,14}; recorded for the next handoff only and NOT started here. The arbitrary-n conjecture remains OPEN. No R62. PR #5 remains Draft/open/unmerged. Issues #36–#38 remain open and unmodified. Main, CRIM and Lakefile remain untouched.
 
 
@@ -172,7 +176,7 @@ Artifacts were downloaded and their ZIP SHA-256 values independently matched Git
 
 ## 4. Issue and scope closeout
 
-Issues #32–#36 were re-read, including all comments; each currently has zero comments. Issue #36 is valid and its two documentation corrections are recorded at the top of this handoff; no issue was replied to or closed. No issue was replied to or closed.
+Issues #32–#36 were re-read, including all comments; each had zero comments at that audit. Issue #36 is valid and its two documentation corrections are recorded at the top of this handoff; no issue was replied to or closed.
 
 PR #5 remains Draft, open and unmerged. No main, CRIM, frozen Lakefile, merge, reset or force-push action was taken.
 
