@@ -1,60 +1,58 @@
-# R61 CI first-pass audit and checker newline correction
+# R61 CI fixture correction and all-core physical exit closeout (2026-12-05 UTC+8)
 
-The first publication commit e0157da7a1f4d65273eb177bf9fee537485b429b
-triggered run 47472495884. Its Lean job and notation job succeeded.
-Its symbolic job failed at the final byte comparison. Inspection found
-the checker printed a JSON string already ending in LF through print(),
-adding one extra trailing LF. The JSON data itself was not a mathematical
-failure. The checker was corrected to print the JSON once, with exactly
-one terminal LF, in current branch HEAD e307cd7ba97c6edc3a55c9719009b43e996a4422.
+The fixed arbitrary-n conjecture remains OPEN. R61 remains the active round; do not start R62. The exact boundary is unchanged R50+x, original selector/allocation, every original K>=1 direction with complete W, ordinary C4 plus actual directed C16, Q length 15 and nine ordinary Q vertices. No main, CRIM, Draft PR #5, or frozen Lakefile changes; no issue reply or closure.
 
-The corrected checker and original fixture were subsequently re-read at 8a0e662eccb6df4399f1d5ec826555ad50f565f5. The actual R61 run 47472844985 had r61-lean job 145525272757 SUCCESS, r61-notation job 145525273148 SUCCESS, and r61-symbolic job 145525273132 FAILURE at the exact JSON byte comparison. The C7/M4 checker-to-JSON comparison was byte-identical; the C15 witness checker exited 0 but its JSON fixture used compact inline arrays where json.dumps(indent=2,sort_keys=True) emits multiline arrays. This is a fixture-format mismatch, not a mathematical checker failure. Do not attribute it to C7 extra LF or claim the run green.
+## 1. Correct CI failure diagnosis and fixture repair
 
----
+At exact HEAD `8a0e662eccb6df4399f1d5ec826555ad50f565f5`, R61 run `47472844985` had:
+- `r61-lean` job `145525272757`: SUCCESS, 23 theorem axiom checks and both negative controls passed;
+- `r61-notation` job `145525273148`: SUCCESS;
+- `r61-symbolic` job `145525273132`: FAILURE at the strict byte comparison.
 
-# R61 partial closeout — exact R50+x ordinary {4,16} (2026-12-05 UTC+8)
+The C7/M4 checker output already matched its fixture byte-for-byte. The C15 witness checker exited 0, but its fixture used inline one-line arrays for `Q_core` and `matching`, while the checker's `json.dumps(indent=2, sort_keys=True)` emits multiline arrays. This is a fixture-format error, not a C7 LF issue and not a mathematical checker failure. The corrected C15 JSON was committed as `6defdb6f7c2ab18eb2b7fba6c7cf080879fdaf7c`; strict `cmp` remains unchanged. The older rerun `47472681218` is red and is not treated as green.
 
-Published partial fixed-core results, their exact checker and JSON,
-a local Lean arithmetic contract, axiom verifier and CI workflow.
-This is NOT a complete {4,16} source-union theorem. The arbitrary-n
-Narayanan conjecture remains OPEN.
+## 2. Exact c=6,m=3,g=0 all-core physical exit certificate
 
-The new partial proof is research/NARAYANAN_01_ROUND61_PARTIAL.md.
-The fixed-core checker and byte-comparison target are
-audit/narayanan01/round61/check_c7_m4.py and c7_m4_output.json.
-The pre-existing independent positive-witness checker remains
-audit/narayanan01/round61/check_c15_witness.py; it verifies only the
-literal n=61 row arithmetic and the T10-only strict lower bound.
+New checker: `audit/narayanan01/round61/check_c6_m3_g0.py`.
+Deterministic output: `audit/narayanan01/round61/c6_m3_g0_output.json`.
 
-Verified partial claims:
-- c=7,m=3 mixed pair: 42 fixed-core endpoint checks, no bad d; when
-  there is one length-two and six length-one gaps, six exits suffice
-  against the one-D loss bound 4f.
-- m=4 C7 support, c=5/6: 12 unique deletion sets; the mixed/ordinary
-  exit counts are 20/40 for c=5 and 36 for c=6.
-- c=5,m=3 all-core: 2730 profiles, 588 active under the original
-  root-degree and K filters, at most two D, total h<=3/2, minimum
-  16 legal exits.
-- The conditional e=16 ordinary column is 26/27 with margin 1/27;
-  R52 short core-singleton reserve leaves 5/36.
+The checker enumerates all 455 actual three-edge F-matchings on the fixed 12-core, applies the six actual induced C5 supports and permitted R50/R51 roots, the original R36 root-degree/borrowed-pair incidence gate, and original K>=1. For r<=27 with an active support/root it obtains 101 matching rows: 98 with one distinct active D and 3 with two distinct active D. This is a matching count, not a six-subset count. Candidate roots sharing the same D are combined once. The fourth formal dual pattern {45,78,9-10} has r=28 and fails original K>=1.
 
-First unclosed obligation: c=6,m=3,g=0 all-core long-row physical
-exit mapping and complete receiver ledger. Retain the prior checkpoint
-data (98 relevant subsets, 95 single-D and 3 double-D) as checkpoint
-evidence, not as a result of the new partial checker. Verify every
-actual matching-pair incidence and distinct physical output, every
-same-matching pool loss, and the complete ordinary receiver load before
-promoting 26/27 to a full {4,16} theorem. The positive T10 witness is
-strictly positive only; do not call 1/25 the complete-row loss.
+For every qualifying matching it checks all 120 cyclic Q-core orders and both gap multisets:
+- (2,2,2,1,1,1): 20 distinct gap vectors and 2,400 order/vector arrangements per matching;
+- (2,2,2,2,1,0): 30 distinct gap vectors. A zero gap is accepted only if its actual consecutive core-core edge is in F; valid arrangements per matching range from 480 to 1,680.
 
-The Lean file Narayanan61Partial.lean proves scalar ledger arithmetic,
-short-slot arithmetic and witness rational identities only. It does not
-formalize the graph classification, selector, all physical exits or
-the complete source-union flow. The R61 workflow must be read at its
-exact commit SHA; queued is not green.
+Physical exits:
+- Length 1: one ordinary root between core vertices u,v. For each actual matching pair {d,d'}, use both legal attachments (u-d,v-d') and (u-d',v-d), with both directed orientations for each pattern.
+- Length 2: handle its two ordinary roots separately. At either root, one actual crossing edge from the adjacent core vertex to d in an actual pair {d,d'} suffices; the other ordinary neighbor attaches to d' automatically. Count both directions. The two roots need not borrow the same matching pair.
+- Length 0: no ordinary singleton exit; the direct consecutive core-core Q edge must be an actual F edge.
+- Deduplicate by physical ordinary root, actual borrowed pair, attachment pattern and direction.
 
-No R62 work is started. Main, CRIM, Draft PR #5 and frozen Lakefile are
-untouched. No issue reply or closure.
+Across all accepted arrangements, minimum original K=1 and minimum complete W=37/36. Single-D exit minima are 10 and 14 for the two gap profiles. The three double-D groups are:
+- {08,56,79}, T10/V10: inherited h total 3/2, complete-row loss cap 6f, exits 10/16;
+- {08,5x,79}, T10/X2(10): inherited h total 7/5, conservative complete-row loss cap 8f, exits 12/16;
+- {5x,78,9-10}, W6/X1(4): inherited h total 7/5, conservative complete-row loss cap 8f, exits 12/16.
+
+Thus c=6,m=3,g=0 all-core has conservative per-exit increment at most 2f/3. The checker imports the exact R50/R51 h allocation table; it reconstructs support/root candidates, distinct D, physical exits, and row K/W, but does not claim to regenerate h/H/rho or the complete allocation independently. Same-matching T10/V10 is combined in the 6f complete-row cap. No T10-only lower bound is used as a complete-row loss.
+
+## 3. Complete conservative ordinary-column bound
+
+Together with the already deposited R61 c=7,m=3 mixed, c=5,m=3, m=4, and inherited easy row classes, all long-row classes now have ordinary-root restoration with alpha<=2/3, retaining every original K>=1 direction and complete W. At e=16, beta16=1/72 and there are 32 formal long inverse slots, so L<=4/9. The ordinary short baseline remains C<=2/9. Hence
+\[
+C+(1+\alpha)L\le\frac29+\frac53\frac49=\frac{26}{27}<1.
+\]
+The R52 short-row repair remains on disjoint core-singleton receivers, with its shared reserve and 5/36 residual slack. This is the conservative exact R50+x ordinary {4,16} auxiliary column bound, conditional on the inherited R50/R51 allocation and R52/R55 shared-loss lemmas. It is not the arbitrary-n theorem. The stronger alpha<=3/5 and 14/15 bound remain withheld.
+
+## 4. Positive-loss witness vertex count
+
+The C15 witness Q and matching occupy 12 core plus 29 ordinary vertices, i.e. 41 vertices in that subconfiguration. Four independent five-vertex C5 satellites add 20 more, so the complete positive-loss witness graph has 61 vertices. Its T10 pools give only the strict complete-row lower bound 1/25; same-matching V10 remains included in the complete-row upper bound. Never write 41 as the full graph order or 1/25 as exact complete-row loss.
+
+## 5. R61 CI state
+
+The workflow `.github/workflows/narayanan-round61-partial.yml` now runs three strict symbolic checks and byte comparisons: C7/M4, C15 witness, and the new C6/M3/G0 physical certificate. It separately compiles the 23-theorem Lean contract, runs the synthetic sorryAx rejection and deliberately invalid Lean compile, and runs notation lint. Latest exact post-correction run `47474521214` was queued when this handoff was written; it must be read to completion with artifacts before any green claim. The earlier run `47472844985` remains failed due to the C15 fixture mismatch.
+
+No R62. PR #5 remains Draft/open/unmerged. Issue #36 remains open and unmodified. Main, CRIM and Lakefile remain untouched.
+
 
 ---
 # R60 #36 audit correction — checker scope and complete-row loss
