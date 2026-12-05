@@ -180,6 +180,29 @@ assert cap_c_le5_m4 == Q(17,28)
 assert cap_c6_m4 == Q(34,77)
 assert cap_c_le5_m4 < Q(2,3) and cap_c6_m4 < Q(2,3)
 
+# Exact rational row-cap consequences of the structural exit counts.
+row_caps = {
+    "c_le_5_m_eq_3": Q(8,24),
+    "c_le_5_m_ge_4": cap_c_le5_m4,
+    "c_eq_8_m_eq_3_positive_loss": Q(4,36),
+    "c_eq_7_m_eq_3_g_positive": Q(4,12),
+    "c_eq_7_m_eq_3_g_zero_mixed": Q(4,12),
+    "c_eq_7_m_eq_3_g_zero_ordinary_pair": Q(4,40),
+    "c_eq_6_m_eq_3_single_D_g_positive": Q(4,12),
+    "c_eq_6_m_eq_3_single_D_g_zero_mixed": Q(4,20),
+    "c_eq_6_m_eq_3_all_core_g_positive": Q(8,12),
+    "c_eq_6_m_eq_3_all_core_g_zero": Q(8,16),
+    "c_eq_6_m_eq_4": cap_c6_m4,
+    "c_ge_9_m_eq_3_no_pool": Q(0),
+    "c_ge_7_m_eq_4_no_pool": Q(0),
+    "c_ge_6_m_ge_5_no_pool": Q(0),
+}
+assert row_caps["c_le_5_m_eq_3"] == Q(1,3)
+assert row_caps["c_eq_7_m_eq_3_g_zero_ordinary_pair"] == Q(1,10)
+assert row_caps["c_eq_8_m_eq_3_positive_loss"] == Q(1,9)
+assert row_caps["c_eq_6_m_eq_3_all_core_g_zero"] == Q(1,2)
+assert max(v for v in row_caps.values()) == Q(2,3)
+
 # Gap arithmetic used by the structural cases.
 gaps_c6_g0 = [1,2,2,2,2,2]
 gaps_c7_g0_min = [1,1,1,2,2,2,1]
@@ -233,23 +256,9 @@ result = {
         "four_pool_outputs_old_mass_lower": frac(loss_T10),
         "positive_loss": True,
     },
-    "e18_row_caps": {
-        "c_le_5_m_eq_3": "1/3",
-        "c_le_5_m_ge_4": "17/28",
-        "c_eq_8_m_eq_3_positive_loss": "1/9",
-        "c_eq_7_m_eq_3_g_positive": "1/3",
-        "c_eq_7_m_eq_3_g_zero_mixed": "1/3",
-        "c_eq_7_m_eq_3_g_zero_ordinary_pair": "1/10",
-        "c_eq_6_m_eq_3_single_D_g_positive": "1/3",
-        "c_eq_6_m_eq_3_single_D_g_zero_mixed": "1/5",
-        "c_eq_6_m_eq_3_all_core_g_positive": "2/3",
-        "c_eq_6_m_eq_3_all_core_g_zero": "1/2",
-        "c_eq_6_m_eq_4": "34/77",
-        "c_ge_9_m_eq_3_no_pool": "0",
-        "c_ge_7_m_eq_4_no_pool": "0",
-        "c_ge_6_m_ge_5_no_pool": "0",
-        "universal_restoration_factor": "2/3",
-    },
+    "e18_row_caps": {**{k:frac(v) for k,v in row_caps.items()},
+        "universal_restoration_factor": "2/3"},
+
     "e18_column": {
         "A": frac(A18),
         "beta_long_edge": frac(beta18),
