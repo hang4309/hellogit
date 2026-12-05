@@ -46,7 +46,8 @@ def matchings(vertices):
         yield ()
         return
     a = vertices[0]
-    for j,b in enumerate(vertices[1:]):
+    for j in range(1,len(vertices)):
+        b=vertices[j]
         if F(a,b):
             rest = vertices[1:j] + vertices[j+1:]
             for tail in matchings(rest):
