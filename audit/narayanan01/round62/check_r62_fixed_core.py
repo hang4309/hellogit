@@ -135,6 +135,12 @@ for M in sorted(M3):
             for cand in c5_candidates(M,S):
                 add(Sgroup,S,M,cand)
 
+G_C5_M3_NEW=defaultdict(list)
+G_C5_M3_INHERITED=defaultdict(list)
+for key,vals in G_C5_M3_ALL.items():
+    target=G_C5_M3_NEW if any(x["support"] in ("X1","X2") for x in vals) else G_C5_M3_INHERITED
+    target[key].extend(vals)
+
 # m=3, c=5/6/7 with a mixed borrowed pair {d,p0}.
 G_C5_M3_MIX=defaultdict(list)
 G_C6_M3_MIX=defaultdict(list)
@@ -281,6 +287,8 @@ def exit_count(order,gaps,M):
             if not F(u,v):
                 return None
         elif g==1:
+            if not F(u,v):
+                continue
             for a,b in M:
                 count += 2*int(F(u,a) and F(v,b))
                 count += 2*int(F(u,b) and F(v,a))
@@ -350,6 +358,8 @@ def physical_exit_keys(order,gaps,M):
             if not F(u,v):
                 return None
         elif g==1:
+            if not F(u,v):
+                continue
             root=("o",i,0)
             for pair in M:
                 a,b=pair
@@ -484,28 +494,36 @@ def evaluate(groups,c,total):
         "max_ratio_witness":max_witness}
 
 # Enumerate and certify the m=3 row domains.
-R_C5_M3_ALL=evaluate(G_C5_M3_ALL,5,8)
+R_C5_M3_ALL=evaluate(G_C5_M3_NEW,5,8)
+R_C5_M3_INHERITED=evaluate(G_C5_M3_INHERITED,5,8)
 R_C5_M3_MIX=evaluate(G_C5_M3_MIX,5,8)
 R_C6_M3_ALL=evaluate(G_C6_M3_ALL,6,7)
 R_C6_M3_MIX=evaluate(G_C6_M3_MIX,6,7)
 R_C7_M3_MIX=evaluate(G_C7_M3_MIX,7,6)
 R_C8_M3=evaluate(G_C8_M3,8,5)
 
-assert (R_C5_M3_ALL["rows"],R_C5_M3_ALL["active_root_entries"])==(522,558)
-assert R_C5_M3_ALL["min_exits_by_long2_gaps"]=={"3":8,"4":16}
+assert (len(G_C5_M3_ALL),sum(map(len,G_C5_M3_ALL.values())))==(522,558)
+assert (R_C5_M3_ALL["rows"],R_C5_M3_ALL["active_root_entries"])==(289,321)
+assert (len(G_C5_M3_INHERITED),sum(map(len,G_C5_M3_INHERITED.values())))==(233,237)
+assert R_C5_M3_ALL["min_exits_by_long2_gaps"]=={"3":6,"4":16}
 assert R_C5_M3_ALL["max_loss_exit_ratio"]=="7/10"
 assert R_C5_M3_ALL["minimum_original_K"]=="48/47"
 assert R_C5_M3_ALL["minimum_complete_W"]=="48/47"
-assert R_C5_M3_ALL["max_ratio_witness"]["S"]==[0,1,2,6,11]
-assert R_C5_M3_ALL["max_ratio_witness"]["Q_core_order"]==[0,1,2,11,6]
+assert R_C5_M3_ALL["max_ratio_witness"]["S"]==[1,2,3,4,10]
+assert R_C5_M3_ALL["max_ratio_witness"]["Q_core_order"]==[1,2,3,4,10]
 assert R_C5_M3_ALL["max_ratio_witness"]["gap_vector"]==[2,2,2,1,1]
 assert R_C5_M3_ALL["max_ratio_witness"]["r"]==23
-assert R_C5_M3_ALL["max_ratio_witness"]["J"]==2
-assert R_C5_M3_ALL["max_ratio_witness"]["D_I"]==68
+assert R_C5_M3_ALL["max_ratio_witness"]["J"]==4
+assert R_C5_M3_ALL["max_ratio_witness"]["D_I"]==72
 assert R_C5_M3_ALL["max_ratio_witness"]["K"]=="48/47"
-assert R_C5_M3_ALL["max_ratio_witness"]["W"]=="51/47"
+assert R_C5_M3_ALL["max_ratio_witness"]["W"]=="54/47"
 assert R_C5_M3_ALL["max_ratio_witness"]["exits"]==8
 assert R_C5_M3_ALL["max_ratio_witness"]["loss_cap_over_f"]=="28/5"
+assert R_C5_M3_INHERITED["rows"]==233
+assert R_C5_M3_INHERITED["max_loss_exit_ratio"]=="3/4"
+assert sum(1 for vals in G_C5_M3_INHERITED.values() if len(vals)>1)==4
+assert all({(x["support"],x["root"]) for x in vals}=={("T",10),("V",10)}
+           for vals in G_C5_M3_INHERITED.values() if len(vals)>1)
 assert R_C5_M3_MIX["rows"]==1935
 assert R_C5_M3_MIX["min_exits_by_long2_gaps"]=={"3":16,"4":22}
 assert R_C5_M3_MIX["max_loss_exit_ratio"]=="2/9"
@@ -647,7 +665,14 @@ out={
            "verified_alpha":"7/10","threshold":"20/27","column":"4153/4230",
            "margin":"77/4230","optimistic_alpha_2_3_column":"409/423"},
  "m3_domains":{
-  "c5_all_core":R_C5_M3_ALL,
+  "c5_all_core_new_R54":R_C5_M3_ALL,
+  "c5_all_core_inherited_R50":{
+    "rows":R_C5_M3_INHERITED["rows"],
+    "active_root_entries":R_C5_M3_INHERITED["active_root_entries"],
+    "raw_ordinary_exit_ratio_if_misapplied":R_C5_M3_INHERITED["max_loss_exit_ratio"],
+    "only_multi_root_signature":[["T",10],["V",10]],
+    "multi_root_rows":4,
+    "handling":"R50 T10/V10 shared common-exit and full-column theorem; excluded from the new ordinary-root alpha" },
   "c5_mixed":R_C5_M3_MIX,
   "c6_all_core":R_C6_M3_ALL,
   "c6_mixed":R_C6_M3_MIX,
