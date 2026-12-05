@@ -63,9 +63,11 @@ For c=7,m=3 mixed borrowed-pair cases:
 - The unique D has loss at most 4f, hence the conservative cap is 2/3.
 
 For c=5,m=4 or c=6,m=4:
-- Only one complete D can be active in the c=5/6 cases described by the R61 matching analysis.
-- In c=5,m=4, the long-gap contribution is at least 4(l-1) >= 20; the pure ordinary case has at least 36 exits.
-- For c=6,m=4, the inherited C7 allocation has total h per D at most 1; when the actual h-values are used, the bound is at most 4f.
+- The selected C7 support universe has FIVE supports, including the R54 support C7_5x=(0,1,2,3,4,5,x), x=11. The four earlier supports have roots 1,2,3 with h=2/3; C7_5x has all seven roots 0,1,2,3,4,5,x with h=2/7.
+- The exact R54 §10.3 root-to-D table is reproduced and checked in `check_c7_m4.py`. There are 19 distinct deletion sets across the five supports; each has a unique three-edge perfect matching, and the 19 actual D matchings are distinct. Each D's actual prescribed C7 allocation is individually recorded, not replaced by an unsupported global-sum assertion.
+- The previously omitted C7_5x root-2 regression uses D={01,34,5x}, h=2/7, Q-core order (2,6,7,8,9), two ordinary vertices in each gap, and borrowed pair {10,p0}. It has r=24, J=0, D_I=144, K=W=2, root matching degree 3 and borrowed-pair degree 1. The two ordinary Q-neighbors give two legal attachment patterns and two directions, hence four actual pool candidates. This is not a claim that H or rho is positive.
+- In c=5,m=4, the long-gap contribution is at least 4(l-1) >= 20; the pure ordinary case has at least 40 exits.
+- For c=6,m=4, the remaining pair is ordinary-ordinary and the nine ordinary roots give 36 exits; the inherited C7 allocation has one actual active D and h=2/3 or 2/7 according to the selected support.
 - The mixed case occurs only at c=5.
 
 For c=5,m=3:
