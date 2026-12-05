@@ -1,3 +1,131 @@
+# R60 evidence review and provisional seal — 2026-12-05 (UTC+8)
+
+**Actual research branch HEAD at this handoff edit:** df5314b8e3b466ce24bc41632d7da93dbffebb28.
+The arbitrary-n Narayanan conjecture remains **OPEN**.
+
+## R60 ordinary C4 plus actual directed C18
+
+The analytic {4,18} auxiliary source-union proof is recorded in
+research/NARAYANAN_01_ROUND60.md. The complete ordinary-root column is
+at most 527/549, with exact margin 22/549. The inherited R52 short-row
+repair remains on disjoint core-singleton receivers and retains its
+one shared four-missing-direction reserve.
+
+The fixed-core all-core c = 6, m = 3, g = 0 boundary has a finite
+subset certificate: among all 924 six-subsets S of the twelve-core,
+353 meet at least one of the six induced core C5 supports in exactly
+one vertex. By k = |S intersect {1,2,3,x}|, the counts are
+0, 21, 147, 158, 27 for k = 0,1,2,3,4. The minimum inner expression
+2 sum(d_v) minus the two largest d_v is respectively absent, 12, 10,
+9, 8. Therefore the physical exit lower bound
+2(2 sum(d_v) minus the two largest d_v) is at least 16.
+
+A genuine g = 0 positive-loss witness is included: n = 65,
+Q core {1,2,3,6,7,x}, gaps (1,2,2,2,2,2),
+M = {08,45,9-10}, selected X1 root x, D = {45,9-10},
+borrowed pair 08. Its exact row arithmetic is
+r = 23, J = 5, D_I = 122, A = 61/51,
+original K = 84/61, complete W = 3/2, beta_Q = 3/244,
+f = 1/122. The four actual X1 outputs have positive old mass;
+the R51 allocation at root x is 1/5, so the actual pool withdrawal
+is strictly positive.
+
+The complete row-restoration cases are:
+- c <= 5, m = 3: at most two distinct active D by the R59 fixed-core
+  classification; g >= 2 gives 24 outputs and cap 1/3.
+- c <= 5, m >= 4: R36 shared loss bound plus 4mg good-root outputs;
+  at least 32 outputs and cap 17/28.
+- c = 8, m = 3: unique ordinary-ordinary pair, 36 outputs, cap 1/9.
+- c = 7, m = 3: unique mixed pair, at least 12 outputs, cap 1/3.
+- c = 6, m = 3 with fewer than three core-core pairs: one active D;
+  cap 1/3 for g >= 1 and 1/5 for g = 0 with a mixed pair.
+- c = 6, m = 3 with all three core-core pairs: at most two D;
+  cap 2/3 for g >= 1 and 1/2 for g = 0 using the 16-exit lemma.
+- c = 6, m = 4: unique ordinary pair, 44 outputs, cap 34/77.
+- c >= 7, m = 4, or c >= 6, m >= 5: no selected pool support.
+
+For C18, there are 36 formal long inverse slots and each actually
+K-qualified complete-W direction has weight at most 3/244. Thus
+L <= 27/61, while the unchanged short baseline C <= 2/9.
+The universal long restoration factor is at most 2/3, giving
+    H + Delta <= 2/9 + (5/3)(27/61) = 527/549 < 1.
+
+At the short core-singleton receiver, A = 61/51,
+w4 = 17/244, the short original K minimum is 119/61 > 1,
+and the short edge cap is 1/28. One physical four-slot reserve is
+17/61; at most two old directions add 17/122, leaving 17/122.
+Short repairs land only at core-singleton receivers; R60 long repairs
+land only at ordinary-root receivers. The complete short and long
+baselines are retained once, with R52 source-union deduplication.
+
+## R60 exact evidence and formalization boundary
+
+Exact fixed-core checker/output:
+audit/narayanan01/round60/check_e18.py
+audit/narayanan01/round60/e18_output.json
+Local Lean contract and axiom audit:
+Narayanan60OrdinaryC4.lean
+audit/narayanan01/round60/AXIOMS.lean
+audit/narayanan01/round60/verify_axioms.py
+Workflow:
+.github/workflows/narayanan-round60.yml
+
+The checker inspects only the fixed twelve-core six-subsets, not graph
+orders. Lean certifies the exact scalar column and short-receiver
+arithmetic, the row-cap arithmetic and the explicit witness rational
+values. Lean does NOT formalize the 924-subset enumeration, graph
+embedding, support selector, R36/R55 graph-derived loss identities,
+physical distinctness of all restoring exits, or complete source-union
+ledger.
+
+A previous exact-source R60 run 47451646948 on commit
+ec58f4d8ef6c2ab7286243f43edf7837c01fa3c5 succeeded: the symbolic
+checker byte comparison passed, Lean compiled, the deliberate invalid
+Lean pipeline failed as expected, the synthetic sorryAx audit was
+rejected, and all 29 then-current theorem axiom reports passed with
+only propext, Classical.choice and Quot.sound. Its Lean file predates
+the latest refinement of the m >= 4 row-cap split, so it is historical
+evidence only. The current refined R60 run must be read before sealing.
+
+## Issue #32/#33 evidence repair and CI gate
+
+Issues #20–#33 have been read directly, including available comments;
+#28/#29 remain frozen, and no issue was replied to or closed.
+
+#32 is valid. R56–R59 tee pipelines lacked explicit pipefail, so
+compiler or verifier failures could be masked by tee. The R56–R60
+workflows now use set -euo pipefail in their run blocks. They include
+positive placeholder-grep self-tests, negative invalid-Lean pipeline
+tests, and synthetic sorryAx rejection tests. This distinguishes the
+historical R56 success from the old R58 symbolic compare failure.
+
+#33 is valid. On ec58f4d, the R58 script exited zero but its JSON
+differed at exactly one line: Python escaped the section sign in
+"R58 §6.1" as "\\u00a7", while the committed JSON contained the
+literal section sign. The R58 checker now uses ensure_ascii = False.
+The HANDOFF notation token e20/e22 was changed to e=20/e=22 without
+changing the notation linter or its exception table.
+
+The exact current R58, R59, R60 and notation-lint runs are pending
+re-read. Do not claim a green R58/R59 or current R60 run until its
+actual job, logs, byte comparison, Lean compile, axiom output and
+artifact have been checked. No R61 work is started before the R58
+and R59 gates turn green.
+
+## Next boundary: e=16
+
+The analytic {4,18} ordinary-C4 profile is closed, subject to the
+current exact CI re-run. The next obligation is {4,16}: Q has length
+15 and nine ordinary vertices. Recheck the c = 6, m = 3, g = 0
+gap geometry and fixed-core exit lower bound with only nine ordinary
+vertices, then the complete ordinary column and short-row reserve.
+No e=16 overload or counterexample is currently asserted.
+
+PR #5 remains Draft, open and unmerged. No main, CRIM, Lakefile,
+merge, reset, force-push or branch-promotion action was performed.
+
+---
+
 # R59 evidence review and seal — 2026-12-05 (UTC+8)
 
 **Actual research branch HEAD at this handoff edit:** 29b0125214228cf2332e7340ef53ab89cbfcd27e.
