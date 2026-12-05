@@ -173,6 +173,9 @@ for root,expected in expected_C7_5x.items():
  entry=allocation_by_D[Dmatching][0]
  assert entry[0:3]==("C7_5x",root,Q(2,7))
  assert len(allocation_by_D[Dmatching])==1
+C7_5x_D_by_root={root:allocation_by_D[
+ tuple(sorted(tuple(sorted(p)) for p in matchings(set(C7["C7_5x"][0])-{root})))
+][0][4] for root in C7["C7_5x"][1]}
 
 # Regression witness for the previously omitted C7_5x root 2.
 # R54 allocation: root 2, D={01,34,5x}, h=2/7; borrowed pair={10,p0}.
@@ -229,7 +232,7 @@ assert (r_w,J_w,legal_w,DI_w)==(24,0,72,144)
 assert K_w==2 and W_w==2
 
 out={
- "scope":"partial fixed-core subclaims only; c6,m3 all-core physical exit ledger remains open",
+ "scope":"partial fixed-core subclaims including all five selected C7 supports; c6,m3,g0 all-core exits are certified separately",
  "fixed_core":{"vertices":12,"F_edges":len(EDGES),"three_edge_matchings":len(M3)},
  "c5_m3_all_core":{"profiles":profiles,"active_profiles":active_profiles,
   "max_distinct_D":max_D,"max_h_per_D":str(max_h_D),"max_total_h":str(max_h),
@@ -242,7 +245,7 @@ out={
   "unique_perfect_matching_per_D":True,
   "C7_5x_roots":7,"C7_5x_h_per_root":"2/7",
   "C7_5x_D_allocations":[
-   {"root":v,"D":[list(p) for p in allocation_by_D[tuple(sorted(set(C7["C7_5x"][0])-{v}))][0][3]],
+   {"root":v,"D":[list(p) for p in C7_5x_D_by_root[v]],
     "h":"2/7"}
    for v in C7["C7_5x"][1]],
   "maximum_C7_h_sum_per_D":max(sum((entry[2] for entry in entries),Q(0))
@@ -265,6 +268,6 @@ out={
  "conditional_e16_column":{"A":"6/5","beta16":"1/72","long_slots":32,
   "L_upper":"4/9","C_upper":"2/9","alpha":"2/3",
   "column_upper":"26/27","margin":"1/27"},
- "first_open_obligation":"c6,m3,g=0 all-core actual physical exits and complete receiver ledger"
+ "first_open_obligation":"final CI evidence seal and theorem-scope audit; no R62"
 }
 print(json.dumps(out,indent=2,sort_keys=True))
