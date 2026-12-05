@@ -32,6 +32,12 @@ jobs:
             exit 1
           fi
           sha256sum /tmp/narayanan-r62/r62_fixed_core_output.json
+      - name: Compile and execute literal C4+C14 witness
+        run: |
+          set -euo pipefail
+          python3 -I -m py_compile audit/narayanan01/round62/check_r62_c4_c14_witness.py
+          python3 -I audit/narayanan01/round62/check_r62_c4_c14_witness.py > /tmp/narayanan-r62/c4_c14_witness.json
+          sha256sum /tmp/narayanan-r62/c4_c14_witness.json
       - name: Preserve exact R62 output
         if: always()
         uses: actions/upload-artifact@v4
