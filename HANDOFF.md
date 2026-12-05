@@ -1,3 +1,34 @@
+# R60 #36 audit correction — checker scope and complete-row loss
+
+Claude issue #36 is valid on both points. The R60 checker hard-codes
+\\(h_{T10}=1\\) and \\(H_{T10,\\mathrm{lower}}=2f_s\\), then computes
+\\(\\rho_{T10}\\) from the defining formula. It recomputes the
+explicit graph/matching witness and the arithmetic \\(r,J,D_I,K,W\\),
+but does not independently generate the R50/R51 allocation or rebuild
+the full source-union flow. The value \\(h_{T10}=1\\) is inherited
+from the original R50/R51 allocation; the two legal attachment
+patterns and two directed Q orientations give the analytic
+\\(H_{T10}\\ge2f_s\\) lower bound. The checker verifies the
+conditional arithmetic, not those allocation/flow derivations.
+
+For the witness matching \\(M=\\{08,56,79\\}\\), the same old row
+also has V10 pools (borrow 08, delete \\(56,79\\)); therefore the
+four T10 withdrawals establish only
+\\[
+\\ell_s\\ge4f_s=2/53>0.
+\\]
+They are not the exact complete-row loss. The complete-row upper
+bound \\(\\ell_s\\le8f_s\\) is unchanged. No optional V10
+equal-loss certificate is claimed or required.
+
+The correction is documentation-only: no checker, JSON, Lean source,
+workflow, Lakefile, allocation, or mathematical source is changed.
+The R60 auxiliary \\(\\{4,18\\}\\) result and its previously
+verified CI evidence remain intact. The arbitrary-n conjecture remains
+OPEN. Do not start R61 or e=16 in this audit.
+
+---
+
 # Final R60 document errata and exact evidence seal — 2026-12-05 (UTC+8)
 
 This addendum supersedes the older pending-run status snapshot below. The research branch was read at exact HEAD
@@ -13,7 +44,7 @@ The positive-loss T10 witness has exactly 65 vertices:
 - four separate five-vertex satellite C5s, totaling 20 vertices, outside O.
 
 Thus 12+33+20=65. The earlier phrase "O of size 53" and wording that could place the satellite C5s inside O were incorrect. The literal T10 witness and its exact arithmetic are unchanged:
-r=27, J=5, D_I=106, K=72/61, W=159/122, beta_Q=3/244, f=1/106; four actual T10 pools each have h=1, H>=2f, rho=1, and total row withdrawal 2/53.
+r=27, J=5, D_I=106, K=72/61, W=159/122, beta_Q=3/244, f=1/106; four actual T10 pools each have h=1, H>=2f, rho=1, giving a T10-only lower bound on complete-row loss of 2/53; same-matching V10 pools may add loss.
 
 ### R58 §6 dual-D retrospective
 
@@ -80,7 +111,7 @@ Artifacts were downloaded and their ZIP SHA-256 values independently matched Git
 
 ## 4. Issue and scope closeout
 
-Issues #32–#35 were re-read, including all comments; each still has zero comments. The current issue list has no #36 or later issue. No issue was replied to or closed.
+Issues #32–#36 were re-read, including all comments; each currently has zero comments. Issue #36 is valid and its two documentation corrections are recorded at the top of this handoff; no issue was replied to or closed. No issue was replied to or closed.
 
 PR #5 remains Draft, open and unmerged. No main, CRIM, frozen Lakefile, merge, reset or force-push action was taken.
 
@@ -138,7 +169,7 @@ r=27,\quad J=5,\quad D_I=106,\quad A=61/51,
 K=72/61,\quad W=159/122,\quad\beta_Q=3/244,
 \quad f_s=1/106.
 \]
-The four actual T10 pool withdrawals total 4f_s = 2/53 > 0. The exact checker now asserts the actual h, H lower bound and rho identity as well as the row arithmetic.
+The four actual T10 pool withdrawals total 4f_s = 2/53 > 0. The exact checker hard-codes h=1 and H lower bound 2f, computes rho from the formula, and independently recomputes only the explicit graph witness and row arithmetic; see the #36 correction at the top.
 
 ## 2. R59 #34: exact Lean failure and repair
 
