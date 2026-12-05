@@ -5894,3 +5894,10 @@ The first open obligation is the complete physical R61 long-row restoration ledg
 The exact positive-loss witness recorded for this boundary is Q=(1,o0,2,o1,3,o3,4,o5,o6,10,o7,o8,x,o9,o10), M={08,56,79}, with supplied arithmetic r=27,J=14,D_I=100,K=1,W=25/18,f=1/100; four T10 pools contribute 4f=1/25 as a strict lower bound only. Recompute the literal embedding and all same-matching pools before treating this as independently sealed.
 
 Issue #36 remains valid and open; its correction is carried forward above. No issue reply/close. PR #5 remains Draft. No main/CRIM/Lakefile edits, merge, reset, or force push.
+
+
+### R61 first independent witness subcheck
+
+Added `audit/narayanan01/round61/check_c15_witness.py` and its deterministic `c15_witness_output.json`. The subchecker reconstructs the literal 21-edge fixed-core F graph, the displayed 15-cycle and matching M={08,56,79}; it recomputes r=27, J=14, 50 legal oriented patterns before direction, D_I=100, A=6/5, K=1, W=25/18, beta_Q=1/72 and f=1/100. All 15 cycle edges are verified in F. The four T10 outputs give the strict lower bound 4f=1/25.
+
+This is deliberately only a literal positive-witness arithmetic subcheck. It does NOT compute h from R50/R51, does NOT reconstruct T10/V10 pool allocation, and does NOT compute complete-row loss or the full R61 source-union table. No R61 Lean or CI claim is made. The complete c=6,m=3,g=0 physical exit ledger remains the first open obligation.
