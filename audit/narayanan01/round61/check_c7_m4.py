@@ -151,13 +151,28 @@ for name,(U,roots) in C7.items():
   pm=list(matchings(D))
   assert len(pm)==1
   h = Q(2,7) if name=="C7_5x" else Q(2,3)
-  allocation_by_D.setdefault(D,[]).append((name,v,h,pm[0]))
+  Dmatching=tuple(sorted(tuple(sorted(p)) for p in pm[0]))
+  allocation_by_D.setdefault(Dmatching,[]).append((name,v,h,D,pm[0]))
   deletions[D]=(name,v)
 assert len(deletions)==19
 assert len(allocation_by_D)==19
 assert all(len(entries)==1 for entries in allocation_by_D.values())
 assert all(sum((entry[2] for entry in entries),Q(0))<=1
            for entries in allocation_by_D.values())
+expected_C7_5x = {
+ 0:((1,2),(3,4),(5,11)),
+ 1:((0,11),(2,3),(4,5)),
+ 2:((0,1),(3,4),(5,11)),
+ 3:((0,11),(1,2),(4,5)),
+ 4:((0,1),(2,3),(5,11)),
+ 5:((0,11),(1,2),(3,4)),
+ 11:((0,1),(2,3),(4,5)),
+}
+for root,expected in expected_C7_5x.items():
+ Dmatching=tuple(sorted(tuple(sorted(p)) for p in expected))
+ entry=allocation_by_D[Dmatching][0]
+ assert entry[0:3]==("C7_5x",root,Q(2,7))
+ assert len(allocation_by_D[Dmatching])==1
 
 # Regression witness for the previously omitted C7_5x root 2.
 # R54 allocation: root 2, D={01,34,5x}, h=2/7; borrowed pair={10,p0}.
@@ -177,9 +192,9 @@ assert set(WITNESS_Q).isdisjoint(set(z for p in WITNESS_M for z in p))
 assert len(CORE)==12
 c7x_U=set(C7["C7_5x"][0])
 assert all(sum(F(v,w) for w in c7x_U if w!=v)==2 for v in c7x_U)
-D2=tuple(sorted({(0,1),(3,4),(5,11)}))
+D2=((0,1),(3,4),(5,11))
 assert allocation_by_D[D2][0][:3]==("C7_5x",2,Q(2,7))
-assert allocation_by_D[D2][0][3]==((0,1),(3,4),(5,11))
+assert allocation_by_D[D2][0][3]==((0,1,3,4,5,11))
 root_index=WITNESS_Q.index(2)
 root_neighbours=(WITNESS_Q[root_index-1],WITNESS_Q[(root_index+1)%15])
 assert root_neighbours==("o4b","o0a")
@@ -208,7 +223,7 @@ for i in range(15):
    legal_w+=int(F(a,x) and F(b,y))
 DI_w=2*legal_w
 A16=Q(6,5)
-K_w=(Q(3)-Q(r_w,15))/A16
+K_w=(Q(4)-Q(r_w,15))/A16
 W_w=Q(DI_w,4*15)/A16
 assert (r_w,J_w,legal_w,DI_w)==(24,0,72,144)
 assert K_w==2 and W_w==2
@@ -230,8 +245,8 @@ out={
    {"root":v,"D":[list(p) for p in allocation_by_D[tuple(sorted(set(C7["C7_5x"][0])-{v}))][0][3]],
     "h":"2/7"}
    for v in C7["C7_5x"][1]],
-  "maximum_h_sum_per_D":max(sum((entry[2] for entry in entries),Q(0))
-                             for entries in allocation_by_D.values()),
+  "maximum_C7_h_sum_per_D":max(sum((entry[2] for entry in entries),Q(0))
+                                  for entries in allocation_by_D.values()),
   "c5_mixed_exits":20,"c5_ordinary_pair_exits":40,"c6_ordinary_pair_exits":36},
  "C7_5x_root2_regression":{
   "Q_core_order":[2,6,7,8,9],"ordinary_vertices_on_Q":10,
@@ -242,7 +257,8 @@ out={
   "legal_attachment_patterns":len(pool_patterns),"directed_pool_outputs":len(pool_outputs),
   "r":r_w,"J":J_w,"D_I":DI_w,"A":"6/5",
   "K":str(K_w),"W":str(W_w),
-  "witness_subconfiguration_vertices":41,
+  "Q_and_matching_vertices":22,
+  "ordinary_clique_vertices":31,
   "four_C5_satellites_vertices":20,"full_graph_vertices":63,
   "strict_loss_claim":False
  },
