@@ -51,6 +51,12 @@ assert K==Q(48,47) and W==Q(117,94) and f==Q(1,78)
 
 # Unique selected deletion matching and borrowed pair; degrees are
 # recomputed against F, not read from stored dD/dB fields.
+U=(4,5,6,10,9)
+assert all(F(U[i],U[(i+1)%5]) for i in range(5))
+assert all(not F(U[i],U[j]) for i in range(5) for j in range(i+1,5)
+           if (j-i)%5 not in (1,4))
+assert set(U)-{10}=={4,5,6,9}
+assert {tuple(sorted(p)) for p in D}=={(4,9),(5,6)}
 root=10
 dD=sum(F(root,z) for pair in D for z in pair)
 dB=sum(F(root,z) for z in B)
@@ -92,12 +98,21 @@ assert {(z[0],z[1],z[2],z[3]) for z in found}=={
 exit_count=2*len(found)
 assert exit_count==6
 
+# Regression: the historical c=5,m=3 row previously counted eight exits.
+# The two omitted length-one I-splices are legal despite their old endpoints
+# not being F-adjacent, and add four directed exits.
+extra_paths=((4,5,11,10),(4,7,9,10))
+assert all(all(F(path[i],path[i+1]) for i in range(3)) for path in extra_paths)
+historical_full_exit_count=8+2*len(extra_paths)
+assert historical_full_exit_count==12
+
 # For the two actual source directions, f=1/78 and h=1 imply
 # H_pool>0 and rho_pool=1. Their combined actual withdrawal is 2/39;
 # equal distribution over six distinct directed exits is 1/117.
-h=Q(1)
-rho=Q(1)
+allocation_per_source_direction=Q(1,2)
 source_directions=2
+h=source_directions*allocation_per_source_direction
+rho=Q(1)
 actual_loss=source_directions*2*f
 per_exit=actual_loss/exit_count
 assert actual_loss==Q(2,39)
@@ -111,11 +126,13 @@ out={
  "matching":[list(p) for p in M],"core_partition":{"Q":list(QCORE),"matching_core":[4,9,5,6,1]},
  "r":r,"J":J,"D_I":DI,"K":str(K),"W":str(W),"beta":str(beta),"f":str(f),
  "selected_pool":{"root":root,"D":[list(p) for p in D],"B":list(B),
-   "D_root_degree":dD,"B_root_degree":dB,"h":str(h),
+   "selected_C5_support":list(U),"D_root_degree":dD,"B_root_degree":dB,
+   "allocation_per_source_direction":str(allocation_per_source_direction),
+   "source_directions":source_directions,"h":str(h),
    "legal_attachment_patterns":[[str(z) for z in p] for p in patterns],
    "directed_pool_outputs":pool_outputs,"rho":str(rho)},
  "actual_ordinary_paths":[[str(z) for z in p] for p in candidate_paths],
- "actual_directed_exits":exit_count,
+ "actual_directed_exits":exit_count,"historical_c5_m3_full_exit_regression":historical_full_exit_count,
  "loss_account":{"two_source_directions":source_directions,
    "actual_positive_loss":str(actual_loss),"equal_loss_per_exit":str(per_exit),
    "ratio_to_f":"2/3",
