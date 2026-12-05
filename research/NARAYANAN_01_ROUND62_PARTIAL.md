@@ -109,6 +109,47 @@ For the 289 new-channel rows, the exact finite enumeration checks 24 cyclic Q-co
 
 The exact executable is `audit/narayanan01/round62/check_r62_fixed_core.py`. The checker applies the inherited R54 support/root/h table and the local R36 incidence condition; it does not independently regenerate the global selector or R50/R51 full source-union flow. Its first CI attempt exposed a genuine matching-recursion bug (it enumerated fewer than 455 matchings); the recursion has been corrected to pair the first vertex with each later vertex and recurse on the remaining tuple. The corrected exact-SHA workflow is pending.
 
+## 6. Exact shared ordinary-column budget, conditional on physical slot injection
+
+The candidate short and long baseline bounds are not independent private reserves. They come from the one R52 ordinary-receiver column ledger. For e=14,
+\[
+A=\frac{47}{39},\qquad
+B_{\rm short}=\frac{8}{12A}=\frac{26}{47},\qquad
+B_{\rm long}=\frac{2e}{4(e-1)A}=\frac{21}{47},
+\]
+so B_short+B_long=1. The eight all-ordinary short inverse directions give the complete unchanged short baseline C_p=2/(3m)=2/9 for m=3. The 28 actual directed long slots (14 actual adjacent blocks, two orientations each), each retaining its original K>=1 and complete W>=1, give
+\[
+L_p\le28\beta=28\cdot\frac3{188}=\frac{21}{47}.
+\]
+Thus the single shared residual decomposition is
+\[
+1-H_p=(B_{\rm short}-C_p)+(B_{\rm long}-L_p),
+\]
+with short residual at least
+\[
+\frac{26}{47}-\frac29=\frac{140}{423}.
+\]
+If every new R54 long-row loss cap is distributed over distinct actual long slots with alpha<=7/10, the extra long load is at most
+\[
+\alpha L_p\le\frac7{10}\frac{21}{47}=\frac{147}{470}.
+\]
+The remaining shared slack is exactly
+\[
+\frac{140}{423}-\frac{147}{470}=\frac{77}{4230},
+\]
+equivalently
+\[
+C_p+(1+\alpha)L_p\le\frac{4153}{4230}<1.
+\]
+This spends the short residual once; it does not create a second private copy of the column capacity. It is the R52 §§12.1–12.2 scalar ledger specialized to e=14, not yet a proof that every enumerated exit maps injectively into a distinct one of the 28 actual slots.
+
+The strict scalar threshold follows from
+\[
+\frac29+(1+\alpha)\frac{21}{47}<1
+\iff \alpha<\frac{20}{27}.
+\]
+At alpha=20/27 the upper bound equals 1 exactly. The 7/10 candidate is below this threshold, but its use remains conditional on the complete row-domain and physical-slot injection proof.
+
 ## 6. Conditional scalar consequence and real remaining boundary
 
 For ordinary actual {4,14}, the candidate formal long-slot ledger is
