@@ -158,6 +158,20 @@ assert short_missing_slots == Q(17,61)
 assert short_increment_max == Q(17,122)
 assert short_remaining == Q(17,122)
 
+# R36 shared-collision bound for m>=4, converted from w/W to f_s.
+w18 = 1/(12*A18)
+ratio_w_beta = w18/beta18
+collision_count_cap = 3
+h4 = Q(2,7)
+loss_factor_m4 = 4*collision_count_cap*h4*ratio_w_beta
+cap_c_le5_m4 = loss_factor_m4/(4*4*2)
+cap_c6_m4 = loss_factor_m4/44
+assert ratio_w_beta == Q(17,3)
+assert loss_factor_m4 == Q(136,7)
+assert cap_c_le5_m4 == Q(17,28)
+assert cap_c6_m4 == Q(34,77)
+assert cap_c_le5_m4 < Q(2,3) and cap_c6_m4 < Q(2,3)
+
 # Gap arithmetic used by the structural cases.
 gaps_c6_g0 = [1,2,2,2,2,2]
 gaps_c7_g0_min = [1,1,1,2,2,2,1]
