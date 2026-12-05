@@ -279,27 +279,23 @@ for M in sorted(ALL_MATCHINGS):
     ratio = loss_cap_over_f / exit_min
     max_conservative_ratio = max(max_conservative_ratio,ratio)
     assert ratio <= Q(2,3)
+    all_W_min = minW_for_M if all_W_min is None else min(all_W_min,minW_for_M)
+    all_K_min = minK_for_M if all_K_min is None else min(all_K_min,minK_for_M)
     rows.append({
         "M": [list(p) for p in M],
         "S": sorted(S),
-        "r_core": r_core,
-        "active_candidates": [
-            {"support":x["support"],"root":x["root"],
-             "D":[list(p) for p in x["D"]],
-             "borrowed":list(x["borrowed"]),"inherited_h":frac(x["h"])}
-            for x in candidates
-        ],
-        "distinct_D_count": d_count,
-        "inherited_h_by_D": [
-            {"D":[list(p) for p in D],"h":frac(h)}
-            for D,h in sorted(by_D.items())
-        ],
-        "valid_Q_arrangements": valid_counts,
-        "minima": minima,
-        "complete_row_loss_cap_over_f": frac(loss_cap_over_f),
-        "conservative_increment_cap_over_f_per_exit": frac(ratio),
-        "minimum_complete_W": frac(minW_for_M),
-        "minimum_original_K": frac(minK_for_M),
+        "r": r_core,
+        "active_support_roots": [[x["support"],x["root"]] for x in candidates],
+        "distinct_D": d_count,
+        "inherited_h_by_D": [frac(h) for D,h in sorted(by_D.items())],
+        "valid_Q_arrangements_profile_221111": valid_counts["profile_221111"],
+        "valid_Q_arrangements_profile_222210": valid_counts["profile_222210"],
+        "minimum_exits_profile_221111": minima["profile_221111"]["exit_count"],
+        "minimum_exits_profile_222210": minima["profile_222210"]["exit_count"],
+        "loss_cap_over_f": frac(loss_cap_over_f),
+        "conservative_ratio_over_f": frac(ratio),
+        "minimum_K": frac(minK_for_M),
+        "minimum_W": frac(minW_for_M),
     })
 
 assert len(rows) == 101
@@ -343,35 +339,35 @@ out = {
         "gap_vectors_profile_221111":len(PROFILE_221111),
         "gap_vectors_profile_222210":len(PROFILE_222210),
         "profile_221111_valid_arrangements_per_matching":2400,
-        "profile_222210_valid_arrangements_per_matching_min":min(x["valid_Q_arrangements"]["profile_222210"] for x in rows),
-        "profile_222210_valid_arrangements_per_matching_max":max(x["valid_Q_arrangements"]["profile_222210"] for x in rows),
+        "profile_222210_valid_arrangements_per_matching_min":min(x["valid_Q_arrangements_profile_222210"] for x in rows),
+        "profile_222210_valid_arrangements_per_matching_max":max(x["valid_Q_arrangements_profile_222210"] for x in rows),
         "zero_gap_requires_actual_core_F_edge":True,
     },
     "single_D_minimum_exits": {
-        "profile_221111":min(x["minima"]["profile_221111"]["exit_count"] for x in single_rows),
-        "profile_222210":min(x["minima"]["profile_222210"]["exit_count"] for x in single_rows),
+        "profile_221111":min(x["minimum_exits_profile_221111"] for x in single_rows),
+        "profile_222210":min(x["minimum_exits_profile_222210"] for x in single_rows),
     },
     "double_D_groups": [
         {
             "M":x["M"],
-            "support_roots":[[c["support"],c["root"]] for c in x["active_candidates"]],
-            "inherited_h_total":frac(sum(Q(y["h"]) for y in x["inherited_h_by_D"])),
-            "minimum_exits_profile_221111":x["minima"]["profile_221111"]["exit_count"],
-            "minimum_exits_profile_222210":x["minima"]["profile_222210"]["exit_count"],
-            "complete_row_loss_cap_over_f":x["complete_row_loss_cap_over_f"],
+            "support_roots":x["active_support_roots"],
+            "inherited_h_total":frac(sum(Q(h) for h in x["inherited_h_by_D"])),
+            "minimum_exits_profile_221111":x["minimum_exits_profile_221111"],
+            "minimum_exits_profile_222210":x["minimum_exits_profile_222210"],
+            "complete_row_loss_cap_over_f":x["loss_cap_over_f"],
         } for x in double_rows
     ],
     "row_normalization": {
-        "minimum_original_K":frac(min(Q(x["minimum_original_K"]) for x in rows)),
-        "minimum_complete_W":frac(min(Q(x["minimum_complete_W"]) for x in rows)),
+        "minimum_original_K":frac(all_K_min),
+        "minimum_complete_W":frac(all_W_min),
         "all_original_K_gates_pass":True,
         "all_complete_W_at_least_one":True,
     },
     "conservative_exit_ledger": {
         "maximum_loss_increment_per_exit_over_f":frac(max_conservative_ratio),
-        "universal_alpha_bound": "2/3",
-        "interpretation": "single-D loss <=4f with >=10 exits; T10/V10 loss <=6f with >=10 exits; other double-D loss <=8f with >=12 exits",
+        "universal_alpha_bound":"2/3",
+        "interpretation":"single-D loss <=4f with >=10 exits; T10/V10 loss <=6f with >=10 exits; other double-D loss <=8f with >=12 exits",
     },
-    "rows": rows,
+    "rows":rows,
 }
 print(json.dumps(out, indent=2, sort_keys=True))
