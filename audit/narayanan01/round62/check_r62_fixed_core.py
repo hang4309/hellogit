@@ -370,6 +370,39 @@ def physical_exit_keys(order,gaps,M):
         raise AssertionError("duplicate physical directed ordinary exit key")
     return keys
 
+def witness_pool_patterns(order,gaps,cand):
+    idx=order.index(cand["root"])
+    prev=("o",(idx-1)%len(order),gaps[(idx-1)%len(order)]-1)
+    nxt=("o",idx,0)
+    if gaps[(idx-1)%len(order)]<=0 or gaps[idx]<=0:
+        return []
+    a,b=cand["B"]
+    return [
+        [list((prev,a,nxt,b)),0],
+        [list((prev,a,nxt,b)),1],
+        [list((prev,b,nxt,a)),0],
+        [list((prev,b,nxt,a)),1],
+    ]
+
+def witness_core_F_edges(cands,M,exit_keys):
+    edges=set()
+    for a,b in M:
+        if isinstance(a,int) and isinstance(b,int) and F(a,b):
+            edges.add(tuple(sorted((a,b))))
+    for cand in cands:
+        U= C5[cand["support"]][0]
+        for i,u in enumerate(U):
+            v=U[(i+1)%len(U)]
+            if F(u,v):
+                edges.add(tuple(sorted((u,v))))
+    for key in exit_keys:
+        pattern=key[2]
+        for i in range(0,len(pattern)-1,2):
+            u,v=pattern[i],pattern[i+1]
+            if isinstance(u,int) and isinstance(v,int) and F(u,v):
+                edges.add(tuple(sorted((u,v))))
+    return [list(e) for e in sorted(edges)]
+
 def evaluate(groups,c,total):
     gaps_all=gap_vectors(c,total)
     a_values=sorted({sum(x==2 for x in g) for g in gaps_all})
@@ -422,9 +455,19 @@ def evaluate(groups,c,total):
                         "Q_cycle":list(qcycle),"r":r,"J":J,"D_I":DI,
                         "K":str(K),"W":str(W),
                         "exits":exits,"physical_exit_keys":keys,
+                        "core_F_edges_used":witness_core_F_edges(cands,M,keys),
+                        "pool_pattern_details":[
+                            {"support":x["support"],"root":x["root"],
+                             "borrowed_pair":list(x["B"]),"h":str(x["h"]),
+                             "pool_modes":mode,"potential_directed_pool_outputs":2*mode,
+                             "patterns":witness_pool_patterns(order,gaps,x)}
+                            for x,mode in zip(cands,modes)],
                         "loss_cap_over_f":str(loss),
+                        "actual_loss_or_rho_claim":"none; this is only a conservative loss upper bound",
                         "ratio":str(ratio),"pool_modes":modes,
-                        "f_beta_over_W":str(Q(3,188)/W)}
+                        "f_beta_over_W":str(Q(3,188)/W),
+                        "loss_cap_absolute":str(loss*Q(3,188)/W),
+                        "per_exit_cap_absolute":str(loss*Q(3,188)/W/exits)}
     return {"rows":len(groups),"active_root_entries":active_roots,
         "max_h_sum_per_row":str(max_hsum),
         "min_exits_by_long2_gaps":{str(k):v for k,v in min_exit.items()},
