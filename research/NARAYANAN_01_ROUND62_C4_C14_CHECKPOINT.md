@@ -17,7 +17,7 @@ Take
 `M={{4,9},{5,6},{1,p0}}`,
 where p0 is ordinary. The Q core and the core endpoints of M partition all twelve core vertices exactly once:
 `{0,2,3,7,8,10,11} union {4,9,5,6,1} = {0,...,11}`.
-The residual even profile is an actual ordinary C4 together with an actual ordinary C14. Retain the four satellite C5s. The graph has n=43 and r=23.
+The residual even profile is an actual ordinary C4 together with an actual ordinary C14. Retain the four satellite C5s. The complete vertex count is n=57: 12 core + 20 satellite + 25 ordinary vertices (six in Q, one in M, and eighteen in C4 union C14). The earlier n=43 figure is arithmetically incompatible with this full profile and is withdrawn. The row count remains r=23.
 
 The three ordinary Q attachments used as exits are exactly:
 - `7-p0-1-2`;
