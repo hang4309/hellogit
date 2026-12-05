@@ -24,7 +24,10 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/narayanan-r62
           python3 -m py_compile audit/narayanan01/round62/check_r62_fixed_core.py
-          python3 audit/narayanan01/round62/check_r62_fixed_core.py > /tmp/narayanan-r62/r62_fixed_core_output.json
+          if ! python3 audit/narayanan01/round62/check_r62_fixed_core.py > /tmp/narayanan-r62/r62_fixed_core_output.json 2> /tmp/narayanan-r62/checker.stderr; then
+            cat /tmp/narayanan-r62/checker.stderr
+            exit 1
+          fi
           sha256sum /tmp/narayanan-r62/r62_fixed_core_output.json
       - name: Preserve exact R62 output
         if: always()
