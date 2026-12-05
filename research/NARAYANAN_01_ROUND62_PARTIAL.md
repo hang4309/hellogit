@@ -1,125 +1,134 @@
-# Narayanan R62 partial result — exact c=5,m=3 all-core 7/10 row
+# Narayanan R62 partial result — c=5,m=3 all-core, new R54 channels, exact 7/10 cap ratio
 
-Date: 2026-12-05 (UTC+8). This is a fixed-core auxiliary result on the unchanged R50+x construction, not an arbitrary-n theorem.
+Date: 2026-12-05 (UTC+8). Fixed R50+x 12-core only. This is not an arbitrary-n theorem.
 
 ## 1. Exact 7/10 attaining row
 
-Use the R50 12-core, with x=11 and its literal 21-edge F table. Let the five Q-core vertices be
+Let x=11. The five Q-core vertices and all-core matching are
 \[
-S=(0,1,2,11,6)
+S=(1,2,3,4,10),\qquad
+M=\{\{0,8\},\{5,11\},\{7,9\}\}.
 \]
-and let the three-edge all-core matching be
+The gap vector is (2,2,2,1,1), giving the directed 13-cycle
 \[
-M=\{\{9,10\},\{4,5\},\{7,8\}\}.
+Q=(1,o_{00},o_{01},2,o_{10},o_{11},3,o_{20},o_{21},
+4,o_{30},10,o_{40}).
 \]
-The gap vector is (2,2,2,1,1), so the directed Q cycle is
+There are eight ordinary Q vertices. The matching endpoints
+{0,5,7,8,9,11} are disjoint from S.
+
+The core F-edges used by the support/root incidences, matching and exits are
 \[
-Q=(0,o_{00},o_{01},1,o_{10},o_{11},2,o_{20},o_{21},11,o_{30},6,o_{40}),
+\{01,08,0(10),45,47,49,57,5x,78,79,9(10),x(10)\}.
 \]
-of length 13 with eight ordinary vertices. The six matching endpoints are disjoint from S.
+Every Q-cycle edge has an ordinary endpoint, so it is an F-edge by the ordinary-clique rule. The two length-one gaps are between core pairs (4,10) and (10,1); neither is an F-edge, so neither contributes a length-one exit. In general a length-one gap can contribute only when its two actual consecutive core neighbors are themselves F-adjacent, as required for the resulting C4.
 
-The actual core F-edges used by the two support/root incidences, matching and ordinary exits are
+## 2. All positive inherited support/root entries
+
+For this exact (S,M), the fixed R50/R54 positive allocation tables give precisely two active support/root candidates:
+
+| Support/root | Source | D | Borrowed pair B | root degree on D | root degree on B | total root degree | h |
+|---|---|---|---|---:|---:|---:|---:|
+| T / 10 | inherited R50 | {08,79} | {5,x} | 2 | 1 | 3 | 1 |
+| V_x / 10 | added R54 (checker alias X2) | {5x,79} | {08} | 2 | 1 | 3 | 2/5 |
+
+Both satisfy the original R36 root-degree/borrowed-pair incidence gate. The actual induced support tours are
 \[
-\{08,0(10),45,49,5x,68,6(10),78,79,9(10),x(10)\}.
+T=(0,8,7,9,10),\qquad
+V_x=(5,x,10,9,7).
 \]
-All Q-cycle edges themselves have at least one ordinary endpoint, hence are F-edges by the R50 ordinary-clique rule. There are no zero gaps and therefore no unverified core-core Q adjacency.
+The original selector and h-values are inherited from R50/R54; the checker does not claim to regenerate the global selector or the entire source-union allocation. The old R50 T10 pool and the added R54 V_x pool are two distinct D channels in one directed old row. Both have two ordinary Q-neighbors at root 10.
 
-## 2. All positive inherited support/root allocations for this row
-
-The fixed matching has exactly these two R54-prescribed positive C5 root entries:
-
-| R54 support/root | Complete deletion matching D | Borrowed pair B | root degree on D | root degree on B | total matching degree | inherited h |
-|---|---|---|---:|---:|---:|---:|
-| W / 6 | {78,9-10} | {45} | 2 | 1 | 3 | 1 |
-| U_x / x=11 | {45,9-10} | {78} | 2 | 0 | 2 | 2/5 |
-
-Here U_x is the R54 support (4,5,x,10,9); the current checker calls it X1. W is (6,8,7,9,10). Both are actual induced core C5s in the literal F graph. The R54 allocation table is inherited input; the checker does not regenerate the global selector or source-union allocation from first principles. The local R36 degree/borrowed-pair condition is satisfied at both roots.
-
-Each root has two ordinary Q-neighbors. Its borrowed pair therefore has two legal attachment patterns and both directed orientations, i.e. four potential pool targets per root. The two root descriptions use different D and different borrowed pairs. The combined conservative old-row loss cap is
+For each root, the borrowed pair has two attachment patterns and both directed orientations, giving four potential pool outputs. The complete combined old-row loss cap is
 \[
 \ell_s\le (4\cdot1+4\cdot\tfrac25)f_s
 =\frac{28}{5}f_s.
 \]
-This is an upper bound from the inherited h-allocation and the four-pattern/two-direction count. It is NOT a lower bound on actual loss, does NOT assert positive H_t or rho_t, and does NOT claim that either pool actually withdraws positive mass.
+This is only a conservative upper bound. It is NOT an observed loss, NOT a lower bound on positive loss, and does NOT assert H_t>0 or rho_t>0.
 
-The reverse orientation of Q is a distinct old directed source row; its own K/W and potential outputs are the reversed counterparts. It is not counted as an additional loss account for this one direction.
+The reverse Q orientation is a separate directed source row with the reversed outputs and the same arithmetic. It is not counted as an extra pool budget on this one direction.
 
-## 3. Original K, complete W, and exact row normalization
+## 3. Original K and complete W
 
-For the actual Q and M, direct counting gives
+Direct counting on the literal 21-edge core and the Q/M above gives
 \[
-r=23,\qquad J=2,\qquad D_I=4(3\cdot13-23)+2\cdot2=68.
+r=23,\quad J=4,\quad D_I=4(3\cdot13-23)+2\cdot4=72.
 \]
-At the exact R62 parameter
+With
 \[
 A=\frac{47}{39},\qquad
 K=\frac{3-23/13}{47/39}=\frac{48}{47}>1,
 \]
-and the complete weight is
+and the complete row weight
 \[
-W=\frac{68}{4\cdot13\cdot(47/39)}=\frac{51}{47}>1.
+W=\frac{72}{4\cdot13\cdot(47/39)}
+=\frac{54}{47}>1.
 \]
-Thus this row passes the ORIGINAL K gate, with the COMPLETE W retained. In fact the integer m=3 gate for Q length 13 is r<=23.
+Thus the original K gate is passed and the full W normalization is retained. For m=3 and Q length13, the exact integer K gate is r<=23.
 
-Its normalization is
+The normalized row scale is
 \[
 f_s=\frac{\beta}{W}
-=\frac{3/188}{51/47}=\frac1{68}.
+=\frac{3/188}{54/47}=\frac1{72}.
 \]
 
 ## 4. Eight distinct physical ordinary exits
 
-There are exactly eight legal directed ordinary-root exits for this Q/M:
+The exact legal directed ordinary-root exits are:
 
-| Ordinary singleton root | Adjacent core vertex | Retained matching pair | Actual F crossing edge | Directed orientations |
+| Ordinary singleton | Adjacent core | Retained pair | Actual F crossing | Directions |
 |---|---:|---|---|---:|
-| o00 | 0 | {9,10} | 0-10 | 2 |
-| o00 | 0 | {7,8} | 0-8 | 2 |
-| o21 | 11 | {9,10} | 11-10 | 2 |
-| o21 | 11 | {4,5} | 11-5 | 2 |
+| o00 | 1 | {0,8} | 1-0 | 2 |
+| o21 | 4 | {5,x} | 4-5 | 2 |
+| o21 | 4 | {7,9} | 4-7 and 4-9 | 4 |
 
-At each root the other Q-neighbor is ordinary and is automatically F-adjacent to the other endpoint of the borrowed pair. All eight keys are distinct by (ordinary singleton, retained pair, attachment pattern, orientation). The other ordinary singleton roots have no matching-endpoint crossing incidence; the two length-one gaps have no legal cross pattern. Ordinary singleton roots cannot be R25 selected-support roots, since every selected odd support in the inherited table is core-only. This is a row-local non-pool statement, not a proof of global cross-source column disjointness.
+For a length-two gap, the other Q-neighbor of the ordinary singleton is ordinary and automatically attaches to the other endpoint of the matching pair. The eight keys are distinct by (ordinary singleton, retained pair, attachment, direction). The two length-one gaps do not contribute because F(4,10)=F(10,1)=0. Ordinary singleton exits are outside all selected core-only R25 pools. This is a row-local statement; cross-row receiving-column injectivity is a separate obligation below.
 
 Therefore
 \[
-\frac{\text{complete-row loss upper bound}}{\text{distinct legal exits}}
+\frac{\text{complete-row loss cap}}{\text{distinct ordinary exits}}
 \le\frac{(28/5)f_s}{8}
 =\frac7{10}f_s
-=\frac7{680}.
+=\frac7{720}.
 \]
-The exact dimensionless loss-cap/exit ratio is 7/10. It is a conservative upper-bound ratio, not an observed loss or a positive-rho lower bound.
+The dimensionless conservative loss-cap/exit ratio is exactly 7/10. It is not an actual loss or rho lower bound.
 
-## 5. Fixed-core c=5,m=3 all-core enumeration
+## 5. Inherited R50-only exception must remain separate
 
-An independent exact enumeration of the 455 actual three-edge F-matchings, the six five-core Q-sets disjoint from each matching, the six R54 C5 supports and their prescribed positive roots, and the original r<=23 gate gives 522 active (S,M) rows and 558 positive root entries. It checks 24 cyclic Q-core orders and all 15 gap vectors with total eight ordinary vertices and no gap longer than two. A zero gap is accepted only when the actual consecutive core-core pair is in F.
+The complete c=5,m=3 all-core enumeration has 522 active (S,M) rows and 558 positive root entries. Partitioning by whether any added R54 U_x/V_x support is active gives:
+- 289 rows / 321 root entries with at least one added R54 channel; these are the rows charged to the new ordinary-root alpha ledger;
+- 233 rows / 237 root entries with R50-only channels.
 
-For the 144,048 accepted physical Q arrangements:
-- with three length-two gaps: 125,280 arrangements and minimum 8 distinct exits;
-- with four length-two gaps and one zero gap: 18,768 arrangements and minimum 16 distinct exits;
-- minimum original K is 48/47 and minimum complete W is 48/47;
-- the maximum conservative complete-row loss-cap / physical-exit ratio is exactly 7/10, attained by the row in §§1–4.
+Among the R50-only rows, the only multi-root signature is T10/V10, occurring in four fixed-core configurations. If one incorrectly forces this inherited pair through the new ordinary-root-only policy, its raw loss-cap/ordinary-exit ratio can reach 3/4. That is NOT a counterexample to the R50 result: the T10/V10 pair is precisely the inherited coupled case handled by R50 §§4–5 with its shared common-exit and full-column accounting. It must be routed through that theorem, not silently deleted and not charged to the new R54 ordinary alpha.
 
-The exact executable implementation is `audit/narayanan01/round62/check_r62_fixed_core.py`. Its syntax and output assertions are being sealed by the R62 fixed-core workflow. This finite check uses the inherited R54 root/h table and R36 local incidence condition; it does not prove the arbitrary-n conjecture, and it does not independently regenerate the global R50/R51 selector or full source-union flow.
+For the 289 new-channel rows, the exact finite enumeration checks 24 cyclic Q-core orders and all 15 gap vectors with total eight ordinary vertices and no gap longer than two. A zero gap is accepted only if its actual consecutive core-core pair is in F. It yields:
+- three length-two gaps: 69,360 accepted arrangements, minimum 6 exits;
+- four length-two gaps plus one zero gap: 10,680 accepted arrangements, minimum 16 exits;
+- minimum original K=48/47 and minimum complete W=48/47;
+- maximum conservative complete-row loss-cap/exit ratio exactly 7/10, attained by §§1–4.
 
-## 6. Conditional scalar consequence and remaining obligations
+The exact executable is `audit/narayanan01/round62/check_r62_fixed_core.py`. The checker applies the inherited R54 support/root/h table and the local R36 incidence condition; it does not independently regenerate the global selector or R50/R51 full source-union flow. Its first CI attempt exposed a genuine matching-recursion bug (it enumerated fewer than 455 matchings); the recursion has been corrected to pair the first vertex with each later vertex and recurse on the remaining tuple. The corrected exact-SHA workflow is pending.
 
-For the actual {4,14} profile, the candidate long baseline has 28 formal slots with
+## 6. Conditional scalar consequence and real remaining boundary
+
+For ordinary actual {4,14}, the candidate formal long-slot ledger is
 \[
 \beta=\frac3{188},\qquad L\le28\beta=\frac{21}{47},
 \qquad C\le\frac29.
 \]
-If every admitted long-row class and the shared physical-column ledger are ultimately proved with alpha<=7/10, then
+If all new R54 row classes and their physical shared-column assignment are proved with alpha<=7/10, then
 \[
 C+(1+\alpha)L
 \le\frac29+\frac{17}{10}\frac{21}{47}
 =\frac{4153}{4230}<1,
 \]
-with margin 77/4230. The strict scalar threshold is alpha<20/27; equality gives exactly 1. This scalar implication is conditional and is not yet promoted to a complete ordinary-column theorem.
+with margin 77/4230. The strict threshold is alpha<20/27; equality gives exactly 1. This is still conditional, not a complete ordinary-column theorem.
 
-The first remaining mathematical obligations are:
-1. verify the exact committed checker/workflow and the other c,m row-domain counts;
-2. prove the ordinary exit map injects into the actual physical receiving columns across different old source rows, with no repeated target or duplicated shared-column capacity;
-3. preserve every original K>=1 direction, complete W, the full old baseline, and the R52 short/long disjoint receiver classes in one shared ledger;
-4. audit c=4,m=4,g=1 and all remaining m/c exclusions against their exact inherited R36/R50/R51/R55 lemmas.
+The unresolved tasks are:
+1. seal the corrected fixed-core checker and inspect its deterministic artifact;
+2. verify every remaining (c,m) class and its exact inherited R36/R50/R51/R55 lemma;
+3. prove that every ordinary exit maps injectively to the actual physical receiving-column slot across different old rows, with no repeated target;
+4. combine all originally K-qualified directions, complete W, inherited R50-only T10/V10 shared flow, new R54 losses, and R52 short receivers in one actual shared column ledger;
+5. verify c=4,m=4,g=1 and all no-pool exclusions.
 
-No Lean result or arbitrary-n theorem is claimed by this partial note. The fixed conjecture remains OPEN.
+No Lean proof or arbitrary-n theorem is claimed here. The conjecture remains OPEN.
