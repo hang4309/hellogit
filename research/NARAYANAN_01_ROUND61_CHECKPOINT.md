@@ -83,7 +83,7 @@ A strict-positive-loss witness is recorded on the exact R50+x graph:
 Q=(1,o_0,2,o_1,3,o_3,4,o_5,o_6,10,o_7,o_8,x,o_9,o_{10}),
 \qquad M=\{08,56,79\}.
 \]
-Q contains 12 core vertices and 9 ordinary vertices, while M={08,56,79} has six core endpoints; hence Q together with M occupies 12 core plus 9 ordinary vertices, 21 total. The ordinary C4 and C16 contribute 20 further ordinary vertices, so Q, M, C4 and C16 together occupy 12 core plus 29 ordinary vertices, 41 total. The four independent five-vertex C5 satellites add another 20 vertices, giving 61 vertices in the complete positive-loss witness graph. The witness data supplied for independent recomputation are
+Q contains 6 core vertices, namely {1,2,3,4,10,x}, and 9 ordinary vertices. M={08,56,79} has six core endpoints {0,8,5,6,7,9}, disjoint from Q's core vertices. Thus Q together with M occupies 12 core plus 9 ordinary vertices, 21 total. The ordinary C4 and C16 contribute 20 further ordinary vertices, so Q, M, C4 and C16 together occupy 12 core plus 29 ordinary vertices, 41 total. The four independent five-vertex C5 satellites add another 20 vertices, giving 61 vertices in the complete positive-loss witness graph. The ordinary C4 and C16 contribute 20 further ordinary vertices, so Q, M, C4 and C16 together occupy 12 core plus 29 ordinary vertices, 41 total. The four independent five-vertex C5 satellites add another 20 vertices, giving 61 vertices in the complete positive-loss witness graph. The witness data supplied for independent recomputation are
 \[
 r=27,\quad J=14,\quad D_I=100,\quad K=1,\quad W=25/18,
 \quad f=1/100.
@@ -114,6 +114,8 @@ Claude issue #36 is valid. The R60 checker hard-coded h_T10=1 and H_T10,lower=2f
 
 - R61 checkpoint: this document.
 - R61 partial checkers and exact JSON: deposited, including C7_5x's seven actual roots and all 19 C7 deletion matchings, the C7_5x root-2 four-pool regression, and the c = 6, m = 3, g = 0 all-core physical exit certificate.
+R61 C15 count correction: Q has six core vertices {1,2,3,4,10,x} and nine ordinary vertices; M={08,56,79} contributes the other six core vertices {0,8,5,6,7,9}. Hence Q+M uses 12 core plus 9 ordinary vertices (21 total); C4+C16 add 20 ordinary vertices (41 total combined); four C5 satellites add 20 more (full graph 61).
+
 - The C7_5x checker reproduces R54 §10.3 root-to-D/h assignments for all 19 C7 rows; each D has its unique actual perfect matching. Root 2 has r=24,J=0,D_I=144,K=W=2 and four legal candidate outputs. No H>0 or rho>0 is asserted.
 - The C7_5x regression graph's stated vertex partition is 12 core + 31 ordinary clique + 20 satellite vertices = 63; checker verifies the partition count, ordinary C4/C16 cycles, and Q/matching subconfiguration, not every satellite bridge.
 - Lean partial scalar contract remains unchanged (23 public theorem axiom entries); it contains no C7 deletion-set constants and does not prove this enumeration.

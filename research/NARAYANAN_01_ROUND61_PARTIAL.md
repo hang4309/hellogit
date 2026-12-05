@@ -120,8 +120,13 @@ mixed pair gives four exits per gap, hence at least 20; an ordinary
 pair gives 40. If g>0, a gap of length at least three gives at least
 eight exits for a mixed pair. At c=6 the remaining pair must be
 ordinary-ordinary and all nine ordinary roots give 36 exits. These are
-legal non-pool outputs at ordinary singleton roots. The corresponding
-row increments are at most f_s/5, f_s/8, or f_s/9 in the stated cases.
+legal non-pool outputs at ordinary singleton roots. Applying the inherited
+complete-D loss cap 4f_s gives the corresponding per-exit increments:
+- c=5, g=0, mixed pair: at most 4f_s/20=f_s/5;
+- c=5, g=0, ordinary-ordinary pair: at most 4f_s/40=f_s/10;
+- c=5, g>0, mixed pair: at most 4f_s/8=f_s/2;
+- c=6, ordinary-ordinary pair: at most 4f_s/36=f_s/9.
+The g>0 mixed case is therefore f_s/2, not f_s/8.
 
 The supplied full regression graph has 12 core vertices, an ordinary
 clique of 31 vertices, and four independent C5 satellites (20 vertices),
