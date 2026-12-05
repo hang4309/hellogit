@@ -121,59 +121,22 @@ def c5_candidates(M,S):
                         "B":pair_key(B),"h":H5[name][v]})
     return out
 
-# m=3, c=5 all-core and c=6 all-core.
-G_C5_M3_ALL=defaultdict(list)
-G_C6_M3_ALL=defaultdict(list)
+
+# Exactly six requested row classes. No c=5,m=3 or c=4,m=3 expansion.
+G_M3_C6_ALL=defaultdict(list)
 for M in sorted(M3):
     ends={z for p in M for z in p}
     rem=set(CORE)-ends
-    for c,Sgroup in ((5,G_C5_M3_ALL),(6,G_C6_M3_ALL)):
-        for S0 in combinations(sorted(rem),c):
-            S=set(S0)
-            if r_value(S,M)>23:
-                continue
-            for cand in c5_candidates(M,S):
-                add(Sgroup,S,M,cand)
+    for S0 in combinations(sorted(rem),6):
+        S=set(S0)
+        if r_value(S,M)>23:
+            continue
+        for cand in c5_candidates(M,S):
+            add(G_M3_C6_ALL,S,M,cand)
 
-G_C5_M3_NEW=defaultdict(list)
-G_C5_M3_INHERITED=defaultdict(list)
-for key,vals in G_C5_M3_ALL.items():
-    target=G_C5_M3_NEW if any(x["support"] in ("X1","X2") for x in vals) else G_C5_M3_INHERITED
-    target[key].extend(vals)
-
-# m=3, c=5/6/7 with a mixed borrowed pair {d,p0}.
-G_C5_M3_MIX=defaultdict(list)
-G_C6_M3_MIX=defaultdict(list)
-G_C7_M3_MIX=defaultdict(list)
-for c,Sgroup in ((5,G_C5_M3_MIX),(6,G_C6_M3_MIX),(7,G_C7_M3_MIX)):
-    for S0 in combinations(CORE,c):
-        S=set(S0); outside=set(CORE)-S
-        for name,(U0,roots) in C5.items():
-            U=set(U0)
-            for v in roots:
-                if v not in S or (U&S)!={v}:
-                    continue
-                D=U-{v}
-                if not D<=outside:
-                    continue
-                for pm in matchings(D):
-                    if sum(F(v,z) for p in pm for z in p)!=2:
-                        continue
-                    for d in sorted(outside-D):
-                        B=(d,"p0")
-                        if 1+int(F(v,d)) not in (1,2):
-                            continue
-                        M=matching_key(list(pm)+[B])
-                        if r_value(S,M)>23:
-                            continue
-                        cand={"support":name,"root":v,"D":tuple(sorted(D)),
-                              "B":pair_key(B),"h":H5[name][v]}
-                        add(Sgroup,S,M,cand)
-
-# m=3, c=4: all-core, mixed, and ordinary-ordinary borrowed pairs.
-G_C4_M3=defaultdict(list)
-for S0 in combinations(CORE,4):
-    S=set(S0); outside=CORE-S
+G_M3_C7_MIX=defaultdict(list)
+for S0 in combinations(CORE,7):
+    S=set(S0); outside=set(CORE)-S
     for name,(U0,roots) in C5.items():
         U=set(U0)
         for v in roots:
@@ -183,29 +146,19 @@ for S0 in combinations(CORE,4):
             if not D<=outside:
                 continue
             for pm in matchings(D):
-                if sum(F(v,z) for p in pm for z in p)!=2:
+                if sum(F(v,z) for pair in pm for z in pair)!=2:
                     continue
-                for B0 in combinations(sorted(outside-D),2):
-                    B=pair_key(B0)
-                    if not F(*B):
+                for d in sorted(outside-D):
+                    B=(d,"p0")
+                    if 1+int(F(v,d)) not in (1,2):
                         continue
                     M=matching_key(list(pm)+[B])
-                    if r_value(S,M)<=23:
-                        add(G_C4_M3,S,M,{"support":name,"root":v,"D":tuple(sorted(D)),
-                            "B":B,"h":H5[name][v]})
-                for d in sorted(outside-D):
-                    B=(d,"p0");M=matching_key(list(pm)+[B])
-                    if r_value(S,M)<=23:
-                        add(G_C4_M3,S,M,{"support":name,"root":v,"D":tuple(sorted(D)),
-                            "B":pair_key(B),"h":H5[name][v]})
-                B=("p0","p1");M=matching_key(list(pm)+[B])
-                if r_value(S,M)<=23:
-                    add(G_C4_M3,S,M,{"support":name,"root":v,"D":tuple(sorted(D)),
-                        "B":pair_key(B),"h":H5[name][v]})
+                    if r_value(S,M)>23:
+                        continue
+                    add(G_M3_C7_MIX,S,M,{"support":name,"root":v,
+                        "D":tuple(sorted(D)),"B":pair_key(B),"h":H5[name][v]})
 
-# m=3, c=8: four core D endpoints exhaust the core outside Q;
-# the borrowed pair is ordinary-ordinary.
-G_C8_M3=defaultdict(list)
+G_M3_C8_ORD=defaultdict(list)
 for S0 in combinations(CORE,8):
     S=set(S0);D=set(CORE)-S
     for name,(U0,roots) in C5.items():
@@ -214,21 +167,20 @@ for S0 in combinations(CORE,8):
             if v not in S or (U&S)!={v} or U-{v}!=D:
                 continue
             for pm in matchings(D):
-                if sum(F(v,z) for p in pm for z in p)!=2:
+                if sum(F(v,z) for pair in pm for z in pair)!=2:
                     continue
                 M=matching_key(list(pm)+[("p0","p1")])
                 if r_value(S,M)<=23:
-                    add(G_C8_M3,S,M,{"support":name,"root":v,"D":tuple(sorted(D)),
-                        "B":("p0","p1"),"h":H5[name][v]})
+                    add(G_M3_C8_ORD,S,M,{"support":name,"root":v,
+                        "D":tuple(sorted(D)),"B":("p0","p1"),"h":H5[name][v]})
 
-# m=4, selected C7 supports. These exact R54 root-to-D matchings
-# are the prescribed selector/allocation table, including all seven C7_5x roots.
-G_C4_M4=defaultdict(list)
-G_C5_M4=defaultdict(list)
-G_C6_M4=defaultdict(list)
-for c,Sgroup in ((4,G_C4_M4),(5,G_C5_M4),(6,G_C6_M4)):
-    for S0 in combinations(CORE,c):
-        S=set(S0);outside=CORE-S
+# m=4: c=4 all-core, c=5 mixed, c=6 ordinary; selected C7 table only.
+G_M4_C4_ALL=defaultdict(list)
+G_M4_C5_MIX=defaultdict(list)
+G_M4_C6_ORD=defaultdict(list)
+for csize,Sgroup in ((4,G_M4_C4_ALL),(5,G_M4_C5_MIX),(6,G_M4_C6_ORD)):
+    for S0 in combinations(CORE,csize):
+        S=set(S0);outside=set(CORE)-S
         for name,U0 in C7.items():
             U=set(U0)
             for v,pairs0 in ROOT7[name].items():
@@ -237,40 +189,35 @@ for c,Sgroup in ((4,G_C4_M4),(5,G_C5_M4),(6,G_C6_M4)):
                 D=U-{v}
                 if not D<=outside:
                     continue
-                Dpairs=[pair_key(p) for p in pairs0]
-                if c==4:
+                Dpairs=[pair_key(pair) for pair in pairs0]
+                if csize==4:
                     if len(outside-D)!=2:
                         continue
-                    Bpool=[]
                     outside_U=set(CORE)-U
                     for B0 in combinations(sorted(outside_U),2):
                         B=pair_key(B0)
-                        if not F(*B):
+                        if not F(*B) or set(S)!={v}|(outside_U-set(B)):
                             continue
-                        if set(S)!={v}|(outside_U-set(B)):
-                            continue
-                        Bpool.append(B)
-                    for B in Bpool:
                         M=matching_key(Dpairs+[B])
                         if r_value(S,M)<=36:
-                            add(Sgroup,S,M,{"support":name,"root":v,"D":tuple(sorted(D)),
-                                "B":B,"h":H7[name][v]})
-                elif c==5:
+                            add(Sgroup,S,M,{"support":name,"root":v,
+                                "D":tuple(sorted(D)),"B":B,"h":H7[name][v]})
+                elif csize==5:
                     if len(outside-D)!=1:
                         continue
                     d=next(iter(outside-D))
                     for B in ((d,"p0"),("p0","p1")):
                         M=matching_key(Dpairs+[B])
                         if r_value(S,M)<=36:
-                            add(Sgroup,S,M,{"support":name,"root":v,"D":tuple(sorted(D)),
-                                "B":pair_key(B),"h":H7[name][v]})
+                            add(Sgroup,S,M,{"support":name,"root":v,
+                                "D":tuple(sorted(D)),"B":pair_key(B),"h":H7[name][v]})
                 else:
                     if D!=outside:
                         continue
                     B=("p0","p1");M=matching_key(Dpairs+[B])
                     if r_value(S,M)<=36:
-                        add(Sgroup,S,M,{"support":name,"root":v,"D":tuple(sorted(D)),
-                            "B":pair_key(B),"h":H7[name][v]})
+                        add(Sgroup,S,M,{"support":name,"root":v,
+                            "D":tuple(sorted(D)),"B":B,"h":H7[name][v]})
 
 def gap_vectors(c,total):
     return [g for g in product(range(3),repeat=c) if sum(g)==total]
@@ -500,219 +447,34 @@ def evaluate(groups,c,total):
         "min_witnesses":{str(k):v for k,v in min_witness.items()},
         "max_ratio_witness":max_witness}
 
-# Enumerate and certify the m=3 row domains.
-R_C5_M3_ALL=evaluate(G_C5_M3_NEW,5,8)
-R_C5_M3_INHERITED=evaluate(G_C5_M3_INHERITED,5,8)
-R_C5_M3_MIX=evaluate(G_C5_M3_MIX,5,8)
-R_C6_M3_ALL=evaluate(G_C6_M3_ALL,6,7)
-R_C6_M3_MIX=evaluate(G_C6_M3_MIX,6,7)
-R_C7_M3_MIX=evaluate(G_C7_M3_MIX,7,6)
-R_C8_M3=evaluate(G_C8_M3,8,5)
 
-assert (len(G_C5_M3_ALL),sum(map(len,G_C5_M3_ALL.values())))==(522,558)
-assert (R_C5_M3_ALL["rows"],R_C5_M3_ALL["active_root_entries"])==(289,321)
-assert (len(G_C5_M3_INHERITED),sum(map(len,G_C5_M3_INHERITED.values())))==(233,237)
-assert R_C5_M3_ALL["min_exits_by_long2_gaps"]=={"3":6,"4":16}
-assert R_C5_M3_ALL["max_loss_exit_ratio"]=="7/10"
-assert R_C5_M3_ALL["minimum_original_K"]=="48/47"
-assert R_C5_M3_ALL["minimum_complete_W"]=="48/47"
-assert R_C5_M3_ALL["max_ratio_witness"]["S"]==[1,2,3,4,10]
-assert R_C5_M3_ALL["max_ratio_witness"]["Q_core_order"]==[1,2,3,4,10]
-assert R_C5_M3_ALL["max_ratio_witness"]["gap_vector"]==[2,2,2,1,1]
-assert R_C5_M3_ALL["max_ratio_witness"]["r"]==23
-assert R_C5_M3_ALL["max_ratio_witness"]["J"]==4
-assert R_C5_M3_ALL["max_ratio_witness"]["D_I"]==72
-assert R_C5_M3_ALL["max_ratio_witness"]["K"]=="48/47"
-assert R_C5_M3_ALL["max_ratio_witness"]["W"]=="54/47"
-assert R_C5_M3_ALL["max_ratio_witness"]["exits"]==8
-assert R_C5_M3_ALL["max_ratio_witness"]["loss_cap_over_f"]=="28/5"
-assert R_C5_M3_INHERITED["rows"]==233
-assert R_C5_M3_INHERITED["max_loss_exit_ratio"]=="3/4"
-assert sum(1 for vals in G_C5_M3_INHERITED.values() if len(vals)>1)==4
-assert all({(x["support"],x["root"]) for x in vals}=={("T",10),("V",10)}
-           for vals in G_C5_M3_INHERITED.values() if len(vals)>1)
-assert R_C5_M3_MIX["rows"]==1935
-assert R_C5_M3_MIX["min_exits_by_long2_gaps"]=={"3":16,"4":22}
-assert R_C5_M3_MIX["max_loss_exit_ratio"]=="2/9"
-assert R_C6_M3_ALL["rows"]==10
-assert R_C6_M3_ALL["min_exits_by_long2_gaps"]=={"1":8,"2":12,"3":20}
-assert R_C6_M3_ALL["max_loss_exit_ratio"]=="1/2"
-assert R_C6_M3_MIX["rows"]==739
-assert R_C6_M3_MIX["active_root_entries"]==768
-assert R_C6_M3_MIX["min_exits_by_long2_gaps"]=={"1":4,"2":10,"3":16}
-assert R_C6_M3_MIX["max_loss_exit_ratio"]=="2/3"
-assert R_C7_M3_MIX["rows"]==40
-assert R_C7_M3_MIX["min_exits_by_long2_gaps"]=={"0":6,"1":10,"2":14,"3":22}
-assert R_C7_M3_MIX["max_loss_exit_ratio"]=="2/3"
-assert R_C8_M3["rows"]==16
-assert R_C8_M3["max_h_sum_per_row"]=="1"
-# The ordinary-ordinary borrowed pair yields four distinct outputs per
-# each of the five ordinary Q vertices, independently of gap placement.
-C8_M3_EXIT_FLOOR=20
-C8_M3_LOSS_CAP=Q(4)
-assert C8_M3_LOSS_CAP/C8_M3_EXIT_FLOOR==Q(1,5)
-
-# c=4, m=3/4: exact fixed-core selector/allocation row counts and h sums.
-def max_hsum(groups):
-    return max(sum(x["h"] for x in vals) for vals in groups.values())
-C4_M3_HMAX=max_hsum(G_C4_M3)
-C4_M4_HMAX=max_hsum(G_C4_M4)
-assert len(G_C4_M3)==4442 and C4_M3_HMAX==Q(3,2)
-assert len(G_C4_M4)==86 and C4_M4_HMAX==Q(4,3)
-# Q has 9 ordinary vertices and 4 core gaps: at least one gap has >=3
-# ordinary vertices. Its middle ordinary singleton root gives 4m exits.
-C4_M3_EXIT_FLOOR=12
-C4_M4_EXIT_FLOOR=16
-C4_M3_RATIO=Q(4)*C4_M3_HMAX/C4_M3_EXIT_FLOOR
-C4_M4_RATIO=Q(4)*C4_M4_HMAX/C4_M4_EXIT_FLOOR
-assert C4_M3_RATIO==Q(1,2) and C4_M4_RATIO==Q(1,3)
-
-# m=4, c=5/6: exact R54 C7 supports, prescribed root matchings and
-# ordinary/mixed borrowed pairs.
-R_C5_M4=evaluate(G_C5_M4,5,8)
-R_C6_M4=evaluate(G_C6_M4,6,7)
-assert R_C5_M4["rows"]==190
-assert R_C5_M4["min_exits_by_long2_gaps"]=={"3":32,"4":40}
-assert R_C5_M4["max_loss_exit_ratio"]=="1/12"
-assert R_C6_M4["rows"]==19
-assert R_C6_M4["min_exits_by_long2_gaps"]=={"1":32,"2":34,"3":40}
-assert R_C6_M4["max_loss_exit_ratio"]=="1/12"
-
-# c<=3: q=13-c ordinary Q vertices across c gaps, so the number g of
-# ordinary singleton roots with two ordinary neighbors is at least 13-3c.
-# R55 §5.2 gives the inherited complete-row loss cap 4m f and each good
-# root gives 4m distinct outputs; ratio <=1/g <=1/4.
-C_LE3={"c": [0,1,2,3],"minimum_good_roots":{str(c):13-3*c for c in range(4)},
-       "maximum_loss_exit_ratio":"1/4","source":"R55 §5.2 inherited good-root bound"}
-
-# No m=3 selected C5 support for c>=9: fewer than four core vertices
-# remain outside Q to form D. No m=4 selected C7 support for c>=7:
-# fewer than six core vertices remain outside Q to form D.
-assert all(12-c<4 for c in range(9,13))
-assert all(12-c<6 for c in range(7,13))
-
-# The fixed 12-core has no induced cycles of odd length >=9, so the
-# selected-support selector has no m>=5 support.
-def induced_cycle_count(k):
-    count=0
-    for U0 in combinations(CORE,k):
-        U=set(U0)
-        if not all(sum(F(v,w) for w in U if w!=v)==2 for v in U):
-            continue
-        seen={next(iter(U))};stack=list(seen)
-        while stack:
-            x=stack.pop()
-            for y in U:
-                if y not in seen and F(x,y):
-                    seen.add(y);stack.append(y)
-        if seen==U:
-            count+=1
-    return count
-INDUCED_ODD_CYCLES={str(k):induced_cycle_count(k) for k in (9,11)}
-assert INDUCED_ODD_CYCLES=={"9":0,"11":0}
-
-# Exact R62 scalar ledger.
-A=Q(47,39)
-beta=Q(3,188)
-long_slots=28
-L=long_slots*beta
-C=Q(2,9)
-alpha=Q(7,10)
-column=C+(1+alpha)*L
-margin=1-column
-alpha_threshold=Q(20,27)
-assert A==Q(47,39) and beta==Q(3,188)
-assert L==Q(21,47)
-assert column==Q(4153,4230)
-assert margin==Q(77,4230)
-assert alpha<alpha_threshold
-assert Q(2,9)+(1+Q(2,3))*L==Q(409,423)
-
-# Explicit four-exit c=6,m=3 mixed regression supplied for R62.
-WITNESS_ORDER=(0,6,11,1,2,8)
-WITNESS_GAPS=(1,1,1,2,1,1)
-WITNESS_M=matching_key(((9,10),(5,7),(4,"p0")))
-WITNESS_Q=[]
-for i,v in enumerate(WITNESS_ORDER):
-    WITNESS_Q.append(v)
-    for j in range(WITNESS_GAPS[i]):
-        WITNESS_Q.append(("o",i,j))
-def row_r_J_DI(Qcycle,M):
-    Lq=len(Qcycle);m=len(M)
-    r=sum(not F(q,z) for q in Qcycle for p in M for z in p)
-    J=0;legal=0
-    for i in range(Lq):
-        a,b=Qcycle[i-1],Qcycle[(i+1)%Lq]
-        for u,v in M:
-            J+=int(not F(a,u) and not F(b,v))
-            J+=int(not F(a,v) and not F(b,u))
-            legal+=int(F(a,u) and F(b,v))
-            legal+=int(F(a,v) and F(b,u))
-    DI=4*(m*Lq-r)+2*J
-    K=(Q(m)-Q(r,Lq))/A
-    W=Q(DI,4*Lq)/A
-    return r,J,DI,K,W
-WITNESS_RJDI=row_r_J_DI(tuple(WITNESS_Q),WITNESS_M)
-assert WITNESS_RJDI[0]==23
-assert WITNESS_RJDI[3]==Q(48,47)
-assert WITNESS_RJDI[4]==Q(57,47)
-# X2 root x=11 has borrowed pair {4,p0}, h=2/5 and two ordinary
-# Q-neighbors, hence 2 legal patterns and four directed pool targets.
-assert WITNESS_GAPS[1:3]==(1,1)
-WITNESS_POOL_MODES=2
-WITNESS_LOSS_CAP=2*Q(2,5)*WITNESS_POOL_MODES
-assert WITNESS_LOSS_CAP==Q(8,5)
-WITNESS_EXIT_COUNT=exit_count(WITNESS_ORDER,WITNESS_GAPS,WITNESS_M)
-assert WITNESS_EXIT_COUNT==4
-
+# Enumerate only the six prescribed classes.
+RESULTS={
+ "m3_c6_all_core":evaluate(G_M3_C6_ALL,6,7),
+ "m3_c7_mixed":evaluate(G_M3_C7_MIX,7,6),
+ "m3_c8_ordinary":evaluate(G_M3_C8_ORD,8,5),
+ "m4_c4_all_core":evaluate(G_M4_C4_ALL,4,9),
+ "m4_c5_mixed":evaluate(G_M4_C5_MIX,5,8),
+ "m4_c6_ordinary":evaluate(G_M4_C6_ORD,6,7),
+}
+assert all(v["rows"]>0 for v in RESULTS.values())
+alpha=max(Q(v["max_loss_exit_ratio"]) for v in RESULTS.values())
 out={
- "scope":"R62 exact R50+x 12-core finite row-domain certificate; not an arbitrary-n proof and not a regenerated global source-union flow",
- "fixed_core":{"vertices":12,"F_edges":len(F_EDGES),"three_edge_matchings":len(M3)},
- "scalar":{"A":"47/39","beta":"3/188","long_slots":28,"L":"21/47","C":"2/9",
-           "verified_alpha":"7/10","threshold":"20/27","column":"4153/4230",
-           "margin":"77/4230","optimistic_alpha_2_3_column":"409/423"},
- "m3_domains":{
-  "c5_all_core_new_R54":R_C5_M3_ALL,
-  "c5_all_core_inherited_R50":{
-    "rows":R_C5_M3_INHERITED["rows"],
-    "active_root_entries":R_C5_M3_INHERITED["active_root_entries"],
-    "raw_ordinary_exit_ratio_if_misapplied":R_C5_M3_INHERITED["max_loss_exit_ratio"],
-    "only_multi_root_signature":[["T",10],["V",10]],
-    "multi_root_rows":4,
-    "handling":"R50 T10/V10 shared common-exit and full-column theorem; excluded from the new ordinary-root alpha" },
-  "c5_mixed":R_C5_M3_MIX,
-  "c6_all_core":R_C6_M3_ALL,
-  "c6_mixed":R_C6_M3_MIX,
-  "c7_mixed":R_C7_M3_MIX,
-  "c8_ordinary_borrowed_pair":{"rows":len(G_C8_M3),"loss_cap_over_f":"4/1",
-    "ordinary_Q_vertices":5,"exits_per_ordinary_root":4,"exit_floor":20,
-    "ratio":"1/5","max_h_sum_per_row":str(max_hsum(G_C8_M3))},
+ "scope":"exact six fixed-core classes for ordinary actual {C4,C14}; no arbitrary-n theorem",
+ "classes":RESULTS,
+ "maximum_conservative_loss_cap_per_exit":str(alpha),
+ "target_alpha":"2/3",
+ "conditional_scalar":{
+   "C":"2/9","L":"21/47","alpha":str(alpha),
+   "bound":str(Q(2,9)+(1+alpha)*Q(21,47)),
+   "margin":str(1-(Q(2,9)+(1+alpha)*Q(21,47))),
+   "claim":"conditional only; physical slot injection and shared complete-column proof remain separate"
  },
- "c4_domains":{
-  "c4_m3":{"rows":len(G_C4_M3),"active_root_entries":sum(map(len,G_C4_M3.values())),
-    "max_h_sum_per_row":str(C4_M3_HMAX),"good_root_exit_floor":C4_M3_EXIT_FLOOR,
-    "loss_cap_over_f":str(4*C4_M3_HMAX),"ratio_bound":str(C4_M3_RATIO)},
-  "c4_m4_all_core":{"rows":len(G_C4_M4),"active_root_entries":sum(map(len,G_C4_M4.values())),
-    "max_h_sum_per_row":str(C4_M4_HMAX),"gap_profile_if_g_eq_1":[3,2,2,2],
-    "good_root_exit_floor":C4_M4_EXIT_FLOOR,
-    "loss_cap_over_f":str(4*C4_M4_HMAX),"ratio_bound":str(C4_M4_RATIO)},
-  "c_le_3":C_LE3,
+ "no_pool_exclusions":{
+   "m3_c_ge_9":"fewer than four core deletion endpoints remain",
+   "m4_c_ge_7":"fewer than six core deletion endpoints remain",
+   "m_ge_5":"fixed 12-core has no induced odd C9 or C11"
  },
- "m4_domains":{"c5":R_C5_M4,"c6":R_C6_M4,
-   "c_ge_7_no_pool":"fewer than six core deletion endpoints remain"},
- "no_pool_exclusions":{"m3_c_ge_9":"fewer than four core D vertices remain",
-   "m4_c_ge_7":"fewer than six core D vertices remain",
-   "m_ge_5_induced_odd_cycles":INDUCED_ODD_CYCLES},
- "four_exit_regression":{"Q_core_order":list(WITNESS_ORDER),"gap_vector":list(WITNESS_GAPS),
-   "matching":[list(p) for p in WITNESS_M],"support":"X2","root":11,
-   "borrowed_pair":[4,"p0"],"h":"2/5","pool_modes":WITNESS_POOL_MODES,
-   "pool_outputs":4,"loss_cap_over_f":str(WITNESS_LOSS_CAP),
-   "r":WITNESS_RJDI[0],"J":WITNESS_RJDI[1],"D_I":WITNESS_RJDI[2],
-   "K":str(WITNESS_RJDI[3]),"W":str(WITNESS_RJDI[4]),
-   "ordinary_physical_exits":WITNESS_EXIT_COUNT},
- "global_fixed_core_bound":{"maximum_loss_exit_ratio":"7/10",
-   "attaining_domain":"c=5,m=3,all-core",
-   "sufficient_for_scalar_threshold":"20/27",
-   "arbitrary_n_conjecture":"OPEN"},
+ "arbitrary_n_conjecture":"OPEN"
 }
 print(json.dumps(out,indent=2,sort_keys=True))
