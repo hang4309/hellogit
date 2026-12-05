@@ -1,0 +1,90 @@
+name: Narayanan round 60 e18 ordinary C4 complete columns
+
+on:
+  push:
+    branches: [narayanan-01-20261201]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  r60-e18-complete:
+    if: github.ref == 'refs/heads/narayanan-01-20261201'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Record exact R60 sources and frozen Lake input
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          sha256sum audit/narayanan01/round60/check_e18.py audit/narayanan01/round60/e18_output.json Narayanan60OrdinaryC4.lean audit/narayanan01/round60/AXIOMS.lean audit/narayanan01/round60/verify_axioms.py lakefile.lean
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+
+      - name: Execute exact committed R60 checker and byte-compare output
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/narayanan-r60
+          python3 --version | tee /tmp/narayanan-r60/python-version.txt
+          sha256sum audit/narayanan01/round60/check_e18.py | tee /tmp/narayanan-r60/script.sha256
+          python3 audit/narayanan01/round60/check_e18.py > /tmp/narayanan-r60/e18_output.json 2> /tmp/narayanan-r60/symbolic_stderr.log
+          if ! cmp --silent /tmp/narayanan-r60/e18_output.json audit/narayanan01/round60/e18_output.json; then
+            diff -u audit/narayanan01/round60/e18_output.json /tmp/narayanan-r60/e18_output.json > /tmp/narayanan-r60/e18_output.diff || true
+            cat /tmp/narayanan-r60/e18_output.diff
+            exit 1
+          fi
+          test ! -s /tmp/narayanan-r60/symbolic_stderr.log
+          sha256sum /tmp/narayanan-r60/e18_output.json
+
+      - uses: leanprover/lean-action@v1
+        with:
+          build: true
+          build-args: Narayanan54SharedCoreC4
+          test: false
+          lint: false
+          use-mathlib-cache: true
+
+      - name: Negative-test placeholder, compiler failure, and axiom rejection; compile R60
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/narayanan-r60
+          printf 'theorem sorry_probe : True := by exact sorry\n' > /tmp/narayanan-r60/sorry_probe.lean
+          if ! grep -nE '\b(sorry|admit)\b' /tmp/narayanan-r60/sorry_probe.lean; then
+            echo 'The sorry/admit gate failed its positive self-test' >&2
+            exit 1
+          fi
+          if grep -nE '\b(sorry|admit)\b' Narayanan60OrdinaryC4.lean; then
+            echo 'Forbidden placeholder found in R60 source' >&2
+            exit 1
+          fi
+          printf 'theorem compile_probe : True := by exact missing_identifier\n' > /tmp/narayanan-r60/compile_probe.lean
+          if lake env lean /tmp/narayanan-r60/compile_probe.lean 2>&1 | tee /tmp/narayanan-r60/compile_probe.log; then
+            echo 'A deliberately invalid Lean source unexpectedly compiled' >&2
+            exit 1
+          fi
+          python3 - <<'PY' > /tmp/narayanan-r60/axiom_reject_probe.log
+          for i in range(29):
+              print(f'theorem probe_{i} axioms: [sorryAx]')
+          PY
+          if python3 audit/narayanan01/round60/verify_axioms.py /tmp/narayanan-r60/axiom_reject_probe.log > /tmp/narayanan-r60/axiom_reject_probe.json; then
+            echo 'A synthetic sorryAx dependency was unexpectedly accepted' >&2
+            exit 1
+          fi
+          mkdir -p .lake/build/lib/lean
+          lake env lean -o .lake/build/lib/lean/Narayanan60OrdinaryC4.olean Narayanan60OrdinaryC4.lean 2>&1 | tee /tmp/narayanan-r60/r60-lean-compile.log
+          lake env lean audit/narayanan01/round60/AXIOMS.lean 2>&1 | tee /tmp/narayanan-r60/axioms.log
+          python3 audit/narayanan01/round60/verify_axioms.py /tmp/narayanan-r60/axioms.log | tee /tmp/narayanan-r60/axioms.json
+          sha256sum Narayanan60OrdinaryC4.lean | tee /tmp/narayanan-r60/lean-source.sha256
+          sha256sum lakefile.lean | tee /tmp/narayanan-r60/lakefile.sha256
+
+      - name: Preserve exact R60 execution evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: narayanan-r60-e18-complete
+          path: /tmp/narayanan-r60
