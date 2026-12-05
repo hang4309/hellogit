@@ -162,22 +162,23 @@ per exit is at most
 
 ### 3.2 \(c=8,m=3\)
 
-The Q core uses eight vertices, leaving four core endpoints in the
-matching. The pool deletion uses the two core-core pairs on those
-four vertices; the remaining pair is ordinary-ordinary. There is one
-active deletion matching. All nine ordinary roots can borrow the
-ordinary pair, giving 36 outputs. Thus
+A positive-loss pool deletion requires two core-core pairs on
+the four core vertices outside Q. If the matching does not contain
+those four endpoints, there is no active deletion and no loss. When
+the deletion exists, the remaining matching pair is ordinary-ordinary.
+There is one active deletion matching. All nine ordinary roots can
+borrow the ordinary pair, giving 36 outputs. Thus
 \[
 \ell_s\le4f_s,\qquad
 \text{increment per exit}\le f_s/9.
-\]
+]
 
 ### 3.3 \(c=7,m=3\)
 
-The matching has five core endpoints and one ordinary endpoint.
-A pool deletion must use the two core-core pairs, leaving the unique
-mixed pair. Hence there is one active deletion matching and
-\(\ell_s\le4f_s\).
+A pool deletion must use two core-core pairs. The third matching
+pair need not be mixed: one of the five core vertices outside Q may
+be absent from the matching, leaving an ordinary-ordinary third pair.
+There is one active deletion matching and \(\ell_s\le4f_s\).
 
 If \(g\ge1\), the 12 outputs from one good ordinary root give
 increment at most \(f_s/3\).
@@ -185,10 +186,13 @@ increment at most \(f_s/3\).
 If \(g=0\), the ten ordinary vertices lie in seven cyclic gaps, each
 of length at most two. At least three gaps have length two, giving
 six ordinary roots with one core and one ordinary cyclic neighbor.
-For each root, attach the core neighbor to the ordinary endpoint of
-the mixed pair and the ordinary neighbor to its core endpoint; retain
-both directions. This gives 12 distinct non-pool outputs and again
-increment at most \(f_s/3\).
+For a mixed third pair, attach the core neighbor to its ordinary
+endpoint and the ordinary neighbor to its core endpoint; both
+directions are legal. This gives 12 distinct non-pool outputs and
+increment at most \(f_s/3\). If the third pair is ordinary-ordinary,
+every one of the ten ordinary roots can borrow it with both
+attachment patterns and both directions, giving 40 outputs and
+increment at most \(f_s/10\).
 
 ### 3.4 \(c=6,m=3\), fewer than three core-core matching pairs
 
@@ -234,18 +238,23 @@ patterns and both directions are legal at every such root, giving
 \frac{(136/7)f_s}{44}=\frac{34}{77}f_s<\frac23f_s.
 \]
 
-### 3.7 \(c\ge6,m\ge5\), or \(c\ge7,m=4\)
+### 3.7 \(c\ge9,m=3\); \(c\ge6,m\ge5\); or \(c\ge7,m=4\)
 
 There is no pool loss in these cases. Every selected support of
-matching size \(m\) has odd length \(2m-1\) and, being an induced
-cycle of length at least five, cannot contain an ordinary vertex:
-an ordinary vertex is F-adjacent to every other vertex and would
-have induced degree greater than two. Thus the support must be
-all-core and requires \(2m-2\) core vertices outside Q. For
-\(m\ge5\) this requires at least eight; for \(m=4,c\ge7\) it
-requires six. But Q leaves at most six core vertices when \(c\ge6\),
-and at most five when \(c\ge7\). Hence no such selected support
-can occur.
+matching size \(m\) is an induced core cycle of length \(2m-1\):
+it cannot contain an ordinary vertex, since an ordinary vertex is
+F-adjacent to every other vertex and would have induced degree
+greater than two. Its \(2m-2\) non-root vertices must therefore be
+core matching endpoints outside Q. For \(c\ge9,m=3\), Q leaves
+at most three core vertices, fewer than the four endpoints needed.
+For \(m\ge5,c\ge6\), at least eight endpoints are needed but Q
+leaves at most six. For \(m=4,c\ge7\), six endpoints are needed
+but Q leaves at most five. Hence no selected support can occur.
+
+The case list is exhaustive for \(m\ge3\): \(c\le5\);
+\(c=6\) with \(m=3\) or \(4\); \(c=7\) with \(m=3\); \(c=8,m=3\);
+and the no-pool cases of section 3.7. In particular \(c\ge9,m=3\)
+is explicitly excluded by the four-endpoint requirement.
 
 Combining all cases, every affected long old row has one combined
 loss and a legal restoring distribution with
@@ -265,9 +274,9 @@ of size 53. Use four actual directed ordinary C5 satellites
 vertices), and the old source
 \[
 \begin{aligned}
-Q={}&(1,o_0,2,o_1,o_2,3,o_3,o_4,6,\\
-& o_5,o_6,7,o_7,o_8,x,o_9,o_{10}),\\
-M={}&\{08,45,9\,10\}.
+Q={}&(1,o_0,2,o_1,o_2,3,o_3,o_4,4,\\
+& o_5,o_6,10,o_7,o_8,x,o_9,o_{10}),\\
+M={}&\{08,56,79\}.
 \end{aligned}
 \]
 These pieces partition all 65 vertices: Q has six core and eleven
@@ -275,34 +284,43 @@ ordinary vertices, M has six core vertices, the two even circles
 have 22 ordinary vertices, and the four satellites have 20 ordinary
 vertices. The Q gaps are \((1,2,2,2,2,2)\), so \(g=0\).
 
-The selected support
+The selected support is
 \[
-X_1=(4,5,x,10,9)
+T=(0,8,7,9,10),
 \]
-has root \(x=11\), deletion pairs \(D=\{45,9\,10\}\), and borrowed
-pair \(08\). Root \(x\) has matching degree three, sees endpoint 0
-of the borrowed pair, and its two Q-neighbors are ordinary
-(\(o_8,o_9\)). Both attachment patterns and both directions are
-actual legal outputs to the X1 pool. R51 allocates \(1/5\) of the
-new X1 source to this root, so its demand is positive; the old row
-itself contributes four positive edges to that pool. Therefore
-\(\rho_{X_1}>0\) and this row has genuine positive loss.
+with root \(10\), deletion pairs \(D=\{08,79\}\), and borrowed
+pair \(56\). Root \(10\) has matching degree three and sees endpoint
+6 of the borrowed pair. Its two Q-neighbors are ordinary
+(\(o_6,o_7\)), so both attachment patterns and both directions
+are legal, giving four distinct actual T10 pool targets. The
+unchanged R50/R51 allocation gives \(h_t=1\) at each T10 pool.
+The two old directed Q rows (the two orientations, counted
+separately) each contribute \(f_s\) to every one of these physical
+pools. Thus \(H_t\ge2f_s>0\), and the exact pool withdrawal is
+\[
+\rho_t=\frac{\max(0,H_t+h_t-1)}{H_t}=1.
+\]
+This is the strict positivity step; \(H_t>0\) and \(h_t>0\)
+alone would not imply it.
 
 The complete old-row arithmetic, recomputed from the literal F-edge
 set, is
 \[
-r=23,\quad J=5,\quad D_I=122,\quad
+r=27,\quad J=5,\quad D_I=106,\quad
 A=\frac{61}{51},\quad
-K=\frac{84}{61}>1,\quad W=\frac32,
+K=\frac{72}{61}>1,\quad W=\frac{159}{122},
 \]
 \[
-\beta_Q=\frac3{244},\qquad f_s=\frac1{122}.
+\beta_Q=\frac3{244},\qquad f_s=\frac1{106}.
 \]
-The four old pool edges have total pre-withdrawal mass \(4f_s=2/61\);
-the actual withdrawal is positive and no larger than this amount.
+The four actual T10 pool withdrawals total
+\[
+\ell_s=4f_s=\frac2{53}>0.
+\]
 The exact checker independently verifies the Q cycle, core partition,
-root degree, selected support, both attachment patterns, \(r,J,D_I,K,W\),
-and the positive-loss incidence.
+root degree, selected T support, both attachment patterns, the four
+actual pool outputs, \(h_t=1\), \(H_t\ge2f_s\), \(\rho_t=1\), and
+\(r,J,D_I,K,W\).
 
 ## 5. Complete physical ordinary-column capacity
 
