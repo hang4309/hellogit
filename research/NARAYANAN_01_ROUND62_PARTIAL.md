@@ -1,6 +1,8 @@
-# Narayanan R62 partial result — c=5,m=3 all-core, new R54 channels, exact 7/10 cap ratio
+# Historical R62 partial snapshot — pre-#40, not an executablely verified result
 
 Date: 2026-12-05 (UTC+8). Fixed R50+x 12-core only. This is not an arbitrary-n theorem.
+
+> **Audit status (2026-12-05):** This file is a preserved pre-#40 snapshot, not a sealed certificate. Claude issue #40 correctly identified that the checker never completed at the cited HEAD, so the numeric enumeration claims in §§5 and later are **unverified** until regenerated from the repaired checker and committed JSON. In particular, 7/10 is only a candidate conservative loss-cap/exit ratio, not an actual positive-loss lower bound or a global maximum. The length-one-gap exit rule in §§1 and 4 is superseded: the I-splice does not require the old endpoints to be an F-edge. The exact replacement witness is in [ROUND62_C4_C14_CHECKPOINT.md](NARAYANAN_01_ROUND62_C4_C14_CHECKPOINT.md). Do not cite this snapshot's counts or ratios as verified evidence.
 
 ## 1. Exact 7/10 attaining row
 
@@ -64,7 +66,7 @@ and the complete row weight
 W=\frac{72}{4\cdot13\cdot(47/39)}
 =\frac{54}{47}>1.
 \]
-Thus the original K gate is passed and the full W normalization is retained. For m=3 and Q length13, the exact integer K gate is r<=23.
+Thus the original K gate is passed and the full W normalization is retained. For m=3 and Q of length 13, the exact integer K gate is r<=23.
 
 The normalized row scale is
 \[
@@ -150,7 +152,7 @@ The strict scalar threshold follows from
 \]
 At alpha=20/27 the upper bound equals 1 exactly. The 7/10 candidate is below this threshold, but its use remains conditional on the complete row-domain and physical-slot injection proof.
 
-## 6. Conditional scalar consequence and real remaining boundary
+## 7. Conditional scalar consequence and real remaining boundary
 
 For ordinary actual {4,14}, the candidate formal long-slot ledger is
 \[
