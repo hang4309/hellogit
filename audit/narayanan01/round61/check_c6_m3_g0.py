@@ -299,11 +299,11 @@ for M in sorted(ALL_MATCHINGS):
     })
 
 assert len(rows) == 101
-single_rows = [x for x in rows if x["distinct_D_count"]==1]
-double_rows = [x for x in rows if x["distinct_D_count"]==2]
+single_rows = [x for x in rows if x["distinct_D"]==1]
+double_rows = [x for x in rows if x["distinct_D"]==2]
 assert len(single_rows)==98 and len(double_rows)==3
-assert min(x["minima"]["profile_221111"]["exit_count"] for x in single_rows)==10
-assert min(x["minima"]["profile_222210"]["exit_count"] for x in single_rows)==14
+assert min(x["minimum_exits_profile_221111"] for x in single_rows)==10
+assert min(x["minimum_exits_profile_222210"] for x in single_rows)==14
 
 expected_double = {
     ((0,8),(5,6),(7,9)): (10,16,Q(3,2),Q(6)),
@@ -312,16 +312,16 @@ expected_double = {
 }
 for x in double_rows:
     Mkey = tuple(tuple(p) for p in x["M"])
-    a = x["minima"]["profile_221111"]["exit_count"]
-    b = x["minima"]["profile_222210"]["exit_count"]
-    h = sum(Q(y["h"]) for y in x["inherited_h_by_D"])
-    cap = Q(x["complete_row_loss_cap_over_f"])
+    a = x["minimum_exits_profile_221111"]
+    b = x["minimum_exits_profile_222210"]
+    h = sum(Q(y) for y in x["inherited_h_by_D"])
+    cap = Q(x["loss_cap_over_f"])
     ea,eb,eh,ec = expected_double[Mkey]
     assert (a,b,h,cap)==(ea,eb,eh,ec)
 
 assert max_conservative_ratio == Q(2,3)
-assert min(Q(x["minimum_complete_W"]) for x in rows) == Q(37,36)
-assert min(Q(x["minimum_original_K"]) for x in rows) == 1
+assert min(Q(x["minimum_W"]) for x in rows) == Q(37,36)
+assert min(Q(x["minimum_K"]) for x in rows) == 1
 
 out = {
     "scope": "exact c=6,m=3,g=0 all-core physical exit certificate; inherited R50/R51 h table is input, not regenerated",
