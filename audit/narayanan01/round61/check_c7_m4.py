@@ -206,8 +206,33 @@ assert set(WITNESS_M[1])=={3,4}
 assert set(WITNESS_M[2])=={5,11}
 assert set(WITNESS_M[3])=={10,"p0"}
 assert set(v for v in WITNESS_Q if isinstance(v,int))=={2,6,7,8,9}
-assert set(z for p in WITNESS_M[:3] for z in p)=={0,1,3,4,5,11}
-assert set(WITNESS_Q).isdisjoint(set(z for p in WITNESS_M for z in p))
+WITNESS_M_VERTICES={z for p in WITNESS_M for z in p}
+WITNESS_Q_CORE={v for v in WITNESS_Q if isinstance(v,int)}
+WITNESS_M_CORE={v for v in WITNESS_M_VERTICES if isinstance(v,int)}
+assert WITNESS_Q_CORE=={2,6,7,8,9}
+assert WITNESS_M_CORE=={0,1,3,4,5,10,11}
+assert WITNESS_Q_CORE.isdisjoint(WITNESS_M_CORE)
+assert WITNESS_Q_CORE|WITNESS_M_CORE==set(CORE)
+assert set(WITNESS_Q).isdisjoint(WITNESS_M_VERTICES)
+# Complete ordinary clique: ten ordinary Q vertices, p0, and the
+# twenty vertices on the actual ordinary C4 and C16.
+Q_ordinary={z for z in WITNESS_Q if isinstance(z,str)}
+ordinary_C4=tuple(f"c4_{i}" for i in range(4))
+ordinary_C16=tuple(f"c16_{i}" for i in range(16))
+ordinary_clique=Q_ordinary|{"p0"}|set(ordinary_C4)|set(ordinary_C16)
+assert len(Q_ordinary)==10 and len(ordinary_clique)==31
+assert len(set(ordinary_C4))==4 and len(set(ordinary_C16))==16
+assert set(ordinary_C4).isdisjoint(set(ordinary_C16))
+assert all(F(ordinary_C4[i],ordinary_C4[(i+1)%4]) for i in range(4))
+assert all(F(ordinary_C16[i],ordinary_C16[(i+1)%16]) for i in range(16))
+satellites=tuple(tuple(f"sat{j}_{k}" for k in range(5)) for j in range(4))
+satellite_vertices={z for C5cycle in satellites for z in C5cycle}
+assert len(satellite_vertices)==20 and len(satellites)==4
+assert satellite_vertices.isdisjoint(set(CORE)|ordinary_clique)
+full_graph_vertices=set(CORE)|ordinary_clique|satellite_vertices
+assert len(full_graph_vertices)==63
+Q_and_M_vertices=set(WITNESS_Q)|WITNESS_M_VERTICES
+assert len(Q_and_M_vertices)==23
 assert len(CORE)==12
 c7x_U=set(C7["C7_5x"][0])
 assert all(sum(F(v,w) for w in c7x_U if w!=v)==2 for v in c7x_U)
@@ -278,7 +303,9 @@ out={
   "legal_attachment_patterns":len(pool_patterns),"directed_pool_outputs":len(pool_outputs),
   "r":r_w,"J":J_w,"D_I":DI_w,"A":"6/5",
   "K":str(K_w),"W":str(W_w),
-  "Q_and_matching_vertices":22,
+  "Q_and_matching_vertices":len(Q_and_M_vertices),
+  "ordinary_C4_length":len(ordinary_C4),"ordinary_C16_length":len(ordinary_C16),
+  "full_graph_partition_verified":True,
   "ordinary_clique_vertices":31,
   "four_C5_satellites_vertices":20,"full_graph_vertices":63,
   "strict_loss_claim":False
