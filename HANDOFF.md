@@ -5938,40 +5938,18 @@ reset, issue reply or promotion of the main conjecture.
 
 ---
 
-# R61 continuation checkpoint — ordinary C4 + actual C16 (2026-12-05 UTC+8)
+# R61 continuation closeout — exact R50+x ordinary C4 + actual C16
 
-The next exact boundary is R61, not R62: unchanged R50+x, original selector/allocation, all original K>=1 directions with complete W, actual physical columns, ordinary C4 plus actual directed C16, Q length 15 and nine ordinary Q vertices. Fixed conjecture and H definition are unchanged; arbitrary-n remains OPEN.
+This section supersedes the earlier pending R61 checkpoint below. The durable research note is [research/NARAYANAN_01_ROUND61_CHECKPOINT.md](research/NARAYANAN_01_ROUND61_CHECKPOINT.md), and the expanded proof record is [research/NARAYANAN_01_ROUND61_PARTIAL.md](research/NARAYANAN_01_ROUND61_PARTIAL.md).
 
-The durable checkpoint is [research/NARAYANAN_01_ROUND61_CHECKPOINT.md](research/NARAYANAN_01_ROUND61_CHECKPOINT.md). It records the prior-window independent audit data and, crucially, distinguishes checked analytic inputs from evidence not yet deposited. The R61 checker, Lean module and CI have NOT yet been deposited or run. Do not describe the C4+C16 auxiliary result as closed.
+The first unclosed c=6,m=3,g=0 all-core physical-exit obligation is now covered by `audit/narayanan01/round61/check_c6_m3_g0.py` and `c6_m3_g0_output.json`. It enumerates 455 actual three-edge matchings, yielding 98 single-D and 3 double-D matching rows under the six permitted support/root types and r<=27. It checks all 120 core cyclic orders and both gap profiles, using actual F incidences and physical ordinary-root exits. It verifies minimum K=1, minimum complete W=37/36, single-D minima 10/14, and double-D minima 10/16, 12/16, 12/16. This is 101 matching rows, not 98 six-subsets. Length-one gaps use two core neighbors attached to the same actual borrowed pair in both patterns and both directions. Length-two roots are handled separately and each needs one actual crossing edge; the two roots need not use the same borrowed pair. A zero gap is admissible only when its direct core-core edge is in F.
 
-Conservative ordinary-column ledger only: C<=2/9, L<=4/9, and until the full-domain alpha<=3/5 claim is independently reconstructed, use alpha<=2/3. Therefore C+(1+alpha)L<=26/27, margin 1/27. The stronger 14/15 claim is withheld. Short R52 core-singleton receivers and ordinary long receivers remain physically disjoint; retain every original K>=1 direction and complete W.
+Complete-D loss budgets: single D <=4f; the T10/V10 pair has inherited h total 3/2 and complete-row loss <=6f; the other two double-D groups retain the conservative 8f cap. Thus this family has alpha<=2/3. The checker imports inherited R50/R51 h-values; it does not claim to regenerate the full allocation. The same-matching V10 channel is included in the T10/V10 complete-row cap.
 
-The first open obligation is the complete physical R61 long-row restoration ledger. Reconstruct the c=6,m=3,g=0 two-gap crossing map against the literal 21 core F-edges for all 98 relevant subsets (95 single-D, 3 double-D), including actual matching-pair coupling, distinct physical receivers, and the audited 10/16, 12/16, 12/16 double-D minima. Then verify c=7 mixed roots, c=5,m=3, c=5/6,m=4, all actual pools per complete old row (including same-matching V10), and the complete ordinary column. Do not replace physical incidences with gap counts or infer full-row loss from the T10-only positive lower bound.
+The other R61 row families are recorded in ROUND61_PARTIAL.md. Together they give conservative alpha<=2/3 for all long rows on the exact source profile. With L<=4/9 and C<=2/9, the ordinary receiver bound is 26/27. R52 short core-singleton receivers remain physically disjoint and retain their 5/36 residual reserve. The stronger 3/5 and 14/15 claims are withheld.
 
-The exact positive-loss witness recorded for this boundary is Q=(1,o0,2,o1,3,o3,4,o5,o6,10,o7,o8,x,o9,o10), M={08,56,79}, with supplied arithmetic r=27,J=14,D_I=100,K=1,W=25/18,f=1/100; four T10 pools contribute 4f=1/25 as a strict lower bound only. Recompute the literal embedding and all same-matching pools before treating this as independently sealed.
+The C15 positive-loss witness uses 12 core + 29 ordinary vertices in its Q/matching subconfiguration, plus four independent C5 satellites (20 vertices), so the full graph has 61 vertices. Its four T10 outputs prove only a strict lower bound 1/25 for complete-row loss; same-matching V10 remains included in the upper-bound accounting.
 
-Issue #36 remains valid and open; its correction is carried forward above. No issue reply/close. PR #5 remains Draft. No main/CRIM/Lakefile edits, merge, reset, or force push.
+CI correction: run 47472844985 failed only at C15 JSON fixture byte formatting; C7/M4 cmp was already exact, Lean (23 axiom entries and negative controls) and notation succeeded. The C15 fixture was regenerated with the checker's exact pretty-print format; strict cmp was not weakened. The workflow now checks C7/M4, C15, and C6/M3/G0 separately. Latest post-correction run 47474904561 is queued; do not call it green until all three jobs, byte comparisons, 23 axiom results, negative controls, notation and artifacts are inspected.
 
-
-### R61 first independent witness subcheck
-
-Added `audit/narayanan01/round61/check_c15_witness.py` and its deterministic `c15_witness_output.json`. The subchecker reconstructs the literal 21-edge fixed-core F graph, the displayed 15-cycle and matching M={08,56,79}; it recomputes r=27, J=14, 50 legal oriented patterns before direction, D_I=100, A=6/5, K=1, W=25/18, beta_Q=1/72 and f=1/100. All 15 cycle edges are verified in F. The four T10 outputs give the strict lower bound 4f=1/25.
-
-This is deliberately only a literal positive-witness arithmetic subcheck. It does NOT compute h from R50/R51, does NOT reconstruct T10/V10 pool allocation, and does NOT compute complete-row loss or the full R61 source-union table. No R61 Lean or CI claim is made. The complete c=6,m=3,g=0 physical exit ledger remains the first open obligation.
-
-
-### R61 CI fixture correction and physical-exit errata — 2026-12-05 UTC+8
-
-The R61 witness JSON fixture was regenerated from the checker's deterministic `json.dumps(indent=2, sort_keys=True)` structure. The prior fixture incorrectly put `Q_core` and `matching` arrays on single lines; the strict byte comparison is unchanged. The corrected fixture commit is `6defdb6f7c2ab18eb2b7fba6c7cf080879fdaf7c`. The subsequent checkpoint correction commit is `750bef6f99402d79cdd1103e697523673dec30a3`. A post-correction workflow run must still be inspected for both independent byte comparisons, exact Lean theorem/axiom report, negative controls, notation and artifact digests.
-
-Physical gap rule correction:
-- Length one: one ordinary root between two core Q vertices. Attach those two core neighbors to the two endpoints of the SAME actual borrowed matching pair in both legal patterns, and count both directed orientations for each pattern.
-- Length two: handle its two ordinary roots separately. At either root, one actual crossing edge from its adjacent core vertex to one endpoint of an actual matching pair suffices; the other ordinary neighbor attaches to the other endpoint automatically. The two roots do NOT need to use the same borrowed matching pair.
-- Zero gap: use only if the required core-core F edge is actually present.
-All outputs must be deduplicated as actual directed physical receiver columns, not inferred from gap multiplicity.
-
-The R61 witness subconfiguration contains 12 core + 29 ordinary vertices = 41. The four independent C5 satellites add 20 more vertices, so the full witness graph has 61 vertices. The four T10 pool outputs contribute only the strict complete-row lower bound 1/25; same-matching V10 pools remain part of the complete-row accounting.
-
-Matching-count convention: among the 455 actual three-edge matchings, the six permitted support/root types and r<=27 give 98 single-D matchings plus 3 double-D matchings, 101 qualifying matchings total. Do not call this 98 six-subsets or use the old 95/3 wording.
-
-The conservative target remains alpha<=2/3 and ordinary column <=26/27. Do not promote alpha<=3/5 or 14/15 without full-domain evidence. R52 short receivers and ordinary long receivers remain disjoint. Arbitrary-n conjecture OPEN; no R62. PR #5 stays Draft; no main/CRIM/Lakefile change; no issue reply/close.
+R61 remains the active round. Arbitrary-n conjecture OPEN. No R62. PR #5 remains Draft/open/unmerged. Issue #36 remains open and unmodified. No main/CRIM/Lakefile changes, no merge/reset/force-push.
