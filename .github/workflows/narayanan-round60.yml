@@ -81,7 +81,7 @@ jobs:
             exit 1
           fi
           python3 - <<'PY' > /tmp/narayanan-r60-lean/axiom_reject_probe.log
-          for i in range(30):
+          for i in range(31):
               print(f'theorem probe_{i} axioms: [sorryAx]')
           PY
           if python3 audit/narayanan01/round60/verify_axioms.py /tmp/narayanan-r60-lean/axiom_reject_probe.log > /tmp/narayanan-r60-lean/axiom_reject_probe.json; then
