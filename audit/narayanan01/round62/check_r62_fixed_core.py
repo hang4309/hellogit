@@ -206,11 +206,11 @@ for csize,Sgroup in ((4,G_M4_C4_ALL),(5,G_M4_C5_MIX),(6,G_M4_C6_ORD)):
                     if len(outside-D)!=1:
                         continue
                     d=next(iter(outside-D))
-                    for B in ((d,"p0"),("p0","p1")):
-                        M=matching_key(Dpairs+[B])
-                        if r_value(S,M)<=36:
-                            add(Sgroup,S,M,{"support":name,"root":v,
-                                "D":tuple(sorted(D)),"B":pair_key(B),"h":H7[name][v]})
+                    B=(d,"p0")
+                    M=matching_key(Dpairs+[B])
+                    if r_value(S,M)<=36:
+                        add(Sgroup,S,M,{"support":name,"root":v,
+                            "D":tuple(sorted(D)),"B":pair_key(B),"h":H7[name][v]})
                 else:
                     if D!=outside:
                         continue
@@ -457,7 +457,7 @@ RESULTS={
  "m4_c5_mixed":evaluate(G_M4_C5_MIX,5,8),
  "m4_c6_ordinary":evaluate(G_M4_C6_ORD,6,7),
 }
-assert all(v["rows"]>0 for v in RESULTS.values())
+assert all(v["rows"]>0 and sum(v["valid_arrangements_by_long2_gaps"].values())>0 for v in RESULTS.values())
 alpha=max(Q(v["max_loss_exit_ratio"]) for v in RESULTS.values())
 out={
  "scope":"exact six fixed-core classes for ordinary actual {C4,C14}; no arbitrary-n theorem",
