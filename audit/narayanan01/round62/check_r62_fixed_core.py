@@ -211,7 +211,7 @@ for S0 in combinations(CORE,8):
                     continue
                 M=matching_key(list(pm)+[("p0","p1")])
                 if r_value(S,M)<=23:
-                    add(G_C8_M3,S,M,{"support":name,"root":v,"D":tuple(sorted(D),
+                    add(G_C8_M3,S,M,{"support":name,"root":v,"D":tuple(sorted(D)),
                         "B":("p0","p1"),"h":H5[name][v]})
 
 # m=4, selected C7 supports. These exact R54 root-to-D matchings
@@ -314,6 +314,62 @@ def pool_modes(order,gaps,cand):
     # ordinary-ordinary borrowed pair: both patterns always legal.
     return 2
 
+def make_Q_cycle(order,gaps):
+    q=[]
+    for i,v in enumerate(order):
+        q.append(v)
+        for j in range(gaps[i]):
+            q.append(("o",i,j))
+    return tuple(q)
+
+def row_metrics(order,gaps,M):
+    q=make_Q_cycle(order,gaps)
+    L=len(q);m=len(M)
+    r=sum(not F(v,z) for v in q for p in M for z in p)
+    J=0
+    for i in range(L):
+        a,b=q[i-1],q[(i+1)%L]
+        for u,v in M:
+            J+=int(not F(a,u) and not F(b,v))
+            J+=int(not F(a,v) and not F(b,u))
+    DI=4*(m*L-r)+2*J
+    A=Q(47,39)
+    K=(Q(m)-Q(r,L))/A
+    W=Q(DI,4*L)/A
+    return q,r,J,DI,K,W
+
+def physical_exit_keys(order,gaps,M):
+    # Each key is (ordinary singleton root, actual borrowed pair,
+    # literal attachment pattern, directed orientation).
+    keys=[]
+    c=len(order)
+    for i,g in enumerate(gaps):
+        u,v=order[i],order[(i+1)%c]
+        if g==0:
+            if not F(u,v):
+                return None
+        elif g==1:
+            root=("o",i,0)
+            for pair in M:
+                a,b=pair
+                for d,e in ((a,b),(b,a)):
+                    if F(u,d) and F(v,e):
+                        for direction in (0,1):
+                            keys.append((root,pair,(u,d,v,e),direction))
+        elif g==2:
+            for side,corev in ((0,u),(1,v)):
+                root=("o",i,side)
+                other=("o",i,1-side)
+                for pair in M:
+                    for d in pair:
+                        if F(corev,d):
+                            e=pair[1] if pair[0]==d else pair[0]
+                            for direction in (0,1):
+                                keys.append((root,pair,(corev,d,other,e),direction))
+    if len(keys)!=len(set(keys)):
+        raise AssertionError("duplicate physical directed ordinary exit key")
+    return keys
+
 def evaluate(groups,c,total):
     gaps_all=gap_vectors(c,total)
     a_values=sorted({sum(x==2 for x in g) for g in gaps_all})
@@ -321,6 +377,7 @@ def evaluate(groups,c,total):
     min_witness={}
     max_ratio=Q(0);max_witness=None
     max_hsum=Q(0);active_roots=0
+    min_K=None;min_W=None
     valid_arrangements=Counter()
     for (S,M),cands in groups.items():
         hsum=sum(x["h"] for x in cands)
@@ -330,9 +387,17 @@ def evaluate(groups,c,total):
         for order in orders:
             pos={v:i for i,v in enumerate(order)}
             for gaps in gaps_all:
-                exits=exit_count(order,gaps,M)
-                if exits is None or exits==0:
+                keys=physical_exit_keys(order,gaps,M)
+                if keys is None or len(keys)==0:
                     continue
+                exits=len(keys)
+                if exits!=exit_count(order,gaps,M):
+                    raise AssertionError("count-only exits differ from physical key set")
+                qcycle,r,J,DI,K,W=row_metrics(order,gaps,M)
+                if K<1 or W<1:
+                    raise AssertionError("accepted R62 row fails original K or complete W")
+                min_K=K if min_K is None else min(min_K,K)
+                min_W=W if min_W is None else min(min_W,W)
                 modes=[pool_modes(order,gaps,x) for x in cands]
                 loss=sum(Q(2)*x["h"]*mode for x,mode in zip(cands,modes))
                 ratio=loss/exits
@@ -348,14 +413,23 @@ def evaluate(groups,c,total):
                 if ratio>max_ratio:
                     max_ratio=ratio
                     max_witness={"S":list(S),"M":[list(p) for p in M],
-                        "supports":[[x["support"],x["root"],str(x["h"])] for x in cands],
+                        "supports":[{"support":x["support"],"root":x["root"],
+                            "D":[list(p) for p in matching_key([p for p in M if set(p)<=set(x["D"])])],
+                            "borrowed_pair":list(x["B"]),"h":str(x["h"]),
+                            "pool_modes":mode,"potential_directed_pool_outputs":2*mode}
+                            for x,mode in zip(cands,modes)],
                         "Q_core_order":list(order),"gap_vector":list(gaps),
-                        "exits":exits,"loss_cap_over_f":str(loss),
-                        "ratio":str(ratio),"pool_modes":modes}
+                        "Q_cycle":list(qcycle),"r":r,"J":J,"D_I":DI,
+                        "K":str(K),"W":str(W),
+                        "exits":exits,"physical_exit_keys":keys,
+                        "loss_cap_over_f":str(loss),
+                        "ratio":str(ratio),"pool_modes":modes,
+                        "f_beta_over_W":str(Q(3,188)/W)}
     return {"rows":len(groups),"active_root_entries":active_roots,
         "max_h_sum_per_row":str(max_hsum),
         "min_exits_by_long2_gaps":{str(k):v for k,v in min_exit.items()},
         "max_loss_exit_ratio":str(max_ratio),
+        "minimum_original_K":str(min_K),"minimum_complete_W":str(min_W),
         "valid_arrangements_by_long2_gaps":{str(k):v for k,v in valid_arrangements.items()},
         "min_witnesses":{str(k):v for k,v in min_witness.items()},
         "max_ratio_witness":max_witness}
@@ -371,6 +445,18 @@ R_C8_M3=evaluate(G_C8_M3,8,5)
 assert (R_C5_M3_ALL["rows"],R_C5_M3_ALL["active_root_entries"])==(522,558)
 assert R_C5_M3_ALL["min_exits_by_long2_gaps"]=={"3":8,"4":16}
 assert R_C5_M3_ALL["max_loss_exit_ratio"]=="7/10"
+assert R_C5_M3_ALL["minimum_original_K"]=="48/47"
+assert R_C5_M3_ALL["minimum_complete_W"]=="48/47"
+assert R_C5_M3_ALL["max_ratio_witness"]["S"]==[0,1,2,6,11]
+assert R_C5_M3_ALL["max_ratio_witness"]["Q_core_order"]==[0,1,2,11,6]
+assert R_C5_M3_ALL["max_ratio_witness"]["gap_vector"]==[2,2,2,1,1]
+assert R_C5_M3_ALL["max_ratio_witness"]["r"]==23
+assert R_C5_M3_ALL["max_ratio_witness"]["J"]==2
+assert R_C5_M3_ALL["max_ratio_witness"]["D_I"]==68
+assert R_C5_M3_ALL["max_ratio_witness"]["K"]=="48/47"
+assert R_C5_M3_ALL["max_ratio_witness"]["W"]=="51/47"
+assert R_C5_M3_ALL["max_ratio_witness"]["exits"]==8
+assert R_C5_M3_ALL["max_ratio_witness"]["loss_cap_over_f"]=="28/5"
 assert R_C5_M3_MIX["rows"]==1935
 assert R_C5_M3_MIX["min_exits_by_long2_gaps"]=={"3":16,"4":22}
 assert R_C5_M3_MIX["max_loss_exit_ratio"]=="2/9"
