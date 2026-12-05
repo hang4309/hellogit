@@ -164,8 +164,7 @@ theorem e20_fourteen_exit_restoration
     (hf : 0 ≤ f)
     (h : increment ≤ (8 * f) / 14) :
     increment ≤ (4 : ℝ) / 7 * f := by
-  have hden : (8 : ℝ) / 14 = (4 : ℝ) / 7 := by norm_num
-  rw [hden] at h
-  nlinarith
+  have hden : (8 * f) / 14 = (4 : ℝ) / 7 * f := by ring
+  linarith
 
 end Narayanan59OrdinaryC4
