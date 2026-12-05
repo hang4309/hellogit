@@ -124,23 +124,23 @@ theorem e18_short_receiver_reserve :
   norm_num [shortSlotWeight18]
 
 theorem e18_g0_witness_normalization :
-    (3 : ℝ) - (23 : ℝ) / 17 = (28 : ℝ) / 17 := by
+    (3 : ℝ) - (27 : ℝ) / 17 = (24 : ℝ) / 17 := by
   norm_num
 
 theorem e18_g0_witness_original_K :
-    ((3 : ℝ) - (23 : ℝ) / 17) / A18 = (84 : ℝ) / 61 := by
+    ((3 : ℝ) - (27 : ℝ) / 17) / A18 = (72 : ℝ) / 61 := by
   norm_num [A18]
 
 theorem e18_g0_witness_complete_W :
-    ((122 : ℝ) / (4 * 17)) / A18 = (3 : ℝ) / 2 := by
+    ((106 : ℝ) / (4 * 17)) / A18 = (159 : ℝ) / 122 := by
   norm_num [A18]
 
 theorem e18_g0_witness_edge_weight :
-    beta18 / ((3 : ℝ) / 2) = (1 : ℝ) / 122 := by
+    beta18 / ((159 : ℝ) / 122) = (1 : ℝ) / 106 := by
   norm_num [beta18]
 
 theorem e18_g0_witness_positive_loss :
-    4 * ((1 : ℝ) / 122) = (2 : ℝ) / 61 := by
+    4 * ((1 : ℝ) / 106) = (2 : ℝ) / 53 := by
   norm_num
 
 end Narayanan60OrdinaryC4
