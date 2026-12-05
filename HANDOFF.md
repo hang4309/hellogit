@@ -44,7 +44,7 @@ Proof:
 research/NARAYANAN_01_ROUND59.md
 Corrected R58 continuation:
 research/NARAYANAN_01_ROUND58.md
-Exact fixed-core/e20/e22 checker and output:
+Exact fixed-core/e=20/e=22 checker and output:
 audit/narayanan01/round58/check_symbolic.py
 audit/narayanan01/round58/symbolic_output.json
 Local Lean contract:
