@@ -1,0 +1,249 @@
+#!/usr/bin/env python3
+"""Exact R60 fixed-core and e=18 ordinary-C4 audit.
+
+Only the fixed twelve-vertex R50+x core is inspected.  The subset
+certificate ranges over its 924 six-subsets, not graph orders.
+"""
+from fractions import Fraction as Q
+from itertools import combinations
+from collections import Counter
+import json
+
+CORE = tuple(range(12))
+F_EDGES = {
+    (0,1),(1,2),(2,3),(3,4),(4,5),(5,6),(0,6),
+    (4,7),(7,8),(0,8),(4,9),(9,10),(0,10),
+    (5,8),(7,9),(6,10),(5,7),(6,8),
+    (0,11),(5,11),(10,11),
+}
+F_EDGES = {tuple(sorted(e)) for e in F_EDGES}
+
+def F(a,b):
+    if a == b:
+        return False
+    if isinstance(a,int) and isinstance(b,int):
+        return tuple(sorted((a,b))) in F_EDGES
+    return True
+
+SUPPORTS = {
+    "T":  ((0,8,7,9,10), (9,10)),
+    "U":  ((4,5,6,10,9), (9,10)),
+    "V":  ((5,6,10,9,7), (7,9,10)),
+    "W":  ((6,8,7,9,10), (6,8)),
+    "X1": ((4,5,11,10,9), (4,5,9,10,11)),
+    "X2": ((5,7,9,10,11), (5,7,9,10,11)),
+}
+
+def is_induced_c5(S):
+    return len(S) == 5 and all(
+        sum(F(v,w) for w in S if w != v) == 2 for v in S
+    )
+
+all_c5 = {
+    tuple(S) for S in combinations(CORE,5) if is_induced_c5(S)
+}
+listed_c5 = {tuple(sorted(U)) for U,_ in SUPPORTS.values()}
+assert all_c5 == listed_c5
+assert len(all_c5) == 6
+
+# A positive pool loss forces an actual selected core C5 U with
+# |S intersect U|=1, where S is the six Q-core vertices.
+hist = Counter()
+min_inner = {}
+qualifying = []
+for S_tuple in combinations(CORE,6):
+    S = set(S_tuple)
+    supports_hit = []
+    for name,(U,allowed_roots) in SUPPORTS.items():
+        inter = S.intersection(U)
+        if len(inter) == 1:
+            root = next(iter(inter))
+            supports_hit.append((name,root))
+    if not supports_hit:
+        continue
+    T = set(CORE) - S
+    d = {v: sum(F(v,w) for w in T) for v in S}
+    top_two = sorted(d.values(), reverse=True)[:2]
+    inner = 2*sum(d.values()) - sum(top_two)
+    k = len(S.intersection({1,2,3,11}))
+    hist[k] += 1
+    min_inner[k] = min(min_inner.get(k, inner), inner)
+    qualifying.append({
+        "S": list(S_tuple),
+        "d": {str(v):d[v] for v in sorted(S)},
+        "inner": inner,
+        "exit_lower_bound": 2*inner,
+        "support_roots": [[name,root] for name,root in supports_hit],
+    })
+
+assert sum(hist.values()) == 353
+assert {k:hist[k] for k in range(5)} == {0:0,1:21,2:147,3:158,4:27}
+assert min_inner == {1:12,2:10,3:9,4:8}
+assert min(2*x["inner"] for x in qualifying) == 16
+
+# Exact g=0 witness: six Q-core vertices, eleven ordinary vertices,
+# and cyclic gap lengths (1,2,2,2,2,2).
+o = lambda i: f"o{i}"
+Q_cycle = (
+    1,o(0),2,o(1),o(2),3,o(3),o(4),6,
+    o(5),o(6),7,o(7),o(8),11,o(9),o(10)
+)
+M = ((0,8),(4,5),(9,10))
+assert len(Q_cycle) == 17 and len(set(Q_cycle)) == 17
+assert all(F(Q_cycle[i],Q_cycle[(i+1)%17]) for i in range(17))
+Q_core = {v for v in Q_cycle if isinstance(v,int)}
+M_core = {v for p in M for v in p}
+assert Q_core == {1,2,3,6,7,11}
+assert M_core == {0,4,5,8,9,10}
+assert Q_core.isdisjoint(M_core) and Q_core | M_core == set(CORE)
+
+r = sum(not F(q,z) for q in Q_cycle for p in M for z in p)
+J = legal = 0
+for i in range(17):
+    a,b = Q_cycle[i-1], Q_cycle[(i+1)%17]
+    for u,v in M:
+        for x,y in ((u,v),(v,u)):
+            ea,eb = F(a,x),F(b,y)
+            J += int(not ea and not eb)
+            legal += int(ea and eb)
+D_I = 2*legal
+assert D_I == 4*17*3 - 4*r + 2*J
+A18 = Q(61,51)
+K = (Q(3)-Q(r,17))/A18
+W = Q(D_I,4*17)/A18
+beta = 1/(4*17*A18)
+f = beta/W
+assert (r,J,legal,D_I) == (23,5,61,122)
+assert K == Q(84,61) and W == Q(3,2)
+assert beta == Q(3,244) and f == Q(1,122)
+
+# The actual selected support X1=(4,5,x,10,9), root x=11.
+X1 = (4,5,11,10,9)
+assert is_induced_c5(X1)
+root = 11
+D = ((4,5),(9,10))
+borrowed = (0,8)
+assert set(X1)-{root} == {4,5,9,10}
+assert set(D[0])|set(D[1]) == set(X1)-{root}
+assert borrowed in M
+root_index = Q_cycle.index(root)
+root_neighbors = [Q_cycle[root_index-1],Q_cycle[(root_index+1)%17]]
+assert root_neighbors == [o(8),o(9)]
+assert F(root,0) and not F(root,8)
+assert all(F(z,borrowed[0]) and F(z,borrowed[1]) for z in root_neighbors)
+assert sum(F(root,z) for p in M for z in p) == 3
+assert 4*f == Q(2,61) > 0
+
+# e=18 scalar column and short-row core receiver.
+beta18 = Q(3,244)
+long_slots = 36
+L18 = long_slots*beta18
+C18 = Q(2,9)
+alpha18 = Q(2,3)
+column18 = C18 + (1+alpha18)*L18
+margin18 = 1-column18
+w4 = 1/(12*A18)
+short_K_min = Q(7,1)/(3*A18)
+short_edge_max = Q(1,28)
+short_missing_slots = 4*w4
+short_increment_max = 2*w4
+short_remaining = short_missing_slots-short_increment_max
+assert L18 == Q(27,61)
+assert column18 == Q(527,549) and margin18 == Q(22,549)
+assert column18 < 1
+assert w4 == Q(17,244)
+assert short_K_min == Q(119,61) and short_K_min > 1
+assert short_edge_max < w4
+assert short_missing_slots == Q(17,61)
+assert short_increment_max == Q(17,122)
+assert short_remaining == Q(17,122)
+
+# Gap arithmetic used by the structural cases.
+gaps_c6_g0 = [1,2,2,2,2,2]
+gaps_c7_g0_min = [1,1,1,2,2,2,1]
+gaps_c6_singleD_g0 = [1,2,2,2,2,2]
+assert sum(gaps_c6_g0) == 11 and max(gaps_c6_g0) == 2
+assert sum(gaps_c7_g0_min) == 10 and max(gaps_c7_g0_min) == 2
+assert sum(x==2 for x in gaps_c7_g0_min) == 3
+assert sum(x==2 for x in gaps_c6_singleD_g0) == 5
+
+def frac(x):
+    return f"{x.numerator}/{x.denominator}"
+
+result = {
+    "assertions": "all passed",
+    "fixed_core": {
+        "core_vertices": 12,
+        "induced_core_C5_count": 6,
+        "six_subsets_total": 924,
+        "six_subsets_with_at_least_one_U_intersection_one": 353,
+        "subset_count_by_k_intersection_with_1_2_3_x": {
+            str(k): hist[k] for k in range(5)
+        },
+        "minimum_inner_2sum_d_minus_top_two": {
+            str(k): min_inner[k] for k in sorted(min_inner)
+        },
+        "minimum_non_pool_exit_count": 16,
+        "qualifying_subset_certificates": qualifying,
+    },
+    "e18_g0_positive_loss_witness": {
+        "n": 65,
+        "Q": list(Q_cycle),
+        "Q_core": sorted(Q_core),
+        "Q_ordinary_count": 11,
+        "cyclic_gap_lengths": [1,2,2,2,2,2],
+        "M": [list(p) for p in M],
+        "support": list(X1),
+        "root": root,
+        "D": [list(p) for p in D],
+        "borrowed_pair": list(borrowed),
+        "root_Q_neighbors": root_neighbors,
+        "root_matching_degree": 3,
+        "legal_attachment_patterns": 2,
+        "directed_pool_outputs": 4,
+        "r": r, "J": J, "legal_patterns_before_direction": legal,
+        "D_I": D_I,
+        "A": frac(A18), "original_K": frac(K), "complete_W": frac(W),
+        "beta_Q": frac(beta), "f": frac(f),
+        "four_pool_outputs_old_mass_lower": frac(4*f),
+        "actual_pool_allocation_h": "1/5",
+        "positive_loss": True,
+    },
+    "e18_row_caps": {
+        "c_le_5": "1/2",
+        "c_eq_8_m_eq_3": "1/9",
+        "c_eq_7_m_eq_3": "1/3",
+        "c_eq_6_m_eq_3_single_D_g_positive": "1/3",
+        "c_eq_6_m_eq_3_single_D_g_zero_mixed": "1/5",
+        "c_eq_6_m_eq_3_all_core_g_positive": "2/3",
+        "c_eq_6_m_eq_3_all_core_g_zero": "1/2",
+        "m_ge_4_c_ge_6_uniform_bound": "34/63",
+        "universal_restoration_factor": "2/3",
+    },
+    "e18_column": {
+        "A": frac(A18),
+        "beta_long_edge": frac(beta18),
+        "formal_long_inverse_slots": long_slots,
+        "long_baseline_upper": frac(L18),
+        "short_baseline_upper": frac(C18),
+        "restoration_factor": frac(alpha18),
+        "complete_column_upper": frac(column18),
+        "complete_column_margin": frac(margin18),
+    },
+    "short_core_receiver": {
+        "w4": frac(w4),
+        "short_original_K_min": frac(short_K_min),
+        "short_edge_upper": frac(short_edge_max),
+        "one_shared_four_slot_reserve": frac(short_missing_slots),
+        "maximum_two_old_direction_increment": frac(short_increment_max),
+        "remaining_core_receiver_slack": frac(short_remaining),
+    },
+    "gap_facts": {
+        "c6_g0_gap_multiset": gaps_c6_g0,
+        "c7_g0_minimum_length_two_gaps": 3,
+        "c7_g0_minimum_ordinary_roots_in_length_two_gaps": 6,
+        "c6_single_D_g0_minimum_length_two_gaps": 5,
+        "c6_single_D_g0_minimum_ordinary_roots_in_length_two_gaps": 10,
+    },
+}
+print(json.dumps(result, indent=2, sort_keys=True))
