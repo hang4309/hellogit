@@ -145,18 +145,19 @@ The \(4mg\ge24\) good-root exits give an increment at most \(f_s/3\).
 If \(m\ge4\), R36 gives at most three collision pairs and
 \[
 \ell_s\le4\cdot3\cdot\frac{2}{2m-1}\frac{w}{W_s}
-\le\frac{136}{7}f_s,
+\le\frac{136}{2m-1}f_s,
 \qquad
 w=\frac1{12A},\quad
 \beta_Q=\frac1{68A},\quad
 \frac{w}{\beta_Q}=\frac{17}{3}.
 \]
-There are \(17-c\ge12\) ordinary roots and a deterministic
-noncollision matching-pair choice from R36. Borrowing it at every
-ordinary root gives at least 48 distinct outputs, so the increment
+Use the \(4mg\) good-ordinary-root outputs. Both cyclic neighbors
+of each such root are ordinary, so both attachment patterns and
+both directions are legal for every matching pair. Since \(m\ge4\)
+and \(g\ge2\), there are at least 32 outputs and the increment
 per exit is at most
 \[
-\frac{(136/7)f_s}{48}=\frac{17}{42}f_s.
+\frac{(136/7)f_s}{32}=\frac{17}{28}f_s<\frac23f_s.
 \]
 
 ### 3.2 \(c=8,m=3\)
@@ -216,16 +217,35 @@ If \(g=0\), the six gaps have exactly the multiset
 \((1,2,2,2,2,2)\). Section 2 gives at least 16 distinct actual
 non-pool directed exits, so the increment is at most \(f_s/2\).
 
-### 3.6 \(c\ge6,m\ge4\)
+### 3.6 \(c=6,m=4\)
 
-R36 gives at most three collision pairs and the same bound
-\(\ell_s\le(136/7)f_s\). Since \(c\le8\), there are at least nine
-ordinary Q roots. The deterministic noncollision pair from R36
-gives at least \(4(17-c)\ge36\) distinct outputs. Hence the
-increment per exit is at most
+The Q core uses six vertices, so the matching contains all six
+remaining core vertices. A C7 pool uses three core-core matching
+pairs in its deleted support; the fourth matching pair is therefore
+the unique ordinary-ordinary pair. R36 gives at most three collision
+pairs and
 \[
-\frac{(136/7)f_s}{36}=\frac{34}{63}f_s<\frac23f_s.
+\ell_s\le\frac{136}{7}f_s.
 \]
+All eleven ordinary Q roots can borrow that ordinary pair. Both
+patterns and both directions are legal at every such root, giving
+44 distinct non-pool outputs. The increment per exit is at most
+\[
+\frac{(136/7)f_s}{44}=\frac{34}{77}f_s<\frac23f_s.
+\]
+
+### 3.7 \(c\ge6,m\ge5\), or \(c\ge7,m=4\)
+
+There is no pool loss in these cases. Every selected support of
+matching size \(m\) has odd length \(2m-1\) and, being an induced
+cycle of length at least five, cannot contain an ordinary vertex:
+an ordinary vertex is F-adjacent to every other vertex and would
+have induced degree greater than two. Thus the support must be
+all-core and requires \(2m-2\) core vertices outside Q. For
+\(m\ge5\) this requires at least eight; for \(m=4,c\ge7\) it
+requires six. But Q leaves at most six core vertices when \(c\ge6\),
+and at most five when \(c\ge7\). Hence no such selected support
+can occur.
 
 Combining all cases, every affected long old row has one combined
 loss and a legal restoring distribution with
