@@ -32,6 +32,25 @@ assert set(QCORE).isdisjoint({4,9,5,6,1})
 assert set(QCORE)|{4,9,5,6,1}==set(CORE)
 assert GAPS[0]==0 and F(0,8)
 
+# Complete the actual vertex partition: four disjoint satellite C5s,
+# the mixed C4/C14 residual even cover, and no unused path vertices.
+C4=tuple(f"p{i}" for i in range(1,5))
+C14=tuple(f"p{i}" for i in range(5,19))
+SATELLITES=[tuple(f"s{k}_{i}" for i in range(5)) for k in range(4)]
+ordinary_Q=[z for z in q if not isinstance(z,int)]
+ordinary_M=["p0"]
+assert len(ordinary_Q)==6 and len(ordinary_M)==1
+assert len(C4)==4 and len(C14)==14
+assert all(F(cycle[i],cycle[(i+1)%len(cycle)])
+           for cycle in (C4,C14,*SATELLITES) for i in range(len(cycle)))
+all_vertices=set(q)|{z for pair in M for z in pair}|set(C4)|set(C14)
+for cycle in SATELLITES:
+    assert not (all_vertices & set(cycle))
+    all_vertices.update(cycle)
+assert len(all_vertices)==57
+assert len(all_vertices)==12+20+25
+assert len(set(ordinary_Q+ordinary_M+list(C4)+list(C14)))==25
+
 # Recompute the full matching-cross count and J from the actual graph.
 r=sum(not F(v,z) for v in q for pair in M for z in pair)
 J=0
@@ -121,7 +140,7 @@ assert Q(3,188) and Q(48,47)>1 and Q(117,94)>1
 
 out={
  "scope":"literal exact R50+x witness only; not a six-class bound or arbitrary-n theorem",
- "profile":{"ordinary_even_circles":[4,14],"satellite_C5_count":4,"n":43},
+ "profile":{"ordinary_even_circles":[4,14],"satellite_C5_count":4,"n":57,"vertex_partition":"12 core + 20 satellite + 25 ordinary"},
  "Q_core_order":list(QCORE),"gap_vector":list(GAPS),"Q_cycle":[str(z) for z in q],
  "matching":[list(p) for p in M],"core_partition":{"Q":list(QCORE),"matching_core":[4,9,5,6,1]},
  "r":r,"J":J,"D_I":DI,"K":str(K),"W":str(W),"beta":str(beta),"f":str(f),
