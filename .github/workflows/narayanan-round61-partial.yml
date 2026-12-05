@@ -18,7 +18,7 @@ jobs:
         run: |
           set -euo pipefail
           git rev-parse HEAD
-          sha256sum audit/narayanan01/round61/check_c7_m4.py audit/narayanan01/round61/c7_m4_output.json audit/narayanan01/round61/check_c15_witness.py audit/narayanan01/round61/c15_witness_output.json
+          sha256sum audit/narayanan01/round61/check_c7_m4.py audit/narayanan01/round61/c7_m4_output.json audit/narayanan01/round61/check_c15_witness.py audit/narayanan01/round61/c15_witness_output.json audit/narayanan01/round61/check_c6_m3_g0.py audit/narayanan01/round61/c6_m3_g0_output.json
       - name: Run partial fixed-core checker and byte-compare
         run: |
           set -euo pipefail
@@ -27,6 +27,8 @@ jobs:
           cmp --silent /tmp/narayanan-r61-symbolic/c7_m4_output.json audit/narayanan01/round61/c7_m4_output.json
           python3 audit/narayanan01/round61/check_c15_witness.py > /tmp/narayanan-r61-symbolic/c15_witness_output.json
           cmp --silent /tmp/narayanan-r61-symbolic/c15_witness_output.json audit/narayanan01/round61/c15_witness_output.json
+          python3 audit/narayanan01/round61/check_c6_m3_g0.py > /tmp/narayanan-r61-symbolic/c6_m3_g0_output.json
+          cmp --silent /tmp/narayanan-r61-symbolic/c6_m3_g0_output.json audit/narayanan01/round61/c6_m3_g0_output.json
           sha256sum /tmp/narayanan-r61-symbolic/*.json
       - name: Preserve exact symbolic evidence
         if: always()
