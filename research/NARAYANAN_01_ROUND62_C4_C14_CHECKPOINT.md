@@ -41,7 +41,7 @@ f=\frac{\beta}{W}=\frac1{78}.
 
 For the selected root 10, the unique deletion matching is `D={{4,9},{5,6}}`, and the borrowed pair is `B={1,p0}`. Recompute root incidences from the actual F graph: d_D=2 and d_B=2. Both borrowed-pair attachment patterns and both source orientations are legal, giving four pool outputs. The selected allocation has h=1.
 
-The two directed old source rows are separate and each has weight f=1/78. Since h=1 and each row contributes positive mass to its pool, H_pool>0 and rho_pool=1. Their combined actual positive loss is 2/39. Distributing it equally over the six distinct exits gives 1/117 per exit, exactly 2f/3. This is an actual positive-loss calculation for this witness, not a global optimum or a bound for all row classes.
+The original allocation splits the pool demand equally between its two source directions, 1/2+1/2, so the aggregate h=1. For one directed old row of weight f=1/78, the four actual pool targets each have positive old occupation; hence H_pool>0 and rho_pool=1 at each. The row therefore loses 4f=2/39. Distributing this one-row loss equally over the six distinct exits gives 1/117 per exit, exactly 2f/3. The reversed old Q is a separate row and is accounted for separately. This is an actual positive-loss calculation for this witness, not a global optimum or a bound for all row classes.
 
 ## Conditional scalar ledger, not yet a theorem
 
