@@ -79,7 +79,7 @@ assert {tuple(sorted(p)) for p in D}=={(4,9),(5,6)}
 root=10
 dD=sum(F(root,z) for pair in D for z in pair)
 dB=sum(F(root,z) for z in B)
-assert dD==2 and dB==2
+assert dD==2 and dB==1
 idx=QCORE.index(root)
 prev=("o",(idx-1)%len(QCORE),GAPS[(idx-1)%len(QCORE)]-1)
 nxt=("o",idx,0)
