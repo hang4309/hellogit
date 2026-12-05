@@ -1,3 +1,20 @@
+# R61 CI first-pass audit and checker newline correction
+
+The first publication commit e0157da7a1f4d65273eb177bf9fee537485b429b
+triggered run 47472495884. Its Lean job and notation job succeeded.
+Its symbolic job failed at the final byte comparison. Inspection found
+the checker printed a JSON string already ending in LF through print(),
+adding one extra trailing LF. The JSON data itself was not a mathematical
+failure. The checker was corrected to print the JSON once, with exactly
+one terminal LF, in current branch HEAD e307cd7ba97c6edc3a55c9719009b43e996a4422.
+
+The corrected checker was committed separately. Run 47472681218 is the
+exact-SHA rerun associated with that correction. Its final status and
+artifact comparison have NOT been sealed in this handoff; do not report
+it green until the jobs and artifacts are re-read.
+
+---
+
 # R61 partial closeout — exact R50+x ordinary {4,16} (2026-12-05 UTC+8)
 
 Published partial fixed-core results, their exact checker and JSON,
