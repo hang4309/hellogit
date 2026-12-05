@@ -35,6 +35,7 @@ H={
 C7={
  "UB":((0,1,2,3,4,5,6),(1,2,3)),
  "UC":((0,1,2,3,4,7,8),(1,2,3)),
+ "C7_5x":((0,1,2,3,4,5,11),(0,1,2,3,4,5,11)),
  "UD":((0,1,2,3,4,9,10),(1,2,3)),
  "UX":((0,1,2,3,4,5,8),(1,2,3)),
 }
@@ -143,13 +144,74 @@ assert gap_types=={(1,6,0),(2,4,1),(3,2,2),(4,0,3)}
 
 # m=4 C7: each actual deletion set is the unique three-edge matching.
 deletions={}
+allocation_by_D={}
 for name,(U,roots) in C7.items():
  for v in roots:
   D=tuple(sorted(set(U)-{v}))
   pm=list(matchings(D))
   assert len(pm)==1
+  h = Q(2,7) if name=="C7_5x" else Q(2,3)
+  allocation_by_D.setdefault(D,[]).append((name,v,h,pm[0]))
   deletions[D]=(name,v)
-assert len(deletions)==12
+assert len(deletions)==19
+assert len(allocation_by_D)==19
+assert all(len(entries)==1 for entries in allocation_by_D.values())
+assert all(sum((entry[2] for entry in entries),Q(0))<=1
+           for entries in allocation_by_D.values())
+
+# Regression witness for the previously omitted C7_5x root 2.
+# R54 allocation: root 2, D={01,34,5x}, h=2/7; borrowed pair={10,p0}.
+WITNESS_Q=(2,"o0a","o0b",6,"o1a","o1b",7,"o2a","o2b",
+           8,"o3a","o3b",9,"o4a","o4b")
+WITNESS_M=((0,1),(3,4),(5,11),(10,"p0"))
+assert len(WITNESS_Q)==15 and len(set(WITNESS_Q))==15
+assert all(F(WITNESS_Q[i],WITNESS_Q[(i+1)%15]) for i in range(15))
+assert all(F(a,b) for a,b in WITNESS_M)
+assert set(WITNESS_M[0])=={0,1}
+assert set(WITNESS_M[1])=={3,4}
+assert set(WITNESS_M[2])=={5,11}
+assert set(WITNESS_M[3])=={10,"p0"}
+assert set(v for v in WITNESS_Q if isinstance(v,int))=={2,6,7,8,9}
+assert set(z for p in WITNESS_M[:3] for z in p)=={0,1,3,4,5,11}
+assert set(WITNESS_Q).isdisjoint(set(z for p in WITNESS_M for z in p))
+assert len(CORE)==12
+c7x_U=set(C7["C7_5x"][0])
+assert all(sum(F(v,w) for w in c7x_U if w!=v)==2 for v in c7x_U)
+D2=tuple(sorted({(0,1),(3,4),(5,11)}))
+assert allocation_by_D[D2][0][:3]==("C7_5x",2,Q(2,7))
+assert allocation_by_D[D2][0][3]==((0,1),(3,4),(5,11))
+root_index=WITNESS_Q.index(2)
+root_neighbours=(WITNESS_Q[root_index-1],WITNESS_Q[(root_index+1)%15])
+assert root_neighbours==("o4b","o0a")
+root_degree=sum(F(2,z) for pair in WITNESS_M for z in pair)
+borrowed_degree=sum(F(2,z) for z in WITNESS_M[3])
+assert root_degree==3 and borrowed_degree==1 and borrowed_degree==root_degree-2
+
+# Two ordinary Q-neighbors attach to {10,p0} in both patterns;
+# each pattern and its reversal is a distinct directed pool target.
+pool_patterns=(
+ (root_neighbours[0],10,root_neighbours[1],"p0"),
+ (root_neighbours[0],"p0",root_neighbours[1],10),
+)
+pool_outputs={(2,WITNESS_M[3],pattern,direction)
+              for pattern in pool_patterns for direction in (0,1)}
+assert len(pool_outputs)==4
+r_w=sum(not F(q,z) for q in WITNESS_Q for pair in WITNESS_M for z in pair)
+J_w=0
+legal_w=0
+for i in range(15):
+ a,b=WITNESS_Q[i-1],WITNESS_Q[(i+1)%15]
+ for u,v in WITNESS_M:
+  J_w+=int(not F(a,u) and not F(b,v))
+  J_w+=int(not F(a,v) and not F(b,u))
+  for x,y in ((u,v),(v,u)):
+   legal_w+=int(F(a,x) and F(b,y))
+DI_w=2*legal_w
+A16=Q(6,5)
+K_w=(Q(3)-Q(r_w,15))/A16
+W_w=Q(DI_w,4*15)/A16
+assert (r_w,J_w,legal_w,DI_w)==(24,0,72,144)
+assert K_w==2 and W_w==2
 
 out={
  "scope":"partial fixed-core subclaims only; c6,m3 all-core physical exit ledger remains open",
@@ -162,7 +224,28 @@ out={
   "g0_gap_vectors":len(gaps7),"gap_types":[[1,6,0],[2,4,1],[3,2,2],[4,0,3]],
   "minimum_mixed_exits":6,"ordinary_pair_exits":32},
  "m4_C7":{"unique_deletion_sets":len(deletions),
+  "unique_perfect_matching_per_D":True,
+  "C7_5x_roots":7,"C7_5x_h_per_root":"2/7",
+  "C7_5x_D_allocations":[
+   {"root":v,"D":[list(p) for p in allocation_by_D[tuple(sorted(set(C7["C7_5x"][0])-{v}))][0][3]],
+    "h":"2/7"}
+   for v in C7["C7_5x"][1]],
+  "maximum_h_sum_per_D":max(sum((entry[2] for entry in entries),Q(0))
+                             for entries in allocation_by_D.values()),
   "c5_mixed_exits":20,"c5_ordinary_pair_exits":40,"c6_ordinary_pair_exits":36},
+ "C7_5x_root2_regression":{
+  "Q_core_order":[2,6,7,8,9],"ordinary_vertices_on_Q":10,
+  "Q_length":len(WITNESS_Q),"matching":[list(p) for p in WITNESS_M],
+  "root":2,"D":[[0,1],[3,4],[5,11]],"borrowed_pair":[10,"p0"],
+  "inherited_h":"2/7","root_Q_neighbors":list(root_neighbours),
+  "root_matching_degree":root_degree,"root_borrowed_pair_degree":borrowed_degree,
+  "legal_attachment_patterns":len(pool_patterns),"directed_pool_outputs":len(pool_outputs),
+  "r":r_w,"J":J_w,"D_I":DI_w,"A":"6/5",
+  "K":str(K_w),"W":str(W_w),
+  "witness_subconfiguration_vertices":41,
+  "four_C5_satellites_vertices":20,"full_graph_vertices":63,
+  "strict_loss_claim":False
+ },
  "conditional_e16_column":{"A":"6/5","beta16":"1/72","long_slots":32,
   "L_upper":"4/9","C_upper":"2/9","alpha":"2/3",
   "column_upper":"26/27","margin":"1/27"},
