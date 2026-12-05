@@ -8,10 +8,7 @@ adding one extra trailing LF. The JSON data itself was not a mathematical
 failure. The checker was corrected to print the JSON once, with exactly
 one terminal LF, in current branch HEAD e307cd7ba97c6edc3a55c9719009b43e996a4422.
 
-The corrected checker was committed separately. Run 47472681218 is the
-exact-SHA rerun associated with that correction. Its final status and
-artifact comparison have NOT been sealed in this handoff; do not report
-it green until the jobs and artifacts are re-read.
+The corrected checker and original fixture were subsequently re-read at 8a0e662eccb6df4399f1d5ec826555ad50f565f5. The actual R61 run 47472844985 had r61-lean job 145525272757 SUCCESS, r61-notation job 145525273148 SUCCESS, and r61-symbolic job 145525273132 FAILURE at the exact JSON byte comparison. The C7/M4 checker-to-JSON comparison was byte-identical; the C15 witness checker exited 0 but its JSON fixture used compact inline arrays where json.dumps(indent=2,sort_keys=True) emits multiline arrays. This is a fixture-format mismatch, not a mathematical checker failure. Do not attribute it to C7 extra LF or claim the run green.
 
 ---
 
@@ -5963,3 +5960,20 @@ Issue #36 remains valid and open; its correction is carried forward above. No is
 Added `audit/narayanan01/round61/check_c15_witness.py` and its deterministic `c15_witness_output.json`. The subchecker reconstructs the literal 21-edge fixed-core F graph, the displayed 15-cycle and matching M={08,56,79}; it recomputes r=27, J=14, 50 legal oriented patterns before direction, D_I=100, A=6/5, K=1, W=25/18, beta_Q=1/72 and f=1/100. All 15 cycle edges are verified in F. The four T10 outputs give the strict lower bound 4f=1/25.
 
 This is deliberately only a literal positive-witness arithmetic subcheck. It does NOT compute h from R50/R51, does NOT reconstruct T10/V10 pool allocation, and does NOT compute complete-row loss or the full R61 source-union table. No R61 Lean or CI claim is made. The complete c=6,m=3,g=0 physical exit ledger remains the first open obligation.
+
+
+### R61 CI fixture correction and physical-exit errata — 2026-12-05 UTC+8
+
+The R61 witness JSON fixture was regenerated from the checker's deterministic `json.dumps(indent=2, sort_keys=True)` structure. The prior fixture incorrectly put `Q_core` and `matching` arrays on single lines; the strict byte comparison is unchanged. The corrected fixture commit is `6defdb6f7c2ab18eb2b7fba6c7cf080879fdaf7c`. The subsequent checkpoint correction commit is `750bef6f99402d79cdd1103e697523673dec30a3`. A post-correction workflow run must still be inspected for both independent byte comparisons, exact Lean theorem/axiom report, negative controls, notation and artifact digests.
+
+Physical gap rule correction:
+- Length one: one ordinary root between two core Q vertices. Attach those two core neighbors to the two endpoints of the SAME actual borrowed matching pair in both legal patterns, and count both directed orientations for each pattern.
+- Length two: handle its two ordinary roots separately. At either root, one actual crossing edge from its adjacent core vertex to one endpoint of an actual matching pair suffices; the other ordinary neighbor attaches to the other endpoint automatically. The two roots do NOT need to use the same borrowed matching pair.
+- Zero gap: use only if the required core-core F edge is actually present.
+All outputs must be deduplicated as actual directed physical receiver columns, not inferred from gap multiplicity.
+
+The R61 witness subconfiguration contains 12 core + 29 ordinary vertices = 41. The four independent C5 satellites add 20 more vertices, so the full witness graph has 61 vertices. The four T10 pool outputs contribute only the strict complete-row lower bound 1/25; same-matching V10 pools remain part of the complete-row accounting.
+
+Matching-count convention: among the 455 actual three-edge matchings, the six permitted support/root types and r<=27 give 98 single-D matchings plus 3 double-D matchings, 101 qualifying matchings total. Do not call this 98 six-subsets or use the old 95/3 wording.
+
+The conservative target remains alpha<=2/3 and ordinary column <=26/27. Do not promote alpha<=3/5 or 14/15 without full-domain evidence. R52 short receivers and ordinary long receivers remain disjoint. Arbitrary-n conjecture OPEN; no R62. PR #5 stays Draft; no main/CRIM/Lakefile change; no issue reply/close.
