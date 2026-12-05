@@ -11,10 +11,12 @@ K>=1 and COMPLETE W normalization, both orientations separately, and
 actual physical columns. The residual even profile is one actual
 ordinary C4 plus one actual directed C16; the old Q has length 15.
 
-This publication records verified partial row families and a conditional
-complete-column calculation. It does NOT yet certify every c=6,m=3
-all-core long row. Therefore it does not claim Theorem 61.1 or a complete
-{4,16} auxiliary theorem.
+This publication records the verified row-family proofs, including the
+new exhaustive c=6,m=3,g=0 all-core physical exit certificate in §9.
+The conservative ordinary-column calculation is now assembled at 26/27,
+subject to the explicitly inherited R50/R51 allocation and R52/R55
+shared-loss lemmas. The post-correction CI evidence seal remains pending;
+the arbitrary-n conjecture is not proved.
 
 ## 2. Shared loss rule retained from R50/R51/R55
 
@@ -111,17 +113,18 @@ At e=16,
 A=\frac23+\frac{16}{2(16-1)}=\frac65,\qquad
 \beta_{16}=\frac1{4\cdot15A}=\frac1{72}.
 \]
-There are 32 formal long inverse slots. Keeping only original K>=1
-directions and their complete W>=1 gives L<=32/72=4/9. The unchanged
-ordinary C4 short baseline is C=2/(3m)<=2/9. If the remaining long
-rows can all be restored with alpha<=2/3, then
+There are 32 formal long inverse slots. Keeping every original K>=1
+direction and its complete W>=1 gives L<=32/72=4/9. The unchanged
+ordinary C4 short baseline is C=2/(3m)<=2/9. Sections 3--6 and the
+new §9 all-core enumeration supply legal ordinary-root restorations
+for every long-row class with conservative alpha<=2/3. Hence
 \[
 C+(1+\alpha)L\le\frac29+\frac53\frac49
 =\frac{26}{27}<1,
 \]
-with margin 1/27. This is a conditional scalar implication, not yet
-a complete-column theorem because the c=6,m=3 all-core row ledger
-remains open.
+with margin 1/27. This is the complete conservative ordinary-column
+bound for the exact R50+x {4,16} source profile, conditional on the
+inherited R50/R51 per-D allocation and R52/R55 shared-loss lemmas.
 
 R52 §11 remains valid for the short core-singleton receivers:
 w_4=1/(12A)=5/72, K_short=W_short=(m+4)/(3A), equal to 35/18
