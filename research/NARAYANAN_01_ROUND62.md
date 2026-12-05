@@ -1,0 +1,69 @@
+# Narayanan R62 — ordinary actual {4,14}, initial research checkpoint
+
+Date: 2026-12-05 (UTC+8). Active research branch: `narayanan-01-20261201`.
+
+## Fixed conjecture and constraints
+
+For every n >= 1 and every simple undirected graph G with symmetric 0/1 adjacency,
+\[
+\operatorname{per}(I+\operatorname{Adj}(G)) \ge H(G),
+\]
+where H counts directed Hamilton vertex permutations, counts reverse orientations separately, and does not require a closing edge. Let F be the complement graph.
+
+The arbitrary-n conjecture remains OPEN. This R62 note is an auxiliary fixed-construction investigation, not a theorem about arbitrary G.
+
+Retain the exact R50+x graph and its 12-core / ordinary clique / satellite structure; retain the original selected-support selector, every original K >= 1 direction, complete W, actual physical receiving columns, and R52 short-vs-ordinary-long separation. No repeated use of a physical target or shared receiving column. Do not change main, CRIM, Draft PR #5, or Lakefile; do not reply to or close issues.
+
+## R61 closeout carry-forward
+
+R61 was accepted at exact SHA `dcb0874998f5e5cdf6d8cbbace90dcb7f5915be2`:
+- R61 symbolic run 47479618530: all three checker/JSON byte comparisons succeeded, job 145547189983.
+- R61 Lean job 145547189799: 23 public axiom results and both negative controls succeeded.
+- R61 notation job 145547190117 succeeded.
+- General verification run 47479618560, job 145547189958, succeeded.
+
+The small R61 documentation closeout is commit `8ba856115d72d0abedbc364fea7597c77cceef9a`; its CI is not inferred from the preceding SHA.
+
+## R62 target
+
+Ordinary actual even-length profile `{4,14}`. The corresponding Q length is 13. The R61 26/27 and 5/36 results are not transplanted as numerical constants; recompute the R62 short and long column baselines from the exact source definitions.
+
+Candidate scalar ledger supplied for independent audit:
+\[
+A=\frac{47}{39},\qquad \beta=\frac3{188},\qquad
+L\le\frac{21}{47},\qquad C\le\frac29.
+\]
+With alpha <= 2/3 this gives
+\[
+C+(1+\alpha)L\le\frac{409}{423}<1,
+\]
+with margin 14/423. The threshold alpha <= 20/27 is sufficient for this scalar inequality. These are candidate values only until re-derived from the R50/R51/R52 definitions and actual source profile.
+
+For m=3, the original K gate is expected to reduce to r <= 23; verify this directly from the exact formula with Q length 13 and A=47/39.
+
+## Candidate fixed-core domains to verify, not assume
+
+1. c=6, m=3, all-core matching: candidate count 10 single-D rows and zero double-D rows. For g=0, the number of length-two gaps is 1, 2, or 3, with claimed minimum physical exits 8, 12, or 20 respectively.
+2. c=7, m=3, mixed borrowed pair: candidate count 40 qualified (D,d) pairs. For g=0 and 0,1,2,3 length-two gaps, claimed minimum exits 6,10,14,22.
+3. c=6, m=3, mixed borrowed pair: candidate count 739 configurations. For g=0 and 1,2,3 length-two gaps, claimed minimum exits 4,10,16.
+4. A genuine four-exit witness is claimed for M={9-10,57,{4,p0}}, Q-core order (0,6,x,1,2,8), gap vector (1,1,1,2,1,1), r=23, support X2 at root x with inherited h=2/5. The two ordinary neighbors at the root yield two legal attachments and both directions. Do not impose a false universal six-exit floor.
+5. For a four-exit row, the candidate complete-D loss cap is 8f/5; for a six-exit row, 4f. Recompute using each actual qualified root's number of legal patterns times 2h, and include all active pools from the same old row. The claimed universal per-exit ratio is <= 2/3.
+6. For c=4,m=4, all-core and g=1, the claimed gap multiset is (3,2,2,2), with minimum four-core cut 4 and at least 16 exits from the endpoint root. Verify exact matching/root incidence and non-pool status.
+
+## First work packages
+
+- Re-derive A, beta, the formal long-slot count, L and C from the source profile; verify the 409/423 arithmetic exactly.
+- Reconstruct the fixed 12-core F adjacency from the R50 source, not a copied derived table. Rebuild every original R36/R50/R51 support/root/h qualification.
+- Enumerate the m=3 domains by actual matching and root, retaining the original K gate r<=23 and complete W. Separate all-core and mixed borrowed pairs.
+- Build physical directed exit keys (ordinary singleton, retained matching pair, attachment pattern, orientation) and prove injection into actual receiving columns; prove no exit is in an original pool and no two sources reuse a physical target. Preserve all original source flows and the shared column ledger.
+- Independently verify the supplied four-exit witness before generalizing any exit lower bound.
+- Analyze c=4,m=4,g=1 separately.
+- Audit all remaining (c,m) classes and state the exact inherited lemma or a combinatorial exclusion for each. No finite fixed-core enumeration is described as an arbitrary-n proof.
+- Deposit checker and deterministic JSON only after the literal graph, selector, root allocations, and physical columns are reconstructed. Lean may formalize exact local finite/rational statements only; do not overstate graph coverage.
+
+## Status
+
+- R62 initial checkpoint only.
+- Candidate counts, exits, witness, and scalar ledger: NOT YET INDEPENDENTLY VERIFIED.
+- Checker / JSON / Lean / CI: not yet produced for R62.
+- Arbitrary-n conjecture: OPEN.
