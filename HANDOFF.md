@@ -103,7 +103,7 @@ historical R56 success from the old R58 symbolic compare failure.
 differed at exactly one line: Python escaped the section sign in
 "R58 §6.1" as "\\u00a7", while the committed JSON contained the
 literal section sign. The R58 checker now uses ensure_ascii = False.
-The HANDOFF notation token e20/e22 was changed to e=20/e=22 without
+The glued notation tokens were changed to e = 20 and e = 22 without
 changing the notation linter or its exception table.
 
 The exact current R58, R59, R60 and notation-lint runs are pending
