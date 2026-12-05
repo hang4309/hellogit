@@ -145,6 +145,7 @@ assert gap_types=={(1,6,0),(2,4,1),(3,2,2),(4,0,3)}
 # m=4 C7: each actual deletion set is the unique three-edge matching.
 deletions={}
 allocation_by_D={}
+all_C7_allocations=[]
 for name,(U,roots) in C7.items():
  for v in roots:
   D=tuple(sorted(set(U)-{v}))
@@ -153,9 +154,13 @@ for name,(U,roots) in C7.items():
   h = Q(2,7) if name=="C7_5x" else Q(2,3)
   Dmatching=tuple(sorted(tuple(sorted(p)) for p in pm[0]))
   allocation_by_D.setdefault(Dmatching,[]).append((name,v,h,D,pm[0]))
+  all_C7_allocations.append({"support":name,"root":v,
+      "D":[list(p) for p in Dmatching],"h":f"{h.numerator}/{h.denominator}"})
   deletions[D]=(name,v)
 assert len(deletions)==19
 assert len(allocation_by_D)==19
+assert len(all_C7_allocations)==19
+assert len({tuple(tuple(p) for p in row["D"]) for row in all_C7_allocations})==19
 assert all(len(entries)==1 for entries in allocation_by_D.values())
 assert all(sum((entry[2] for entry in entries),Q(0))<=1
            for entries in allocation_by_D.values())
@@ -168,6 +173,18 @@ expected_C7_5x = {
  5:((0,11),(1,2),(3,4)),
  11:((0,1),(2,3),(4,5)),
 }
+expected_C7_legacy = {
+ "UB":{1:((0,6),(2,3),(4,5)),2:((0,1),(3,4),(5,6)),3:((0,6),(1,2),(4,5))},
+ "UC":{1:((0,8),(2,3),(4,5)),2:((0,1),(3,4),(5,8)),3:((0,8),(1,2),(4,5))},
+ "UX":{1:((0,8),(2,3),(4,7)),2:((0,1),(3,4),(7,8)),3:((0,8),(1,2),(4,7))},
+ "UD":{1:((0,10),(2,3),(4,9)),2:((0,1),(3,4),(9,10)),3:((0,10),(1,2),(4,9))},
+}
+for support,root_table in expected_C7_legacy.items():
+ for root,expected in root_table.items():
+  Dmatching=tuple(sorted(tuple(sorted(p)) for p in expected))
+  entry=allocation_by_D[Dmatching][0]
+  assert entry[0:3]==(support,root,Q(2,3))
+  assert len(allocation_by_D[Dmatching])==1
 for root,expected in expected_C7_5x.items():
  Dmatching=tuple(sorted(tuple(sorted(p)) for p in expected))
  entry=allocation_by_D[Dmatching][0]
@@ -247,6 +264,8 @@ out={
    {"root":v,"D":[list(p) for p in C7_5x_D_by_root[v]],
     "h":"2/7"}
    for v in C7["C7_5x"][1]],
+  "all_C7_root_D_allocations":all_C7_allocations,
+  "unique_D_matchings":len(allocation_by_D),
   "maximum_C7_h_sum_per_D":max(sum((entry[2] for entry in entries),Q(0))
                                   for entries in allocation_by_D.values()),
   "c5_mixed_exits":20,"c5_ordinary_pair_exits":40,"c6_ordinary_pair_exits":36},
