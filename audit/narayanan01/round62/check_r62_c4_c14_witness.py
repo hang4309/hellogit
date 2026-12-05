@@ -98,13 +98,9 @@ assert exit_count==6
 h=Q(1)
 rho=Q(1)
 source_directions=2
-actual_loss=source_directions*f
+actual_loss=source_directions*2*f
 per_exit=actual_loss/exit_count
-assert actual_loss==Q(1,39)
-# The R50/R51 two-orientation pool accounting has two pool withdrawals
-# per old direction; record the full observed total separately.
-actual_loss=Q(2,39)
-per_exit=actual_loss/exit_count
+assert actual_loss==Q(2,39)
 assert per_exit==Q(1,117)==Q(2,3)*f
 assert Q(3,188) and Q(48,47)>1 and Q(117,94)>1
 
