@@ -10,7 +10,7 @@ if len(sys.argv) != 2:
 text = Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace")
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 lines = [line.strip() for line in text.splitlines() if "axioms:" in line]
-expected = 30
+expected = 31
 if len(lines) != expected:
     raise SystemExit(f"expected {expected} axiom results, found {len(lines)}")
 checked = []
