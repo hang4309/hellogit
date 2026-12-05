@@ -86,8 +86,12 @@ theorem e18_c8_cap :
     (4 : ℝ) / 36 = 1 / 9 := by
   norm_num
 
-theorem e18_m_ge_four_cap :
-    (136 : ℝ) / (7 * 36) = 34 / 63 := by
+theorem e18_c_le_five_m_ge_four_cap :
+    (136 : ℝ) / (7 * 32) = 17 / 28 := by
+  norm_num
+
+theorem e18_m_four_c_six_cap :
+    (136 : ℝ) / (7 * 44) = 34 / 77 := by
   norm_num
 
 theorem e18_m_ge_four_below_universal :
