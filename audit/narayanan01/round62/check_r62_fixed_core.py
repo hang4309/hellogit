@@ -383,18 +383,16 @@ def physical_exit_keys(order,gaps,M):
     return keys
 
 def witness_pool_patterns(order,gaps,cand):
-    idx=order.index(cand["root"])
-    prev=("o",(idx-1)%len(order),gaps[(idx-1)%len(order)]-1)
-    nxt=("o",idx,0)
-    if gaps[(idx-1)%len(order)]<=0 or gaps[idx]<=0:
-        return []
+    q=make_Q_cycle(order,gaps)
+    idx=q.index(cand["root"])
+    prev=q[(idx-1)%len(q)]
+    nxt=q[(idx+1)%len(q)]
     a,b=cand["B"]
-    return [
-        [list((prev,a,nxt,b)),0],
-        [list((prev,a,nxt,b)),1],
-        [list((prev,b,nxt,a)),0],
-        [list((prev,b,nxt,a)),1],
-    ]
+    out=[]
+    for left,right in ((a,b),(b,a)):
+        if F(prev,left) and F(nxt,right):
+            out.extend([[list((prev,left,nxt,right)),d] for d in (0,1)])
+    return out
 
 def witness_core_F_edges(cands,M,exit_keys):
     edges=set()
@@ -436,6 +434,9 @@ def evaluate(groups,c,total):
                 if keys is None:
                     continue
                 modes=[pool_modes(order,gaps,x) for x in cands]
+                for x,mode in zip(cands,modes):
+                    if len(witness_pool_patterns(order,gaps,x)) != 2*mode:
+                        raise AssertionError("pool mode count differs from explicitly legal attachment patterns")
                 loss=sum(Q(2)*x["h"]*mode for x,mode in zip(cands,modes))
                 if len(keys)==0:
                     if loss>0:
