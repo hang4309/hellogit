@@ -9,12 +9,12 @@ At exact HEAD `8a0e662eccb6df4399f1d5ec826555ad50f565f5`, R61 run `47472844985` 
 - `r61-notation` job `145525273148`: SUCCESS;
 - `r61-symbolic` job `145525273132`: FAILURE at the strict byte comparison.
 
-The C7/M4 checker output already matched its fixture byte-for-byte. The C15 witness checker exited 0, but its fixture used inline one-line arrays for `Q_core` and `matching`, while the checker's `json.dumps(indent=2, sort_keys=True)` emits multiline arrays. This is a fixture-format error, not a C7 LF issue and not a mathematical checker failure. The corrected C15 JSON was committed as `6defdb6f7c2ab18eb2b7fba6c7cf080879fdaf7c`; strict `cmp` remains unchanged. The older rerun `47472681218` is red and is not treated as green.
+The C7/M4 checker output already matched its fixture byte-for-byte. The C15 witness checker exited 0, but its fixture used inline one-line arrays for `Q_core` and `matching`, while the checker's `json.dumps(indent=2, sort_keys=True)` emits multiline arrays. This is a fixture-format error, not a C7 LF issue and not a mathematical checker failure. The corrected C15 JSON was committed as `6defdb6f7c2ab18eb2b7fba6c7cf080879fdaf7c` (fixture blob `e5b9673d3d1b6009d73f24e4dac98ac98b4e30c5`); strict `cmp` remains unchanged. The older rerun `47472681218` is red and is not treated as green.
 
 ## 2. Exact c=6,m=3,g=0 all-core physical exit certificate
 
-New checker: `audit/narayanan01/round61/check_c6_m3_g0.py`.
-Deterministic output: `audit/narayanan01/round61/c6_m3_g0_output.json`.
+New checker: `audit/narayanan01/round61/check_c6_m3_g0.py` (final checker commit `2e536c1e16b0a42c590787d5c8bf7478d4592001`; final blob `f5471d5f38e70e4d3f964f3084b94c2b4de3ebf4`).
+Deterministic output: `audit/narayanan01/round61/c6_m3_g0_output.json` (blob `53bd8c3cc1f99485f118612fe0fe260fe0906829`).
 
 The checker enumerates all 455 actual three-edge F-matchings on the fixed 12-core, applies the six actual induced C5 supports and permitted R50/R51 roots, the original R36 root-degree/borrowed-pair incidence gate, and original K>=1. For r<=27 with an active support/root it obtains 101 matching rows: 98 with one distinct active D and 3 with two distinct active D. This is a matching count, not a six-subset count. Candidate roots sharing the same D are combined once. The fourth formal dual pattern {45,78,9-10} has r=28 and fails original K>=1.
 
@@ -49,7 +49,7 @@ The C15 witness Q and matching occupy 12 core plus 29 ordinary vertices, i.e. 41
 
 ## 5. R61 CI state
 
-The workflow `.github/workflows/narayanan-round61-partial.yml` now runs three strict symbolic checks and byte comparisons: C7/M4, C15 witness, and the new C6/M3/G0 physical certificate. It separately compiles the 23-theorem Lean contract, runs the synthetic sorryAx rejection and deliberately invalid Lean compile, and runs notation lint. Latest exact post-correction run `47474521214` was queued when this handoff was written; it must be read to completion with artifacts before any green claim. The earlier run `47472844985` remains failed due to the C15 fixture mismatch.
+The workflow `.github/workflows/narayanan-round61-partial.yml` now runs three strict symbolic checks and byte comparisons: C7/M4, C15 witness, and the new C6/M3/G0 physical certificate. It separately compiles the 23-theorem Lean contract, runs the synthetic sorryAx rejection and deliberately invalid Lean compile, and runs notation lint. The post-correction R61 workflow on the latest partial-proof commit is run `47474904561`, currently queued; inspect all three jobs and both artifacts before any green claim. The earlier run `47474521214` is also queued. The earlier run `47472844985` remains failed due to the C15 fixture mismatch.
 
 No R62. PR #5 remains Draft/open/unmerged. Issue #36 remains open and unmodified. Main, CRIM and Lakefile remain untouched.
 
