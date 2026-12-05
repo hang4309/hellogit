@@ -302,9 +302,14 @@ The exact symbolic checker enumerates only the fixed 12-core
 three-pair matchings (455 cases), checks the six induced C5 supports
 and allowed roots, verifies all three actual dual witnesses, and
 recomputes every rational e=20/e=22 bound. It is not a graph-order
-sweep. The Lean module proves the exact scalar column identity,
-margin, row-cap inequalities and short-row local gate under their
-explicit cardinality hypotheses.
+sweep. The R59 Lean source had a compile error in the fourteen-exit
+restoration lemma: the rewrite targeted (8/14) while the hypothesis
+contained ((8f)/14). The source has now been corrected with the exact
+identity ((8f)/14=(4/7)f), proved by `ring`, followed by `linarith`.
+The corrected source is not called a compiled formalization until the
+independent R59 Lean job compiles it and its 27-theorem axiom audit
+passes on the exact current commit. The analytic graph/source-union
+claims remain outside Lean's formalized scope.
 
 Lean does NOT formalize:
 - the R50+x graph embedding and all actual F incidences;
