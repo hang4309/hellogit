@@ -44,10 +44,17 @@ The matching-count audit is over the 455 actual three-edge matchings on the 12-c
 The two-gap exit construction is physical and differs by gap length:
 - A length-one gap has one ordinary root z between consecutive Q-core vertices u,v. For each actual matching pair {d,d'}, use the two legal attachments (u-d,v-d') and (u-d',v-d), and count both directed orientations for each legal pattern. This gives two patterns and their reversals at that physical root when the required F incidences hold.
 - A length-two gap has two ordinary roots. At either root z, let u be its adjacent Q-core vertex and z' its other, ordinary Q-neighbor. One actual crossing edge u-d to an endpoint d of an actual matching pair {d,d'} suffices; z'-d' is present because every ordinary vertex is F-adjacent to every core vertex. Count both directions. The two roots are handled separately; they do NOT need to use the same borrowed matching pair.
-- A zero gap contributes only when the required core-core edge is actually in F and the resulting directed attachments are legal.
+- A zero gap has no ordinary singleton root and contributes no ordinary exit. The Q arrangement is admissible only when its direct consecutive core-core edge is actually in F.
 - Deduplicate by actual physical directed cycle/receiver and retained matching; count only distinct legal columns and directions. A gap count alone is not an exit certificate.
 
-The first T10/V10 matching group has combined h-budget at most 1.5 and at most 6f. The other two double-D groups use their actual h-values, not a uniform substitute. If only the conservative 8f complete-D exit budget is used, the resulting bound remains the universal 2/3. No 3/5 claim is inferred from this partial ledger.
+The exact physical enumeration is now deposited in `audit/narayanan01/round61/check_c6_m3_g0.py` with deterministic output `c6_m3_g0_output.json`. It checks all 120 cyclic orders of the six Q-core vertices and all 20/30 gap vectors in the two profiles, including the actual-F-edge admissibility condition for the zero gap. The minimum original K is 1 and minimum complete W is 37/36 across accepted arrangements.
+
+The single-D minima are 10 exits for (2,2,2,1,1,1) and 14 for (2,2,2,2,1,0). The three double-D rows are exactly:
+- M={08,56,79}, T10/V10: inherited h total 3/2, complete-row loss cap 6f, minima 10/16.
+- M={08,5x,79}, T10/X2(10): inherited h total 7/5, conservative complete-row cap 8f, minima 12/16.
+- M={5x,78,9-10}, W6/X1(4): inherited h total 7/5, conservative complete-row cap 8f, minima 12/16.
+
+Thus single-D rows have at most 4f over at least 10 exits; T10/V10 has at most 6f over at least 10 exits; the other double-D rows have at most 8f over at least 12 exits. This gives the conservative \\(\alpha\le2/3\\) bound for the complete c=6,m=3,g=0 all-core family. No global 3/5 claim is inferred. The fourth formal dual pattern {45,78,9-10} has r=28 and fails original K>=1, so it is excluded.
 
 For c=7,m=3 mixed borrowed-pair cases:
 - For each induced C5 support U, there is no outside d satisfying N_F^core(d) subset U.
@@ -81,19 +88,17 @@ r=27,\quad J=14,\quad D_I=100,\quad K=1,\quad W=25/18,
 \]
 The four T10 pools contribute 4f = 1/25 to the row's loss. This is a lower bound on complete-row loss, not an equality for the complete row; any same-matching V10 pool contribution must be separately accounted for. This witness proves only strict positivity for this exact row if the literal embedding, matching, legal attachments, and pool incidences are verified. It does not prove a uniform lower bound for all rows.
 
-## First remaining obligation
+## Remaining verification boundary
 
-**Do not wait for Lean before depositing this checkpoint.** The first unclosed obligation is to reconstruct the complete R61 ordinary long-row restoration ledger for every original K >= 1 direction, using the literal C4+C16 graph and actual physical columns:
-1. Verify the c=6,m=3,g=0 gap-to-crossing map against all 21 core F-edges, including both single-D and double-D cases and physical receiver distinctness.
-2. Verify the c=7 mixed-pair root-neighbor argument against every selected support and actual matching pair.
-3. Verify the c=5,m=3 and c=5/6,m=4 branches with the original R55/R52 hypotheses, not a transplanted R60 count.
-4. Sum all pool withdrawals by complete old row, including every actual T/V/etc. pool arising from the same matching. Keep the complete-row upper bound distinct from the witness's T10-only lower bound.
-5. Recompute all ordinary receiver loads from all originally qualified directions with complete W, then certify C <= 2/9, L <= 4/9 and the conservative 26/27 total.
-6. Only if the entire domain independently supports alpha <= 3/5 may the stronger 14/15 bound be stated.
+The prior first remaining mathematical obligation, c=6,m=3,g=0 all-core physical exits, is now closed by the deposited exact fixed-core checker and its row-normalization audit. Together with the c=7,m=3, c=5,m=3, m=4, and inherited easy row classes in the R61 partial proof, the conservative long-row factor is alpha<=2/3. The exact ordinary column is therefore 26/27, provided the inherited R50/R51 per-D allocation bound and R52 short-row disjoint reserve are applied as stated.
+
+The checker deliberately imports the established R50/R51 h-values; it does not pretend to regenerate the full allocation. The complete-row loss bounds include every active D from the same matching, including V10 in the T10/V10 pattern. The T10-only 1/25 witness remains a strict lower bound only.
+
+The remaining gate is evidence sealing: run the exact c6 checker and both pre-existing R61 checkers in CI, byte-compare all three JSON outputs, inspect the 23 Lean axiom results and both negative controls, verify notation and artifacts. The stronger alpha<=3/5 and 14/15 column bound remain withheld.
 
 ## Evidence boundary and next artifacts
 
-The next checker must rebuild, rather than hard-code, the fixed core edge set, support-to-matching selector, physical gap incidences, actual pool targets, complete-row loss, and ordinary receiver columns. A checker that merely substitutes asserted h/H/rho values into formulas is not an independent reconstruction of the pool allocation.
+The c6 checker rebuilds the fixed core edge set, all 455 matchings, the six support/root candidates, original K and complete W, gap incidences, and physical directed exits. It imports the exact R50/R51 h allocation table and applies the inherited shared per-D loss lemma; it does not claim to independently regenerate h/H/rho or the entire source-union allocation.
 
 Lean should formalize only exact local statements actually represented by its definitions: rational identities, finite fixed-core combinatorics where explicitly encoded, and scalar inequalities. Do not claim that Lean proves the graph embedding, selector completeness, all physical exits, complete source-union flow, or the arbitrary-n theorem unless those objects are actually formalized.
 
@@ -106,9 +111,9 @@ Claude issue #36 is valid. The R60 checker hard-coded h_T10=1 and H_T10,lower=2f
 ## Status
 
 - R61 checkpoint: this document.
-- Checker: not yet deposited for R61.
-- Lean: not yet deposited for R61.
-- R61 CI: not yet run/verified.
-- Complete C4+C16 auxiliary result: not yet certified.
+- R61 partial checkers and exact JSON: deposited, including the c6,m3,g0 all-core physical exit certificate.
+- Lean partial scalar contract: deposited (23 public theorem axiom checks).
+- R61 post-correction CI: queued/pending exact run and artifact inspection.
+- Conservative ordinary-column proof: analytically assembled at 26/27, pending strict post-correction CI seal.
 - Stronger alpha <= 3/5 and 14/15: withheld.
 - Arbitrary-n conjecture: OPEN.
