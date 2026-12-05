@@ -216,7 +216,9 @@ result = {
         "c_eq_6_m_eq_3_single_D_g_zero_mixed": "1/5",
         "c_eq_6_m_eq_3_all_core_g_positive": "2/3",
         "c_eq_6_m_eq_3_all_core_g_zero": "1/2",
-        "m_ge_4_c_ge_6_uniform_bound": "34/63",
+        "c_le_5_m_ge_4_good_root_cap": "17/28",
+        "c_eq_6_m_eq_4_ordinary_pair_cap": "34/77",
+        "c_ge_6_m_ge_5_no_pool": "0",
         "universal_restoration_factor": "2/3",
     },
     "e18_column": {
