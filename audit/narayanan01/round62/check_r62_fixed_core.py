@@ -184,16 +184,16 @@ for S0 in combinations(CORE,4):
                         continue
                     M=matching_key(list(pm)+[B])
                     if r_value(S,M)<=23:
-                        add(G_C4_M3,S,M,{"support":name,"root":v,"D":tuple(sorted(D),
+                        add(G_C4_M3,S,M,{"support":name,"root":v,"D":tuple(sorted(D)),
                             "B":B,"h":H5[name][v]})
                 for d in sorted(outside-D):
                     B=(d,"p0");M=matching_key(list(pm)+[B])
                     if r_value(S,M)<=23:
-                        add(G_C4_M3,S,M,{"support":name,"root":v,"D":tuple(sorted(D),
+                        add(G_C4_M3,S,M,{"support":name,"root":v,"D":tuple(sorted(D)),
                             "B":pair_key(B),"h":H5[name][v]})
                 B=("p0","p1");M=matching_key(list(pm)+[B])
                 if r_value(S,M)<=23:
-                    add(G_C4_M3,S,M,{"support":name,"root":v,"D":tuple(sorted(D),
+                    add(G_C4_M3,S,M,{"support":name,"root":v,"D":tuple(sorted(D)),
                         "B":pair_key(B),"h":H5[name][v]})
 
 # m=3, c=8: four core D endpoints exhaust the core outside Q;
@@ -235,12 +235,12 @@ for c,Sgroup in ((4,G_C4_M4),(5,G_C5_M4),(6,G_C6_M4)):
                     if len(outside-D)!=2:
                         continue
                     Bpool=[]
-                    for B0 in combinations(sorted(outside-D),2):
+                    outside_U=set(CORE)-U
+                    for B0 in combinations(sorted(outside_U),2):
                         B=pair_key(B0)
                         if not F(*B):
                             continue
-                        S_expected=tuple(sorted({v}|(outside-U|set()))) if False else None
-                        if set(S)!={v}|(outside-set(B)):
+                        if set(S)!={v}|(outside_U-set(B)):
                             continue
                         Bpool.append(B)
                     for B in Bpool:
