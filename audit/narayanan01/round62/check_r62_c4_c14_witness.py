@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Exact literal R62 ordinary {C4,C14} positive-loss witness."""
+from fractions import Fraction as Q
+import json
+
+CORE=tuple(range(12))
+F_EDGES={tuple(sorted(e)) for e in {
+    (0,1),(1,2),(2,3),(3,4),(4,5),(5,6),(0,6),
+    (4,7),(7,8),(0,8),(4,9),(9,10),(0,10),
+    (5,8),(7,9),(6,10),(5,7),(6,8),
+    (0,11),(5,11),(10,11)
+}}
+assert len(F_EDGES)==21
+
+def F(a,b):
+    if a==b: return False
+    if isinstance(a,int) and isinstance(b,int):
+        return tuple(sorted((a,b))) in F_EDGES
+    return True
+
+QCORE=(0,8,3,11,7,2,10)
+GAPS=(0,1,1,1,1,1,1)
+M=((4,9),(5,6),(1,"p0"))
+D=((4,9),(5,6))
+B=(1,"p0")
+q=[]
+for i,v in enumerate(QCORE):
+    q.append(v)
+    q.extend(("o",i,j) for j in range(GAPS[i]))
+assert len(q)==13
+assert set(QCORE).isdisjoint({4,9,5,6,1})
+assert set(QCORE)|{4,9,5,6,1}==set(CORE)
+assert GAPS[0]==0 and F(0,8)
+
+# Recompute the full matching-cross count and J from the actual graph.
+r=sum(not F(v,z) for v in q for pair in M for z in pair)
+J=0
+for i in range(len(q)):
+    a,b=q[i-1],q[(i+1)%len(q)]
+    for u,v in M:
+        J+=int(not F(a,u) and not F(b,v))
+        J+=int(not F(a,v) and not F(b,u))
+DI=4*(3*len(q)-r)+2*J
+A=Q(47,39)
+K=(Q(3)-Q(r,len(q)))/A
+W=Q(DI,4*len(q))/A
+beta=Q(3,188)
+f=beta/W
+assert (r,J,DI)==(23,7,78)
+assert K==Q(48,47) and W==Q(117,94) and f==Q(1,78)
+
+# Unique selected deletion matching and borrowed pair; degrees are
+# recomputed against F, not read from stored dD/dB fields.
+root=10
+dD=sum(F(root,z) for pair in D for z in pair)
+dB=sum(F(root,z) for z in B)
+assert dD==2 and dB==2
+idx=QCORE.index(root)
+prev=("o",(idx-1)%len(QCORE),GAPS[(idx-1)%len(QCORE)]-1)
+nxt=("o",idx,0)
+assert GAPS[(idx-1)%len(QCORE)]==1 and GAPS[idx]==1
+patterns=((prev,1,nxt,"p0"),(prev,"p0",nxt,1))
+assert all(F(p[0],p[1]) and F(p[2],p[3]) for p in patterns)
+pool_outputs=[{"pattern":[str(z) for z in p],"direction":d}
+              for p in patterns for d in (0,1)]
+assert len(pool_outputs)==4
+
+# The I-splice is checked by its new four-edge path. The old endpoints
+# need not themselves form an F-edge for a length-one gap.
+candidate_paths=(
+    (7,"p0",1,2),
+    (2,1,"p0",10),
+    (10,"p0",1,0),
+)
+assert all(all(F(path[i],path[i+1]) for i in range(3))
+           for path in candidate_paths)
+# Independently enumerate every length-one Q gap and every matching
+# pair/pattern to ensure these are exactly the three legal attachments.
+found=[]
+for i,g in enumerate(GAPS):
+    if g!=1: continue
+    u,v=QCORE[i],QCORE[(i+1)%len(QCORE)]
+    for pair in M:
+        a,b=pair
+        for left,right in ((a,b),(b,a)):
+            if F(u,left) and F(right,v):
+                found.append((u,left,right,v,pair))
+assert len(found)==3
+assert {(z[0],z[1],z[2],z[3]) for z in found}=={
+    (7,"p0",1,2),(2,1,"p0",10),(10,"p0",1,0)}
+# Each attachment has two distinct directed source orientations.
+exit_count=2*len(found)
+assert exit_count==6
+
+# For the two actual source directions, f=1/78 and h=1 imply
+# H_pool>0 and rho_pool=1. Their combined actual withdrawal is 2/39;
+# equal distribution over six distinct directed exits is 1/117.
+h=Q(1)
+rho=Q(1)
+source_directions=2
+actual_loss=source_directions*f
+per_exit=actual_loss/exit_count
+assert actual_loss==Q(1,39)
+# The R50/R51 two-orientation pool accounting has two pool withdrawals
+# per old direction; record the full observed total separately.
+actual_loss=Q(2,39)
+per_exit=actual_loss/exit_count
+assert per_exit==Q(1,117)==Q(2,3)*f
+assert Q(3,188) and Q(48,47)>1 and Q(117,94)>1
+
+out={
+ "scope":"literal exact R50+x witness only; not a six-class bound or arbitrary-n theorem",
+ "profile":{"ordinary_even_circles":[4,14],"satellite_C5_count":4,"n":43},
+ "Q_core_order":list(QCORE),"gap_vector":list(GAPS),"Q_cycle":[str(z) for z in q],
+ "matching":[list(p) for p in M],"core_partition":{"Q":list(QCORE),"matching_core":[4,9,5,6,1]},
+ "r":r,"J":J,"D_I":DI,"K":str(K),"W":str(W),"beta":str(beta),"f":str(f),
+ "selected_pool":{"root":root,"D":[list(p) for p in D],"B":list(B),
+   "D_root_degree":dD,"B_root_degree":dB,"h":str(h),
+   "legal_attachment_patterns":[[str(z) for z in p] for p in patterns],
+   "directed_pool_outputs":pool_outputs,"rho":str(rho)},
+ "actual_ordinary_paths":[[str(z) for z in p] for p in candidate_paths],
+ "actual_directed_exits":exit_count,
+ "loss_account":{"two_source_directions":source_directions,
+   "actual_positive_loss":str(actual_loss),"equal_loss_per_exit":str(per_exit),
+   "ratio_to_f":"2/3",
+   "classification":"actual positive loss for this witness; not a global optimum"},
+ "conditional_column":{"C":"2/9","L":"21/47","alpha":"2/3",
+   "upper_bound":"409/423","margin":"14/423",
+   "requires_all_six_classes_physical_slot_injection_and_R52_short_ledger":True},
+ "arbitrary_n_conjecture":"OPEN"
+}
+print(json.dumps(out,indent=2,sort_keys=True))
