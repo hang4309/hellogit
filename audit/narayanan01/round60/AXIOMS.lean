@@ -8,8 +8,7 @@ import Narayanan60OrdinaryC4
 #print axioms Narayanan60OrdinaryC4.e18_complete_column_margin
 #print axioms Narayanan60OrdinaryC4.e18_complete_column_strict
 #print axioms Narayanan60OrdinaryC4.e18_column_from_actual_ledgers
-#print axioms Narayanan60OrdinaryC4.e18_subset_inner_minimum
-#print axioms Narayanan60OrdinaryC4.e18_sixteen_non_pool_exits
+#print axioms Narayanan60OrdinaryC4.e18_sixteen_is_twice_eight
 #print axioms Narayanan60OrdinaryC4.e18_all_core_g_zero_cap
 #print axioms Narayanan60OrdinaryC4.e18_all_core_g_positive_cap
 #print axioms Narayanan60OrdinaryC4.e18_single_D_twelve_exit_cap
@@ -18,7 +17,8 @@ import Narayanan60OrdinaryC4
 #print axioms Narayanan60OrdinaryC4.e18_c8_cap
 #print axioms Narayanan60OrdinaryC4.e18_c_le_five_m_ge_four_cap
 #print axioms Narayanan60OrdinaryC4.e18_m_four_c_six_cap
-#print axioms Narayanan60OrdinaryC4.e18_m_ge_four_below_universal
+#print axioms Narayanan60OrdinaryC4.e18_c_le_five_m_ge_four_below_universal
+#print axioms Narayanan60OrdinaryC4.e18_m_four_c_six_below_universal
 #print axioms Narayanan60OrdinaryC4.e18_short_slot_weight
 #print axioms Narayanan60OrdinaryC4.e18_short_original_gate
 #print axioms Narayanan60OrdinaryC4.e18_short_edge_below_slot
