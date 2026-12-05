@@ -16,7 +16,8 @@ import Narayanan60OrdinaryC4
 #print axioms Narayanan60OrdinaryC4.e18_single_D_twenty_exit_cap
 #print axioms Narayanan60OrdinaryC4.e18_c7_mixed_g_zero_cap
 #print axioms Narayanan60OrdinaryC4.e18_c8_cap
-#print axioms Narayanan60OrdinaryC4.e18_m_ge_four_cap
+#print axioms Narayanan60OrdinaryC4.e18_c_le_five_m_ge_four_cap
+#print axioms Narayanan60OrdinaryC4.e18_m_four_c_six_cap
 #print axioms Narayanan60OrdinaryC4.e18_m_ge_four_below_universal
 #print axioms Narayanan60OrdinaryC4.e18_short_slot_weight
 #print axioms Narayanan60OrdinaryC4.e18_short_original_gate
