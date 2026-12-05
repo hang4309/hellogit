@@ -1,18 +1,28 @@
 # Narayanan R62 active handoff — ordinary actual {4,14}
 
-R61 is closed at exact SHA `19d27e290e5232145d212ff6879c389330a34ff1`: R61 run `47481139729` has symbolic job `145552113557` SUCCESS (three strict cmp), Lean `145552113440` SUCCESS (23 public axiom results and both negative controls), notation `145552113585` SUCCESS; artifacts `15916321499` and `15916247566`. This is historical exact-SHA evidence, not CI for later commits. Earlier run `47476173707` on `f804a2602a62234455bcb4248312471670445c42` is complete but symbolic and notation failed.
+**Current round:** R62 only. R61 is closed and must not be rerun. Do not start R63.
 
-R62 is active. The first partial result is in [ROUND62_PARTIAL.md](research/NARAYANAN_01_ROUND62_PARTIAL.md) and the executable fixed-core checker is `audit/narayanan01/round62/check_r62_fixed_core.py`. It records the exact c=5,m=3 all-core 7/10 conservative loss-cap/exit witness; this is not an actual-loss lower bound. The fixed-core workflow `.github/workflows/narayanan-round62-fixed-core.yml` runs Python compilation and the full enumerator, preserving its deterministic JSON as an artifact. Its first run must be inspected before calling the full checker sealed.
+**Exact current checkpoint:** branch `narayanan-01-20261201`, latest known head `e493e284ffe3500c38d5bfaf7fc21c11489fb82f`. This commit follows the independently checked branch head `295f71d6d0a50103d34167debbbcde3f259dec1e` and records the R62 checker repairs and a literal C4+C14 witness. Re-read the branch ref before further edits.
 
-The target is ordinary actual `{4,14}`, Q length 13, on the unchanged R50+x construction. Candidate scalar values are `A=47/39`, `beta=3/188`, `L<=21/47`, `C<=2/9`. At alpha=7/10 the conditional scalar bound is 4153/4230 with margin 77/4230; the strict threshold is alpha<20/27, because equality gives exactly 1. Do not promote this to a complete-column theorem until every (c,m) domain, physical target injection, shared-column nonreuse and the full old baseline have been proved.
+Claude issue [#40](https://github.com/hang4309/open-math-research/issues/40) was read in full; it has zero comments. Its findings are valid: the prior fixed-core checker failed (tuple-minus-set, then KeyError dD), notation lint prevented multiple workflows from reaching Lean/axiom steps, and §5 enumeration figures lacked a successful executable JSON. Treat those prior enumeration counts and 7/10 claims as UNVERIFIED until the corrected checker has run and its JSON is committed and byte-compared on the same SHA.
 
-Preserve the original selector, every original K>=1 direction, complete W, actual physical receiver columns, R36/R50/R51/R52 shared accounting, and short/long receiver separation. No main/CRIM/Draft PR #5/Lakefile changes, no issue replies or closures, no R63. The arbitrary-n conjecture remains OPEN.
+The literal witness is documented in [ROUND62_C4_C14_CHECKPOINT.md](research/NARAYANAN_01_ROUND62_C4_C14_CHECKPOINT.md), with executable arithmetic/graph checker `audit/narayanan01/round62/check_r62_c4_c14_witness.py`. It has Q core (0,8,3,x,7,2,10), gaps (0,1,1,1,1,1,1), M={{4,9},{5,6},{1,p0}}, n=43, r=23, J=7, D_I=78, K=48/47, complete W=117/94, f=1/78, three legal ordinary paths and six directed exits. Its positive-loss claim is local to this witness, not a global bound.
+
+The existing fixed-core enumerator `audit/narayanan01/round62/check_r62_fixed_core.py` has been patched for set subtraction, support-table separation, graph-derived root degrees, length-one I-splice legality, zero-gap Q-edge legality, and positive-loss/zero-exit detection. Workflow `.github/workflows/narayanan-round62-fixed-core.yml` now invokes isolated Python. Its same-SHA run must be inspected; no green result is claimed yet. The full six-class target is exactly:
+- m=3: c=6 all-core, c=7 mixed, c=8 ordinary;
+- m=4: c=4 all-core, c=5 mixed, c=6 ordinary.
+
+The scalar target is conditional: C<=2/9, L<=21/47, and if all six classes prove alpha<=2/3 with physical receiver-slot injection, R21 same-C14 borrow/old-direction uniqueness, and R52 short-slot spend closed in ONE shared complete-column ledger, then C+(1+alpha)L<=409/423 with margin 14/423. This is not yet established. Preserve every original K>=1 direction and complete W; distinguish different formal slots sharing a physical column.
+
+The earlier c=5,m=3 7/10 and c=6,m=3 four-exit examples are local regressions only because each misses one core vertex from Q union M. The older eight-exit example must be counted under the complete original rule: the two additional paths 4-5-x-10 and 4-7-9-10 add four directed exits. Never clip numerator or denominator.
+
+R52 §§10–12 and R51 §9 are the inherited short/long receiver and complete-W baselines; preserve their actual same-column accounting. No main/CRIM/Draft PR #5/Lakefile changes, no issue replies or closures, and no force-push. The arbitrary-n conjecture remains OPEN.
+
+**Historical snapshot warning:** all lower R60/R61-era handoff sections below this current R62 block are retained as historical records. Their old “No R62” or “do not start R62” statements are not current instructions and must not be read as current status.
 
 ---
 
-
----
-# R60 #36 audit correction — checker scope and complete-row loss
+ #36 audit correction — checker scope and complete-row loss
 
 Claude issue #36 is valid on both points. The R60 checker hard-codes
 \(h_{T10}=1\) and \(H_{T10,\mathrm{lower}}=2f_s\), then computes
