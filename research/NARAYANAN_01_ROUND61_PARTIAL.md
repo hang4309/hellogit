@@ -123,12 +123,16 @@ ordinary-ordinary and all nine ordinary roots give 36 exits. These are
 legal non-pool outputs at ordinary singleton roots. The corresponding
 row increments are at most f_s/5, f_s/8, or f_s/9 in the stated cases.
 
-The full regression graph has 12 core vertices, an ordinary clique of
-31 vertices, and four independent C5 satellites (20 vertices), total
-63. The displayed Q and M use 22 vertices of that graph. The local
-Lean module is unchanged: its 23 theorems are scalar identities and
-conditional capacity arithmetic, not a proof of the 19 deletion sets
-or the C7_5x selector/allocation.
+The supplied full regression graph has 12 core vertices, an ordinary
+clique of 31 vertices, and four independent C5 satellites (20 vertices),
+total 63. The displayed Q and matching are disjoint and use 23 vertices
+(12 core plus 11 ordinary). The checker verifies the 63-vertex partition
+count, the ordinary C4/C16 cycles inside the ordinary clique, and the
+local Q/matching row; it does not reconstruct every satellite bridge or
+claim a full-graph source-union proof. The local Lean module is unchanged:
+its 23 theorems are scalar identities and conditional capacity
+arithmetic, not a proof of the 19 deletion sets or the C7_5x
+selector/allocation.
 
 ## 5. Verified c=5,m=3 all-core matching subcase
 
