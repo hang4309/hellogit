@@ -315,14 +315,27 @@ K=\frac{72}{61}>1,\quad W=\frac{159}{122},
 \[
 \beta_Q=\frac3{244},\qquad f_s=\frac1{106}.
 \]
-The four actual T10 pool withdrawals total
-\[
-\ell_s=4f_s=\frac2{53}>0.
-\]
-The exact checker independently verifies the Q cycle, core partition,
-root degree, selected T support, both attachment patterns, the four
-actual pool outputs, \(h_t=1\), \(H_t\ge2f_s\), \(\rho_t=1\), and
-\(r,J,D_I,K,W\).
+The four actual T10 pool withdrawals contribute at least
+\\[
+\\ell_s\\ge4f_s=\\frac2{53}>0
+\\]
+to the complete old-row loss. This is a lower bound, not an equality
+for the whole row: the same matching \\(M=\\{08,56,79\\}\\) also has
+the actual V10 pools obtained by borrowing 08 and deleting \\(56,79\\).
+Their possible additional loss is not needed here. The existing
+\\(8f_s\\) upper bound for the complete row remains unchanged.
+
+The exact checker recomputes the literal graph witness, Q cycle, core
+partition, root degree, selected T support, both attachment patterns,
+four T10 pool outputs, and \\(r,J,D_I,K,W\\). It does NOT independently
+generate the R50/R51 allocation or reconstruct the complete source-union
+ledger. The value \\(h_t=1\\) is inherited from the original R50/R51
+allocation; \\(H_t\\ge2f_s\\) follows analytically because the two
+directed Q rows (reversals separately) each contribute \\(f_s\\) to
+each physical T10 pool. The checker substitutes these established
+values into the defining formula and verifies the resulting exact
+arithmetic \\(\\rho_t=1\\); it does not independently derive
+\\(h_t,H_t,\\rho_t\\) from the graph.
 
 ## 5. Complete physical ordinary-column capacity
 
