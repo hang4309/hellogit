@@ -5877,3 +5877,20 @@ Next explicit residuals: ordinary {4,28}; the smaller-e {4,4,e}
 range e<=26; and other earlier excluded short profiles. R56 does not
 claim these. No main, CRIM or Draft PR #5 changes; no merge, force-push,
 reset, issue reply or promotion of the main conjecture.
+
+
+---
+
+# R61 continuation checkpoint — ordinary C4 + actual C16 (2026-12-05 UTC+8)
+
+The next exact boundary is R61, not R62: unchanged R50+x, original selector/allocation, all original K>=1 directions with complete W, actual physical columns, ordinary C4 plus actual directed C16, Q length 15 and nine ordinary Q vertices. Fixed conjecture and H definition are unchanged; arbitrary-n remains OPEN.
+
+The durable checkpoint is [research/NARAYANAN_01_ROUND61_CHECKPOINT.md](research/NARAYANAN_01_ROUND61_CHECKPOINT.md). It records the prior-window independent audit data and, crucially, distinguishes checked analytic inputs from evidence not yet deposited. The R61 checker, Lean module and CI have NOT yet been deposited or run. Do not describe the C4+C16 auxiliary result as closed.
+
+Conservative ordinary-column ledger only: C<=2/9, L<=4/9, and until the full-domain alpha<=3/5 claim is independently reconstructed, use alpha<=2/3. Therefore C+(1+alpha)L<=26/27, margin 1/27. The stronger 14/15 claim is withheld. Short R52 core-singleton receivers and ordinary long receivers remain physically disjoint; retain every original K>=1 direction and complete W.
+
+The first open obligation is the complete physical R61 long-row restoration ledger. Reconstruct the c=6,m=3,g=0 two-gap crossing map against the literal 21 core F-edges for all 98 relevant subsets (95 single-D, 3 double-D), including actual matching-pair coupling, distinct physical receivers, and the audited 10/16, 12/16, 12/16 double-D minima. Then verify c=7 mixed roots, c=5,m=3, c=5/6,m=4, all actual pools per complete old row (including same-matching V10), and the complete ordinary column. Do not replace physical incidences with gap counts or infer full-row loss from the T10-only positive lower bound.
+
+The exact positive-loss witness recorded for this boundary is Q=(1,o0,2,o1,3,o3,4,o5,o6,10,o7,o8,x,o9,o10), M={08,56,79}, with supplied arithmetic r=27,J=14,D_I=100,K=1,W=25/18,f=1/100; four T10 pools contribute 4f=1/25 as a strict lower bound only. Recompute the literal embedding and all same-matching pools before treating this as independently sealed.
+
+Issue #36 remains valid and open; its correction is carried forward above. No issue reply/close. PR #5 remains Draft. No main/CRIM/Lakefile edits, merge, reset, or force push.
