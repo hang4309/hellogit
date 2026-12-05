@@ -315,4 +315,4 @@ def clean(x):
     if isinstance(x,(int,str,float,bool)) or x is None: return x
     return str(x)
 
-print(json.dumps(clean(result),indent=2,sort_keys=True))
+print(json.dumps(clean(result),indent=2,sort_keys=True,ensure_ascii=False))
