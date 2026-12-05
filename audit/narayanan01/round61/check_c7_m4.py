@@ -168,4 +168,4 @@ out={
   "column_upper":"26/27","margin":"1/27"},
  "first_open_obligation":"c6,m3,g=0 all-core actual physical exits and complete receiver ledger"
 }
-print(json.dumps(out,indent=2,sort_keys=True)+"\n")
+print(json.dumps(out,indent=2,sort_keys=True))
