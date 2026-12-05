@@ -1,0 +1,374 @@
+{
+  "Q_cycle_domain": {
+    "core_orders_per_matching": 120,
+    "gap_vectors_profile_221111": 20,
+    "gap_vectors_profile_222210": 30,
+    "profile_221111_valid_arrangements_per_matching": 2400,
+    "profile_222210_valid_arrangements_per_matching_max": 1680,
+    "profile_222210_valid_arrangements_per_matching_min": 480,
+    "zero_gap_requires_actual_core_F_edge": true
+  },
+  "assertions": "all passed",
+  "conservative_exit_ledger": {
+    "interpretation": "single-D loss <=4f with >=10 exits; T10/V10 loss <=6f with >=10 exits; other double-D loss <=8f with >=12 exits",
+    "maximum_loss_increment_per_exit_over_f": "2/3",
+    "universal_alpha_bound": "2/3"
+  },
+  "double_D_groups": [
+    {
+      "M": [
+        [
+          0,
+          8
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "complete_row_loss_cap_over_f": "6/1",
+      "inherited_h_total": "3/2",
+      "minimum_exits_profile_221111": 10,
+      "minimum_exits_profile_222210": 16,
+      "support_roots": [
+        [
+          "T",
+          10
+        ],
+        [
+          "V",
+          10
+        ]
+      ],
+      "witness_profile_221111": {
+        "D_I": 82,
+        "J": 5,
+        "K": "1/1",
+        "Q_core_order": [
+          1,
+          2,
+          3,
+          4,
+          11,
+          10
+        ],
+        "W": "41/36",
+        "exit_count": 10,
+        "gap_vector": [
+          2,
+          2,
+          2,
+          1,
+          1,
+          1
+        ],
+        "r": 27,
+        "zero_gap_core_edge": null
+      },
+      "witness_profile_222210": {
+        "D_I": 74,
+        "J": 1,
+        "K": "1/1",
+        "Q_core_order": [
+          1,
+          2,
+          3,
+          4,
+          11,
+          10
+        ],
+        "W": "37/36",
+        "exit_count": 16,
+        "gap_vector": [
+          2,
+          2,
+          2,
+          1,
+          0,
+          2
+        ],
+        "r": 27,
+        "zero_gap_core_edge": [
+          11,
+          10
+        ]
+      }
+    },
+    {
+      "M": [
+        [
+          0,
+          8
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "complete_row_loss_cap_over_f": "8/1",
+      "inherited_h_total": "7/5",
+      "minimum_exits_profile_221111": 12,
+      "minimum_exits_profile_222210": 16,
+      "support_roots": [
+        [
+          "T",
+          10
+        ],
+        [
+          "X2",
+          10
+        ]
+      ],
+      "witness_profile_221111": {
+        "D_I": 84,
+        "J": 4,
+        "K": "19/18",
+        "Q_core_order": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          10
+        ],
+        "W": "7/6",
+        "exit_count": 12,
+        "gap_vector": [
+          2,
+          2,
+          2,
+          1,
+          1,
+          1
+        ],
+        "r": 26,
+        "zero_gap_core_edge": null
+      },
+      "witness_profile_222210": {
+        "D_I": 76,
+        "J": 0,
+        "K": "19/18",
+        "Q_core_order": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          10
+        ],
+        "W": "19/18",
+        "exit_count": 16,
+        "gap_vector": [
+          2,
+          2,
+          2,
+          1,
+          0,
+          2
+        ],
+        "r": 26,
+        "zero_gap_core_edge": [
+          6,
+          10
+        ]
+      }
+    },
+    {
+      "M": [
+        [
+          5,
+          11
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "complete_row_loss_cap_over_f": "8/1",
+      "inherited_h_total": "7/5",
+      "minimum_exits_profile_221111": 12,
+      "minimum_exits_profile_222210": 16,
+      "support_roots": [
+        [
+          "W",
+          6
+        ],
+        [
+          "X1",
+          4
+        ]
+      ],
+      "witness_profile_221111": {
+        "D_I": 84,
+        "J": 6,
+        "K": "1/1",
+        "Q_core_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "W": "7/6",
+        "exit_count": 12,
+        "gap_vector": [
+          1,
+          2,
+          2,
+          2,
+          1,
+          1
+        ],
+        "r": 27,
+        "zero_gap_core_edge": null
+      },
+      "witness_profile_222210": {
+        "D_I": 76,
+        "J": 2,
+        "K": "1/1",
+        "Q_core_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "W": "19/18",
+        "exit_count": 16,
+        "gap_vector": [
+          2,
+          2,
+          2,
+          2,
+          1,
+          0
+        ],
+        "r": 27,
+        "zero_gap_core_edge": [
+          6,
+          0
+        ]
+      }
+    }
+  ],
+  "fixed_core": {
+    "F_edges": 21,
+    "actual_three_edge_matchings_enumerated": 455,
+    "vertices": 12
+  },
+  "matching_domain": {
+    "distinct_D_not_candidate_count": true,
+    "double_D_matchings": 3,
+    "r_le_27_with_active_original_support_root": 101,
+    "single_D_matchings": 98
+  },
+  "row_normalization": {
+    "all_complete_W_at_least_one": true,
+    "all_original_K_gates_pass": true,
+    "minimum_complete_W": "37/36",
+    "minimum_original_K": "1/1"
+  },
+  "scope": "exact c=6,m=3,g=0 all-core physical exit certificate; inherited R50/R51 h table is input, not regenerated",
+  "single_D_exit_histograms": {
+    "profile_221111": {
+      "10": 9,
+      "12": 13,
+      "14": 10,
+      "16": 11,
+      "18": 13,
+      "20": 15,
+      "22": 14,
+      "24": 10,
+      "26": 2,
+      "28": 1
+    },
+    "profile_222210": {
+      "14": 3,
+      "16": 4,
+      "18": 15,
+      "20": 9,
+      "22": 11,
+      "24": 12,
+      "26": 10,
+      "28": 13,
+      "30": 11,
+      "32": 7,
+      "34": 1,
+      "36": 1,
+      "38": 1
+    }
+  },
+  "single_D_minimum_exits": {
+    "profile_221111": 10,
+    "profile_222210": 14
+  },
+  "single_D_worst_witnesses": {
+    "profile_221111": {
+      "D_I": 82,
+      "J": 5,
+      "K": "1/1",
+      "Q_core_order": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        11
+      ],
+      "W": "41/36",
+      "exit_count": 10,
+      "gap_vector": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "r": 27,
+      "zero_gap_core_edge": null
+    },
+    "profile_222210": {
+      "D_I": 74,
+      "J": 1,
+      "K": "1/1",
+      "Q_core_order": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        5
+      ],
+      "W": "37/36",
+      "exit_count": 14,
+      "gap_vector": [
+        2,
+        2,
+        2,
+        1,
+        0,
+        2
+      ],
+      "r": 27,
+      "zero_gap_core_edge": [
+        6,
+        5
+      ]
+    }
+  }
+}
