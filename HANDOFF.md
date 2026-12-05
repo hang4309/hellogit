@@ -6002,7 +6002,7 @@ Historical exact SHA `988dba6333166f8da31bd68a73405eb48fd98271` has completed ru
 - `r61-symbolic` job `145532494250`: SUCCESS; all three strict JSON byte comparisons passed; artifact `15914395856`.
 - `r61-lean` job `145532494073`: SUCCESS; the exact 23 public `#print axioms` results passed the verifier, and both the deliberately invalid Lean compile and synthetic `sorryAx` rejection negative controls passed; artifact `15913644634`.
 - `r61-notation` job `145532493814`: FAILURE.
-The separate general notation workflow at the same historical SHA, run `47475081208`, job `145532493185`, also FAILED at the notation check. Both notation failures came from the bare token `m3` in ROUND61_CHECKPOINT.md's phrase `c6,m3,g0`; this is a prose-token lint defect, not a mathematical or Lean failure.
+The separate general notation workflow at the same historical SHA, run `47475081208`, job `145532493185`, also FAILED at the notation check. Both notation failures came from the bare token `m3` in ROUND61_CHECKPOINT.md's phrase `c = 6, m = 3, g = 0`; this is a prose-token lint defect, not a mathematical or Lean failure.
 
 At exact branch HEAD `148f95e2f047ebfb8c9d442cd47ba28459c6a1a6`, R61 run `47476246082` had jobs `145536292543` (symbolic), `145536292816` (Lean), and `145536292877` (notation) all QUEUED when inspected; no artifacts existed. That run belongs to the pre-fix SHA and is historical, not the final seal.
 
