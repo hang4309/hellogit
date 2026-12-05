@@ -5998,8 +5998,18 @@ R52 short repairs remain on disjoint core-singleton receivers, with shared reser
 
 ## 4. CI status and exact SHA discipline
 
-At the user-reported exact HEAD `988dba6333166f8da31bd68a73405eb48fd98271`, R61 run `47475081404` and notation run `47475081208` were independently read as queued; neither is a final green seal. After the C7_5x correction, exact commit `ec51adf3b15d70bbda883952975d1f43662d7fea` triggered R61 run `47476217520`. At the last check its `r61-lean`, `r61-symbolic`, and `r61-notation` jobs were queued and no artifacts existed. This HANDOFF update itself triggers another push run; read its exact run ID after commit. Do not call any run green without its exact jobs and artifacts.
+Historical exact SHA `988dba6333166f8da31bd68a73405eb48fd98271` has completed run `47475081404`:
+- `r61-symbolic` job `145532494250`: SUCCESS; all three strict JSON byte comparisons passed; artifact `15914395856`.
+- `r61-lean` job `145532494073`: SUCCESS; the exact 23 public `#print axioms` results passed the verifier, and both the deliberately invalid Lean compile and synthetic `sorryAx` rejection negative controls passed; artifact `15913644634`.
+- `r61-notation` job `145532493814`: FAILURE.
+The separate general notation workflow at the same historical SHA, run `47475081208`, job `145532493185`, also FAILED at the notation check. Both notation failures came from the bare token `m3` in ROUND61_CHECKPOINT.md's phrase `c6,m3,g0`; this is a prose-token lint defect, not a mathematical or Lean failure.
 
-The symbolic job uses strict byte comparisons for C7/M4, C15, and C6/M3/G0. The Lean job compiles the unchanged 23-theorem scalar contract, checks all 23 axiom outputs, and runs the deliberately invalid Lean and synthetic sorryAx negative controls. Notation runs separately. No cmp is weakened. R61 can be CI-sealed only after the exact final commit's three jobs, all three cmp results, 23 axiom entries, both negative controls, notation, and artifacts are inspected. Any subsequent source/document commit triggers a new exact-SHA run.
+At exact branch HEAD `148f95e2f047ebfb8c9d442cd47ba28459c6a1a6`, R61 run `47476246082` had jobs `145536292543` (symbolic), `145536292816` (Lean), and `145536292877` (notation) all QUEUED when inspected; no artifacts existed. That run belongs to the pre-fix SHA and is historical, not the final seal.
+
+The notation defect is corrected in this documentation commit using the spaced phrase `c = 6, m = 3, g = 0`. No lint rule, exception list, or byte comparison is weakened. The changed R61 Markdown and HANDOFF have been scanned against the notation-lint token patterns; the only new unresolved candidate was the corrected checkpoint token. The post-fix exact-SHA workflow must still finish and be inspected before R61 is called CI-sealed.
+
+The symbolic job retains strict byte comparisons for C7/M4, C15, and C6/M3/G0. The Lean job retains the unchanged 23-theorem scalar contract, the exact axiom verifier, and both negative controls. Notation runs separately. Do not reuse a historical run number as evidence for a later SHA.
+
+After R61 is sealed, the next unclosed auxiliary boundary is ordinary actual {4,14}. It is recorded here only as the next handoff target; it is NOT started in R61. No R62 work is started.
 
 PR #5 remains Draft/open/unmerged. Issue #36 remains open with no comments; the latest issue inventory contains no newer issue. No issue was replied to or closed. Main, CRIM and Lakefile remain untouched. No R62. Arbitrary-n conjecture OPEN.
