@@ -114,13 +114,11 @@ Claude issue #36 is valid. The R60 checker hard-coded h_T10=1 and H_T10,lower=2f
 
 - R61 checkpoint: this document.
 - R61 partial checkers and exact JSON: deposited, including C7_5x's seven actual roots and all 19 C7 deletion matchings, the C7_5x root-2 four-pool regression, and the c = 6, m = 3, g = 0 all-core physical exit certificate.
-R61 C15 count correction: Q has six core vertices {1,2,3,4,10,x} and nine ordinary vertices; M={08,56,79} contributes the other six core vertices {0,8,5,6,7,9}. Hence Q+M uses 12 core plus 9 ordinary vertices (21 total); C4+C16 add 20 ordinary vertices (41 total combined); four C5 satellites add 20 more (full graph 61).
-
 - The C7_5x checker reproduces R54 §10.3 root-to-D/h assignments for all 19 C7 rows; each D has its unique actual perfect matching. Root 2 has r=24,J=0,D_I=144,K=W=2 and four legal candidate outputs. No H>0 or rho>0 is asserted.
 - The C7_5x regression graph's stated vertex partition is 12 core + 31 ordinary clique + 20 satellite vertices = 63; checker verifies the partition count, ordinary C4/C16 cycles, and Q/matching subconfiguration, not every satellite bridge.
 - Lean partial scalar contract remains unchanged (23 public theorem axiom entries); it contains no C7 deletion-set constants and does not prove this enumeration.
-- Latest exact R61 workflow on the complete C7_5x-corrected proof/checker/fixture/HANDOFF commit: run 47476173707. Jobs r61-lean 145536061654, r61-symbolic 145536061787, and r61-notation 145536061865 were all queued at the time of inspection; no artifact or green claim yet.
-- Conservative ordinary-column proof: analytically assembled at 26/27, pending strict post-correction CI seal.
+- Historical R61 run 47476173707 on f804a2602a62234455bcb4248312471670445c42 completed with Lean job 145536061654 SUCCESS, symbolic job 145536061787 FAILURE (C7 Fraction JSON serialization), and notation job 145536061865 FAILURE. This is superseded by exact SHA 19d27e290e5232145d212ff6879c389330a34ff1: R61 run 47481139729 has symbolic 145552113557 SUCCESS (three cmp), Lean 145552113440 SUCCESS (23 axiom checks and both negative controls), and notation 145552113585 SUCCESS. Artifacts: symbolic 15916321499 and Lean 15916247566.
+- Conservative ordinary-column proof: analytically assembled at 26/27; exact 19d27e2 R61 workflow and general verification are green.
 - Stronger alpha <= 3/5 and 14/15: withheld.
-- Next unclosed auxiliary boundary after R61: ordinary actual {4,14}; not started in this round.
+- Next unclosed auxiliary boundary: ordinary actual {4,14}; active R62 target.
 - Arbitrary-n conjecture: OPEN.

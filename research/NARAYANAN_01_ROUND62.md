@@ -37,7 +37,7 @@ With alpha <= 2/3 this gives
 \[
 C+(1+\alpha)L\le\frac{409}{423}<1,
 \]
-with margin 14/423. The threshold alpha <= 20/27 is sufficient for this scalar inequality. These are candidate values only until re-derived from the R50/R51/R52 definitions and actual source profile.
+with margin 14/423. Any alpha < 20/27 is sufficient for the strict scalar inequality; at alpha = 20/27 the upper bound is exactly 1 and is not sufficient. These are candidate values only until re-derived from the R50/R51/R52 definitions and actual source profile.
 
 For m=3, the original K gate is expected to reduce to r <= 23; verify this directly from the exact formula with Q length 13 and A=47/39.
 
@@ -65,5 +65,6 @@ For m=3, the original K gate is expected to reduce to r <= 23; verify this direc
 
 - R62 initial checkpoint only.
 - Candidate counts, exits, witness, and scalar ledger: NOT YET INDEPENDENTLY VERIFIED.
+- Strict threshold: alpha < 20/27 suffices; equality gives exactly 1.
 - Checker / JSON / Lean / CI: not yet produced for R62.
 - Arbitrary-n conjecture: OPEN.
