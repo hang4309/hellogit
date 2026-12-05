@@ -9,38 +9,54 @@ permissions:
   contents: read
 
 jobs:
-  r59-e20-complete:
+  r59-symbolic:
+    if: github.ref == 'refs/heads/narayanan-01-20261201'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record exact R58 symbolic inputs
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          sha256sum audit/narayanan01/round58/check_symbolic.py audit/narayanan01/round58/symbolic_output.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+      - name: Execute exact committed R58 checker and byte-compare output
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/narayanan-r59-symbolic
+          python3 --version | tee /tmp/narayanan-r59-symbolic/python-version.txt
+          python3 -m pip install sympy==1.14.0
+          python3 -c 'import sympy; print("SymPy", sympy.__version__)' | tee /tmp/narayanan-r59-symbolic/sympy-version.txt
+          sha256sum audit/narayanan01/round58/check_symbolic.py | tee /tmp/narayanan-r59-symbolic/script.sha256
+          python3 audit/narayanan01/round58/check_symbolic.py > /tmp/narayanan-r59-symbolic/symbolic_output.json 2> /tmp/narayanan-r59-symbolic/symbolic_stderr.log
+          if ! cmp --silent /tmp/narayanan-r59-symbolic/symbolic_output.json audit/narayanan01/round58/symbolic_output.json; then
+            diff -u audit/narayanan01/round58/symbolic_output.json /tmp/narayanan-r59-symbolic/symbolic_output.json > /tmp/narayanan-r59-symbolic/symbolic.diff || true
+            cat /tmp/narayanan-r59-symbolic/symbolic.diff
+            exit 1
+          fi
+          test ! -s /tmp/narayanan-r59-symbolic/symbolic_stderr.log
+          sha256sum /tmp/narayanan-r59-symbolic/symbolic_output.json
+      - name: Preserve exact R59 symbolic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: narayanan-r59-symbolic
+          path: /tmp/narayanan-r59-symbolic
+
+  r59-lean:
     if: github.ref == 'refs/heads/narayanan-01-20261201'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-
-      - name: Record exact R59 sources and frozen Lake input
+      - name: Record exact R59 Lean inputs
         run: |
           set -euo pipefail
           git rev-parse HEAD
-          sha256sum Narayanan59OrdinaryC4.lean audit/narayanan01/round59/AXIOMS.lean audit/narayanan01/round59/verify_axioms.py audit/narayanan01/round58/check_symbolic.py audit/narayanan01/round58/symbolic_output.json lakefile.lean
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.13.5'
-
-      - name: Install pinned symbolic dependency
-        run: python3 -m pip install sympy==1.14.0
-
-      - name: Execute exact committed R58-R59 checker and byte-compare output
-        run: |
-          set -euo pipefail
-          mkdir -p /tmp/narayanan-r59
-          python3 --version | tee /tmp/narayanan-r59/python-version.txt
-          python3 -c 'import sympy; print("SymPy", sympy.__version__)' | tee /tmp/narayanan-r59/sympy-version.txt
-          sha256sum audit/narayanan01/round58/check_symbolic.py | tee /tmp/narayanan-r59/script.sha256
-          python3 audit/narayanan01/round58/check_symbolic.py > /tmp/narayanan-r59/symbolic_output.json 2> /tmp/narayanan-r59/symbolic_stderr.log
-          cmp --silent /tmp/narayanan-r59/symbolic_output.json audit/narayanan01/round58/symbolic_output.json
-          sha256sum /tmp/narayanan-r59/symbolic_output.json
-          test ! -s /tmp/narayanan-r59/symbolic_stderr.log
-
+          sha256sum Narayanan59OrdinaryC4.lean audit/narayanan01/round59/AXIOMS.lean audit/narayanan01/round59/verify_axioms.py lakefile.lean
       - uses: leanprover/lean-action@v1
         with:
           build: true
@@ -48,12 +64,12 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: true
-
-      - name: Self-test placeholder gate and compile exact R59 module
+      - name: Negative-test source gate, compiler propagation, and axiom rejection; compile R59
         run: |
           set -euo pipefail
-          printf 'theorem sorry_probe : True := by exact sorry\n' > /tmp/narayanan-r59/sorry_probe.lean
-          if ! grep -nE '\b(sorry|admit)\b' /tmp/narayanan-r59/sorry_probe.lean; then
+          mkdir -p /tmp/narayanan-r59-lean
+          printf 'theorem sorry_probe : True := by exact sorry\n' > /tmp/narayanan-r59-lean/sorry_probe.lean
+          if ! grep -nE '\b(sorry|admit)\b' /tmp/narayanan-r59-lean/sorry_probe.lean; then
             echo 'The sorry/admit gate failed its positive self-test' >&2
             exit 1
           fi
@@ -61,29 +77,28 @@ jobs:
             echo 'Forbidden placeholder found in R59 source' >&2
             exit 1
           fi
-          printf 'theorem compile_probe : True := by exact missing_identifier\n' > /tmp/narayanan-r59/compile_probe.lean
-          if lake env lean /tmp/narayanan-r59/compile_probe.lean 2>&1 | tee /tmp/narayanan-r59/compile_probe.log; then
+          printf 'theorem compile_probe : True := by exact missing_identifier\n' > /tmp/narayanan-r59-lean/compile_probe.lean
+          if lake env lean /tmp/narayanan-r59-lean/compile_probe.lean 2>&1 | tee /tmp/narayanan-r59-lean/compile_probe.log; then
             echo 'A deliberately invalid Lean source unexpectedly compiled' >&2
             exit 1
           fi
-          python3 - <<'PY' > /tmp/narayanan-r59/axiom_reject_probe.log
+          python3 - <<'PY' > /tmp/narayanan-r59-lean/axiom_reject_probe.log
           for i in range(27):
               print(f'theorem probe_{i} axioms: [sorryAx]')
           PY
-          if python3 audit/narayanan01/round59/verify_axioms.py /tmp/narayanan-r59/axiom_reject_probe.log > /tmp/narayanan-r59/axiom_reject_probe.json; then
+          if python3 audit/narayanan01/round59/verify_axioms.py /tmp/narayanan-r59-lean/axiom_reject_probe.log > /tmp/narayanan-r59-lean/axiom_reject_probe.json; then
             echo 'A synthetic sorryAx dependency was unexpectedly accepted' >&2
             exit 1
           fi
           mkdir -p .lake/build/lib/lean
-          lake env lean -o .lake/build/lib/lean/Narayanan59OrdinaryC4.olean Narayanan59OrdinaryC4.lean 2>&1 | tee /tmp/narayanan-r59/r59-lean-compile.log
-          lake env lean audit/narayanan01/round59/AXIOMS.lean 2>&1 | tee /tmp/narayanan-r59/axioms.log
-          python3 audit/narayanan01/round59/verify_axioms.py /tmp/narayanan-r59/axioms.log | tee /tmp/narayanan-r59/axioms.json
-          sha256sum Narayanan59OrdinaryC4.lean | tee /tmp/narayanan-r59/lean-source.sha256
-          sha256sum lakefile.lean | tee /tmp/narayanan-r59/lakefile.sha256
-
-      - name: Preserve exact R59 execution evidence
+          lake env lean -o .lake/build/lib/lean/Narayanan59OrdinaryC4.olean Narayanan59OrdinaryC4.lean 2>&1 | tee /tmp/narayanan-r59-lean/r59-lean-compile.log
+          lake env lean audit/narayanan01/round59/AXIOMS.lean 2>&1 | tee /tmp/narayanan-r59-lean/axioms.log
+          python3 audit/narayanan01/round59/verify_axioms.py /tmp/narayanan-r59-lean/axioms.log | tee /tmp/narayanan-r59-lean/axioms.json
+          sha256sum Narayanan59OrdinaryC4.lean | tee /tmp/narayanan-r59-lean/lean-source.sha256
+          sha256sum lakefile.lean | tee /tmp/narayanan-r59-lean/lakefile.sha256
+      - name: Preserve exact R59 Lean evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: narayanan-r59-e20-complete
-          path: /tmp/narayanan-r59
+          name: narayanan-r59-lean
+          path: /tmp/narayanan-r59-lean
