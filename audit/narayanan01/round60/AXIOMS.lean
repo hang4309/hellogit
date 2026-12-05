@@ -14,6 +14,7 @@ import Narayanan60OrdinaryC4
 #print axioms Narayanan60OrdinaryC4.e18_single_D_twelve_exit_cap
 #print axioms Narayanan60OrdinaryC4.e18_single_D_twenty_exit_cap
 #print axioms Narayanan60OrdinaryC4.e18_c7_mixed_g_zero_cap
+#print axioms Narayanan60OrdinaryC4.e18_c7_ordinary_pair_g_zero_cap
 #print axioms Narayanan60OrdinaryC4.e18_c8_cap
 #print axioms Narayanan60OrdinaryC4.e18_c_le_five_m_ge_four_cap
 #print axioms Narayanan60OrdinaryC4.e18_m_four_c_six_cap
